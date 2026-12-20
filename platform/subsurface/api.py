@@ -29,6 +29,7 @@ scene. Nothing here writes to the portal's database.
     GET  /groundwater?pid=&within_mi=&fmt=json|csv TWDB GWDB wells round the property: levels over time, samples
     GET  /districts?pid=&within_mi=                the groundwater districts round the property (TCEQ's layer)
     GET  /pipelines?pid=&within_mi=&fmt=json|csv   the Commission's pipelines round the property, numbers only
+    GET  /supply?pid=&planned_mi=&fmt=json|csv     the tracts round the property as supply leads near planned activity
     GET  /report/well?pid=&api=&fmt=html|md|json|pdf   one well's report from the scene's record of it; no name
     GET  /stories?pid=, GET /stories/{id}           a workspace's own stories over a property: views and words
     POST /stories, /stories/{id}, /stories/{id}/remove   keep, change, forget a story (analysts, administrators)
@@ -83,7 +84,7 @@ from . import flags as FL, measure as M, report as REP, scene as SC, screen as S
 from . import alerts as AL, aquifers as AQ, articles as AR, economics as EC, formations as F, geodesy, production as PR
 from . import basin as BA, county as CO, gltf as GL, inventory as INV, notices as NO, operators as OP, surveys as SV
 from . import protection as PROT, quality as QU, stories as ST, uic as UIC, well_report as WR, xsection as XS
-from . import districts as GCD, groundwater as GW, pipelines as PIPE
+from . import districts as GCD, groundwater as GW, pipelines as PIPE, supply as SUP
 
 router = APIRouter(prefix="/api/v1/subsurface", tags=["subsurface"])
 _h: dict = {}
@@ -347,6 +348,26 @@ def pipelines(request: Request, pid: str, within_mi: float | None = None, fmt: s
     if fmt == "csv":
         return PlainTextResponse(PIPE.csv_text(d), media_type="text/csv",
                                  headers={"Content-Disposition": 'attachment; filename="pipelines.csv"'})
+    return d
+
+
+@router.get("/supply")
+def supply(request: Request, pid: str, planned_mi: float = SUP.PLANNED_MI, fmt: str = "json",
+           radius_mi: float | None = None):
+    """The tracts round the property on the survey drawing as supply leads near planned activity, by number: each with
+    the horizontal permits within planned_mi of its centre and their demand range, the GWDB wells and drillers'
+    reports round it, its district and the nearest pipeline in service, and the questions and verification each lead
+    still needs. Research leads, never a supply, a seller or a price. fmt=csv gives a tract a row."""
+    u = _user(request)
+    if not 2 <= planned_mi <= 10:
+        raise HTTPException(422, "planned_mi is from 2 to 10")
+    if fmt not in ("json", "csv"):
+        raise HTTPException(422, "fmt is json or csv")
+    sc = scene_for(pid, _radius(radius_mi), u)
+    d = SUP.candidates(sc, _tracts(sc), planned_mi)
+    if fmt == "csv":
+        return PlainTextResponse(SUP.csv_text(d), media_type="text/csv",
+                                 headers={"Content-Disposition": 'attachment; filename="supply-leads.csv"'})
     return d
 
 

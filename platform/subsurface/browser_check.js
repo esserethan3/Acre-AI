@@ -490,6 +490,15 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
   });
   check(/on the Commission's layer/.test(pipeT.text) && /cross(es)? the property/.test(pipeT.text) && /crosses it/.test(pipeT.text) && /not a survey/.test(pipeT.text) && /are not on the layer/.test(pipeT.text) && /never the operator's name/.test(pipeT.text) && pipeT.links >= 1 && pipeT.head.startsWith('objectid,commodity,') && pipeT.rows > 100,
     `the Water tab: the Commission's pipelines round the property by commodity, the nearest in service of each, those crossing it, by P-5 number (${pipeT.links} linked to a profile), every line as CSV (${pipeT.rows - 1} rows)`);
+  await page.waitForFunction(() => document.querySelector('#supWater table'), null, { timeout: 120000 }).catch(() => null);
+  const supT = await page.evaluate(async () => {
+    const el = document.querySelector('#supWater'), a = document.querySelector('#supCsv');
+    let csv = '';
+    try { csv = a ? await (await fetch(a.href)).text() : ''; } catch (e) { csv = ''; }
+    return { text: el ? el.textContent : '', rows: document.querySelectorAll('#supWater table tr').length - 1, head: csv.split('\n')[0], csvRows: csv.trim().split('\n').length - 1, n: window.__subsurface.sup() };
+  });
+  check(/Supply leads near planned activity/.test(supT.text) && /\(the property\)/.test(supT.text) && /What each lead still needs/.test(supT.text) && /not a supply, a seller, a price/.test(supT.text) && supT.rows >= 10 && supT.head.startsWith('section,block,abstract,') && supT.csvRows === supT.n && supT.n >= 50,
+    `the Water tab: supply leads near planned activity, ${supT.n} tracts by number with the permits and demand near each, the water evidence, district and pipeline, the property's own row, and what each lead still needs`);
   await page.click('#pipeWater [data-pop]');
   await page.waitForFunction(() => document.querySelector('#opCard'), null, { timeout: 60000 }).catch(() => null);
   const pipeOp = await page.evaluate(() => { const c = document.querySelector('#opCard'); return c ? c.dataset.no : ''; });

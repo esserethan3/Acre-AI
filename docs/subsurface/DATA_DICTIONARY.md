@@ -173,3 +173,15 @@ Local frame: x feet east, y feet north of `frame.lat0, frame.lon0`; z feet above
 | `summary.nearest_in_service` | the nearest line in service of each commodity |
 | `summary.operators[].in_index` | whether the operator index (wells and leases) holds the number too |
 | `nearest_pipeline_ft` (screener) | to the nearest line in service; null where the read does not reach all round |
+
+## Supply leads (`GET /supply`, `supply.py`)
+
+| Field | Meaning |
+|---|---|
+| `tracts[].section`, `block`, `abstract` | the tract on the Commission's survey drawing, by number; never a name |
+| `tracts[].is_property`, `from_property_mi` | whether it holds the scene's centre; its gap from the property |
+| `tracts[].planned` | horizontal permits within `planned_mi` of its centre, no completion on file, and their demand |
+| `tracts[].groundwater` | TWDB wells within 2 mi: with levels, median latest depth to water, aquifers, salinity |
+| `tracts[].drillers_reports` | drillers' reports within 1 mi, and the median tested yield where a test is filed |
+| `tracts[].pipeline_ft` | the nearest line in service from its centre; null where the read does not reach |
+| `questions`, `verification` | what every lead still needs; the same for each |

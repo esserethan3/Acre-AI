@@ -562,6 +562,39 @@ function pipeWaterHtml() {
     `<p><a id="pipeCsv" href="${API}/pipelines?${OPQ()}&fmt=csv">Every line (CSV)</a> · <a id="pipeJson" href="${API}/pipelines?${OPQ()}">The lines (JSON)</a></p>` +
     `<p class="muted">${esc(g.source || '')}. Asked for: commodity, diameter, system type, status, interstate, the T-4 permit and its miles, and the operator's P-5 number; never the operator's name, its telephone or a system's name. A crossing is the layer's drawing over the survey's drawing, not a finding of an easement. Existing lines are listed beside an alert, not scored in its priority. ${esc(g.is_not || '')}.</p>`;
 }
+// ------------------------------------------------------------------ supply leads near planned activity ---
+// The tracts round the property on the survey drawing, by number, each with the planned activity near it and the
+// water evidence held for it (supply.py). Research leads, never a supply, a seller or a price; nothing is scored.
+function loadSupply() {
+  if (!state.supLoading) state.supLoading = (async () => {
+    try { const r = await fetch(`${API}/supply?${OPQ()}`); state.sup = r.ok ? await r.json() : { tracts: [] }; }
+    catch (e) { state.sup = { tracts: [] }; }
+  })();
+  return state.supLoading;
+}
+function supWaterHtml() {
+  const d = state.sup || {}, ts = d.tracts || [], SHOW = 15;
+  const H = '<h2 style="margin-top:18px">Supply leads near planned activity: the tracts round the property</h2>';
+  if (!d.held) return H + `<p class="muted">${esc(d.why || 'No tract outlines are held round this property.')}</p>`;
+  const s = d.summary || {}, show = ts.slice(0, SHOW), pr = ts.find(r => r.is_property);
+  if (pr && !show.includes(pr)) show.push(pr);
+  const dem = r => { const m = r.planned.demand_bbl; return m ? `${fmt(m.median)} <span class="muted">(${fmt(m.low)}–${fmt(m.high)})</span>` : '—'; };
+  const list = o => Object.entries(o || {}).map(([k, v]) => `${esc(k)} ${fmt(v)}`).join(', ') || '—';
+  return H + `<p>${fmt(s.tracts)} tracts of the Commission's survey drawing, by number: ${fmt(s.with_planned)} have horizontal permits with no completion on file within ${fmt(d.planned_mi)} mi of their centres, issued since ${esc(d.since || '')}; ${fmt(s.with_groundwater_wells)} have a TWDB well within ${fmt(d.evidence_mi)} mi. Sorted by the planned demand near each, then the permits; nothing is scored.</p>` +
+    table(show, [
+      ['Tract', r => `Sec ${esc(r.section)}, Blk ${esc(r.block)}, Abs ${esc(r.abstract)}${r.is_property ? ' <b>(the property)</b>' : ''}`],
+      ['Acres', r => r.acres], ['From the property', r => r.is_property ? 'is the property' : r.from_property_mi === 0 ? 'touches it' : `${fmt(r.from_property_mi, 2)} mi ${esc(r.bearing)}`],
+      ['Permits nearby', r => r.planned.permits], ['Nearest permit, mi', r => r.planned.nearest_mi === null ? null : fmt(r.planned.nearest_mi, 2)],
+      ['Planned demand, bbl (low–high)', r => dem(r)],
+      ['TWDB wells (with levels)', r => `${fmt(r.groundwater.wells)} (${fmt(r.groundwater.with_levels)})`],
+      ['Latest depth to water, ft (median)', r => r.groundwater.latest_depth_ft], ['Aquifers of those wells', r => list(r.groundwater.aquifers)],
+      ['Latest salinity', r => list(r.groundwater.tds_classes)], ["Drillers' reports within 1 mi", r => r.drillers_reports.wells],
+      ['District', r => esc((r.district || []).join(' and ') || 'outside every district on the layer')], ['Nearest pipeline in service, ft', r => r.pipeline_ft]]) +
+    (ts.length > show.length ? `<p class="muted">${ts.length - show.length} more tracts in the CSV and JSON.</p>` : '') +
+    `<p><a id="supCsv" href="${API}/supply?${OPQ()}&fmt=csv">Every tract (CSV)</a> · <a id="supJson" href="${API}/supply?${OPQ()}">The leads (JSON)</a></p>` +
+    `<h3>What each lead still needs</h3><ul>${(d.questions || []).map(q => `<li>${esc(q)}</li>`).join('')}</ul><p>To verify: ${esc((d.verification || []).join('; '))}.</p>` +
+    `<p class="muted">${esc(d.basis || '')}. ${esc(d.is_not || '')}.</p>`;
+}
 function buildFormations() {
   clearGroup(groups.forms); clearGroup(groups.picks); clearGroup(groups.contours);
   const fs = ((state.sc.formations || {}).surfaces) || {};
@@ -1779,7 +1812,7 @@ async function showView(v) {
         ['Permitted interval, ft', r => r.interval ? `${fmt(r.interval.top_ft)}–${fmt(r.interval.bottom_ft)}` : '—'], ['Its top in (inferred)', r => esc(((r.interval || {}).unit_at_top || {}).unit || '—')],
         ['Permitted bbl/day', r => (r.permitted || {}).max_bbl_day ?? null], ['Reported bbl in the window', r => (r.reported || {}).months ? r.reported.bbl : null], ['Miles from the centre', r => fmt(r.distance_ft / 5280, 2)]]) : '<p class="muted">None held round this property.</p>');
     // after the alerts: the protection records can arrive late, and nothing above should move when they do
-    el.innerHTML = h + alertsHtml() + `<div id="protWater">${state.prot === undefined ? '<h2 style="margin-top:18px">Groundwater protection at the wells, as filed</h2><p class="muted">Reading the protection records…</p>' : ''}</div><div id="aqWater"><h2 style="margin-top:18px">Aquifer tops round the property</h2><p class="muted">Reading TWDB's BRACS picks…</p></div><div id="gwWater"><h2 style="margin-top:18px">Groundwater observations round the property</h2><p class="muted">Reading TWDB's Groundwater Database…</p></div><div id="gcdWater"><h2 style="margin-top:18px">Groundwater districts round the property</h2><p class="muted">Reading TCEQ's district layer…</p></div><div id="pipeWater"><h2 style="margin-top:18px">Pipelines round the property</h2><p class="muted">Reading the Commission's pipeline layer…</p></div>`;
+    el.innerHTML = h + alertsHtml() + `<div id="protWater">${state.prot === undefined ? '<h2 style="margin-top:18px">Groundwater protection at the wells, as filed</h2><p class="muted">Reading the protection records…</p>' : ''}</div><div id="aqWater"><h2 style="margin-top:18px">Aquifer tops round the property</h2><p class="muted">Reading TWDB's BRACS picks…</p></div><div id="gwWater"><h2 style="margin-top:18px">Groundwater observations round the property</h2><p class="muted">Reading TWDB's Groundwater Database…</p></div><div id="gcdWater"><h2 style="margin-top:18px">Groundwater districts round the property</h2><p class="muted">Reading TCEQ's district layer…</p></div><div id="pipeWater"><h2 style="margin-top:18px">Pipelines round the property</h2><p class="muted">Reading the Commission's pipeline layer…</p></div><div id="supWater"><h2 style="margin-top:18px">Supply leads near planned activity</h2><p class="muted">Reading the tracts round the property…</p></div>`;
     wireAlerts();
     const fillProt = () => {
       const pw = $('#protWater'); if (!pw) return;
@@ -1799,6 +1832,8 @@ async function showView(v) {
       $$('[data-pop]', pw).forEach(a => a.onclick = async e => { e.preventDefault(); const no = a.dataset.pop; await showView('production'); await openOperator(no); const op = $('#opProfile'); if (op) op.scrollIntoView(); });
     };
     if (state.pipe === undefined) loadPipelines().then(fillPipe); else fillPipe();
+    const fillSup = () => { const sw = $('#supWater'); if (sw) sw.innerHTML = supWaterHtml(); };
+    if (state.sup === undefined) loadSupply().then(fillSup); else fillSup();
   } else if (v === 'surveys') {
     el.innerHTML = `<h2>Directional surveys</h2><p class="muted">The Commission's completion packets, where surveys are filed, bar automated retrieval: nothing here fetches one. A survey a person holds (from the operator, a licensed vendor, or a packet opened by hand) is read from its text, validated, computed by minimum curvature and held against the well's records. It waits here until an administrator other than the uploader accepts it; only then is the well drawn as surveyed (class A), in this workspace alone. No scanned page is read: key or paste the stations.</p>
       <h3>Upload</h3><form id="svForm" class="svform">
@@ -2806,7 +2841,7 @@ async function boot() {
   window.__subsurface = { ready: true, wells: sc.wells.length, select, state, setView, setTime, groups, toggleCounty,
     visible: () => state.sc.wells.filter(visibleByFilter).length, isolateOperator, moveLayer, toggleBasin, basinInView, toScreen,
     area: () => state.area || [], tracts: () => groups.tracts.children.length, tractAt, uic: () => groups.uic.children.length, showUic, openStory, viewState,
-    prot: () => groups.prot.children.length, loadProtection, aq: () => groups.aquifers.children.length, loadAquifers, gw: () => [groups.gwdb.children.filter(o => o.geometry && o.geometry.type === 'OctahedronGeometry').length, ((state.gw || {}).wells || []).filter(w => Math.abs(w.x) <= state.half && Math.abs(w.y) <= state.half).length], loadGroundwater, gcd: () => groups.gcd.children.length, loadDistricts, pipes: () => [groups.pipes.children.length, ((state.pipe || {}).lines || []).reduce((n, p) => n + (p.draw || []).length, 0)], loadPipelines, setDepthWindow, setTimeDate, setPeriod, stepYear,
+    prot: () => groups.prot.children.length, loadProtection, aq: () => groups.aquifers.children.length, loadAquifers, gw: () => [groups.gwdb.children.filter(o => o.geometry && o.geometry.type === 'OctahedronGeometry').length, ((state.gw || {}).wells || []).filter(w => Math.abs(w.x) <= state.half && Math.abs(w.y) <= state.half).length], loadGroundwater, gcd: () => groups.gcd.children.length, loadDistricts, pipes: () => [groups.pipes.children.length, ((state.pipe || {}).lines || []).reduce((n, p) => n + (p.draw || []).length, 0)], loadPipelines, sup: () => ((state.sup || {}).tracts || []).length, loadSupply, setDepthWindow, setTimeDate, setPeriod, stepYear,
     pickable: k => pickables.filter(o => o.parent && o.userData[k] !== undefined).length,
     ovDrawn: g => { let n = 0; groups[g].traverse(o => { if (o.isLineSegments) n += Math.min(o.geometry.drawRange.count, o.geometry.attributes.position.count); }); return n / 2; },
     period: () => { const cnt = {}; state.sc.wells.filter(w => visibleByFilter(w) && timeState(w) !== null).forEach(w => { const k = periodKey(w); cnt[k] = (cnt[k] || 0) + 1; }); return { from: state.tlFrom, to: state.time, colorBy: state.colorBy, cnt }; },

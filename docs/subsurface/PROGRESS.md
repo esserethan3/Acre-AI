@@ -292,6 +292,13 @@
 - The build report refreshed a tenth time: the pipelines round the property, with two figures; the counts brought to
   9451d3e8 (suite 397, browser check 113).
 
+- Supply leads near planned activity (brief section 18; `supply.py`, `GET /supply`): the 56 tracts of the survey
+  drawing round Section 70, by number, each with the horizontal permits within 6 mi of its centre and their demand
+  range (the alerts' construction), the TWDB wells within 2 mi, the drillers' reports within 1 mi, its district and
+  the nearest pipeline in service; sorted by the planned demand near each and never scored; five questions and five
+  things to verify with every lead; the property's own tract always shown. The Water tab's section and CSV. Suite
+  400 of 400; browser check 114 of 114.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

@@ -201,9 +201,19 @@ water well's reported depth reach below the shoe. Reported depths side by side: 
 casing, cement or integrity, and a water well nearby is not proof of water there to protect; the protection depth
 the letters set is the measure Rule 13 reads.
 
+## Supply leads near planned activity
+
+`supply.py` and `GET /supply` (brief section 18): the tracts round the property on the Commission's survey drawing,
+by number, each with the horizontal permits with no completion on file within 6 mi of its centre and the demand
+range the area's disclosed completions imply (the alerts' construction), the TWDB wells within 2 mi (how many with
+levels, the median latest depth to water, their aquifers, the latest salinity classes), the drillers' reports within
+1 mi, the district on TCEQ's layer and the nearest pipeline in service on the Commission's layer. Sorted by the
+planned demand near each, then the permits; never scored. Five questions and five things to verify go with every
+lead. Round Section 70: 56 tracts, 53 with permits within 6 mi. Research leads: not a supply, a seller, a price, a
+permit or a right to produce water; who owns a tract and its groundwater is not read here.
+
 ## Not yet built
 
-Supply property search near planned activity (the integration's water search answers in plan); existing
-infrastructure and a district's rules as scored factors in the alerts' priority (the district and the nearest pipeline
-in service of each commodity are named beside each alert, unscored, until a source is agreed). Water transfer lines
-are not on the Commission's pipeline layer, so none is shown and none is ruled out.
+Existing infrastructure and a district's rules as scored factors in the alerts' priority (the district and the
+nearest pipeline in service of each commodity are named beside each alert, unscored, until a source is agreed).
+Water transfer lines are not on the Commission's pipeline layer, so none is shown and none is ruled out.

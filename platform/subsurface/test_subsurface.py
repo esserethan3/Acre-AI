@@ -2411,6 +2411,58 @@ except Exception as exc:  # noqa: BLE001
     check(False, f"pipelines round a property ({type(exc).__name__}: {exc})")
 
 
+def _supply() -> None:
+    """Supply leads near planned activity round Section 70: every tract of the survey drawing by number, the property's
+    own marked, sorted by the planned demand near each, with the evidence and the questions; the route and its CSV."""
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    from subsurface import api as API, scene as SCN, supply as SUP
+
+    pid = "tx:48317:a346:bB:s70"
+    sc = API.scene_for(pid, SCN.DEFAULT_RADIUS_MI)
+    tracts = API._tracts(sc) or []
+    d = SUP.candidates(sc, tracts)
+    ts = d["tracts"]
+    med = [((t["planned"]["demand_bbl"] or {}).get("median") or 0) for t in ts]
+    keys = {k for t in ts for k in t}
+    prop = [t for t in ts if t["is_property"]]
+    check(d["held"] and len(ts) == len(tracts) and med == sorted(med, reverse=True)
+          and keys == {"section", "block", "abstract", "acres", "is_property", "from_property_mi", "bearing", "planned",
+                       "groundwater", "drillers_reports", "district", "pipeline_ft"}
+          and [(t["section"], t["block"], t["abstract"]) for t in prop] == [("70", "B", "346")]
+          and prop[0]["from_property_mi"] == 0 and len(d["questions"]) == 5 and len(d["verification"]) == 5
+          and "not a supply" in d["is_not"] and "ranks a tract by value" in d["is_not"],
+          f"supply leads round Section 70: {len(ts)} tracts by number, {d['summary']['with_planned']} with permits "
+          "within 6 mi, sorted by the planned demand near each and never scored, the property's own tract marked, "
+          "five questions and five things to verify with each")
+    check(all(t["planned"]["demand_bbl"] is None
+              or t["planned"]["demand_bbl"]["low"] <= t["planned"]["demand_bbl"]["median"]
+              <= t["planned"]["demand_bbl"]["high"] for t in ts)
+          and all(t["groundwater"]["wells"] >= t["groundwater"]["with_levels"] for t in ts)
+          and all(t["pipeline_ft"] is None or t["pipeline_ft"] >= 0 for t in ts)
+          and all(t["district"] == ["Permian Basin UWCD"] for t in prop),
+          "each lead's demand runs low to median to high, its wells with levels are among its wells, a pipeline "
+          "distance only where the read reaches, and the property's district on TCEQ's layer")
+    app = FastAPI()
+    API.bind(current=lambda req: {"id": 1, "role": "analyst", "workspace_id": 1, "workspace": {"plan": "pro"}})
+    app.include_router(API.router)
+    cl = TestClient(app)
+    r = cl.get(f"/api/v1/subsurface/supply?pid={pid}")
+    cv = cl.get(f"/api/v1/subsurface/supply?pid={pid}&fmt=csv")
+    check(r.status_code == 200 and len(r.json()["tracts"]) == len(ts) and cv.status_code == 200
+          and cv.text.startswith("section,block,abstract,acres,is_property") and cv.text.count("\n") - 1 == len(ts)
+          and cl.get(f"/api/v1/subsurface/supply?pid={pid}&planned_mi=20").status_code == 422
+          and cl.get(f"/api/v1/subsurface/supply?pid={pid}&fmt=xml").status_code == 422,
+          "the route gives the same leads, a tract a row as CSV; a radius past 10 mi or another format refused")
+
+
+try:
+    _supply()
+except Exception as exc:  # noqa: BLE001
+    check(False, f"supply leads near planned activity ({type(exc).__name__}: {exc})")
+
+
 # ----------------------------------------------------------------------------------- operators, statewide --
 print("operators by number")
 

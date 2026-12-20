@@ -4,6 +4,10 @@ Recorded 2026-12-20 (UTC) on branch `feature/renovo-subsurface`. Every figure he
 
 ## The suite (`platform/subsurface/test_subsurface.py`)
 
+400 of 400 checks passed. The 3 added with the supply leads near planned activity: round Section 70 every tract of
+the survey drawing by number, the property's own marked, sorted by the planned demand near each, five questions and
+five things to verify; each lead's demand running low to median to high and a pipeline distance only where the read
+reaches; the route and its CSV. Before it,
 397 of 397 checks passed. The 9 added with the pipelines round the property: by hand, the word rule (a filer's other
 words not shown), a feature kept field by field, lines measured round a square property, and a distance with the room
 to the read's edge; round Section 70, the held read (no operator, contact or system name; P-5 numbers as six digits),
@@ -176,6 +180,9 @@ suite's optional values were made explicit. The subsurface package is not among 
 
 ## The browser (`platform/subsurface/browser_check.js`)
 
+114 of 114 checks passed with the supply leads near planned activity (the Water tab's section: the tracts by number
+with the permits and demand near each, the water evidence, district and pipeline, the property's own row, what each
+lead still needs, every tract as CSV). Before it,
 113 of 113 checks passed with the pipelines round the property: the Water tab's section (by commodity, the nearest in
 service of each, the lines crossing the property, every line as CSV), a pipeline operator's P-5 number opening its
 profile, the lines drawn on the ground (511 pieces), and the screener's distance in the drawn area as the route counts

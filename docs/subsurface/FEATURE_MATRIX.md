@@ -74,6 +74,7 @@ it in a running portal with real records.
 | Infrastructure | the nearest line in service of each commodity; those crossing the property | Verified end to end |
 | Infrastructure | a pipeline operator's P-5 number opened as that number's profile | Verified end to end |
 | Infrastructure | existing pipelines beside a supply's alert, listed and never scored | Tested |
+| Water | supply leads near planned activity: tracts round the property by number, with evidence | Verified end to end |
 | Infrastructure | water transfer lines, pits and transfer routes | Blocked by missing data (not on the layer) |
 | Water | casing strings, latest H-15 and W-3 as filed, in the inspector and the well report | Verified end to end |
 | Water | from the protection depth down to the completed interval, the interpolated tops between | Tested |

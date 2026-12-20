@@ -93,6 +93,13 @@ Each route, its parameters, then what it answers:
   422 for a radius outside 0.5 to 6 miles or another format. `POST /screen` takes `max_from_pipeline_ft` with
   `pipeline_commodity` (natural gas, crude oil, highly volatile liquid; gas, crude or hvl for short) and gives each
   well's `nearest_pipeline_ft`.
+- `GET /supply?pid=&planned_mi=&fmt=`: the tracts round the property on the survey drawing as supply leads near
+  planned activity (`planned_mi` 2 to 10, default 6): `tracts[]` (`section`, `block`, `abstract`, `acres`,
+  `is_property`, `from_property_mi`, `bearing`; `planned` with `permits`, `lateral_ft`, `nearest_mi`, `demand_bbl`,
+  `intensity_wells`, `since`; `groundwater` with `wells`, `with_levels`, `latest_depth_ft`, `aquifers`,
+  `tds_classes`; `drillers_reports`; `district`; `pipeline_ft`), sorted by the planned demand near each, then
+  `summary`, `questions`, `verification`, `basis`, `is_not`. `fmt=csv` gives a tract a row. 422 for a radius outside
+  2 to 10 miles or another format.
 - `GET /groundwater?pid=&within_mi=&fmt=`: the water wells TWDB's Groundwater Database holds within `within_mi` (2
   to 15, default 10), nearest first, by state well number: each well's place in the frame, `distance_mi`, `aquifer`,
   `use`, `depth_ft`, `land_surface_ft` and how it was found, `located_by`, `levels` (`readings`, `usable`,

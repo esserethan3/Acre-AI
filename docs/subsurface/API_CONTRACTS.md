@@ -101,6 +101,10 @@ Each route, its parameters, then what it answers:
   `round` (`supply_wells`, `produced_water`, `reclaimed_water` with `outfalls[]`, `discharge_applications`,
   `published_charge`, each with its `source` and `is_not`); `is_not`. `fmt=csv` gives the filed mix alone, a row per
   scope, year and category. 422 for another format.
+- `GET /sources` also gives `operators`: `held`, `county`, `since`, `operators`, `with_table`, `jobs_unmatched`, and
+  `rows[]` (the fifteen with the most tabled water) of `operator`, `in_index`, `jobs`, `with_table`, `table_gal`,
+  `produced_pct`, `fresh_pct` (null where no table is filed), `shares`, `active_bores_in_county`; with `basis` and
+  `is_not`. Numbers only.
 - `GET /supply?pid=&planned_mi=&fmt=`: the tracts round the property on the survey drawing as supply leads near
   planned activity (`planned_mi` 2 to 10, default 6): `tracts[]` (`section`, `block`, `abstract`, `acres`,
   `is_property`, `from_property_mi`, `bearing`; `planned` with `permits`, `lateral_ft`, `nearest_mi`, `demand_bbl`,

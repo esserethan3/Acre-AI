@@ -217,6 +217,15 @@ file round Section 70, a median 15,231,000 bbl) set out in the newest full year'
 the tables class as under 1,000 TDS beside it and the 41.0% of 2025's jobs that filed no table said as unknown. An
 illustration in that mix, labelled so: never a forecast, a purchase or a demand for fresh water.
 
+**Operator numbers.** The numbers on the county's bores (the operator store's map of each bore to the number it is
+on now, or was on last) with FracFocus jobs since the county's first filed table, each with its jobs, how many filed
+a table, the tabled water, the produced-water and under-1,000 TDS shares, and its active bores in the county; the
+fifteen with the most tabled water are shown, each linked to its profile. In Martin County 22 numbers have such jobs
+and 15 filed a table: some put most of their tabled water down as groundwater under 1,000 TDS, others all as
+produced water. Every job since 2017 goes to one number or is counted as not placed (58). A number may not have
+completed a bore it operates now, and a share is what its jobs' tables filed: not what it will use or buy, and not a
+contract or a customer. Numbers only.
+
 **Round the property, each kind apart, by number only.** TWDB drillers' reports filed for rig supply and fracking
 supply within 5 mi (376 round Section 70); disposal wells reporting daily injection through TexNet within 5 mi (14,
 with 43,790,625 bbl reported from August 2025 to July 2026); TCEQ-mapped permitted wastewater outfalls within 25 mi

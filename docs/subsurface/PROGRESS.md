@@ -333,6 +333,12 @@
 - The build report refreshed a twelfth time: the property report's supply leads and water sources, and each
   operator number's water sources as filed; the counts brought to 1ba3156b (suite 408, browser check 116).
 
+- The operator numbers on the county's bores by what their jobs filed (brief sections 18, 20 and 24): in the Water
+  tab's sources section, the numbers with FracFocus jobs since the county's first filed table, each with its jobs,
+  the tables filed, the tabled water, the produced-water and under-1,000 TDS shares and its active bores in the
+  county, linked to its profile (Martin County: 22 numbers, 15 with a table). A number may not have completed a bore
+  it operates now; a share is not what it will buy. Suite 409 of 409; browser check 117 of 117.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

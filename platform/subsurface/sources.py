@@ -18,6 +18,8 @@ that filed no table. Not a forecast of what an operator will use or buy, and not
 ROUND THE SCENE, each kind apart and by number only (never a holder's, permittee's or applicant's name), from the
 stores the parcel site lines read (platform/etl):
 
+    operator numbers   the numbers on the county's bores (the operator store's map of each bore to the number it is
+                       on now, or was last), by what their bores' FracFocus tables file: numbers only, never a name
     supply wells       TWDB drillers' reports filed for rig supply and fracking supply within 5 mi (oilfieldsupply)
     produced water     disposal wells within 5 mi reporting daily injection to the Commission through TexNet: what
                        was disposed of nearby, never water on offer (texnetinjection)
@@ -46,6 +48,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 ETL = os.path.join(os.path.dirname(HERE), "etl")
 FF_PATH = os.path.join(ROOT, "data", "water", "fracfocus_tx.json.gz")
 NEAR_MI = 6.0
+TOP_OPERATORS = 15
 OUTFALL_MI = 25.0
 MI_FT = 5280.0
 M_PER_MI = 1609.344
@@ -67,7 +70,7 @@ _LOCK = threading.Lock()
 
 def _ff() -> dict:
     """The FracFocus store's jobs that report base water, cut to what this module reads: (county, year, lat, lon,
-    gallons, sources or None)."""
+    gallons, sources or None, API number of ten digits)."""
     global _FF
     with _FF_LOCK:
         if _FF is None:
@@ -81,7 +84,7 @@ def _ff() -> dict:
                 if not gal or gal <= 0 or len(end) < 4 or not end[:4].isdigit():
                     continue
                 jobs.append((j[ix["county"]], int(end[:4]), j[ix["lat"]], j[ix["lon"]], float(gal),
-                             j[ix["sources"]] or None))
+                             j[ix["sources"]] or None, str(j[ix["api10"]] or "")))
             m = d["meta"]
             _FF = {"jobs": jobs, "meta": {"as_of": m.get("as_of"), "retrieved": m.get("retrieved"),
                                           "credit": m.get("credit"), "sources_rule": m.get("sources_rule")}}
@@ -188,6 +191,54 @@ def planned_split(sc: dict, f: dict) -> dict:
     return out
 
 
+def county_operators(sc: dict, f: dict, top: int = TOP_OPERATORS) -> dict:
+    """The operator numbers on the county's bores with FracFocus jobs since the county's first filed table, by what
+    those jobs' tables file. A job goes with the number its bore is on now, or was on last; a number may not have
+    completed a bore it operates now. Numbers only."""
+    from . import operators as OP
+
+    p = sc.get("property") or {}
+    fips, county = str(p.get("fips") or ""), p.get("county")
+    first = f.get("first_table_year")
+    if not (len(fips) == 5 and fips.startswith("48") and county and first):
+        return {"held": False, "why": "no county with a filed table is on file for this place"}
+    cc = fips[2:]
+    bm = OP.bores(cc)
+    now, last = bm.get("now") or {}, bm.get("last") or {}
+    if not (now or last):
+        return {"held": False, "why": "the operator store holds no bores for the county"}
+    by: dict[str, list] = {}
+    unmatched = 0
+    for j in _ff()["jobs"]:
+        if j[0] != county or j[1] < first or len(j[6]) != 10:
+            continue
+        no = now.get(j[6][2:]) or last.get(j[6][2:])
+        if not no:
+            unmatched += 1
+            continue
+        by.setdefault(no, []).append(j)
+    rows = []
+    for no, js in by.items():
+        m = mix(js)
+        share = {s["category"]: s["pct"] for s in m["shares"]}
+        try:
+            act, known = ((OP.profile(no).get("counties") or {}).get(cc) or {}).get("bores_active"), True
+        except LookupError:
+            act, known = None, False
+        rows.append({"operator": no, "in_index": known, "jobs": m["jobs"], "with_table": m["with_table"],
+                     "table_gal": m["table_gal"],
+                     "produced_pct": share.get("Produced Water", 0.0) if m["with_table"] else None,
+                     "fresh_pct": fresh_pct(m), "shares": m["shares"], "active_bores_in_county": act})
+    rows.sort(key=lambda r: (-r["table_gal"], -r["jobs"], r["operator"]))
+    return {"held": True, "county": county, "since": first, "operators": len(rows),
+            "with_table": sum(1 for r in rows if r["with_table"]), "jobs_unmatched": unmatched,
+            "rows": rows[:top],
+            "basis": "The jobs on the bores each number is on now, or was on last, in the operator store; each "
+                     "table weighed by its job's water",
+            "is_not": "A number may not have completed a bore it operates now, and a share is what its jobs' "
+                      "tables filed: not what it will use or buy, and not a contract or a customer. Numbers only"}
+
+
 def _etl():
     if ETL not in sys.path:
         sys.path.append(ETL)
@@ -289,7 +340,8 @@ def for_scene(sc: dict) -> dict:
         if key in _CACHE:
             return _CACHE[key]
     f = filed(sc)
-    d = {"filed": f, "planned": planned_split(sc, f), "round": round_scene(sc), "is_not": IS_NOT}
+    d = {"filed": f, "planned": planned_split(sc, f), "operators": county_operators(sc, f),
+         "round": round_scene(sc), "is_not": IS_NOT}
     with _LOCK:
         _CACHE[key] = d
     return d

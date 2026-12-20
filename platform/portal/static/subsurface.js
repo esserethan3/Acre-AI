@@ -622,6 +622,16 @@ function srcWaterHtml() {
       table(p.rows, [['Category, as filed', r => esc(r.category)], ['Share', r => fmt(r.pct, 1) + '%'], ['Low, bbl', r => r.low], ['Median, bbl', r => r.median], ['High, bbl', r => r.high]]) +
       `<p>Under 1,000 mg/L TDS as the tables class it: ${fmt(p.fresh_pct, 1)}%, ${fmt(p.fresh_bbl.median)} bbl at the median (${fmt(p.fresh_bbl.low)} to ${fmt(p.fresh_bbl.high)}). Of ${p.year}'s ${fmt(p.year_jobs)} jobs with base water in the county, ${fmt(p.year_with_table)} filed a table; the other ${fmt(p.unknown_jobs_pct, 1)}% are unknown, and the split stands for jobs like those that file one. ${esc(p.said_as || '')}.</p>`;
   } else h += `<p class="muted">No estimate: ${esc(p.why || 'nothing to set out')}.</p>`;
+  const op = d.operators || {};
+  if (op.held && (op.rows || []).length) {
+    const p5 = r => r.in_index ? `<a href="#" data-pop="${esc(r.operator)}"><code>${esc(r.operator)}</code></a>` : `<code>${esc(r.operator)}</code>`;
+    const pc = v => v === null || v === undefined ? 'no table' : fmt(v, 1) + '%';
+    h += `<h3>Operator numbers on ${esc(op.county)} County's bores, by what their jobs filed (${op.since} on)</h3>` +
+      `<p>${fmt(op.operators)} numbers have FracFocus jobs with base water on the county's bores; ${fmt(op.with_table)} filed at least one table. The ${fmt(op.rows.length)} with the most tabled water:</p>` +
+      table(op.rows, [['Operator (P-5)', p5], ['Jobs with base water', r => r.jobs], ['Filing a table', r => r.with_table], ['Tabled water, bbl', r => Math.round(r.table_gal / 42)],
+        ['Produced Water', r => pc(r.produced_pct)], ['Under 1,000 TDS', r => pc(r.fresh_pct)], ['Active bores in the county', r => r.active_bores_in_county]]) +
+      `<p class="muted">${esc(op.basis)}; ${fmt(op.jobs_unmatched)} jobs are on bores the operator store does not place. ${esc(op.is_not)}.</p>`;
+  }
   h += '<h3>Water sources round the property, each kind apart</h3>';
   const sw = rd.supply_wells;
   h += sw ? `<p><b>Wells drilled for oilfield water.</b> ${fmt(sw.reports)} TWDB drillers' reports filed for oilfield water within ${fmt(sw.within_mi)} mi (rig supply ${fmt(sw.rig_supply)}, fracking supply ${fmt(sw.fracking_supply)}; ${fmt(sw.within_1mi)} within 1 mi, ${fmt(sw.within_2mi)} within 2 mi; the nearest ${fmt(sw.nearest_mi, 2)} mi away), completed ${sw.first_year}–${sw.last_year}; median borehole ${fmt(sw.median_depth_ft)} ft; ${fmt(sw.plugged)} carry a plugging report; a depth to water recorded while drilling on ${fmt(sw.levels)} (median ${fmt(sw.median_level_ft)} ft); ${fmt(sw.tests)} test yields, median ${fmt(sw.median_gpm)} gpm. <span class="muted">${esc(sw.is_not)}. ${esc(sw.source)}.</span></p>` : '<p class="muted">No drillers\' report for oilfield water is held within 5 mi.</p>';
@@ -1879,7 +1889,11 @@ async function showView(v) {
     if (state.pipe === undefined) loadPipelines().then(fillPipe); else fillPipe();
     const fillSup = () => { const sw = $('#supWater'); if (sw) sw.innerHTML = supWaterHtml(); };
     if (state.sup === undefined) loadSupply().then(fillSup); else fillSup();
-    const fillSrc = () => { const sw = $('#srcWater'); if (sw) sw.innerHTML = srcWaterHtml(); };
+    const fillSrc = () => {
+      const sw = $('#srcWater'); if (!sw) return;
+      sw.innerHTML = srcWaterHtml();
+      $$('[data-pop]', sw).forEach(a => a.onclick = async e => { e.preventDefault(); const no = a.dataset.pop; await showView('production'); await openOperator(no); const op = $('#opProfile'); if (op) op.scrollIntoView(); });
+    };
     if (state.src === undefined) loadSources().then(fillSrc); else fillSrc();
   } else if (v === 'surveys') {
     el.innerHTML = `<h2>Directional surveys</h2><p class="muted">The Commission's completion packets, where surveys are filed, bar automated retrieval: nothing here fetches one. A survey a person holds (from the operator, a licensed vendor, or a packet opened by hand) is read from its text, validated, computed by minimum curvature and held against the well's records. It waits here until an administrator other than the uploader accepts it; only then is the well drawn as surveyed (class A), in this workspace alone. No scanned page is read: key or paste the stations.</p>

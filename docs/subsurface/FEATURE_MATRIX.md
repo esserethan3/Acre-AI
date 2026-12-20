@@ -78,6 +78,7 @@ it in a running portal with real records.
 | Water | supply leads near planned activity: tracts round the property by number, with evidence | Verified end to end |
 | Water | where completion water came from: FracFocus 4.0 source tables filed, by year | Verified end to end |
 | Water | the planned demand in the newest full year's filed source mix, as an estimate | Verified end to end |
+| Water | operator numbers on the county's bores by what their jobs filed, linked to profiles | Verified end to end |
 | Water | sources round the property: supply wells, TexNet disposal, outfalls, applications | Verified end to end |
 | Infrastructure | water transfer lines, pits and transfer routes | Blocked by missing data (not on the layer) |
 | Water | casing strings, latest H-15 and W-3 as filed, in the inspector and the well report | Verified end to end |

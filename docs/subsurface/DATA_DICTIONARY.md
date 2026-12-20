@@ -201,3 +201,6 @@ Local frame: x feet east, y feet north of `frame.lat0, frame.lon0`; z feet above
 | `round.reclaimed_water.outfalls[]` | permit, outfall and NPDES numbers, distance, and the reported mean discharge |
 | `round.discharge_applications` | pending applications to discharge treated produced water: numbers and dates |
 | `round.published_charge` | University Lands' nearest section by number and its published charges for its land |
+| `operators.rows[].operator` | a number on the county's bores (P-5), never a name |
+| `operators.rows[].produced_pct`, `fresh_pct` | its jobs' tabled water as filed; null where none filed a table |
+| `operators.jobs_unmatched` | jobs on bores the operator store does not place with any number |

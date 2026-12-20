@@ -508,6 +508,9 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
   });
   check(/Where the completion water comes from/.test(srcT.text) && /Filed: the share of the tabled water/.test(srcT.text) && /Produced Water/.test(srcT.text) && /Estimated: the planned demand/.test(srcT.text) && /never taken as fresh water/.test(srcT.text) && /Wells drilled for oilfield water/.test(srcT.text) && /Produced water disposed of nearby/.test(srcT.text) && /Treated wastewater discharged/.test(srcT.text) && /not a supply|none is a supply/.test(srcT.text) && srcT.tables >= 3 && srcT.head === 'scope,year,jobs_with_water,with_table,base_water_gal,table_gal,category,pct,gal' && srcT.csvRows >= srcT.years && srcT.years >= 5,
     `the Water tab: where the completion water comes from, the filed mix over ${srcT.years} years of the county and near the property, the planned demand set out in it as an estimate, and the sources round the property kept apart`);
+  const srcOp = await page.evaluate(() => { const el = document.querySelector('#srcWater'); return { text: el ? el.textContent : '', links: el ? el.querySelectorAll('[data-pop]').length : 0 }; });
+  check(/Operator numbers on .* bores, by what their jobs filed/.test(srcOp.text) && /a number may not have completed a bore it operates now/i.test(srcOp.text) && srcOp.links >= 5,
+    `the Water tab: the operator numbers on the county's bores by what their jobs filed, ${srcOp.links} linked to their profiles, numbers only`);
   await page.click('#pipeWater [data-pop]');
   await page.waitForFunction(() => document.querySelector('#opCard'), null, { timeout: 60000 }).catch(() => null);
   const pipeOp = await page.evaluate(() => { const c = document.querySelector('#opCard'); return c ? c.dataset.no : ''; });

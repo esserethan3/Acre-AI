@@ -2536,6 +2536,29 @@ def _sources() -> None:
           and cv.text.startswith(",".join(SRC.CSV_COLS))
           and cl.get(f"/api/v1/subsurface/sources?pid={pid}&fmt=xml").status_code == 422,
           "the route gives the same, the filed mix as CSV; another format refused")
+    # The operator numbers on the county's bores, by what their jobs filed: every job in the county since the first
+    # table goes to one number or is counted as not placed.
+    allo = SRC.county_operators(sc, f, top=10_000)
+    import gzip as _gz
+    with _gz.open(SRC.FF_PATH, "rt", encoding="utf-8") as fh:
+        ffd = json.load(fh)
+    ix = {k: i for i, k in enumerate(ffd["meta"]["fields"])}
+
+    def _yr(j):
+        e = str(j[ix["job_end"]] or j[ix["job_start"]] or "")
+        return int(e[:4]) if e[:4].isdigit() else 0
+
+    n_cty = sum(1 for j in ffd["jobs"] if j[ix["county"]] == f["county"] and (j[ix["water_gal"]] or 0) > 0
+                and _yr(j) >= f["first_table_year"])
+    ro = allo["rows"]
+    check(allo["held"] and sum(r["jobs"] for r in ro) + allo["jobs_unmatched"] == n_cty
+          and [r["table_gal"] for r in ro] == sorted((r["table_gal"] for r in ro), reverse=True)
+          and all(r["with_table"] <= r["jobs"] and (r["produced_pct"] is None) == (r["with_table"] == 0)
+                  and len(r["operator"]) == 6 and r["operator"].isdigit() for r in ro)
+          and len(d["operators"]["rows"]) <= SRC.TOP_OPERATORS and "Numbers only" in allo["is_not"],
+          f"operator numbers on the county's bores: {allo['operators']} with jobs since {f['first_table_year']}, "
+          f"{allo['with_table']} with a table, every job placed or counted as not placed, a share only where a "
+          "table is filed")
     # A place in a county that files no table: nothing is said that is not held.
     ed = SRC.for_scene({"property": {"pid": "test:travis", "county": "Travis"}, "built": "t",
                         "frame": {"lat0": 30.2672, "lon0": -97.7431}})

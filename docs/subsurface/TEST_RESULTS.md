@@ -4,6 +4,9 @@ Recorded 2026-12-20 (UTC) on branch `feature/renovo-subsurface`. Every figure he
 
 ## The suite (`platform/subsurface/test_subsurface.py`)
 
+409 of 409 checks passed. The one added: the operator numbers on Martin County's bores by what their jobs filed,
+every job since the first table placed with one number or counted as not placed, sorted by tabled water, a share
+only where a table is filed, six-digit numbers only. Before it,
 408 of 408 checks passed. The one added: on the operator builder's hand-worked stores, a made-up FracFocus file
 gives a number's water sources as filed, each table weighed by its job's water, a job with no table counted and said
 unknown, a short table's rest not stated, and nothing for a number with no job on file. Before it,
@@ -192,6 +195,8 @@ suite's optional values were made explicit. The subsurface package is not among 
 
 ## The browser (`platform/subsurface/browser_check.js`)
 
+117 of 117 checks passed with the operator numbers on the county's bores in the Water tab, each linked to its
+profile. Before it,
 116 of 116 checks passed with the operator card's water sources as filed. Before it,
 115 of 115 checks passed with where the completion water comes from (the Water tab's section: the filed mix by year
 and near the property, the planned demand set out in it as an estimate, the sources round the property kept apart,

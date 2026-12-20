@@ -6628,9 +6628,20 @@ record cites by hash is on `main`.
   this machine. Its runner-parity stage found the change reaches the earthquake source and ran it on the runner's
   terms, which passed in 147 seconds. Its smoke job, tests run 3822 (id 50581155132), passed every step from 04:31
   to 04:37 UTC, in 6.1 minutes, on its first attempt: its checkout took 50 seconds. #349 merged with a merge
-  commit, `e252bf41`, at 04:37 UTC. The push that merged it started the full job on main, run 3823 (id
-  50581736434), which had not ended when this was written: its figures are owed to the next record. The merge
-  commit went to the working branch with the commit after it, under that commit's `checks.sh`.
+  commit, `e252bf41`, at 04:37 UTC. The push that merged it ran the full job, run 3823 (id 50581736434), from 04:38
+  to 04:52 UTC: every suite and the type check passed, in 14.8 minutes, against run 3821's 15.3. The ETL suite took
+  7.2 minutes against 7.4, the app smoke 17 seconds against 14, the presentation suite 43 against 44, the portal
+  suite 97 against 101, the tenancy suite 33 against 35 and the type check 69 against 72; the checkout took 48
+  seconds against 57. The job ended 15.2 minutes inside its 30-minute limit. The merge commit went to the working
+  branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-20, #350:* the guides and platform docs name Ethan rather than a gendered pronoun, `13a099e8`.
+  `checks.sh` passed in full in 19.1 minutes (04:38 to 04:57 UTC), its ETL suite at 9,625 checks on this machine.
+  Its runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing.
+  Its smoke job, tests run 3824 (id 50583421053), passed every step from 04:58 to 05:03 UTC, in 5.5 minutes, on its
+  first attempt: its checkout took 53 seconds. #350 merged with a merge commit, `1c90f0aa`, at 05:03 UTC. The push
+  that merged it started the full job on main, run 3825 (id 50583949829), which had not ended when this was
+  written: its figures are owed to the next record. The merge commit went to the working branch with the commit
+  after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -22162,3 +22173,25 @@ placeholder where the requester's address stood, and the suite reads it as writt
 
 **What the suite holds.** A block of one check (this section's title, at the end of `test_etl.py`): the seven docs
 hold no masculine pronoun, and no line of the coverage doc that names Ethan does.
+
+## The water read says the parcel's other district's rule in one line (2026-12-20)
+
+**What was wrong.** Where a parcel lies in two districts that may each reach a well, the Edwards Aquifer Authority
+and Medina County GCD over the Edwards and the Trinity, the water read follows the first whose rules are held here
+(#346, "Each of two overlapping districts gets its own part of the groundwater line") and said nothing of the
+other's rule: of a Medina County parcel over both aquifers it gave the Authority's rules and not Medina County GCD's
+figures for a well in the Trinity or the Carrizo-Wilcox. And the read's figures by aquifer said a catch-all key after
+"the": "for a well in the any aquifer other than Carrizo-Wilcox, Trinity or Leona Gravel", of Medina County GCD's,
+and the like of Central Texas GCD's and Post Oak Savannah GCD's.
+
+**The change.** The read says the other district's production rule in one line beside its own, unscored: "Medina
+County Groundwater Conservation District, the parcel's other district, caps production by aquifer, in acre-ft per
+contiguous acre a year: 2 for a well in the Carrizo-Wilcox, 1 for a well in the Trinity, 0.5 for a well in any
+aquifer other than Carrizo-Wilcox, Trinity or Leona Gravel", with the entry's source and status. A district whose
+rules set one figure, a rule in brief, or no per-acre cap is said so; one whose entry says none of these is left out.
+Where the read passes over the Authority because no Edwards is mapped (#347), the Authority's rules are not said
+beside. A catch-all key reads "a well in any aquifer other than ...".
+
+**What the suite holds.** A block of three checks (this section's title, at the end of `test_etl.py`): the other
+district's line with the Edwards mapped and none without; the catch-all keys in the main read and the line; and a
+district whose rules set no per-acre cap.

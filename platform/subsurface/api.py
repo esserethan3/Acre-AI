@@ -15,7 +15,7 @@ scene. Nothing here writes to the portal's database.
     GET  /screen?pid=&...                          the scene's wells through structured filters (screen.py)
     POST /screen/parse   {"q": "..."}              a sentence read into those filters, deterministically, never answered
     GET  /report?pid=&fmt=html|md|json|pdf         the property's subsurface report (report.py)
-    GET  /export?pid=&fmt=csv|geojson|kml|points|months|xlsx   wells, paths, model points, months, a workbook
+    GET  /export?pid=&fmt=csv|geojson|kml|points|months|xlsx|glb   wells, paths, points, months, workbook, model
     GET  /production?pid=&api=&bootstrap=          a well's months, figures, decline curves (production.py)
     GET  /production/area?pid=                     every well's months, compactly, for colouring by a month
     GET  /production/compare?pid=&by=              the wells in groups: landing, vintage, lateral, operator
@@ -52,7 +52,7 @@ from fastapi.responses import HTMLResponse, PlainTextResponse, Response
 
 from . import flags as FL, measure as M, report as REP, scene as SC, screen as SCR, store, water as W, wellid
 from . import alerts as AL, articles as AR, economics as EC, formations as F, geodesy, production as PR
-from . import county as CO, surveys as SV
+from . import county as CO, gltf as GL, surveys as SV
 
 router = APIRouter(prefix="/api/v1/subsurface", tags=["subsurface"])
 _h: dict = {}
@@ -352,8 +352,10 @@ def export(request: Request, pid: str, fmt: str = "csv", radius_mi: float | None
     elif fmt == "xlsx":
         body = REP.workbook(sc)
         mt, ext = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "xlsx"
+    elif fmt == "glb":
+        body, mt, ext = GL.scene_glb(sc), "model/gltf-binary", "glb"
     else:
-        raise HTTPException(422, "fmt is csv, geojson, kml, points, months or xlsx")
+        raise HTTPException(422, "fmt is csv, geojson, kml, points, months, xlsx or glb")
     return Response(
         body, media_type=mt, headers={"Content-Disposition": f'attachment; filename="subsurface_{name}.{ext}"'}
     )

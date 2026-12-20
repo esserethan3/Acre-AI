@@ -988,6 +988,7 @@ async function showView(v) {
       <li><a href="${API}/export?${q}&fmt=points">Each path's model points (CSV: construction points, not survey stations)</a></li>
       <li><a href="${API}/export?${q}&fmt=months">Production months on each well's basis (CSV; a shared lease once)</a></li>
       <li><a href="${API}/export?${q}&fmt=xlsx">Workbook: wells, months, fits, operators, groups, formations (Excel)</a></li>
+      <li><a href="${API}/export?${q}&fmt=glb">The scene as a 3D model (binary glTF: metres, Y up; wells named by API number)</a></li>
       <li><a href="${API}/report?${q}&fmt=pdf" target="_blank">The report as a PDF (printed by the portal's browser)</a></li></ul>
       <p class="muted">A PNG of the current view: the PNG button on the viewer.</p>`;
   }

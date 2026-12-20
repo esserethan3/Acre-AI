@@ -1188,6 +1188,61 @@ def _county() -> None:
 _county()
 
 
+def _api_extra(cl, pid: str, sc: dict) -> None:
+    """The routes added since the first commit: the glTF export, the county, the formation maps, the economics."""
+    r = cl.get("/api/v1/subsurface/export", params={"pid": pid, "fmt": "glb"})
+    from subsurface import gltf as GL
+
+    gdoc, gbin = GL.read_glb(r.content)
+    wn = [n["name"] for n in gdoc["nodes"] if n.get("extras", {}).get("class")]
+    check(r.status_code == 200 and r.headers["content-type"].startswith("model/gltf-binary")
+          and len(wn) == len(sc["wells"]) and all(wellid.api10(n) for n in wn)
+          and all(v["byteOffset"] + v["byteLength"] <= len(gbin) for v in gdoc["bufferViews"])
+          and "metres" in gdoc["asset"]["extras"]["units"],
+          f"the scene as binary glTF: {len(wn)} wells named by API number only, in metres, its chunks in order")
+    r = cl.get("/api/v1/subsurface/county", params={"pid": pid})
+    j = r.json()
+    check(r.status_code == 200 and j["county"] == "Martin" and j["bores"] > 10000
+          and j["frame"]["lat0"] == sc["frame"]["lat0"], "the county overview in the scene's own frame")
+    r = cl.get("/api/v1/subsurface/formations/map", params={"pid": pid, "kind": "isopach", "unit": "Dean"})
+    j = r.json()
+    check(r.status_code == 200 and j["lower"] and j["contours"]["lines"] and j["stats"]["crossed_nodes"] is not None
+          and all(p["unit"] in ("Dean", j["lower"]) for p in j["picks"]),
+          "an isopach map from the Dean top to the next mapped top, with contours and both units' picks")
+    r = cl.get("/api/v1/subsurface/formations/map", params={"pid": pid, "kind": "isopach", "unit": "Wolfcamp",
+                                                            "lower": "Dean"})
+    check(r.status_code == 422, "an isopach to a shallower unit is refused")
+    r = cl.get("/api/v1/subsurface/formations/map", params={"pid": pid, "kind": "coverage", "unit": "Wolfcamp"})
+    check(r.status_code == 200 and r.json()["stats"]["distance_ft"]["max"] > 0, "a coverage map")
+    _eapi = next(w["api"] for w in sc["wells"]
+                 if ((w.get("production") or {}).get("monthly") or {}).get("basis") == "well"
+                 and (((w.get("production") or {}).get("monthly") or {}).get("decline") or {}).get("quality")
+                 in ("good", "fair")
+                 and (((w.get("production") or {}).get("monthly") or {}).get("decline") or {}).get("months_forecast"))
+    r = cl.post("/api/v1/subsurface/economics/well", json={"pid": pid, "api": _eapi,
+                                                           "inputs": {"oil_price_usd_bbl": 65}})
+    j = r.json()
+    check(r.status_code == 200 and j["scenarios"]["base"]["months"] > 0
+          and {x["input"]: x["source"] for x in j["inputs"]}["oil_price_usd_bbl"] == "stated",
+          "a real well's economics on a stated price, the other inputs said as examples")
+    r = cl.post("/api/v1/subsurface/economics/well", json={"pid": pid, "api": _eapi, "interest": "royalty"})
+    check(r.status_code == 422 and "never assumed" in r.json()["detail"],
+          "the route refuses a royalty without a decimal")
+    r = cl.post("/api/v1/subsurface/economics/typecurve",
+                json={"pid": pid, "lateral_ft": 10000, "inputs": {"capex_usd": 7.5e6}})
+    j = r.json()
+    check(r.status_code == 200 and j["scenarios"]["base"]["irr"] is not None and j["volumes"]["bores"] >= 5,
+          "a new well on the area's type curve, with a stated development cost")
+    r = cl.post("/api/v1/subsurface/economics/water",
+                json={"pid": pid, "demand": {"from": "permits"}, "inputs": {"supply_bpd": 5000}})
+    j = r.json()
+    check(r.status_code == 200 and set(j["cases"]) == {"low", "base", "high"}
+          and j["cases"]["low"]["demand_bbl"] <= j["cases"]["high"]["demand_bbl"],
+          "a water scenario on the permits' demand: three cases")
+    r = cl.post("/api/v1/subsurface/economics/water", json={"pid": pid, "demand": {"from": "wishes"}})
+    check(r.status_code == 422, "an unknown demand source is refused")
+
+
 # ------------------------------------------------------------------------------------------------------- API --
 print("the API")
 from subsurface import flags as FL  # noqa: E402
@@ -1234,53 +1289,13 @@ try:
     check(r.status_code == 501, "a PDF without a headless browser on the host is refused, with the way round it")
     r = cl.get("/api/v1/subsurface/export", params={"pid": pid, "fmt": "xlsx"})
     check(r.status_code == 200 and r.content[:2] == b"PK", "the workbook export")
+    _api_extra(cl, pid, sc)
     r = cl.get("/api/v1/subsurface/operators", params={"pid": pid})
     check(r.status_code == 200 and r.json()["operators"], "the operators by number")
     r = cl.get("/api/v1/subsurface/production/area", params={"pid": pid})
     check(r.status_code == 200 and r.json()["wells"], "every well's months, compactly")
-    r = cl.get("/api/v1/subsurface/county", params={"pid": pid})
-    j = r.json()
-    check(r.status_code == 200 and j["county"] == "Martin" and j["bores"] > 10000
-          and j["frame"]["lat0"] == sc["frame"]["lat0"], "the county overview in the scene's own frame")
     r = cl.post("/api/v1/subsurface/screen/parse", json={"q": "plugged vertical wells"})
     check(r.json()["filters"] == {"horizontal": False, "status": "plugged"}, "the parse route returns filters only")
-    r = cl.get("/api/v1/subsurface/formations/map", params={"pid": pid, "kind": "isopach", "unit": "Dean"})
-    j = r.json()
-    check(r.status_code == 200 and j["lower"] and j["contours"]["lines"] and j["stats"]["crossed_nodes"] is not None
-          and all(p["unit"] in ("Dean", j["lower"]) for p in j["picks"]),
-          "an isopach map from the Dean top to the next mapped top, with contours and both units' picks")
-    r = cl.get("/api/v1/subsurface/formations/map", params={"pid": pid, "kind": "isopach", "unit": "Wolfcamp",
-                                                            "lower": "Dean"})
-    check(r.status_code == 422, "an isopach to a shallower unit is refused")
-    r = cl.get("/api/v1/subsurface/formations/map", params={"pid": pid, "kind": "coverage", "unit": "Wolfcamp"})
-    check(r.status_code == 200 and r.json()["stats"]["distance_ft"]["max"] > 0, "a coverage map")
-    _eapi = next(w["api"] for w in sc["wells"]
-                 if ((w.get("production") or {}).get("monthly") or {}).get("basis") == "well"
-                 and (((w.get("production") or {}).get("monthly") or {}).get("decline") or {}).get("quality")
-                 in ("good", "fair")
-                 and (((w.get("production") or {}).get("monthly") or {}).get("decline") or {}).get("months_forecast"))
-    r = cl.post("/api/v1/subsurface/economics/well", json={"pid": pid, "api": _eapi,
-                                                           "inputs": {"oil_price_usd_bbl": 65}})
-    j = r.json()
-    check(r.status_code == 200 and j["scenarios"]["base"]["months"] > 0
-          and {x["input"]: x["source"] for x in j["inputs"]}["oil_price_usd_bbl"] == "stated",
-          "a real well's economics on a stated price, the other inputs said as examples")
-    r = cl.post("/api/v1/subsurface/economics/well", json={"pid": pid, "api": _eapi, "interest": "royalty"})
-    check(r.status_code == 422 and "never assumed" in r.json()["detail"],
-          "the route refuses a royalty without a decimal")
-    r = cl.post("/api/v1/subsurface/economics/typecurve",
-                json={"pid": pid, "lateral_ft": 10000, "inputs": {"capex_usd": 7.5e6}})
-    j = r.json()
-    check(r.status_code == 200 and j["scenarios"]["base"]["irr"] is not None and j["volumes"]["bores"] >= 5,
-          "a new well on the area's type curve, with a stated development cost")
-    r = cl.post("/api/v1/subsurface/economics/water",
-                json={"pid": pid, "demand": {"from": "permits"}, "inputs": {"supply_bpd": 5000}})
-    j = r.json()
-    check(r.status_code == 200 and set(j["cases"]) == {"low", "base", "high"}
-          and j["cases"]["low"]["demand_bbl"] <= j["cases"]["high"]["demand_bbl"],
-          "a water scenario on the permits' demand: three cases")
-    r = cl.post("/api/v1/subsurface/economics/water", json={"pid": pid, "demand": {"from": "wishes"}})
-    check(r.status_code == 422, "an unknown demand source is refused")
     API.bind(current=lambda req: {"workspace": {"plan": "basic"}, "id": 1})
     os.environ["SUBSURFACE_PLANS"] = "pro"
     check(cl.get("/api/v1/subsurface/health").status_code == 403, "a plan without the module is refused")

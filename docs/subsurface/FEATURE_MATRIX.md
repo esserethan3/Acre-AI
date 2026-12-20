@@ -56,7 +56,8 @@ it in a running portal with real records.
 | Reports | HTML, Markdown, CSV, GeoJSON, KML, model points | Verified end to end |
 | Reports | production in the report: operators by P-5, groups, fits with their grade | Tested |
 | Reports | PDF (printed by the portal's browser), Excel workbook, production months CSV | Verified end to end |
-| Reports | glTF, LAS | Not started |
+| Reports | glTF (binary): wells by API number, perforations, surfaces, outline | Verified end to end |
+| Reports | LAS | Blocked by missing data (no log curves are held) |
 | Product | flag, brand, plan limits, property page action | Tested |
 | Scale | county scale: every bore as overview sticks, two levels of detail | Verified end to end (software) |
 | Scale | basin scale (many counties, tiled by view); a GPU measurement | Not started |

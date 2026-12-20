@@ -75,6 +75,11 @@
   the scene's own frame (22,164 segments; 214 depths set aside as filing errors, counted with why), two levels of
   detail by camera distance; 12.7 frames a second zoomed out and 8.5 zoomed in on software rendering.
 
+- The scene as a 3D model: `gltf.py` writes binary glTF 2.0 by hand (no library is installed): a node a well named by
+  its API number, perforations, formation surfaces and the outline, in metres with Y up, the frame and the classes
+  in the extras. Section 70: 823 KB, 121 nodes; the Khronos glTF validator (2.0.0-dev.3.10, in a scratch folder)
+  reports no error, warning, info or hint. LAS stays blocked: no log curve is held.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

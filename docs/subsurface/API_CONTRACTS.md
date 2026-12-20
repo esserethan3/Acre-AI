@@ -27,9 +27,11 @@ Each route, its parameters, then what it answers:
   into filters, never answered.
 - `GET /report?pid=&fmt=html|md|json|pdf`: the report; the PDF is printed by the portal's headless browser, and a
   host without one answers 501 with the way round it (print the HTML).
-- `GET /export?pid=&fmt=csv|geojson|kml|points|months|xlsx`: the wells table; paths and polygons in 3D; model points
-  (never survey stations); every well's months on its basis (a shared lease once); a workbook (About, Wells,
-  Production months, Fits, Operators, Groups, Formations; no name, no formula).
+- `GET /export?pid=&fmt=csv|geojson|kml|points|months|xlsx|glb`: the wells table; paths and polygons in 3D; model
+  points (never survey stations); every well's months on its basis (a shared lease once); a workbook (About, Wells,
+  Production months, Fits, Operators, Groups, Formations; no name, no formula); the scene as binary glTF (one
+  node a well named by its API number, perforations, formation surfaces, the outline; metres, Y up, the frame and
+  the classes in the asset's extras).
 - `GET /production?pid=&api=&bootstrap=`: one well's months (`series`: basis, leases with their bore counts and P-5
   numbers, `also_on`, `own_months_start_late`, `before_the_dump`, the months), `metrics`, `fit` (the four curves
   with their quality and forecasts), `curves` (each fitted curve month by month), `allocated` (for a horizontal on a

@@ -61,7 +61,7 @@ standing instructions from Ethan recorded in the project's working sessions.
 ## 4. Money, outreach and approvals
 
 - **Everything outside the repository is a draft until Ethan says to send it.** No emails, letters, portal or form
-  submissions, purchases, fee acceptances, orders or licences without his explicit go-ahead.
+  submissions, purchases, fee acceptances, orders or licences without Ethan's explicit go-ahead.
 - **County clerk campaign** (`records_requests/deeds/EMAIL_RULES.md`): quoting phase; counties that have quoted get no
   more emails; never repeat a question a clerk answered or resend to anyone who replied; a follow-up to an
   acknowledgement is a short check-in; use the contact the county gave; record every draft, send and reply in

@@ -36,7 +36,7 @@ controls.enableDamping = true; controls.dampingFactor = 0.12; controls.screenSpa
 scene3.add(new THREE.AmbientLight(0xffffff, 0.55));
 const sun = new THREE.DirectionalLight(0xffffff, 1.1); sun.position.set(6000, 12000, 4000); scene3.add(sun);
 const groups = {};
-for (const k of ['boundary', 'curtain', 'wellsA', 'wellsB', 'wellsC', 'wellsD', 'perfs', 'water', 'picks', 'contours', 'grid', 'forms', 'marks', 'measure', 'county', 'basin', 'inventory']) {
+for (const k of ['boundary', 'curtain', 'wellsA', 'wellsB', 'wellsC', 'wellsD', 'perfs', 'water', 'picks', 'contours', 'grid', 'forms', 'marks', 'measure', 'county', 'basin', 'inventory', 'area']) {
   groups[k] = new THREE.Group(); scene3.add(groups[k]);
 }
 // The Layers panel's order is the draw order: the first is drawn last, over the others where they are see-through
@@ -181,6 +181,7 @@ function visibleByFilter(w) {
   if (f.status && !w.status.toLowerCase().includes(f.status)) return false;
   if (f.landing && ((w.landing || {}).unit || '') !== f.landing) return false;
   if (f.operator && ((state.opOf || {})[w.api] || [])[0] !== f.operator) return false;
+  if (f.only && !f.only.has(w.api)) return false;
   if (f.under && !((w.relation || {}).path_under_property_plan_ft > 0)) return false;
   if (f.since && !(((w.dates || {}).completed || '') >= String(f.since))) return false;
   return true;
@@ -526,10 +527,49 @@ let downAt = null;
 renderer.domElement.addEventListener('pointerdown', ev => { downAt = [ev.clientX, ev.clientY]; });
 renderer.domElement.addEventListener('pointerup', ev => {
   if (!downAt || Math.hypot(ev.clientX - downAt[0], ev.clientY - downAt[1]) > 4) return;
+  if (state.drawing) { const p = groundPoint(ev); if (p) { state.area.push([Math.round(p.x), Math.round(p.y)]); drawArea(); } return; }
   const h = pick(ev);
   if (state.measure) { if (h) addMeasure(h); return; }
   if (h && h.object.userData.well !== undefined) select(h.object.userData.well); else if (!h) select(null);
 });
+
+// ---------------------------------------------------------------------------------------- a drawn area ---
+// Clicks on the ground plane, in the scene's frame; the screen keeps the wells whose surface lies in the area or
+// whose path crosses it in plan.
+function groundPoint(ev) {
+  const r = renderer.domElement.getBoundingClientRect();
+  mouse.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(mouse, camera);
+  const hit = ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), new THREE.Vector3());
+  return hit ? unW(hit) : null;
+}
+function areaAcres(pts = state.area || []) {
+  let s = 0;
+  for (let i = 0; i < pts.length; i++) { const [x1, y1] = pts[i], [x2, y2] = pts[(i + 1) % pts.length]; s += x1 * y2 - x2 * y1; }
+  return Math.abs(s) / 2 / 43560;
+}
+function drawArea() {
+  clearGroup(groups.area);
+  const pts = state.area || []; if (!pts.length) return;
+  const P = pts.map(p => W(p[0], p[1], state.ground + 4)), rad = Math.max(40, (state.half || 6000) / 150);
+  for (const v of P) { const m = new THREE.Mesh(new THREE.SphereGeometry(rad, 10, 8), new THREE.MeshBasicMaterial({ color: 0x38c6d9 })); m.position.copy(v); groups.area.add(m); }
+  if (P.length > 1) groups.area.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(P.length > 2 ? [...P, P[0]] : P), new THREE.LineBasicMaterial({ color: 0x38c6d9 })));
+}
+function toggleArea() {
+  const btn = $('#btnArea');
+  if (!state.drawing) {
+    state.drawing = true; state.area = []; drawArea(); btn.setAttribute('aria-pressed', 'true');
+    flash('Click the corners of an area on the ground; press Area again to finish.'); return;
+  }
+  state.drawing = false; btn.setAttribute('aria-pressed', 'false');
+  if ((state.area || []).length < 3) { state.area = []; drawArea(); flash('An area needs three corners: none kept.'); return; }
+  drawArea();
+  flash(`Area drawn: ${state.area.length} corners, ${fmt(areaAcres(), 0)} acres. The Wells tab can screen by it.`);
+}
+function toScreen(x, y) {
+  const v = W(x, y, state.ground).project(camera), r = renderer.domElement.getBoundingClientRect();
+  return { left: r.left + (v.x + 1) / 2 * r.width, top: r.top + (1 - v.y) / 2 * r.height };
+}
 
 // -------------------------------------------------------------------------------------------- measure ---
 function addMeasure(h) {
@@ -985,13 +1025,7 @@ async function showView(v) {
   if (v === 'viewer') { el.hidden = true; return; }
   el.hidden = false;
   if (v === 'wells') {
-    el.innerHTML = '<h2>Wells in the scene</h2><p class="muted">Click a row to select the well in 3D. Production is on its reporting basis.</p>' + table(sc.wells.map((w, i) => ({ w, i })), [
-      ['API', r => `<a href="#" data-sel="${r.i}">${esc(r.w.api)}</a>`], ['Class', r => r.w.class], ['Status', r => esc(r.w.status)],
-      ['Landing', r => esc((r.w.landing || {}).unit || '')], ['Completed', r => esc(r.w.dates.completed || '')],
-      ['Lateral ft', r => r.w.depths.lateral_ft], ['Under property ft', r => r.w.relation.path_under_property_plan_ft],
-      ['Cum oil bbl', r => ((r.w.production || {}).cumulative || {}).oil_bbl], ['Basis', r => esc((r.w.production || {}).basis || '')],
-      ['Water gal', r => ((r.w.completion || {}).frac || {}).base_water_gal]]);
-    $$('[data-sel]', el).forEach(a => a.onclick = e => { e.preventDefault(); showView('viewer'); select(+a.dataset.sel); });
+    await screenView(el);
   } else if (v === 'formations') {
     const fs = (sc.formations || {}).surfaces || {};
     el.innerHTML = '<h2>Formation surfaces</h2><p class="muted">' + esc((sc.formations || {}).method || '') + '. It is not ' + esc((sc.formations || {}).is_not || '') + '.</p>' + table(Object.entries(fs), [
@@ -1498,6 +1532,83 @@ async function inventoryView(el) {
   $('#invForm').onsubmit = e => { e.preventDefault(); run(); };
   await run();
 }
+// ------------------------------------------------------------------------------------------- the screen ---
+const SCR_NUM = ['min_lateral_ft', 'min_tvd_ft', 'max_tvd_ft', 'min_cum_oil_bbl', 'min_water_gal', 'max_from_property_ft'];
+async function screenView(el) {
+  const sc = state.sc, units = [...new Set(sc.wells.map(w => (w.landing || {}).unit).filter(Boolean))].sort();
+  const plays = [...new Set(sc.wells.map(w => w.play).filter(Boolean))].sort(), hasArea = (state.area || []).length >= 3;
+  el.innerHTML = `<h2>Screen the wells</h2>
+    <p class="muted">Every filter is a field the records hold: a well without the figure a filter needs is left out, never counted as nought. Operators are their Commission (P-5) numbers, never names. Click an API number to select the well in 3D.</p>
+    <form id="scrForm" class="row artools scrform">
+      <label>Landing unit <select name="unit"><option value="">any</option>${units.map(u => `<option>${esc(u)}</option>`).join('')}</select></label>
+      <label>Class <select name="class"><option value="">any</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+      <label>Profile <select name="horizontal"><option value="">any</option><option value="true">horizontal</option><option value="false">vertical</option></select></label>
+      <label>Status <select name="status"><option value="">any</option><option value="producing">producing</option><option value="shut in">shut in</option><option value="plugged">plugged</option><option value="permitted">permitted, no completion on file</option><option value="no production">no production on file</option></select></label>
+      <label>Operator (P-5) <input name="operator" list="scrOps" inputmode="numeric" placeholder="six digits"></label><datalist id="scrOps">${(state.opNos || []).map(([n]) => `<option value="${esc(n)}">`).join('')}</datalist>
+      <label>County code <input name="county" inputmode="numeric" placeholder="317"></label>
+      <label>Play <select name="play"><option value="">any</option>${plays.map(p => `<option>${esc(p)}</option>`).join('')}</select></label>
+      <label>API contains <input name="api" inputmode="numeric" placeholder="digits"></label>
+      <label>Permitted since <input name="permitted_since" type="date"></label>
+      <label>Completed since <input name="completed_since" type="date"></label>
+      <label>Least lateral, ft <input name="min_lateral_ft" type="number" min="0" step="100"></label>
+      <label>Depth from, ft <input name="min_tvd_ft" type="number" min="0" step="100"></label>
+      <label>to, ft <input name="max_tvd_ft" type="number" min="0" step="100"></label>
+      <label>Least oil to date, bbl <input name="min_cum_oil_bbl" type="number" min="0" step="1000"></label>
+      <label>Least water, gal <input name="min_water_gal" type="number" min="0" step="100000"></label>
+      <label>Within ft of the property <input name="max_from_property_ft" type="number" min="0" step="100"></label>
+      <label><input name="in_area" type="checkbox" ${hasArea ? '' : 'disabled'}> Only in the drawn area ${hasArea ? `(${fmt(areaAcres(), 0)} acres)` : '(draw one with Area in 3D)'}</label>
+      <label>Sort <select name="sort"><option value="">as listed</option><option value="-cum_oil">oil to date, most first</option><option value="-lateral">lateral, longest first</option><option value="-completed">completed, latest first</option><option value="-water">water, most first</option></select></label>
+      <button type="submit">Screen</button></form>
+    <p class="row"><button type="button" id="scrShow">Show only these in 3D</button><button type="button" id="scrAll">Show every well</button><button type="button" id="scrCsv">CSV</button>
+      <label>Save as <input id="scrName" placeholder="a name"></label><button type="button" id="scrSave">Save this screen</button><span id="scrMsg" class="muted"></span></p>
+    <div id="scrOut" class="muted">Reading…</div>
+    <h3>Saved screens</h3><div id="scrSaved" class="muted">Reading…</div>`;
+  const body = () => {
+    const fd = new FormData($('#scrForm')), f = {};
+    for (const [k, v] of fd.entries()) { if (v === '' || k === 'in_area') continue; f[k] = SCR_NUM.includes(k) ? +v : k === 'horizontal' ? v === 'true' : v; }
+    const b = { pid: PID, radius_mi: RADIUS ? +RADIUS : null, filters: f };
+    if (fd.get('in_area') && (state.area || []).length >= 3) b.polygon = state.area;
+    return b;
+  };
+  const post = (url, b) => fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) });
+  let last = null;
+  const run = async () => {
+    const r = await post(`${API}/screen`, body()); const d = await r.json().catch(() => ({}));
+    if (!r.ok) { $('#scrOut').innerHTML = `<p class="note">${esc(d.detail || r.statusText)}</p>`; last = null; return; }
+    last = d;
+    const idx = new Map(sc.wells.map((w, i) => [w.api, i]));
+    $('#scrOut').innerHTML = `<p><b>${fmt(d.count)}</b> well${d.count === 1 ? '' : 's'}${d.count > d.wells.length ? ` (the first ${fmt(d.wells.length)} listed)` : ''}.</p>` + (d.notes.length ? `<p class="muted small">${d.notes.map(esc).join(' · ')}</p>` : '') +
+      table(d.wells, [['API', r2 => `<a href="#" data-sel="${idx.get(r2.api)}">${esc(r2.api)}</a>`], ['Class', r2 => r2.class], ['Status', r2 => esc(r2.status || '')], ['Landing', r2 => esc(r2.landing || '')],
+        ['Operator (P-5)', r2 => r2.operator_no ? `<code>${esc(r2.operator_no)}</code>` : '—'], ['Permitted', r2 => esc(r2.permit_issued || '')], ['Completed', r2 => esc(r2.completed || '')],
+        ['Lateral, ft', r2 => r2.lateral_ft], ['Under the property, ft', r2 => r2.under_property_ft], ['Depth, ft', r2 => r2.depth_ft], ['Oil to date, bbl', r2 => r2.cum_oil_bbl === null || r2.cum_oil_bbl === undefined ? '—' : `${fmt(r2.cum_oil_bbl)} <span class="muted">${esc(r2.production_basis || '')}</span>`], ['Water, gal', r2 => r2.water_gal]]);
+    $$('[data-sel]', $('#scrOut')).forEach(a => a.onclick = e => { e.preventDefault(); showView('viewer'); select(+a.dataset.sel); });
+  };
+  const saved = async () => {
+    const r = await fetch(`${API}/screens`); if (!r.ok) { $('#scrSaved').textContent = 'Saved screens are not available here.'; return; }
+    const d = await r.json();
+    $('#scrSaved').innerHTML = d.screens.length ? `<p class="muted small">${esc(d.said_as)}.</p>` + table(d.screens, [['Name', s => esc(s.name)], ['Wells now', s => s.count],
+      ['Entered since seen', s => s.entered.length ? `<b>${s.entered.length}</b> <span class="muted">${esc(s.entered.slice(0, 4).join(', '))}${s.entered.length > 4 ? '…' : ''}</span>` : '0'],
+      ['Left since seen', s => s.left.length ? `<b>${s.left.length}</b>` : '0'],
+      ['', s => `<button type="button" data-sshow="${s.id}">Show in 3D</button> <button type="button" data-sseen="${s.id}">Mark seen</button> <button type="button" data-srm="${s.id}">Remove</button>`]]) : '<p class="muted small">No screen saved in this workspace yet.</p>';
+    const byId = new Map(d.screens.map(s => [String(s.id), s]));
+    $$('[data-sshow]', $('#scrSaved')).forEach(bt => bt.onclick = async () => { const s = byId.get(bt.dataset.sshow); const rr = await post(`${API}/screen`, { pid: s.pid, ...s.body, limit: 1 }); const dd = await rr.json(); state.filters = { ...state.filters, only: new Set(dd.apis) }; buildWells(); showView('viewer'); flash(`${s.name}: ${fmt(dd.count)} well${dd.count === 1 ? '' : 's'} shown${state.secAz !== '' ? '; a section is on, so only its corridor is drawn' : ''}.`); });
+    $$('[data-sseen]', $('#scrSaved')).forEach(bt => bt.onclick = async () => { await post(`${API}/screens/${bt.dataset.sseen}/seen`, {}); saved(); });
+    $$('[data-srm]', $('#scrSaved')).forEach(bt => bt.onclick = async () => { await post(`${API}/screens/${bt.dataset.srm}/remove`, {}); saved(); });
+  };
+  $('#scrForm').onsubmit = e => { e.preventDefault(); run(); };
+  $('#scrShow').onclick = () => { if (!last) return; state.filters = { ...state.filters, only: new Set(last.apis) }; buildWells(); showView('viewer'); flash(`${fmt(last.count)} screened well${last.count === 1 ? '' : 's'} shown${state.secAz !== '' ? '; a section is on, so only its corridor is drawn' : ''}; Show every well in the Wells tab brings the rest back.`); };
+  $('#scrAll').onclick = () => { const f = { ...state.filters }; delete f.only; state.filters = f; buildWells(); $('#scrMsg').textContent = 'Every well shown.'; };
+  $('#scrCsv').onclick = async () => {
+    const rr = await post(`${API}/screen`, { ...body(), fmt: 'csv', limit: 5000 }); const blob = new Blob([await rr.text()], { type: 'text/csv' }), a2 = document.createElement('a');
+    a2.href = URL.createObjectURL(blob); a2.download = 'screen.csv'; a2.click(); setTimeout(() => URL.revokeObjectURL(a2.href), 2000);
+  };
+  $('#scrSave').onclick = async () => {
+    const name = $('#scrName').value.trim(); if (!name) { $('#scrMsg').textContent = 'Give the screen a name.'; return; }
+    const rr = await post(`${API}/screens`, { ...body(), name }); const dd = await rr.json().catch(() => ({}));
+    $('#scrMsg').textContent = rr.ok ? `Saved: ${fmt(dd.count)} wells.` : (dd.detail || rr.statusText); saved();
+  };
+  await run(); await saved();
+}
 async function renderNotices() {
   const el = $('#ntBox'); if (!el) return;
   const r = await fetch(`${API}/notices`); const d = await r.json().catch(() => ({}));
@@ -1780,7 +1891,7 @@ function wire() {
   $('#useAlloc').onchange = e => { state.useAlloc = e.target.checked; buildWells(); };
   $$('input[name=proj]').forEach(r => r.onchange = () => useCamera(r.value));
   $$('input[name=bg]').forEach(r => r.onchange = () => { document.body.classList.toggle('light', r.value === 'light'); renderer.setClearColor(r.value === 'light' ? 0xeef1f4 : 0x0d1117); });
-  const refilter = () => { state.filters = { profile: $('#fProfile').value, status: $('#fStatus').value, landing: $('#fLanding').value, operator: $('#fOperator').value, under: $('#fUnder').checked, since: $('#fSince').value }; buildWells(); };
+  const refilter = () => { state.filters = { only: state.filters.only, profile: $('#fProfile').value, status: $('#fStatus').value, landing: $('#fLanding').value, operator: $('#fOperator').value, under: $('#fUnder').checked, since: $('#fSince').value }; buildWells(); };
   ['#fProfile', '#fStatus', '#fLanding', '#fOperator', '#fUnder', '#fSince'].forEach(s => $(s).onchange = refilter);
   $$('[data-cam]').forEach(b => b.onclick = () => b.dataset.cam === 'reset' ? (useCamera('persp'), $('input[name=proj][value=persp]').checked = true, setView('iso')) : setView(b.dataset.cam));
   $('#btnMeasure').onclick = () => { state.measure = !state.measure; state.mpts = []; $('#btnMeasure').setAttribute('aria-pressed', state.measure); drawMeasure(); };
@@ -1789,6 +1900,7 @@ function wire() {
   $('#btnSave').onclick = () => { writeHash(); const v = savedViews(); v.unshift({ name: `View ${v.length + 1}${state.selected !== null ? ' · ' + state.sc.wells[state.selected].api : ''}`, at: new Date().toISOString().slice(0, 16).replace('T', ' '), s: readHash() }); try { localStorage.setItem('subsurface.views.' + PID, JSON.stringify(v.slice(0, 30))); flash('Saved in this browser (Stories tab).'); } catch (e) { flash('This browser would not keep it.'); } };
   $('#btnCounty').onclick = toggleCounty;
   $('#btnBasin').onclick = toggleBasin;
+  $('#btnArea').onclick = toggleArea;
   $('#btnFull').onclick = () => { const el = document.querySelector('.center'); (document.fullscreenElement ? document.exitFullscreen() : el.requestFullscreen && el.requestFullscreen()); };
   $('#tl').oninput = e => setTime(+e.target.value);
   $('#play').onclick = () => { state.playing = !state.playing; $('#play').textContent = state.playing ? '❚❚' : '▶'; if (state.playing && +$('#tl').value >= 1000) setTime(0); };
@@ -1863,7 +1975,8 @@ async function boot() {
   const saved = readHash();
   if (saved) restore(saved); else setView('iso', false);
   window.__subsurface = { ready: true, wells: sc.wells.length, select, state, setView, setTime, groups, toggleCounty,
-    visible: () => state.sc.wells.filter(visibleByFilter).length, isolateOperator, moveLayer, toggleBasin, basinInView,
+    visible: () => state.sc.wells.filter(visibleByFilter).length, isolateOperator, moveLayer, toggleBasin, basinInView, toScreen,
+    area: () => state.area || [],
     corridors: () => groups.inventory.children.length };
 }
 

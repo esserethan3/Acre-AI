@@ -42,14 +42,15 @@ sh platform/checks.sh                                            # the whole gat
 
 ## Deploy and roll back
 
-The module ships with the portal: five tables, no migration, no service. With `ACRE_SUBSURFACE=on` the portal binds
+The module ships with the portal: six tables, no migration, no service. With `ACRE_SUBSURFACE=on` the portal binds
 the module, which creates `subsurface_surveys`, `subsurface_articles`, `subsurface_water_alerts`,
-`subsurface_operator_watch` and `subsurface_notices` if they are missing (additive; nothing else is touched). Roll
-back by unsetting the flag (the routes and the page disappear; nothing else changes); to remove what the tables hold
-too, run `surveys.ROLLBACK`, `articles.ROLLBACK`, `alerts.ROLLBACK`, `operators.ROLLBACK` or `notices.ROLLBACK`
-against the portal's database. When the production, operator or wells store is rebuilt, run `python3
-platform/subsurface/operators.py --build` (about three minutes) so the operator profiles and the watchlist read the
-same months, then `python3 platform/subsurface/notices.py --db <portal database>` for each workspace's notices; a
-scheduler may run both, and none is set up here. Notices use the portal's provider (`ACRE_INTEGRATION_NOTIFY`,
-outbox by default; a webhook sends only with `ACRE_INTEGRATION_NOTIFY_LIVE=on`). The vendored three.js is served
-from `/vendor/three` like MapLibre. This branch is not pushed: that waits on Ethan's go-ahead.
+`subsurface_operator_watch`, `subsurface_notices` and `subsurface_screens` if they are missing (additive; nothing
+else is touched). Roll back by unsetting the flag (the routes and the page disappear; nothing else changes); to
+remove what the tables hold too, run `surveys.ROLLBACK`, `articles.ROLLBACK`, `alerts.ROLLBACK`,
+`operators.ROLLBACK`, `notices.ROLLBACK` or `screen.ROLLBACK` against the portal's database. When the production,
+operator or wells store is rebuilt, run `python3 platform/subsurface/operators.py --build` (about three minutes) so
+the operator profiles and the watchlist read the same months, then `python3 platform/subsurface/notices.py --db
+<portal database>` for each workspace's notices; a scheduler may run both, and none is set up here. Notices use the
+portal's provider (`ACRE_INTEGRATION_NOTIFY`, outbox by default; a webhook sends only with
+`ACRE_INTEGRATION_NOTIFY_LIVE=on`). The vendored three.js is served from `/vendor/three` like MapLibre. This branch
+is not pushed: that waits on Ethan's go-ahead.

@@ -23,6 +23,15 @@ Each route, its parameters, then what it answers:
   `comparables[]`, `planned`, `estimate`.
 - `GET /screen?pid=&...&sort=&limit=`: `filters`, `count`, `wells[]`, `notes`. The filters are `unit`, `klass`,
   `horizontal`, `completed_since`, `completed_before`, `under_property`, `min_lateral_ft` and `status`.
+- `POST /screen` with `{"pid", "filters", "polygon" or "polygon_lonlat", "near", "limit", "fmt"}`: the same
+  answer and `apis` (every match, not only the rows listed); `"fmt": "csv"` gives the rows as a CSV file. The
+  filters add `operator` (P-5 numbers), `county` (the API number's three-digit code), `play`, `api` (digits),
+  `permitted_since`, `permitted_before`, `min_tvd_ft`, `max_tvd_ft`, `min_cum_oil_bbl`, `min_water_gal` and
+  `max_from_property_ft`. `polygon` is `[[x, y], ...]` in the scene's frame; `near` is `{lat, lon, miles}`. A well
+  without the figure a filter needs is left out, never taken as nought; 422 for a filter stated wrongly.
+- `POST /screens` with a `name` and the same body, `GET /screens`, `POST /screens/{id}/seen|remove`: saved screens,
+  each with `count`, `entered` and `left` (API numbers) since it was saved or last marked seen; analysts and
+  administrators save, mark and remove; a workspace sees its own.
 - `POST /screen/parse` with `{"q": "..."}`: `filters`, `understood`, `not_understood`, `notes`. The sentence is read
   into filters, never answered.
 - `GET /report?pid=&fmt=html|md|json|pdf`: the report; the PDF is printed by the portal's headless browser, and a

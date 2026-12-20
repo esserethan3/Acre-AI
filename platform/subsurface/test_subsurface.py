@@ -1279,6 +1279,127 @@ def _corridors() -> None:
 _corridors()
 
 
+# ------------------------------------------------------------------------------------- the screener, saved --
+print("the screener, section 21")
+
+
+def _screener() -> None:
+    """The filters a form can state on the real section, a drawn area, CSV, and saved screens through the routes."""
+    import sqlite3
+
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    from subsurface import api as API, operators as OP, scene as SCN, screen as SCR
+
+    pid = "tx:48317:a346:bB:s70"
+    sc = API.scene_for(pid, SCN.DEFAULT_RADIUS_MI)
+    wells, rings = sc["wells"], API._rings(sc)
+    assert rings, "the section's scene holds its survey polygon"
+
+    def n(f):
+        return SCR.run(wells, f, rings=rings)["count"]
+
+    mine = sum(1 for w in wells if OP.of_bore(w["api"])[0] == "217012")
+    check(n({"operator": "217012"}) == mine > 0 and n({"county": "317"}) == len(wells) and n({"county": "003"}) == 0,
+          f"by operator number ({mine} bores of 217012 now or last) and by county code")
+    late = sum(1 for w in wells if (w["dates"].get("permit_issued") or "") >= "2025-01-01")
+    check(n({"permitted_since": "2025-01-01"}) == late and n({"api": "4231743576"}) == 1
+          and n({"play": "midland"}) == len(wells), "by permit date, API number and play")
+    out = SCR.run(wells, {"min_tvd_ft": 9000, "max_tvd_ft": 9500}, rings=rings)
+    check(all(9000 <= r["depth_ft"] <= 9500 for r in out["wells"]) and "not counted as nought" in out["notes"][-1],
+          "by depth: a horizontal's landing or a well's total depth; one without is left out, said so")
+    out = SCR.run(wells, {"min_cum_oil_bbl": 300000, "min_water_gal": 1}, rings=rings)
+    check(all(r["cum_oil_bbl"] >= 300000 and r["water_gal"] >= 1 for r in out["wells"]),
+          "by oil to date on its basis and by disclosed water")
+    told = sum(1 for w in wells if SCR.SORTS["water"](w) is not None)
+    out = SCR.run(wells, {"min_water_gal": 0}, rings=rings)
+    check(out["count"] == told < len(wells) and "not counted as nought" in out["notes"][-1],
+          f"water at least nought keeps the {told} wells with a disclosure, not the {len(wells) - told} without")
+    on = sum(1 for w in wells if w["relation"].get("surface_on_property"))
+    check(n({"max_from_property_ft": 0}) == on and n({"near": {"x": 0, "y": 0, "ft": 5280}}) <= len(wells),
+          f"by distance from the property's polygon ({on} surfaces on it) and from a point")
+    under = {w["api"] for w in wells if (w["relation"].get("path_under_property_plan_ft") or 0) > 0
+             or w["relation"].get("surface_on_property")}
+    got = set(SCR.run(wells, {"polygon": [[p[0], p[1]] for p in rings[0]]}, rings=rings)["apis"])
+    check(got == under, f"a drawn area the property's own outline holds the {len(under)} wells under it or on it")
+    for bad in ({"operator": "abc"}, {"county": "x1"}, {"polygon": [[0, 0], [1, 1]]}, {"min_tvd_ft": "deep"}):
+        try:
+            SCR.run(wells, bad, rings=rings)
+            ok = False
+        except ValueError:
+            ok = True
+        check(ok, f"a filter stated wrongly is refused ({sorted(bad)[0]})")
+    csv_text = SCR.to_csv(SCR.run(wells, {"operator": "217012"}, rings=rings))
+    head = csv_text.splitlines()[0].split(",")
+    check(head == list(SCR.CSV_COLUMNS) and len(csv_text.splitlines()) == mine + 1 and "name" not in head,
+          "the screened wells as CSV: numbers and codes, no name")
+    con = sqlite3.connect(":memory:", check_same_thread=False)
+    con.row_factory = sqlite3.Row
+
+    def q(sql, args=()):
+        return [dict(r) for r in con.execute(sql, args)]
+
+    def q1(sql, args=()):
+        r = con.execute(sql, args).fetchone()
+        return dict(r) if r else None
+
+    def x(sql, args=()):
+        cur = con.execute(sql, args)
+        con.commit()
+        return cur.lastrowid
+
+    users = {"analyst": {"id": 1, "role": "analyst", "workspace_id": 1, "workspace": {"plan": "pro"}},
+             "viewer": {"id": 2, "role": "viewer", "workspace_id": 1, "workspace": {"plan": "pro"}},
+             "other": {"id": 3, "role": "admin", "workspace_id": 2, "workspace": {"plan": "pro"}}}
+
+    def roles(u, *rs):
+        from fastapi import HTTPException
+
+        if u["role"] not in rs:
+            raise HTTPException(403, "role")
+
+    app = FastAPI()
+    API.bind(current=lambda req: users[req.headers.get("x-test-user", "analyst")], require=roles, q=q, q1=q1, x=x,
+             con=con)
+    app.include_router(API.router)
+    cl = TestClient(app)
+    b = "/api/v1/subsurface"
+    r = cl.post(f"{b}/screen", json={"pid": pid, "filters": {"operator": "217012"}, "fmt": "csv"})
+    check(r.status_code == 200 and r.headers["content-type"].startswith("text/csv") and "attachment" in
+          r.headers.get("content-disposition", ""), "the screen route gives the CSV as a file")
+    lonlat = [list(geodesy.Frame(sc["frame"]["lat0"], sc["frame"]["lon0"]).to_geo(p[0], p[1])) for p in rings[0]]
+    r = cl.post(f"{b}/screen", json={"pid": pid, "filters": {}, "polygon_lonlat": lonlat})
+    check(r.status_code == 200 and set(r.json()["apis"]) == under, "a drawn area in longitude and latitude")
+    check(cl.post(f"{b}/screen", json={"pid": pid, "filters": {"county": "zz"}}).status_code == 422,
+          "the route refuses a filter stated wrongly")
+    s = cl.post(f"{b}/screens", json={"name": "Wolfcamp horizontals", "pid": pid,
+                                      "filters": {"unit": "Wolfcamp", "horizontal": True}}).json()
+    check(s["count"] > 0 and s["entered"] == [] and s["left"] == [], "a screen saved with the wells it matches")
+    keep = SCR.row_to_screen(q1("select * from subsurface_screens where id=?", (s["id"],)))["apis"]
+    x("update subsurface_screens set apis_json=? where id=?", (json.dumps(keep[1:]), s["id"]))
+    lst = cl.get(f"{b}/screens").json()["screens"]
+    check(lst[0]["entered"] == keep[:1] and lst[0]["left"] == [], "a well that entered since is listed as entered")
+    seen = cl.post(f"{b}/screens/{s['id']}/seen").json()
+    check(seen["entered"] == [] and seen["left"] == [] and seen["seen_at"],
+          "marked seen: nothing entered or left until the records change")
+    check(cl.post(f"{b}/screens", json={"name": "", "pid": pid, "filters": {}}).status_code == 422
+          and cl.post(f"{b}/screens", json={"name": "x", "pid": pid, "filters": {}},
+                      headers={"x-test-user": "viewer"}).status_code == 403
+          and not cl.get(f"{b}/screens", headers={"x-test-user": "other"}).json()["screens"],
+          "a screen needs a name and the role; another workspace sees none")
+    cl.post(f"{b}/screens/{s['id']}/remove")
+    check(not cl.get(f"{b}/screens").json()["screens"], "a saved screen removed")
+    con.executescript(SCR.ROLLBACK)
+    check(not q("select name from sqlite_master where name='subsurface_screens'"), "the rollback drops the table")
+
+
+try:
+    _screener()
+except Exception as exc:  # noqa: BLE001
+    check(False, f"the screener ({type(exc).__name__}: {exc})")
+
+
 # ----------------------------------------------------------------------------------- operators, statewide --
 print("operators by number")
 

@@ -16,6 +16,9 @@ scene. Nothing here writes to the portal's database.
     GET  /water/demand?pid=&lateral_ft=&wells=&since=   the area's reported intensity, and an estimate
     GET  /screen?pid=&...                          the scene's wells through structured filters (screen.py)
     POST /screen/parse   {"q": "..."}              a sentence read into those filters, deterministically, never answered
+    POST /screen     {"pid", "filters", ...}       the same with a drawn area, a point and distance, CSV (fmt csv)
+    POST /screens, GET /screens                    saved screens: what entered and left since last marked seen
+    POST /screens/{id}/seen|remove                 keep the wells matched now as seen; forget the screen
     GET  /report?pid=&fmt=html|md|json|pdf         the property's subsurface report (report.py)
     GET  /export?pid=&fmt=csv|geojson|kml|points|months|xlsx|glb   wells, paths, points, months, workbook, model
     GET  /production?pid=&api=&bootstrap=          a well's months, figures, decline curves (production.py)
@@ -82,6 +85,7 @@ def bind(*, current, require=None, chrome: str | None = None, q=None, q1=None, x
         AL.ensure(con)
         OP.ensure(con)
         NO.ensure(con)
+        SCR.ensure(con)
 
 
 def _user(request: Request) -> dict:
@@ -647,6 +651,125 @@ def operator_profile(request: Request, no: str, pid: str | None = None, radius_m
                          "under_property": sum(1 for w in ws if ((w.get("relation") or {})
                                                                  .get("path_under_property_plan_ft") or 0) > 0)}
     return p
+
+
+# ------------------------------------------------------------------------------------- the screener, saved --
+def _rings(sc: dict):
+    for b in sc.get("boundaries") or []:
+        if b.get("kind") == "survey" and b.get("rings"):
+            return b["rings"]
+    return None
+
+
+def _screen_filters(d: dict, sc: dict) -> dict:
+    """The filters as stated, with a drawn area and a point turned into the scene's frame."""
+    if not isinstance(d.get("filters") or {}, dict):
+        raise ValueError("filters is an object")
+    f = dict(d.get("filters") or {})
+    fr = geodesy.Frame(sc["frame"]["lat0"], sc["frame"]["lon0"])
+    if d.get("polygon_lonlat"):
+        f["polygon"] = [list(fr.to_local(float(p[0]), float(p[1]))) for p in d["polygon_lonlat"]]
+    elif d.get("polygon"):
+        f["polygon"] = d["polygon"]
+    n = d.get("near")
+    if n:
+        try:
+            x, y = fr.to_local(float(n["lon"]), float(n["lat"]))
+            f["near"] = {"x": x, "y": y, "ft": float(n["miles"]) * 5280.0}
+        except (KeyError, TypeError, ValueError):
+            raise ValueError("near is a point and a distance: lat, lon, miles")
+    return f
+
+
+@router.post("/screen")
+async def screen_post(request: Request):
+    """The screener with all it can state, a drawn area among it: {"pid", "filters", "polygon" ([[x, y], ...] in
+    the scene's frame) or "polygon_lonlat", "near" ({"lat", "lon", "miles"}), "limit", "fmt": "csv"}. Numbers and
+    codes only; a well without a figure a filter needs is left out, never taken as nought."""
+    u = _user(request)
+    d = await _body(request, "pid, filters, and optionally polygon or polygon_lonlat, near, limit, fmt")
+    sc = scene_for(str(d.get("pid") or ""), _radius(d.get("radius_mi")), u)
+    try:
+        out = SCR.run(sc["wells"], _screen_filters(d, sc), limit=int(d.get("limit") or 500), rings=_rings(sc))
+    except (ValueError, TypeError) as e:
+        raise HTTPException(422, str(e))
+    if d.get("fmt") == "csv":
+        return PlainTextResponse(SCR.to_csv(out), media_type="text/csv; charset=utf-8",
+                                 headers={"Content-Disposition": 'attachment; filename="screen.csv"'})
+    return out
+
+
+def _screen_view(u: dict, row) -> dict:
+    s = SCR.row_to_screen(row)
+    sc = scene_for(s["pid"], _radius(s["body"].get("radius_mi")), u)
+    out = SCR.run(sc["wells"], _screen_filters(s["body"], sc), limit=0, rings=_rings(sc))
+    now, was = set(out["apis"]), set(s["apis"])
+    return {**{k: s[k] for k in ("id", "name", "pid", "body", "created_at", "seen_at")}, "count": out["count"],
+            "entered": sorted(now - was), "left": sorted(was - now),
+            "said_as": "the wells the screen matches now against those it matched when saved or last marked seen"}
+
+
+def _screen_row(u: dict, sid: int):
+    _q, q1, _x = _db()
+    row = q1("select * from subsurface_screens where id=? and workspace_id=?", (sid, u["workspace_id"]))
+    if not row:
+        raise HTTPException(404, "no such saved screen in this workspace")
+    return row
+
+
+@router.post("/screens")
+async def screens_save(request: Request):
+    """Keep a screen under a name, with the wells it matches now."""
+    u = _user(request)
+    _roles(u, "admin", "analyst")
+    _q, q1, x = _db()
+    d = await _body(request, "name, pid, filters, and optionally polygon or polygon_lonlat, near")
+    name = str(d.get("name") or "").strip()[:120]
+    if not name:
+        raise HTTPException(422, "a saved screen has a name")
+    pid = str(d.get("pid") or "")
+    sc = scene_for(pid, _radius(d.get("radius_mi")), u)
+    body = {k: d[k] for k in ("filters", "polygon", "polygon_lonlat", "near", "radius_mi") if d.get(k) is not None}
+    try:
+        out = SCR.run(sc["wells"], _screen_filters(body, sc), limit=0, rings=_rings(sc))
+    except (ValueError, TypeError) as e:
+        raise HTTPException(422, str(e))
+    sid = x("insert into subsurface_screens (workspace_id, name, pid, body_json, apis_json, created_by, created_at) "
+            "values (?, ?, ?, ?, ?, ?, ?)",
+            (u["workspace_id"], name, pid, json.dumps(body), json.dumps(out["apis"]), u.get("id"), time.time()))
+    return _screen_view(u, _screen_row(u, sid))
+
+
+@router.get("/screens")
+def screens_list(request: Request):
+    u = _user(request)
+    q, _q1, _x = _db()
+    rows = q("select * from subsurface_screens where workspace_id=? order by created_at desc limit 50",
+             (u["workspace_id"],))
+    return {"screens": [_screen_view(u, r) for r in rows],
+            "said_as": "saved screens with the wells that entered and left since each was last marked seen"}
+
+
+@router.post("/screens/{sid}/seen")
+def screens_seen(request: Request, sid: int):
+    u = _user(request)
+    _roles(u, "admin", "analyst")
+    _q, _q1, x = _db()
+    v = _screen_view(u, _screen_row(u, sid))
+    now = sorted((set(SCR.row_to_screen(_screen_row(u, sid))["apis"]) | set(v["entered"])) - set(v["left"]))
+    x("update subsurface_screens set apis_json=?, seen_at=? where id=? and workspace_id=?",
+      (json.dumps(now), time.time(), sid, u["workspace_id"]))
+    return _screen_view(u, _screen_row(u, sid))
+
+
+@router.post("/screens/{sid}/remove")
+def screens_remove(request: Request, sid: int):
+    u = _user(request)
+    _roles(u, "admin", "analyst")
+    _q, _q1, x = _db()
+    _screen_row(u, sid)
+    x("delete from subsurface_screens where id=? and workspace_id=?", (sid, u["workspace_id"]))
+    return {"removed": sid}
 
 
 # ------------------------------------------------------------------------------------------- the inventory --

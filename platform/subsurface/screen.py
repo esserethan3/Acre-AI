@@ -4,17 +4,77 @@ The sentence is read by fixed patterns, never by a model, and the result is the 
 user to edit before anything is run: a word the patterns do not read is listed as not understood, never guessed. The
 answer to a screen is always the scene's own wells, filtered and sorted: nothing in a reply is generated.
 
+What can be screened beyond the scene's own fields: an operator by its Commission number (P-5), the number of record
+of the bore's lease or gas well now or the last before it left the cycle (operators.py); a county by the API number's
+code; a distance from a point or from the property's survey polygon; and an area a person draws, in which a well's
+surface location or any point of its path in plan must lie.
+
 What cannot be screened, and why: an operator, a lease or a well by name (names are not stored, under this work's
-data rules); an operator by its Commission number (P-5), which the wells store does not hold yet; a distance from
-infrastructure the scene does not carry.
+data rules); a distance from infrastructure the scene does not carry.
+
+Saved screens (a watchlist of a sort): a workspace keeps a screen's statement and the wells it matched when saved, or
+when last marked seen; listed again, it says which wells have entered and which have left since.
+
+Table (created when the module is bound; additive; ROLLBACK drops it):
+    subsurface_screens  a saved screen: its name, property, statement, the wells matched when last seen, who, when
 """
 
 from __future__ import annotations
 
+import csv
 import datetime as _dt
+import io
+import json
+import math
 import re
 
 from . import formations as F
+
+SCHEMA = """
+create table if not exists subsurface_screens (id integer primary key, workspace_id integer not null,
+    name text not null, pid text not null, body_json text not null, apis_json text not null, created_by integer,
+    created_at real not null, seen_at real);
+create index if not exists subsurface_screens_ws on subsurface_screens (workspace_id);
+"""
+ROLLBACK = "drop table if exists subsurface_screens;"
+
+
+def ensure(con) -> None:
+    con.executescript(SCHEMA)
+    con.commit()
+
+
+def _tvd(w: dict):
+    """A horizontal's landing depth, else the total depth as filed: feet below the elevation point."""
+    if w.get("horizontal"):
+        return (w.get("derived") or {}).get("landing_tvd_ft")
+    return (w.get("depths") or {}).get("total_depth_ft")
+
+
+def _plan_points(w: dict) -> list:
+    pts = [(p[0], p[1]) for p in (w.get("path") or [])]
+    s = w.get("surface") or {}
+    if s.get("x") is not None:
+        pts.append((s["x"], s["y"]))
+    return pts
+
+
+def _number(f: dict, key: str, lo: float = 0.0):
+    v = f.get(key)
+    if v is None or v == "":
+        return None
+    try:
+        v = float(v)
+    except (TypeError, ValueError):
+        raise ValueError(f"{key} is a number")
+    if v < lo:
+        raise ValueError(f"{key} is at least {lo:g}")
+    return v
+
+
+def _within(v, lo=None, hi=None) -> bool:
+    """A figure the record gives, inside the range; a figure it does not give is never inside, nor nought."""
+    return v is not None and (lo is None or v >= lo) and (hi is None or v <= hi)
 
 SORTS = {
     "cum_oil": lambda w: ((w.get("production") or {}).get("cumulative") or {}).get("oil_bbl"),
@@ -36,9 +96,96 @@ def _unit_of(w: dict) -> set[str]:
     return out
 
 
-def run(wells: list[dict], f: dict, limit: int = 200) -> dict:
+def run(wells: list[dict], f: dict, limit: int = 200, rings: list | None = None) -> dict:
+    """The scene's wells through the filters; rings are the property's survey polygon in the scene's frame, for a
+    distance from the property."""
     notes = []
     sel = list(wells)
+    if f.get("operator"):
+        from . import operators as OP
+
+        want = {o.strip() for o in str(f["operator"]).split(",") if o.strip()}
+        for o in want:
+            OP.valid(o)
+        sel = [w for w in sel if OP.of_bore(w["api"])[0] in want]
+        notes.append("operator is the number of record of the bore's lease or gas well now, or the last before it "
+                     "left RRC's cycle: a number, never a name")
+    if f.get("county"):
+        cs = {c.strip().zfill(3) for c in str(f["county"]).split(",") if c.strip()}
+        if not all(c.isdigit() and len(c) == 3 for c in cs):
+            raise ValueError("county is the API number's three-digit county code")
+        sel = [w for w in sel if str(w.get("api8") or "")[:3] in cs]
+    if f.get("play"):
+        p = str(f["play"]).lower()
+        sel = [w for w in sel if p in str(w.get("play") or "").lower()]
+    if f.get("api"):
+        d = "".join(ch for ch in str(f["api"]) if ch.isdigit())
+        if len(d) < 3:
+            raise ValueError("api is at least three digits of an API number")
+        sel = [w for w in sel if d in "".join(ch for ch in str(w["api"]) if ch.isdigit())]
+    for key, cmp in (("permitted_since", lambda d, v: d >= v), ("permitted_before", lambda d, v: d < v)):
+        if f.get(key):
+            v = str(f[key])
+            if not re.fullmatch(r"\d{4}(-\d{2}(-\d{2})?)?", v):
+                raise ValueError(f"{key} is a date, YYYY or YYYY-MM-DD")
+            sel = [w for w in sel if (w["dates"].get("permit_issued") or "")
+                   and cmp(w["dates"]["permit_issued"][: len(v)], v)]
+    lo, hi = _number(f, "min_tvd_ft"), _number(f, "max_tvd_ft")
+    if lo is not None or hi is not None:
+        n0 = len(sel)
+        sel = [w for w in sel if _within(_tvd(w), lo, hi)]
+        notes.append(f"depth is a horizontal's landing depth or a well's total depth as filed; wells without one are "
+                     f"left out, not counted as nought ({n0 - len(sel)} left out or outside the range)")
+    v = _number(f, "min_cum_oil_bbl")
+    if v is not None:
+        sel = [w for w in sel if _within(SORTS["cum_oil"](w), v)]
+        notes.append("oil to date is on its reporting basis: a lease's oil, shared by its wells, is not one well's")
+    v = _number(f, "min_water_gal")
+    if v is not None:
+        n0 = len(sel)
+        sel = [w for w in sel if _within(SORTS["water"](w), v)]
+        notes.append(f"water is the frac job's base water as disclosed to FracFocus; a well without a disclosure is "
+                     f"left out, not counted as nought ({n0 - len(sel)} left out or under the least)")
+    near = f.get("near")
+    if near:
+        try:
+            nx, ny, nft = float(near["x"]), float(near["y"]), float(near["ft"])
+        except (KeyError, TypeError, ValueError):
+            raise ValueError("near is a point in the scene's frame and a distance: x, y, ft")
+        sel = [w for w in sel if (w.get("surface") or {}).get("x") is not None
+               and math.hypot(w["surface"]["x"] - nx, w["surface"]["y"] - ny) <= nft]
+    v = _number(f, "max_from_property_ft")
+    if v is not None:
+        if not rings:
+            raise ValueError("the property has no survey polygon in the scene: no distance from it")
+        from shapely.geometry import Point, Polygon
+
+        poly = Polygon([(p[0], p[1]) for p in rings[0]])
+        sel = [w for w in sel if (w.get("surface") or {}).get("x") is not None
+               and poly.distance(Point(w["surface"]["x"], w["surface"]["y"])) <= v]
+        notes.append("distance from the property is from the well's surface location to the survey polygon")
+    area = f.get("polygon")
+    if area:
+        try:
+            ring = [(float(p[0]), float(p[1])) for p in area]
+        except (TypeError, ValueError, IndexError):
+            raise ValueError("polygon is a list of [x, y] points in the scene's frame")
+        if len(ring) < 3:
+            raise ValueError("polygon has at least three points")
+        from shapely.geometry import LineString, Point, Polygon
+
+        poly = Polygon(ring).buffer(0)
+        if poly.is_empty:
+            raise ValueError("polygon encloses no area")
+
+        def touches(w: dict) -> bool:
+            pts = _plan_points(w)
+            return bool(pts) and (Point(pts[-1]).intersects(poly)
+                                  or (len(pts) > 2 and LineString(pts[:-1]).intersects(poly)))
+
+        sel = [w for w in sel if touches(w)]
+        notes.append(f"the drawn area ({poly.area / 43560:,.0f} acres) holds a well whose surface location lies in "
+                     "it or whose path crosses it in plan")
     if f.get("unit"):
         want = {u.strip() for u in str(f["unit"]).split(",") if u.strip()}
         canon = {F.read_name(u) or u for u in want}
@@ -101,10 +248,47 @@ def run(wells: list[dict], f: dict, limit: int = 200) -> dict:
             "under_property_ft": w["relation"].get("path_under_property_plan_ft"),
             "cum_oil_bbl": ((w.get("production") or {}).get("cumulative") or {}).get("oil_bbl"),
             "production_basis": (w.get("production") or {}).get("basis"),
+            "permit_issued": w["dates"].get("permit_issued"),
+            "depth_ft": _tvd(w),
+            "water_gal": ((w.get("completion") or {}).get("frac") or {}).get("base_water_gal"),
+            "play": w.get("play"),
+            "county": str(w.get("api8") or "")[:3] or None,
+            "operator_no": _operator(w),
         }
         for w in sel[:limit]
     ]
-    return {"filters": f, "count": len(sel), "wells": rows, "notes": notes}
+    return {"filters": f, "count": len(sel), "wells": rows, "notes": notes, "apis": [w["api"] for w in sel]}
+
+
+def _operator(w: dict):
+    try:
+        from . import operators as OP
+
+        return OP.of_bore(w["api"])[0]
+    except Exception:  # noqa: BLE001 -- a store not built here leaves the number empty, not guessed
+        return None
+
+
+CSV_COLUMNS = ("api", "class", "horizontal", "status", "landing", "permit_issued", "completed", "lateral_ft",
+               "depth_ft", "under_property_ft", "cum_oil_bbl", "production_basis", "water_gal", "play", "county",
+               "operator_no")
+
+
+def to_csv(out: dict) -> str:
+    """The screened wells as CSV: numbers and codes only, no name; empty where the records give nothing."""
+    buf = io.StringIO()
+    wr = csv.writer(buf)
+    wr.writerow(CSV_COLUMNS)
+    for r in out["wells"]:
+        wr.writerow(["" if r.get(c) is None else r.get(c) for c in CSV_COLUMNS])
+    return buf.getvalue()
+
+
+def row_to_screen(row) -> dict:
+    d = dict(row)
+    return {"id": d["id"], "name": d["name"], "pid": d["pid"], "body": json.loads(d["body_json"]),
+            "apis": json.loads(d["apis_json"]), "created_by": d.get("created_by"), "created_at": d["created_at"],
+            "seen_at": d.get("seen_at")}
 
 
 _NUM = {

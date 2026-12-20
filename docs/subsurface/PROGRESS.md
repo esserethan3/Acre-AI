@@ -109,6 +109,12 @@
 - The build report (FINAL_REPORT.md and its page) refreshed again: operators, notices, the layer order, the basin
   and the development corridors, three new screenshots, seventeen commits, suite 277 and browser check 70.
 
+- The screener (brief section 21): operator number, county code, play, API number, permit date, depth, oil to
+  date, disclosed water, distance from the property or a point, and an area drawn on the ground in 3D; the
+  screened wells alone in 3D, as CSV, and saved, with the wells that entered and left since last marked seen. A
+  well without the figure a filter needs is left out, never taken as nought. One table, `subsurface_screens`,
+  with its rollback. Suite 298 of 298; browser check 77 of 77.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

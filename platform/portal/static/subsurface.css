@@ -184,6 +184,8 @@ canvas.map { display: block; width: min(100%, 620px); aspect-ratio: 1 / 1; heigh
 .arhead { display: flex; gap: 8px; align-items: center; }
 .opcard { border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; margin: 10px 0; }
 .ntbox { border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; margin: 8px 0 12px; }
+.scrform label { font-size: 12px; }
+.scrform input[type=number], .scrform input:not([type]) { width: 7.5em; }
 .ntbox h3 { margin: 0; }
 .ntbox .arhead button { margin-left: auto; }
 .ntlist { margin: 6px 0 0; padding-left: 18px; }

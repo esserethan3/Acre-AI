@@ -309,6 +309,59 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
   check((await page.evaluate(() => document.querySelector('#layerList [data-ord]').dataset.ord)) === 'forms', 'layer order: kept in the address and restored with the view');
   await page.click('#layerReset');
   check((await page.evaluate(() => [document.querySelector('#layerList [data-ord]').dataset.ord, window.__subsurface.groups.boundary.renderOrder])).join() === 'boundary,12', 'layer order: back to the default');
+  // the screener: an area drawn on the ground in 3D, the wells it holds screened, shown alone, saved, given as CSV
+  await page.selectOption('#secAz', ''); await page.evaluate(() => window.__subsurface.setView('top', false)); await page.waitForTimeout(600);
+  await page.click('#btnArea');
+  for (const [x, y] of [[-3000, -3000], [3000, -3000], [3000, 3000], [-3000, 3000]]) {
+    const pt = await page.evaluate(([a, b]) => window.__subsurface.toScreen(a, b), [x, y]);
+    await page.mouse.click(pt.left, pt.top); await page.waitForTimeout(150);
+  }
+  await page.click('#btnArea');
+  const area = await page.evaluate(() => window.__subsurface.area());
+  let a2 = 0; area.forEach((p, i) => { const q = area[(i + 1) % area.length]; a2 += p[0] * q[1] - q[0] * p[1]; });
+  const acres = Math.abs(a2) / 2 / 43560;
+  check(area.length === 4 && Math.abs(acres - 826.4) / 826.4 < 0.1 && /Area drawn: 4 corners/.test(await page.textContent('#banner')), `an area drawn on the ground in 3D: 4 corners, ${acres.toFixed(0)} acres`);
+  await page.click('.tabs button[data-view=wells]');
+  await page.waitForFunction(() => /well/.test((document.querySelector('#scrOut') || {}).textContent || ''), null, { timeout: 60000 });
+  await page.check('#scrForm [name=in_area]'); await page.click('#scrForm button[type=submit]');
+  await page.waitForFunction(() => /drawn area/.test(document.querySelector('#scrOut').textContent), null, { timeout: 60000 }).catch(() => null);
+  const st = (await page.textContent('#scrOut')).replace(/\s+/g, ' ').trim();
+  const shown = +((st.match(/^([\d,]+) wells?/) || [])[1] || '-1').replace(/,/g, '');
+  const want = await page.evaluate(async (pid) => { const r = await fetch('/api/v1/subsurface/screen', { method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ pid, filters: {}, polygon: window.__subsurface.area() }) }); return (await r.json()).count; }, PID);
+  check(shown === want && want > 0 && /drawn area \([\d,]+ acres\)/.test(st), `the screen by the drawn area: ${shown} wells, as the route counts them`);
+  await shot(page, 'sub-19-screen.png');
+  const before = await page.textContent('#scrOut');
+  await page.selectOption('#scrForm [name=status]', 'plugged'); await page.click('#scrForm button[type=submit]');
+  await page.waitForFunction((b) => document.querySelector('#scrOut').textContent !== b, before, { timeout: 30000 }).catch(() => null);
+  const n2 = +(((await page.textContent('#scrOut')).replace(/\s+/g, ' ').trim().match(/^([\d,]+) wells?/) || [])[1] || '-1').replace(/,/g, '');
+  const want2 = await page.evaluate(async (pid) => { const r = await fetch('/api/v1/subsurface/screen', { method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ pid, filters: { status: 'plugged' }, polygon: window.__subsurface.area() }) }); return (await r.json()).count; }, PID);
+  check(n2 === want2 && n2 < shown, `filters combined: the plugged wells in the drawn area, ${n2} of ${shown}, as the route counts them`);
+  await page.selectOption('#scrForm [name=status]', ''); await page.click('#scrForm button[type=submit]');
+  await page.waitForFunction((b) => document.querySelector('#scrOut').textContent === b, before, { timeout: 30000 }).catch(() => null);
+  await page.click('#scrShow');
+  await page.waitForFunction(() => document.querySelector('#tableView').hidden, null, { timeout: 30000 });
+  check((await page.evaluate(() => window.__subsurface.visible())) === shown, 'the screened wells shown alone in 3D');
+  await page.evaluate(() => window.__subsurface.setView('iso', false)); await page.waitForTimeout(800);
+  await shot(page, 'sub-20-screen-3d.png');
+  await page.click('.tabs button[data-view=wells]');
+  await page.waitForSelector('#scrSave');
+  await page.check('#scrForm [name=in_area]'); await page.fill('#scrName', 'browser check area');
+  await page.click('#scrSave');
+  await page.waitForFunction(() => /Saved: /.test(document.querySelector('#scrMsg').textContent), null, { timeout: 60000 }).catch(() => null);
+  await page.waitForFunction(() => /browser check area/.test(document.querySelector('#scrSaved').textContent), null, { timeout: 60000 }).catch(() => null);
+  const svd = await page.evaluate(async () => (await (await fetch('/api/v1/subsurface/screens')).json()).screens.find(s => s.name === 'browser check area'));
+  check(!!svd && svd.count === shown && svd.entered.length === 0 && svd.left.length === 0 && /browser check area/.test(await page.textContent('#scrSaved')), 'a screen saved: listed with what entered and left since, nought of each');
+  const dl2 = page.waitForEvent('download', { timeout: 15000 }).catch(() => null);
+  await page.click('#scrCsv');
+  const d2 = await dl2;
+  const csvHead = d2 ? require('fs').readFileSync(await d2.path(), 'utf8').split('\n')[0] : '';
+  check(/^api,class,/.test(csvHead) && !/name/.test(csvHead), 'the screen as CSV: numbers and codes, no name');
+  await page.click('#scrAll');
+  check((await page.evaluate(() => window.__subsurface.visible())) === (await page.evaluate(() => window.__subsurface.wells)), 'every well shown again');
+  if (svd) await page.evaluate(async (id) => fetch(`/api/v1/subsurface/screens/${id}/remove`, { method: 'POST' }), svd.id);
+  await page.click('.tabs button[data-view=viewer]');
   // a sentence read into filters, never answered
   const pr = await ctx.request.post(`${BASE}/api/v1/subsurface/screen/parse`, { data: { q: 'Show me every lateral passing beneath this section completed in the last three years' } });
   const pj = await pr.json();

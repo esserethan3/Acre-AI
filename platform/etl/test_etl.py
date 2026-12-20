@@ -57233,6 +57233,30 @@ check(not _htpr20, "oilfield-water.md names Ethan, or says they, them or their, 
       f"({len(_htpr20)} lines do)")
 del _dcpr20, _htpr20
 
+# -------------------- the short film says whose acreage it gives (2026-12-20)
+# The roll records no acreage for the Kimble County tract, and its 3,723 acres are the mapped polygon's: the full
+# film says so, and the short film's tour said it as it said the roll's figures of the others, "Kimble: 3,723 acres".
+# Its tract line said "on the roll" of any figure, a missing acreage was said as 0 in a chapter's subtitle and the
+# tour, and a lot count of one would have read "1 lots".
+print("\nthe short film says whose acreage it gives")
+_srcac20 = open(os.path.join(_REPO, "platform", "video", "ctx", "build_narration.py"), encoding="utf-8").read()
+_nsac20 = {}
+for _nac20 in ("ac", "acres_on", "lots_of"):
+    exec(_re.search(r"^def " + _nac20 + r"\(.*?(?=^\S)", _srcac20, _re.M | _re.S).group(0), _nsac20)
+_aoac20, _loac20 = _nsac20["acres_on"], _nsac20["lots_of"]
+check(_aoac20({"acres": 3441, "legal_acres": 3441}) == "3,441 acres on the roll"
+      and _aoac20({"acres": 3723.2, "legal_acres": None}) == "3,723 acres by the mapped polygon"
+      and _aoac20({"acres": None}) == "no acreage on record"
+      and _loac20(1) == "1 lot" and _loac20(600) == "600 lots" and _loac20(1234) == "1,234 lots",
+      "the short film says the roll's acreage as the roll's, the mapped polygon's as the polygon's, none as none, and "
+      "one lot as one")
+check("{c}: {acres_on(o)}, {j}" in _srcac20 and "{jur(ko).split(',')[0]}: {acres_on(ko)}, measured on" in _srcac20
+      and "else acres_on(o))" in _srcac20 and "about {lots_of(p5['lots'])} of" in _srcac20
+      and "acres on the roll, measured on its own outline" not in _srcac20 and "or 0)} acres" not in _srcac20,
+      "the tour, the tract line, the chapter's subtitle and the lot line say the acreage and the lots through the "
+      "helpers")
+del _srcac20, _nsac20, _nac20, _aoac20, _loac20
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

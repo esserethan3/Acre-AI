@@ -6558,8 +6558,19 @@ record cites by hash is on `main`.
   full in 19.2 minutes (01:18 to 01:37 UTC), its ETL suite at 9,607 checks on this machine. Its runner-parity stage
   found no builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests
   run 3810 (id 50565942382), passed every step from 01:38 to 01:42 UTC, in 4.8 minutes, on its first attempt: its
-  checkout took 60 seconds. #343 merged with a merge commit, `aa7a3e9a`, at 01:44 UTC. The push that merged it
-  started the full job on main, run 3811 (id 50566480929), which had not ended when this was written: its figures
+  checkout took 60 seconds. #343 merged with a merge commit, `aa7a3e9a`, at 01:44 UTC. The push that merged it ran
+  the full job, run 3811 (id 50566480929), from 01:44 to 02:02 UTC: every suite and the type check passed, in 18.7
+  minutes, against run 3809's 20.4. The ETL suite took 9.5 minutes against 10.1, the app smoke 7 seconds against
+  20, the presentation suite 55 against 58, the portal suite 124 against 144, the tenancy suite 46 against 44 and
+  the type check 85 against 105; the checkout took 52 seconds against 45. The job ended 11.3 minutes inside its
+  30-minute limit. The merge commit went to the working branch with the commit after it, under that commit's
+  `checks.sh`.
+- *2026-12-20, #344:* this file names Ethan rather than a gendered pronoun, `d5f67471`. `checks.sh` passed in full
+  in 18.8 minutes (01:44 to 02:03 UTC), its ETL suite at 9,608 checks on this machine. Its runner-parity stage
+  found no builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests
+  run 3812 (id 50568227689), passed every step from 02:03 to 02:09 UTC, in 5.2 minutes, on its first attempt: its
+  checkout took 70 seconds. #344 merged with a merge commit, `1692d09a`, at 02:09 UTC. The push that merged it
+  started the full job on main, run 3813 (id 50568796233), which had not ended when this was written: its figures
   are owed to the next record. The merge commit went to the working branch with the commit after it, under that
   commit's `checks.sh`.
 
@@ -21966,3 +21977,19 @@ stay so.
 
 **What the suite holds.** A block of one check (this section's title, at the end of `test_etl.py`): no line of this
 file holds a masculine pronoun.
+
+## The short film says whose acreage it gives (2026-12-20)
+
+**What was wrong.** The roll records no acreage for the Kimble County tract, and its 3,723 acres are the mapped
+polygon's. The full film says so ("3,723 acres by the mapped polygon; the roll records no acreage"), and the short
+film's tour said it as it said the roll's figures of the other tracts: "Kimble: 3,723 acres, unincorporated." The
+short film's tract line said "on the roll" of whatever figure the page held, the full film's chapter subtitle and
+the short film's tour would have said a missing acreage as 0, and the lot line would have said a count of one as "1
+lots".
+
+**The change.** The short film says "3,723 acres by the mapped polygon" of the Kimble County tract and "on the roll"
+of a figure the roll records, a missing acreage as "no acreage on record", and "1 lot". The film recorded on 18
+October 2026 is not wrong, only silent on whose figure the Kimble County tract's is.
+
+**What the suite holds.** A block of two checks (this section's title, at the end of `test_etl.py`): the helpers'
+sayings, and the four lines saying the acreage and the lots through them.

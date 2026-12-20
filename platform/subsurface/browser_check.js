@@ -1,0 +1,132 @@
+// The subsurface viewer in a real browser: the scene loads with real wells, the layers and the classes draw, a well
+// is selected and inspected, the timeline replays, a measurement is taken, the views and exports answer, and a phone
+// width works. Every host but the portal's is blocked. Run against a portal started with ACRE_SUBSURFACE=on:
+//   ACRE_DEMO_PASSWORD=... node platform/subsurface/browser_check.js [http://127.0.0.1:8411]
+// SUBSURFACE_SHOTS, a folder, keeps screenshots.
+const { chromium } = require('playwright');
+const BASE = process.argv[2] || process.env.SUBSURFACE_BASE || 'http://127.0.0.1:8411';
+const EMAIL = process.env.SUBSURFACE_EMAIL || 'demo@acreai.com';
+const PASSWORD = process.env.ACRE_DEMO_PASSWORD || '';
+const OUT = process.env.SUBSURFACE_SHOTS || '';
+const HOST = new URL(BASE).hostname;
+const PID = 'tx:48317:a346:bB:s70';
+let fails = 0;
+const check = (ok, what) => { console.log(`${ok ? 'PASS' : 'FAIL'} ${what}`); if (!ok) fails++; };
+const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/${name}` }); };
+(async () => {
+  const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
+  const ctx = await browser.newContext({ viewport: { width: 1600, height: 1000 }, deviceScaleFactor: 1 });
+  await ctx.route('**/*', (route) => (new URL(route.request().url()).hostname === HOST ? route.continue() : route.abort()));
+  const lr = await ctx.request.post(BASE + '/api/login', { data: { email: EMAIL, password: PASSWORD } });
+  check(lr.status() === 200, 'sign in');
+  const page = await ctx.newPage();
+  const errs = [];
+  page.on('pageerror', (e) => errs.push(e.message));
+  page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+  const t0 = Date.now();
+  await page.goto(`${BASE}/subsurface?pid=${encodeURIComponent(PID)}`);
+  await page.waitForFunction(() => window.__subsurface && window.__subsurface.ready, null, { timeout: 90000 });
+  const loadMs = Date.now() - t0;
+  console.log(`scene ready in ${loadMs} ms`);
+  await page.waitForTimeout(1500);
+  await shot(page, 'sub-01-iso.png');
+  const info = await page.evaluate(() => {
+    const s = window.__subsurface.state;
+    return { wells: s.sc.wells.length, byClass: s.sc.counts.by_class, under: s.sc.counts.under_property,
+             surfaces: Object.keys((s.sc.formations || {}).surfaces || {}), water: ((s.sc.water || {}).wells || []).length,
+             title: document.querySelector('#propTitle').textContent };
+  });
+  console.log(JSON.stringify(info));
+  check(info.wells > 50 && info.byClass.B > 50, 'real wells load: more than fifty, most of them class B');
+  check(!info.byClass.A, 'no well is drawn as surveyed (class A): none has survey stations here');
+  check(info.under >= 10, 'paths pass under the property');
+  check(info.surfaces.includes('Wolfcamp') && info.surfaces.includes('Dean'), 'formation surfaces from filed tops');
+  check(/Section 70/.test(info.title), 'the property is Section 70');
+  // frame rate over two seconds
+  const fps = await page.evaluate(() => new Promise((res) => { let n = 0; const t = performance.now();
+    const f = () => { n++; if (performance.now() - t < 2000) requestAnimationFrame(f); else res(n / ((performance.now() - t) / 1000)); };
+    requestAnimationFrame(f); }));
+  console.log(`frames a second (software rendering): ${fps.toFixed(1)}`);
+  // select the well with the most footage under the property
+  const sel = await page.evaluate(() => {
+    const s = window.__subsurface.state;
+    let best = -1, ft = -1;
+    s.sc.wells.forEach((w, i) => { const v = (w.relation || {}).path_under_property_plan_ft || 0; if (w.class === 'B' && w.horizontal && v > ft) { ft = v; best = i; } });
+    window.__subsurface.select(best); return s.sc.wells[best].api;
+  });
+  await page.waitForTimeout(800);
+  const insp = (await page.textContent('#inspector')).replace(/\s+/g, ' ');
+  check(insp.includes(sel) && /Approximate/.test(insp) && /estimated/.test(insp), `inspector for ${sel}: class B with its estimated parts`);
+  check(/not shown \(data rules\)/.test(insp), 'operator and lease names are not shown');
+  check(/Production/.test(insp) && /Basis/.test(insp), 'production is shown with its basis');
+  check(/Documents/.test(insp) && /robots/.test(insp), 'documents link out, and say why the completion records are not read');
+  await shot(page, 'sub-02-selected.png');
+  await page.click('[data-cam="east"]'); await page.waitForTimeout(1200);
+  await shot(page, 'sub-03-east.png');
+  // colour by landing, then the section along the lateral
+  await page.selectOption('#colorBy', 'landing'); await page.waitForTimeout(400);
+  const leg = await page.textContent('#legend');
+  check(/inference/.test(leg), 'the landing legend says it is an inference');
+  await page.click('#btnSecLat'); await page.waitForTimeout(1200);
+  await shot(page, 'sub-04-section.png');
+  // timeline back to 2015: no horizontal drawn completed after it
+  await page.evaluate(() => { const s = window.__subsurface.state; const r = s.dateRange; const a = Date.parse(r[0]), b = Date.parse(r[1]);
+    window.__subsurface.setTime(Math.round(1000 * (Date.parse('2015-01-01') - a) / (b - a))); });
+  await page.waitForTimeout(600);
+  const t2015 = await page.evaluate(() => window.__subsurface.state.time);
+  check(t2015 && t2015.slice(0, 4) === '2014' || t2015.slice(0, 4) === '2015', `the timeline reads ${t2015}`);
+  await page.click('[data-cam="iso"]'); await page.waitForTimeout(1000);
+  await shot(page, 'sub-05-2015.png');
+  await page.evaluate(() => window.__subsurface.setTime(1000));
+  // measurement between two laterals through the API
+  const m = await page.evaluate(async (pid) => {
+    const s = window.__subsurface.state; const hz = s.sc.wells.filter((w) => w.horizontal && w.class === 'B' && (w.relation.path_under_property_plan_ft || 0) > 0);
+    const r = await fetch(`/api/v1/subsurface/measure?pid=${encodeURIComponent(pid)}&a=${hz[0].api8}&b=${hz[1].api8}`); return r.json();
+  }, PID);
+  check(m.separation && m.separation.distance_ft > 0 && /indicative/.test(m.qualifier), 'well-to-well separation answers, as indicative');
+  // the table views
+  for (const v of ['wells', 'formations', 'production', 'water', 'stories', 'report']) {
+    await page.click(`.tabs button[data-view="${v}"]`); await page.waitForTimeout(v === 'water' ? 2500 : 500);
+    const txt = (await page.textContent('#tableView')).replace(/\s+/g, ' ');
+    check(txt.length > 80, `the ${v} view answers`);
+    if (v === 'water') { check(/gal per perforated foot/.test(txt), 'water: reported intensity per perforated foot'); await shot(page, 'sub-06-water.png'); }
+    if (v === 'production') check(/never split/.test(txt), 'production: a lease\'s oil is never split');
+  }
+  await page.click('.tabs button[data-view="viewer"]');
+  // a story step
+  await page.click('.tabs button[data-view="stories"]'); await page.click('[data-story="0"]'); await page.waitForTimeout(1500);
+  check(!(await page.isHidden('#banner')), 'a story plays its first step');
+  await shot(page, 'sub-07-story.png');
+  // the report and the exports
+  for (const [q, re] of [['report?fmt=html', /Open questions/], ['report?fmt=md', /## The wells/], ['export?fmt=csv', /^api,/],
+                         ['export?fmt=geojson', /FeatureCollection/], ['export?fmt=kml', /<kml/], ['export?fmt=points', /not a survey station/]]) {
+    const [p, qs] = q.split('?');
+    const r = await ctx.request.get(`${BASE}/api/v1/subsurface/${p}?pid=${encodeURIComponent(PID)}&${qs}`);
+    const body = await r.text();
+    check(r.status() === 200 && re.test(body), `${q} answers`);
+  }
+  // a sentence read into filters, never answered
+  const pr = await ctx.request.post(`${BASE}/api/v1/subsurface/screen/parse`, { data: { q: 'Show me every lateral passing beneath this section completed in the last three years' } });
+  const pj = await pr.json();
+  check(pj.filters.under_property === true && pj.filters.horizontal === true && pj.filters.completed_since, 'a question becomes editable filters');
+  // the screenshot button makes a PNG
+  const dl = page.waitForEvent('download', { timeout: 10000 }).catch(() => null);
+  await page.click('#btnShot');
+  const d = await dl;
+  check(!!d && /\.png$/.test(d.suggestedFilename()), 'PNG export');
+  // phone width
+  const phone = await browser.newContext({ viewport: { width: 400, height: 860 }, deviceScaleFactor: 1 });
+  await phone.route('**/*', (route) => (new URL(route.request().url()).hostname === HOST ? route.continue() : route.abort()));
+  await phone.request.post(BASE + '/api/login', { data: { email: EMAIL, password: PASSWORD } });
+  const pp = await phone.newPage();
+  await pp.goto(`${BASE}/subsurface?pid=${encodeURIComponent(PID)}`);
+  await pp.waitForFunction(() => window.__subsurface && window.__subsurface.ready, null, { timeout: 90000 });
+  const sw = await pp.evaluate(() => document.documentElement.scrollWidth);
+  check(sw <= 420, `phone width: no sideways scroll (${sw}px)`);
+  if (OUT) await pp.screenshot({ path: `${OUT}/sub-08-phone.png` });
+  check(errs.length === 0, `no page errors${errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''}`);
+  console.log(`load ${loadMs} ms, ${fps.toFixed(1)} fps`);
+  await browser.close();
+  console.log(fails ? `${fails} FAILED` : 'all passed');
+  process.exit(fails ? 1 : 0);
+})();

@@ -1,0 +1,808 @@
+// Renovo Subsurface — the viewer. Every number shown is the scene's own (/api/v1/subsurface/scene), measured on the
+// true geometry: the vertical exaggeration changes the drawing, never a measurement.
+import * as THREE from '/vendor/three/three.module.min.js';
+import { OrbitControls } from '/vendor/three/OrbitControls.js';
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = (v, d = 0, u = '') => (v === null || v === undefined || Number.isNaN(v)) ? 'not on file' : Number(v).toLocaleString('en-US', { maximumFractionDigits: d, minimumFractionDigits: d }) + (u ? ' ' + u : '');
+const API = '/api/v1/subsurface';
+const params = new URLSearchParams(location.search);
+const PID = params.get('pid') || 'tx:48317:a346:bB:s70';
+const RADIUS = params.get('radius_mi') || '';
+const CLASS_COLOR = { A: 0x39d07a, B: 0xffb648, C: 0x9aa6b4, D: 0xb48cff };
+const SEL = 0x38c6d9;
+
+const state = {
+  sc: null, ve: 1, ug: 0.7, sf: 0.35, colorBy: 'class', selected: null, hover: null, measure: false, mpts: [],
+  layers: { boundary: true, curtain: false, wellsA: true, wellsB: true, wellsC: true, wellsD: true, perfs: true, water: true, picks: false, grid: true },
+  formOn: {}, formOp: {}, time: null, timeAvail: false, playing: false, slice: 1, secAz: '', secW: 1000, filters: {},
+};
+
+// ------------------------------------------------------------------------------------------------ the renderer ---
+const vp = $('#viewport');
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+renderer.localClippingEnabled = true;
+vp.appendChild(renderer.domElement);
+const scene3 = new THREE.Scene();
+const persp = new THREE.PerspectiveCamera(45, 1, 10, 400000);
+const ortho = new THREE.OrthographicCamera(-1, 1, 1, -1, -400000, 400000);
+let camera = persp;
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.12; controls.screenSpacePanning = true;
+scene3.add(new THREE.AmbientLight(0xffffff, 0.55));
+const sun = new THREE.DirectionalLight(0xffffff, 1.1); sun.position.set(6000, 12000, 4000); scene3.add(sun);
+const groups = {};
+for (const k of ['boundary', 'curtain', 'wellsA', 'wellsB', 'wellsC', 'wellsD', 'perfs', 'water', 'picks', 'grid', 'forms', 'marks', 'measure']) {
+  groups[k] = new THREE.Group(); scene3.add(groups[k]);
+}
+const clipSlice = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e9);
+const clipA = new THREE.Plane(new THREE.Vector3(1, 0, 0), 1e9), clipB = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 1e9);
+renderer.clippingPlanes = [];
+const pickables = [];
+
+function resize() {
+  const w = vp.clientWidth || 800, h = vp.clientHeight || 600;
+  renderer.setSize(w, h, false); renderer.domElement.style.width = w + 'px'; renderer.domElement.style.height = h + 'px';
+  persp.aspect = w / h; persp.updateProjectionMatrix();
+  const span = (state.extent || 12000);
+  ortho.left = -span * w / h / 2; ortho.right = span * w / h / 2; ortho.top = span / 2; ortho.bottom = -span / 2; ortho.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(vp);
+
+// local frame: x east, y north, z elevation (ft) -> three: (x, (z - ground) * ve, -y)
+const W = (x, y, z) => new THREE.Vector3(x, (z - state.ground) * state.ve, -y);
+const unW = v => ({ x: v.x, y: -v.z, z: v.y / state.ve + state.ground });
+
+class Polyline3 extends THREE.Curve {
+  constructor(pts) { super(); this.pts = pts; this.len = [0];
+    for (let i = 1; i < pts.length; i++) this.len.push(this.len[i - 1] + pts[i].distanceTo(pts[i - 1])); }
+  getPoint(t, out = new THREE.Vector3()) {
+    const L = this.len[this.len.length - 1] * t; let i = 1;
+    while (i < this.len.length - 1 && this.len[i] < L) i++;
+    const a = this.pts[i - 1], b = this.pts[i], seg = (this.len[i] - this.len[i - 1]) || 1;
+    return out.copy(a).lerp(b, Math.min(1, Math.max(0, (L - this.len[i - 1]) / seg)));
+  }
+}
+
+// ---------------------------------------------------------------------------------------------- colour modes ---
+const RAMP = ['#2b4a8c', '#2f7fb8', '#36b3a6', '#9bd35a', '#f2d23d', '#f28b30', '#e0473c'];
+function rampColor(f) {
+  if (f === null || Number.isNaN(f)) return new THREE.Color(0x56606c);
+  f = Math.min(1, Math.max(0, f)); const i = f * (RAMP.length - 1), lo = Math.floor(i), hi = Math.min(RAMP.length - 1, lo + 1);
+  return new THREE.Color(RAMP[lo]).lerp(new THREE.Color(RAMP[hi]), i - lo);
+}
+const CAT = ['#ffb648', '#38c6d9', '#b48cff', '#39d07a', '#ff7a7a', '#e2d36b', '#7fa7ff', '#f29bd2', '#9aa6b4', '#62d6b4'];
+function metric(w, m) {
+  const p = w.production || {}, c = w.completion || {}, f = c.frac || {};
+  switch (m) {
+    case 'cum_oil': return p.cumulative ? p.cumulative.oil_bbl : null;
+    case 'first12_oil': return p.first_12_months ? p.first_12_months.oil_bbl : null;
+    case 'lateral': return (w.depths || {}).lateral_ft ?? null;
+    case 'water': return f.base_water_gal ?? null;
+    case 'intensity': return (f.base_water_gal && (w.depths || {}).lateral_ft) ? f.base_water_gal / w.depths.lateral_ft : null;
+    case 'year': { const d = (w.dates || {}).completed || (w.dates || {}).permit_issued; return d ? +d.slice(0, 4) : null; }
+  }
+  return null;
+}
+function rankOf(m) {   // percentile within the scene's wells that have the value; the others drawn grey
+  const vals = state.sc.wells.map(w => metric(w, m)).filter(v => v !== null && v !== undefined).sort((a, b) => a - b);
+  return v => (v === null || v === undefined || !vals.length) ? null : (vals.length === 1 ? 0.5 : vals.findIndex(x => x >= v) / (vals.length - 1));
+}
+function catKey(w, m) {
+  if (m === 'class') return w.class;
+  if (m === 'status') return w.status.split(' (')[0].split(' since')[0];
+  if (m === 'landing') return (w.landing || {}).unit || (w.horizontal ? 'not read' : 'vertical');
+  return null;
+}
+function wellColor(w) {
+  const m = state.colorBy;
+  if (m === 'class') return new THREE.Color(CLASS_COLOR[w.class]);
+  if (m === 'status' || m === 'landing') {
+    const keys = state.catKeys || [];
+    const k = catKey(w, m), i = keys.indexOf(k);
+    return new THREE.Color(i < 0 ? '#9aa6b4' : CAT[i % CAT.length]);
+  }
+  return rampColor(state.rank ? state.rank(metric(w, m)) : null);
+}
+
+// ------------------------------------------------------------------------------------------------ the scene ---
+function clearGroup(g) { while (g.children.length) { const o = g.children.pop(); o.geometry && o.geometry.dispose(); o.material && (Array.isArray(o.material) ? o.material.forEach(m => m.dispose()) : o.material.dispose()); } }
+
+function visibleByFilter(w) {
+  const f = state.filters;
+  if (f.profile === 'h' && !w.horizontal) return false;
+  if (f.profile === 'v' && w.horizontal) return false;
+  if (f.status && !w.status.toLowerCase().includes(f.status)) return false;
+  if (f.landing && ((w.landing || {}).unit || '') !== f.landing) return false;
+  if (f.under && !((w.relation || {}).path_under_property_plan_ft > 0)) return false;
+  if (f.since && !(((w.dates || {}).completed || '') >= String(f.since))) return false;
+  return true;
+}
+function eventDate(w, kinds) {
+  const e = (w.events || []).filter(e => kinds.includes(e.kind)).map(e => state.timeAvail ? (e.available || e.date) : e.date).sort()[0];
+  return e || null;
+}
+function timeState(w) {    // at the timeline's date: hidden (not yet), 'planned', 'drilled', 'plugged'
+  if (state.time === null) return w.class === 'D' ? 'planned' : (w.status === 'plugged' ? 'plugged' : 'drilled');
+  const t = state.time;
+  const drilled = eventDate(w, ['spud', 'drilling_completed', 'completed', 'first_production', 'frac_job']);
+  const permit = eventDate(w, ['permit_issued']);
+  const plug = eventDate(w, ['plugged']);
+  if (drilled && drilled <= t) return (plug && plug <= t) ? 'plugged' : 'drilled';
+  if (permit && permit <= t) return 'planned';
+  if (!drilled && !permit && w.class !== 'D') return 'undated';
+  return null;
+}
+
+function buildWells() {
+  for (const k of ['wellsA', 'wellsB', 'wellsC', 'wellsD', 'perfs', 'marks']) clearGroup(groups[k]);
+  pickables.length = 0;
+  const sc = state.sc;
+  if (['cum_oil', 'first12_oil', 'lateral', 'water', 'intensity', 'year'].includes(state.colorBy)) state.rank = rankOf(state.colorBy);
+  if (['status', 'landing'].includes(state.colorBy)) {
+    const cnt = {}; sc.wells.forEach(w => { const k = catKey(w, state.colorBy); cnt[k] = (cnt[k] || 0) + 1; });
+    state.catKeys = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]);
+  }
+  const R = 16;
+  sc.wells.forEach((w, idx) => {
+    if (!visibleByFilter(w)) return;
+    const ts = timeState(w);
+    if (ts === null) return;
+    const sel = state.selected === idx;
+    let col = sel ? new THREE.Color(SEL) : wellColor(w);
+    if (ts === 'plugged' && state.time !== null) col = new THREE.Color(0x707b88);
+    const dim = state.selected !== null && !sel;
+    const pts = (w.path || []).map(p => W(p[0], p[1], p[2]));
+    const g = groups['wells' + w.class];
+    if (w.surface) {
+      const m = new THREE.Mesh(new THREE.ConeGeometry(R * 3.2, R * 7, 10), new THREE.MeshStandardMaterial({ color: col, transparent: dim, opacity: dim ? 0.35 : 1 }));
+      m.position.copy(W(w.surface.x, w.surface.y, state.ground)); m.position.y += R * 3.5; m.rotation.x = Math.PI;
+      m.userData = { well: idx }; groups.marks.add(m); pickables.push(m);
+    }
+    if (pts.length >= 2 && (w.class === 'A' || w.class === 'B')) {
+      const curve = new Polyline3(pts);
+      const op = (dim ? 0.18 : 1) * (w.class === 'B' ? state.ug : 1);
+      const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, Math.max(24, pts.length * 6), sel ? R * 1.9 : R, 8, false),
+        new THREE.MeshStandardMaterial({ color: col, roughness: 0.55, metalness: 0.1, transparent: op < 1, opacity: op, depthWrite: op >= 0.95 }));
+      tube.userData = { well: idx }; g.add(tube); pickables.push(tube);
+      if (w.class === 'B') {           // the dashed core says: constructed from records, not surveyed
+        const lg = new THREE.BufferGeometry().setFromPoints(curve.getSpacedPoints(Math.max(32, pts.length * 12)));
+        const line = new THREE.Line(lg, new THREE.LineDashedMaterial({ color: col.clone().offsetHSL(0, 0, 0.25), dashSize: 140, gapSize: 90, transparent: dim, opacity: dim ? 0.3 : 1 }));
+        line.computeLineDistances(); g.add(line);
+      }
+      if (state.layers.perfs) for (const pf of w.perfs || w.perforations || []) {
+        const pp = pf.path.map(p => W(p[0], p[1], p[2]));
+        if (pp.length < 2 || pp[0].distanceTo(pp[1]) < 1) continue;
+        const pm = new THREE.Mesh(new THREE.TubeGeometry(new Polyline3(pp), 48, (sel ? R * 2.8 : R * 2.1), 8, false),
+          new THREE.MeshStandardMaterial({ color: sel ? 0xffd0d0 : 0xff4d5e, emissive: 0x3a0610, roughness: 0.4, transparent: dim, opacity: dim ? 0.25 : 1 }));
+        pm.userData = { well: idx, perf: true }; groups.perfs.add(pm); pickables.push(pm);
+      }
+    } else if (pts.length >= 2 && w.class === 'D') {
+      const lg = new THREE.BufferGeometry().setFromPoints(new Polyline3(pts).getSpacedPoints(64));
+      const line = new THREE.Line(lg, new THREE.LineDashedMaterial({ color: sel ? SEL : CLASS_COLOR.D, dashSize: 60, gapSize: 120, transparent: true, opacity: dim ? 0.25 : 0.9 }));
+      line.computeLineDistances(); line.userData = { well: idx }; g.add(line); pickables.push(line);
+    } else if (w.class === 'C') {
+      for (const s of [w.surface, w.bottom].filter(Boolean)) {
+        const m = new THREE.Mesh(new THREE.SphereGeometry(R * (s === w.surface ? 3 : 2), 12, 10), new THREE.MeshStandardMaterial({ color: col, transparent: s !== w.surface, opacity: s === w.surface ? 1 : 0.6 }));
+        m.position.copy(W(s.x, s.y, state.ground)); m.userData = { well: idx }; g.add(m); pickables.push(m);
+      }
+    }
+    if (w.bottom && (w.class === 'A' || w.class === 'B') && pts.length) {
+      const b = new THREE.Mesh(new THREE.SphereGeometry(R * 2.2, 10, 8), new THREE.MeshStandardMaterial({ color: col, transparent: dim, opacity: dim ? 0.3 : 1 }));
+      b.position.copy(pts[pts.length - 1]); b.userData = { well: idx }; groups.marks.add(b); pickables.push(b);
+    }
+  });
+  applyLayers(); legend();
+}
+
+function buildBoundary() {
+  clearGroup(groups.boundary); clearGroup(groups.curtain);
+  const deep = state.minZ;
+  (state.sc.boundaries || []).forEach((b, i) => {
+    const ring = b.rings[0];
+    const col = b.kind === 'survey' ? 0x38c6d9 : 0xf2d23d;
+    const pts = ring.map(p => W(p[0], p[1], state.ground + 2));
+    groups.boundary.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: col })));
+    const shape = new THREE.Shape(ring.map(p => new THREE.Vector2(p[0], p[1])));
+    const fill = new THREE.Mesh(new THREE.ShapeGeometry(shape), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: state.sf * 0.6, side: THREE.DoubleSide, depthWrite: false }));
+    fill.rotation.x = -Math.PI / 2; fill.position.y = 1 + i; fill.userData = { boundary: i }; groups.boundary.add(fill);
+    const wall = [];
+    for (let k = 1; k < ring.length; k++) {
+      const a = ring[k - 1], c = ring[k];
+      const A = W(a[0], a[1], state.ground), B = W(c[0], c[1], state.ground), A2 = W(a[0], a[1], deep), B2 = W(c[0], c[1], deep);
+      wall.push(A, B, B2, A, B2, A2);
+    }
+    const wg = new THREE.BufferGeometry().setFromPoints(wall); wg.computeVertexNormals();
+    groups.curtain.add(new THREE.Mesh(wg, new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.08, side: THREE.DoubleSide, depthWrite: false })));
+  });
+}
+
+function buildGrid() {
+  clearGroup(groups.grid);
+  const e = state.half, step = e > 12000 ? 2640 : 1000, pts = [];
+  for (let v = -Math.floor(e / step) * step; v <= e; v += step) {
+    pts.push(W(v, -e, state.ground), W(v, e, state.ground), W(-e, v, state.ground), W(e, v, state.ground));
+  }
+  const g = new THREE.BufferGeometry().setFromPoints(pts);
+  groups.grid.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x2a3a4c, transparent: true, opacity: 0.6 })));
+  const plane = new THREE.Mesh(new THREE.PlaneGeometry(2 * e, 2 * e), new THREE.MeshBasicMaterial({ color: 0x1c2a1f, transparent: true, opacity: state.sf * 0.5, side: THREE.DoubleSide, depthWrite: false }));
+  plane.rotation.x = -Math.PI / 2; plane.position.y = -1; plane.userData = { ground: true }; groups.grid.add(plane);
+  state.groundPlane = plane;
+}
+
+function buildFormations() {
+  clearGroup(groups.forms); clearGroup(groups.picks);
+  const fs = ((state.sc.formations || {}).surfaces) || {};
+  for (const [unit, s] of Object.entries(fs)) {
+    if (state.formOn[unit] === false) continue;
+    const g = s.grid, pos = [], idx = [];
+    const id = (i, j) => j * g.nx + i;
+    for (let j = 0; j < g.ny; j++) for (let i = 0; i < g.nx; i++) {
+      const z = g.z[j][i]; const v = W(g.x0 + i * g.dx, g.y0 + j * g.dy, z === null ? state.ground : z); pos.push(v.x, v.y, v.z);
+    }
+    for (let j = 0; j < g.ny - 1; j++) for (let i = 0; i < g.nx - 1; i++) {
+      const c = [g.z[j][i], g.z[j][i + 1], g.z[j + 1][i], g.z[j + 1][i + 1]];
+      if (c.some(v => v === null)) continue;
+      const cx = g.x0 + (i + 0.5) * g.dx, cy = g.y0 + (j + 0.5) * g.dy;      // drawn over the scene only; picks beyond inform it
+      if (Math.abs(cx) > state.half || Math.abs(cy) > state.half) continue;
+      idx.push(id(i, j), id(i + 1, j), id(i, j + 1), id(i + 1, j), id(i + 1, j + 1), id(i, j + 1));
+    }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+    const op = state.formOp[unit] ?? 0.32;
+    const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: new THREE.Color(s.color), transparent: true, opacity: op, side: THREE.DoubleSide, depthWrite: false, roughness: 0.9 }));
+    mesh.userData = { formation: unit }; groups.forms.add(mesh);
+  }
+  const picks = ((state.sc.formations || {}).picks) || [];
+  const pp = [], pc = [];
+  for (const p of picks) {
+    if (p.subsea_ft === null || state.formOn[p.unit] === false) continue;
+    const v = W(p.x, p.y, p.subsea_ft); pp.push(v.x, v.y, v.z);
+    const c = new THREE.Color((fs[p.unit] || {}).color || '#ffffff'); pc.push(c.r, c.g, c.b);
+  }
+  const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.Float32BufferAttribute(pp, 3)); pg.setAttribute('color', new THREE.Float32BufferAttribute(pc, 3));
+  groups.picks.add(new THREE.Points(pg, new THREE.PointsMaterial({ size: 5, sizeAttenuation: false, vertexColors: true })));
+}
+
+function buildWater() {
+  clearGroup(groups.water);
+  for (const ww of ((state.sc.water || {}).wells) || []) {
+    if (!ww.depth_ft) continue;
+    const top = W(ww.x, ww.y, ww.z), bot = W(ww.x, ww.y, ww.z - ww.depth_ft);
+    groups.water.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([top, bot]), new THREE.LineBasicMaterial({ color: 0x5ec8f2 })));
+    for (const s of ww.screens || []) {
+      if (s.top_ft === null || s.bottom_ft === null) continue;
+      const a = W(ww.x, ww.y, ww.z - s.top_ft), b = W(ww.x, ww.y, ww.z - s.bottom_ft);
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(14, 14, Math.max(4, a.distanceTo(b)), 8), new THREE.MeshStandardMaterial({ color: 0x9fe6ff, emissive: 0x0a3344 }));
+      m.position.copy(a).lerp(b, 0.5); m.userData = { water: ww.id }; groups.water.add(m); pickables.push(m);
+    }
+    for (const l of ww.levels || []) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(60, 2, 60), new THREE.MeshBasicMaterial({ color: 0x1e90ff }));
+      m.position.copy(W(ww.x, ww.y, ww.z - l.ft_below_surface)); groups.water.add(m);
+    }
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(22, 22, 12, 10), new THREE.MeshStandardMaterial({ color: 0x5ec8f2 }));
+    cap.position.copy(top); cap.userData = { water: ww.id }; groups.water.add(cap); pickables.push(cap);
+  }
+}
+
+function applyLayers() {
+  for (const [k, on] of Object.entries(state.layers)) if (groups[k]) groups[k].visible = on;
+  groups.marks.visible = true;
+}
+
+function rebuild() {
+  buildGrid(); buildBoundary(); buildFormations(); buildWater(); buildWells(); updateClip(); drawMeasure();
+}
+
+// --------------------------------------------------------------------------------------------- the camera ---
+function bounds() {
+  const b = new THREE.Box3();
+  for (const k of ['wellsA', 'wellsB', 'wellsD', 'boundary', 'marks']) b.expandByObject(groups[k]);
+  if (b.isEmpty()) b.setFromCenterAndSize(new THREE.Vector3(), new THREE.Vector3(10000, 5000, 10000));
+  return b;
+}
+function setView(kind, animate = true) {
+  const b = bounds(), c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3());
+  const r = Math.max(s.x, s.z, s.y) * 0.9;
+  let pos;
+  const tgt = c.clone();
+  switch (kind) {
+    case 'top': pos = new THREE.Vector3(c.x, c.y + r * 1.6, c.z + 0.01); break;
+    case 'north': pos = new THREE.Vector3(c.x, c.y, c.z + r * 1.6); break;           // from the south, looking north
+    case 'east': pos = new THREE.Vector3(c.x - r * 1.6, c.y, c.z); break;            // from the west, looking east
+    case 'side': pos = new THREE.Vector3(c.x + r * 1.6, c.y, c.z); break;
+    case 'shallow': tgt.y = W(0, 0, state.ground - 600).y; pos = new THREE.Vector3(c.x + r * 0.5, tgt.y + r * 0.25, c.z + r * 0.7); break;
+    default: pos = new THREE.Vector3(c.x + r * 0.9, c.y + r * 0.8, c.z + r * 1.1);
+  }
+  flyTo(pos, tgt, animate ? 700 : 0);
+}
+let tween = null;
+function flyTo(pos, tgt, ms) {
+  if (!ms) { camera.position.copy(pos); controls.target.copy(tgt); controls.update(); return; }
+  const p0 = camera.position.clone(), t0 = controls.target.clone(), start = performance.now();
+  tween = now => { const f = Math.min(1, (now - start) / ms), e = f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
+    camera.position.lerpVectors(p0, pos, e); controls.target.lerpVectors(t0, tgt, e); if (f >= 1) tween = null; };
+}
+function useCamera(kind) {
+  const old = camera;
+  camera = kind === 'ortho' ? ortho : persp;
+  camera.position.copy(old.position); controls.object = camera;
+  if (camera === ortho) { const d = old.position.distanceTo(controls.target); state.extent = d * 0.9; resize(); }
+  controls.update();
+}
+
+function faceSection() {     // look along the section's normal at its middle, so the slab reads as a cross-section
+  const w = state.selected !== null ? state.sc.wells[state.selected] : null;
+  let az = +state.secAz || 0, cx = 0, cy = 0, cz = state.ground - 4000;
+  if (state.secAz === 'lat' && w && w.heel && w.toe) { az = Math.atan2(w.toe.x - w.heel.x, w.toe.y - w.heel.y) * 180 / Math.PI; cx = (w.heel.x + w.toe.x) / 2; cy = (w.heel.y + w.toe.y) / 2; cz = w.heel.z; }
+  const a = az * Math.PI / 180, n = new THREE.Vector3(Math.cos(a), 0, Math.sin(a));
+  const tgt = W(cx, cy, cz), b = bounds(), r = Math.max(...b.getSize(new THREE.Vector3()).toArray()) * 0.9;
+  flyTo(tgt.clone().add(n.multiplyScalar(r * 1.3)), tgt, 700);
+}
+
+// --------------------------------------------------------------------------------------------- clipping ---
+function updateClip() {
+  const planes = [];
+  if (state.slice < 1) {
+    const z = state.ground + (state.minZ - state.ground) * (1 - state.slice);
+    clipSlice.constant = (z - state.ground) * state.ve; planes.push(clipSlice);
+    $('#sliceOut').textContent = 'above ' + fmt(z, 0) + ' ft';
+  } else $('#sliceOut').textContent = 'off';
+  if (state.secAz !== '') {
+    let az = +state.secAz, cx = 0, cy = 0;
+    const w = state.selected !== null ? state.sc.wells[state.selected] : null;
+    if (state.secAz === 'lat') {
+      if (w && w.heel && w.toe) { az = Math.atan2(w.toe.x - w.heel.x, w.toe.y - w.heel.y) * 180 / Math.PI; cx = (w.heel.x + w.toe.x) / 2; cy = (w.heel.y + w.toe.y) / 2; }
+      else az = 0;
+    }
+    // a section line at azimuth az runs (sin az, -cos az) in three's x/z; its plane's normal, across it, is (cos az, sin az)
+    const a = az * Math.PI / 180, n = new THREE.Vector3(Math.cos(a), 0, Math.sin(a));
+    const c = W(cx, cy, state.ground);
+    clipA.normal.copy(n); clipA.constant = -n.dot(c) + state.secW / 2;
+    clipB.normal.copy(n).negate(); clipB.constant = n.dot(c) + state.secW / 2;
+    planes.push(clipA, clipB);
+  }
+  renderer.clippingPlanes = planes;
+}
+
+// ------------------------------------------------------------------------------------------------- HUD ---
+function hud() {
+  const az = Math.atan2(camera.position.x - controls.target.x, camera.position.z - controls.target.z);
+  $('#compass .needle').style.transform = `rotate(${(az * 180 / Math.PI)}deg)`;
+  // scale bar: feet per pixel at the target
+  const h = vp.clientHeight || 600;
+  let ftpp;
+  if (camera === ortho) ftpp = (ortho.top - ortho.bottom) / ortho.zoom / h;
+  else ftpp = 2 * Math.tan(persp.fov * Math.PI / 360) * camera.position.distanceTo(controls.target) / h;
+  const nice = [100, 250, 500, 1000, 2000, 2640, 5280, 10560, 26400];
+  const want = ftpp * 120, L = nice.find(v => v >= want) || nice[nice.length - 1];
+  $('#scalebar').innerHTML = `<div class="bar" style="width:${Math.round(L / ftpp)}px"></div>${L >= 5280 ? fmt(L / 5280, 1) + ' mi' : fmt(L) + ' ft'} · VE ${state.ve}×`;
+  // depth scale at the target's vertical, true depths
+  const ds = $('#depthscale'); ds.innerHTML = '';
+  const top = state.ground, bot = state.minZ, step = (top - bot) > 6000 ? 2000 : 1000;
+  for (let z = Math.ceil(bot / step) * step; z <= top; z += step) {
+    const v = W(0, 0, z); v.x = controls.target.x; v.z = controls.target.z; v.project(camera);
+    const y = (1 - (v.y + 1) / 2) * h - 80; if (y < 0 || y > h - 140) continue;
+    const t = document.createElement('div'); t.className = 'tick'; t.style.top = y + 'px';
+    t.textContent = (z >= 0 ? '+' : '') + fmt(z) + ' ft'; ds.appendChild(t);
+  }
+}
+
+// ------------------------------------------------------------------------------------------- picking ---
+const ray = new THREE.Raycaster(); ray.params.Line.threshold = 40;
+const mouse = new THREE.Vector2();
+function pick(ev) {
+  const r = renderer.domElement.getBoundingClientRect();
+  mouse.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(mouse, camera);
+  const hits = ray.intersectObjects(pickables.filter(o => o.parent && o.parent.visible), false);
+  return hits.find(h => !renderer.clippingPlanes.some(p => p.distanceToPoint(h.point) < 0)) || null;
+}
+function geoOf(x, y) {   // display only: the local frame's inverse near its origin, good to a metre over a few miles
+  const f = state.sc.frame, lat = f.lat0 + y * 0.3048 / 110574, lon = f.lon0 + x * 0.3048 / (111320 * Math.cos(f.lat0 * Math.PI / 180));
+  return `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+}
+renderer.domElement.addEventListener('pointermove', ev => {
+  const h = pick(ev), tip = $('#tooltip');
+  if (h) {
+    const t = unW(h.point);
+    $('#coords').textContent = `${geoOf(t.x, t.y)} · elevation ${fmt(t.z)} ft (${fmt(state.ground - t.z)} ft below ground)`;
+    const u = h.object.userData;
+    if (u.well !== undefined) {
+      const w = state.sc.wells[u.well];
+      tip.innerHTML = `<b>${esc(w.api)}</b> <span class="badge ${w.class}" style="color:#0d1117">${w.class}</span><br>${esc(w.status)}<br>${w.horizontal ? 'horizontal' : 'vertical'}${w.landing && w.landing.unit ? ' · landing ' + esc(w.landing.unit) : ''}${u.perf ? '<br>perforated interval' : ''}`;
+    } else if (u.water) {
+      const ww = state.sc.water.wells.find(x => x.id === u.water);
+      tip.innerHTML = `<b>Water well</b> (driller's report)<br>depth ${fmt(ww.depth_ft)} ft${ww.levels.length ? '<br>water at ' + fmt(ww.levels[0].ft_below_surface) + ' ft below surface (' + esc(ww.levels[0].date || 'undated') + ')' : ''}${ww.tests.length ? '<br>test ' + fmt(ww.tests[0].gpm) + ' gpm (' + esc(ww.tests[0].type || '') + ')' : ''}`;
+    } else tip.innerHTML = '';
+    if (tip.innerHTML) { tip.hidden = false; const r = vp.getBoundingClientRect(); tip.style.left = (ev.clientX - r.left + 14) + 'px'; tip.style.top = (ev.clientY - r.top + 10) + 'px'; }
+  } else { tip.hidden = true; }
+});
+let downAt = null;
+renderer.domElement.addEventListener('pointerdown', ev => { downAt = [ev.clientX, ev.clientY]; });
+renderer.domElement.addEventListener('pointerup', ev => {
+  if (!downAt || Math.hypot(ev.clientX - downAt[0], ev.clientY - downAt[1]) > 4) return;
+  const h = pick(ev);
+  if (state.measure) { if (h) addMeasure(h); return; }
+  if (h && h.object.userData.well !== undefined) select(h.object.userData.well); else if (!h) select(null);
+});
+
+// -------------------------------------------------------------------------------------------- measure ---
+function addMeasure(h) {
+  const t = unW(h.point);
+  state.mpts.push({ ...t, well: h.object.userData.well });
+  if (state.mpts.length > 2) state.mpts = state.mpts.slice(-1);
+  drawMeasure();
+}
+async function drawMeasure() {
+  clearGroup(groups.measure);
+  const out = $('#measureOut');
+  if (!state.measure || !state.mpts.length) { out.hidden = true; return; }
+  const P = state.mpts.map(p => W(p.x, p.y, p.z));
+  for (const v of P) { const m = new THREE.Mesh(new THREE.SphereGeometry(40, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffffff })); m.position.copy(v); groups.measure.add(m); }
+  if (P.length === 2) groups.measure.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(P), new THREE.LineBasicMaterial({ color: 0xffffff })));
+  out.hidden = false;
+  if (state.mpts.length < 2) { out.innerHTML = 'Pick a second point.'; return; }
+  const [a, b] = state.mpts, dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
+  let html = `<b>Between the two points</b> (true geometry, no exaggeration)<br>3D ${fmt(Math.hypot(dx, dy, dz))} ft · horizontal ${fmt(Math.hypot(dx, dy))} ft · vertical ${fmt(Math.abs(dz))} ft`;
+  const wa = state.sc.wells[a.well], wb = state.sc.wells[b.well];
+  if (wa && wb && a.well !== b.well) {
+    try {
+      const r = await (await fetch(`${API}/measure?pid=${encodeURIComponent(PID)}&a=${wa.api8}&b=${wb.api8}${RADIUS ? '&radius_mi=' + RADIUS : ''}`)).json();
+      if (r.separation) html += `<br><b>${esc(wa.api)} to ${esc(wb.api)}</b>: minimum separation ${fmt(r.separation.distance_ft)} ft (${fmt(r.separation.horizontal_ft)} across, ${fmt(r.separation.vertical_ft)} vertical)`;
+      if (r.spacing && r.spacing.plan_spacing_ft !== undefined) html += `<br>lateral spacing ${fmt(r.spacing.plan_spacing_ft)} ft over ${fmt(r.spacing.overlap_ft)} ft of overlap · heel to heel ${fmt(r.spacing.heel_to_heel_ft)} ft · toe to toe ${fmt(r.spacing.toe_to_toe_ft)} ft`;
+      html += `<br><span class="muted">${esc(r.qualifier || r.why || '')}. ${esc(r.is_not || '')}.</span>`;
+    } catch (e) { html += '<br><span class="muted">the measurement service did not answer</span>'; }
+  }
+  out.innerHTML = html;
+}
+
+// -------------------------------------------------------------------------------------------- inspector ---
+function vol(v, unit) { return v === null || v === undefined ? 'not on file' : fmt(v) + ' ' + unit; }
+function select(idx) {
+  state.selected = idx; buildWells(); inspector(); updateClip(); writeHash();
+}
+function dl(pairs) { return '<dl>' + pairs.filter(p => p).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join('') + '</dl>'; }
+function inspector() {
+  const el = $('#inspector');
+  if (state.selected === null) { el.innerHTML = propertyCard(); return; }
+  const w = state.sc.wells[state.selected], d = w.derived || {}, dep = w.depths || {}, dt = w.dates || {}, rel = w.relation || {};
+  const cls = state.sc.legend.find(c => c.class === w.class) || {};
+  const p = w.production, c = w.completion || {}, f = c.frac || {};
+  let h = `<h2>${esc(w.api)}</h2><div class="sub"><span class="badge ${w.class}">${w.class} · ${esc(w.class_name)}</span> ${esc(w.status)}</div>`;
+  h += `<div class="note">${esc(cls.what || '')}. ${esc(w.construction)}.</div>`;
+  h += '<h4>Identification</h4>' + dl([['API', esc(w.api)], ['Well id', `<code>${esc(w.uid)}</code>`], ['Play', esc(w.play || '—')],
+    ['Operator', '<span class="muted">not shown (data rules)</span>'], ['Lease', '<span class="muted">not shown (data rules)</span>']]);
+  h += '<h4>Geometry</h4>' + dl([
+    w.surface && ['Surface location', `${w.surface.lat.toFixed(6)}, ${w.surface.lon.toFixed(6)}`],
+    w.bottom && ['Bottom-hole spot', `${w.bottom.lat.toFixed(6)}, ${w.bottom.lon.toFixed(6)}`],
+    ['Total depth (Full Wellbore file)', fmt(dep.total_depth_ft, 0, 'ft')],
+    w.horizontal && ['Landing TVD (drawn)', fmt(d.landing_tvd_ft, 0, 'ft')],
+    w.horizontal && ['Kickoff (estimated)', fmt(d.kickoff_tvd_ft, 0, 'ft TVD')],
+    w.horizontal && ['Build (estimated)', fmt(d.build_dls_deg_per_100ft, 1, '°/100 ft')],
+    w.horizontal && ['Azimuth (true)', fmt(d.azimuth_true_deg, 1, '°')],
+    ['Displacement, surface to bottom', fmt(dep.displacement_ft, 0, 'ft')],
+    ['Perforated, measured depth', dep.perf_top_md_ft ? `${fmt(dep.perf_top_md_ft)}–${fmt(dep.perf_bottom_md_ft)} ft` : 'not on file'],
+    ['Lateral (gross perforated)', fmt(dep.lateral_ft, 0, 'ft')],
+    ['Depth reference', esc(((w.depth_reference || {}).point || '—') + ' at ' + fmt((w.depth_reference || {}).elevation_ft, 0, 'ft'))],
+    ['Directional survey', w.survey_on_file.directional_survey ? 'on file at the Commission, not held here' : 'none on file'],
+  ]);
+  if (w.landing) h += `<div class="note">Landing: <b>${esc(w.landing.unit || 'not read')}</b>${w.landing.below_top_ft !== undefined ? ', ' + fmt(w.landing.below_top_ft) + ' ft below its interpolated top' : ''}. ${esc(w.landing.basis || w.landing.why || '')}${w.landing.near_boundary ? ' <b>' + esc(w.landing.near_boundary.why) + '.</b>' : ''}</div>`;
+  if ((w.checks || []).length) h += '<h4>Checks against the records</h4><ul>' + w.checks.map(c => `<li>${esc(c.what)}: ` + Object.entries(c).filter(([k]) => k !== 'what').map(([k, v]) => `${esc(k.replace(/_/g, ' '))} ${typeof v === 'number' ? fmt(v, 1) : esc(v)}`).join(', ') + '</li>').join('') + '</ul>';
+  h += '<h4>Drilling and completion</h4>' + dl([['Permit issued', esc(dt.permit_issued || '—')], ['Spud', esc(dt.spud || '—')],
+    ['Drilling completed', esc(dt.drilling_completed || '—')], ['Completed', esc(dt.completed || '—')],
+    ['Filing received', esc(dt.filing_received || '—')], ['First production', esc(dt.first_production || '—')],
+    f.base_water_gal && ['Completion water (base)', `${fmt(f.base_water_gal)} gal · ${fmt(f.base_water_gal / 42)} bbl`],
+    f.base_water_gal && dep.lateral_ft && ['Water per lateral foot', fmt(f.base_water_gal / dep.lateral_ft, 0, 'gal/ft')],
+    f.proppant_lb && ['Proppant', `${fmt(f.proppant_lb)} lb (${esc(f.proppant_basis || '')})`],
+    f.start && ['Frac job', `${esc(f.start)} to ${esc(f.end || '?')}`], f.tvd_ft && ['TVD on the disclosure', fmt(f.tvd_ft, 0, 'ft')]]);
+  if (p) {
+    h += '<h4>Production</h4>' + `<div class="note">${esc(p.note)}${p.shared ? ' — <b>shared</b>' : ''}. ${esc(p.source)}.</div>` + dl([
+      ['Basis', esc(p.basis)], ['Months on file', fmt(p.months)], ['First month', esc(p.first_month || '—')], ['Last month', esc(p.last_month || '—')],
+      ['Cumulative oil', vol((p.cumulative || {}).oil_bbl, 'bbl')], ['Cumulative gas', vol((p.cumulative || {}).gas_mcf, 'mcf')],
+      ['First 12 months, oil', vol((p.first_12_months || {}).oil_bbl, 'bbl')],
+      ['Last 12 months, oil + condensate', vol((p.last_12_months || {}).oil_and_condensate_bbl, 'bbl')],
+      ['Peak month', p.peak_month ? `${fmt(p.peak_month.oil_and_condensate_bbl)} bbl (${esc(p.peak_month.month)})` : '—'],
+      p.cumulative && dep.lateral_ft && p.basis === 'well' && ['Cum oil per 1,000 lateral ft', fmt(p.cumulative.oil_bbl / dep.lateral_ft * 1000, 0, 'bbl')]]);
+  }
+  const tops = (w.formations || {}).tops || [];
+  if (tops.length) h += '<h4>Formation tops filed</h4>' + dl(tops.map(t => [t.unit, t.depth_ft ? `${fmt(t.depth_ft)} ft${t.subsea_ft !== null ? ' (' + fmt(t.subsea_ft) + ' subsea)' : ''}` : 'no depth'])) + `<div class="note">${esc(w.formations.basis)}${w.formations.names_not_read ? '; ' + w.formations.names_not_read + ' name(s) not read' : ''}.</div>`;
+  h += '<h4>The property</h4>' + dl([['Surface location on it', rel.surface_on_property === undefined ? '—' : rel.surface_on_property ? 'yes' : 'no'],
+    ['Path under it (plan)', fmt(rel.path_under_property_plan_ft, 0, 'ft')], ['Perforated under it', fmt(rel.perforated_under_property_ft, 0, 'ft')],
+    ['In the county research', rel.in_dossier ? 'yes' : 'no'],
+    rel.rrc_line && ['Commission drawing under it', fmt(rel.rrc_line.under_property_plan_ft, 0, 'ft')],
+    rel.rrc_line && ['Drawing vs store ends', `${fmt(rel.rrc_line.start_vs_surface_ft, 1)} / ${fmt(rel.rrc_line.end_vs_bottom_ft, 1)} ft`]]);
+  if (rel.p16_tracts) h += '<div class="note">P-16 acreage designation tracts: ' + rel.p16_tracts.map(t => `${esc(t.tract)} ${fmt(t.allocated_acres, 2)} of ${fmt(t.beginning_acres, 2)} ac`).join('; ') + '.</div>';
+  h += `<div class="note">${esc(rel.basis || '')}</div>`;
+  if ((w.assumptions || []).length || (w.limitations || []).length) h += '<h4>Assumptions and limitations</h4><ul>' + [...w.assumptions, ...w.limitations].map(a => `<li>${esc(a)}</li>`).join('') + '</ul>';
+  h += '<h4>Segments</h4><ul>' + (w.segments || []).map(s => `<li>MD ${fmt(s.from_md)}–${fmt(s.to_md)} ft: ${esc(s.basis)}${s.estimated ? ' <span class="muted">(estimated)</span>' : ''}</li>`).join('') + '</ul>';
+  h += '<h4>Documents</h4><ul>' + (w.documents || []).map(d => `<li><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.label)}</a> <span class="muted">${esc(d.how || '')}</span></li>`).join('') + '</ul>';
+  h += `<p><button id="btnSecLat">Section along this lateral</button> <button id="btnClear">Clear selection</button></p>`;
+  el.innerHTML = h;
+  $('#btnClear').onclick = () => select(null);
+  $('#btnSecLat').onclick = () => { $('#secAz').value = 'lat'; state.secAz = 'lat'; updateClip(); faceSection(); };
+}
+function propertyCard() {
+  const sc = state.sc, p = sc.property || {}, ac = p.acreage || {}, c = sc.counts;
+  let h = `<h2 style="font-family:var(--font)">${esc((p.dossier || {}).title || 'Subsurface scene')}</h2>`;
+  h += '<h4>The land</h4>' + dl([...(sc.boundaries || []).map(b => [`${b.kind} polygon`, fmt(b.acres, 1, 'ac')]),
+    ac.roll_acres_total !== null && ac.roll_acres_total !== undefined && ['Appraisal roll', fmt(ac.roll_acres_total, 2, 'ac') + ` (${ac.roll_accounts} accounts)`],
+    (ac.drawn_acres_distinct || []).length && ['Parcel layer drawing', ac.drawn_acres_distinct.map(v => fmt(v, 1)).join(', ') + ' ac'],
+    ac.drawn_minus_roll && ['Drawing minus roll', fmt(ac.drawn_minus_roll, 1, 'ac')]]);
+  h += '<h4>The wells</h4>' + dl([['Well bores in the scene', fmt(c.wells)], ['Horizontal', fmt(c.horizontal)], ['Paths under the property', fmt(c.under_property)],
+    ['Surface locations on it', fmt(c.surface_on_property)], ...Object.entries(c.by_class).sort().map(([k, v]) => [`Class ${k}`, fmt(v)])]);
+  h += `<div class="note">${esc(sc.store.store)}, production to ${esc(sc.store.production_latest_month)}; the scene built ${esc(sc.built)}.</div>`;
+  h += '<h4>Limitations</h4><ul>' + (sc.limitations || []).map(l => `<li>${esc(l)}</li>`).join('') + '</ul>';
+  return h;
+}
+
+// --------------------------------------------------------------------------------------------- legend ---
+function legend() {
+  const el = $('#legend'), m = state.colorBy, sc = state.sc;
+  const shown = sc.wells.filter(w => visibleByFilter(w) && timeState(w) !== null);
+  if (m === 'class') {
+    const cnt = {}; shown.forEach(w => cnt[w.class] = (cnt[w.class] || 0) + 1);
+    el.innerHTML = sc.legend.map(c => `<span class="k"><i style="background:#${CLASS_COLOR[c.class].toString(16).padStart(6, '0')}"></i>${c.class} ${esc(c.name)} (${cnt[c.class] || 0})</span>`).join('') + '<span class="k"><i style="background:#ff4d5e"></i>perforated interval</span>';
+  } else if (m === 'status' || m === 'landing') {
+    const cnt = {}; shown.forEach(w => { const k = catKey(w, m); cnt[k] = (cnt[k] || 0) + 1; });
+    el.innerHTML = (state.catKeys || []).map((k, i) => `<span class="k"><i style="background:${CAT[i % CAT.length]}"></i>${esc(k)} (${cnt[k] || 0})</span>`).join('') + (m === 'landing' ? '<span class="k muted">landing read against filed tops: an inference</span>' : '');
+  } else {
+    const vals = sc.wells.map(w => metric(w, m)).filter(v => v !== null && v !== undefined).sort((a, b) => a - b);
+    const miss = sc.wells.length - vals.length;
+    const unit = { cum_oil: 'bbl', first12_oil: 'bbl', lateral: 'ft', water: 'gal', intensity: 'gal/ft', year: '' }[m];
+    el.innerHTML = vals.length ? `<span class="k">${fmt(vals[0])} ${unit}</span><span class="ramp" style="background:linear-gradient(90deg,${RAMP.join(',')})"></span><span class="k">${fmt(vals[vals.length - 1])} ${unit}</span><span class="k">percentile among ${vals.length} wells</span><span class="k"><i style="background:#56606c"></i>no value (${miss})</span>` + (m.includes('oil') ? '<span class="k muted">a lease\'s oil is shared by its wells: compare like with like</span>' : '') : '<span class="k">no well has this value</span>';
+  }
+}
+
+// --------------------------------------------------------------------------------------------- timeline ---
+function dateRange() {
+  const ds = state.sc.wells.flatMap(w => (w.events || []).map(e => e.date)).filter(Boolean).sort();
+  return ds.length ? [ds[0], ds[ds.length - 1]] : null;
+}
+function tlToDate(v) {
+  const r = state.dateRange; if (!r || +v >= 1000) return null;
+  const a = Date.parse(r[0]), b = Date.parse(r[1]);
+  return new Date(a + (b - a) * v / 1000).toISOString().slice(0, 10);
+}
+function setTime(v) {
+  $('#tl').value = v; state.time = tlToDate(v);
+  $('#tlDate').textContent = state.time ? state.time : 'all records';
+  buildWells();
+}
+let lastTick = 0;
+function playStep(now) {
+  if (!state.playing) return;
+  if (now - lastTick > 60 / (+$('#speed').value)) {
+    lastTick = now; let v = +$('#tl').value + 2; if (v > 1000) { v = 1000; state.playing = false; $('#play').textContent = '▶'; }
+    setTime(v);
+  }
+}
+
+// --------------------------------------------------------------------------------------------- the hash ---
+function writeHash() {
+  const s = { c: camera.position.toArray().map(v => Math.round(v)), t: controls.target.toArray().map(v => Math.round(v)), ve: state.ve,
+    cb: state.colorBy, sel: state.selected !== null ? state.sc.wells[state.selected].api8 : null, o: camera === ortho ? 1 : 0,
+    L: Object.entries(state.layers).filter(([, v]) => v).map(([k]) => k), tl: +$('#tl').value };
+  history.replaceState(null, '', '#v=' + encodeURIComponent(btoa(JSON.stringify(s))));
+}
+function readHash() {
+  const m = location.hash.match(/#v=(.+)$/); if (!m) return null;
+  try { return JSON.parse(atob(decodeURIComponent(m[1]))); } catch (e) { return null; }
+}
+
+// --------------------------------------------------------------------------------------------- the views ---
+function table(rows, cols) {
+  return '<table><tr>' + cols.map(c => `<th>${esc(c[0])}</th>`).join('') + '</tr>' + rows.map(r => '<tr>' + cols.map(c => { const v = c[1](r); return `<td class="${typeof v === 'number' ? 'n' : ''}">${typeof v === 'number' ? fmt(v) : (v ?? '—')}</td>`; }).join('') + '</tr>').join('') + '</table>';
+}
+async function showView(v) {
+  $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
+  const el = $('#tableView'), sc = state.sc;
+  if (v === 'viewer') { el.hidden = true; return; }
+  el.hidden = false;
+  if (v === 'wells') {
+    el.innerHTML = '<h2>Wells in the scene</h2><p class="muted">Click a row to select the well in 3D. Production is on its reporting basis.</p>' + table(sc.wells.map((w, i) => ({ w, i })), [
+      ['API', r => `<a href="#" data-sel="${r.i}">${esc(r.w.api)}</a>`], ['Class', r => r.w.class], ['Status', r => esc(r.w.status)],
+      ['Landing', r => esc((r.w.landing || {}).unit || '')], ['Completed', r => esc(r.w.dates.completed || '')],
+      ['Lateral ft', r => r.w.depths.lateral_ft], ['Under property ft', r => r.w.relation.path_under_property_plan_ft],
+      ['Cum oil bbl', r => ((r.w.production || {}).cumulative || {}).oil_bbl], ['Basis', r => esc((r.w.production || {}).basis || '')],
+      ['Water gal', r => ((r.w.completion || {}).frac || {}).base_water_gal]]);
+    $$('[data-sel]', el).forEach(a => a.onclick = e => { e.preventDefault(); showView('viewer'); select(+a.dataset.sel); });
+  } else if (v === 'formations') {
+    const fs = (sc.formations || {}).surfaces || {};
+    el.innerHTML = '<h2>Formation surfaces</h2><p class="muted">' + esc((sc.formations || {}).method || '') + '. ' + esc((sc.formations || {}).is_not || '') + '.</p>' + table(Object.entries(fs), [
+      ['Unit', r => esc(r[0])], ['System', r => esc(r[1].system || '')], ['Picks used', r => r[1].picks], ['Set aside', r => (r[1].set_aside || []).length],
+      ['Leave-one-out mean error ft', r => r[1].cross_validation.mae_ft ? Math.round(r[1].cross_validation.mae_ft) : null],
+      ['RMS error ft', r => r[1].cross_validation.rmse_ft ? Math.round(r[1].cross_validation.rmse_ft) : null],
+      ['Subsea range ft', r => `${fmt(r[1].subsea_range_ft[0])} to ${fmt(r[1].subsea_range_ft[1])}`]]) + `<p class="muted">Picks read: ${fmt(sc.formations.counts.read)}; names not read: ${fmt(sc.formations.counts.unread_names)}; tops without a depth: ${fmt(sc.formations.counts.read_without_depth)}; wells read: ${fmt(sc.formations.counts.wells_read)} in an ${sc.formations.counts.box_mi}-mile box.</p>`;
+  } else if (v === 'production') {
+    const rows = sc.wells.filter(w => w.production && w.production.cumulative).sort((a, b) => b.production.cumulative.oil_bbl - a.production.cumulative.oil_bbl);
+    const mx = Math.max(1, ...rows.map(w => w.production.cumulative.oil_bbl));
+    el.innerHTML = '<h2>Production on its reporting basis</h2><p class="muted">Texas reports oil by lease: a lease of several wells is the lease\'s and is shown with its basis, never split. Bars are cumulative oil since January 1993.</p>' + table(rows, [
+      ['API', r => esc(r.api)], ['Basis', r => esc(r.production.basis)], ['Cum oil bbl', r => r.production.cumulative.oil_bbl],
+      ['', r => `<div class="bar" style="width:${Math.round(220 * r.production.cumulative.oil_bbl / mx)}px;background:${r.production.shared ? '#7a6a3a' : '#f2b33d'}"></div>`],
+      ['Cum gas mcf', r => r.production.cumulative.gas_mcf], ['First 12 mo oil', r => (r.production.first_12_months || {}).oil_bbl],
+      ['Last 12 mo oil', r => (r.production.last_12_months || {}).oil_and_condensate_bbl], ['First month', r => esc(r.production.first_month)], ['Months', r => r.production.months]]);
+  } else if (v === 'water') {
+    el.innerHTML = '<h2>Water</h2><p class="muted">Reading…</p>';
+    let d = null;
+    try { d = await (await fetch(`${API}/water/demand?pid=${encodeURIComponent(PID)}&lateral_ft=10000${RADIUS ? '&radius_mi=' + RADIUS : ''}`)).json(); } catch (e) { d = null; }
+    const wws = (sc.water || {}).wells || [];
+    let h = '<h2>Completion water and groundwater</h2>';
+    if (d && d.intensity && d.intensity.n) {
+      const i = d.intensity;
+      h += `<p>Reported intensity across <b>${i.n}</b> completed horizontals with a FracFocus disclosure: median <b>${fmt(i.median_gal_per_ft)} gal</b> per perforated foot (${fmt(i.bbl_per_ft_median, 1)} bbl/ft); low ${fmt(i.low_gal_per_ft)}, high ${fmt(i.high_gal_per_ft)} (10th and 90th percentiles). <span class="muted">${esc(i.basis)}.</span></p>`;
+      if (d.estimate && d.estimate.available) h += `<p>A 10,000 ft lateral at that intensity: <b>${fmt(d.estimate.median.bbl)} bbl</b> (${fmt(d.estimate.low.bbl)} to ${fmt(d.estimate.high.bbl)}), ${fmt(d.estimate.median.acre_ft, 1)} acre-ft. <span class="muted">${esc(d.estimate.basis)}.</span></p>`;
+      if (d.planned && d.planned.available) h += `<p>Permits with no completion on file in the scene: <b>${d.planned.count}</b>; if each were completed at its constructed lateral, median total ${fmt(d.planned.total.median.bbl)} bbl. <span class="muted">${esc(d.planned.basis)}.</span></p>`;
+      h += table(Object.entries(i.by_year), [['Completion year', r => r[0]], ['Wells', r => r[1].n], ['Median gal per ft', r => Math.round(r[1].median_gal_per_ft)]]);
+    } else h += '<p class="muted">No comparable completion with a disclosure in the scene.</p>';
+    h += `<h2 style="margin-top:18px">Water wells within the scene (${wws.length})</h2><p class="muted">${esc((sc.water || {}).source || '')}. ${esc((sc.water || {}).is_not || '')}.</p>` + table(wws, [
+      ['Report', r => esc(r.id)], ['Depth ft', r => r.depth_ft], ['Screens', r => esc(r.screens.map(s => `${fmt(s.top_ft)}–${fmt(s.bottom_ft)}`).join(', '))],
+      ['Water level ft below surface', r => r.levels.length ? r.levels[0].ft_below_surface : null], ['Level date', r => esc(r.levels.length ? r.levels[0].date || '' : '')],
+      ['Test gpm', r => r.tests.length ? r.tests[0].gpm : null]]);
+    el.innerHTML = h;
+  } else if (v === 'stories') {
+    el.innerHTML = storiesHtml();
+    $$('[data-story]', el).forEach(b => b.onclick = () => { showView('viewer'); playStory(+b.dataset.story); });
+    $$('[data-saved]', el).forEach(b => b.onclick = () => { showView('viewer'); restore(savedViews()[+b.dataset.saved].s); });
+  } else if (v === 'report') {
+    const q = `pid=${encodeURIComponent(PID)}${RADIUS ? '&radius_mi=' + RADIUS : ''}`;
+    el.innerHTML = `<h2>Reports and exports</h2><ul>
+      <li><a href="${API}/report?${q}&fmt=html" target="_blank">Property subsurface report (HTML, printable)</a></li>
+      <li><a href="${API}/report?${q}&fmt=md" target="_blank">The same, Markdown</a></li>
+      <li><a href="${API}/export?${q}&fmt=csv">Wells table (CSV)</a></li>
+      <li><a href="${API}/export?${q}&fmt=geojson">Wells and polygons in 3D (GeoJSON)</a></li>
+      <li><a href="${API}/export?${q}&fmt=kml">Wells and polygons in 3D (KML, absolute altitude)</a></li>
+      <li><a href="${API}/export?${q}&fmt=points">Each path's model points (CSV: construction points, not survey stations)</a></li></ul>
+      <p class="muted">A PNG of the current view: the PNG button on the viewer.</p>`;
+  }
+}
+
+// ---------------------------------------------------------------------------------------------- stories ---
+function stories() {
+  const sc = state.sc, c = sc.counts, r = state.dateRange || ['', ''];
+  const under = sc.wells.filter(w => (w.relation.path_under_property_plan_ft || 0) > 0 && w.class !== 'D');
+  const firstH = sc.wells.filter(w => w.horizontal && w.dates.completed).map(w => w.dates.completed).sort()[0];
+  const vert = sc.wells.filter(w => !w.horizontal && w.dates.completed).map(w => w.dates.completed).sort();
+  const ac = (sc.property || {}).acreage || {};
+  return [{ title: (sc.property && sc.property.dossier && sc.property.dossier.title) || 'This place', steps: [
+    { text: `The land. ${(sc.boundaries || []).map(b => `The ${b.kind} polygon holds ${fmt(b.acres, 1)} acres`).join('; ')}${ac.roll_acres_total ? `; the appraisal roll's accounts total ${fmt(ac.roll_acres_total, 2)} and the parcel layer draws ${fmt((ac.drawn_acres_distinct || [])[0], 1)}` : ''}.`, view: 'top', color: 'class', time: 1000 },
+    { text: `The vertical era. ${vert.length} vertical holes in the scene were completed between ${esc((vert[0] || '').slice(0, 4))} and ${esc((vert[vert.length - 1] || '').slice(0, 4))}, each drawn straight down to its total depth.`, view: 'iso', color: 'year', time: firstH ? Math.round(1000 * (Date.parse(firstH) - Date.parse(r[0])) / (Date.parse(r[1]) - Date.parse(r[0]))) - 5 : 400 },
+    { text: `Horizontal development. The first horizontal in the scene was completed ${esc(firstH || 'on no date held')}; ${c.horizontal} horizontals are in the scene now.`, view: 'iso', color: 'year', time: 1000 },
+    { text: `Under the land. ${under.length} drilled paths pass under the property; their landings, read against the filed formation tops, are coloured here. A path under the land is not an interest in it.`, view: 'east', color: 'landing', time: 1000, layers: { curtain: true } },
+    { text: `Completion water. Each horizontal's reported FracFocus water per perforated foot; and the water wells' depths and screens near the surface, from the drillers' reports.`, view: 'shallow', color: 'intensity', time: 1000 },
+  ] }];
+}
+function storiesHtml() {
+  const s = stories(), saved = savedViews();
+  return '<h2>Stories</h2><p class="muted">Guided views built from this scene\'s own records: every figure in a step is the scene\'s.</p>' +
+    s.map((st, i) => `<p><button data-story="${i}">Play: ${esc(st.title)}</button> ${st.steps.length} steps</p>`).join('') +
+    '<h2>Saved views (this browser)</h2>' + (saved.length ? saved.map((v, i) => `<p><button data-saved="${i}">${esc(v.name)}</button> <span class="muted">${esc(v.at)}</span></p>`).join('') : '<p class="muted">None yet: "Save view" on the viewer keeps one here.</p>');
+}
+let story = null;
+function playStory(i) { story = { s: stories()[i], k: 0 }; storyStep(); }
+function storyStep() {
+  if (!story) return;
+  const st = story.s.steps[story.k], b = $('#banner');
+  if (st.layers) for (const [k, v] of Object.entries(st.layers)) { state.layers[k] = v; const cb = $(`[data-layer="${k}"]`); if (cb) cb.checked = v; }
+  state.colorBy = st.color; $('#colorBy').value = st.color; setTime(st.time); setView(st.view);
+  b.hidden = false;
+  b.innerHTML = `<b>${esc(story.s.title)}</b> · ${story.k + 1} of ${story.s.steps.length}<br>${st.text}<br><button id="sPrev">Back</button> <button id="sNext">${story.k + 1 < story.s.steps.length ? 'Next' : 'Close'}</button>`;
+  $('#sPrev').onclick = () => { if (story.k > 0) { story.k--; storyStep(); } };
+  $('#sNext').onclick = () => { if (story.k + 1 < story.s.steps.length) { story.k++; storyStep(); } else { story = null; b.hidden = true; } };
+}
+function savedViews() { try { return JSON.parse(localStorage.getItem('subsurface.views.' + PID) || '[]'); } catch (e) { return []; } }
+
+// ---------------------------------------------------------------------------------------------- restore ---
+function restore(s) {
+  if (!s) return;
+  if (s.ve) { state.ve = s.ve; $('#ve').value = s.ve; $('#veOut').textContent = s.ve + '×'; }
+  if (s.cb) { state.colorBy = s.cb; $('#colorBy').value = s.cb; }
+  if (s.L) for (const k of Object.keys(state.layers)) { state.layers[k] = s.L.includes(k); const cb = $(`[data-layer="${k}"]`); if (cb) cb.checked = state.layers[k]; }
+  if (s.o) { useCamera('ortho'); $('input[name=proj][value=ortho]').checked = true; }
+  rebuild();
+  if (s.sel) { const i = state.sc.wells.findIndex(w => w.api8 === s.sel); if (i >= 0) select(i); }
+  if (s.tl !== undefined) setTime(s.tl);
+  if (s.c && s.t) flyTo(new THREE.Vector3(...s.c), new THREE.Vector3(...s.t), 0);
+}
+
+// ------------------------------------------------------------------------------------------------ boot ---
+function wire() {
+  $$('[data-layer]').forEach(cb => cb.onchange = () => { state.layers[cb.dataset.layer] = cb.checked; if (cb.dataset.layer === 'perfs') buildWells(); applyLayers(); writeHash(); });
+  $('#ve').oninput = e => { state.ve = +e.target.value; $('#veOut').textContent = state.ve + '×'; clearTimeout(state.veT); state.veT = setTimeout(() => { const t = unW(controls.target); rebuild(); const nt = W(t.x, t.y, t.z); camera.position.add(nt.clone().sub(controls.target)); controls.target.copy(nt); }, 120); };
+  $('#ug').oninput = e => { state.ug = +e.target.value / 100; $('#ugOut').textContent = e.target.value + '%'; buildWells(); };
+  $('#sf').oninput = e => { state.sf = +e.target.value / 100; $('#sfOut').textContent = e.target.value + '%'; buildGrid(); buildBoundary(); applyLayers(); };
+  $('#slice').oninput = e => { state.slice = +e.target.value / 100; updateClip(); };
+  $('#secAz').onchange = e => { state.secAz = e.target.value; updateClip(); if (state.secAz !== '') faceSection(); };
+  $('#secW').oninput = e => { state.secW = +e.target.value; $('#secWOut').textContent = fmt(state.secW) + ' ft'; updateClip(); };
+  $('#colorBy').onchange = e => { state.colorBy = e.target.value; buildWells(); writeHash(); };
+  $$('input[name=proj]').forEach(r => r.onchange = () => useCamera(r.value));
+  $$('input[name=bg]').forEach(r => r.onchange = () => { document.body.classList.toggle('light', r.value === 'light'); renderer.setClearColor(r.value === 'light' ? 0xeef1f4 : 0x0d1117); });
+  const refilter = () => { state.filters = { profile: $('#fProfile').value, status: $('#fStatus').value, landing: $('#fLanding').value, under: $('#fUnder').checked, since: $('#fSince').value }; buildWells(); };
+  ['#fProfile', '#fStatus', '#fLanding', '#fUnder', '#fSince'].forEach(s => $(s).onchange = refilter);
+  $$('[data-cam]').forEach(b => b.onclick = () => b.dataset.cam === 'reset' ? (useCamera('persp'), $('input[name=proj][value=persp]').checked = true, setView('iso')) : setView(b.dataset.cam));
+  $('#btnMeasure').onclick = () => { state.measure = !state.measure; state.mpts = []; $('#btnMeasure').setAttribute('aria-pressed', state.measure); drawMeasure(); };
+  $('#btnShot').onclick = () => { renderer.render(scene3, camera); const a = document.createElement('a'); a.href = renderer.domElement.toDataURL('image/png'); a.download = `subsurface_${PID.replace(/:/g, '_')}.png`; a.click(); };
+  $('#btnShare').onclick = async () => { writeHash(); try { await navigator.clipboard.writeText(location.href); flash('The link to this view is copied.'); } catch (e) { flash('Copy the address bar: it holds this view.'); } };
+  $('#btnSave').onclick = () => { writeHash(); const v = savedViews(); v.unshift({ name: `View ${v.length + 1}${state.selected !== null ? ' · ' + state.sc.wells[state.selected].api : ''}`, at: new Date().toISOString().slice(0, 16).replace('T', ' '), s: readHash() }); try { localStorage.setItem('subsurface.views.' + PID, JSON.stringify(v.slice(0, 30))); flash('Saved in this browser (Stories tab).'); } catch (e) { flash('This browser would not keep it.'); } };
+  $('#btnFull').onclick = () => { const el = document.querySelector('.center'); (document.fullscreenElement ? document.exitFullscreen() : el.requestFullscreen && el.requestFullscreen()); };
+  $('#tl').oninput = e => setTime(+e.target.value);
+  $('#play').onclick = () => { state.playing = !state.playing; $('#play').textContent = state.playing ? '❚❚' : '▶'; if (state.playing && +$('#tl').value >= 1000) setTime(0); };
+  $('#stepB').onclick = () => setTime(Math.max(0, +$('#tl').value - 50));
+  $('#stepF').onclick = () => setTime(Math.min(1000, +$('#tl').value + 50));
+  $('#tlAvail').onchange = e => { state.timeAvail = e.target.checked; buildWells(); };
+  $$('.tabs button').forEach(b => b.onclick = () => showView(b.dataset.view));
+  $$('.collapse').forEach(b => b.onclick = () => { $('.shell').classList.toggle('no-' + b.dataset.target); setTimeout(resize, 10); });
+  $('#search').onsubmit = async e => {
+    e.preventDefault(); const q = $('#q').value.trim(); if (!q) return;
+    if (/^tx:48\d{3}:/.test(q)) { location.href = '/subsurface?pid=' + encodeURIComponent(q); return; }
+    const digits = q.replace(/[^0-9]/g, '');
+    if (digits.length >= 8 && digits.length <= 14 && !/[a-z]{3,}/i.test(q)) {
+      const a8 = (digits.length === 8 ? digits : digits.slice(2, 10)); const i = state.sc.wells.findIndex(w => w.api8 === a8);
+      if (i >= 0) { showView('viewer'); select(i); } else flash('That well is not in this scene.'); return;
+    }
+    const r = await (await fetch(`${API}/screen/parse`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q }) })).json();
+    const f = r.filters || {};
+    if (f.horizontal !== undefined) $('#fProfile').value = f.horizontal ? 'h' : 'v';
+    if (f.unit && [...$('#fLanding').options].some(o => o.value === f.unit)) $('#fLanding').value = f.unit;
+    if (f.under_property) $('#fUnder').checked = true;
+    if (f.completed_since) $('#fSince').value = f.completed_since.slice(0, 4);
+    if (f.status) $('#fStatus').value = f.status;
+    if (f.class === 'D') $('#fStatus').value = 'permitted';
+    refilter();
+    flash(`Read as: ${(r.understood || []).join('; ') || 'nothing I can screen'}${(r.not_understood || []).length ? ' · not understood: ' + r.not_understood.join(', ') : ''}${(r.notes || []).length ? ' · ' + r.notes.join(' ') : ''}. The filters on the left are set; change them freely.`);
+  };
+  window.addEventListener('keydown', e => { if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return; if (e.key === 'm' || e.key === 'M') $('#btnMeasure').click(); if (e.key === 'Escape') select(null); if (e.key === 'r' || e.key === 'R') setView('iso'); });
+  controls.addEventListener('end', writeHash);
+}
+function flash(msg) { const b = $('#banner'); b.hidden = false; b.textContent = msg; clearTimeout(state.flashT); state.flashT = setTimeout(() => { if (!story) b.hidden = true; }, 6000); }
+
+function formationControls() {
+  const fs = (state.sc.formations || {}).surfaces || {}, el = $('#formationLayers');
+  el.innerHTML = Object.keys(fs).length ? '<h3>Formation tops (filed, interpolated)</h3>' : '';
+  for (const [u, s] of Object.entries(fs)) {
+    state.formOn[u] = state.formOn[u] ?? ['Spraberry', 'Dean', 'Wolfcamp'].includes(u);
+    const lab = document.createElement('label');
+    lab.innerHTML = `<input type="checkbox" ${state.formOn[u] ? 'checked' : ''}> <span class="chip" style="background:${s.color}"></span> ${esc(u)} <span class="muted">±${Math.round((s.cross_validation || {}).mae_ft || 0)} ft</span><input type="range" min="5" max="90" value="32" aria-label="${esc(u)} opacity">`;
+    lab.querySelector('input[type=checkbox]').onchange = e => { state.formOn[u] = e.target.checked; buildFormations(); };
+    lab.querySelector('input[type=range]').oninput = e => { state.formOp[u] = +e.target.value / 100; buildFormations(); };
+    el.appendChild(lab);
+  }
+  const units = [...new Set(state.sc.wells.map(w => (w.landing || {}).unit).filter(Boolean))].sort();
+  $('#fLanding').innerHTML = '<option value="">All</option>' + units.map(u => `<option>${esc(u)}</option>`).join('');
+}
+
+async function boot() {
+  wire(); resize();
+  try {
+    const h = await (await fetch(`${API}/health`)).json();
+    if (h.flags && h.flags.brand) { $('#brandName').textContent = h.flags.brand.name; $('#brandTag').textContent = h.flags.brand.tagline; document.title = h.flags.brand.name; }
+  } catch (e) { /* the brand stays the default */ }
+  const r = await fetch(`${API}/scene?pid=${encodeURIComponent(PID)}${RADIUS ? '&radius_mi=' + RADIUS : ''}`);
+  if (!r.ok) { $('#propTitle').textContent = 'The scene could not be built'; $('#inspector').innerHTML = `<p>${esc((await r.json().catch(() => ({}))).detail || r.statusText)}</p>`; return; }
+  const sc = await r.json();
+  state.sc = sc; state.ground = sc.ground_ft || 0; state.half = sc.radius_mi * 5280 * 1.15;
+  const zs = sc.wells.flatMap(w => (w.path || []).map(p => p[2]));
+  state.minZ = Math.min(state.ground - 1000, ...(zs.length ? zs : [state.ground - 9000])) - 300;
+  state.dateRange = dateRange();
+  const p = sc.property || {};
+  $('#propTitle').textContent = (p.dossier || {}).title || 'Subsurface scene';
+  $('#propFacts').innerHTML = `<b>${sc.counts.wells}</b> well bores within ${sc.radius_mi} mi · <b>${sc.counts.under_property}</b> paths under the property · class A <b>${sc.counts.class_a}</b> · ground ${fmt(sc.ground_ft)} ft`;
+  formationControls(); rebuild(); inspector();
+  const saved = readHash();
+  if (saved) restore(saved); else setView('iso', false);
+  window.__subsurface = { ready: true, wells: sc.wells.length, select, state, setView, setTime };
+}
+
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (tween) tween(now);
+  playStep(now);
+  controls.update();
+  renderer.render(scene3, camera);
+  if (state.sc) hud();
+}
+renderer.setClearColor(0x0d1117);
+requestAnimationFrame(frame);
+boot();

@@ -65,7 +65,15 @@ async function open(uid, params) {
   $('#pw-prop').hidden = false; $('#pw-uid').textContent = WS.uid; $('#pw-title').textContent = WS.title;
   $('#pw-avail').innerHTML = Object.entries(WS.availability).map(([k, v]) => chip(k, v)).join(' ');
   const pf = $('#pw-params'); for (const [k, v] of Object.entries(params)) if (pf.elements[k]) pf.elements[k].value = v;
-  renderTabs(); drawMap(); loadProjects();
+  renderTabs(); drawMap(); loadProjects(); underground(WS.uid);
+}
+// "Explore underground": the subsurface viewer for this property, shown only where the portal serves the module
+async function underground(uid) {
+  const a = $('#pw-under'); a.hidden = true;
+  try {
+    const r = await fetch('/api/v1/subsurface/health', { credentials: 'same-origin' });
+    if (r.ok) { a.href = '/subsurface?pid=' + encodeURIComponent(uid); a.hidden = false; }
+  } catch (e) { /* the module is not mounted: no action */ }
 }
 $('#pw-params').addEventListener('submit', e => {
   e.preventDefault(); const f = Object.fromEntries(new FormData(e.target));

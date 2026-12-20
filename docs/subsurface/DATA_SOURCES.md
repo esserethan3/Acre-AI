@@ -1,0 +1,37 @@
+# Data sources and how each is reached
+
+Each record, where it comes from, how it is reached, and its state here:
+
+- **Well locations, depths, perforations, casing, formation tops, elevations, filing dates.** RRC Full Wellbore file
+  (dbf900): bulk download, held; built into `data/oil/wells`. State: held.
+- **Production, monthly, by lease and gas well.** RRC Production Data Query dump: bulk download, held raw (3.7 GB);
+  summaries in the store. State: summaries in use.
+- **Horizontal drilling permits.** RRC DAF318: bulk download; in the store. State: in use.
+- **Bottom-hole spots.** RRC open data (Well Bottom Location): `data/water/rrc_wellbores.json.gz`; in the store.
+  State: in use.
+- **Completion water, proppant, TVD.** FracFocus registry download: bulk; in the store. State: in use.
+- **Drawn horizontal and directional lines, surface locations with API, survey polygons.** RRC public map service:
+  GET under robots.txt, an area at a time (`rrcgis.py`); `data/subsurface/rrcgis`. State: in use.
+- **Appraisal parcel outlines.** TxGIO StratMap (identify): the portal's own route when a site page opens; cache not
+  in git. State: none cached here.
+- **Drilling permit details (W-1).** RRC `webapps2` EWA query: the records desk, one at a time with a pause. State:
+  linked.
+- **Completion packets: W-2, G-1, directional surveys, plats.** RRC `webapps.rrc.texas.gov`: **robots.txt bars
+  automated retrieval**; a person opens them. State: linked only.
+- **P-16 acreage designations.** The same completion site: read by a person for the dossier; acres only kept. State:
+  acres in use.
+- **W-12 inclination reports, P-12 pooling.** Completion and permit filings: not structured; behind the same site.
+  State: not held.
+- **Field rules.** RRC field rules lookup: not structured here. State: not held.
+- **Plugging (W-3).** RRC open data, in the store: held. State: in use.
+- **Underground injection (H-1, H-10).** RRC: H-15 status in the store; disposal wells in
+  `data/water/disposal_wells.json`. State: partly.
+- **Water wells, depths, screens, levels, tests.** TWDB Submitted Drillers Reports: bulk download, held. State: in
+  use.
+- **County research for the tract.** The Martin dossier: `data/records/martin` (read only), through
+  `platform/integration`. State: in use.
+
+Prefer the structured bulk files; read a document only where no structured source exists; never read what a site's
+robots.txt or terms bar; never retry a 403 or 407. Every map-service read records its address, layers, box and time.
+OCR of scanned documents is not used in this work: installing an OCR engine was declined, so a scanned survey or
+plat is a document a person reads.

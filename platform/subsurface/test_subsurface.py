@@ -1,0 +1,541 @@
+#!/usr/bin/env python3
+"""The subsurface module's suite: the calculations against exact and independent references, the record rules, the
+crosswalk, the measurements, the screener, a real Martin County scene, the exports and the API.
+
+    python3 platform/subsurface/test_subsurface.py
+"""
+
+from __future__ import annotations
+
+import datetime as _dt
+import json
+import math
+import os
+import random
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+from subsurface import (
+    formations as F,
+    geodesy,
+    measure as M,
+    mincurve as mc,
+    quality,
+    report as REP,  # noqa: E402
+    screen as SCR,
+    trajectory as T,
+    units as U,
+    water as W,
+    wellid,
+)
+
+_fails: list[str] = []
+_n = 0
+
+
+def check(ok, what: str) -> None:
+    global _n
+    _n += 1
+    print(("[PASS] " if ok else "[FAIL] ") + what)
+    if not ok:
+        _fails.append(what)
+
+
+def close(a, b, tol=1e-6) -> bool:
+    return abs(a - b) <= tol
+
+
+# ------------------------------------------------------------------------------------------- minimum curvature --
+print("minimum curvature")
+S = mc.Station
+t = mc.compute([S(0, 0, 0), S(5000, 0, 0)])
+check(
+    t.ok and close(t.points[-1].tvd, 5000) and close(t.points[-1].north, 0) and close(t.points[-1].east, 0),
+    "a vertical hole: true vertical depth equals measured depth",
+)
+t = mc.compute([S(0, 30, 45), S(1000, 30, 45)], mc.Tie(inc=30, azi=45))
+h = 1000 * math.sin(math.radians(30))
+check(
+    close(t.points[-1].tvd, 1000 * math.cos(math.radians(30)), 1e-9)
+    and close(t.points[-1].north, h * math.cos(math.radians(45)), 1e-9)
+    and close(t.points[-1].east, h * math.sin(math.radians(45)), 1e-9),
+    "a straight hole at constant inclination: TVD = MD cos(i), displacement = MD sin(i)",
+)
+B = 10.0
+R = 18000.0 / (math.pi * B)
+kop = 5000.0
+st = [S(0, 0, 90), S(kop, 0, 90)] + [S(kop + k * 100.0, min(90.0, k * B), 90) for k in range(1, 10)]
+st.append(S(kop + 90 / B * 100.0, 90.0, 90))
+t = mc.compute(st)
+last = t.points[-1]
+check(
+    close(last.tvd, kop + R, 1e-7) and close(last.east, R, 1e-7) and close(last.north, 0, 1e-7),
+    "a circular build from vertical to horizontal is exact: TVD = KOP + R, displacement = R",
+)
+check(
+    all(p.dls is None or close(p.dls, B, 1e-9) or p.md <= kop for p in t.points),
+    "dogleg severity of a 10 degree per 100 ft build reads 10",
+)
+md_q = kop + 437.0
+p = mc.at_md(t, md_q)
+phi = (md_q - kop) / R
+check(
+    p is not None
+    and close(p.tvd, kop + R * math.sin(phi), 1e-7)
+    and close(p.east, R * (1 - math.cos(phi)), 1e-7)
+    and close(p.inc, math.degrees(phi), 1e-7),
+    "a point between stations lies on the arc, not on the chord",
+)
+t = mc.compute([S(0, 90, 359), S(100, 90, 1)], mc.Tie(inc=90, azi=359))
+chord = 100 * math.sin(math.radians(1)) / math.radians(1)
+check(
+    close(t.points[-1].dogleg, 2.0, 1e-9)
+    and close(t.points[-1].east, 0.0, 1e-9)
+    and close(t.points[-1].north, chord, 1e-9),
+    "azimuth 359 to 1 is a 2 degree turn through north, not 358 the other way",
+)
+t = mc.compute([S(0, 30, 45), S(100, 30.0000001, 45)], mc.Tie(inc=30, azi=45))
+check(
+    t.ok and close(t.points[-1].tvd, 100 * math.cos(math.radians(30)), 1e-6),
+    "a dogleg near zero is computed by its series",
+)
+check(
+    close(mc.ratio_factor(1e-6), 1.0, 1e-12) and close(mc.ratio_factor(1.0), 2 * math.tan(0.5), 1e-12),
+    "the ratio factor: 1 at a vanishing dogleg, (2/b) tan(b/2) otherwise",
+)
+# reference positions from an independent implementation (wellpathpy 0.5.0, minimum curvature), fixed here
+REFS = {
+    "horizontal": (
+        [
+            (0, 0, 0),
+            (500, 0, 0),
+            (5000, 0, 0),
+            (5500, 10, 45),
+            (6000, 30, 47),
+            (6500, 60, 50),
+            (7000, 90, 52),
+            (12000, 90, 52),
+        ],
+        (6442.448605, 3755.931974, 4728.960958),
+    ),
+    "wraparound": (
+        [(0, 0, 0), (1000, 0, 0), (1500, 20, 350), (2000, 40, 355), (2500, 45, 5), (3000, 45, 12), (4000, 44, 358)],
+        (3358.49409, 1712.593409, 70.980707),
+    ),
+    "s_shape": (
+        [(0, 0, 0), (1000, 0, 0), (2000, 25, 120), (4000, 25, 120), (5000, 0, 120), (8000, 0, 120)],
+        (7749.754994, -637.344997, 1103.913916),
+    ),
+}
+for name, (stations, (tvd, n, e)) in REFS.items():
+    t = mc.compute([S(*x) for x in stations])
+    q = t.points[-1]
+    check(
+        close(q.tvd, tvd, 2e-6) and close(q.north, n, 2e-6) and close(q.east, e, 2e-6),
+        f"agrees with an independent implementation to a millionth of a foot: {name}",
+    )
+t = mc.compute([S(0, 0, 0), S(1000, 10, 10)], azimuth_reference="magnetic", declination=7.0)
+check(close(t.points[-1].azi, 17.0, 1e-12), "a magnetic azimuth is turned to true north by the declination")
+t = mc.compute([S(0, 0, 0), S(1000, 10, 10)], azimuth_reference="grid")
+check(
+    not t.ok and any(i.code == "azimuth_reference" for i in t.issues),
+    "a grid azimuth without its convergence is refused",
+)
+t = mc.compute([S(0, 0, 0), S(1000, 5, 10), S(900, 6, 10)])
+check(not t.ok and any(i.code == "nonmonotonic_md" for i in t.issues), "a depth that goes back stops the computation")
+t = mc.compute([S(0, 0, 0), S(1000, 5, 10), S(1000, 5, 10), S(2000, 6, 12)])
+check(
+    t.ok and any(i.code == "repeated_station" for i in t.issues) and len(t.points) == 3,
+    "a repeated station is dropped once, said",
+)
+t = mc.compute([S(0, 0, 0), S(1000, 5, 10), S(1000, 7, 10)])
+check(
+    not t.ok and any(i.code == "conflicting_station" for i in t.issues), "the same depth with other angles stops it"
+)
+t = mc.compute([S(0, 0, 0), S(1000, 190, 10)])
+check(not t.ok and any(i.code == "inclination_range" for i in t.issues), "an inclination out of range stops it")
+t = mc.compute([S(0, 0, 0), S(1000, float("nan"), 10)])
+check(not t.ok and any(i.code == "missing_value" for i in t.issues), "a missing angle stops it; none is invented")
+t = mc.compute([S(1500, 2, 40), S(2500, 30, 45)])
+check(
+    t.ok and any(i.code == "tie_in" for i in t.issues) and t.points[0].md == 0,
+    "a survey starting below the tie-in says so",
+)
+t = mc.compute([S(*x) for x in REFS["horizontal"][0]])
+d = mc.derive(t)
+assert d is not None and d.kickoff and d.landing and d.toe and d.lateral_md_ft is not None
+check(
+    d.kickoff.md == 5000 and d.landing.md == 7000 and d.toe.md == 12000 and close(d.lateral_md_ft, 5000),
+    "kickoff, landing (heel), toe and lateral length by their stated rules",
+)
+check(
+    close(mc.tvdss(9000, 2700), 6300) and close(mc.elevation(9000, 2700), -6300), "TVD below sea level and elevation"
+)
+random.seed(7)
+worst = 0.0
+for _ in range(40):
+    st = [S(0, 0, 0)]
+    for k in range(1, 30):
+        st.append(
+            S(
+                st[-1].md + random.uniform(20, 300),
+                min(179, max(0, st[-1].inc + random.uniform(-6, 9))),
+                (st[-1].azi + random.uniform(-20, 20)) % 360,
+            )
+        )
+    t = mc.compute(st)
+    for k in range(1, len(t.points)):  # each step's length never exceeds its course length (an arc's chord)
+        a, b = t.points[k - 1], t.points[k]
+        worst = max(worst, math.dist((a.tvd, a.north, a.east), (b.tvd, b.north, b.east)) - (b.md - a.md))
+check(worst <= 1e-9, "no step between stations is longer than the hole between them")
+
+# ------------------------------------------------------------------------------------------------------ units --
+print("units")
+check(
+    U.volume(1, "bbl", "gal") == 42 and close(U.volume(1, "acre_ft", "bbl"), 7758.367, 1e-3),
+    "a barrel is 42 gallons; an acre-foot 7,758.37 barrels",
+)
+check(close(U.volume(U.volume(12345.6, "m3", "acre_ft"), "acre_ft", "m3"), 12345.6, 1e-9), "volumes round-trip")
+check(close(U.rate(1, "bpd", "gpm"), 42 / 1440, 1e-12) and close(U.rate(1440, "gpd", "gpm"), 1, 1e-12), "rates")
+check(close(U.ft(1), 3.28083989, 1e-8) and U.m(1) == 0.3048, "feet and metres")
+check(U.azimuth_delta(359, 1) == 2 and U.azimuth_delta(1, 359) == -2 and U.wrap360(-10) == 350, "azimuth arithmetic")
+check(close(U.rate_over(42 * 1440, 1)["bpd"], 1440, 1e-9), "a volume over a stated number of days as a rate")
+
+# ---------------------------------------------------------------------------------------------------- well ids --
+print("well identity")
+forms = ["31743570", "4231743570", "42-317-43570", "42-317-43570-00", "42317435700000"]
+check(
+    {wellid.api10(f) for f in forms} == {"4231743570"} and wellid.display("31743570") == "42-317-43570",
+    "every common form of an API number is one well",
+)
+check(
+    wellid.well_uid("31743570") == "tx:api:4231743570"
+    and wellid.wellbore_uid("42-317-43570-01") == "tx:api:4231743570-01"
+    and (wellid.parse_uid("tx:api:4231743570-01") or {}).get("sidetrack") == "01",
+    "canonical well and wellbore ids",
+)
+check(
+    wellid.api10("43-317-43570") is None
+    and wellid.api10("123") is None
+    and wellid.county_fips("31743570") == "48317",
+    "a number that is not a Texas API is not one; the county is the API's",
+)
+
+# ------------------------------------------------------------------------------------------------ trajectories --
+print("trajectories from records")
+fr = geodesy.Frame(32.43, -101.89)
+base = {
+    "api": "31799999",
+    "lat": 32.44,
+    "lon": -101.89,
+    "blat": 32.412,
+    "blon": -101.888,
+    "td": 9000,
+    "elev": [2700, "GR"],
+    "horizontal": True,
+    "perf_top": 9300,
+    "perf_bottom": 19100,
+    "lateral_ft": 9800,
+    "compl": "2021-01-01",
+    "frac": {"tvd": 9020.0, "water_gal": 2.0e7},
+    "casing": [[5.5, None, 19200, None, 2000, 8.5, "0"]],
+}
+g = T.build(base, fr, default_ground=2700)
+check(
+    g["class"] == "B" and g["construction"].startswith("horizontal"),
+    "a horizontal with its records is class B, constructed",
+)
+check(
+    close(g["derived"]["heel_md_model_ft"], 9300, 0.11) and T.R_MIN <= g["derived"]["build_radius_ft"] <= T.R_MAX,
+    "the curve is solved so the heel falls at the first perforation's measured depth",
+)
+check(
+    all(s["estimated"] for s in g["segments"]) and any("casing shoe" in c["what"] for c in g["checks"]),
+    "every constructed segment is marked estimated, and the construction is checked against the casing shoe",
+)
+g2 = T.build({**base, "frac": {"tvd": 11000.0}}, fr, default_ground=2700)
+check(
+    g2["derived"]["landing_tvd_ft"] == 9000 and any("cannot be" in c["what"] for c in g2["checks"]),
+    "a vertical depth deeper than the first perforation's measured depth is set aside, and said",
+)
+g3 = T.build({**base, "elev": [247, "KB"]}, fr, default_ground=2700)
+check(
+    g3["depth_reference"]["elevation_ft"] == 2700 and any("filing error" in a for a in g3["assumptions"]),
+    "an elevation far from the area's ground is set aside as a filing error, and said",
+)
+g4 = T.build(
+    {
+        "api": "31799998",
+        "lat": 32.44,
+        "lon": -101.89,
+        "blat": 32.41,
+        "blon": -101.88,
+        "horizontal": True,
+        "hz_permit": {"issued": "2024-01-02", "permitted_td": 9500},
+        "elev": [2700, "GR"],
+    },
+    fr,
+    default_ground=2700,
+)
+check(
+    g4["class"] == "D" and g4["construction"] == "permit", "a permit with no completion is drawn as planned (class D)"
+)
+g5 = T.build(
+    {"api": "31799997", "lat": 32.44, "lon": -101.89, "compl": "1985-01-01", "elev": [2700, "GR"]},
+    fr,
+    default_ground=2700,
+)
+check(g5["class"] == "C" and not g5["path"], "a drilled hole without a depth is locations only: no path is invented")
+g6 = T.build(
+    {
+        "api": "31799996",
+        "lat": 32.44,
+        "lon": -101.89,
+        "blat": 32.44,
+        "blon": -101.89,
+        "td": 9100,
+        "compl": "1984-01-01",
+        "elev": [2700, "GR"],
+        "perf_top": 8100,
+        "perf_bottom": 9050,
+    },
+    fr,
+    default_ground=2700,
+)
+check(
+    g6["class"] == "B" and len(g6["path"]) == 2 and close(g6["path"][1][2], 2700 - 9100) and g6["perforations"],
+    "a vertical hole is drawn straight down to its total depth, its perforations placed by depth",
+)
+check(
+    set(quality.CLASSES) == {"A", "B", "C", "D"}
+    and quality.allows("C", "separation") is False
+    and quality.allows("B", "separation") == "indicative",
+    "the four geometry classes and what each allows",
+)
+
+# ------------------------------------------------------------------------------------------------ formations --
+print("formations")
+cases = {
+    "SPRAYBERRY": "Spraberry",
+    "LOWER SPRABERRY": "Lower Spraberry",
+    "WOLFCAMP B": "Wolfcamp B",
+    "DEAN": "Dean",
+    "SAN ANDRES": "San Andres",
+    "CLEARFORK": "Clear Fork",
+    "JO MILL": "Jo Mill",
+    "ELLENBURGER": "Ellenburger",
+}
+check(all(F.read_name(k) == v for k, v in cases.items()), "filed names read into canonical units")
+check(
+    F.read_name("2ND BONE SPRING", "delaware") == "Second Bone Spring"
+    and F.read_name("2ND BONE SPRING", "midland") is None,
+    "a Delaware Basin name is read in the Delaware framework only",
+)
+check(F.read_name("SOME RANCH SAND") is None, "a name no pattern reads stays unread, never guessed")
+picks = []
+random.seed(3)
+for k in range(40):
+    x, y = random.uniform(-8000, 8000), random.uniform(-8000, 8000)
+    picks.append(F.Pick(f"9{k:07d}", "Dean", "k", 0.0, -6000 + 0.01 * x, x, y, "GR"))
+picks.append(F.Pick("99999999", "Dean", "k", 0.0, -9000.0, 10.0, 10.0, "GR"))
+s = F.surface("Dean", picks, 500.0, (-8000, -8000, 8000, 8000))
+assert s is not None
+check(
+    s is not None and any(a["api"] == "99999999" for a in s["set_aside"]) and s["cross_validation"]["mae_ft"] < 30,
+    "a surface sets a wild pick aside and states its leave-one-out error",
+)
+picks2 = [F.Pick(p.api, "Wolfcamp", "k", 0.0, p.subsea_ft - 250, p.x, p.y, "GR") for p in picks[:40]]
+s2 = F.surface("Wolfcamp", picks2, 500.0, (-8000, -8000, 8000, 8000))
+assert s2 is not None
+b = F.bench_at(-6100.0, 0.0, 0.0, {"Dean": s, "Wolfcamp": s2})
+check(b["unit"] == "Dean" and b["next_unit"] == "Wolfcamp", "a depth between two tops lies in the upper unit")
+top0 = F.surface_at(s, 0.0, 0.0)
+assert top0 is not None
+b2 = F.bench_at(top0 - 0.5 * s["cross_validation"]["mae_ft"], 0.0, 0.0, {"Dean": s, "Wolfcamp": s2})
+check(
+    b2.get("near_boundary") is not None,
+    "a depth within a surface's own error of its top is said to be near the boundary",
+)
+b3 = F.bench_at(-7500.0, 0.0, 0.0, {"Dean": s, "Wolfcamp": s2})
+check(b3["unit"] is None and "not mapped" in b3["why"], "a depth far below the deepest mapped top gets no bench")
+
+# ----------------------------------------------------------------------------------------------- measurements --
+print("measurements")
+d, _, _ = M.segment_distance([0, 0, 0], [1000, 0, 0], [0, 660, 0], [1000, 660, 0])
+check(close(d, 660), "parallel segments: their separation")
+d, _, _ = M.segment_distance([0, 0, 0], [1000, 0, 0], [500, -500, 100], [500, 500, 100])
+check(close(d, 100), "skew segments: the common perpendicular")
+d, _, _ = M.segment_distance([0, 0, 0], [0, 0, 0], [3, 4, 0], [3, 4, 0])
+check(close(d, 5), "two points")
+sep = M.min_separation([[0, 0, -100], [5000, 0, -100]], [[0, 660, -150], [5000, 660, -150]])
+assert sep is not None
+check(
+    close(sep["horizontal_ft"], 660) and close(sep["vertical_ft"], 50),
+    "minimum separation of two paths, across and in depth",
+)
+sq = [[[0, 0], [1000, 0], [1000, 1000], [0, 1000], [0, 0]]]
+fi = M.footage_inside([[-500, 500, 0], [1500, 500, -10]], sq)
+check(
+    close(fi["plan_ft"], 1000, 1e-6) and fi["along_hole_ft"] > 1000,
+    "footage under a polygon, in plan and along the hole",
+)
+fi2 = M.footage_inside([[500, 500, 0], [500, 500, -9000]], sq)
+check(
+    fi2["plan_ft"] == 0 and close(fi2["along_hole_ft"], 9000), "a vertical hole has no plan footage, all of it under"
+)
+ls = M.lateral_spacing(
+    {"heel": {"x": 0, "y": 0, "z": -100}, "toe": {"x": 0, "y": 10000, "z": -100}},
+    {"heel": {"x": 880, "y": 500, "z": -100}, "toe": {"x": 880, "y": 9500, "z": -100}},
+)
+check(
+    ls is not None and close(ls["plan_spacing_ft"], 880) and close(ls["overlap_ft"], 9000),
+    "lateral spacing over the overlap",
+)
+
+# ----------------------------------------------------------------------------------------------- the screener --
+print("the screener")
+today = _dt.date(2026, 12, 20)
+p = SCR.parse(
+    "Show me all Wolfcamp A horizontal wells completed in Martin County during the last three years.", today
+)
+check(
+    p["filters"].get("unit") == "Wolfcamp A"
+    and p["filters"].get("horizontal") is True
+    and p["filters"].get("completed_since") == "2023-12-20",
+    "a question read into editable filters",
+)
+p = SCR.parse("Find the highest-producing wells within five miles of this property", today)
+check(
+    p["filters"].get("sort") == "-cum_oil" and p["filters"].get("radius_mi") == 3.0,
+    "highest-producing, within a radius held",
+)
+p = SCR.parse("Show me every lateral passing beneath this section", today)
+check(
+    p["filters"].get("under_property") is True and p["filters"].get("horizontal") is True,
+    "laterals beneath the section",
+)
+p = SCR.parse("Find operators with at least four new horizontal permits", today)
+check(
+    any("operators cannot be screened" in n for n in p["notes"]) and p["filters"].get("class") == "D",
+    "an operator question is answered with what cannot be screened, never guessed",
+)
+
+# --------------------------------------------------------------------------------------------- water estimates --
+print("water")
+ws = [
+    {
+        "api": "a",
+        "horizontal": True,
+        "depths": {"lateral_ft": 10000},
+        "completion": {"frac": {"base_water_gal": 2.0e7, "start": "2021-01-01"}},
+    },
+    {
+        "api": "b",
+        "horizontal": True,
+        "depths": {"lateral_ft": 10000},
+        "completion": {"frac": {"base_water_gal": 3.0e7, "start": "2022-01-01"}},
+    },
+    {"api": "c", "horizontal": False, "depths": {"lateral_ft": None}, "completion": None},
+]
+i = W.intensity(ws)
+check(
+    i["n"] == 2 and close(i["median_gal_per_ft"], 2500),
+    "reported intensity per perforated foot, from disclosures only",
+)
+e = W.estimate(10000, i)
+check(
+    close(e["median"]["gal"], 2.5e7)
+    and close(e["median"]["bbl"], 2.5e7 / 42, 1e-3)
+    and "not freshwater" in e["basis"],
+    "an estimate in every unit, and never called freshwater demand",
+)
+
+# ------------------------------------------------------------------------------------------ a real Martin scene --
+print("the Martin County scene")
+try:
+    from subsurface import scene as SC
+
+    sc = SC.for_property("tx:48317:a346:bB:s70")
+    c = sc["counts"]
+    check(
+        c["wells"] > 50 and c["class_a"] == 0 and c["under_property"] >= 10,
+        f"real wells, none surveyed, paths under ({c})",
+    )
+    check(
+        sc["property"]["acreage"]["drawn_minus_roll"] == 13.1
+        and sc["property"]["acreage"]["roll_acres_total"] == 625.0,
+        "the roll's 625.0 acres and the drawing's 638.1: a 13.1-acre difference, derived from the records",
+    )
+    check(
+        any(b["kind"] == "survey" and 600 < b["acres"] < 680 for b in sc["boundaries"]), "the survey polygon is held"
+    )
+    rrc = json.load(open(os.path.join(SC.RECORDS, "martin", "dossiers", "sec70-blk-b", "rrc.json"), encoding="utf-8"))
+    names = {str(w.get(k)).strip().upper() for w in rrc["wells"] for k in ("operator", "lease") if w.get(k)}
+    blob = json.dumps(sc).upper()
+    check(names and not any(n in blob for n in names if len(n) > 3), "no operator or lease name reaches the scene")
+    blob_r = REP.html(sc).upper() + REP.markdown(sc).upper() + REP.wells_csv(sc).upper()
+    check(not any(n in blob_r for n in names if len(n) > 3), "nor the report or its exports")
+    q = REP.questions(sc)
+    check(
+        any("does not name" in x for x in q),
+        "the report asks about wells under the land the county list does not name",
+    )
+    gj = REP.geojson(sc)
+    check(
+        gj["type"] == "FeatureCollection" and any(f["geometry"]["type"] == "LineString" for f in gj["features"]),
+        "GeoJSON export carries the paths in three dimensions",
+    )
+    check(
+        "<kml" in REP.kml(sc) and "not a survey station" in REP.points_csv(sc),
+        "KML export, and model points said as such",
+    )
+    lands = [w["landing"]["unit"] for w in sc["wells"] if w.get("landing") and w["landing"].get("unit")]
+    check(lands and set(lands) <= set(F.MIDLAND_ORDER), "every landing read is a Midland Basin unit")
+except Exception as exc:  # noqa: BLE001
+    check(False, f"the Martin County scene builds ({type(exc).__name__}: {exc})")
+
+# ------------------------------------------------------------------------------------------------------- API --
+print("the API")
+from subsurface import flags as FL  # noqa: E402
+
+check(
+    not FL.enabled({}) and FL.enabled({"ACRE_SUBSURFACE": "on"}) and FL.brand({})["name"] == "Renovo Subsurface",
+    "the module is off unless switched on; the brand is configurable",
+)
+check(
+    FL.plan_allowed("pro", {}) and not FL.plan_allowed("basic", {"SUBSURFACE_PLANS": "pro,enterprise"}),
+    "plans can limit the module",
+)
+try:
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+    from subsurface import api as API
+
+    app = FastAPI()
+    API.bind(current=lambda req: {"workspace": {"plan": "pro"}, "id": 1})
+    app.include_router(API.router)
+    cl = TestClient(app)
+    r = cl.get("/api/v1/subsurface/health")
+    check(r.status_code == 200 and r.json()["flags"]["brand"]["name"], "health answers")
+    r = cl.get("/api/v1/subsurface/scene", params={"pid": "tx:48317:a999:bZ:s1"})
+    check(r.status_code == 404, "an unknown property is a 404, with its reason")
+    r = cl.get("/api/v1/subsurface/scene", params={"pid": "not-a-pid"})
+    check(r.status_code == 422, "a malformed property id is refused")
+    r = cl.get("/api/v1/subsurface/scene/point", params={"lat": 40.0, "lon": -100.0})
+    check(r.status_code == 422, "a point outside Texas is refused")
+    r = cl.get("/api/v1/subsurface/water/demand", params={"pid": "tx:48317:a346:bB:s70", "lateral_ft": 10000})
+    check(r.status_code == 200 and r.json()["intensity"]["n"] > 5, "water demand from the area's disclosures")
+    r = cl.post("/api/v1/subsurface/screen/parse", json={"q": "plugged vertical wells"})
+    check(r.json()["filters"] == {"horizontal": False, "status": "plugged"}, "the parse route returns filters only")
+    API.bind(current=lambda req: {"workspace": {"plan": "basic"}, "id": 1})
+    os.environ["SUBSURFACE_PLANS"] = "pro"
+    check(cl.get("/api/v1/subsurface/health").status_code == 403, "a plan without the module is refused")
+    del os.environ["SUBSURFACE_PLANS"]
+except Exception as exc:  # noqa: BLE001
+    check(False, f"the API answers ({type(exc).__name__}: {exc})")
+
+print(f"\n{_n - len(_fails)} of {_n} checks passed")
+if _fails:
+    print(f"{len(_fails)} FAILED")
+    sys.exit(1)

@@ -1,0 +1,25 @@
+# Blockers and what would clear each
+
+Each item says what is blocked, why, and what would clear it.
+
+- **Class A (surveyed) paths.** Directional surveys are filed inside completion packets on `webapps.rrc.texas.gov`,
+  whose robots.txt bars automated retrieval. What would clear it: a person downloads a well's survey and uploads it
+  (a review queue to build), a licensed data vendor's survey file, or the operator's.
+- **Reading scanned surveys, plats, logs.** Installing an OCR engine was declined in this session. What would clear
+  it: a person keys or uploads the stations; text-based PDFs can be read without OCR once a person supplies them.
+- **Operator profiles, operator screening.** Names are not stored; the P-5 number is not in the wells store. What
+  would clear it: read lease-to-operator numbers from the held Production Data Query dump (allowed: numbers only).
+- **Monthly production, decline fits.** The store keeps summaries; the monthly rows are in the 3.7 GB dump held raw.
+  What would clear it: a per-lease monthly extract for the scene's leases (planned next).
+- **Appraisal parcel outline in 3D.** None is cached on this machine; the survey polygon is drawn instead. What
+  would clear it: open the account's site page in the portal once (the portal caches the outline).
+- **Terrain.** USGS elevation services are on this work's do-not-ask list; no DEM is held. What would clear it: a
+  held DEM tile for the county.
+- **Renovo's own laterals, allocations, permit pads.** Renovo needs its PostGIS, which is not on this machine. What
+  would clear it: run Renovo with its database; the integration's adapter reaches it.
+- **County and basin scale in 3D.** A scene is one answer for up to a 3-mile radius. What would clear it: tiled,
+  aggregated answers with level of detail (planned).
+- **Server-side saved scenes and shared stories.** Saved views are kept in the browser today. What would clear it:
+  Two tables in the portal's database, behind the flag.
+- **Pushing this branch.** The brief says nothing is pushed without authorization. What would clear it: Ethan's
+  go-ahead.

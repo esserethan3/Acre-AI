@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renovo Subsurface</title>
+<link rel="stylesheet" href="/static/subsurface.css">
+</head>
+<body>
+<header class="top" role="banner">
+  <div class="brand"><span class="mark" aria-hidden="true"></span><span id="brandName">Renovo Subsurface</span><span class="tag" id="brandTag">Powered by Acre AI</span></div>
+  <nav class="tabs" aria-label="Sections">
+    <button data-view="viewer" class="on">3D Subsurface</button>
+    <button data-view="wells">Wells</button>
+    <button data-view="formations">Formations</button>
+    <button data-view="production">Production</button>
+    <button data-view="water">Water</button>
+    <button data-view="stories">Stories</button>
+    <button data-view="report">Reports</button>
+  </nav>
+  <form class="search" id="search" role="search">
+    <input id="q" type="search" placeholder="Property id, API number, or a question about the wells" aria-label="Search">
+    <button type="submit">Go</button>
+  </form>
+  <a class="back" id="backLink" href="/">Portal</a>
+</header>
+
+<main class="shell">
+  <aside class="left panel" id="left" aria-label="Layers and filters">
+    <button class="collapse" data-target="left" aria-label="Collapse the layers panel">‹</button>
+    <section>
+      <h3>Property</h3>
+      <div id="propTitle" class="prop-title">Loading…</div>
+      <div id="propFacts" class="facts"></div>
+    </section>
+    <section>
+      <h3>Layers</h3>
+      <label><input type="checkbox" data-layer="boundary" checked> Property polygon</label>
+      <label><input type="checkbox" data-layer="curtain"> Polygon walls to depth</label>
+      <label><input type="checkbox" data-layer="wellsB" checked> <i class="sw sw-B"></i> Approximate paths (B)</label>
+      <label><input type="checkbox" data-layer="wellsA" checked> <i class="sw sw-A"></i> Surveyed paths (A)</label>
+      <label><input type="checkbox" data-layer="wellsC" checked> <i class="sw sw-C"></i> Locations only (C)</label>
+      <label><input type="checkbox" data-layer="wellsD" checked> <i class="sw sw-D"></i> Permitted, not drilled (D)</label>
+      <label><input type="checkbox" data-layer="perfs" checked> Perforated intervals</label>
+      <label><input type="checkbox" data-layer="water" checked> Water wells (driller's reports)</label>
+      <label><input type="checkbox" data-layer="picks"> Formation picks</label>
+      <label><input type="checkbox" data-layer="grid" checked> Ground grid</label>
+      <div id="formationLayers" class="formation-layers"></div>
+    </section>
+    <section>
+      <h3>Filters</h3>
+      <label>Profile <select id="fProfile"><option value="">All</option><option value="h">Horizontal</option><option value="v">Vertical</option></select></label>
+      <label>Status <select id="fStatus"><option value="">All</option><option value="producing">Producing</option><option value="shut">Shut in</option><option value="plugged">Plugged</option><option value="permitted">Permitted</option></select></label>
+      <label>Landing <select id="fLanding"><option value="">All</option></select></label>
+      <label><input type="checkbox" id="fUnder"> Only paths under the property</label>
+      <label>Completed since <input id="fSince" type="number" min="1900" max="2100" placeholder="year"></label>
+    </section>
+    <section>
+      <h3>Display</h3>
+      <label>Colour by <select id="colorBy">
+        <option value="class">Geometry class</option><option value="status">Status</option>
+        <option value="landing">Landing unit</option><option value="year">Completion year</option>
+        <option value="cum_oil">Cumulative oil</option><option value="first12_oil">First 12 months' oil</option>
+        <option value="lateral">Lateral length</option><option value="water">Completion water</option>
+        <option value="intensity">Water per lateral foot</option>
+      </select></label>
+      <label>Vertical exaggeration <output id="veOut">1×</output><input id="ve" type="range" min="1" max="10" step="0.5" value="1"></label>
+      <label>Underground opacity <output id="ugOut">70%</output><input id="ug" type="range" min="10" max="100" step="5" value="70"></label>
+      <label>Surface opacity <output id="sfOut">35%</output><input id="sf" type="range" min="0" max="100" step="5" value="35"></label>
+      <label>Depth slice (keep above) <output id="sliceOut">off</output><input id="slice" type="range" min="0" max="100" step="1" value="100"></label>
+      <label>Section along <select id="secAz"><option value="">off</option><option value="0">north–south</option><option value="90">east–west</option><option value="lat">the selected lateral</option></select></label>
+      <label>Section corridor <output id="secWOut">1,000 ft</output><input id="secW" type="range" min="200" max="6000" step="100" value="1000"></label>
+      <div class="row"><label><input type="radio" name="proj" value="persp" checked> Perspective</label><label><input type="radio" name="proj" value="ortho"> Orthographic</label></div>
+      <div class="row"><label><input type="radio" name="bg" value="dark" checked> Dark</label><label><input type="radio" name="bg" value="light"> Light</label></div>
+    </section>
+  </aside>
+
+  <section class="center" aria-label="Three-dimensional subsurface view">
+    <div id="viewport" class="viewport" tabindex="0" aria-label="Subsurface scene: drag to rotate, scroll to zoom, right-drag to pan"></div>
+    <div class="hud presets" role="toolbar" aria-label="Camera">
+      <button data-cam="iso">Iso</button><button data-cam="top">Top</button><button data-cam="north">North</button>
+      <button data-cam="east">East</button><button data-cam="side">Side</button><button data-cam="reset">Reset</button>
+      <button id="btnMeasure" aria-pressed="false" title="Pick two points on wells (M)">Measure</button>
+      <button id="btnShot">PNG</button><button id="btnShare">Share</button><button id="btnSave">Save view</button>
+      <button id="btnFull">Full screen</button>
+    </div>
+    <div class="hud compass" id="compass" aria-hidden="true"><div class="needle"><span>N</span></div></div>
+    <div class="hud scalebar" id="scalebar"></div>
+    <div class="hud depthscale" id="depthscale" aria-hidden="true"></div>
+    <div class="hud coords" id="coords">—</div>
+    <div class="hud tooltip" id="tooltip" hidden></div>
+    <div class="hud measure-out" id="measureOut" hidden></div>
+    <div class="hud banner" id="banner" hidden></div>
+    <div class="overlay-view" id="tableView" hidden></div>
+  </section>
+
+  <aside class="right panel" id="right" aria-label="Inspector">
+    <button class="collapse" data-target="right" aria-label="Collapse the inspector">›</button>
+    <div id="inspector"><p class="muted">Select a well to inspect it. Hover shows what it is.</p></div>
+  </aside>
+</main>
+
+<footer class="bottom" aria-label="Timeline and legend">
+  <div class="timeline">
+    <button id="play" aria-label="Play the development history">▶</button>
+    <button id="stepB" aria-label="Step back a year">‹</button>
+    <button id="stepF" aria-label="Step forward a year">›</button>
+    <input id="tl" type="range" min="0" max="1000" value="1000" aria-label="Date">
+    <output id="tlDate">all records</output>
+    <label class="small">Speed <select id="speed"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+    <label class="small"><input type="checkbox" id="tlAvail"> by the date the record reached the Commission</label>
+  </div>
+  <div class="legend" id="legend"></div>
+</footer>
+<script type="module" src="/static/subsurface.js"></script>
+</body>
+</html>

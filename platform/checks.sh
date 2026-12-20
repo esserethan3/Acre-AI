@@ -58,6 +58,7 @@ run "portal suite"            python3 platform/portal/test_portal.py
 run "tenancy suite"           python3 platform/portal/test_tenancy.py
 run "land records suite"      python3 platform/portal/test_records.py
 run "integration suite"       python3 platform/integration/test_integration.py
+run "subsurface suite"        python3 platform/subsurface/test_subsurface.py
 run "portal browser smoke"    python3 platform/portal/smoke_portal.py
 
 if [ "$1" = "--pyright" ]; then

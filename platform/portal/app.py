@@ -6272,6 +6272,21 @@ if _integration_flags.enabled():
             return _static("preview.html")
 
 
+# -------------------------------------------------------------- subsurface --
+# Renovo Subsurface (platform/subsurface): the wells in three dimensions, mounted only when ACRE_SUBSURFACE is on.
+# With it off the portal answers exactly as before: no route and no page. Its routes use this file's access checks.
+from subsurface import flags as _subsurface_flags                          # noqa: E402
+
+if _subsurface_flags.enabled():
+    from subsurface import api as _subsurface_api                          # noqa: E402
+    _subsurface_api.bind(current=current, require=require)
+    app.include_router(_subsurface_api.router)
+
+    @app.get("/subsurface", response_class=HTMLResponse)
+    def subsurface_page():
+        return _static("subsurface.html")
+
+
 # --------------------------------------------------------------------- pages --
 
 _page_cache: dict = {}

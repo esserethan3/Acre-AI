@@ -113,6 +113,18 @@ def _net_of_gross(lots: dict) -> str:
             else "Net developable acreage not measured")
 
 
+def _both(v):
+    """A stamp that joins two of a layer's areas at one point, "Edwards / Trinity", said as both (2026-12-20); a slash
+    inside one name, "Barton Springs/Edwards Aquifer CD", joins nothing."""
+    return v if v is None else " and ".join(x.strip() for x in str(v).split(" / "))
+
+
+def _aq_gcd(o: dict) -> str:
+    """The memo's aquifer and district cell, each stamp's names said as both."""
+    return (_esc(_stamp(_both(o.get("aquifer")), "outside every major aquifer")) + " / "
+            + _esc(_stamp(_both(o.get("gcd")), "no groundwater district at the centroid")))
+
+
 def _stamp(v, none_text: str) -> str:
     """A stamped field's three states, kept apart: never read (None) is "not evaluated", read and
     empty ("NONE") is the row's own words for none, anything else is the value. A parcel the pass
@@ -840,7 +852,7 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
              f"<tr><th>Assessed land value</th><td>{_money(o.get('land_value'))} ({_money(o.get('land_value_per_acre'))}/acre)</td></tr>"
              f"<tr><th>Electric utility</th><td>{_esc(o.get('electric_utility') or '—')}</td></tr>"
              f"<tr><th>Water / sewer CCN</th><td>{_esc(_stamp(o.get('water_ccn'), 'none'))} / {_esc(_stamp(o.get('sewer_ccn'), 'none'))}</td></tr>"
-             f"<tr><th>Aquifer / district</th><td>{_esc(_stamp(o.get('aquifer'), 'outside every major aquifer'))} / {_esc(_stamp(o.get('gcd'), 'no groundwater district at the centroid'))}</td></tr>"
+             f"<tr><th>Aquifer / district</th><td>{_aq_gcd(o)}</td></tr>"
              f"<tr><th>Industrial development score</th><td>{_esc(ds)}</td></tr>"
              f"<tr><th>Develop-and-sell-lots score</th><td>{_esc(_strategy_line(site))}</td></tr></table>",
              _aerial_figure(site) + _outline_lines(site) + _changes_html(site),

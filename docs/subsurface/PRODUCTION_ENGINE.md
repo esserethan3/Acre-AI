@@ -71,8 +71,11 @@ twelve months with production; months of nought are left out of the fit. Bounds:
 nominal decline from 0.0001 to 50 a year.
 
 Each fit carries: qi, Di, b, the first-year (effective) decline, R² on the logarithm, the typical miss as a share of
-a month's rate, AIC for comparing the four, standard errors from the fit's Jacobian, and any parameter at its bound.
-Only a "well" basis with at least 12 months from the peak is fitted.
+a month's rate, AIC for comparing the four, standard errors from the fit's Jacobian, any parameter at its bound, and
+a grade: "weak" where R² on the logarithm is under 0.5 or a parameter other than b's floor sits at a bound (b at 2,
+or qi or Di), "fair" under 0.75, else "good". A weak fit is shown and said to be weak, and is left out of colours
+and group figures. Only a "well" basis with at least 12 months from the peak is fitted. In the Section 70 scene: 8
+good, 8 fair, 2 weak.
 
 The forecast adds the curve's months to the reported ones until the rate falls to 5 barrels a day or 30 years from
 first production (both assumptions, stated on every result); the modified hyperbolic turns exponential at a terminal

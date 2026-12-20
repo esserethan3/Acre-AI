@@ -22,9 +22,11 @@ Each route, its parameters, then what it answers:
   `horizontal`, `completed_since`, `completed_before`, `under_property`, `min_lateral_ft` and `status`.
 - `POST /screen/parse` with `{"q": "..."}`: `filters`, `understood`, `not_understood`, `notes`. The sentence is read
   into filters, never answered.
-- `GET /report?pid=&fmt=html|md|json`: the report.
-- `GET /export?pid=&fmt=csv|geojson|kml|points`: the wells table; paths and polygons in 3D; model points (never
-  survey stations).
+- `GET /report?pid=&fmt=html|md|json|pdf`: the report; the PDF is printed by the portal's headless browser, and a
+  host without one answers 501 with the way round it (print the HTML).
+- `GET /export?pid=&fmt=csv|geojson|kml|points|months|xlsx`: the wells table; paths and polygons in 3D; model points
+  (never survey stations); every well's months on its basis (a shared lease once); a workbook (About, Wells,
+  Production months, Fits, Operators, Groups, Formations; no name, no formula).
 - `GET /production?pid=&api=&bootstrap=`: one well's months (`series`: basis, leases with their bore counts and P-5
   numbers, `also_on`, `own_months_start_late`, `before_the_dump`, the months), `metrics`, `fit` (the four curves
   with their quality and forecasts), `curves` (each fitted curve month by month), `allocated` (for a horizontal on a

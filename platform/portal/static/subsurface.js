@@ -83,8 +83,8 @@ const RAMP_MODES = {
   per1000_cum: ['bbl / 1,000 ft', 'oil and condensate to date a thousand completed feet, a well\'s own'],
   month_oil: ['bbl', 'oil and condensate reported for the timeline\'s month (the newest held without a date)'],
   gor: ['scf/bbl', 'gas-oil ratio to date, a well\'s own'],
-  decline: ['%', 'first-year decline of the fitted curve (modelled)'],
-  eur: ['bbl', 'modelled recovery from the fitted curve: a research estimate, not reserves'],
+  decline: ['%', 'first-year decline of the fitted curve (modelled); a weak fit is left uncoloured'],
+  eur: ['bbl', 'modelled recovery from the fitted curve: a research estimate, not reserves; weak fits left out'],
   water_cut: ['%', 'water cut of the latest well test filed, not a production volume'],
   tvd: ['ft', 'landing true vertical depth, as drawn'],
   lateral: ['ft', 'lateral length on file'], water: ['gal', 'completion water (FracFocus base water)'],
@@ -115,8 +115,8 @@ function metric(w, m) {
     case 'per1000_first12': return per.first_12_liquids_bbl ?? allocPer(w, 'first_12_per_1000_ft');
     case 'per1000_cum': return per.cumulative_liquids_bbl ?? allocPer(w, 'cumulative_per_1000_ft');
     case 'gor': return own(w) ? (mm.gor_scf_per_bbl ?? null) : null;
-    case 'decline': return (dc.first_year_decline ?? null) === null ? null : dc.first_year_decline * 100;
-    case 'eur': return dc.modelled_recovery_bbl ?? null;
+    case 'decline': return (dc.first_year_decline ?? null) === null || dc.quality === 'weak' ? null : dc.first_year_decline * 100;
+    case 'eur': return dc.quality === 'weak' ? null : (dc.modelled_recovery_bbl ?? null);
     case 'month_oil': return monthOil(w);
     case 'water_cut': { const t = mm.water_cut_from_test; return t && t.value !== null && t.value !== undefined ? t.value * 100 : null; }
     case 'tvd': return (w.derived || {}).landing_tvd_ft ?? null;
@@ -607,7 +607,7 @@ function productionHtml(w) {
   ]);
   if (mo.own_months_start_late) h += `<div class="note">${esc(mo.own_months_start_late.said_as)}.</div>`;
   if ((mo.also_on || []).length) h += `<div class="note">Also on ${mo.also_on.map(L => `lease <code>${esc(L.lease)}</code> (${L.bores_on_it} bores, ${fmt(L.liquids_bbl)} bbl)`).join(', ')}: that lease's months are its own and are not added here.</div>`;
-  if (mo.decline) h += `<div class="note"><b>Fitted decline (modelled)</b>, modified hyperbolic over ${mo.decline.months_fitted} months: first-year decline ${fmt(mo.decline.first_year_decline * 100)}%, b ${fmt(mo.decline.b, 2)}, R² ${fmt(mo.decline.r2_log, 2)} on the logarithm; modelled recovery ${fmt(mo.decline.modelled_recovery_bbl)} bbl, a research estimate and not reserves.</div>`;
+  if (mo.decline) h += `<div class="note"><b>Fitted decline (modelled, ${esc(mo.decline.quality || '')} fit)</b>, modified hyperbolic over ${mo.decline.months_fitted} months: first-year decline ${fmt(mo.decline.first_year_decline * 100)}%, b ${fmt(mo.decline.b, 2)}, R² ${fmt(mo.decline.r2_log, 2)} on the logarithm; modelled recovery ${fmt(mo.decline.modelled_recovery_bbl)} bbl, a research estimate and not reserves.</div>`;
   if (mo.allocated) {
     const r = mo.allocated.range || {}, rg = k => r[k] ? `${fmt(r[k][0])}–${fmt(r[k][1])}` : 'not on file';
     h += `<div class="note"><b>Allocated (modelled)</b>: the lease's months given out among the ${mo.allocated.bores_sharing} bores that report on it${mo.allocated.bores_on_lease !== mo.allocated.bores_sharing ? ` (the completion table lists ${mo.allocated.bores_on_lease})` : ''} by three rules (well test, equal shares, completed length). First 12 months ${rg('first_12_liquids_bbl')} bbl; a 1,000 ft ${rg('first_12_per_1000_ft')} bbl; to date ${rg('cumulative_liquids_bbl')} bbl. The spread is the allocation's uncertainty; none of it is a reported figure.</div>`;
@@ -656,7 +656,7 @@ async function loadProduction(w) {
     $('#prodFit').innerHTML = `<div class="note"><b>Decline curves fitted</b> to ${f.months_fitted} months from ${esc(f.start_month)} (oil and condensate, a month's volume over its days). Best by AIC: <b>${esc((f.best_by_aic || '').replace('_', ' '))}</b>. ${esc(f.note)}. Assumptions: terminal decline ${fmt(f.assumptions.terminal_decline_a_year * 100)}% a year, stop at ${fmt(f.assumptions.stops_at_bpd)} bbl a day or ${f.assumptions.horizon_years_from_first_production} years. ${esc(f.is_not)}.</div>` + table(rows, [
       ['Model', r => esc(r[0].replace('_', ' '))], ['qi bbl/d', r => r[1].qi_bpd], ['Di a year', r => r[1].di_nominal_a_year], ['b', r => r[1].b],
       ['First-year decline', r => fmt(r[1].first_year_decline * 100) + '%'], ['R² (log)', r => r[1].r2_log], ['Typical miss', r => esc(r[1].typical_miss)],
-      ['AIC', r => r[1].aic], ['Modelled recovery bbl', r => r[1].forecast.modelled_recovery_bbl]]);
+      ['AIC', r => r[1].aic], ['Fit', r => esc(r[1].quality || '')], ['Modelled recovery bbl', r => r[1].forecast.modelled_recovery_bbl]]);
   } else if (f.reason) $('#prodFit').innerHTML = `<div class="note">No decline curve: ${esc(f.reason)}.</div>`;
   const bb = $('#pcBoot');
   if (bb) bb.onclick = async () => {
@@ -902,7 +902,10 @@ async function showView(v) {
       <li><a href="${API}/export?${q}&fmt=csv">Wells table (CSV)</a></li>
       <li><a href="${API}/export?${q}&fmt=geojson">Wells and polygons in 3D (GeoJSON)</a></li>
       <li><a href="${API}/export?${q}&fmt=kml">Wells and polygons in 3D (KML, absolute altitude)</a></li>
-      <li><a href="${API}/export?${q}&fmt=points">Each path's model points (CSV: construction points, not survey stations)</a></li></ul>
+      <li><a href="${API}/export?${q}&fmt=points">Each path's model points (CSV: construction points, not survey stations)</a></li>
+      <li><a href="${API}/export?${q}&fmt=months">Production months on each well's basis (CSV; a shared lease once)</a></li>
+      <li><a href="${API}/export?${q}&fmt=xlsx">Workbook: wells, months, fits, operators, groups, formations (Excel)</a></li>
+      <li><a href="${API}/report?${q}&fmt=pdf" target="_blank">The report as a PDF (printed by the portal's browser)</a></li></ul>
       <p class="muted">A PNG of the current view: the PNG button on the viewer.</p>`;
   }
 }

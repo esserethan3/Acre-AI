@@ -13,8 +13,8 @@ scene. Nothing here writes to the portal's database.
     GET  /water/demand?pid=&lateral_ft=&wells=&since=   the area's reported intensity, and an estimate
     GET  /screen?pid=&...                          the scene's wells through structured filters (screen.py)
     POST /screen/parse   {"q": "..."}              a sentence read into those filters, deterministically, never answered
-    GET  /report?pid=&fmt=html|md|json             the property's subsurface report (report.py)
-    GET  /export?pid=&fmt=csv|geojson|kml|points   the wells, their paths and their model points
+    GET  /report?pid=&fmt=html|md|json|pdf         the property's subsurface report (report.py)
+    GET  /export?pid=&fmt=csv|geojson|kml|points|months|xlsx   wells, paths, model points, months, a workbook
     GET  /production?pid=&api=&bootstrap=          a well's months, figures, decline curves (production.py)
     GET  /production/area?pid=                     every well's months, compactly, for colouring by a month
     GET  /production/compare?pid=&by=              the wells in groups: landing, vintage, lateral, operator
@@ -41,8 +41,8 @@ _lock = threading.Lock()
 CACHE_SECONDS = 900
 
 
-def bind(*, current, require=None) -> None:
-    _h.update(current=current, require=require)
+def bind(*, current, require=None, chrome: str | None = None) -> None:
+    _h.update(current=current, require=require, chrome=chrome)
 
 
 def _user(request: Request) -> dict:
@@ -255,7 +255,34 @@ def report(request: Request, pid: str, fmt: str = "html", radius_mi: float | Non
         return PlainTextResponse(REP.markdown(sc), media_type="text/markdown; charset=utf-8")
     if fmt == "html":
         return HTMLResponse(REP.html(sc))
-    raise HTTPException(422, "fmt is html, md or json")
+    if fmt == "pdf":
+        return Response(_pdf(REP.html(sc)), media_type="application/pdf",
+                        headers={"Content-Disposition": f'inline; filename="subsurface_{pid.replace(":", "_")}.pdf"'})
+    raise HTTPException(422, "fmt is html, md, json or pdf")
+
+
+def _pdf(page: str) -> bytes:
+    """The printable report printed to PDF by the headless browser the portal prints its own reports with."""
+    import os
+    import subprocess
+    import tempfile
+
+    chrome = _h.get("chrome")
+    if not chrome:
+        raise HTTPException(501, "no headless browser on this host: print the HTML report from a browser")
+    with tempfile.TemporaryDirectory() as d:
+        src, out = os.path.join(d, "report.html"), os.path.join(d, "report.pdf")
+        with open(src, "w", encoding="utf-8") as fh:
+            fh.write(page)
+        flags = ["--headless=new", "--disable-gpu", "--no-pdf-header-footer"] + (
+            [] if os.environ.get("ACRE_CHROME_SANDBOX") == "1" else ["--no-sandbox"]
+        )
+        subprocess.run([chrome, *flags, f"--print-to-pdf={out}", "file://" + src], check=False, timeout=120,
+                       capture_output=True)
+        if not os.path.exists(out):
+            raise HTTPException(500, "the browser did not produce a PDF")
+        with open(out, "rb") as fh:
+            return fh.read()
 
 
 @router.get("/export")
@@ -271,8 +298,13 @@ def export(request: Request, pid: str, fmt: str = "csv", radius_mi: float | None
         body, mt, ext = REP.kml(sc), "application/vnd.google-earth.kml+xml", "kml"
     elif fmt == "points":
         body, mt, ext = REP.points_csv(sc), "text/csv; charset=utf-8", "points.csv"
+    elif fmt == "months":
+        body, mt, ext = REP.months_csv(sc), "text/csv; charset=utf-8", "months.csv"
+    elif fmt == "xlsx":
+        body = REP.workbook(sc)
+        mt, ext = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "xlsx"
     else:
-        raise HTTPException(422, "fmt is csv, geojson, kml or points")
+        raise HTTPException(422, "fmt is csv, geojson, kml, points, months or xlsx")
     return Response(
         body, media_type=mt, headers={"Content-Disposition": f'attachment; filename="subsurface_{name}.{ext}"'}
     )

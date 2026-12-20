@@ -100,6 +100,56 @@ def questions(sc: dict) -> list[str]:
     return out
 
 
+def _monthly_cols(mo: dict) -> dict:
+    """A well's figures from the months held, on its basis; a lease's to-date figure is said to be the lease's."""
+    if not mo.get("held"):
+        return {"months_basis": None, "lease": None, "operator_no": None, "liquids_to_date_bbl": None,
+                "first_12_liquids_bbl": None, "first_12_per_1000_ft_bbl": None, "gor_scf_per_bbl": None,
+                "first_year_decline_fitted": None, "modelled_recovery_bbl": None, "allocated_first_12_bbl": None}
+    m = mo.get("metrics") or {}
+    f12 = (m.get("first_months") or {}).get("12") or {}
+    dec = mo.get("decline") or {}
+    al = (mo.get("allocated") or {}).get("range") or {}
+    rng = al.get("first_12_liquids_bbl")
+    return {
+        "months_basis": mo.get("basis"),
+        "lease": ";".join(L["lease"] for L in mo.get("leases") or []),
+        "operator_no": ";".join(mo.get("operators_now") or []),
+        "liquids_to_date_bbl": (m.get("cumulative") or {}).get("liquids_bbl"),
+        "first_12_liquids_bbl": f12.get("liquids_bbl"),
+        "first_12_per_1000_ft_bbl": (m.get("per_1000_ft") or {}).get("first_12_liquids_bbl"),
+        "gor_scf_per_bbl": m.get("gor_scf_per_bbl"),
+        "first_year_decline_fitted": dec.get("first_year_decline"),
+        "modelled_recovery_bbl": dec.get("modelled_recovery_bbl"),
+        "allocated_first_12_bbl": f"{rng[0]}-{rng[1]}" if rng else None,
+    }
+
+
+def _production_facts(sc: dict) -> dict:
+    from . import production as PR
+
+    wells = sc["wells"]
+    sp = sc.get("production") or {}
+    fitted = []
+    for w in wells:
+        mo = ((w.get("production") or {}).get("monthly") or {})
+        d = mo.get("decline")
+        if d:
+            fitted.append({"api": w["api"], "first_month": (mo.get("metrics") or {}).get("first_month"),
+                           "first_year_decline": d["first_year_decline"], "b": d["b"], "r2_log": d["r2_log"],
+                           "months_fitted": d["months_fitted"], "modelled_recovery_bbl": d["modelled_recovery_bbl"],
+                           "quality": d.get("quality")})
+    return {
+        "summary": {k: sp.get(k) for k in ("wells_with_months", "wells_fitted", "wells_allocated", "extracts")},
+        "assumptions": sp.get("assumptions"),
+        "operators": PR.operators(wells)["operators"],
+        "groups_by_landing": PR.compare(wells, "landing")["groups"],
+        "fitted": sorted(fitted, key=lambda r: r["api"]),
+        "said_as": "A well's own figures come from a lease of its own; a shared lease's are the lease's, shown once; "
+        "allocations and fitted curves are modelled, and modelled recovery is not reserves.",
+    }
+
+
 def facts(sc: dict) -> dict:
     p = sc.get("property") or {}
     wells = sc["wells"]
@@ -125,6 +175,7 @@ def facts(sc: dict) -> dict:
                 "cum_oil_bbl": (prod.get("cumulative") or {}).get("oil_bbl"),
                 "cum_gas_mcf": (prod.get("cumulative") or {}).get("gas_mcf"),
                 "production_basis": prod.get("basis"),
+                **_monthly_cols(prod.get("monthly") or {}),
                 "frac_water_gal": ((w.get("completion") or {}).get("frac") or {}).get("base_water_gal"),
             }
         )
@@ -152,6 +203,7 @@ def facts(sc: dict) -> dict:
             for u, s in surf.items()
         },
         "water_wells": (sc.get("water") or {}).get("count"),
+        "production": _production_facts(sc),
         "questions": questions(sc),
         "limitations": sc.get("limitations"),
     }
@@ -195,6 +247,7 @@ def markdown(sc: dict) -> str:
             f"{(r['landing_unit'] or '—') + (' (near a boundary)' if r['landing_near_boundary'] else '')} | "
             f"{_fmt(r['under_property_ft'])} | {_fmt(r['cum_oil_bbl'])} | {r['production_basis'] or '—'} |"
         )
+    L += _production_md(f["production"])
     L += ["", "## The formations", "", "Tops as operators filed them, interpolated where enough picks lie:", ""]
     for u, s in f["formations"].items():
         L.append(
@@ -210,6 +263,181 @@ def markdown(sc: dict) -> str:
         "",
     ]
     return "\n".join(L)
+
+
+def _production_md(pf: dict) -> list[str]:
+    s = pf["summary"]
+    L = ["", "## Production", "", pf["said_as"], "",
+         f"Months held for {s.get('wells_with_months') or 0} wells ({', '.join(s.get('extracts') or []) or 'none'}); "
+         f"{s.get('wells_fitted') or 0} fitted; {s.get('wells_allocated') or 0} shared-lease horizontals allocated "
+         "(modelled).", "", "Operators by Commission number (P-5), each lease summed once:", "",
+         "| P-5 | Wells | Horizontal | Under the property | Leases | Leases' oil + condensate bbl |",
+         "|---|---|---|---|---|---|"]
+    for o in pf["operators"]:
+        L.append(f"| {o['operator_no']} | {o['wells']} | {o['horizontal']} | {o['under_property']} | {o['leases']} | "
+                 f"{_fmt(o['leases_liquids_bbl'])} |")
+    L += ["", "Drilled horizontals by landing unit (a well's own figures; P50 with P90 to P10 and n):", "",
+          "| Landing | Bores | Own lease | Shared | First 12 months a 1,000 ft, bbl | Fitted first-year decline % |",
+          "|---|---|---|---|---|---|"]
+    for k, g in pf["groups_by_landing"].items():
+        a, d = g["first_12_liquids_per_1000_ft"], g["first_year_decline_pct"]
+        L.append(f"| {k} | {g['bores']} | {g['well_basis']} | {g['lease_basis']} | {_sum_s(a)} | {_sum_s(d)} |")
+    if pf["fitted"]:
+        L += ["", "Fitted declines (modified hyperbolic; modelled, not reserves). A weak fit (R² on the logarithm "
+              "under 0.5, or a parameter at a bound) is shown and left out of the group figures:", "",
+              "| API | First month | Months fitted | First-year decline | b | R² (log) | Fit "
+              "| Modelled recovery bbl |",
+              "|---|---|---|---|---|---|---|---|"]
+        for r in pf["fitted"]:
+            dec = f"{r['first_year_decline'] * 100:.0f}%"
+            q = r.get("quality") or "—"
+            L.append(f"| {r['api']} | {r['first_month']} | {r['months_fitted']} | {dec} | "
+                     f"{r['b']:.2f} | {r['r2_log']:.2f} | {q} | {_fmt(r['modelled_recovery_bbl'])} |")
+    return L
+
+
+def _production_html(pf: dict, e) -> str:
+    s = pf["summary"]
+    ops = "".join(
+        f"<tr><td>{e(o['operator_no'])}</td><td class=n>{o['wells']}</td><td class=n>{o['horizontal']}</td>"
+        f"<td class=n>{o['under_property']}</td><td class=n>{o['leases']}</td>"
+        f"<td class=n>{e(_fmt(o['leases_liquids_bbl']))}</td></tr>"
+        for o in pf["operators"]
+    )
+    grp = "".join(
+        f"<tr><td>{e(k)}</td><td class=n>{g['bores']}</td><td class=n>{g['well_basis']}</td>"
+        f"<td class=n>{g['lease_basis']}</td><td>{e(_sum_s(g['first_12_liquids_per_1000_ft']))}</td>"
+        f"<td>{e(_sum_s(g['first_year_decline_pct']))}</td></tr>"
+        for k, g in pf["groups_by_landing"].items()
+    )
+    fit = "".join(
+        f"<tr><td>{e(r['api'])}</td><td>{e(r['first_month'])}</td><td class=n>{r['months_fitted']}</td>"
+        f"<td class=n>{r['first_year_decline'] * 100:.0f}%</td><td class=n>{r['b']:.2f}</td>"
+        f"<td class=n>{r['r2_log']:.2f}</td><td>{e(r.get('quality') or '—')}</td>"
+        f"<td class=n>{e(_fmt(r['modelled_recovery_bbl']))}</td></tr>"
+        for r in pf["fitted"]
+    )
+    return (
+        f"<h2>Production</h2><p>{e(pf['said_as'])} Months held for {s.get('wells_with_months') or 0} wells; "
+        f"{s.get('wells_fitted') or 0} fitted; {s.get('wells_allocated') or 0} shared-lease horizontals allocated "
+        "(modelled).</p>"
+        "<h3>Operators by Commission number (P-5)</h3><table><tr><th>P-5</th><th>Wells</th><th>Horizontal</th>"
+        f"<th>Under the property</th><th>Leases</th><th>Leases' oil + condensate bbl</th></tr>{ops}</table>"
+        "<h3>Drilled horizontals by landing unit</h3><table><tr><th>Landing</th><th>Bores</th><th>Own lease</th>"
+        "<th>Shared</th><th>First 12 months a 1,000 ft, bbl: P50 (P90 to P10, n)</th>"
+        f"<th>Fitted first-year decline %</th></tr>{grp}</table>"
+        + (
+            "<h3>Fitted declines (modified hyperbolic; modelled, not reserves)</h3><table><tr><th>API</th>"
+            "<th>First month</th><th>Months fitted</th><th>First-year decline</th><th>b</th><th>R² (log)</th>"
+            f"<th>Fit</th><th>Modelled recovery bbl</th></tr>{fit}</table>"
+            "<p class=note>A weak fit (R² on the logarithm under 0.5, or a parameter at a bound) is shown and "
+            "left out of the group figures.</p>"
+            if fit
+            else ""
+        )
+    )
+
+
+def _sum_s(a: dict) -> str:
+    return f"{_fmt(a['p50'])} ({_fmt(a['p90'])} to {_fmt(a['p10'])}, n {a['n']})" if a.get("n") else "—"
+
+
+def months_csv(sc: dict) -> str:
+    """Every well's months on its basis: a well's own lease once under its API, a shared lease once under the
+    lease with the bores on it. Volumes as reported; no water (Texas reports carry none)."""
+    from . import production as PR
+
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(["row_kind", "api_or_lease", "basis", "bores", "yyyymm", "oil_bbl", "gas_mcf", "condensate_bbl",
+                "casinghead_mcf"])
+    seen: set = set()
+    for x in sc["wells"]:
+        mo = ((x.get("production") or {}).get("monthly") or {})
+        if not mo.get("held"):
+            continue
+        s = PR.series(x["api8"])
+        if s is None:
+            continue
+        if s["basis"] == "well":
+            for m in s["months"]:
+                w.writerow(["well", x["api"], "well", 1, *m])
+            continue
+        key = tuple(sorted(L["lease"] for L in s["leases"] if L["counted"]))
+        if key in seen:
+            continue
+        seen.add(key)
+        bores = [y["api"] for y in sc["wells"] if set(L["lease"] for L in (((y.get("production") or {}).get(
+            "monthly") or {}).get("leases") or [])) & set(key)]
+        for m in s["months"]:
+            w.writerow(["lease", ";".join(key), "lease", " ".join(bores), *m])
+    return buf.getvalue()
+
+
+def workbook(sc: dict) -> bytes:
+    """The report's figures as an Excel workbook: About, Wells, Production months, Fits, Operators, Groups,
+    Formations. No name is in it."""
+    from openpyxl import Workbook
+    from openpyxl.styles import Alignment, Font
+    from openpyxl.utils import get_column_letter
+
+    f = facts(sc)
+    pf = f["production"]
+    rows_m = list(csv.reader(io.StringIO(months_csv(sc))))
+    cols_w = list(f["wells"][0].keys()) if f["wells"] else ["api"]
+    sheets = [
+        ("About", ["Field", "Value"], [
+            ["Title", f["title"]], ["Built", f["built"]], ["Wells store", f["store"].get("store")],
+            ["Production in the store to", f["store"].get("production_latest_month")],
+            ["Production months", "; ".join(pf["summary"].get("extracts") or [])], ["Production basis", pf["said_as"]],
+            ["Assumptions of the fits", json.dumps(pf.get("assumptions"))],
+            ["Is not", "a title opinion, an engineering design, a reserves estimate or anti-collision analysis"],
+            ["Names", "no operator, lease or well name is in this workbook"]]),
+        ("Wells", cols_w, [[r.get(c) for c in cols_w] for r in f["wells"]]),
+        ("Production months", rows_m[0], rows_m[1:]),
+        ("Fits", ["API", "First month", "Months fitted", "First-year decline", "b", "R2 (log)",
+                  "Modelled recovery bbl (not reserves)"],
+         [[r["api"], r["first_month"], r["months_fitted"], r["first_year_decline"], r["b"], r["r2_log"],
+           r["modelled_recovery_bbl"]] for r in pf["fitted"]]),
+        ("Operators", ["P-5", "Wells", "Horizontal", "Under the property", "Leases", "Leases' oil + condensate bbl",
+                       "Leases' gas mcf"],
+         [[o["operator_no"], o["wells"], o["horizontal"], o["under_property"], o["leases"], o["leases_liquids_bbl"],
+           o["leases_gas_mcf"]] for o in pf["operators"]]),
+        ("Groups", ["Landing", "Bores", "Own lease", "Shared lease", "First 12 mo a 1,000 ft P50", "P90", "P10", "n"],
+         [[k, g["bores"], g["well_basis"], g["lease_basis"], g["first_12_liquids_per_1000_ft"].get("p50"),
+           g["first_12_liquids_per_1000_ft"].get("p90"), g["first_12_liquids_per_1000_ft"].get("p10"),
+           g["first_12_liquids_per_1000_ft"].get("n")] for k, g in pf["groups_by_landing"].items()]),
+        ("Formations", ["Unit", "Picks", "Leave-one-out mean error ft", "Set aside"],
+         [[u, s["picks"], s["mae_ft"], s["set_aside"]] for u, s in f["formations"].items()]),
+    ]
+    wb = Workbook()
+    for i, (name, cols, rows) in enumerate(sheets):
+        sh = wb.active if i == 0 and wb.active is not None else wb.create_sheet()
+        sh.title = name
+        sh.append(list(cols))
+        for c in sh[1]:
+            c.font = Font(bold=True)
+        for r in rows:
+            sh.append([_cell(v) for v in r])
+        for j, col in enumerate(sh.columns, 1):
+            width = max([10] + [len(str(c.value or "")) + 2 for c in col[:200]])
+            sh.column_dimensions[get_column_letter(j)].width = min(60, width)
+            for c in col[1:]:
+                c.alignment = Alignment(wrap_text=False, vertical="top")
+        sh.freeze_panes = "A2"
+    buf = io.BytesIO()
+    wb.save(buf)
+    return buf.getvalue()
+
+
+def _cell(v):
+    if isinstance(v, (list, dict)):
+        return json.dumps(v)
+    if isinstance(v, str) and v[:1] in ("=", "+", "-", "@") and not v.lstrip("-").replace(".", "", 1).isdigit():
+        return "'" + v  # never a formula
+    if isinstance(v, str) and v.lstrip("-").isdigit() and len(v) < 16:
+        return int(v)
+    return v
 
 
 def html(sc: dict) -> str:
@@ -266,6 +494,7 @@ path under the property; {c["surface_on_property"]} with a surface location on i
 <th>Under property ft</th><th>Cum oil bbl</th><th>Production basis</th></tr>{rows}</table>
 <p class=note>* within the formation surfaces' own error of a boundary. Footage under the property is measured on the
 constructed path in plan: a research figure, not a production allocation.</p>
+{_production_html(f["production"], e)}
 <h2>The formations</h2><ul>{forms}</ul>
 <h2>Open questions</h2><ul>{qs}</ul>
 <h2>Limitations</h2><ul>{lim}</ul>

@@ -49,7 +49,9 @@ it in a running portal with real records.
 | Articles | activity feed with review queue | Not started |
 | Economics | well and water scenarios | Not started |
 | Reports | HTML, Markdown, CSV, GeoJSON, KML, model points | Verified end to end |
-| Reports | PDF, Excel, glTF, LAS | Not started |
+| Reports | production in the report: operators by P-5, groups, fits with their grade | Tested |
+| Reports | PDF (printed by the portal's browser), Excel workbook, production months CSV | Verified end to end |
+| Reports | glTF, LAS | Not started |
 | Product | flag, brand, plan limits, property page action | Tested |
 | Scale | county and basin scale (tiles, level of detail, instancing) | Not started |
 | Deployment | push and merge of this branch | Requires authorization |

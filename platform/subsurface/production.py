@@ -535,6 +535,7 @@ def fit(s: dict, models: Iterable[str] = MODELS, dmin: float = D_MIN) -> dict:
             "r2_log": round(1 - sse / sst, 4) if sst > 0 else None,
             "rmse_log": round(math.sqrt(sse / n), 4),
             "typical_miss": f"{(math.exp(math.sqrt(sse / n)) - 1) * 100:.0f}% of a month's rate",
+            "quality": None,
             "aic": round(n * math.log(max(sse, 1e-12) / n) + 2 * k, 2),
             "standard_errors": None if se is None else {
                 "ln_qi": round(se[0], 4), "di": round(se[1], 4), **({"b": round(se[2], 4)} if nb else {})},
@@ -542,6 +543,7 @@ def fit(s: dict, models: Iterable[str] = MODELS, dmin: float = D_MIN) -> dict:
                          or abs(v - z) < 1e-6],
         }
         rec["forecast"] = forecast(s, model, qi, di, b, start, dmin)
+        rec["quality"] = fit_quality(rec)
         res[model] = rec
     fitted = {m: v for m, v in res.items() if v.get("state") == "fitted"}
     out.update(
@@ -554,6 +556,18 @@ def fit(s: dict, models: Iterable[str] = MODELS, dmin: float = D_MIN) -> dict:
         "choice for a forecast, its terminal decline being an assumption",
     )
     return out
+
+
+def fit_quality(m: dict) -> str:
+    """"weak" where the curve misses most of the months' spread (R² on the logarithm under 0.5) or a parameter sits at
+    a bound other than b's floor (b at 0.01 is an exponential, a fair answer; b at 2 or qi or Di at a bound is the
+    fit running out of room); "fair" under 0.75; else "good". A weak fit is shown, said to be weak, and left out of
+    colours and group figures."""
+    r2 = m.get("r2_log")
+    bounds = [b for b in m.get("at_bound") or [] if b != "b" or (m.get("b") or 0) > 1.99]
+    if r2 is None or r2 < 0.5 or bounds:
+        return "weak"
+    return "fair" if r2 < 0.75 else "good"
 
 
 def effective_decline(model: str, di: float, b: float, dmin: float = D_MIN) -> float:
@@ -767,7 +781,7 @@ def compare(wells: list[dict], by: str = "landing", horizontal_only: bool = True
         own = [w for w in ws if _mon(w).get("basis") == "well"]
         mets = [_mon(w).get("metrics") or {} for w in own]
         per = [m.get("per_1000_ft") or {} for m in mets]
-        dec = [_mon(w).get("decline") or {} for w in own]
+        dec = [d if d.get("quality") != "weak" else {} for d in (_mon(w).get("decline") or {} for w in own)]
         ft = [(w.get("depths") or {}).get("lateral_ft") for w in ws]
         out[str(k)] = {
             "bores": len(ws),
@@ -787,7 +801,8 @@ def compare(wells: list[dict], by: str = "landing", horizontal_only: bool = True
         "groups": out,
         "said_as": "P90 is the low case (nine in ten bores do better), P10 the high; n is how many bores each figure "
         "has. Per-foot figures are a well-basis bore's own production over its completed length; a lease's "
-        "production is never given to one of its bores. Modelled recovery is a research estimate, not reserves.",
+        "production is never given to one of its bores. Modelled recovery is a research estimate, not reserves; "
+        "a weak fit is left out of the decline and recovery figures.",
     }
 
 

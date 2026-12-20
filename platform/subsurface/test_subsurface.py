@@ -551,6 +551,13 @@ gap["months"][7] = [gap["months"][7][0], 0, 0, 0, 0]
 sh = PR.metrics(gap)["shut_in"]
 check(sh["months_without_a_report"] == 1 and sh["months_shut_in"] == 1,
       "a month with no filed report is unknown, a filed nought is a shut-in month: neither is taken for the other")
+check(
+    PR.fit_quality({"r2_log": 0.3, "at_bound": [], "b": 1.0}) == "weak"
+    and PR.fit_quality({"r2_log": 0.9, "at_bound": ["b"], "b": 2.0}) == "weak"
+    and PR.fit_quality({"r2_log": 0.9, "at_bound": ["b"], "b": 0.01}) == "good"
+    and PR.fit_quality({"r2_log": 0.6, "at_bound": [], "b": 0.8}) == "fair",
+    "a fit is weak when it misses most of the spread or runs out of room, and b at its floor is an exponential",
+)
 short = _synthetic(6, lambda t: 300.0)
 check(PR.fit(short)["state"] == "not fitted" and "too few" in PR.fit(short)["reason"], "too few months are not fitted")
 lease = dict(syn, basis="lease")
@@ -584,7 +591,12 @@ try:
     check(all(w["production"]["monthly"]["metrics"].get("per_1000_ft") is None
               for w in wp if w["production"]["monthly"]["basis"] == "lease"),
           "a shared lease gives no well a per-foot figure")
+    weak = [w for w in dec if w["production"]["monthly"]["decline"].get("quality") == "weak"]
     cmpd = PR.compare(sc["wells"], "landing")
+    n_dec = sum(g["first_year_decline_pct"].get("n", 0) for g in cmpd["groups"].values())
+    hz_fit = [w for w in dec if w["horizontal"] and w["class"] in ("A", "B") and (w.get("landing") or {}).get("unit")]
+    check(n_dec == len([w for w in hz_fit if w not in weak]),
+          f"a weak fit is left out of the group figures ({len(weak)} weak of {len(dec)})")
     check(cmpd["groups"] and all(g["well_basis"] + g["lease_basis"] + g["without_months"] <= g["bores"]
                                  for g in cmpd["groups"].values()), "the groups count their bores by basis")
     ops = PR.operators(sc["wells"])
@@ -607,6 +619,25 @@ try:
     blob = json.dumps([PR.operators(sc["wells"]), PR.compare(sc["wells"], "operator"),
                        [PR.series(w["api8"]) for w in wp[:30]]]).upper()
     check(not any(n in blob for n in names if len(n) > 3), "no operator or lease name reaches the production figures")
+    md = REP.markdown(sc)
+    mc_csv = REP.months_csv(sc)
+    check("## Production" in md and "not reserves" in md and "| P-5 |" in md,
+          "the report carries production on its basis, the operators by number and the fits as modelled")
+    lines = mc_csv.splitlines()
+    kinds = {ln.split(",")[0] for ln in lines[1:]}
+    check(len(lines) > 1000 and kinds <= {"well", "lease"} and "lease" in kinds,
+          "the months export gives each well's own months, and a shared lease's once")
+    import io as _io
+
+    from openpyxl import load_workbook
+
+    wb = load_workbook(_io.BytesIO(REP.workbook(sc)), read_only=True)
+    check(set(wb.sheetnames) >= {"About", "Wells", "Production months", "Fits", "Operators", "Groups", "Formations"},
+          "the workbook holds the wells, months, fits, operators, groups and formations")
+    cells = " ".join(str(c) for ws_ in wb.worksheets for row in ws_.iter_rows(values_only=True) for c in row if c)
+    check(not any(n in cells.upper() for n in names if len(n) > 3) and not any(
+        str(c).startswith("=") for ws_ in wb.worksheets for row in ws_.iter_rows(values_only=True) for c in row if c),
+        "no name and no formula in the workbook")
 except Exception as exc:  # noqa: BLE001
     check(False, f"the scene's production figures ({type(exc).__name__}: {exc})")
 
@@ -652,6 +683,10 @@ try:
     check(r.status_code == 422, "an unknown grouping is refused")
     r = cl.get("/api/v1/subsurface/production/typecurve", params={"pid": pid, "months": 500})
     check(r.status_code == 422, "a type curve past ten years is refused")
+    r = cl.get("/api/v1/subsurface/report", params={"pid": pid, "fmt": "pdf"})
+    check(r.status_code == 501, "a PDF without a headless browser on the host is refused, with the way round it")
+    r = cl.get("/api/v1/subsurface/export", params={"pid": pid, "fmt": "xlsx"})
+    check(r.status_code == 200 and r.content[:2] == b"PK", "the workbook export")
     r = cl.get("/api/v1/subsurface/operators", params={"pid": pid})
     check(r.status_code == 200 and r.json()["operators"], "the operators by number")
     r = cl.get("/api/v1/subsurface/production/area", params={"pid": pid})

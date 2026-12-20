@@ -4,7 +4,8 @@ Recorded 2026-12-20 (UTC) on branch `feature/renovo-subsurface`. Every figure he
 
 ## The suite (`platform/subsurface/test_subsurface.py`)
 
-104 of 104 checks passed (78 at the first commit, b7af74ed; 26 added with production). The production checks: Arps'
+112 of 112 checks passed (78 at the first commit, b7af74ed; 26 added with production; 8 with the report's
+production section, the months CSV, the workbook, the PDF route and the fit grades). The production checks: Arps'
 curves against their formulas; the hyperbolic tending to the exponential and equal to the harmonic at b of one; the
 modified hyperbolic continuous where it turns exponential, at its terminal decline; a synthetic hyperbolic recovered
 by the fit (qi to 1 per cent, Di to 2, b to 0.03, R² above 0.999) and preferred to the exponential by AIC; a

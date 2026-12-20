@@ -64,6 +64,19 @@ def ac(v):
     return f"{v:,.0f}" if v >= 100 else f"{v:,.1f}"
 
 
+def acres_on(o):
+    # the roll's acreage where it records one, else the mapped polygon's, said as such: the short film said Kimble
+    # County's 3,723 acres, the polygon's, as it said the roll's of the others, and a tract with none as 0 (2026-12-20)
+    a = o.get("acres")
+    if a is None:
+        return "no acreage on record"
+    return f"{ac(a)} acres " + ("on the roll" if o.get("legal_acres") is not None else "by the mapped polygon")
+
+
+def lots_of(n):
+    return f"{n:,} lot" + ("" if n == 1 else "s")
+
+
 def acre_feet(v):
     """A volume as the page prints it, with its noun: "1 acre-foot", "about 1 acre-foot", and acre-feet for any other
     figure, "0.50" and "under 0.01" among them (2026-12-19)."""
@@ -556,7 +569,8 @@ def econ(c, a, k, first=True):
     if prods:
         p5 = prods[0]; p10 = prods[1] if len(prods) > 1 else None
         lead = f"Lot scenarios are arithmetic on the net acres after a {p5['row_width_ft']:.0f}-foot street right-of-way" if first else "Lot scenarios on the same rule"
-        lines.append(L(f"{lead}: about {p5['lots']} lots of {p5['lot_acres']:g} acres" + (f" or {p10['lots']} of {p10['lot_acres']:g}." if p10 else "."),
+        lines.append(L(f"{lead}: about {lots_of(p5['lots'])} of {p5['lot_acres']:g} acres"
+                       + (f" or {p10['lots']:,} of {p10['lot_acres']:g}." if p10 else "."),
                        do=[{"unhl": 1}, {"scroll": "#lotCard", "off": 70}], then=[{"hl": "#lotCard"}]))
         for x in lot.get("left_out") or []:
             m = re.match(r"([\d.]+)-acre lots are below the legal minimum ([\d.]+) ac", x)
@@ -607,7 +621,8 @@ def memo(c, a, k):
 
 def sub(c, a):
     o = tract(c, a)["o"]; w = named(o.get("water_ccn"))
-    return f"Account {a} · " + (f"{jur(o).split(',')[0]}" if named(o.get("etj_of")) or named(o.get("in_city")) else "inside a public water service area" if w else f"{ac(o.get('acres') or 0)} acres")
+    return f"Account {a} · " + (f"{jur(o).split(',')[0]}" if named(o.get("etj_of")) or named(o.get("in_city"))
+                                else "inside a public water service area" if w else acres_on(o))
 
 
 DEEP = [d.split("|") for d in SEL["deep"]]
@@ -728,7 +743,7 @@ k_aq, k_gcd = aquifers_said(ko.get("aquifer")), districts_said(ko.get("gcd"))
 def one_liner(c, a):
     o = tract(c, a)["o"]; w = named(o.get("water_ccn"))
     j = jur(o).split(",")[0]
-    return f"{c}: {ac(o.get('acres') or 0)} acres, {j}" + (f", inside {title(w)}'s water service area." if w else ".")
+    return f"{c}: {acres_on(o)}, {j}" + (f", inside {title(w)}'s water service area." if w else ".")
 
 
 TOUR_S = [(t["county"], t["apn"]) for t in SEL["tracts"] if [t["county"], t["apn"]] != [c0, a0]]
@@ -752,7 +767,7 @@ short = [
         L(f"Ask for a residential subdivision of {MIN:,} acres or more in those counties, and {matched:,} tracts meet it: listed by county and size, never ranked.",
           do=[{"unhl": 1}, {"go": "#/search/" + ASK.replace(" ", "%20").replace(",", "%2C"), "wait": "#factRows table", "t": 300}], then=[{"hl": ".funnel"}])]},
     {"id": "s_tract", "chapter": [3, "One tract", f"{c0} County · " + ("inside a public water service area" if k_ccn else jur(ko).split(",")[0])], "tag": [f"LIVE · {c0.upper()} COUNTY", True], "lines": [
-        L(f"One of them, in {c0} County, {jur(ko).split(',')[0]}: {ac(ko['acres'])} acres on the roll, measured on its own outline.",
+        L(f"One of them, in {c0} County, {jur(ko).split(',')[0]}: {acres_on(ko)}, measured on its own outline.",
           do=[{"unhl": 1}, {"go": site_hash(c0, a0), "wait": SITE_WAIT, "t": 300}, {"waitjs": "document.querySelector('#aerialCard:not([hidden])')", "t": 120}, {"zz": 0.6}],
           then=[{"hl": ".hero"}, {"at": 4.5, "scroll": "#aerialCard", "off": 70}, {"hl": "#aerialCard"}]),
         L(f"Floodplain, wetlands, grade and corridors taken out leave {n1(kg['net_developable_acres'])} net developable acres, before setbacks or streets.",

@@ -131,3 +131,17 @@ Local frame: x feet east, y feet north of `frame.lat0, frame.lon0`; z feet above
 | `summary[].at_origin_below_ground_ft` | the surface below the scene's ground at its origin |
 | `summary[].cross_validation_mae_ft` | the mean miss when each pick is left out and the rest predict it |
 | `wells[]` | each BRACS well used: its number, place, land surface elevation, distance and its picks |
+
+## Groundwater observations (`GET /groundwater`, `groundwater.py`)
+
+| Field | Meaning |
+|---|---|
+| `well` | TWDB's state well number; the owner, the driller and other well numbers are not kept |
+| `levels.usable` | readings a change is reckoned from: a depth, publishable, no remark against it |
+| `levels.no_measurement` | rows TWDB holds with no depth (status No Measurement): counted, never nought |
+| `levels.change_ft` | last usable depth to water less the first: positive where the water stood deeper |
+| `series[]` | [date, depth to water ft, status]: P publishable, Q questionable, N none; r a remark |
+| `quality.latest.<analyte>` | the latest result that says something: `v`, or `lt` with its `limit`, with `d` |
+| `quality.tds_class` | the latest measured total dissolved solids in TWDB's class (BRACS lookup) |
+| `quality.above[]` | a measured latest value above EPA's standard, with the standard and what it is |
+| `summary.windows[]` | the change at wells read in both years: median, range, deeper at, shallower at |

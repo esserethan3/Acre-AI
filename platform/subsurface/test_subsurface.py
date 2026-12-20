@@ -2115,6 +2115,81 @@ except Exception as exc:  # noqa: BLE001
     check(False, f"aquifer tops ({type(exc).__name__}: {exc})")
 
 
+def _groundwater() -> None:
+    """Groundwater observations from the GWDB extract: worked out by hand on readings and samples, then round
+    Section 70 through the route."""
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    from subsurface import api as API, groundwater as GW, scene as SCN
+
+    rows = [["2000-01-10", 50.0, 2950.0, "P", "Steel Tape", 0, "TWDB"], ["2005-01-12", None, None, "N", None, 0, None],
+            ["2010-01-11", 55.5, 2944.5, "P", "Steel Tape", 1, "TWDB"], ["2020-01-09", 60.0, 2940.0, "P", "Steel Tape",
+                                                                          0, "TWDB"],
+            ["2021-01-08", 58.0, 2942.0, "Q", "Unknown", 1, "TWDB"]]
+    ls = GW.level_summary(rows)
+    check(ls["readings"] == 4 and ls["usable"] == 2 and ls["no_measurement"] == 1 and ls["set_aside"] == 2
+          and ls["change_ft"] == 10.0 and abs(ls["ft_per_year"] - 0.5) < 0.01 and ls["latest"]["status"] == "Q"
+          and ls["first"]["date"] == "2000-01-10" and ls["last"]["date"] == "2020-01-09",
+          "a well's readings worked out by hand: a row with no measurement counted and never read as nought, a "
+          "reading with a remark and a questionable one set aside, 10 ft deeper over 20 years from the usable two")
+    ser = {str(k): [[f"{y}-01-15", 40.0 + k + (y - 2016) * 0.5 * k, 0.0, "P", "Steel Tape", 0, "TWDB"]
+                    for y in (2016, 2021, 2026)] for k in (1, 2, 3)}
+    ser["9"] = [["2026-01-15", 30.0, 0.0, "P", "Steel Tape", 0, "TWDB"]]
+    wn = GW.windows(ser)
+    check([(w["from"], w["to"], w["wells"], w["median_ft"], w["least_ft"], w["most_ft"]) for w in wn]
+          == [(2021, 2026, 3, 5.0, 2.5, 7.5), (2016, 2026, 3, 10.0, 5.0, 15.0)]
+          and GW.windows({k: ser[k] for k in ("1", "2")}) == [],
+          "changes across wells over common years by hand: from the latest year at least three wells were read, a "
+          "well read in one year only left out, and nothing said from fewer than three wells")
+    res = GW._sample_results([("71851", None, 50.0), ("00941", None, 100.0), ("70301", None, 1500.0),
+                              ("01000", "<", 2.0), ("00950", "not detected", None)])
+    classes = [{"low": 0, "high": 999, "term": "Fresh"}, {"low": 1000, "high": 2999, "term": "Slightly Saline"}]
+    limits = {"tds": {"smcl": 500.0}, "nitrate_n": {"mcl": 10.0}, "arsenic": {"mcl": 1.0}, "chloride": {"smcl": 250.0}}
+    qs = GW.quality_summary([{"d": "2001-06-01", "a": res}], limits, classes)
+    ab = {a["analyte"]: a["said"] for a in qs["above"]}
+    check(res["nitrate_n"].get("conv") and abs(res["nitrate_n"]["v"] - 11.2952) < 0.001
+          and res["arsenic"] == {"code": "01000", "lt": True, "limit": 2.0} and res["fluoride"].get("nd")
+          and qs["tds_class"] == "Slightly Saline" and set(ab) == {"tds", "nitrate_n"} and "health" in ab["nitrate_n"],
+          "a sample by hand: nitrate as NO3 turned to nitrogen, a less-than kept as its limit and never compared with "
+          "a standard, a non-detect kept as that, TDS in TWDB's class, and only measured values above a standard")
+    pid = "tx:48317:a346:bB:s70"
+    sc = API.scene_for(pid, SCN.DEFAULT_RADIUS_MI)
+    d = GW.for_scene(sc, 10)
+    s = d["summary"]
+    keys = {k for w in d["wells"] for k in w}
+    allowed = {"well", "x", "y", "distance_mi", "aquifer", "classification", "use", "type", "depth_ft",
+               "land_surface_ft", "land_surface_by", "located_by", "drilled", "county", "measured_now",
+               "sampled_now", "levels", "series", "quality"}
+    ex = GW.load_all()[0]["meta"]
+    dist = [w["distance_mi"] for w in d["wells"]]
+    check(d["held"] and keys <= allowed and dist == sorted(dist) and max(dist) <= 10 and s["with_levels"] >= 10
+          and s["with_samples"] >= 10 and s["windows"] and "Owner" in ex["not_kept"] and len(ex["zip_sha256"]) == 64
+          and "not verified" in (d["disclaimer"] or "") and "hydraulically connected" in d["is_not"],
+          f"round Section 70: {s['wells']} GWDB wells within 10 mi, {s['with_levels']} with levels and "
+          f"{s['with_samples']} sampled, the nearest {s['nearest_mi']} mi; by state well number, no owner or driller "
+          "kept; TWDB's location disclaimer and what the readings are not, with them")
+    app = FastAPI()
+    API.bind(current=lambda req: {"id": 1, "role": "analyst", "workspace_id": 1, "workspace": {"plan": "pro"}})
+    app.include_router(API.router)
+    cl = TestClient(app)
+    r = cl.get(f"/api/v1/subsurface/groundwater?pid={pid}&within_mi=10")
+    c = cl.get(f"/api/v1/subsurface/groundwater?pid={pid}&within_mi=10&fmt=csv")
+    check(r.status_code == 200 and r.json()["summary"] == s and c.status_code == 200
+          and c.text.startswith("state_well_number,distance_mi,aquifer,date,depth_to_water_ft,status")
+          and c.text.count("\n") - 1 == sum(len(w["series"]) for w in d["wells"])
+          and cl.get(f"/api/v1/subsurface/groundwater?pid={pid}&within_mi=40").status_code == 422
+          and cl.get(f"/api/v1/subsurface/groundwater?pid={pid}&fmt=xml").status_code == 422,
+          "the route gives the same wells, and every reading as CSV, one a row; a radius past 15 mi or another "
+          "format refused")
+
+
+try:
+    _groundwater()
+except Exception as exc:  # noqa: BLE001
+    check(False, f"groundwater observations ({type(exc).__name__}: {exc})")
+
+
 # ----------------------------------------------------------------------------------- operators, statewide --
 print("operators by number")
 

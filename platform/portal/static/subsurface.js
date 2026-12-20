@@ -16,7 +16,7 @@ const SEL = 0x38c6d9;
 
 const state = {
   sc: null, ve: 1, ug: 0.7, sf: 0.35, colorBy: 'class', selected: null, hover: null, measure: false, mpts: [],
-  layers: { boundary: true, curtain: false, wellsA: true, wellsB: true, wellsC: true, wellsD: true, perfs: true, water: true, uic: false, prot: false, aquifers: false, picks: false, contours: false, grid: true },
+  layers: { boundary: true, curtain: false, wellsA: true, wellsB: true, wellsC: true, wellsD: true, perfs: true, water: true, uic: false, prot: false, aquifers: false, gwdb: false, picks: false, contours: false, grid: true },
   formOn: {}, formOp: {}, time: null, timeAvail: false, tlFrom: null, playing: false, slice: 1, dwin: { from: null, to: null }, secAz: '', secW: 1000, secDeg: 45, secOff: 0, secLine: null, secDrawing: false, secPts: [], filters: {},
   compareIn: 'scene', useAlloc: false, area: null, prodCache: {},
 };
@@ -36,12 +36,12 @@ controls.enableDamping = true; controls.dampingFactor = 0.12; controls.screenSpa
 scene3.add(new THREE.AmbientLight(0xffffff, 0.55));
 const sun = new THREE.DirectionalLight(0xffffff, 1.1); sun.position.set(6000, 12000, 4000); scene3.add(sun);
 const groups = {};
-for (const k of ['boundary', 'curtain', 'wellsA', 'wellsB', 'wellsC', 'wellsD', 'perfs', 'water', 'picks', 'contours', 'grid', 'forms', 'marks', 'measure', 'county', 'basin', 'inventory', 'area', 'secline', 'tracts', 'uic', 'prot', 'aquifers']) {
+for (const k of ['boundary', 'curtain', 'wellsA', 'wellsB', 'wellsC', 'wellsD', 'perfs', 'water', 'picks', 'contours', 'grid', 'forms', 'marks', 'measure', 'county', 'basin', 'inventory', 'area', 'secline', 'tracts', 'uic', 'prot', 'aquifers', 'gwdb']) {
   groups[k] = new THREE.Group(); scene3.add(groups[k]);
 }
 // The Layers panel's order is the draw order: the first is drawn last, over the others where they are see-through
 // (formation surfaces, walls, contours); solid paths still hide what lies behind them by depth.
-const ORDER0 = ['boundary', 'curtain', 'wellsB', 'wellsA', 'wellsC', 'wellsD', 'perfs', 'water', 'uic', 'prot', 'aquifers', 'picks', 'contours', 'forms', 'grid'];
+const ORDER0 = ['boundary', 'curtain', 'wellsB', 'wellsA', 'wellsC', 'wellsD', 'perfs', 'water', 'uic', 'prot', 'aquifers', 'gwdb', 'picks', 'contours', 'forms', 'grid'];
 const clipSlice = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e9);
 const clipA = new THREE.Plane(new THREE.Vector3(1, 0, 0), 1e9), clipB = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 1e9);
 // the depth window: keep from a depth below the scene's ground (y at or below -from·ve) to a deeper one (at or above -to·ve)
@@ -373,6 +373,104 @@ function aqWaterHtml() {
     (base && d ? `<p>Beside it: the Groundwater Advisory Unit's protection depths at the scene's wells, median ${fmt(d.median)} ft (${fmt(d.shallowest)} to ${fmt(d.deepest)}), and the Dockum's base interpolated ${fmt(base.at_origin_below_ground_ft)} ft below the scene's ground at its centre. Filed figures and an interpolation side by side, never a finding.</p>` : '') +
     `<p class="muted">${esc(a.source || '')}. ${esc(a.is_not || '')}.</p>`;
 }
+// ----------------------------------------------------------------------- groundwater observations (TWDB GWDB) ---
+// The water wells TWDB's Groundwater Database holds round the property: the water levels measured over the years and
+// the quality samples taken, each at its own well and on its own date. Not the property's water, not proof of a
+// supply, and not a sign of any connection with an oil or gas well.
+const GW_MI = 10;
+const TDS_COL = { 'Fresh': 0x4fc3f7, 'Slightly Saline': 0xffd54f, 'Moderately Saline': 0xff8a65, 'Very Saline': 0xe57373, 'Brine': 0xba68c8 };
+const GW_LBL = { tds: 'TDS', chloride: 'chloride', sulfate: 'sulfate', nitrate_n: 'nitrate as N', fluoride: 'fluoride', arsenic: 'arsenic' };
+function loadGroundwater() {
+  if (!state.gwLoading) state.gwLoading = (async () => {
+    try { const r = await fetch(`${API}/groundwater?${OPQ()}&within_mi=${GW_MI}`); state.gw = r.ok ? await r.json() : { wells: [], summary: {} }; }
+    catch (e) { state.gw = { wells: [], summary: {} }; }
+    buildGroundwater(); applyLayers();
+  })();
+  return state.gwLoading;
+}
+function gwColor(w) { return TDS_COL[(w.quality || {}).tds_class] ?? 0x9aa7b4; }
+function buildGroundwater() {
+  clearGroup(groups.gwdb);
+  ((state.gw || {}).wells || []).forEach((w, i) => {
+    if (Math.abs(w.x) > state.half || Math.abs(w.y) > state.half) return;
+    const z = w.land_surface_ft ?? state.ground, col = gwColor(w), top = W(w.x, w.y, z);
+    if (w.depth_ft) groups.gwdb.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([top, W(w.x, w.y, z - w.depth_ft)]), new THREE.LineBasicMaterial({ color: col })));
+    const last = (w.levels || {}).last;
+    if (last && last.elevation_ft !== null && last.elevation_ft !== undefined) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(90, 3, 90), new THREE.MeshBasicMaterial({ color: 0x1e90ff }));
+      m.position.copy(W(w.x, w.y, last.elevation_ft)); m.userData = { gwdb: i }; groups.gwdb.add(m); pickables.push(m);
+    }
+    const cap = new THREE.Mesh(new THREE.OctahedronGeometry(34), new THREE.MeshStandardMaterial({ color: col }));
+    cap.position.copy(top); cap.userData = { gwdb: i }; groups.gwdb.add(cap); pickables.push(cap);
+  });
+}
+function chSaid(c) { return c === null || c === undefined ? '—' : c === 0 ? 'unchanged' : `${fmt(Math.abs(c), 1)} ft ${c > 0 ? 'deeper' : 'shallower'}`; }
+function resSaid(r) {   // a result as TWDB holds it: a value, less than a limit, more than a value, or not detected
+  if (!r) return '—';
+  if (r.lt) return r.limit !== undefined && r.limit !== null ? `< ${fmt(r.limit, r.limit < 10 ? 2 : 0)}` : '< a limit';
+  if (r.nd) return 'not detected';
+  if (r.present) return 'present';
+  if (r.v === null || r.v === undefined) return '—';
+  return `${r.gt ? '> ' : ''}${fmt(r.v, r.v < 10 ? 2 : 0)}`;
+}
+function gwTip(w) {
+  if (!w) return '';
+  const L = w.levels || {}, q = w.quality || {}, t = (q.latest || {}).tds;
+  return `<b>TWDB well ${esc(w.well)}</b> (${esc(w.aquifer || 'aquifer not stated')}${w.use ? ', ' + esc(w.use.toLowerCase()) : ''})<br>${w.depth_ft ? 'depth ' + fmt(w.depth_ft) + ' ft · ' : ''}${fmt(w.distance_mi, 2)} mi from the centre` +
+    (L.last ? `<br>water ${fmt(L.last.depth_ft, 1)} ft below its surface on ${esc(L.last.date)}${L.change_ft !== undefined ? ` · ${L.change_ft === 0 ? 'unchanged since' : chSaid(L.change_ft) + ' than in'} ${esc(L.first.date.slice(0, 4))}` : ''}` : L.readings ? `<br>${L.readings} reading${L.readings === 1 ? '' : 's'}, none usable for a change` : '<br>no water levels held') +
+    (t ? `<br>TDS ${resSaid(t)} mg/L on ${esc(t.d)}${q.tds_class ? ' (' + esc(q.tds_class.toLowerCase()) + ')' : ''}` : q.samples ? `<br>${q.samples} sample${q.samples === 1 ? '' : 's'}, no TDS` : '');
+}
+function gwFlash() {
+  const g = state.gw || {}, s = g.summary || {}, n = groups.gwdb.children.filter(o => o.geometry && o.geometry.type === 'OctahedronGeometry').length;
+  if (state.layers.gwdb) flash(g.held ? `TWDB's database holds ${s.wells} water wells within ${GW_MI} mi; the ${n} inside the scene are drawn from their land surface to their depth, coloured by their latest total dissolved solids, with the last usable water level as a blue square. Measurements at those wells, not the property's water.` : (g.why || 'No groundwater observations are held for this place.'));
+}
+const GAP_YR = 3;
+function hydroSvg(ws) {   // depth to water at the nearest wells with five or more usable readings; down is deeper
+  const pal = ['#4fc3f7', '#ffd54f', '#81c784', '#ff8a65', '#ba68c8', '#4db6ac', '#f06292', '#a1887f'];
+  const yr = d => 1970 + Date.parse(d) / 31557600000;
+  const sel = ws.map(w => ({ w, pts: (w.series || []).filter(p => p[2] === 'P').map(p => [yr(p[0]), p[1]]) })).filter(o => o.pts.length >= 5).slice(0, 8);
+  if (!sel.length) return '';
+  const all = sel.flatMap(o => o.pts), x0 = Math.floor(Math.min(...all.map(p => p[0]))), x1 = Math.ceil(Math.max(...all.map(p => p[0])));
+  const d0 = Math.floor(Math.min(...all.map(p => p[1])) / 10) * 10, d1 = Math.ceil(Math.max(...all.map(p => p[1])) / 10) * 10;
+  const VW = 680, VH = 260, L = 52, R = 14, T = 14, B = 30;
+  const sx = x => (L + (x - x0) / Math.max(1, x1 - x0) * (VW - L - R)).toFixed(1), sy = d => (T + (d - d0) / Math.max(1, d1 - d0) * (VH - T - B)).toFixed(1);
+  let g = '';
+  const step = x1 - x0 > 40 ? 10 : 5;
+  for (let y = Math.ceil(x0 / step) * step; y <= x1; y += step) g += `<line x1="${sx(y)}" x2="${sx(y)}" y1="${T}" y2="${VH - B}" stroke="#2a3a4c"/><text x="${sx(y)}" y="${VH - 10}" fill="#8b98a5" font-size="11" text-anchor="middle">${y}</text>`;
+  const dstep = Math.max(5, Math.ceil((d1 - d0) / 5 / 5) * 5);
+  for (let d = d0; d <= d1; d += dstep) g += `<line x1="${L}" x2="${VW - R}" y1="${sy(d)}" y2="${sy(d)}" stroke="#2a3a4c"/><text x="${L - 6}" y="${Number(sy(d)) + 4}" fill="#8b98a5" font-size="11" text-anchor="end">${d}</text>`;
+  sel.forEach((o, k) => {   // a line only between readings at most GAP_YR apart: a longer gap is left open, not drawn as a trend
+    const segs = [];
+    o.pts.forEach((p, i) => { if (!i || p[0] - o.pts[i - 1][0] > GAP_YR) segs.push([]); segs[segs.length - 1].push(p); });
+    for (const sg of segs) g += sg.length > 1 ? `<polyline fill="none" stroke="${pal[k]}" stroke-width="1.6" points="${sg.map(p => sx(p[0]) + ',' + sy(p[1])).join(' ')}"><title>TWDB well ${esc(o.w.well)}</title></polyline>` : `<circle cx="${sx(sg[0][0])}" cy="${sy(sg[0][1])}" r="2.6" fill="${pal[k]}"><title>TWDB well ${esc(o.w.well)}</title></circle>`;
+  });
+  const key = sel.map((o, k) => `<span style="color:${pal[k]}">■</span> ${esc(o.w.well)} (${fmt(o.w.distance_mi, 1)} mi, ${o.pts.length})`).join(' · ');
+  return `<h3>Depth to water at the nearest wells with five or more usable readings</h3><svg id="gwHydro" viewBox="0 0 ${VW} ${VH}" role="img" aria-label="Depth to water below land surface by year at ${sel.length} wells" style="max-width:100%;height:auto;background:#0d1117">${g}<text x="12" y="${T + 4}" fill="#8b98a5" font-size="11" transform="rotate(-90 12 ${T + 4})" text-anchor="end">ft below land surface</text></svg><p class="muted">${key}. Publishable readings without a remark, by date; lower on the chart is deeper water. Readings more than ${GAP_YR} years apart are not joined: a dot is a reading alone.</p>`;
+}
+function gwWaterHtml() {
+  const g = state.gw || {}, s = g.summary || {}, ws = g.wells || [];
+  if (!g.held) return `<h2 style="margin-top:18px">Groundwater observations round the property</h2><p class="muted">${esc(g.why || 'No groundwater observations are held for this place.')}</p>`;
+  const win = s.windows || [], SHOW = 40;
+  const cls = Object.entries(s.tds_class_of_latest || {}).map(([c, n]) => `${n} ${c.toLowerCase()}`).join(', ');
+  const bands = (s.tds_classes || []).filter((c, i, a) => a.findIndex(x => x.term === c.term) === i).map(c => `${c.term.toLowerCase()} from ${fmt(c.low)} mg/L`).join(', ');
+  const ab = Object.entries(s.latest_above_a_standard || {}).map(([a, n]) => `${GW_LBL[a] || a} at ${n}`).join(', ');
+  const q = (an, unit) => r => { const x = ((r.quality || {}).latest || {})[an]; return x ? `${resSaid(x)} (${esc(x.d.slice(0, 4))})` : '—'; };
+  return `<h2 style="margin-top:18px">Groundwater observations round the property, from TWDB's Groundwater Database</h2>` +
+    `<p>TWDB's database holds ${s.wells} water wells within ${fmt(g.within_mi)} mi of the property's centre (${esc((s.aquifers || []).join(', '))}); the nearest is ${fmt(s.nearest_mi, 2)} mi away. Water levels were measured at ${s.with_levels} of them (${s.measured_now} are still measured), and the water was sampled at ${s.with_samples}. Turn on the layer to draw them in 3D.</p>` +
+    (win.length ? '<h3>How the water level moved at the wells read in both years</h3>' + table(win, [['From', r => String(r.from)], ['To', r => String(r.to)], ['Wells read both years', r => r.wells], ['Median change', r => chSaid(r.median_ft)], ['Range, ft (+ deeper)', r => `${fmt(r.least_ft, 1)} to ${fmt(r.most_ft, 1)}`], ['Deeper at / shallower at', r => `${r.deeper_at} / ${r.shallower_at}`]]) + '<p class="muted">Each well\'s first usable reading of each year: publishable, with no remark against it. A change at a well is not a change at the property.</p>' : '<p class="muted">Too few wells were read in the same years to compare.</p>') +
+    hydroSvg(ws.filter(w => (w.levels || {}).usable)) +
+    '<h3>The wells, nearest first</h3>' + table(ws.slice(0, SHOW), [
+      ['State well no.', r => esc(r.well)], ['Miles', r => fmt(r.distance_mi, 2)], ['Aquifer', r => esc(r.aquifer || '—')], ['Use', r => esc(r.use || '—')], ['Depth, ft', r => r.depth_ft ?? '—'],
+      ['Readings (usable)', r => r.levels.readings ? `${r.levels.readings} (${r.levels.usable})` : '—'],
+      ['First → last usable, ft below surface', r => !r.levels.first ? '—' : r.levels.usable === 1 ? `${fmt(r.levels.first.depth_ft, 1)} (${esc(r.levels.first.date.slice(0, 4))}), one usable reading` : `${fmt(r.levels.first.depth_ft, 1)} (${esc(r.levels.first.date.slice(0, 4))}) → ${fmt(r.levels.last.depth_ft, 1)} (${esc(r.levels.last.date.slice(0, 4))})`],
+      ['Change', r => r.levels.change_ft !== undefined ? chSaid(r.levels.change_ft) + (r.levels.ft_per_year !== null ? ` (${fmt(r.levels.ft_per_year, 2)} ft/yr)` : '') : '—'],
+      ['TDS, mg/L', r => { const x = (r.quality.latest || {}).tds; return x ? `${resSaid(x)} (${esc(x.d.slice(0, 4))})${r.quality.tds_class ? ', ' + esc(r.quality.tds_class.toLowerCase()) : ''}` : '—'; }],
+      ['Chloride, mg/L', q('chloride')], ['Nitrate as N, mg/L', q('nitrate_n')], ['Fluoride, mg/L', q('fluoride')], ['Arsenic, µg/L', q('arsenic')],
+      ['Above a standard in its latest sample', r => (r.quality.above || []).map(a => `<span title="${esc(a.said)}: ${esc(String(a.standard))} ${esc(a.unit)}">${esc(GW_LBL[a.analyte] || a.analyte)}</span>`).join(', ') || '—']]) +
+    (ws.length > SHOW ? `<p class="muted">${ws.length - SHOW} more wells in the CSV and JSON.</p>` : '') +
+    `<p><a id="gwCsv" href="${API}/groundwater?${OPQ()}&within_mi=${GW_MI}&fmt=csv">Every reading (CSV)</a> · <a id="gwJson" href="${API}/groundwater?${OPQ()}&within_mi=${GW_MI}">The wells (JSON)</a></p>` +
+    `<p class="muted">Salinity classes are TWDB's (${esc(bands)}); the latest total dissolved solids at the sampled wells: ${esc(cls || 'none held')}, sampled ${esc((s.oldest_latest_sample || '').slice(0, 4))} to ${esc((s.newest_sample || '').slice(0, 4))}. A standard is named only where a measured value is above it (the latest samples: ${esc(ab || 'none')}); EPA's primary MCL is health-based, its secondary standard is not; a less-than result is a limit, never compared. ${esc(g.source || '')}. ${esc(g.disclaimer || '')} Not kept: the owner, the driller and the remarks. ${esc(g.is_not || '')}.</p>`;
+}
 function buildFormations() {
   clearGroup(groups.forms); clearGroup(groups.picks); clearGroup(groups.contours);
   const fs = ((state.sc.formations || {}).surfaces) || {};
@@ -461,6 +559,7 @@ function rebuild() {
   if (state.uic) buildUic();
   if (state.prot) buildProt();
   if (state.aq) buildAquifers();
+  if (state.gw) buildGroundwater();
 }
 
 // --------------------------------------------------------------------------------------------- the camera ---
@@ -700,6 +799,8 @@ renderer.domElement.addEventListener('pointermove', ev => {
       tip.innerHTML = protTip(u.prot, u.kind);
     } else if (u.uic !== undefined) {
       tip.innerHTML = uicTip(state.uic.wells[u.uic]);
+    } else if (u.gwdb !== undefined) {
+      tip.innerHTML = gwTip((state.gw || { wells: [] }).wells[u.gwdb]);
     } else if (u.water) {
       const ww = state.sc.water.wells.find(x => x.id === u.water);
       tip.innerHTML = `<b>Water well</b> (driller's report)<br>depth ${fmt(ww.depth_ft)} ft${ww.levels.length ? '<br>water at ' + fmt(ww.levels[0].ft_below_surface) + ' ft below surface (' + esc(ww.levels[0].date || 'undated') + ')' : ''}${ww.tests.length ? '<br>test ' + fmt(ww.tests[0].gpm) + ' gpm (' + esc(ww.tests[0].type || '') + ')' : ''}`;
@@ -1579,7 +1680,7 @@ async function showView(v) {
         ['Permitted interval, ft', r => r.interval ? `${fmt(r.interval.top_ft)}–${fmt(r.interval.bottom_ft)}` : '—'], ['Its top in (inferred)', r => esc(((r.interval || {}).unit_at_top || {}).unit || '—')],
         ['Permitted bbl/day', r => (r.permitted || {}).max_bbl_day ?? null], ['Reported bbl in the window', r => (r.reported || {}).months ? r.reported.bbl : null], ['Miles from the centre', r => fmt(r.distance_ft / 5280, 2)]]) : '<p class="muted">None held round this property.</p>');
     // after the alerts: the protection records can arrive late, and nothing above should move when they do
-    el.innerHTML = h + alertsHtml() + `<div id="protWater">${state.prot === undefined ? '<h2 style="margin-top:18px">Groundwater protection at the wells, as filed</h2><p class="muted">Reading the protection records…</p>' : ''}</div><div id="aqWater"><h2 style="margin-top:18px">Aquifer tops round the property</h2><p class="muted">Reading TWDB's BRACS picks…</p></div>`;
+    el.innerHTML = h + alertsHtml() + `<div id="protWater">${state.prot === undefined ? '<h2 style="margin-top:18px">Groundwater protection at the wells, as filed</h2><p class="muted">Reading the protection records…</p>' : ''}</div><div id="aqWater"><h2 style="margin-top:18px">Aquifer tops round the property</h2><p class="muted">Reading TWDB's BRACS picks…</p></div><div id="gwWater"><h2 style="margin-top:18px">Groundwater observations round the property</h2><p class="muted">Reading TWDB's Groundwater Database…</p></div>`;
     wireAlerts();
     const fillProt = () => {
       const pw = $('#protWater'); if (!pw) return;
@@ -1589,6 +1690,8 @@ async function showView(v) {
     const fillAq = () => { const aw = $('#aqWater'); if (aw) aw.innerHTML = aqWaterHtml(); };
     if (state.prot === undefined) loadProtection().then(() => { fillProt(); fillAq(); }); else fillProt();
     if (state.aq === undefined) loadAquifers().then(fillAq); else fillAq();
+    const fillGw = () => { const gw = $('#gwWater'); if (gw) gw.innerHTML = gwWaterHtml(); };
+    if (state.gw === undefined) loadGroundwater().then(fillGw); else fillGw();
   } else if (v === 'surveys') {
     el.innerHTML = `<h2>Directional surveys</h2><p class="muted">The Commission's completion packets, where surveys are filed, bar automated retrieval: nothing here fetches one. A survey a person holds (from the operator, a licensed vendor, or a packet opened by hand) is read from its text, validated, computed by minimum curvature and held against the well's records. It waits here until an administrator other than the uploader accepts it; only then is the well drawn as surveyed (class A), in this workspace alone. No scanned page is read: key or paste the stations.</p>
       <h3>Upload</h3><form id="svForm" class="svform">
@@ -2467,6 +2570,7 @@ function restore(s, ms = 0) {
   if (s.L && s.L.includes('uic')) { if (!state.uic) loadUic(); else if (!groups.uic.children.length) buildUic(); }
   if (s.L && s.L.includes('prot')) { if (state.prot === undefined) loadProtection(); else if (!groups.prot.children.length) buildProt(); }
   if (s.L && s.L.includes('aquifers')) { if (state.aq === undefined) loadAquifers(); else if (!groups.aquifers.children.length) buildAquifers(); }
+  if (s.L && s.L.includes('gwdb')) { if (state.gw === undefined) loadGroundwater(); else if (!groups.gwdb.children.length) buildGroundwater(); }
   if (s.sel) { const i = state.sc.wells.findIndex(w => w.api8 === s.sel); if (i >= 0) select(i); }
   else if (ms && state.selected !== null) select(null);
   if (s.tl !== undefined) setTime(s.tl);
@@ -2475,7 +2579,7 @@ function restore(s, ms = 0) {
 
 // ------------------------------------------------------------------------------------------------ boot ---
 function wire() {
-  $$('[data-layer]').forEach(cb => cb.onchange = () => { state.layers[cb.dataset.layer] = cb.checked; if (cb.dataset.layer === 'perfs') buildWells(); if (cb.dataset.layer === 'uic' && cb.checked) { if (!state.uic) loadUic(); else { if (!groups.uic.children.length) buildUic(); uicFlash(); } } if (cb.dataset.layer === 'prot' && cb.checked) { if (state.prot === undefined) loadProtection().then(protFlash); else { if (!groups.prot.children.length) buildProt(); protFlash(); } } if (cb.dataset.layer === 'aquifers' && cb.checked) { if (state.aq === undefined) loadAquifers().then(aqFlash); else { if (!groups.aquifers.children.length) buildAquifers(); aqFlash(); } } applyLayers(); writeHash(); });
+  $$('[data-layer]').forEach(cb => cb.onchange = () => { state.layers[cb.dataset.layer] = cb.checked; if (cb.dataset.layer === 'perfs') buildWells(); if (cb.dataset.layer === 'uic' && cb.checked) { if (!state.uic) loadUic(); else { if (!groups.uic.children.length) buildUic(); uicFlash(); } } if (cb.dataset.layer === 'prot' && cb.checked) { if (state.prot === undefined) loadProtection().then(protFlash); else { if (!groups.prot.children.length) buildProt(); protFlash(); } } if (cb.dataset.layer === 'aquifers' && cb.checked) { if (state.aq === undefined) loadAquifers().then(aqFlash); else { if (!groups.aquifers.children.length) buildAquifers(); aqFlash(); } } if (cb.dataset.layer === 'gwdb' && cb.checked) { if (state.gw === undefined) loadGroundwater().then(gwFlash); else { if (!groups.gwdb.children.length) buildGroundwater(); gwFlash(); } } applyLayers(); writeHash(); });
   layerOrderControls();
   $('#ve').oninput = e => { state.ve = +e.target.value; $('#veOut').textContent = state.ve + '×'; clearTimeout(state.veT); state.veT = setTimeout(() => { const t = unW(controls.target); rebuild(); const nt = W(t.x, t.y, t.z); camera.position.add(nt.clone().sub(controls.target)); controls.target.copy(nt); }, 120); };
   $('#ug').oninput = e => { state.ug = +e.target.value / 100; $('#ugOut').textContent = e.target.value + '%'; buildWells(); };
@@ -2590,7 +2694,7 @@ async function boot() {
   window.__subsurface = { ready: true, wells: sc.wells.length, select, state, setView, setTime, groups, toggleCounty,
     visible: () => state.sc.wells.filter(visibleByFilter).length, isolateOperator, moveLayer, toggleBasin, basinInView, toScreen,
     area: () => state.area || [], tracts: () => groups.tracts.children.length, tractAt, uic: () => groups.uic.children.length, showUic, openStory, viewState,
-    prot: () => groups.prot.children.length, loadProtection, aq: () => groups.aquifers.children.length, loadAquifers, setDepthWindow, setTimeDate, setPeriod, stepYear,
+    prot: () => groups.prot.children.length, loadProtection, aq: () => groups.aquifers.children.length, loadAquifers, gw: () => [groups.gwdb.children.filter(o => o.geometry && o.geometry.type === 'OctahedronGeometry').length, ((state.gw || {}).wells || []).filter(w => Math.abs(w.x) <= state.half && Math.abs(w.y) <= state.half).length], loadGroundwater, setDepthWindow, setTimeDate, setPeriod, stepYear,
     pickable: k => pickables.filter(o => o.parent && o.userData[k] !== undefined).length,
     ovDrawn: g => { let n = 0; groups[g].traverse(o => { if (o.isLineSegments) n += Math.min(o.geometry.drawRange.count, o.geometry.attributes.position.count); }); return n / 2; },
     period: () => { const cnt = {}; state.sc.wells.filter(w => visibleByFilter(w) && timeState(w) !== null).forEach(w => { const k = periodKey(w); cnt[k] = (cnt[k] || 0) + 1; }); return { from: state.tlFrom, to: state.time, colorBy: state.colorBy, cnt }; },

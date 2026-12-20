@@ -41,6 +41,11 @@ Each record, where it comes from, how it is reached, and its state here:
 - **Aquifer tops.** TWDB's BRACS GIS release of 2026-10-28 (stratigraphic picks at wells whose logs TWDB read), held
   in `data/water/bracs_geology.json` by the water work and read through `platform/etl/aquifergeology.py`; interpolated
   round a scene by `aquifers.py`. No owner or remark is held. State: in use.
+- **Water levels and water quality at water wells.** TWDB's Groundwater Database, Full GWDB Database Download
+  (nightly; the zip of 2026-12-12, parsed by `platform/bulk/build_gwdb.py` into tables held on this machine and
+  git-ignored), cut round a place into `data/subsurface/groundwater/NAME.json.gz` by `groundwater.py`, with the zip's
+  hash and dates. The owner, the driller, other well numbers and the remarks are not kept. TWDB's disclaimer travels
+  with it: most well locations are not verified by state staff. State: in use.
 - **County research for the tract.** The Martin dossier: `data/records/martin` (read only), through
   `platform/integration`. State: in use.
 

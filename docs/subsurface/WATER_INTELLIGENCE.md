@@ -137,6 +137,42 @@ depths at the scene's wells; filed figures and an interpolation side by side, ne
 groundwater availability model, the base of usable-quality water, or a finding of water quality, yield or
 availability.
 
+## Groundwater observations (`platform/subsurface/groundwater.py`)
+
+The water wells TWDB's Groundwater Database (GWDB) holds within a radius of the property, the water levels measured
+at each over the years and the quality samples taken at each, cut from the GWDB tables held on this machine (TWDB's
+nightly download, parsed by `platform/bulk/build_gwdb.py`; the zip of 2026-12-12) into a small committed extract,
+`data/subsurface/groundwater/martin-sec70.json.gz` (346 wells within 15 miles, 6,928 readings at 240 of them, 269
+samples at 180; 75 KB). The owner, the driller, other well numbers and the remarks are not kept; a well is named by
+its state well number.
+
+A reading is one depth to water below the land surface at one well on one day, with TWDB's status for it. A change
+at a well is reckoned only from publishable readings without a remark (a remark says the reading may not be a static
+level); a row with no measurement is counted, never read as nought. Across wells, the change is read only at wells
+read in both years (each one's first usable reading of the year), from the latest year at least three were read, and
+never from fewer than three.
+
+A sample is one well's water on one date. Six analytes are kept from TWDB's own parameter codes: total dissolved
+solids, chloride, sulfate, nitrate as nitrogen (nitrate reported as NO3 converted, the factor stated), fluoride and
+arsenic, a total determination before a dissolved one. A less-than result is kept as its limit and never compared
+with a standard; only a measured value is named above one. The salinity classes are TWDB's (its BRACS lookup), and
+the standards EPA's as the GWDB chemistry store states them: the primary MCL is health-based, the secondary standard
+is not.
+
+Round Section 70, within 10 miles: 85 wells, the nearest 1.59 miles from the property's centre; levels measured at
+56 (23 are still measured) and samples at 41. At the 20 wells read in both 2016 and 2026 the water stood a median
+3.4 ft deeper (from 3.3 ft shallower to 19.7 ft deeper; deeper at 16, shallower at 4). The latest total dissolved
+solids: 12 fresh, 23 slightly saline and 4 moderately saline by TWDB's classes, sampled from 1938 to 2024; the two
+nearest sampled wells, about two miles away, read 3,304 and 2,584 mg/L in 1990. The Water tab gives the table of
+changes, a hydrograph of the nearest wells with five or more usable readings (readings more than three years apart
+left unjoined), the wells nearest first and every reading as CSV; the layer draws each well inside the scene from
+its land surface to its depth, coloured by its latest total dissolved solids, with its last usable water level.
+
+Not the property's own water, depth to water or quality; not proof of a sustainable supply; and not a sign that any
+oil or gas well is hydraulically connected with, or has affected, a water well. TWDB: most well locations are not
+verified by state staff and may be inaccurate. Another place needs its own extract: `python3
+platform/subsurface/groundwater.py --name NAME --lat .. --lon .. --miles 15`.
+
 ## Not yet built
 
 Groundwater district boundaries in 3D (the integration's Water tab reads them in plan); surface casing against the

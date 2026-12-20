@@ -26,6 +26,7 @@ scene. Nothing here writes to the portal's database.
     GET  /xsection?pid=&ax=&ay=&bx=&by=&corridor_ft=&fmt=   a cross-section along a line: JSON, SVG or CSV
     GET  /point?pid=&x=&y=&z=&api=                 where a point lies: depth, property edge, tract, unit, thickness
     GET  /aquifers?pid=&within_mi=                 aquifer tops interpolated from TWDB BRACS picks, with their error
+    GET  /groundwater?pid=&within_mi=&fmt=json|csv TWDB GWDB wells round the property: levels over time, samples
     GET  /report/well?pid=&api=&fmt=html|md|json|pdf   one well's report from the scene's record of it; no name
     GET  /stories?pid=, GET /stories/{id}           a workspace's own stories over a property: views and words
     POST /stories, /stories/{id}, /stories/{id}/remove   keep, change, forget a story (analysts, administrators)
@@ -80,6 +81,7 @@ from . import flags as FL, measure as M, report as REP, scene as SC, screen as S
 from . import alerts as AL, aquifers as AQ, articles as AR, economics as EC, formations as F, geodesy, production as PR
 from . import basin as BA, county as CO, gltf as GL, inventory as INV, notices as NO, operators as OP, surveys as SV
 from . import protection as PROT, quality as QU, stories as ST, uic as UIC, well_report as WR, xsection as XS
+from . import groundwater as GW
 
 router = APIRouter(prefix="/api/v1/subsurface", tags=["subsurface"])
 _h: dict = {}
@@ -294,6 +296,24 @@ def aquifers(request: Request, pid: str, within_mi: float = AQ.RADIUS_MI, radius
     if not 5 <= within_mi <= 30:
         raise HTTPException(422, "within_mi is from 5 to 30")
     return AQ.for_scene(scene_for(pid, _radius(radius_mi), u), within_mi)
+
+
+@router.get("/groundwater")
+def groundwater(request: Request, pid: str, within_mi: float = GW.RADIUS_MI, fmt: str = "json",
+                radius_mi: float | None = None):
+    """The water wells TWDB's Groundwater Database holds within within_mi of the property: each one's water levels
+    over the years and its quality samples, by state well number, with what they are not. fmt=csv gives every
+    reading, one a row."""
+    u = _user(request)
+    if not 2 <= within_mi <= GW.MAX_MI:
+        raise HTTPException(422, f"within_mi is from 2 to {GW.MAX_MI:g}")
+    if fmt not in ("json", "csv"):
+        raise HTTPException(422, "fmt is json or csv")
+    d = GW.for_scene(scene_for(pid, _radius(radius_mi), u), within_mi)
+    if fmt == "csv":
+        return PlainTextResponse(GW.csv_text(d), media_type="text/csv",
+                                 headers={"Content-Disposition": 'attachment; filename="groundwater-levels.csv"'})
+    return d
 
 
 @router.get("/water/demand")

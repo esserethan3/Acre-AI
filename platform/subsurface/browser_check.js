@@ -323,7 +323,7 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
   check(/^Checked .*new notices?\.$/.test(ntm) && /Provider: outbox/.test(ntb) && /Nothing is sent/.test(ntb), `notices: a sweep of what the workspace follows (${ntm})`);
   await page.click('.tabs button[data-view=viewer]');
   // layer order: the first in the panel is drawn over the rest where they are see-through; kept in the address
-  for (let i = 0; i < 13; i++) await page.click('#layerList [data-up="forms"]');
+  for (let i = 0; i < 14; i++) await page.click('#layerList [data-up="forms"]');
   const lo = await page.evaluate(() => ({ first: document.querySelector('#layerList [data-ord]').dataset.ord, ro: window.__subsurface.groups.forms.renderOrder,
     max: Math.max(...Object.values(window.__subsurface.groups).map(g => g.renderOrder || 0)), hash: location.hash }));
   check(lo.first === 'forms' && lo.ro === lo.max && lo.ro > 0 && lo.hash.length > 4, 'layer order: the formation surfaces moved to the top are drawn over the rest');
@@ -331,7 +331,7 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
   await page.waitForFunction(() => window.__subsurface && window.__subsurface.ready, null, { timeout: 90000 });
   check((await page.evaluate(() => document.querySelector('#layerList [data-ord]').dataset.ord)) === 'forms', 'layer order: kept in the address and restored with the view');
   await page.click('#layerReset');
-  check((await page.evaluate(() => [document.querySelector('#layerList [data-ord]').dataset.ord, window.__subsurface.groups.boundary.renderOrder])).join() === 'boundary,15', 'layer order: back to the default');
+  check((await page.evaluate(() => [document.querySelector('#layerList [data-ord]').dataset.ord, window.__subsurface.groups.boundary.renderOrder])).join() === 'boundary,16', 'layer order: back to the default');
   // the screener: an area drawn on the ground in 3D, the wells it holds screened, shown alone, saved, given as CSV
   await page.selectOption('#secAz', ''); await page.evaluate(() => window.__subsurface.setView('top', false)); await page.waitForTimeout(600);
   await page.click('#btnArea');
@@ -454,11 +454,26 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
   const aqt = await page.evaluate(() => (document.querySelector('#aqWater') || {}).textContent || '');
   check(/from TWDB BRACS picks/.test(aqt) && /Dockum's base/.test(aqt) && /Cross-validated error/.test(aqt) && /never a finding/.test(aqt) && /the base of usable-quality water/.test(aqt),
     'the Water tab: aquifer tops from TWDB BRACS picks with their error, the Dockum\'s base beside the protection depths');
+  // groundwater observations: TWDB's water-level and quality wells round the property, each at its own well and date
+  await page.waitForFunction(() => document.querySelector('#gwWater table'), null, { timeout: 90000 }).catch(() => null);
+  const gwt = await page.evaluate(async () => {
+    const el = document.querySelector('#gwWater'), a = document.querySelector('#gwCsv');
+    let csv = '';
+    try { csv = a ? await (await fetch(a.href)).text() : ''; } catch (e) { csv = ''; }
+    return { text: el ? el.textContent : '', poly: new Set([...document.querySelectorAll('#gwHydro polyline title, #gwHydro circle title')].map(t => t.textContent)).size, alone: document.querySelectorAll('#gwHydro circle').length, head: csv.split('\n')[0], rows: csv.split('\n').length };
+  });
+  check(/TWDB's database holds \d+ water wells within 10 mi/.test(gwt.text) && /How the water level moved/.test(gwt.text) && /not the property's own water/.test(gwt.text) && /not verified by state staff/.test(gwt.text) && gwt.poly >= 3 && gwt.alone >= 1 && gwt.head.startsWith('state_well_number,') && gwt.rows > 100,
+    `the Water tab: TWDB's water-level and quality wells, the change at wells read in both years, ${gwt.poly} hydrographs (${gwt.alone} readings too far from the next to be joined), every reading as CSV (${gwt.rows - 2} rows)`);
   await page.click('.tabs button[data-view=viewer]');
   await page.check('[data-layer="aquifers"]');
   await page.waitForFunction(() => window.__subsurface.aq() > 0, null, { timeout: 60000 }).catch(() => null);
   const aqn = await page.evaluate(() => window.__subsurface.aq());
   check(aqn === 3, `the aquifer tops drawn in 3D: ${aqn} surfaces`);
+  await page.check('[data-layer="gwdb"]');
+  await page.waitForFunction(() => window.__subsurface.gw()[0] > 0, null, { timeout: 60000 }).catch(() => null);
+  const gwn = await page.evaluate(() => window.__subsurface.gw());
+  check(gwn[0] >= 1 && gwn[0] === gwn[1], `TWDB's water-level and quality wells inside the scene drawn in 3D: ${gwn[0]} of the ${gwn[1]} there`);
+  await page.uncheck('[data-layer="gwdb"]');
   // the depth window: the surface to 3,000 ft, the formation surfaces wholly below it not drawn, kept in the address
   const f0 = await page.evaluate(() => window.__subsurface.depthWindow().forms);
   await page.click('#dwShallow'); await page.waitForTimeout(1600);

@@ -78,6 +78,15 @@ Each route, its parameters, then what it answers:
   `summary[]` (`unit`, `said`, `picks`, `cross_validation_mae_ft`, `at_origin_elevation_ft`,
   `at_origin_below_ground_ft`, `elevation_range_ft`), `wells[]` by BRACS number only, `nearest_mi`, `source`,
   `is_not`.
+- `GET /groundwater?pid=&within_mi=&fmt=`: the water wells TWDB's Groundwater Database holds within `within_mi` (2
+  to 15, default 10), nearest first, by state well number: each well's place in the frame, `distance_mi`, `aquifer`,
+  `use`, `depth_ft`, `land_surface_ft` and how it was found, `located_by`, `levels` (`readings`, `usable`,
+  `no_measurement`, `set_aside`, `first`, `last`, `latest`, `change_ft` positive where the water stood deeper,
+  `years`, `ft_per_year`), `series` ([date, depth, status]) and `quality` (`samples`, `first`, `last`, `latest` by
+  analyte with its date and code, a less-than as `lt` and `limit`, `tds_class`, `above` naming the standard);
+  `summary` (counts, `windows` of change across wells read in both years, the latest TDS by class, the latest above a
+  standard by analyte), `source`, `disclaimer`, `is_not`. `fmt=csv` gives every reading, one a row. 422 for a radius
+  outside 2 to 15 miles or another format.
 - `GET /protection?pid=`: groundwater protection at each well as the Commission's records give it, by API (eight
   digits): `letter` (the protection depth its Groundwater Advisory Unit letters set, their years, field rules), `shoe`
   (the surface shoe from the casing store, wells completed since 2014, and the completion year), `against` (where the

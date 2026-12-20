@@ -233,6 +233,15 @@
   Water tab section setting the Dockum's base beside the protection depths, never a finding. Suite 376 of 376; browser
   check 104 of 104.
 
+- Groundwater observations (brief section 19; `GET /groundwater`, `groundwater.py`): the water wells TWDB's
+  Groundwater Database holds round the property, cut from the held GWDB tables into a committed extract with the zip's
+  hash (346 wells within 15 miles, 6,928 readings, 269 samples). Each well's levels over the years and its change from
+  usable readings, the change across wells read in both years, and its latest samples of six analytes with their
+  dates, a less-than kept as a limit. Round Section 70 within 10 miles: 85 wells; at the 20 read in both 2016 and 2026
+  the water stood a median 3.4 ft deeper; the latest total dissolved solids 12 fresh, 23 slightly and 4 moderately
+  saline. A layer in the viewer, and a Water tab section with a hydrograph and every reading as CSV; never the
+  property's water, a supply, or a connection with any oil or gas well. Suite 381 of 381; browser check 106 of 106.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

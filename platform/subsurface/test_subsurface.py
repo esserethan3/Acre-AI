@@ -488,6 +488,29 @@ check(
     i["n"] == 2 and close(i["median_gal_per_ft"], 2500),
     "reported intensity per perforated foot, from disclosures only",
 )
+hp = [["2020-01", "2021-12", 1111], ["2022-01", "2024-01", 3333]]
+ws2 = [{"api": a, "horizontal": True, "class": "B", "depths": {"lateral_ft": 10000}, "landing": {"unit": u},
+        "surface": {"x": x, "y": 0.0},
+        "completion": {"frac": {"base_water_gal": g, "start": "2021-03-05"}},
+        "production": {"monthly": {"leases": [{"operator_history": h}]} if h else {}}}
+       for a, u, g, x, h in (("p", "Wolfcamp", 2.0e7, 0.0, hp),
+                             ("q", "Wolfcamp", 3.0e7, 150.0, [["2021-06", "2024-01", 2222]]),
+                             ("r", "Spraberry", 4.0e7, 2000.0, None))]
+ws2.append({"api": "s", "horizontal": True, "class": "D", "surface": {"x": -100.0, "y": 50.0},
+            "derived": {"lateral_horizontal_model_ft": 10000.0}})
+i2 = W.intensity(ws2)
+pd = W.pads(ws2, i2)
+check(
+    {k: v["n"] for k, v in i2["by_unit"].items()} == {"Wolfcamp": 2, "Spraberry": 1}
+    and close(i2["by_unit"]["Wolfcamp"]["median_gal_per_ft"], 2500)
+    and list(i2["by_operator"]) == ["1111", "2222", W.NOT_ON_FILE]
+    and len(pd["pads"]) == 1 and pd["pads"][0]["wells"] == ["p", "q", "s"] and pd["pads"][0]["drilled"] == 2
+    and pd["pads"][0]["permitted"] == 1 and pd["pads"][0]["locations_only"] == 0
+    and pd["pads"][0]["reported_base_water_bbl"] == round(5.0e7 / 42)
+    and pd["pads"][0]["estimated"]["median_bbl"] == round(3000 * 10000 / 42),
+    "water by landing unit and by the operator number of record in the job's month (the first after it, or none "
+    "on file); a pad of three read from surface locations within 300 ft, its reported water and its permit's estimate",
+)
 e = W.estimate(10000, i)
 check(
     close(e["median"]["gal"], 2.5e7)

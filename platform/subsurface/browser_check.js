@@ -103,7 +103,7 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
     await page.click(`.tabs button[data-view="${v}"]`); await page.waitForTimeout(v === 'water' ? 2500 : 500);
     const txt = (await page.textContent('#tableView')).replace(/\s+/g, ' ');
     check(txt.length > 80, `the ${v} view answers`);
-    if (v === 'water') { check(/gal per perforated foot/.test(txt), 'water: reported intensity per perforated foot'); check(/Injection and disposal wells round the property \(\d+\)/.test(txt) && /not what was injected/.test(txt), 'water: the injection and disposal wells round the property, a permit and not what was injected'); await shot(page, 'sub-06-water.png'); }
+    if (v === 'water') { check(/By landing unit, reported/.test(txt) && /By operator number, reported/.test(txt) && /Pads: \d+, holding \d+ of the \d+ horizontals/.test(txt) && /not a pad record/.test(txt), 'water: reported intensity by landing unit and operator number, and pads read from surface locations with their water'); check(/gal per perforated foot/.test(txt), 'water: reported intensity per perforated foot'); check(/Injection and disposal wells round the property \(\d+\)/.test(txt) && /not what was injected/.test(txt), 'water: the injection and disposal wells round the property, a permit and not what was injected'); await shot(page, 'sub-06-water.png'); }
     if (v === 'production') check(/never split/.test(txt), 'production: a lease\'s oil is never split');
   }
   await page.click('.tabs button[data-view="viewer"]');

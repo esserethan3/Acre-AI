@@ -15,6 +15,17 @@ recycled water, which the disclosures do not separate reliably); that any supply
 Around Section 70 the comparables are the scene's completed horizontals with a disclosure; the Water view lists
 them by completion year.
 
+**By landing unit and operator number.** The reported intensity again for each landing unit (read against the
+interpolated tops, an inference) and each operator number (the number of record on the well's lease in the month of
+its job, else the first after it): count, median, 10th and 90th percentiles and the base water reported in all; a
+well without the key is kept apart as not on file.
+
+**Pads.** Horizontals whose surface locations lie within 300 ft of another's are read as sharing a pad (single
+linkage): an inference from the locations on file, not a pad record. Round Section 70 the same twelve pads of two to
+eight wells come out at any distance from 100 to 500 ft, holding 59 of the 64 horizontals. Each pad gives its
+drilled wells' reported base water and, for its permits, the demand estimated at the comparables' intensity (low,
+median, high), never a forecast.
+
 ## Groundwater in 3D
 
 The drillers' reports (TWDB SDR) within the scene: each water well drawn from the ground to its borehole depth, its

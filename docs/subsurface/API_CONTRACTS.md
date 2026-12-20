@@ -19,8 +19,10 @@ Each route, its parameters, then what it answers:
   - `separation`: 3D, across, vertical, and the closest points;
   - `spacing`: heel to heel, toe to toe, plan spacing over the overlap, and the angle;
   - `qualifier` and `is_not`.
-- `GET /water/demand?pid=&lateral_ft=&wells=&since=`: `intensity` (n, low, median and high gal/ft, by year),
-  `comparables[]`, `planned`, `estimate`.
+- `GET /water/demand?pid=&lateral_ft=&wells=&since=`: `intensity` (n, low, median and high gal/ft, by year,
+  `by_unit` and `by_operator` with their bases), `comparables[]`, `planned`, `pads` (`within_ft`, `pads[]` with
+  `wells`, `drilled`, `permitted`, `locations_only`, `reported_base_water_bbl`, `estimated` low, median and high bbl,
+  `spread_ft`, `distance_ft`; `basis`), `estimate`.
 - `GET /screen?pid=&...&sort=&limit=`: `filters`, `count`, `wells[]`, `notes`. The filters are `unit`, `klass`,
   `horizontal`, `completed_since`, `completed_before`, `under_property`, `min_lateral_ft` and `status`.
 - `POST /screen` with `{"pid", "filters", "polygon" or "polygon_lonlat", "near", "limit", "fmt"}`: the same

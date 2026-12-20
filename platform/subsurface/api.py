@@ -305,6 +305,7 @@ def water_demand(
         "intensity": {k: v for k, v in ints.items() if k != "wells"},
         "comparables": ints.get("wells", []),
         "planned": W.planned(sc["wells"], ints),
+        "pads": W.pads(sc["wells"], ints),
     }
     if lateral_ft:
         out["estimate"] = W.estimate(lateral_ft, ints, wells)

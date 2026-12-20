@@ -60,6 +60,7 @@ it in a running portal with real records.
 | Timeline | operator changes as events: a lease's number changing on its filed months | Verified end to end |
 | Timeline | the county and basin overviews replay by each bore's completion or permit year | Verified end to end |
 | Water | completion water intensity, estimates, planned demand, conversions | Verified end to end |
+| Water | reported water by landing unit and operator number; pads from surface locations | Verified end to end |
 | Water | drillers' reports in 3D with screens and levels | Verified end to end |
 | Water | opportunity alerts round a saved supply: permits, demand range, priority, notes | Verified end to end |
 | Water | injection and disposal wells (UIC) in 3D: each permitted interval, its unit inferred | Verified end to end |

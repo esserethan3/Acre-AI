@@ -220,6 +220,12 @@
   where a point lies, footage by tract, gas colouring and the top or bottom kept alone, a new image of a section,
   thirty-five commits, suite 372 and browser check 101.
 
+- Oilfield water by landing unit and operator number, and pads (brief section 18): the reported intensity again for
+  each landing unit and each operator number of record in the month of the job, and pads read from surface locations
+  within 300 ft (an inference, not a pad record), each with its drilled wells' reported water and its permits'
+  estimated demand. Round Section 70: twelve pads of two to eight wells, 59 of the 64 horizontals, the same at any
+  distance from 100 to 500 ft. Suite 373 of 373; browser check 102 of 102.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

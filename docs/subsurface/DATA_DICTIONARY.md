@@ -121,3 +121,13 @@ Local frame: x feet east, y feet north of `frame.lat0, frame.lon0`; z feet above
 | `tract` | the survey drawing's tract holding the point, by section, block and abstract |
 | `unit` | the unit by the interpolated tops, `below_top_ft`, the next unit, or `why` none is read |
 | `unit.thickness_ft` | the unit's top less the next unit's top there: an isopach, not a measured thickness |
+
+## Aquifer tops (`GET /aquifers`, `aquifers.py`)
+
+| Field | Meaning |
+|---|---|
+| `surfaces` | each BRACS unit with six picks or more, its grid of elevations (feet above sea level), shallowest |
+| | first; `said` says what the top is (the Dockum's base is the Permian redbeds' top) |
+| `summary[].at_origin_below_ground_ft` | the surface below the scene's ground at its origin |
+| `summary[].cross_validation_mae_ft` | the mean miss when each pick is left out and the rest predict it |
+| `wells[]` | each BRACS well used: its number, place, land surface elevation, distance and its picks |

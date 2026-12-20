@@ -25,6 +25,7 @@ scene. Nothing here writes to the portal's database.
     GET  /footage?pid=&api=                        a well's path by tract in plan, by number (the survey drawing)
     GET  /xsection?pid=&ax=&ay=&bx=&by=&corridor_ft=&fmt=   a cross-section along a line: JSON, SVG or CSV
     GET  /point?pid=&x=&y=&z=&api=                 where a point lies: depth, property edge, tract, unit, thickness
+    GET  /aquifers?pid=&within_mi=                 aquifer tops interpolated from TWDB BRACS picks, with their error
     GET  /report/well?pid=&api=&fmt=html|md|json|pdf   one well's report from the scene's record of it; no name
     GET  /stories?pid=, GET /stories/{id}           a workspace's own stories over a property: views and words
     POST /stories, /stories/{id}, /stories/{id}/remove   keep, change, forget a story (analysts, administrators)
@@ -76,7 +77,7 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import HTMLResponse, PlainTextResponse, Response
 
 from . import flags as FL, measure as M, report as REP, scene as SC, screen as SCR, store, water as W, wellid
-from . import alerts as AL, articles as AR, economics as EC, formations as F, geodesy, production as PR
+from . import alerts as AL, aquifers as AQ, articles as AR, economics as EC, formations as F, geodesy, production as PR
 from . import basin as BA, county as CO, gltf as GL, inventory as INV, notices as NO, operators as OP, surveys as SV
 from . import protection as PROT, quality as QU, stories as ST, uic as UIC, well_report as WR, xsection as XS
 
@@ -283,6 +284,16 @@ def point(request: Request, pid: str, x: float, y: float, z: float, api: str | N
         return M.place(sc, x, y, z, tracts=_tracts(sc), well=w)
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from None
+
+
+@router.get("/aquifers")
+def aquifers(request: Request, pid: str, within_mi: float = AQ.RADIUS_MI, radius_mi: float | None = None):
+    """The aquifer tops round the property, interpolated from TWDB's BRACS stratigraphic picks at wells within
+    within_mi, each with its cross-validated error: never the base of usable-quality water."""
+    u = _user(request)
+    if not 5 <= within_mi <= 30:
+        raise HTTPException(422, "within_mi is from 5 to 30")
+    return AQ.for_scene(scene_for(pid, _radius(radius_mi), u), within_mi)
 
 
 @router.get("/water/demand")

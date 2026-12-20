@@ -2058,6 +2058,63 @@ except Exception as exc:  # noqa: BLE001
     check(False, f"a point's place ({type(exc).__name__}: {exc})")
 
 
+def _aquifers() -> None:
+    """Aquifer tops from BRACS picks: worked out by hand on six wells, then round Section 70 through the route."""
+    import math
+
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    from subsurface import api as API, aquifers as AQ, geodesy, scene as SCN
+
+    fr = geodesy.Frame(32.0, -102.0)
+    hits = []
+    for k in range(6):
+        lon, lat = fr.to_geo(5280 * math.cos(k * math.pi / 3), 5280 * math.sin(k * math.pi / 3))
+        hits.append({"well": {"id": 100 + k, "lat": lat, "lon": lon, "elev_ft": 3000.0},
+                     "strat": [{"unit": "Ogallala Aq", "top_ft": 0.0}, {"unit": "Upper Dockum Group", "top_ft": 100.0},
+                               {"unit": "Permian - Dewey Lake or Rustler", "top_ft": 1200.0 + 10 * k}]
+                     + ([{"unit": "Santa Rosa", "top_ft": 400.0}] if k else [])})
+    hits.append({"well": {"id": 999, "lat": 32.0, "lon": -102.0, "elev_ft": None},
+                 "strat": [{"unit": "Upper Dockum Group", "top_ft": 90.0}]})
+    picks, wells = AQ.picks_from(hits, fr)
+    s = AQ.surfaces_from(picks, (-5280.0, -5280.0, 5280.0, 5280.0), 1000.0)
+    z_up, z_base = AQ.at(s["Upper Dockum Group"], 0, 0), AQ.at(s["Permian - Dewey Lake or Rustler"], 0, 0)
+    check(len(picks) == 17 and len(wells) == 6 and list(s) == ["Upper Dockum Group", "Permian - Dewey Lake or Rustler"]
+          and abs(z_up - 2900.0) < 0.5 and abs(z_base - 1775.0) < 5
+          and "Dockum's base" in s["Permian - Dewey Lake or Rustler"]["said"],
+          "aquifer tops worked out by hand: a top at the land surface and a well with no elevation left out, a unit "
+          "of five picks not drawn, the surfaces shallowest first, 2,900 ft and the six bases' mean at the centre")
+    pid = "tx:48317:a346:bB:s70"
+    sc = API.scene_for(pid, SCN.DEFAULT_RADIUS_MI)
+    d = AQ.for_scene(sc)
+    rows = {r["unit"]: r for r in d["summary"]}
+    z = [rows[u]["at_origin_elevation_ft"] for u in ("Upper Dockum Group", "Lower Dockum Group",
+                                                      "Permian - Dewey Lake or Rustler") if u in rows]
+    keys = {k for w in d["wells"] for k in w}
+    check(len(z) == 3 and z[0] > z[1] > z[2] and all(r["picks"] >= 6 and r["cross_validation_mae_ft"] < 100
+                                                      for r in d["summary"])
+          and keys <= {"bracs", "x", "y", "land_surface_ft", "distance_mi", "picks"} and d["nearest_mi"] > 1,
+          f"round Section 70: the Upper and Lower Dockum and the Dockum's base from {len(d['wells'])} BRACS wells, "
+          f"in order down, the base {rows.get('Permian - Dewey Lake or Rustler', {}).get('at_origin_below_ground_ft')} "
+          "ft below the scene's ground at its centre, each within 100 ft cross-validated; wells by number only")
+    app = FastAPI()
+    API.bind(current=lambda req: {"id": 1, "role": "analyst", "workspace_id": 1, "workspace": {"plan": "pro"}})
+    app.include_router(API.router)
+    cl = TestClient(app)
+    r = cl.get(f"/api/v1/subsurface/aquifers?pid={pid}")
+    check(r.status_code == 200 and r.json()["summary"] == d["summary"] and "usable-quality water" in r.json()["is_not"]
+          and cl.get(f"/api/v1/subsurface/aquifers?pid={pid}&within_mi=50").status_code == 422,
+          "the route gives the same surfaces, said never to be the base of usable-quality water; a radius past 30 mi "
+          "refused")
+
+
+try:
+    _aquifers()
+except Exception as exc:  # noqa: BLE001
+    check(False, f"aquifer tops ({type(exc).__name__}: {exc})")
+
+
 # ----------------------------------------------------------------------------------- operators, statewide --
 print("operators by number")
 

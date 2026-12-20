@@ -121,9 +121,24 @@ intensity.
 A sweep (`POST /sweep`, or `notices.py` for a scheduler) keeps a notice of the permits near each saved supply that
 were neither acknowledged nor noticed before, once each; nothing is sent by default.
 
+## Aquifer tops (`platform/subsurface/aquifers.py`)
+
+TWDB's BRACS stratigraphic picks (a hydrogeologist's reading of a log at each well, as a depth below land surface;
+the release of 2026-10-28, read through `platform/etl/aquifergeology.py`) at the wells within 15 miles, each turned
+to an elevation with that well's own land surface elevation and interpolated the way the formation tops are: inside
+the picks' hull, each pick left out in turn to cross-validate, a pick far from what its neighbours say set aside and
+listed. A top at the land surface is not drawn.
+
+Round Section 70, 29 BRACS wells (the nearest 3.1 miles from the property's centre) give the Upper Dockum's top (the
+Ogallala's base where it is present), the Lower Dockum's top and the Permian redbeds' top (Dewey Lake or Rustler),
+which is the Dockum's base: 78, 344 and 1,282 ft below the scene's ground at its centre, each within about 42 to 49
+ft by cross-validation. The Water tab sets the Dockum's base beside the Groundwater Advisory Unit's protection
+depths at the scene's wells; filed figures and an interpolation side by side, never a finding. Not a TWDB surface, a
+groundwater availability model, the base of usable-quality water, or a finding of water quality, yield or
+availability.
+
 ## Not yet built
 
-Aquifer tops and bases as surfaces; groundwater district boundaries in 3D (the integration's Water tab reads them
-in plan); surface casing against the deepest water well (the casing strings are in each well's record); supply
-property search near planned activity (the integration's water search answers in plan); infrastructure and
-district rules in the alerts' priority.
+Groundwater district boundaries in 3D (the integration's Water tab reads them in plan); surface casing against the
+deepest water well (the casing strings are in each well's record); supply property search near planned activity (the
+integration's water search answers in plan); infrastructure and district rules in the alerts' priority.

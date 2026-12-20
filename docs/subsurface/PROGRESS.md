@@ -226,6 +226,13 @@
   estimated demand. Round Section 70: twelve pads of two to eight wells, 59 of the 64 horizontals, the same at any
   distance from 100 to 500 ft. Suite 373 of 373; browser check 102 of 102.
 
+- Aquifer tops in 3D (brief section 19; `GET /aquifers`, `aquifers.py`): TWDB's BRACS stratigraphic picks at the
+  wells within 15 miles, each turned to an elevation from its own land surface and interpolated like the formation
+  tops, with leave-one-out error. Round Section 70: the Upper and Lower Dockum's tops and the Dockum's base from 29
+  wells, 78, 344 and 1,282 ft below the scene's ground at its centre, within 42 to 49 ft. A layer in the viewer, and a
+  Water tab section setting the Dockum's base beside the protection depths, never a finding. Suite 376 of 376; browser
+  check 104 of 104.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

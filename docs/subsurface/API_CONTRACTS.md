@@ -73,6 +73,11 @@ Each route, its parameters, then what it answers:
   `unit` (formations.bench_at: the unit by the interpolated tops, `below_top_ft`, the next unit, `thickness_ft`
   between the two tops there, or why none is read), `is_not`. 422 for a coordinate stated wrongly; 404 for a well not
   in the scene.
+- `GET /aquifers?pid=&within_mi=`: aquifer tops interpolated from TWDB BRACS picks at the wells within `within_mi`
+  (5 to 30, default 15): `surfaces` (each with its grid, `picks`, `set_aside`, `cross_validation`, `color`, `said`),
+  `summary[]` (`unit`, `said`, `picks`, `cross_validation_mae_ft`, `at_origin_elevation_ft`,
+  `at_origin_below_ground_ft`, `elevation_range_ft`), `wells[]` by BRACS number only, `nearest_mi`, `source`,
+  `is_not`.
 - `GET /protection?pid=`: groundwater protection at each well as the Commission's records give it, by API (eight
   digits): `letter` (the protection depth its Groundwater Advisory Unit letters set, their years, field rules), `shoe`
   (the surface shoe from the casing store, wells completed since 2014, and the completion year), `against` (where the

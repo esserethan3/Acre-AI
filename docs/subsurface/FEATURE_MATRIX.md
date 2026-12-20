@@ -66,6 +66,7 @@ it in a running portal with real records.
 | Water | injection and disposal wells (UIC) in 3D: each permitted interval, its unit inferred | Verified end to end |
 | Water | the UIC wells in the Water tab: permit, interval, rate, H-10 reports | Verified end to end |
 | Water | each well's protection depth and surface shoe, read against Rule 13's 200 ft | Verified end to end |
+| Water | aquifer tops in 3D from TWDB BRACS picks, interpolated with their error | Verified end to end |
 | Water | casing strings, latest H-15 and W-3 as filed, in the inspector and the well report | Verified end to end |
 | Water | from the protection depth down to the completed interval, the interpolated tops between | Tested |
 | Water | an injection well's own letter against its permitted interval | Tested |

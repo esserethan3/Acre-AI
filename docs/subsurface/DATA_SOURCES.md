@@ -38,6 +38,9 @@ Each record, where it comes from, how it is reached, and its state here:
   `data/water/disposal_wells.json`. State: partly.
 - **Water wells, depths, screens, levels, tests.** TWDB Submitted Drillers Reports: bulk download, held. State: in
   use.
+- **Aquifer tops.** TWDB's BRACS GIS release of 2026-10-28 (stratigraphic picks at wells whose logs TWDB read), held
+  in `data/water/bracs_geology.json` by the water work and read through `platform/etl/aquifergeology.py`; interpolated
+  round a scene by `aquifers.py`. No owner or remark is held. State: in use.
 - **County research for the tract.** The Martin dossier: `data/records/martin` (read only), through
   `platform/integration`. State: in use.
 

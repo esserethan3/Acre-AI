@@ -16,7 +16,7 @@ const SEL = 0x38c6d9;
 
 const state = {
   sc: null, ve: 1, ug: 0.7, sf: 0.35, colorBy: 'class', selected: null, hover: null, measure: false, mpts: [],
-  layers: { boundary: true, curtain: false, wellsA: true, wellsB: true, wellsC: true, wellsD: true, perfs: true, water: true, uic: false, prot: false, picks: false, contours: false, grid: true },
+  layers: { boundary: true, curtain: false, wellsA: true, wellsB: true, wellsC: true, wellsD: true, perfs: true, water: true, uic: false, prot: false, aquifers: false, picks: false, contours: false, grid: true },
   formOn: {}, formOp: {}, time: null, timeAvail: false, tlFrom: null, playing: false, slice: 1, dwin: { from: null, to: null }, secAz: '', secW: 1000, secDeg: 45, secOff: 0, secLine: null, secDrawing: false, secPts: [], filters: {},
   compareIn: 'scene', useAlloc: false, area: null, prodCache: {},
 };
@@ -36,12 +36,12 @@ controls.enableDamping = true; controls.dampingFactor = 0.12; controls.screenSpa
 scene3.add(new THREE.AmbientLight(0xffffff, 0.55));
 const sun = new THREE.DirectionalLight(0xffffff, 1.1); sun.position.set(6000, 12000, 4000); scene3.add(sun);
 const groups = {};
-for (const k of ['boundary', 'curtain', 'wellsA', 'wellsB', 'wellsC', 'wellsD', 'perfs', 'water', 'picks', 'contours', 'grid', 'forms', 'marks', 'measure', 'county', 'basin', 'inventory', 'area', 'secline', 'tracts', 'uic', 'prot']) {
+for (const k of ['boundary', 'curtain', 'wellsA', 'wellsB', 'wellsC', 'wellsD', 'perfs', 'water', 'picks', 'contours', 'grid', 'forms', 'marks', 'measure', 'county', 'basin', 'inventory', 'area', 'secline', 'tracts', 'uic', 'prot', 'aquifers']) {
   groups[k] = new THREE.Group(); scene3.add(groups[k]);
 }
 // The Layers panel's order is the draw order: the first is drawn last, over the others where they are see-through
 // (formation surfaces, walls, contours); solid paths still hide what lies behind them by depth.
-const ORDER0 = ['boundary', 'curtain', 'wellsB', 'wellsA', 'wellsC', 'wellsD', 'perfs', 'water', 'uic', 'prot', 'picks', 'contours', 'forms', 'grid'];
+const ORDER0 = ['boundary', 'curtain', 'wellsB', 'wellsA', 'wellsC', 'wellsD', 'perfs', 'water', 'uic', 'prot', 'aquifers', 'picks', 'contours', 'forms', 'grid'];
 const clipSlice = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e9);
 const clipA = new THREE.Plane(new THREE.Vector3(1, 0, 0), 1e9), clipB = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 1e9);
 // the depth window: keep from a depth below the scene's ground (y at or below -from·ve) to a deeper one (at or above -to·ve)
@@ -326,26 +326,59 @@ function buildGrid() {
   state.groundPlane = plane;
 }
 
+function gridMesh(s, op) {   // an interpolated surface's grid as a see-through mesh, drawn over the scene only
+  const g = s.grid, pos = [], idx = [];
+  const id = (i, j) => j * g.nx + i;
+  for (let j = 0; j < g.ny; j++) for (let i = 0; i < g.nx; i++) {
+    const z = g.z[j][i]; const v = W(g.x0 + i * g.dx, g.y0 + j * g.dy, z === null ? state.ground : z); pos.push(v.x, v.y, v.z);
+  }
+  for (let j = 0; j < g.ny - 1; j++) for (let i = 0; i < g.nx - 1; i++) {
+    const c = [g.z[j][i], g.z[j][i + 1], g.z[j + 1][i], g.z[j + 1][i + 1]];
+    if (c.some(v => v === null)) continue;
+    const cx = g.x0 + (i + 0.5) * g.dx, cy = g.y0 + (j + 0.5) * g.dy;      // drawn over the scene only; picks beyond inform it
+    if (Math.abs(cx) > state.half || Math.abs(cy) > state.half) continue;
+    idx.push(id(i, j), id(i + 1, j), id(i, j + 1), id(i + 1, j), id(i + 1, j + 1), id(i, j + 1));
+  }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+  return new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: new THREE.Color(s.color), transparent: true, opacity: op, side: THREE.DoubleSide, depthWrite: false, roughness: 0.9 }));
+}
+// ------------------------------------------------------------------------------ aquifer tops (TWDB BRACS) ---
+// Surfaces interpolated from TWDB's BRACS picks at wells miles apart, each with its cross-validated error: not the
+// base of usable-quality water, which the protection letters set (shown beside them in the Water tab).
+function loadAquifers() {
+  if (!state.aqLoading) state.aqLoading = (async () => {
+    try { const r = await fetch(`${API}/aquifers?${OPQ()}`); state.aq = r.ok ? await r.json() : { surfaces: {}, summary: [], wells: [] }; }
+    catch (e) { state.aq = { surfaces: {}, summary: [], wells: [] }; }
+    buildAquifers(); applyLayers();
+  })();
+  return state.aqLoading;
+}
+function buildAquifers() {
+  clearGroup(groups.aquifers);
+  for (const [unit, s] of Object.entries(((state.aq || {}).surfaces) || {})) {
+    if (outsideWindow(s)) continue;
+    const m = gridMesh(s, 0.36); m.userData = { aquifer: unit }; groups.aquifers.add(m);
+  }
+}
+function aqFlash() {
+  const a = state.aq || {}, e = (a.summary || []).map(r => r.cross_validation_mae_ft).filter(v => v !== null && v !== undefined);
+  if (state.layers.aquifers) flash(a.summary && a.summary.length ? `Aquifer tops interpolated from TWDB's BRACS picks at ${(a.wells || []).length} wells, the nearest ${fmt(a.nearest_mi, 1)} mi away, each surface within about ${fmt(Math.max(...e))} ft (cross-validated). Not the base of usable-quality water; the shallow view shows them best.` : 'No aquifer tops can be drawn here: too few BRACS picks round the property.');
+}
+function aqWaterHtml() {
+  const a = state.aq || {}, rows = a.summary || [], d = ((state.prot || {}).summary || {}).depth_ft;
+  if (!rows.length) return `<h2 style="margin-top:18px">Aquifer tops round the property</h2><p class="muted">${esc(a.why || 'Too few TWDB BRACS picks round the property to draw a surface.')}</p>`;
+  const base = rows.find(r => /Dockum's base/.test(r.said));
+  return `<h2 style="margin-top:18px">Aquifer tops round the property, from TWDB BRACS picks</h2><p>${(a.wells || []).length} BRACS wells within ${fmt(a.radius_mi)} mi carry ${fmt(a.picks)} picks; the nearest is ${fmt(a.nearest_mi, 1)} mi from the property's centre. Each surface is interpolated between them, with the error found by leaving each pick out in turn. Turn on the layer to draw them in 3D.</p>` +
+    table(rows, [['Surface', r => esc(r.said)], ['Picks', r => r.picks], ['Cross-validated error, ± ft', r => r.cross_validation_mae_ft === null ? '—' : Math.round(r.cross_validation_mae_ft)], ['Below the scene\'s ground at its centre, ft', r => r.at_origin_below_ground_ft], ['Elevation over the box, ft', r => r.elevation_range_ft ? `${fmt(r.elevation_range_ft[0])} to ${fmt(r.elevation_range_ft[1])}` : '—']]) +
+    (base && d ? `<p>Beside it: the Groundwater Advisory Unit's protection depths at the scene's wells, median ${fmt(d.median)} ft (${fmt(d.shallowest)} to ${fmt(d.deepest)}), and the Dockum's base interpolated ${fmt(base.at_origin_below_ground_ft)} ft below the scene's ground at its centre. Filed figures and an interpolation side by side, never a finding.</p>` : '') +
+    `<p class="muted">${esc(a.source || '')}. ${esc(a.is_not || '')}.</p>`;
+}
 function buildFormations() {
   clearGroup(groups.forms); clearGroup(groups.picks); clearGroup(groups.contours);
   const fs = ((state.sc.formations || {}).surfaces) || {};
   for (const [unit, s] of Object.entries(fs)) {
     if (state.formOn[unit] === false || outsideWindow(s)) continue;
-    const g = s.grid, pos = [], idx = [];
-    const id = (i, j) => j * g.nx + i;
-    for (let j = 0; j < g.ny; j++) for (let i = 0; i < g.nx; i++) {
-      const z = g.z[j][i]; const v = W(g.x0 + i * g.dx, g.y0 + j * g.dy, z === null ? state.ground : z); pos.push(v.x, v.y, v.z);
-    }
-    for (let j = 0; j < g.ny - 1; j++) for (let i = 0; i < g.nx - 1; i++) {
-      const c = [g.z[j][i], g.z[j][i + 1], g.z[j + 1][i], g.z[j + 1][i + 1]];
-      if (c.some(v => v === null)) continue;
-      const cx = g.x0 + (i + 0.5) * g.dx, cy = g.y0 + (j + 0.5) * g.dy;      // drawn over the scene only; picks beyond inform it
-      if (Math.abs(cx) > state.half || Math.abs(cy) > state.half) continue;
-      idx.push(id(i, j), id(i + 1, j), id(i, j + 1), id(i + 1, j), id(i + 1, j + 1), id(i, j + 1));
-    }
-    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
-    const op = state.formOp[unit] ?? 0.32;
-    const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: new THREE.Color(s.color), transparent: true, opacity: op, side: THREE.DoubleSide, depthWrite: false, roughness: 0.9 }));
+    const mesh = gridMesh(s, state.formOp[unit] ?? 0.32);
     mesh.userData = { formation: unit }; groups.forms.add(mesh);
   }
   const picks = ((state.sc.formations || {}).picks) || [];
@@ -427,6 +460,7 @@ function rebuild() {
   buildGrid(); buildBoundary(); buildFormations(); buildWater(); buildWells(); buildCounty(); updateClip(); drawMeasure();
   if (state.uic) buildUic();
   if (state.prot) buildProt();
+  if (state.aq) buildAquifers();
 }
 
 // --------------------------------------------------------------------------------------------- the camera ---
@@ -609,7 +643,7 @@ function setDepthWindow(from, to, fly = false) {
   const w = cleanWindow(from, to);
   if (!w) { flash('The depth window\'s top must lie above its bottom.'); $('#dwFrom').value = state.dwin.from ?? ''; $('#dwTo').value = state.dwin.to ?? ''; return; }
   state.dwin = w; $('#dwFrom').value = w.from ?? ''; $('#dwTo').value = w.to ?? '';
-  buildFormations(); updateClip(); writeHash();
+  buildFormations(); if (state.aq) buildAquifers(); updateClip(); writeHash();
   if (fly) {
     if (state.ve < SHALLOW_VE) { state.ve = SHALLOW_VE; $('#ve').value = SHALLOW_VE; $('#veOut').textContent = SHALLOW_VE + '×'; rebuild(); }
     setView('shallow');
@@ -1545,14 +1579,16 @@ async function showView(v) {
         ['Permitted interval, ft', r => r.interval ? `${fmt(r.interval.top_ft)}–${fmt(r.interval.bottom_ft)}` : '—'], ['Its top in (inferred)', r => esc(((r.interval || {}).unit_at_top || {}).unit || '—')],
         ['Permitted bbl/day', r => (r.permitted || {}).max_bbl_day ?? null], ['Reported bbl in the window', r => (r.reported || {}).months ? r.reported.bbl : null], ['Miles from the centre', r => fmt(r.distance_ft / 5280, 2)]]) : '<p class="muted">None held round this property.</p>');
     // after the alerts: the protection records can arrive late, and nothing above should move when they do
-    el.innerHTML = h + alertsHtml() + `<div id="protWater">${state.prot === undefined ? '<h2 style="margin-top:18px">Groundwater protection at the wells, as filed</h2><p class="muted">Reading the protection records…</p>' : ''}</div>`;
+    el.innerHTML = h + alertsHtml() + `<div id="protWater">${state.prot === undefined ? '<h2 style="margin-top:18px">Groundwater protection at the wells, as filed</h2><p class="muted">Reading the protection records…</p>' : ''}</div><div id="aqWater"><h2 style="margin-top:18px">Aquifer tops round the property</h2><p class="muted">Reading TWDB's BRACS picks…</p></div>`;
     wireAlerts();
     const fillProt = () => {
       const pw = $('#protWater'); if (!pw) return;
       pw.innerHTML = protWaterHtml();
       $$('[data-psel]', pw).forEach(a => a.onclick = e => { e.preventDefault(); const i = state.sc.wells.findIndex(w => w.api8 === a.dataset.psel); if (i >= 0) { showView('viewer'); select(i); } });
     };
-    if (state.prot === undefined) loadProtection().then(fillProt); else fillProt();
+    const fillAq = () => { const aw = $('#aqWater'); if (aw) aw.innerHTML = aqWaterHtml(); };
+    if (state.prot === undefined) loadProtection().then(() => { fillProt(); fillAq(); }); else fillProt();
+    if (state.aq === undefined) loadAquifers().then(fillAq); else fillAq();
   } else if (v === 'surveys') {
     el.innerHTML = `<h2>Directional surveys</h2><p class="muted">The Commission's completion packets, where surveys are filed, bar automated retrieval: nothing here fetches one. A survey a person holds (from the operator, a licensed vendor, or a packet opened by hand) is read from its text, validated, computed by minimum curvature and held against the well's records. It waits here until an administrator other than the uploader accepts it; only then is the well drawn as surveyed (class A), in this workspace alone. No scanned page is read: key or paste the stations.</p>
       <h3>Upload</h3><form id="svForm" class="svform">
@@ -2430,6 +2466,7 @@ function restore(s, ms = 0) {
   rebuild();
   if (s.L && s.L.includes('uic')) { if (!state.uic) loadUic(); else if (!groups.uic.children.length) buildUic(); }
   if (s.L && s.L.includes('prot')) { if (state.prot === undefined) loadProtection(); else if (!groups.prot.children.length) buildProt(); }
+  if (s.L && s.L.includes('aquifers')) { if (state.aq === undefined) loadAquifers(); else if (!groups.aquifers.children.length) buildAquifers(); }
   if (s.sel) { const i = state.sc.wells.findIndex(w => w.api8 === s.sel); if (i >= 0) select(i); }
   else if (ms && state.selected !== null) select(null);
   if (s.tl !== undefined) setTime(s.tl);
@@ -2438,7 +2475,7 @@ function restore(s, ms = 0) {
 
 // ------------------------------------------------------------------------------------------------ boot ---
 function wire() {
-  $$('[data-layer]').forEach(cb => cb.onchange = () => { state.layers[cb.dataset.layer] = cb.checked; if (cb.dataset.layer === 'perfs') buildWells(); if (cb.dataset.layer === 'uic' && cb.checked) { if (!state.uic) loadUic(); else { if (!groups.uic.children.length) buildUic(); uicFlash(); } } if (cb.dataset.layer === 'prot' && cb.checked) { if (state.prot === undefined) loadProtection().then(protFlash); else { if (!groups.prot.children.length) buildProt(); protFlash(); } } applyLayers(); writeHash(); });
+  $$('[data-layer]').forEach(cb => cb.onchange = () => { state.layers[cb.dataset.layer] = cb.checked; if (cb.dataset.layer === 'perfs') buildWells(); if (cb.dataset.layer === 'uic' && cb.checked) { if (!state.uic) loadUic(); else { if (!groups.uic.children.length) buildUic(); uicFlash(); } } if (cb.dataset.layer === 'prot' && cb.checked) { if (state.prot === undefined) loadProtection().then(protFlash); else { if (!groups.prot.children.length) buildProt(); protFlash(); } } if (cb.dataset.layer === 'aquifers' && cb.checked) { if (state.aq === undefined) loadAquifers().then(aqFlash); else { if (!groups.aquifers.children.length) buildAquifers(); aqFlash(); } } applyLayers(); writeHash(); });
   layerOrderControls();
   $('#ve').oninput = e => { state.ve = +e.target.value; $('#veOut').textContent = state.ve + '×'; clearTimeout(state.veT); state.veT = setTimeout(() => { const t = unW(controls.target); rebuild(); const nt = W(t.x, t.y, t.z); camera.position.add(nt.clone().sub(controls.target)); controls.target.copy(nt); }, 120); };
   $('#ug').oninput = e => { state.ug = +e.target.value / 100; $('#ugOut').textContent = e.target.value + '%'; buildWells(); };
@@ -2553,7 +2590,7 @@ async function boot() {
   window.__subsurface = { ready: true, wells: sc.wells.length, select, state, setView, setTime, groups, toggleCounty,
     visible: () => state.sc.wells.filter(visibleByFilter).length, isolateOperator, moveLayer, toggleBasin, basinInView, toScreen,
     area: () => state.area || [], tracts: () => groups.tracts.children.length, tractAt, uic: () => groups.uic.children.length, showUic, openStory, viewState,
-    prot: () => groups.prot.children.length, loadProtection, setDepthWindow, setTimeDate, setPeriod, stepYear,
+    prot: () => groups.prot.children.length, loadProtection, aq: () => groups.aquifers.children.length, loadAquifers, setDepthWindow, setTimeDate, setPeriod, stepYear,
     pickable: k => pickables.filter(o => o.parent && o.userData[k] !== undefined).length,
     ovDrawn: g => { let n = 0; groups[g].traverse(o => { if (o.isLineSegments) n += Math.min(o.geometry.drawRange.count, o.geometry.attributes.position.count); }); return n / 2; },
     period: () => { const cnt = {}; state.sc.wells.filter(w => visibleByFilter(w) && timeState(w) !== null).forEach(w => { const k = periodKey(w); cnt[k] = (cnt[k] || 0) + 1; }); return { from: state.tlFrom, to: state.time, colorBy: state.colorBy, cnt }; },

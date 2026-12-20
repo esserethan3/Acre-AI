@@ -15,6 +15,7 @@ engine   scene.py      the scene: property, wells, formations, water, events, in
                        type curves, operators by number
          prodmonthly.py an area's months read from the held production dump, kept small
          surveys.py    a person's directional survey: read, checked against the records, reviewed, then class A
+         alerts.py     a saved water supply: the permits near it, their demand range, a research priority
          articles.py   activity drafts from the records by fixed templates; each fact checked again before
                        approval; revisions for corrections; never published
          economics.py  a well's fitted months, a new well on the type curve, or a water supply, priced on stated

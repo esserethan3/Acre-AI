@@ -27,6 +27,8 @@
 - **Activity articles** are drafts kept in the workspace's own table (`subsurface_articles`): built from the
   records by fixed sentences, operators as Commission numbers only, decided by an administrator (user ids only).
   Nothing publishes them: the brief keeps generated articles off any public site during development.
+- **Water alerts** keep what the person states about their own supply (place, label, rate, notes) in the
+  workspace's table (`subsurface_water_alerts`), with user ids only; nothing is sent from them.
 - **Shared views** carry the camera, layers and selection in the address; they open only for a signed-in user of a
   workspace on a plan with the module, so a shared link exposes nothing to anyone else.
 - **Ownership.** A well under a tract is not an interest in it; footage under a tract is not a production

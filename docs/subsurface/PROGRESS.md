@@ -65,6 +65,12 @@
   approval; duplicates, corrections and revisions by fingerprint; administrator approval kept in the workspace. One
   table, `subsurface_articles`, with its rollback. Suite 187 of 187; browser check 52 of 52.
 
+- Water opportunity alerts (brief section 24): `alerts.py` and the Water tab. A saved supply's permits within its
+  distance since a date, their planned laterals, the demand range at the nearby completions' intensity, the alert's
+  sentences, a research priority with stated weights (infrastructure and district rules listed as not scored),
+  permits marked seen, notes and a follow-up status. The operator filter is said not to apply (the held permit
+  record carries no operator number). Nothing is sent. Suite 205 of 205; browser check 54 of 54.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

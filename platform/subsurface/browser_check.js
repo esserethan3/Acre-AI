@@ -198,6 +198,18 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
   await page.waitForFunction(() => /three demand cases/.test(document.querySelector('#ecOut').textContent), null, { timeout: 60000 });
   const ew = (await page.textContent('#ecOut')).replace(/\s+/g, ' ');
   check(/Break-even price a barrel/.test(ew) && /records/.test(ew), 'economics: a water scenario, its lift from the drillers\' reports said as records');
+  // water opportunity alerts: a supply saved, the permits near it read from the records, nothing sent
+  await page.click('.tabs button[data-view=water]');
+  await page.waitForSelector('#alForm button[type=submit]', { timeout: 60000 });
+  await page.fill('#alLabel', 'browser check supply'); await page.fill('#alSup', '20000');
+  await page.click('#alForm button[type=submit]');
+  await page.waitForFunction(() => /Saved\./.test(document.querySelector('#alOut').textContent), null, { timeout: 60000 });
+  const alo = (await page.textContent('#alOut')).replace(/\s+/g, ' ');
+  check(/horizontal permits? (has|have) been filed within 6 miles/.test(alo) && /remain unverified/.test(alo), 'water alerts: the permits near a saved supply, their demand range, timing said unverified');
+  await page.click('.alOpen');
+  await page.waitForFunction(() => /Research priority/.test(document.querySelector('.arBody').textContent), null, { timeout: 60000 });
+  const alb = (await page.textContent('.arBody')).replace(/\s+/g, ' ');
+  check(/not a valuation/.test(alb) && /Not scored: existing infrastructure/.test(alb), 'water alerts: a research priority with its weights, and what is not scored');
   // activity: drafts from the records, their facts worked out again, an administrator's approval kept in the workspace
   await page.click('.tabs button[data-view=activity]');
   await page.waitForSelector('#arGen button[type=submit]', { timeout: 30000 });

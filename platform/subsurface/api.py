@@ -26,6 +26,9 @@ scene. Nothing here writes to the portal's database.
     GET  /articles?status=                         the workspace's review queue
     GET  /articles/{id}                            one article, its facts worked out again from the current records
     POST /articles/{id}/decision {"decision"}      an administrator approves (if every fact holds) or rejects it
+    POST /alerts             {"label", "lat", ...} a supply location to watch for permits near it (alerts.py)
+    GET  /alerts, /alerts/{id}                     saved supplies with what the records hold near them now
+    POST /alerts/{id}/acknowledge|note|status      keep the permits seen, a note, the follow-up; nothing is sent
     GET  /economics/inputs                         the economics' inputs: units, ranges, defaults and their sources
     POST /economics/well     {"pid", "api", ...}   a well's fitted months priced on stated inputs (economics.py)
     POST /economics/typecurve {"pid", "lateral_ft"} a new well from the area's type curve, on stated inputs
@@ -47,7 +50,8 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import HTMLResponse, PlainTextResponse, Response
 
 from . import flags as FL, measure as M, report as REP, scene as SC, screen as SCR, store, water as W, wellid
-from . import articles as AR, economics as EC, formations as F, geodesy, production as PR, surveys as SV
+from . import alerts as AL, articles as AR, economics as EC, formations as F, geodesy, production as PR
+from . import surveys as SV
 
 router = APIRouter(prefix="/api/v1/subsurface", tags=["subsurface"])
 _h: dict = {}
@@ -63,6 +67,7 @@ def bind(*, current, require=None, chrome: str | None = None, q=None, q1=None, x
     if con is not None:
         SV.ensure(con)
         AR.ensure(con)
+        AL.ensure(con)
 
 
 def _user(request: Request) -> dict:
@@ -616,6 +621,97 @@ async def article_decision(request: Request, aid: int):
       "workspace_id=?", ("approved" if decision == "approve" else "rejected", u.get("id"), time.time(), note, aid,
                          u["workspace_id"]))
     return AR.summary(_article(u, aid))
+
+
+# ------------------------------------------------------------------------------------------- the water alerts --
+def _alert(u: dict, aid: int) -> dict:
+    _q, q1, _x = _db()
+    row = q1("select * from subsurface_water_alerts where id=? and workspace_id=?", (aid, u["workspace_id"]))
+    if not row:
+        raise HTTPException(404, "no such alert in this workspace")
+    return AL.row_to_alert(row)
+
+
+@router.post("/alerts")
+async def alert_save(request: Request):
+    """A supply location to watch: what the person states about it, checked; the permits near it are read when the
+    alert is looked at. Nothing is sent."""
+    u = _user(request)
+    _roles(u, "admin", "analyst")
+    _q, _q1, x = _db()
+    d = await _body(request, "label, lat, lon, max_miles, and optionally supply_bpd, counties, operators, "
+                    "min_demand_bbl, since")
+    try:
+        a = AL.check_inputs(d)
+    except ValueError as e:
+        raise HTTPException(422, str(e))
+    aid = AL.save(x, workspace_id=u["workspace_id"], user_id=u.get("id"), a=a)
+    return {**_alert(u, aid), "evaluation": AL.evaluate(_alert(u, aid))}
+
+
+@router.get("/alerts")
+def alert_list(request: Request):
+    u = _user(request)
+    q, _q1, _x = _db()
+    rows = q("select * from subsurface_water_alerts where workspace_id=? order by created_at desc limit 50",
+             (u["workspace_id"],))
+    out = []
+    for r in rows:
+        a = AL.row_to_alert(r)
+        ev = AL.evaluate(a) if a["status"] != "closed" else None
+        out.append({**a, "evaluation": None if ev is None else {k: ev[k] for k in (
+            "count", "new", "due", "message", "demand_bbl", "since")} | {"priority": ev["priority"]["score"]}})
+    return {"alerts": out, "said_as": "saved supplies and what the records hold near them now; nothing is sent"}
+
+
+@router.get("/alerts/{aid}")
+def alert_one(request: Request, aid: int):
+    u = _user(request)
+    a = _alert(u, aid)
+    return {**a, "evaluation": AL.evaluate(a)}
+
+
+@router.post("/alerts/{aid}/acknowledge")
+def alert_ack(request: Request, aid: int):
+    """The permits near the supply now are kept as seen: from here only later ones are new."""
+    u = _user(request)
+    _roles(u, "admin", "analyst")
+    _q, _q1, x = _db()
+    a = _alert(u, aid)
+    seen = [p["api"] for p in AL.evaluate(a)["permits"]]
+    x("update subsurface_water_alerts set acknowledged_json=?, acknowledged_at=? where id=? and workspace_id=?",
+      (json.dumps(seen), time.time(), aid, u["workspace_id"]))
+    return {**_alert(u, aid), "acknowledged_now": len(seen)}
+
+
+@router.post("/alerts/{aid}/note")
+async def alert_note(request: Request, aid: int):
+    u = _user(request)
+    _roles(u, "admin", "analyst")
+    _q, _q1, x = _db()
+    d = await _body(request, "text")
+    text = str(d.get("text") or "").strip()[:2000]
+    if not text:
+        raise HTTPException(422, "a note has text")
+    a = _alert(u, aid)
+    notes = a["notes"] + [{"at": time.time(), "by": u.get("id"), "text": text}]
+    x("update subsurface_water_alerts set notes_json=? where id=? and workspace_id=?",
+      (json.dumps(notes[-200:]), aid, u["workspace_id"]))
+    return _alert(u, aid)
+
+
+@router.post("/alerts/{aid}/status")
+async def alert_status(request: Request, aid: int):
+    u = _user(request)
+    _roles(u, "admin", "analyst")
+    _q, _q1, x = _db()
+    d = await _body(request, "status")
+    st = str(d.get("status") or "")
+    if st not in AL.STATUSES:
+        raise HTTPException(422, f"status is one of: {', '.join(AL.STATUSES)}")
+    _alert(u, aid)
+    x("update subsurface_water_alerts set status=? where id=? and workspace_id=?", (st, aid, u["workspace_id"]))
+    return _alert(u, aid)
 
 
 # -------------------------------------------------------------------------------------------- the economics --

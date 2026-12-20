@@ -183,3 +183,4 @@ canvas.map { display: block; width: min(100%, 620px); aspect-ratio: 1 / 1; heigh
 .st-rejected { color: var(--danger); border-color: var(--danger); } .st-superseded { color: var(--muted); }
 .overlay-view p.ok { color: var(--A); }
 .arBody ul { display: block; padding-left: 18px; margin: 4px 0; } .arBody li { display: list-item; margin: 2px 0; }
+.arhead select { margin-left: auto; background: var(--panel2); border: 1px solid var(--line); border-radius: 4px; }

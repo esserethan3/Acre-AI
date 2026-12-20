@@ -49,6 +49,12 @@ Each route, its parameters, then what it answers:
   limitations) and `check` (its facts worked out again now).
 - `POST /articles/{id}/decision` with `{"decision": "approve|reject", "note"}`: an administrator; 403 otherwise, 409
   for an article not in draft, 422 to approve one whose facts no longer hold (with which).
+- `POST /alerts` with `{"label", "lat", "lon", "max_miles", "supply_bpd", "counties", "operators", "min_demand_bbl",
+  "since"}` (analyst or administrator): a supply to watch, and its `evaluation` (permits, demand range, message,
+  `due`, `priority` with factors and weights). 422 for a statement out of range or a place outside Texas.
+- `GET /alerts`, `GET /alerts/{id}`: the workspace's saved supplies with what the records hold near them now.
+- `POST /alerts/{id}/acknowledge`, `/note` with `{"text"}`, `/status` with `{"status":
+  "watching|researching|in discussion|closed"}`: the permits marked seen, a note, the follow-up; nothing is sent.
 - `GET /economics/inputs`: each input of the well and the water scenarios with its unit, range, default and the
   default's source (`example`, `statute`, `records`, `not stated`).
 - `POST /economics/well` with `{"pid", "api", "interest": "working|royalty", "inputs", "low", "high", "model",

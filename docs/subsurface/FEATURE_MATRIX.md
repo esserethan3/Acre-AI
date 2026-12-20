@@ -47,7 +47,7 @@ it in a running portal with real records.
 | Timeline | replay by event date or by the record's arrival; play, step, speed | Verified end to end |
 | Water | completion water intensity, estimates, planned demand, conversions | Verified end to end |
 | Water | drillers' reports in 3D with screens and levels | Verified end to end |
-| Water | opportunity alerts, supply properties near activity | Not started (integration's plan search exists) |
+| Water | opportunity alerts round a saved supply: permits, demand range, priority, notes | Verified end to end |
 | Screener | structured filters, sorts, sentence to editable filters | Verified end to end |
 | Stories | a demonstration story built from the scene's records | Verified end to end |
 | Articles | drafts from permits, completions, open permits' water; checked before approval | Verified end to end |

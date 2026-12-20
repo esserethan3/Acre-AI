@@ -30,8 +30,8 @@ wells, starting with the Permian Basin and Martin County's Section 70, Block B, 
 
 ## Next, in order
 
-1. Water opportunity alerts from permits near a saved supply location.
-2. Activity articles on a schedule after each store refresh (the generator exists; the job does not).
+1. Activity articles and water alerts read after each store refresh (the readers exist; the job does not).
+2. Infrastructure and district rules in the alerts' priority, once they can be read for a place.
 3. Glossy depth-converted maps are out of reach without logs; the filed-top maps stand.
 4. Basin-scale tiles for counties at a time (aggregated draw, level of detail); leases and units from the county
    research.

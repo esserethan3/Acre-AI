@@ -917,7 +917,8 @@ async function showView(v) {
       ['Report', r => esc(r.id)], ['Depth ft', r => r.depth_ft], ['Screens', r => esc(r.screens.map(s => `${fmt(s.top_ft)}–${fmt(s.bottom_ft)}`).join(', '))],
       ['Water level ft below surface', r => r.levels.length ? r.levels[0].ft_below_surface : null], ['Level date', r => esc(r.levels.length ? r.levels[0].date || '' : '')],
       ['Test gpm', r => r.tests.length ? r.tests[0].gpm : null]]);
-    el.innerHTML = h;
+    el.innerHTML = h + alertsHtml();
+    wireAlerts();
   } else if (v === 'surveys') {
     el.innerHTML = `<h2>Directional surveys</h2><p class="muted">The Commission's completion packets, where surveys are filed, bar automated retrieval: nothing here fetches one. A survey a person holds (from the operator, a licensed vendor, or a packet opened by hand) is read from its text, validated, computed by minimum curvature and held against the well's records. It waits here until an administrator other than the uploader accepts it; only then is the well drawn as surveyed (class A), in this workspace alone. No scanned page is read: key or paste the stations.</p>
       <h3>Upload</h3><form id="svForm" class="svform">
@@ -1064,6 +1065,81 @@ function drawMap(cv, d) {
     const i = Math.round((x - m.g.x0) / m.g.dx), j = Math.round((y - m.g.y0) / m.g.dy);
     const v = (m.g.z[j] || [])[i];
     $('#fmHover').textContent = v === undefined || v === null ? `${fmt(x)} ft east, ${fmt(y)} ft north: not mapped here` : `${fmt(x)} ft east, ${fmt(y)} ft north: ${fmt(v)} ${unit}`;
+  };
+}
+
+// ------------------------------------------------------------------------------------- opportunity alerts ---
+const AL_FACTOR = { permits: 'new permits, against eight', lateral: 'their planned lateral, against 80,000 ft', distance: 'how near the nearest is',
+  demand_vs_supply: 'median demand against a year of the stated supply', intensity_evidence: 'disclosed completions behind the intensity, against twenty',
+  recent: 'share issued in the records\' last 180 days', completeness: 'share with a lateral worked out' };
+function alertsHtml() {
+  const f = state.sc.frame || {};
+  return `<h2 style="margin-top:18px">Opportunity alerts</h2>
+    <p class="muted">Save a water supply to watch: the horizontal permits filed near it since a date, the completion water they would take as a range, and a research priority. Every figure about the supply is yours; nothing is sent: an alert is read here.</p>
+    <form id="alForm" class="svform">
+      <label>Label <input id="alLabel" required placeholder="what you call this supply"></label>
+      <label>Latitude <input id="alLat" type="number" step="any" required value="${f.lat0 ?? ''}"></label>
+      <label>Longitude <input id="alLon" type="number" step="any" required value="${f.lon0 ?? ''}"></label>
+      <label>Farthest it would move water, miles <input id="alMi" type="number" min="0.5" max="25" step="any" value="6" required></label>
+      <label>What it can deliver, bbl a day (the owner's figure) <input id="alSup" type="number" min="1" step="any"></label>
+      <label>Least project demand worth a look, bbl <input id="alMin" type="number" min="0" step="any"></label>
+      <label>Counties (API county codes, e.g. 317) <input id="alCo" placeholder="all"></label>
+      <label>Operator numbers to watch (P-5) <input id="alOps" placeholder="none"></label>
+      <label>New since <input id="alSince" type="date"></label>
+      <button type="submit">Save and read the records</button></form>
+    <p class="small muted">The latitude and longitude start at the property's centre; change them to the supply's.</p>
+    <div id="alOut" class="small"></div><div id="alList" class="arlist">Reading…</div>`;
+}
+function wireAlerts() {
+  const list = async () => {
+    const r = await fetch(`${API}/alerts`); const d = await r.json().catch(() => ({}));
+    if (!r.ok) { $('#alList').innerHTML = `<p class="note">${esc(d.detail || 'The alerts are not available here.')}</p>`; return; }
+    $('#alList').innerHTML = d.alerts.length ? d.alerts.map(a => { const e = a.evaluation || {}; return `<article class="arcard">
+      <div class="arhead"><span class="pill ${e.due ? 'st-approved' : 'st-superseded'}">${e.due ? 'due' : a.status === 'closed' ? 'closed' : 'not due'}</span>
+        <span class="muted small">priority ${e.priority ?? '—'} of 100 · ${e.new ?? 0} new of ${e.count ?? 0} · since ${esc(e.since || '')}</span>
+        <select class="alSt" data-id="${a.id}" aria-label="Follow-up">${['watching', 'researching', 'in discussion', 'closed'].map(s => `<option${s === a.status ? ' selected' : ''}>${s}</option>`).join('')}</select></div>
+      <h3>${esc(a.label)}</h3><p>${esc(e.message || '')}</p>
+      <button class="alOpen" data-id="${a.id}">Permits, priority and notes</button> <button class="alAck" data-id="${a.id}">Mark these permits seen</button>
+      <div class="arBody" id="alBody${a.id}"></div></article>`; }).join('') : '<p class="muted">No supply saved yet.</p>';
+    $$('.alSt').forEach(s => s.onchange = async () => { await fetch(`${API}/alerts/${s.dataset.id}/status`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status: s.value }) }); list(); });
+    $$('.alAck').forEach(b => b.onclick = async () => { const r2 = await fetch(`${API}/alerts/${b.dataset.id}/acknowledge`, { method: 'POST' }); const j = await r2.json().catch(() => ({})); flash(r2.ok ? `${j.acknowledged_now} permits marked seen: only later ones will be new.` : (j.detail || 'Refused.')); list(); });
+    $$('.alOpen').forEach(b => b.onclick = () => openAlert(+b.dataset.id, list));
+  };
+  $('#alForm').onsubmit = async e => {
+    e.preventDefault();
+    const num = s => $(s).value === '' ? null : +$(s).value, csv = s => $(s).value.split(',').map(x => x.trim()).filter(Boolean);
+    const body = { label: $('#alLabel').value, lat: num('#alLat'), lon: num('#alLon'), max_miles: num('#alMi'), supply_bpd: num('#alSup'),
+      min_demand_bbl: num('#alMin'), counties: csv('#alCo'), operators: csv('#alOps'), since: $('#alSince').value || null };
+    $('#alOut').textContent = 'Reading the records…';
+    const r = await fetch(`${API}/alerts`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const d = await r.json().catch(() => ({}));
+    $('#alOut').innerHTML = r.ok ? `<b>Saved.</b> ${esc(d.evaluation.message)}` : `<span class="note">${esc(d.detail || 'Not saved.')}</span>`;
+    list();
+  };
+  list();
+}
+async function openAlert(id, relist) {
+  const box = $('#alBody' + id);
+  if (box.dataset.open) { box.innerHTML = ''; delete box.dataset.open; return; }
+  box.dataset.open = '1'; box.innerHTML = '<p class="muted">Reading the records…</p>';
+  const r = await fetch(`${API}/alerts/${id}`); const d = await r.json().catch(() => ({}));
+  if (!r.ok) { box.innerHTML = `<p class="note">${esc(d.detail || 'Not available.')}</p>`; return; }
+  const e = d.evaluation, p = e.priority;
+  box.innerHTML = (e.notes || []).map(n => `<p class="note small">${esc(n)}</p>`).join('') +
+    `<h4>Research priority ${p.score} of 100</h4><p class="small muted">${esc(p.said_as)}.</p>` +
+    table(Object.entries(p.factors), [['Factor', f => esc(AL_FACTOR[f[0]] || f[0])], ['Value, 0 to 1', f => f[1] === null ? 'not scored' : fmt(f[1], 2)], ['Weight', f => fmt(p.weights[f[0]], 2)]]) +
+    `<p class="small muted">Not scored: ${esc(Object.entries(p.not_scored).map(([k, v]) => `${k.replace(/_/g, ' ')} (${v})`).join('; '))}.</p>` +
+    (e.intensity ? `<p class="small">Completion water a lateral foot across ${e.intensity.n} disclosed completions within the distance: ${fmt(e.intensity.low_gal_per_ft)} to ${fmt(e.intensity.high_gal_per_ft)} gallons (median ${fmt(e.intensity.median_gal_per_ft)}).</p>` : '') +
+    '<h4>The permits</h4>' + table(e.permits, [['API', x => { const i = state.sc.wells.findIndex(w => w.api === x.api); return i >= 0 ? `<a href="#" data-sel="${i}">${esc(x.api)}</a>` : esc(x.api); }], ['New', x => x.new ? 'new' : 'seen'],
+      ['Issued', x => esc(x.issued)], ['County', x => esc(x.county)], ['Miles from the supply', x => fmt(x.distance_mi, 2)], ['Planned lateral ft', x => x.lateral_ft], ['Permitted depth ft', x => x.permitted_td_ft]]) +
+    `<h4>Notes</h4><ul class="small">${d.notes.map(n => `<li>${esc(new Date(n.at * 1000).toISOString().slice(0, 16).replace('T', ' '))}: ${esc(n.text)}</li>`).join('') || '<li class="muted">none yet</li>'}</ul>
+     <div class="row"><input id="alNote${id}" placeholder="a note: a research task, a call made, a follow-up" style="flex:1"><button id="alNoteB${id}">Add</button></div>
+     <p class="muted small">${esc(e.is_not)}. Records: ${esc((e.records || {}).store || '')}, retrieved ${esc((e.records || {}).retrieved || '')}.</p>`;
+  $$('[data-sel]', box).forEach(a => a.onclick = ev => { ev.preventDefault(); showView('viewer'); select(+a.dataset.sel); });
+  $('#alNoteB' + id).onclick = async () => {
+    const t = $('#alNote' + id).value.trim(); if (!t) return;
+    const r2 = await fetch(`${API}/alerts/${id}/note`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: t }) });
+    if (r2.ok) { delete box.dataset.open; openAlert(id, relist); }
   };
 }
 

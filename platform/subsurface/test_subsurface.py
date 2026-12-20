@@ -1059,6 +1059,108 @@ except Exception as exc:  # noqa: BLE001
     check(False, f"the articles ({type(exc).__name__}: {exc})")
 
 
+# ----------------------------------------------------------------------------------------------- water alerts --
+print("water alerts")
+from subsurface import alerts as AL  # noqa: E402
+
+
+def _alerts() -> None:
+    """What a person states, checked; the permits near a supply on the real records; the alert's sentences, its
+    priority, acknowledgement and the routes."""
+    import sqlite3
+
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    from subsurface import api as API
+
+    base = {"label": "a test supply", "lat": 32.42992, "lon": -101.890252, "max_miles": 6}
+    for bad, why in (({"label": ""}, "label"), ({"lat": 40.0}, "lat"), ({"operators": ["ABC"]}, "operators"),
+                     ({"counties": ["999"]}, "county"), ({"max_miles": 90}, "max_miles")):
+        try:
+            AL.check_inputs({**base, **bad})
+            ok = False
+        except ValueError as e:
+            ok = why in str(e)
+        check(ok, f"a supply stated wrongly is refused, and says why ({why})")
+    a = AL.check_inputs({**base, "supply_bpd": 20000})
+    ev = AL.evaluate(a)
+    d = ev["demand_bbl"]
+    check(ev["count"] > 0 and d and d["low"] <= d["median"] <= d["high"] and ev["due"]
+          and "remain unverified" in ev["message"] and 0 <= ev["priority"]["score"] <= 100,
+          f"permits near a supply on the real records ({ev['count']}), a demand range, the alert due")
+    check(all(p["new"] for p in ev["permits"]) and all(p["distance_mi"] <= 6 for p in ev["permits"])
+          and all(p["issued"] >= ev["since"] for p in ev["permits"]),
+          "each permit within the distance, issued since the date, new until acknowledged")
+    seen = AL.evaluate({**a, "acknowledged": [p["api"] for p in ev["permits"]]})
+    check(seen["new"] == 0 and not seen["due"], "acknowledged permits are no longer new, and the alert is not due")
+    high = AL.evaluate({**a, "min_demand_bbl": 1e12})
+    check(not high["due"], "a least demand above the estimate keeps the alert from being due")
+    ops = AL.evaluate({**a, "operators": ["217012"]})
+    check(any("operator filter cannot be applied" in n for n in ops["notes"]) and ops["count"] == ev["count"],
+          "an operator filter the permits cannot carry is said not to apply, not applied")
+    nos = AL.evaluate({**a, "supply_bpd": None})
+    check(nos["priority"]["factors"]["demand_vs_supply"] is None and any("No supply rate" in n for n in nos["notes"]),
+          "without a stated supply, demand against supply is not scored")
+    check(set(ev["priority"]["not_scored"]) == {"existing_infrastructure", "regulatory"},
+          "what the records cannot score is listed, never given a value")
+    con = sqlite3.connect(":memory:", check_same_thread=False)
+    con.row_factory = sqlite3.Row
+
+    def q(sql, args=()):
+        return [dict(r) for r in con.execute(sql, args)]
+
+    def q1(sql, args=()):
+        r = con.execute(sql, args).fetchone()
+        return dict(r) if r else None
+
+    def x(sql, args=()):
+        cur = con.execute(sql, args)
+        con.commit()
+        return cur.lastrowid
+
+    users = {"analyst": {"id": 1, "role": "analyst", "workspace_id": 1, "workspace": {"plan": "pro"}},
+             "other": {"id": 3, "role": "admin", "workspace_id": 2, "workspace": {"plan": "pro"}}}
+
+    def roles(u, *rs):
+        from fastapi import HTTPException
+
+        if u["role"] not in rs:
+            raise HTTPException(403, "role")
+
+    app = FastAPI()
+    API.bind(current=lambda req: users[req.headers.get("x-test-user", "analyst")], require=roles, q=q, q1=q1, x=x,
+             con=con)
+    app.include_router(API.router)
+    c = TestClient(app)
+    r = c.post("/api/v1/subsurface/alerts", json={**base, "supply_bpd": 20000})
+    j = r.json()
+    check(r.status_code == 200 and j["status"] == "watching" and j["evaluation"]["count"] == ev["count"],
+          "a supply saved, and what the records hold near it read at once")
+    aid = j["id"]
+    check(c.post("/api/v1/subsurface/alerts", json={**base, "lat": 50}).status_code == 422,
+          "the route refuses a place outside Texas")
+    c.post(f"/api/v1/subsurface/alerts/{aid}/note", json={"text": "ask about timing"})
+    c.post(f"/api/v1/subsurface/alerts/{aid}/status", json={"status": "researching"})
+    k = c.post(f"/api/v1/subsurface/alerts/{aid}/acknowledge").json()
+    lst = c.get("/api/v1/subsurface/alerts").json()["alerts"]
+    check(k["acknowledged_now"] == ev["count"] and lst[0]["status"] == "researching" and lst[0]["notes"][0]["text"]
+          == "ask about timing" and lst[0]["evaluation"]["new"] == 0,
+          "a note, a follow-up status and the permits marked seen are kept with the alert")
+    check(c.post(f"/api/v1/subsurface/alerts/{aid}/status", json={"status": "sold"}).status_code == 422,
+          "an unknown follow-up status is refused")
+    check(c.get(f"/api/v1/subsurface/alerts/{aid}", headers={"x-test-user": "other"}).status_code == 404,
+          "another workspace cannot see the alert")
+    con.executescript(AL.ROLLBACK)
+    check(not q("select name from sqlite_master where name='subsurface_water_alerts'"), "the rollback drops the table")
+
+
+try:
+    _alerts()
+except Exception as exc:  # noqa: BLE001
+    check(False, f"the water alerts ({type(exc).__name__}: {exc})")
+
+
 # ------------------------------------------------------------------------------------------------------- API --
 print("the API")
 from subsurface import flags as FL  # noqa: E402

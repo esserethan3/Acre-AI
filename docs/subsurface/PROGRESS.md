@@ -135,6 +135,11 @@
   Water tab's table, and the screener's distance from a disposal well. Round Section 70: four wells, two
   disposing into the San Andres. Suite 318 of 318; browser check 83 of 83.
 
+- A person's own 3D stories (brief section 23, `stories.py`): steps of views (camera, layers and their order,
+  formation tops, colouring, a selected well, the timeline) with the author's words, kept in the workspace, played
+  with smooth moves, and opened by a link for members alone; two more demonstration stories from the scene's
+  records. One table, `subsurface_stories`. Suite 331 of 331; browser check 85 of 85.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

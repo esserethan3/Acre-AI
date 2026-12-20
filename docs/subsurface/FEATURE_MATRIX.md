@@ -65,6 +65,9 @@ it in a running portal with real records.
 | Screener | distance from a disposal well (UIC types 1 and 2), surface to surface | Tested |
 | Screener | distance from pipelines | Blocked by missing data (no pipeline layer held) |
 | Stories | a demonstration story built from the scene's records | Verified end to end |
+| Stories | two more from the scene's records: stacked pay, and water round the property | Implemented |
+| Stories | a person's own: views and words, kept in the workspace, played with smooth moves | Verified end to end |
+| Stories | a story's link, opening for members of the workspace alone | Verified end to end |
 | Articles | drafts from permits, completions, open permits' water; checked before approval | Verified end to end |
 | Notices | a sweep of followed numbers, supplies and drafted properties; each change once | Verified end to end |
 | Notices | run on a schedule after each store refresh | Requires authorization (a scheduler; none set up) |

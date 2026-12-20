@@ -1527,6 +1527,99 @@ except Exception as exc:  # noqa: BLE001
     check(False, f"injection and disposal wells ({type(exc).__name__}: {exc})")
 
 
+# -------------------------------------------------------------------------------------------------- stories --
+print("stories")
+
+
+def _stories() -> None:
+    """A person's own stories: steps checked and kept to the viewer's keys; the routes within a workspace."""
+    import sqlite3
+
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    from subsurface import api as API, stories as ST
+
+    view = {"c": [100, 2000, 300], "t": [0, 0, 0], "ve": 1, "cb": "landing", "sel": "31743576", "o": 0,
+            "L": ["boundary", "wellsB"], "tl": 1000, "f": ["wolfcamp", "Spraberry", "Not A Unit"], "junk": "<script>"}
+    title, steps = ST.clean({"title": " A walk ", "steps": [{"view": view, "text": " The land. "}]})
+    v = steps[0]["view"]
+    check(title == "A walk" and steps[0]["text"] == "The land." and "junk" not in v
+          and v["f"] == ["Spraberry", "Wolfcamp"] and v["sel"] == "31743576" and v["o"] == 0,
+          "a step keeps the viewer's keys, each checked; formation tops by the crosswalk's names; the rest dropped")
+    for bad, why in (({"title": "", "steps": [{"view": view}]}, "a title"), ({"title": "x", "steps": []}, "from 1 to"),
+                     ({"title": "x", "steps": [{"view": {**view, "c": [1, 2]}}]}, "three numbers"),
+                     ({"title": "x", "steps": [{"view": {**view, "sel": "abc"}}]}, "eight-digit"),
+                     ({"title": "x", "steps": [{"view": view, "text": "w" * 1201}]}, "at most 1200"),
+                     ({"title": "x", "steps": [{"view": {**view, "ve": 99}}]}, "0.1 to 20")):
+        try:
+            ST.clean(bad)
+            msg = ""
+        except ValueError as e:
+            msg = str(e)
+        check(why in msg, f"a story stated wrongly is refused ({why})")
+    con = sqlite3.connect(":memory:", check_same_thread=False)
+    con.row_factory = sqlite3.Row
+
+    def q(sql, args=()):
+        return [dict(r) for r in con.execute(sql, args)]
+
+    def q1(sql, args=()):
+        r = con.execute(sql, args).fetchone()
+        return dict(r) if r else None
+
+    def x(sql, args=()):
+        cur = con.execute(sql, args)
+        con.commit()
+        return cur.lastrowid
+
+    users = {"analyst": {"id": 1, "role": "analyst", "workspace_id": 1, "workspace": {"plan": "pro"}},
+             "viewer": {"id": 2, "role": "viewer", "workspace_id": 1, "workspace": {"plan": "pro"}},
+             "other": {"id": 3, "role": "admin", "workspace_id": 2, "workspace": {"plan": "pro"}}}
+
+    def roles(u, *rs):
+        from fastapi import HTTPException
+
+        if u["role"] not in rs:
+            raise HTTPException(403, "role")
+
+    app = FastAPI()
+    API.bind(current=lambda req: users[req.headers.get("x-test-user", "analyst")], require=roles, q=q, q1=q1, x=x,
+             con=con)
+    app.include_router(API.router)
+    cl = TestClient(app)
+    b, pid = "/api/v1/subsurface", "tx:48317:a346:bB:s70"
+    s = cl.post(f"{b}/stories", json={"pid": pid, "title": "Under the land", "steps": [{"view": view, "text": "One"},
+                                                                                      {"view": view, "text": "Two"}]})
+    sid = s.json().get("id")
+    lst = cl.get(f"{b}/stories?pid={pid}").json()["stories"]
+    check(s.status_code == 200 and len(s.json()["steps"]) == 2 and lst and lst[0]["id"] == sid and lst[0]["steps"] == 2,
+          "a story kept in the workspace and listed for its property")
+    u2 = cl.post(f"{b}/stories/{sid}", json={"title": "Under the land, again",
+                                              "steps": [{"view": view, "text": "Only"}]})
+    check(u2.status_code == 200 and u2.json()["title"] == "Under the land, again" and len(u2.json()["steps"]) == 1,
+          "a story changed")
+    check(cl.get(f"{b}/stories/{sid}", headers={"x-test-user": "viewer"}).status_code == 200
+          and cl.post(f"{b}/stories", json={"pid": pid, "title": "x", "steps": [{"view": view}]},
+                      headers={"x-test-user": "viewer"}).status_code == 403
+          and cl.get(f"{b}/stories/{sid}", headers={"x-test-user": "other"}).status_code == 404
+          and not cl.get(f"{b}/stories?pid={pid}", headers={"x-test-user": "other"}).json()["stories"],
+          "a member plays a story, a viewer cannot keep one, and another workspace finds none (404)")
+    check(cl.post(f"{b}/stories", json={"pid": pid, "title": "", "steps": [{"view": view}]}).status_code == 422,
+          "the route refuses a story stated wrongly")
+    cl.post(f"{b}/stories/{sid}/remove")
+    check(not cl.get(f"{b}/stories?pid={pid}").json()["stories"], "a story removed")
+    con.executescript(ST.ROLLBACK)
+    check(not q("select name from sqlite_master where name='subsurface_stories'"),
+          "the stories rollback drops the table")
+
+
+try:
+    _stories()
+except Exception as exc:  # noqa: BLE001
+    check(False, f"stories ({type(exc).__name__}: {exc})")
+
+
 # ----------------------------------------------------------------------------------- operators, statewide --
 print("operators by number")
 

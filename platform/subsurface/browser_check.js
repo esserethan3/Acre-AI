@@ -408,6 +408,30 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
   await shot(page, 'sub-22-uic.png');
   for (const k of ['wellsB', 'wellsC', 'wellsD', 'water']) await page.check(`[data-layer="${k}"]`);
   await page.uncheck('[data-layer="uic"]');
+  // stories: a person's own, kept in the workspace, opened by its link and played step by step with smooth moves
+  await page.evaluate(() => window.__subsurface.setView('top', false)); await page.waitForTimeout(300);
+  await page.click('.tabs button[data-view=stories]'); await page.waitForSelector('#stAdd');
+  await page.fill('#stTitle', 'browser check story'); await page.fill('#stText', 'The land from above.'); await page.click('#stAdd');
+  await page.click('.tabs button[data-view=viewer]');
+  await page.evaluate(() => { window.__subsurface.setView('iso', false); window.__subsurface.select(0); }); await page.waitForTimeout(300);
+  await page.click('.tabs button[data-view=stories]'); await page.waitForSelector('#stAdd');
+  await page.fill('#stText', 'A well & its <words>.'); await page.click('#stAdd');
+  await page.click('#stForm button[type=submit]');
+  await page.waitForFunction(() => /Saved/.test(document.querySelector('#stMsg').textContent), null, { timeout: 30000 }).catch(() => null);
+  const sid = await page.evaluate(async (pid) => { const d = await (await fetch(`/api/v1/subsurface/stories?pid=${encodeURIComponent(pid)}`)).json(); const s = d.stories.find(x => x.title === 'browser check story'); return s ? s.id : null; }, PID);
+  check(!!sid, 'stories: a story of two steps kept in the workspace');
+  await page.goto('about:blank'); await page.goto(`${BASE}/subsurface?pid=${encodeURIComponent(PID)}#story=${sid}`);
+  await page.waitForFunction(() => window.__subsurface && window.__subsurface.ready, null, { timeout: 90000 });
+  await page.waitForFunction(() => /browser check story/.test(document.querySelector('#banner').textContent), null, { timeout: 30000 }).catch(() => null);
+  const sb1 = await page.textContent('#banner');
+  await page.click('#sNext'); await page.waitForTimeout(1600);
+  const sb2 = await page.innerHTML('#banner');
+  const ssel = await page.evaluate(() => window.__subsurface.state.selected);
+  check(/1 of 2/.test(sb1) && /The land from above/.test(sb1) && /2 of 2/.test(sb2) && /A well &amp; its &lt;words&gt;/.test(sb2) && ssel === 0,
+    'stories: opened by its link and played step by step, the well selected again, the words shown as written and never as markup');
+  await shot(page, 'sub-23-story.png');
+  await page.click('#sNext');
+  await page.evaluate(async (id) => fetch(`/api/v1/subsurface/stories/${id}/remove`, { method: 'POST' }), sid);
   await page.click('.tabs button[data-view=viewer]');
   // a sentence read into filters, never answered
   const pr = await ctx.request.post(`${BASE}/api/v1/subsurface/screen/parse`, { data: { q: 'Show me every lateral passing beneath this section completed in the last three years' } });

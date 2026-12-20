@@ -74,3 +74,5 @@ Local frame: x feet east, y feet north of `frame.lat0, frame.lon0`; z feet above
 | | its summary, the provider and what became of it there, when it was read |
 | table `subsurface_screens` | workspace, name, property id, the screen as stated (filters, a drawn area, a |
 | | point), the API numbers matched when saved or last marked seen, user id, when, when seen |
+| table `subsurface_stories` | workspace, property id, title, steps (each a view and the author's words), user id, |
+| | when made and changed |

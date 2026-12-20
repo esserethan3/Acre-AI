@@ -21,6 +21,8 @@ scene. Nothing here writes to the portal's database.
     POST /screens/{id}/seen|remove                 keep the wells matched now as seen; forget the screen
     GET  /tracts?pid=                              the tracts round the property by number (the survey drawing)
     GET  /uic?pid=                                 injection and disposal wells round the property (UIC), numbers
+    GET  /stories?pid=, GET /stories/{id}           a workspace's own stories over a property: views and words
+    POST /stories, /stories/{id}, /stories/{id}/remove   keep, change, forget a story (analysts, administrators)
     GET  /report?pid=&fmt=html|md|json|pdf         the property's subsurface report (report.py)
     GET  /export?pid=&fmt=csv|geojson|kml|points|months|xlsx|glb   wells, paths, points, months, workbook, model
     GET  /production?pid=&api=&bootstrap=          a well's months, figures, decline curves (production.py)
@@ -71,7 +73,7 @@ from fastapi.responses import HTMLResponse, PlainTextResponse, Response
 from . import flags as FL, measure as M, report as REP, scene as SC, screen as SCR, store, water as W, wellid
 from . import alerts as AL, articles as AR, economics as EC, formations as F, geodesy, production as PR
 from . import basin as BA, county as CO, gltf as GL, inventory as INV, notices as NO, operators as OP, surveys as SV
-from . import uic as UIC
+from . import stories as ST, uic as UIC
 
 router = APIRouter(prefix="/api/v1/subsurface", tags=["subsurface"])
 _h: dict = {}
@@ -91,6 +93,7 @@ def bind(*, current, require=None, chrome: str | None = None, q=None, q1=None, x
         OP.ensure(con)
         NO.ensure(con)
         SCR.ensure(con)
+        ST.ensure(con)
 
 
 def _user(request: Request) -> dict:
@@ -798,6 +801,76 @@ def screens_seen(request: Request, sid: int):
     x("update subsurface_screens set apis_json=?, seen_at=? where id=? and workspace_id=?",
       (json.dumps(now), time.time(), sid, u["workspace_id"]))
     return _screen_view(u, _screen_row(u, sid))
+
+
+def _story_row(u: dict, sid: int):
+    _q, q1, _x = _db()
+    row = q1("select * from subsurface_stories where id=? and workspace_id=?", (sid, u["workspace_id"]))
+    if not row:
+        raise HTTPException(404, "no such story in this workspace")
+    return row
+
+
+@router.get("/stories")
+def stories_list(request: Request, pid: str):
+    """The workspace's stories over a property, newest first."""
+    u = _user(request)
+    q, _q1, _x = _db()
+    rows = q("select * from subsurface_stories where workspace_id=? and pid=? order by updated_at desc limit 100",
+             (u["workspace_id"], pid))
+    return {"stories": [ST.row_brief(r) for r in rows],
+            "said_as": "stories kept in this workspace for this property; a story's link opens for its members alone"}
+
+
+@router.get("/stories/{sid}")
+def stories_get(request: Request, sid: int):
+    u = _user(request)
+    return ST.row_full(_story_row(u, sid))
+
+
+@router.post("/stories")
+async def stories_save(request: Request):
+    """Keep a story: {"pid", "title", "steps": [{"view", "text"}]}; views and words only."""
+    u = _user(request)
+    _roles(u, "admin", "analyst")
+    _q, _q1, x = _db()
+    d = await _body(request, "pid, title, steps")
+    pid = str(d.get("pid") or "")
+    scene_for(pid, _radius(None), u)
+    try:
+        title, steps = ST.clean(d)
+    except ValueError as e:
+        raise HTTPException(422, str(e))
+    now = time.time()
+    sid = x("insert into subsurface_stories (workspace_id, pid, title, steps_json, created_by, created_at, updated_at) "
+            "values (?, ?, ?, ?, ?, ?, ?)", (u["workspace_id"], pid, title, json.dumps(steps), u.get("id"), now, now))
+    return ST.row_full(_story_row(u, sid))
+
+
+@router.post("/stories/{sid}")
+async def stories_update(request: Request, sid: int):
+    u = _user(request)
+    _roles(u, "admin", "analyst")
+    _q, _q1, x = _db()
+    _story_row(u, sid)
+    d = await _body(request, "title, steps")
+    try:
+        title, steps = ST.clean(d)
+    except ValueError as e:
+        raise HTTPException(422, str(e))
+    x("update subsurface_stories set title=?, steps_json=?, updated_at=? where id=? and workspace_id=?",
+      (title, json.dumps(steps), time.time(), sid, u["workspace_id"]))
+    return ST.row_full(_story_row(u, sid))
+
+
+@router.post("/stories/{sid}/remove")
+def stories_remove(request: Request, sid: int):
+    u = _user(request)
+    _roles(u, "admin", "analyst")
+    _q, _q1, x = _db()
+    _story_row(u, sid)
+    x("delete from subsurface_stories where id=? and workspace_id=?", (sid, u["workspace_id"]))
+    return {"removed": sid}
 
 
 @router.get("/uic")

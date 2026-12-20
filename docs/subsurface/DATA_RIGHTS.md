@@ -14,6 +14,9 @@
 - **Tracts.** The tracts round a property are given by section, block and abstract number only (`api._tracts`,
   from the survey drawing the property's outline was read from); a survey's name is a grantee's and is never read.
   The inspector gives a bore's operator, lease and field by number and its surface tract by number, never a name.
+- **Stories.** A story keeps views and the author's words, never a record: playing one reads every record again
+  under the player's plan, and a story asked for from another workspace answers 404. Formation tops in a step are
+  kept by the crosswalk's unit names, never as filed.
 - **Injection wells.** The UIC store reads no operator, lease or field name, nor their numbers (its `not_read`);
   `uic.py` passes on numbers, permits, intervals and reported volumes only, and says a permit is not an injection.
 - **Titles.** A property's title is built from its numbers (section, block, abstract, county), never from a survey's

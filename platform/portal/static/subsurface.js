@@ -932,12 +932,15 @@ function playStep(now) {
 }
 
 // --------------------------------------------------------------------------------------------- the hash ---
-function writeHash() {
-  const s = { c: camera.position.toArray().map(v => Math.round(v)), t: controls.target.toArray().map(v => Math.round(v)), ve: state.ve,
+function viewState() {    // what a saved view, the address and a story's step keep: views only, never a record
+  return { c: camera.position.toArray().map(v => Math.round(v)), t: controls.target.toArray().map(v => Math.round(v)), ve: state.ve,
     cb: state.colorBy, sel: state.selected !== null ? state.sc.wells[state.selected].api8 : null, o: camera === ortho ? 1 : 0,
     L: Object.entries(state.layers).filter(([, v]) => v).map(([k]) => k), tl: +$('#tl').value,
-    lo: state.order && state.order.join() !== ORDER0.join() ? state.order : undefined };
-  history.replaceState(null, '', '#v=' + encodeURIComponent(btoa(JSON.stringify(s))));
+    lo: state.order && state.order.join() !== ORDER0.join() ? state.order : undefined,
+    f: Object.keys(state.formOn).filter(k => state.formOn[k]) };
+}
+function writeHash() {
+  history.replaceState(null, '', '#v=' + encodeURIComponent(btoa(JSON.stringify(viewState()))));
 }
 function readHash() {
   const m = location.hash.match(/#v=(.+)$/); if (!m) return null;
@@ -1272,6 +1275,7 @@ async function showView(v) {
     el.innerHTML = storiesHtml();
     $$('[data-story]', el).forEach(b => b.onclick = () => { showView('viewer'); playStory(+b.dataset.story); });
     $$('[data-saved]', el).forEach(b => b.onclick = () => { showView('viewer'); restore(savedViews()[+b.dataset.saved].s); });
+    wireStories();
   } else if (v === 'report') {
     const q = `pid=${encodeURIComponent(PID)}${RADIUS ? '&radius_mi=' + RADIUS : ''}`;
     el.innerHTML = `<h2>Reports and exports</h2><ul>
@@ -1944,18 +1948,28 @@ function stories() {
   const firstH = sc.wells.filter(w => w.horizontal && w.dates.completed).map(w => w.dates.completed).sort()[0];
   const vert = sc.wells.filter(w => !w.horizontal && w.dates.completed).map(w => w.dates.completed).sort();
   const ac = (sc.property || {}).acreage || {};
+  const units = {};
+  sc.wells.filter(w => w.horizontal && w.class !== 'D' && (w.landing || {}).unit).forEach(w => { units[w.landing.unit] = (units[w.landing.unit] || 0) + 1; });
+  const ranked = Object.entries(units).sort((a, b) => b[1] - a[1]), wws = (sc.water || {}).wells || [];
   return [{ title: (sc.property && sc.property.dossier && sc.property.dossier.title) || 'This place', steps: [
     { text: `The land. ${(sc.boundaries || []).map(b => `The ${b.kind} polygon holds ${fmt(b.acres, 1)} acres`).join('; ')}${ac.roll_acres_total ? `; the appraisal roll's accounts total ${fmt(ac.roll_acres_total, 2)} and the parcel layer draws ${fmt((ac.drawn_acres_distinct || [])[0], 1)}` : ''}.`, view: 'top', color: 'class', time: 1000 },
     { text: `The vertical era. ${vert.length} vertical holes in the scene were completed between ${esc((vert[0] || '').slice(0, 4))} and ${esc((vert[vert.length - 1] || '').slice(0, 4))}, each drawn straight down to its total depth.`, view: 'iso', color: 'year', time: firstH ? Math.round(1000 * (Date.parse(firstH) - Date.parse(r[0])) / (Date.parse(r[1]) - Date.parse(r[0]))) - 5 : 400 },
     { text: `Horizontal development. The first horizontal in the scene was completed ${esc(firstH || 'on no date held')}; ${c.horizontal} horizontals are in the scene now.`, view: 'iso', color: 'year', time: 1000 },
     { text: `Under the land. ${under.length} drilled paths pass under the property; their landings, read against the filed formation tops, are coloured here. A path under the land is not an interest in it.`, view: 'east', color: 'landing', time: 1000, layers: { curtain: true } },
     { text: `Completion water. Each horizontal's reported FracFocus water per perforated foot; and the water wells' depths and screens near the surface, from the drillers' reports.`, view: 'shallow', color: 'intensity', time: 1000 },
+  ] }, { title: 'Stacked pay: the benches under the land', steps: [
+    { text: `The benches. The drilled horizontals in the scene land in ${ranked.length} unit${ranked.length === 1 ? '' : 's'}: ${ranked.map(([u, n]) => `${esc(u)} ${n}`).join(', ') || 'none read'}. Each landing is read against the formation tops filed nearby: an inference, not a log pick.`, view: 'east', color: 'landing', time: 1000 },
+    { text: `From the south, the laterals of each bench run side by side. The tops drawn are interpolated from filed picks; each one's cross-validated error is beside it in the layer list.`, view: 'north', color: 'landing', time: 1000 },
+  ] }, { title: 'Water round the property', steps: [
+    { text: `Completion water. Each horizontal's water per perforated foot as reported to FracFocus: reported figures, coloured, never estimates.`, view: 'iso', color: 'intensity', time: 1000 },
+    { text: `Groundwater. ${wws.length} water well${wws.length === 1 ? '' : 's'} from the drillers' reports in the scene, drawn to their depths with their screens and levels. Nearness proves nothing about supply or connection.`, view: 'shallow', color: 'intensity', time: 1000, layers: { water: true } },
+    { text: `Disposal. ${state.uic ? `${state.uic.wells.length} injection or disposal well${state.uic.wells.length === 1 ? '' : 's'}` : 'The injection and disposal wells'} held round the property (UIC), each permitted interval drawn below the ground: a permit, not what was injected.`, view: 'east', color: 'class', time: 1000, layers: { uic: true } },
   ] }];
 }
 function storiesHtml() {
   const s = stories(), saved = savedViews();
   return '<h2>Stories</h2><p class="muted">Guided views built from this scene\'s own records: every figure in a step is the scene\'s.</p>' +
-    s.map((st, i) => `<p><button data-story="${i}">Play: ${esc(st.title)}</button> ${st.steps.length} steps</p>`).join('') +
+    s.map((st, i) => `<p><button data-story="${i}">Play: ${esc(st.title)}</button> ${st.steps.length} steps</p>`).join('') + userStoriesHtml() +
     '<h2>Saved views (this browser)</h2>' + (saved.length ? saved.map((v, i) => `<p><button data-saved="${i}">${esc(v.name)}</button> <span class="muted">${esc(v.at)}</span></p>`).join('') : '<p class="muted">None yet: "Save view" on the viewer keeps one here.</p>');
 }
 let story = null;
@@ -1963,27 +1977,99 @@ function playStory(i) { story = { s: stories()[i], k: 0 }; storyStep(); }
 function storyStep() {
   if (!story) return;
   const st = story.s.steps[story.k], b = $('#banner');
-  if (st.layers) for (const [k, v] of Object.entries(st.layers)) { state.layers[k] = v; const cb = $(`[data-layer="${k}"]`); if (cb) cb.checked = v; }
-  state.colorBy = st.color; $('#colorBy').value = st.color; setTime(st.time); setView(st.view);
+  if (st.user) restore(st.view, 1200);
+  else {
+    if (st.layers) for (const [k, v] of Object.entries(st.layers)) { state.layers[k] = v; const cb = $(`[data-layer="${k}"]`); if (cb) cb.checked = v; }
+    if (st.layers && st.layers.uic) { if (!state.uic) loadUic(); else if (!groups.uic.children.length) buildUic(); }
+    applyLayers(); state.colorBy = st.color; $('#colorBy').value = st.color; setTime(st.time); setView(st.view);
+  }
   b.hidden = false;
-  b.innerHTML = `<b>${esc(story.s.title)}</b> · ${story.k + 1} of ${story.s.steps.length}<br>${st.text}<br><button id="sPrev">Back</button> <button id="sNext">${story.k + 1 < story.s.steps.length ? 'Next' : 'Close'}</button>`;
+  b.innerHTML = `<b>${esc(story.s.title)}</b> · ${story.k + 1} of ${story.s.steps.length}<br>${st.user ? esc(st.text) : st.text}<br><button id="sPrev">Back</button> <button id="sNext">${story.k + 1 < story.s.steps.length ? 'Next' : 'Close'}</button>`;
   $('#sPrev').onclick = () => { if (story.k > 0) { story.k--; storyStep(); } };
   $('#sNext').onclick = () => { if (story.k + 1 < story.s.steps.length) { story.k++; storyStep(); } else { story = null; b.hidden = true; } };
+}
+// ---------------------------------------------------------------------------------------- your stories ---
+// A person's own: steps of views with words, kept in the workspace; a story's link opens for its members alone.
+function draft() { return state.storyDraft || (state.storyDraft = { id: null, title: '', steps: [] }); }
+function userStoriesHtml() {
+  const d = draft();
+  return `<h2>Your stories (this workspace)</h2><div id="stList" class="muted">Reading…</div>
+    <h3>${d.id ? 'Change a story' : 'Make a story'}</h3>
+    <p class="muted">Set the view in 3D (the camera, layers, formation tops, colouring, a selected well, the timeline), then add it here as a step with your words. A story keeps views and words only: playing it reads every record again under the player's own plan, and its link opens for members of this workspace alone.</p>
+    <form id="stForm" class="artools"><label>Title <input id="stTitle" maxlength="120" value="${esc(d.title)}"></label>
+      <label>Words for the next step <textarea id="stText" rows="3" maxlength="1200"></textarea></label>
+      <p class="row"><button type="button" id="stAdd">Add the current view as a step</button><button type="submit">Save the story</button><button type="button" id="stNew">Start again</button><span id="stMsg" class="muted"></span></p></form>
+    <div id="stSteps"></div>`;
+}
+function renderDraft() {
+  const d = draft(), el = $('#stSteps'); if (!el) return;
+  el.innerHTML = d.steps.length ? table(d.steps.map((s, i) => ({ s, i })), [['Step', r => r.i + 1], ['Words', r => esc(r.s.text.length > 90 ? r.s.text.slice(0, 90) + '…' : r.s.text) || '<span class="muted">none</span>'],
+    ['', r => `<button type="button" data-sshow="${r.i}">Show</button> <button type="button" data-sup="${r.i}" aria-label="Earlier">▲</button> <button type="button" data-sdown="${r.i}" aria-label="Later">▼</button> <button type="button" data-sdel="${r.i}">Remove</button>`]]) : '<p class="muted small">No step yet.</p>';
+  const mv = (i, j) => { if (j < 0 || j >= d.steps.length) return; [d.steps[i], d.steps[j]] = [d.steps[j], d.steps[i]]; renderDraft(); };
+  $$('[data-sshow]', el).forEach(b => b.onclick = () => { showView('viewer'); restore(d.steps[+b.dataset.sshow].view, 900); });
+  $$('[data-sup]', el).forEach(b => b.onclick = () => mv(+b.dataset.sup, +b.dataset.sup - 1));
+  $$('[data-sdown]', el).forEach(b => b.onclick = () => mv(+b.dataset.sdown, +b.dataset.sdown + 1));
+  $$('[data-sdel]', el).forEach(b => b.onclick = () => { d.steps.splice(+b.dataset.sdel, 1); renderDraft(); });
+}
+async function listStories() {
+  const el = $('#stList'); if (!el) return;
+  const r = await fetch(`${API}/stories?pid=${encodeURIComponent(PID)}`).catch(() => null);
+  if (!r || !r.ok) { el.textContent = 'Stories are not kept here.'; return; }
+  const d = await r.json();
+  el.innerHTML = d.stories.length ? table(d.stories, [['Title', s => esc(s.title)], ['Steps', s => s.steps], ['Changed', s => esc(new Date(s.updated_at * 1000).toISOString().slice(0, 16).replace('T', ' ')) + ' UTC'],
+    ['', s => `<button type="button" data-splay="${s.id}">Play</button> <button type="button" data-sedit="${s.id}">Change</button> <button type="button" data-slink="${s.id}">Copy its link</button> <button type="button" data-strm="${s.id}">Remove</button>`]]) : '<p class="muted small">No story kept in this workspace for this property yet.</p>';
+  $$('[data-splay]', el).forEach(b => b.onclick = () => openStory(+b.dataset.splay));
+  $$('[data-sedit]', el).forEach(b => b.onclick = async () => { const j = await (await fetch(`${API}/stories/${b.dataset.sedit}`)).json(); state.storyDraft = { id: j.id, title: j.title, steps: j.steps }; showView('stories'); });
+  $$('[data-slink]', el).forEach(b => b.onclick = () => {
+    const link = `${location.origin}${location.pathname}?pid=${encodeURIComponent(PID)}${RADIUS ? '&radius_mi=' + RADIUS : ''}#story=${b.dataset.slink}`;
+    const say = () => { $('#stMsg').textContent = link; };
+    try { navigator.clipboard.writeText(link).then(() => { $('#stMsg').textContent = 'Link copied: it opens for members of this workspace.'; }, say); } catch (e) { say(); }
+  });
+  $$('[data-strm]', el).forEach(b => b.onclick = async () => { const rr = await fetch(`${API}/stories/${b.dataset.strm}/remove`, { method: 'POST' }); if (!rr.ok) $('#stMsg').textContent = (await rr.json().catch(() => ({}))).detail || rr.statusText; listStories(); });
+}
+function wireStories() {
+  const d = draft();
+  renderDraft(); listStories();
+  $('#stTitle').oninput = e => { d.title = e.target.value; };
+  $('#stAdd').onclick = () => {
+    if (d.steps.length >= 40) { $('#stMsg').textContent = 'A story has at most 40 steps.'; return; }
+    d.steps.push({ view: viewState(), text: $('#stText').value.trim() }); $('#stText').value = ''; renderDraft();
+    $('#stMsg').textContent = `Step ${d.steps.length} taken from the current view.`;
+  };
+  $('#stNew').onclick = () => { state.storyDraft = { id: null, title: '', steps: [] }; showView('stories'); };
+  $('#stForm').onsubmit = async e => {
+    e.preventDefault();
+    const r = await fetch(d.id ? `${API}/stories/${d.id}` : `${API}/stories`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pid: PID, title: $('#stTitle').value, steps: d.steps }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { $('#stMsg').textContent = j.detail || r.statusText; return; }
+    d.id = j.id; d.title = j.title; $('#stMsg').textContent = `Saved: ${j.title}, ${j.steps.length} step${j.steps.length === 1 ? '' : 's'}.`; listStories();
+  };
+}
+async function openStory(id) {
+  const r = await fetch(`${API}/stories/${id}`).catch(() => null);
+  if (!r || !r.ok) { flash(r && r.status === 404 ? 'That story is not kept in this workspace.' : 'The story could not be read.'); return; }
+  const j = await r.json();
+  showView('viewer');
+  story = { s: { title: j.title, steps: j.steps.map(x => ({ user: true, view: x.view, text: x.text })) }, k: 0 }; storyStep();
 }
 function savedViews() { try { return JSON.parse(localStorage.getItem('subsurface.views.' + PID) || '[]'); } catch (e) { return []; } }
 
 // ---------------------------------------------------------------------------------------------- restore ---
-function restore(s) {
+function restore(s, ms = 0) {
   if (!s) return;
+  if (Array.isArray(s.f)) { for (const u of Object.keys(state.formOn)) state.formOn[u] = s.f.includes(u); $$('#formationLayers [data-form]').forEach(cb => { cb.checked = !!state.formOn[cb.dataset.form]; }); }
   if (s.ve) { state.ve = s.ve; $('#ve').value = s.ve; $('#veOut').textContent = s.ve + '×'; }
   if (s.cb) { state.colorBy = s.cb; $('#colorBy').value = s.cb; }
   if (s.L) for (const k of Object.keys(state.layers)) { state.layers[k] = s.L.includes(k); const cb = $(`[data-layer="${k}"]`); if (cb) cb.checked = state.layers[k]; }
   if (Array.isArray(s.lo)) { const o = s.lo.filter(k => ORDER0.includes(k)); ORDER0.forEach(k => { if (!o.includes(k)) o.push(k); }); state.order = o; applyOrder(); }
   if (s.o) { useCamera('ortho'); $('input[name=proj][value=ortho]').checked = true; }
+  else if (ms && camera === ortho) { useCamera('persp'); $('input[name=proj][value=persp]').checked = true; }
   rebuild();
+  if (s.L && s.L.includes('uic')) { if (!state.uic) loadUic(); else if (!groups.uic.children.length) buildUic(); }
   if (s.sel) { const i = state.sc.wells.findIndex(w => w.api8 === s.sel); if (i >= 0) select(i); }
+  else if (ms && state.selected !== null) select(null);
   if (s.tl !== undefined) setTime(s.tl);
-  if (s.c && s.t) flyTo(new THREE.Vector3(...s.c), new THREE.Vector3(...s.t), 0);
+  if (s.c && s.t) flyTo(new THREE.Vector3(...s.c), new THREE.Vector3(...s.t), ms);
 }
 
 // ------------------------------------------------------------------------------------------------ boot ---
@@ -2056,7 +2142,7 @@ function formationControls() {
   for (const [u, s] of Object.entries(fs)) {
     state.formOn[u] = state.formOn[u] ?? ['Spraberry', 'Dean', 'Wolfcamp'].includes(u);
     const lab = document.createElement('label');
-    lab.innerHTML = `<input type="checkbox" ${state.formOn[u] ? 'checked' : ''}> <span class="chip" style="background:${s.color}"></span> ${esc(u)} <span class="muted">±${Math.round((s.cross_validation || {}).mae_ft || 0)} ft</span><input type="range" min="5" max="90" value="32" aria-label="${esc(u)} opacity">`;
+    lab.innerHTML = `<input type="checkbox" data-form="${esc(u)}" ${state.formOn[u] ? 'checked' : ''}> <span class="chip" style="background:${s.color}"></span> ${esc(u)} <span class="muted">±${Math.round((s.cross_validation || {}).mae_ft || 0)} ft</span><input type="range" min="5" max="90" value="32" aria-label="${esc(u)} opacity">`;
     lab.querySelector('input[type=checkbox]').onchange = e => { state.formOn[u] = e.target.checked; buildFormations(); };
     lab.querySelector('input[type=range]').oninput = e => { state.formOp[u] = +e.target.value / 100; buildFormations(); };
     el.appendChild(lab);
@@ -2066,6 +2152,7 @@ function formationControls() {
 }
 
 async function boot() {
+  const storyAt = (location.hash.match(/^#story=(\d+)$/) || [])[1];
   wire(); resize();
   try {
     const h = await (await fetch(`${API}/health`)).json();
@@ -2087,9 +2174,11 @@ async function boot() {
   const saved = readHash();
   if (saved) restore(saved); else setView('iso', false);
   if (state.layers.uic) loadUic();
+  if (storyAt) openStory(+storyAt);
+  window.addEventListener('hashchange', () => { const m = location.hash.match(/^#story=(\d+)$/); if (m) openStory(+m[1]); });
   window.__subsurface = { ready: true, wells: sc.wells.length, select, state, setView, setTime, groups, toggleCounty,
     visible: () => state.sc.wells.filter(visibleByFilter).length, isolateOperator, moveLayer, toggleBasin, basinInView, toScreen,
-    area: () => state.area || [], tracts: () => groups.tracts.children.length, tractAt, uic: () => groups.uic.children.length, showUic,
+    area: () => state.area || [], tracts: () => groups.tracts.children.length, tractAt, uic: () => groups.uic.children.length, showUic, openStory, viewState,
     corridors: () => groups.inventory.children.length };
 }
 

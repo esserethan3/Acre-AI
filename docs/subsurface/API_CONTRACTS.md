@@ -34,6 +34,11 @@ Each route, its parameters, then what it answers:
   Both are read as the monthly extract files them for each bore; rows and the CSV gain `lease_ids` and `field_nos`.
   `section`, `block` and `abstract` take a tract round the property on the Commission's survey drawing (a well whose
   surface lies in it or whose path crosses it in plan); rows gain `surface_tract` and the CSV its three numbers.
+- `GET /stories?pid=`, `GET /stories/{id}`: a workspace's own stories over a property, each `steps[]` of a `view`
+  (camera, target, exaggeration, colouring, layers and their order, formation tops shown, selected well, timeline)
+  and the author's `text`. `POST /stories` with `{pid, title, steps}`, `POST /stories/{id}` with `{title, steps}`
+  and `POST /stories/{id}/remove` for analysts and administrators; 422 for a story stated wrongly; 404 from
+  another workspace. A step keeps only the viewer's keys, each checked; formation tops by the crosswalk's names.
 - `GET /uic?pid=`: the injection and disposal wells round the property from the Commission's UIC records:
   `wells[]` (UIC and API numbers, type, permit, dates, the permitted interval with the unit its top and bottom lie
   in, inferred; the permitted rate and pressure; what the H-10 reports carried in the store's window), `counts`,

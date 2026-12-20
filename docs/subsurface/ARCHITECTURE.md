@@ -30,6 +30,7 @@ engine   scene.py      the scene: property, wells, formations, water, events, in
                        inputs: three cases, sensitivity, break-evens; never a valuation
          screen.py     structured filters, a drawn area, tracts by number, saved screens, CSV, the sentence reader
          uic.py        the injection and disposal wells round a property from the held UIC store: numbers only
+         stories.py    a person's own stories: steps of views and words, checked, kept in the workspace
          report.py     the report (HTML, Markdown) and exports (CSV, GeoJSON, KML, model points)
          geodesy.py    the local frame (transverse Mercator on the origin, feet)
          rrcgis.py     the Commission's map service, read for an area under robots.txt and kept

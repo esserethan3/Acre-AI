@@ -328,6 +328,11 @@
   it is not, and the comparison adds the jobs filing a table and the produced-water share. The rebuilt profiles
   differ from the last build only by the new field. Suite 408 of 408; browser check 116 of 116.
 
+- The gate on 1ba3156b (20:46 to 21:06 UTC): the three inherited ETL failures and nothing else; every later block
+  passed, 21 of 21.
+- The build report refreshed a twelfth time: the property report's supply leads and water sources, and each
+  operator number's water sources as filed; the counts brought to 1ba3156b (suite 408, browser check 116).
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

@@ -13,7 +13,7 @@ held, so no well is drawn as surveyed until a person supplies one and it is revi
 
 Waiting on Ethan:
 
-1. Push: fifty-one commits, this report's the last, sit on the local branch; the brief forbids pushing without the
+1. Push: fifty-four commits, this report's the last, sit on the local branch; the brief forbids pushing without the
 go-ahead.
 2. Merge the water branch into it first, which should clear the three inherited ETL failures.
 3. Surveys: class A needs operators' or a licensed vendor's surveys; the upload and review path is built and
@@ -36,7 +36,7 @@ none differs.
 under Rule 13's 200 ft, filed figures and never a finding.
 - 85 / 3.4 ft: TWDB water wells within 10 miles of Section 70 / the median the water stood deeper at the 20 of them
 read in both 2016 and 2026: measurements at those wells, never the property's water.
-- 405 / 115: suite and browser checks passing; the only red is inherited (below).
+- 408 / 116: suite and browser checks passing; the only red is inherited (below).
 
 ## 1. What existed before: strong records, no subsurface view
 
@@ -146,7 +146,14 @@ and 47.9% produced water. The planned demand within 6 mi is set out in the 2025 
 round the property are kept apart: 376 drillers' reports for rig and fracking supply within 5 mi, 14 disposal wells
 within 5 mi reporting through TexNet (43,790,625 bbl from August 2025 to July 2026), two outfalls within 25 mi with
 their reported discharge, one pending produced-water discharge application and University Lands' published charge.
-None is a supply, a price paid or water available.
+None is a supply, a price paid or water available. Since: the property report and its PDF carry the supply leads and
+where the completion water comes from, and say nothing they do not hold where a county files no table (near Austin
+no share, split or well count is made up, and the outfall table stops at the nearest ten). And each operator
+number's water sources as filed: the operator build joins each number's bores to FracFocus by API, so 1,149 numbers
+carry the filed mix of their bores' jobs, 346 of them with at least one table (the largest, 1,499 tables of 6,967
+jobs, 60.3% produced water); the operator card says it with what it is not, and the comparison sets two numbers'
+produced-water shares side by side, empty where no table is filed. A number may not have completed a bore it
+operates now.
 
 ## 3. What was reused rather than rebuilt
 
@@ -160,7 +167,7 @@ PDFs; openpyxl, pyproj, numpy and scipy, already pinned in requirements.txt.
 `platform/subsurface/`: 40 Python modules with the suite (scene, trajectory, mincurve, formations, measure,
 production, prodmonthly, economics, articles, alerts, county, basin, gltf, operators, notices, inventory, surveys,
 report, screen, water, rrcgis, uic, stories, well_report, protection, xsection, aquifers, groundwater, districts,
-pipelines, supply, sources, api and the rest); about 21,700 lines with the viewer and its browser check. The viewer:
+pipelines, supply, sources, api and the rest); about 21,900 lines with the viewer and its browser check. The viewer:
 `platform/portal/static/subsurface.{html,css,js}`. Vendored three.js. Data:
 `data/subsurface/rrcgis/martin-sec70.json`, `data/subsurface/production/martin-sec70.json.gz` (419 KB) and
 `data/subsurface/groundwater/martin-sec70.json.gz` (75 KB). `data/subsurface/operators/` (the operator profiles and
@@ -168,9 +175,9 @@ each county's bores by number, 6.1 MB). Seven portal tables: `subsurface_surveys
 `subsurface_water_alerts`, `subsurface_operator_watch`, `subsurface_notices`, `subsurface_screens` and
 `subsurface_stories`. Eighteen documents and this report in `docs/subsurface/`.
 
-Fifty local commits on `feature/renovo-subsurface` before this report's own (b7af74ed to dd475ce5): 333 files (257
-of them the operator profiles data), about 26,000 lines added. Existing files touched: the portal's mount of the
-module (`app.py`), one line of `checks.sh`, and the property page's link to the viewer (`property.html`,
+Fifty-three local commits on `feature/renovo-subsurface` before this report's own (b7af74ed to 1ba3156b): 333 files
+(257 of them the operator profiles data), about 26,300 lines added. Existing files touched: the portal's mount of
+the module (`app.py`), one line of `checks.sh`, and the property page's link to the viewer (`property.html`,
 `property.js`): 26 lines in all.
 
 ## 5. What data is available
@@ -248,7 +255,7 @@ held). A scheduler for the builds and notices, and pushing and deploying (author
 
 ## 11. Tests: what passed and what failed
 
-Passed: the subsurface suite, 405 of 405; the browser check, 115 of 115 against a running portal with software
+Passed: the subsurface suite, 408 of 408; the browser check, 116 of 116 against a running portal with software
 WebGL; pyright, 0 errors; the independent minimum-curvature cross-check; the production extract's reconciliation;
 every later block of the repository's gate (golden parcels, presentation, app smoke, engine regression, portal,
 tenancy, integration, subsurface, portal browser smoke, and the rest); the Khronos glTF validator on the scene's
@@ -257,7 +264,7 @@ export: no errors, warnings, notes or hints.
 Failed: 3 checks of the ETL suite, all one kind: the water rules store quotes four passages (Rolling Plains GCD,
 Pineywoods GCD) that the rulebooks now held on this machine no longer bear. This branch inherits that store; the
 water branch has corrected all four, and its own gate passed on this machine the same morning. Merging it in should
-clear them. The gate on dd475ce5 (19:54 to 20:17 UTC) gave the same three and nothing else; all 21 later blocks
+clear them. The gate on 1ba3156b (20:46 to 21:06 UTC) gave the same three and nothing else; all 21 later blocks
 passed.
 
 ## 12. External resources needed
@@ -314,12 +321,12 @@ described as production-ready.
 
 ## The feature matrix
 
-See FEATURE_MATRIX.md, which this report counts: 81 of 111 verified end to end, 19 tested or implemented, 1 not
+See FEATURE_MATRIX.md, which this report counts: 82 of 113 verified end to end, 20 tested or implemented, 1 not
 started, 10 blocked or awaiting authorization.
 
 ## Remaining work, in order
 
-1. Push and merge: Ethan's go-ahead to push `feature/renovo-subsurface` (fifty-one commits), with the water branch
+1. Push and merge: Ethan's go-ahead to push `feature/renovo-subsurface` (fifty-four commits), with the water branch
 merged in to clear the inherited ETL failures; then CI.
 2. Surveys for the wells that matter: Operators' or a vendor's surveys for the 15 drilled horizontals under Section
 70, uploaded and reviewed, so the section's own wells are class A.

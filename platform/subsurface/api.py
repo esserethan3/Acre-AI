@@ -22,6 +22,10 @@ scene. Nothing here writes to the portal's database.
     GET  /operators?pid=                           the wells by operator number (P-5), numbers only
     GET  /formations/map?pid=&kind=&unit=&lower=   a unit's structure, the interval to a deeper top, or the distance to
                                                    the nearest pick, gridded, with contours and the picks
+    POST /articles/generate  {"pid", "since"}      drafts from the records round a property; never published
+    GET  /articles?status=                         the workspace's review queue
+    GET  /articles/{id}                            one article, its facts worked out again from the current records
+    POST /articles/{id}/decision {"decision"}      an administrator approves (if every fact holds) or rejects it
     GET  /economics/inputs                         the economics' inputs: units, ranges, defaults and their sources
     POST /economics/well     {"pid", "api", ...}   a well's fitted months priced on stated inputs (economics.py)
     POST /economics/typecurve {"pid", "lateral_ft"} a new well from the area's type curve, on stated inputs
@@ -43,7 +47,7 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import HTMLResponse, PlainTextResponse, Response
 
 from . import flags as FL, measure as M, report as REP, scene as SC, screen as SCR, store, water as W, wellid
-from . import economics as EC, formations as F, geodesy, production as PR, surveys as SV
+from . import articles as AR, economics as EC, formations as F, geodesy, production as PR, surveys as SV
 
 router = APIRouter(prefix="/api/v1/subsurface", tags=["subsurface"])
 _h: dict = {}
@@ -58,6 +62,7 @@ def bind(*, current, require=None, chrome: str | None = None, q=None, q1=None, x
     _h.update(current=current, require=require, chrome=chrome, q=q, q1=q1, x=x)
     if con is not None:
         SV.ensure(con)
+        AR.ensure(con)
 
 
 def _user(request: Request) -> dict:
@@ -530,6 +535,87 @@ def formations_map(request: Request, pid: str, kind: str = "structure", unit: st
         "is_not": fo.get("is_not"),
         "method": fo.get("method"),
     }
+
+
+# --------------------------------------------------------------------------------------------- the articles --
+ARTICLE_RADIUS_MI = 3.0
+
+
+@router.post("/articles/generate")
+async def articles_generate(request: Request):
+    """Drafts from the records round a property: a pad's new permits, a pad's new completions, the open permits'
+    water. New stories are added, changed ones revised, unchanged ones left; nothing is published."""
+    u = _user(request)
+    _roles(u, "admin", "analyst")
+    q, q1, x = _db()
+    d = await _body(request, "pid, and since (YYYY-MM-DD; a year before the records were taken if left out)")
+    pid = str(d.get("pid") or "")
+    sc = scene_for(pid, _radius(d.get("radius_mi") or ARTICLE_RADIUS_MI), u)
+    since = str(d.get("since") or AR.default_since(sc))
+    try:
+        time.strptime(since, "%Y-%m-%d")
+    except ValueError:
+        raise HTTPException(422, "since is a date, YYYY-MM-DD")
+    out = AR.generate(sc, pid, since, q, q1, x, workspace_id=u["workspace_id"], user_id=u.get("id"))
+    out["said_as"] = "drafts for review, held in this workspace; nothing is published or sent"
+    return out
+
+
+@router.get("/articles")
+def articles_list(request: Request, status: str | None = None):
+    u = _user(request)
+    q, _q1, _x = _db()
+    if status and status not in AR.STATUSES:
+        raise HTTPException(422, f"status is one of {', '.join(AR.STATUSES)}")
+    sql, args = "select * from subsurface_articles where workspace_id=?", [u["workspace_id"]]
+    if status:
+        sql, args = sql + " and status=?", args + [status]
+    rows = q(sql + " order by created_at desc, id desc limit 300", tuple(args))
+    return {"articles": [AR.summary(r) for r in rows],
+            "said_as": "drafts from the records by fixed templates; approval keeps an article in this workspace"}
+
+
+def _article(u: dict, aid: int) -> dict:
+    _q, q1, _x = _db()
+    row = q1("select * from subsurface_articles where id=? and workspace_id=?", (aid, u["workspace_id"]))
+    if not row:
+        raise HTTPException(404, "no such article in this workspace")
+    return row
+
+
+@router.get("/articles/{aid}")
+def article_one(request: Request, aid: int):
+    u = _user(request)
+    row = _article(u, aid)
+    body = json.loads(row["body_json"])
+    sc = scene_for(row["pid"], ARTICLE_RADIUS_MI, u)
+    return {**AR.summary(row), "body": body, "check": AR.check(sc, body, row["pid"])}
+
+
+@router.post("/articles/{aid}/decision")
+async def article_decision(request: Request, aid: int):
+    u = _user(request)
+    _roles(u, "admin")
+    _q, q1, x = _db()
+    d = await _body(request, "decision (approve or reject) and a note")
+    decision = str(d.get("decision") or "")
+    if decision not in ("approve", "reject"):
+        raise HTTPException(422, "decision is approve or reject")
+    row = _article(u, aid)
+    if row["status"] != "draft":
+        raise HTTPException(409, f"this article is {row['status']}; only a draft is decided")
+    if decision == "approve":
+        ck = AR.check(scene_for(row["pid"], ARTICLE_RADIUS_MI, u), json.loads(row["body_json"]), row["pid"])
+        if not ck["ok"]:
+            raise HTTPException(422, "a fact no longer holds against the records: "
+                                + "; ".join(f"{c['fact']} was {c['was']}, now {c['now']}" for c in ck["differs"])
+                                + ("" if ck.get("sentences_hold", True) else " (its sentences differ)")
+                                + ". Generate again for a corrected revision.")
+    note = str(d.get("note") or "")[:1000] or None
+    x("update subsurface_articles set status=?, decided_by=?, decided_at=?, decision_note=? where id=? and "
+      "workspace_id=?", ("approved" if decision == "approve" else "rejected", u.get("id"), time.time(), note, aid,
+                         u["workspace_id"]))
+    return AR.summary(_article(u, aid))
 
 
 # -------------------------------------------------------------------------------------------- the economics --

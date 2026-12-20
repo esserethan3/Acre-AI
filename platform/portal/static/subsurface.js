@@ -965,6 +965,8 @@ async function showView(v) {
     queue();
   } else if (v === 'economics') {
     await economicsView(el);
+  } else if (v === 'activity') {
+    await activityView(el);
   } else if (v === 'stories') {
     el.innerHTML = storiesHtml();
     $$('[data-story]', el).forEach(b => b.onclick = () => { showView('viewer'); playStory(+b.dataset.story); });
@@ -1063,6 +1065,69 @@ function drawMap(cv, d) {
     const v = (m.g.z[j] || [])[i];
     $('#fmHover').textContent = v === undefined || v === null ? `${fmt(x)} ft east, ${fmt(y)} ft north: not mapped here` : `${fmt(x)} ft east, ${fmt(y)} ft north: ${fmt(v)} ${unit}`;
   };
+}
+
+// --------------------------------------------------------------------------------------------- activity ---
+const ART_KIND = { permits: 'Permits', completions: 'Completions', water_demand: 'Water demand' };
+const FACT_HOW = { count: 'counted', min: 'the least of', max: 'the most of', count_with: 'counted where on file:', count_positive: 'counted where above nought:',
+  sum: 'summed:', distance_mi: 'the pad\'s centre to the property\'s, in miles', bearing: 'the compass point from the property', p5: 'operator numbers on the wells\' own reports',
+  units: 'landing units inferred against the filed tops', own_count: 'wells reporting their own production', own_liquids: 'their own oil and condensate to date',
+  water_bbl: 'FracFocus base water, summed, in barrels', water_estimate: 'the comparables\' intensity times each lateral', comparables: 'disclosed completions in the scene',
+  own_first: 'the first month of their own production', older_permits: 'older open permits left out' };
+async function activityView(el) {
+  el.innerHTML = `<h2>Activity</h2>
+    <p class="note"><b>Drafts from the records, held for review.</b> Each article is set from fixed sentences; every figure in it is a fact worked out from the wells it names, and is worked out again before an administrator can approve it. Operators appear only as Commission numbers. Approval keeps an article in this workspace: nothing here is published, sent or posted.</p>
+    <form id="arGen" class="row artools"><label>New since <input id="arSince" type="date"></label><button type="submit">Generate drafts from the records</button>
+      <label>Show <select id="arStatus"><option value="">all but superseded</option><option value="draft">drafts</option><option value="approved">approved</option><option value="rejected">rejected</option><option value="superseded">superseded</option></select></label></form>
+    <div id="arMsg" class="muted small">&nbsp;</div><div id="arList" class="arlist">Reading…</div>`;
+  const list = async () => {
+    const st = $('#arStatus').value;
+    const r = await fetch(`${API}/articles${st ? '?status=' + st : ''}`); const d = await r.json().catch(() => ({}));
+    if (!r.ok) { $('#arList').innerHTML = `<p class="note">${esc(d.detail || 'The articles are not available here.')}</p>`; return; }
+    const rows = st ? d.articles : d.articles.filter(a => a.status !== 'superseded');
+    $('#arList').innerHTML = rows.length ? rows.map(a => `<article class="arcard" data-id="${a.id}">
+      <div class="arhead"><span class="pill st-${esc(a.status)}">${esc(a.status)}</span><span class="muted small">${esc(ART_KIND[a.kind] || a.kind)} · revision ${a.revision} · ${a.wells} well${a.wells === 1 ? '' : 's'}</span></div>
+      <h3>${esc(a.headline)}</h3><p class="muted">${esc(a.standfirst || '')}</p>
+      ${a.corrections ? `<p class="small">Corrected: ${esc(a.corrections.map(c => `${c.fact} was ${JSON.stringify(c.was)}, now ${JSON.stringify(c.now)}`).join('; '))}</p>` : ''}
+      <button class="arOpen" data-id="${a.id}">Read it and its facts</button><div class="arBody" id="arBody${a.id}"></div></article>`).join('') : '<p class="muted">No article yet: generate drafts from the records.</p>';
+    $$('.arOpen', el).forEach(b => b.onclick = () => openArticle(+b.dataset.id, list));
+  };
+  $('#arGen').onsubmit = async e => {
+    e.preventDefault();
+    $('#arMsg').textContent = 'Reading the records…';
+    const body = { pid: PID }; if ($('#arSince').value) body.since = $('#arSince').value;
+    const r = await fetch(`${API}/articles/generate`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const d = await r.json().catch(() => ({}));
+    $('#arMsg').textContent = r.ok ? `Since ${d.since}: ${d.created.length} new, ${d.revised.length} revised, ${d.unchanged.length} unchanged. ${d.said_as}.` : (d.detail || 'Not generated.');
+    list();
+  };
+  $('#arStatus').onchange = list;
+  list();
+}
+async function openArticle(id, relist) {
+  const box = $('#arBody' + id);
+  if (box.dataset.open) { box.innerHTML = ''; delete box.dataset.open; return; }
+  box.dataset.open = '1'; box.innerHTML = '<p class="muted">Working its facts out again…</p>';
+  const r = await fetch(`${API}/articles/${id}`); const d = await r.json().catch(() => ({}));
+  if (!r.ok) { box.innerHTML = `<p class="note">${esc(d.detail || 'Not available.')}</p>`; return; }
+  const b = d.body, ck = d.check || {};
+  const facts = Object.values(b.facts).map(f => ({ ...f, now: (ck.differs || []).find(x => x.fact === f.id) }));
+  const val = f => typeof f.value === 'number' ? f.value : esc(Array.isArray(f.value) ? f.value.join(', ') : f.value && typeof f.value === 'object' ? Object.entries(f.value).map(([k, n]) => `${k} ${n}`).join(', ') : f.value ?? 'not on file');
+  box.innerHTML = b.paragraphs.map(p => `<p>${esc(p)}</p>`).join('') +
+    `<p class="${ck.ok ? 'ok' : 'note'} small"><b>${ck.ok ? `All ${ck.facts_checked} facts hold against the current records.` : 'A fact no longer holds:'}</b> ${ck.ok ? '' : esc((ck.differs || []).map(x => `${x.fact} was ${JSON.stringify(x.was)}, now ${JSON.stringify(x.now)}`).join('; ') || ck.why || 'its sentences differ')}</p>` +
+    '<h4>Its facts</h4>' + table(facts, [['Fact', f => esc(f.id.replace(/_/g, ' '))], ['Value', val],
+      ['Worked out as', f => esc(`${FACT_HOW[f.how] || f.how}${f.field ? ' ' + f.field : ''}${f.round ? `, to the nearest ${f.round}` : ''}`)], ['Now', f => f.now ? `<b>${esc(JSON.stringify(f.now.now))}</b>` : 'holds']]) +
+    `<h4>The wells</h4><p class="small">${b.wells.map(a => { const i = state.sc.wells.findIndex(w => w.api === a); return i >= 0 ? `<a href="#" data-sel="${i}">${esc(a)}</a>` : esc(a); }).join(', ')}</p>` +
+    `<h4>Where to check it</h4><ul class="small">${(b.sources || []).map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a> <span class="muted">${esc(s.how || '')}</span></li>`).join('')}</ul>` +
+    `<h4>Limits</h4><ul class="small">${b.limitations.map(l => `<li>${esc(l)}</li>`).join('')}</ul><p class="muted small">${esc(b.is_not)}. From the store ${esc(b.store || '')}.</p>` +
+    (d.status === 'draft' ? `<div class="row"><input id="arNote${id}" placeholder="a note for the decision" style="flex:1"><button data-dec="approve">Approve</button><button data-dec="reject">Reject</button></div><div id="arDec${id}" class="small"></div>` : `<p class="small muted">${esc(d.status)}${d.decision_note ? ': ' + esc(d.decision_note) : ''}</p>`);
+  $$('[data-sel]', box).forEach(a => a.onclick = e => { e.preventDefault(); showView('viewer'); select(+a.dataset.sel); });
+  $$('[data-dec]', box).forEach(btn => btn.onclick = async () => {
+    const r2 = await fetch(`${API}/articles/${id}/decision`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ decision: btn.dataset.dec, note: $('#arNote' + id).value || null }) });
+    const j = await r2.json().catch(() => ({}));
+    if (!r2.ok) { $('#arDec' + id).textContent = j.detail || 'Refused.'; return; }
+    flash(`Article ${id} ${j.status}. It stays in this workspace.`); relist();
+  });
 }
 
 // -------------------------------------------------------------------------------------------- economics ---

@@ -42,6 +42,13 @@ Each route, its parameters, then what it answers:
   surfaces (a top, the interval to a deeper top, the distance to the nearest pick), its `contours`, the `picks` with
   `used`, `stats`, `said_as`, the property's `boundaries`; 422 for an unmapped unit, a `lower` not below `unit`, an
   interval outside 1 to 5,000 ft or another kind.
+- `POST /articles/generate` with `{"pid", "since"}` (analyst or administrator): drafts from the records three miles
+  round the property; `created`, `revised`, `unchanged` (ids). 422 for a malformed date.
+- `GET /articles?status=draft|approved|rejected|superseded`, `GET /articles/{id}`: the workspace's queue, and one
+  article with its body (headline, standfirst, paragraphs, facts with how each is worked out, wells, sources,
+  limitations) and `check` (its facts worked out again now).
+- `POST /articles/{id}/decision` with `{"decision": "approve|reject", "note"}`: an administrator; 403 otherwise, 409
+  for an article not in draft, 422 to approve one whose facts no longer hold (with which).
 - `GET /economics/inputs`: each input of the well and the water scenarios with its unit, range, default and the
   default's source (`example`, `statute`, `records`, `not stated`).
 - `POST /economics/well` with `{"pid", "api", "interest": "working|royalty", "inputs", "low", "high", "model",

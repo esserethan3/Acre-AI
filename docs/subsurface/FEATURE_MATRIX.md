@@ -50,7 +50,7 @@ it in a running portal with real records.
 | Water | opportunity alerts, supply properties near activity | Not started (integration's plan search exists) |
 | Screener | structured filters, sorts, sentence to editable filters | Verified end to end |
 | Stories | a demonstration story built from the scene's records | Verified end to end |
-| Articles | activity feed with review queue | Not started |
+| Articles | drafts from permits, completions, open permits' water; checked before approval | Verified end to end |
 | Economics | a well's fitted months, or a new well on the type curve: three cases, sensitivity | Verified end to end |
 | Economics | water supply: volume served, revenue, costs, break-evens, three demand cases | Verified end to end |
 | Reports | HTML, Markdown, CSV, GeoJSON, KML, model points | Verified end to end |

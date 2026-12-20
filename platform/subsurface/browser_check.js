@@ -198,6 +198,20 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
   await page.waitForFunction(() => /three demand cases/.test(document.querySelector('#ecOut').textContent), null, { timeout: 60000 });
   const ew = (await page.textContent('#ecOut')).replace(/\s+/g, ' ');
   check(/Break-even price a barrel/.test(ew) && /records/.test(ew), 'economics: a water scenario, its lift from the drillers\' reports said as records');
+  // activity: drafts from the records, their facts worked out again, an administrator's approval kept in the workspace
+  await page.click('.tabs button[data-view=activity]');
+  await page.waitForSelector('#arGen button[type=submit]', { timeout: 30000 });
+  await page.click('#arGen button[type=submit]');
+  await page.waitForFunction(() => /new, .* revised, .* unchanged/.test(document.querySelector('#arMsg').textContent), null, { timeout: 60000 });
+  check(/nothing is published or sent/.test(await page.textContent('#arMsg')), 'activity: drafts generated from the records; nothing published or sent');
+  await page.click('.arOpen');
+  await page.waitForFunction(() => /facts hold|no longer holds/.test(document.querySelector('.arBody').textContent), null, { timeout: 60000 });
+  const ab = (await page.textContent('.arBody')).replace(/\s+/g, ' ');
+  check(/facts hold against the current records/.test(ab) && /Worked out as/.test(ab), "activity: an article's facts, each with how it was worked out, hold against the records");
+  await shot(page, 'sub-14-activity.png');
+  const dec = await page.$('.arBody [data-dec=approve]');
+  if (dec) { await dec.click(); await page.waitForFunction(() => /approved/.test(document.querySelector('#arList').textContent), null, { timeout: 60000 }); }
+  check(/approved/.test(await page.textContent('#arList')), 'activity: an administrator approves a draft; it stays in the workspace');
   await page.click('.tabs button[data-view=viewer]');
   // a sentence read into filters, never answered
   const pr = await ctx.request.post(`${BASE}/api/v1/subsurface/screen/parse`, { data: { q: 'Show me every lateral passing beneath this section completed in the last three years' } });

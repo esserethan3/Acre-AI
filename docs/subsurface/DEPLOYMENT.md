@@ -42,8 +42,9 @@ sh platform/checks.sh                                            # the whole gat
 
 ## Deploy and roll back
 
-The module ships with the portal: one table, no migration, no service. With `ACRE_SUBSURFACE=on` the portal binds
-the module, which creates `subsurface_surveys` if it is missing (additive; nothing else is touched). Roll back by
-unsetting the flag (the routes and the page disappear; nothing else changes); to remove the uploaded surveys too,
-run `surveys.ROLLBACK` against the portal's database. The vendored
+The module ships with the portal: two tables, no migration, no service. With `ACRE_SUBSURFACE=on` the portal binds
+the module, which creates `subsurface_surveys` and `subsurface_articles` if they are missing (additive; nothing
+else is touched). Roll back by unsetting the flag (the routes and the page disappear; nothing else changes); to
+remove the uploaded surveys or the article drafts too, run `surveys.ROLLBACK` or `articles.ROLLBACK` against the
+portal's database. The vendored
 three.js is served from `/vendor/three` like MapLibre. This branch is not pushed: that waits on Ethan's go-ahead.

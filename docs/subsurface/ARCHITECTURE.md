@@ -15,6 +15,8 @@ engine   scene.py      the scene: property, wells, formations, water, events, in
                        type curves, operators by number
          prodmonthly.py an area's months read from the held production dump, kept small
          surveys.py    a person's directional survey: read, checked against the records, reviewed, then class A
+         articles.py   activity drafts from the records by fixed templates; each fact checked again before
+                       approval; revisions for corrections; never published
          economics.py  a well's fitted months, a new well on the type curve, or a water supply, priced on stated
                        inputs: three cases, sensitivity, break-evens; never a valuation
          screen.py     structured filters and the sentence reader
@@ -49,6 +51,21 @@ stores   data/oil/wells/<county>.json.gz     (platform/bulk/build_oil_wells.py)
 - **Independent of Renovo.** Renovo's database is not needed; its schema's laterals, allocations and permit pads are
   the same Commission records the store reads, and the adapter path (`platform/integration/sources/renovo.py`) is the
   route to Renovo's own when it runs.
+
+## Activity articles
+
+`articles.py` reads a scene (three miles round the property) for three kinds of story: horizontal permits filed on
+one pad since a date (a year before the records were taken, unless stated), a pad's horizontal completions since
+then, and the completion water the area's open permits would take (only permits from the two years before the
+records were taken; older ones are counted and left out). A pad is the wells whose surface locations lie within
+330 ft of one another. Each story is a set of facts, each worked out from the wells it names (counted, the least or
+most of a field, summed, the distance and bearing from the property, operator numbers from the wells' own
+production reports, the landing units inferred against the filed tops, the comparables' water intensity), set into
+fixed sentences. No language model writes anything. Before an administrator can approve a draft its facts are
+worked out again from the current records and its sentences set again; a fact that no longer holds stops the
+approval and says which. Generating again adds new stories, leaves unchanged ones alone (their fingerprint is the
+kind and the wells), and turns a changed one into a new revision carrying its corrections, the old one superseded.
+Approval keeps an article in its workspace; nothing publishes, sends or posts. The Activity tab holds the queue.
 
 ## Scale
 

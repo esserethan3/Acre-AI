@@ -59,6 +59,12 @@
   cone, a hole and a saddle. Section 70: seven intervals, no crossing surfaces. Suite 172 of 172; browser check 49
   of 49.
 
+- Activity articles (brief section 22): `articles.py` and the Activity tab. Around Section 70 (three miles, new since
+  2025-11-08): two pads' completions (8 and 7 horizontals, April and May 2026, under one operator number) and the
+  water the 11 permits of 2025 would take (32 older permits left out as likely lapsed). Facts checked before
+  approval; duplicates, corrections and revisions by fingerprint; administrator approval kept in the workspace. One
+  table, `subsurface_articles`, with its rollback. Suite 187 of 187; browser check 52 of 52.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

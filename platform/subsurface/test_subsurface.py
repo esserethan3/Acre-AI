@@ -946,6 +946,119 @@ def _economics() -> None:
 
 _economics()
 
+# --------------------------------------------------------------------------------------------------- articles --
+print("articles")
+from subsurface import articles as AR  # noqa: E402
+
+
+def _articles() -> None:
+    """Pads, bearings, the words of one well, and the queue on the real records: drafts, duplicates, the check
+    before approval, corrections as revisions, roles, and no name."""
+    import sqlite3
+
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    from subsurface import api as API
+
+    wl = [{"api": a, "surface": {"x": x, "y": y}} for a, x, y in
+          (("42-001-00001", 0, 0), ("42-001-00002", 200, 0), ("42-001-00003", 400, 0), ("42-001-00004", 5000, 0))]
+    g = AR.pads(wl)
+    check([len(x) for x in g] == [3, 1], "a pad: surface locations chained within 330 ft; a well apart is its own")
+    check(AR.bearing(0, 1000) == "north" and AR.bearing(1000, 0) == "east" and AR.bearing(-900, -1000) == "south-west",
+          "the compass point from the property")
+    one = {"count": 1, "first": "2026-01-02", "last": "2026-01-02", "spudded": 0, "lat_min": 10000, "lat_max": 10000,
+           "under": 0, "dist_mi": 1.5, "bearing": "north", "water_low": None, "water_median": None,
+           "water_high": None, "comparables": 0}
+    words = AR.render("permits", {k: {"value": v} for k, v in one.items()}, "the tract")
+    check(words["headline"] == "A horizontal permit filed 1.5 miles north of the property"
+          and "1 horizontal drilling permit issued on 2026-01-02" in words["paragraphs"][0]
+          and "the lateral runs 10,000 ft" in words["paragraphs"][1] and len(words["paragraphs"]) == 2,
+          "one permit said as one; no water sentence without comparables")
+    con = sqlite3.connect(":memory:", check_same_thread=False)
+    con.row_factory = sqlite3.Row
+
+    def q(sql, args=()):
+        return [dict(r) for r in con.execute(sql, args)]
+
+    def q1(sql, args=()):
+        r = con.execute(sql, args).fetchone()
+        return dict(r) if r else None
+
+    def x(sql, args=()):
+        cur = con.execute(sql, args)
+        con.commit()
+        return cur.lastrowid
+
+    users = {"analyst": {"id": 1, "role": "analyst", "workspace_id": 1, "workspace": {"plan": "pro"}},
+             "admin": {"id": 2, "role": "admin", "workspace_id": 1, "workspace": {"plan": "pro"}},
+             "other": {"id": 3, "role": "admin", "workspace_id": 2, "workspace": {"plan": "pro"}}}
+
+    def roles(u, *rs):
+        from fastapi import HTTPException
+
+        if u["role"] not in rs:
+            raise HTTPException(403, "role")
+
+    app = FastAPI()
+    API.bind(current=lambda req: users[req.headers.get("x-test-user", "analyst")], require=roles, q=q, q1=q1, x=x,
+             con=con)
+    app.include_router(API.router)
+    c = TestClient(app)
+    H = {"x-test-user": "analyst"}
+    A = {"x-test-user": "admin"}
+    pid = "tx:48317:a346:bB:s70"
+    g1 = c.post("/api/v1/subsurface/articles/generate", json={"pid": pid}, headers=H).json()
+    check(len(g1["created"]) >= 2 and not g1["revised"], f"drafts from the records ({len(g1['created'])} stories)")
+    g2 = c.post("/api/v1/subsurface/articles/generate", json={"pid": pid}, headers=H).json()
+    check(not g2["created"] and not g2["revised"] and sorted(g2["unchanged"]) == sorted(g1["created"]),
+          "generating again makes no duplicate")
+    lst = c.get("/api/v1/subsurface/articles", headers=H).json()["articles"]
+    check(len(lst) == len(g1["created"]) and all(a["status"] == "draft" for a in lst), "the queue holds the drafts")
+    first = lst[-1]["id"]
+    one = c.get(f"/api/v1/subsurface/articles/{first}", headers=H).json()
+    check(one["check"]["ok"] and one["check"]["facts_checked"] >= 7, "every fact of a draft holds against the records")
+    rrc = json.load(open(os.path.join(SC.RECORDS, "martin", "dossiers", "sec70-blk-b", "rrc.json"), encoding="utf-8"))
+    nm = {str(w.get(k)).strip().upper() for w in rrc["wells"] for k in ("operator", "lease") if w.get(k)}
+    blob = json.dumps(q("select headline, body_json from subsurface_articles")).upper()
+    check(nm and not any(n in blob for n in nm if len(n) > 3), "no operator or lease name in any article")
+    r = c.post(f"/api/v1/subsurface/articles/{first}/decision", json={"decision": "approve"}, headers=H)
+    check(r.status_code == 403, "an analyst does not approve")
+    r = c.post(f"/api/v1/subsurface/articles/{first}/decision", json={"decision": "approve", "note": "read"},
+               headers=A)
+    check(r.status_code == 200 and r.json()["status"] == "approved",
+          "an administrator approves a draft whose facts hold")
+    r = c.post(f"/api/v1/subsurface/articles/{first}/decision", json={"decision": "reject"}, headers=A)
+    check(r.status_code == 409, "a decided article is not decided again")
+    second = lst[0]["id"]
+    row = q1("select * from subsurface_articles where id=?", (second,))
+    assert row is not None
+    body = json.loads(row["body_json"])
+    k = next(iter(body["facts"]))
+    body["facts"][k]["value"] = -1
+    x("update subsurface_articles set body_json=?, facts_hash='altered' where id=?", (json.dumps(body), second))
+    r = c.post(f"/api/v1/subsurface/articles/{second}/decision", json={"decision": "approve"}, headers=A)
+    check(r.status_code == 422 and "no longer holds" in r.json()["detail"],
+          "a draft whose fact no longer holds is not approved, and says which")
+    g3 = c.post("/api/v1/subsurface/articles/generate", json={"pid": pid}, headers=H).json()
+    rev = q1("select * from subsurface_articles where id=?", (g3["revised"][0],)) if g3["revised"] else None
+    old = q1("select status from subsurface_articles where id=?", (second,)) or {}
+    check(rev is not None and rev["revision"] == 2 and json.loads(rev["corrections_json"])[0]["fact"] == k
+          and old.get("status") == "superseded",
+          "the changed story becomes revision 2 with its correction; the old one is superseded")
+    other = c.get("/api/v1/subsurface/articles", headers={"x-test-user": "other"}).json()["articles"]
+    check(other == [], "another workspace sees none of them")
+    con.executescript(AR.ROLLBACK)
+    check(not q("select name from sqlite_master where name='subsurface_articles'"), "the rollback drops the table")
+    API._cache.clear()
+
+
+try:
+    _articles()
+except Exception as exc:  # noqa: BLE001
+    check(False, f"the articles ({type(exc).__name__}: {exc})")
+
+
 # ------------------------------------------------------------------------------------------------------- API --
 print("the API")
 from subsurface import flags as FL  # noqa: E402

@@ -24,6 +24,9 @@
   (`subsurface_surveys`), never shared with another workspace, and record who uploaded and who decided by user id
   only, never a name. The uploader says where the survey came from; a survey used under a vendor's licence stays
   under that licence's terms, which is the uploader's to keep.
+- **Activity articles** are drafts kept in the workspace's own table (`subsurface_articles`): built from the
+  records by fixed sentences, operators as Commission numbers only, decided by an administrator (user ids only).
+  Nothing publishes them: the brief keeps generated articles off any public site during development.
 - **Shared views** carry the camera, layers and selection in the address; they open only for a signed-in user of a
   workspace on a plan with the module, so a shared link exposes nothing to anyone else.
 - **Ownership.** A well under a tract is not an interest in it; footage under a tract is not a production

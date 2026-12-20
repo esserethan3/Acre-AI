@@ -57131,6 +57131,39 @@ check(_zscz19(_f1cz19) == ", the figure of Management Zone 2; in Management Zone
       "page does, and nothing more where the district sets one figure")
 del _srccz19, _nscz19, _ncz19, _zscz19, _rdcz19, _f1cz19, _f2cz19
 
+# -------------------- the water desk's closed head says where the wells disagree (2026-12-19)
+# The water desk cuts each line to its claim, before its caveat, for the card's closed head. The aquifer condition's
+# claim is its median, and its caveat, where the middle half of the wells straddle zero, takes the claim back: the
+# head of Lampasas County's line said "4 wells with a fitted record show that the depth to water has GROWN by a median
+# 0.03 ft/yr" of wells 2 falling and 2 rising. The head now says they disagree, within the 200 characters shown.
+print("\nthe water desk's closed head says where the wells disagree")
+sys.path.insert(0, os.path.join(_REPO, "platform", "portal"))
+import waterdesk as _wdwd19                                         # noqa: E402
+import aquifercondition as _acwd19                                  # noqa: E402
+_t1wd19 = {"median_depth_change_ft_yr": 0.03, "wells": 4, "wells_falling": 2, "wells_rising": 2,
+           "agree_with_median": 0.5, "p25_ft_yr": -0.08, "p75_ft_yr": 0.09}
+_t2wd19 = {"median_depth_change_ft_yr": 4.42, "wells": 48, "wells_falling": 47, "wells_rising": 1,
+           "agree_with_median": 0.98, "p25_ft_yr": 2.65, "p75_ft_yr": 6.14}
+
+
+def _hdwd19(t):
+    _x = ("**Aquifer condition across Lampasas County**: " + _acwd19._phrase(t, "in the Trinity mapped under this "
+          "parcel") + ". Across every aquifer in the county together, 7 wells give a median 0.02 ft/yr (rising).")
+    _a = _wdwd19.availability({"aquifer_condition": _x}, {})
+    return next(_i for _g in _a["groups"] for _i in _g["items"] if _i["key"] == "aquifer_condition")
+
+
+_h1wd19, _h2wd19 = _hdwd19(_t1wd19), _hdwd19(_t2wd19)
+check(_h1wd19["head"] == "Aquifer condition across Lampasas County: in the Trinity mapped under this parcel, 4 wells "
+      "with a fitted record disagree, and their median, the depth to water GROWN by 0.03 ft/yr, is the middle of a "
+      "disagreement rather than a trend"
+      and _h1wd19["head"].index(" disagree, ") < 196 and "2 falling and 2 rising" in _h1wd19["text"]
+      and _h2wd19["head"] == "Aquifer condition across Lampasas County: in the Trinity mapped under this parcel, 48 "
+      "wells with a fitted record show that the depth to water has GROWN by a median 4.42 ft/yr",
+      "the water desk's closed head says the wells disagree where the line calls its median the middle of a "
+      "disagreement, early enough for the card to show it, and keeps the claim of wells that agree")
+del _wdwd19, _acwd19, _t1wd19, _t2wd19, _hdwd19, _h1wd19, _h2wd19
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

@@ -200,6 +200,14 @@ def availability(lines: dict, rec: dict) -> dict:
                 continue
             text = re.sub(r"\*\*", "", str(v))
             head = re.split(r"\s+—\s+|(?<=[a-z0-9\)]\.)\s+(?=[A-Z])", text, maxsplit=1)[0]   # the claim, before its caveat
+            # but not without a caveat that takes the claim back: where the aquifer condition calls its median the
+            # middle of a disagreement, the card's closed head said "4 wells with a fitted record show that the depth
+            # to water has GROWN by a median 0.03 ft/yr" of wells 2 falling and 2 rising. It says they disagree, early
+            # enough to stand in the 200 characters the card shows (2026-12-19)
+            if "rather than a trend" in text and "rather than a trend" not in head:
+                head = re.sub(r" show that the depth to water has (GROWN|SHRUNK) by a median ",
+                              r" disagree, and their median, the depth to water \1 by ", head)
+                head += ", is the middle of a disagreement rather than a trend"
             items.append({"key": n, "head": head[:420] + ("…" if len(head) > 420 else ""), "text": text})
         if items:
             groups.append({"key": key, "title": title, "source": SOURCE[key], "items": items})

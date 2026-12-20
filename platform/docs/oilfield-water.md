@@ -6497,9 +6497,22 @@ record cites by hash is on `main`.
   on this machine. Its runner-parity stage found the change reaches the earthquake source and ran it on the
   runner's terms, which passed in 151 seconds. Its smoke job, tests run 3800 (id 50552406329), passed every step
   from 23:13 to 23:19 UTC, in 6.1 minutes, on its first attempt: its checkout took 46 seconds. #338 merged with a
-  merge commit, `c35d4662`, at 23:20 UTC. The push that merged it started the full job on main, run 3801 (id
-  50553039041), which had not ended when this was written: its figures are owed to the next record. The merge
-  commit went to the working branch with the commit after it, under that commit's `checks.sh`.
+  merge commit, `c35d4662`, at 23:20 UTC. The push that merged it ran the full job, run 3801 (id 50553039041), from
+  23:20 to 23:36 UTC: every suite and the type check passed, in 16.0 minutes, against run 3799's 15.8. The ETL
+  suite took 7.5 minutes against 7.4, the app smoke 14 seconds against 14, the presentation suite 45 against 44,
+  the portal suite 99 against 100, the tenancy suite 34 against 34 and the type check 77 against 75; the checkout
+  took 75 seconds against 66. The job ended 14.0 minutes inside its 30-minute limit. The merge commit went to the
+  working branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-19, #339:* a production figure set by management zone said in the film's cap line as the page says it,
+  `b1dfb84b`. Its first `checks.sh`, on `56c0a079` from 23:20 to 23:31 UTC, stopped in the ETL suite on two checks
+  that held the cap line's source to its old form; they were restated, and the batch, not yet pushed, landed again
+  as one commit. `checks.sh` then passed in full in 18.6 minutes (23:32 to 23:50 UTC), its ETL suite at 9,601
+  checks on this machine. Its runner-parity stage found no builder, builder module, refresh driver or requirements
+  change, and ran nothing. Its smoke job, tests run 3802 (id 50555958449), passed every step from 23:51 to 23:56
+  UTC, in 5.1 minutes, on its first attempt: its checkout took 62 seconds. #339 merged with a merge commit,
+  `1548738c`, at 23:56 UTC. The push that merged it started the full job on main, run 3803 (id 50556466966), which
+  had not ended when this was written: its figures are owed to the next record. The merge commit went to the
+  working branch with the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -21800,3 +21813,21 @@ both districts' facts in the engine's form and on a fact with one figure, the en
 and the call in the cap line. Two checks that held the cap line's source to "on this tract{each}", McMullen GCD's of
 2026-12-15 and the narration builder's of 2026-12-19, are restated to the line with the zone clause; the batch's
 first `checks.sh` stopped on them.
+
+## The water desk's closed head says where the wells disagree (2026-12-19)
+
+**What was wrong.** The water desk shows each water line as a closed card whose head is the line cut to its claim,
+before its first dash or its second sentence, with the whole line on opening it, and the card shows 200 characters of
+the head. The aquifer condition's claim is its median, and where the middle half of the wells straddle zero, the line
+ends by calling that median "the middle of a disagreement rather than a trend". The cut kept the claim and dropped
+the words that take it back: Lampasas County's closed head read "4 wells with a fitted record show that the depth to
+water has GROWN by a median 0.03 ft/yr", of wells 2 falling and 2 rising. Gillespie County's 20 Hickory wells, 12
+falling and 8 rising, read the same way.
+
+**The change.** Where the whole line calls its median the middle of a disagreement, the head says "4 wells with a
+fitted record disagree, and their median, the depth to water GROWN by 0.03 ft/yr, is the middle of a disagreement
+rather than a trend", with "disagree" well inside the 200 characters the card shows. A line whose wells agree keeps
+its head as it was, and the line itself is not changed.
+
+**What the suite holds.** A block of one check (this section's title, at the end of `test_etl.py`): the desk's head
+of a line made by the page's own phrase function for wells that disagree and for wells that agree.

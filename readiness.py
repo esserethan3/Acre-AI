@@ -596,11 +596,18 @@ def water_readiness(rec: dict, target: dict) -> dict:
         measured += 1
         key = str(aq).lower().strip()
         y = next((v for k, v in AQUIFER_YIELD.items() if k in key), 0.5)
-        note = next((v for k, v in AQUIFER_NOTE.items() if k in key), "")
+        nk = next((k for k in AQUIFER_NOTE if k in key), None)
+        note = AQUIFER_NOTE[nk] if nk else ""
         s += 35.0 * y
-        c["facts"].append((f"{aq} aquifer under the parcel" if str(aq).upper() != "NONE" else "outside every major aquifer") + " (TWDB)")
-        if note:
-            c["estimates"].append(f"{aq if str(aq).upper() != 'NONE' else 'no major aquifer'}: {note} — Acre's reading of TWDB's aquifer descriptions, not a yield")
+        # TWDB's map can place two aquifers at one point, and the stamp joins them, "Edwards / Trinity": they are said
+        # as two, and a description is named by the one aquifer it describes (2026-12-20)
+        aqs = [x.strip() for x in str(aq).split(" / ") if x.strip()]
+        c["facts"].append((f"{_the_list(aqs)} aquifer{'s' if len(aqs) > 1 else ''} under the parcel"
+                           if str(aq).upper() != "NONE" and aqs else "outside every major aquifer") + " (TWDB)")
+        if nk and note:
+            whose = (next((x for x in aqs if nk in x.lower()), str(aq)) if str(aq).upper() != "NONE"
+                     else "no major aquifer")
+            c["estimates"].append(f"{whose}: {note} — Acre's reading of TWDB's aquifer descriptions, not a yield")
         if need > 0:
             big = need >= 1000
             if y >= 0.9:
@@ -618,11 +625,21 @@ def water_readiness(rec: dict, target: dict) -> dict:
         measured += 1
         if _named(gcd):
             s += 10.0
-            c["facts"].append(f"{gcd} permits wells here (TWDB district boundaries)")
+            # a parcel inside two districts is stamped "A / B": both are named, the read says whose rules it follows,
+            # and which district permits a well there is a thing to confirm (2026-12-20)
+            gds = [x.strip() for x in str(gcd).split(" / ") if x.strip()] or [str(gcd)]
+            c["facts"].append(f"{_the_list(gds)} permit{'s' if len(gds) == 1 else ''} wells here (TWDB district "
+                              "boundaries)")
+            if len(gds) > 1:
+                c["confirm"].append(f"which of {_the_list(gds)} permits a well here, for the aquifer it would draw "
+                                    "from")
             dr = district_rule(gcd)
             acres = _num(rec.get("parcel.gross_acres")) or 0.0
             if dr:
                 name, rule = dr
+                if len(gds) > 1:
+                    c["facts"].append(f"of the {({2: 'two', 3: 'three'}).get(len(gds), len(gds))} districts, this read "
+                                      f"follows {name}'s rules, the first of them held here")
                 cap = _num(rule.get("production_limit_afy_per_acre"))
                 # A rulebook that prints no date is cited as undated (2026-12-15): the read said "as of None" of
                 # Llano Estacado UWCD's, whose entry says in `undated` that the document carries no year at all.

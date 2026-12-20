@@ -57257,6 +57257,61 @@ check("{c}: {acres_on(o)}, {j}" in _srcac20 and "{jur(ko).split(',')[0]}: {acres
       "helpers")
 del _srcac20, _nsac20, _nac20, _aoac20, _loac20
 
+# -------------------- each of two overlapping districts gets its own part of the groundwater line (2026-12-20)
+# TCEQ's layer stamps a parcel inside two districts "Edwards Aquifer Authority / Medina County GCD", and the
+# groundwater line looked each clause up by the pair: it matched the first district alone, and the other's orders,
+# fees, law, production, permits and replies went unsaid. In seven of nine such pairs of the Edwards region the one
+# left out was the local district. The line now gives each district its part, and the line, the water read, the
+# industrial card, the memo, the portal and the presentation say two districts or two aquifers as two.
+print("\neach of two overlapping districts gets its own part of the groundwater line")
+import sitelines as _sldp20                                          # noqa: E402
+import readiness as _rddp20                                          # noqa: E402
+import industrialscore as _isdp20                                    # noqa: E402
+_rdp20 = {"parcel.gcd": "Edwards Aquifer Authority / Medina County GCD", "parcel.major_aquifer": "Edwards / Trinity",
+          "parcel.county": "Medina", "parcel.minor_aquifer": "Hickory / Marble Falls",
+          "parcel.minor_aquifer_zone": "Hickory: downdip / Marble Falls: outcrop"}
+_lndp20 = _sldp20.groundwater_line(_rdp20) or ""
+_pAdp20 = " · ".join(_sldp20._district_part("Edwards Aquifer Authority", _rdp20))
+_pBdp20 = " · ".join(_sldp20._district_part("Medina County GCD", _rdp20))
+check(_lndp20.startswith("TCEQ's district layer places the parcel inside two districts, Edwards Aquifer Authority "
+                         "and Medina County GCD, each with its own rules · ")
+      and _pAdp20 in _lndp20 and _pBdp20 in _lndp20 and _pBdp20.startswith("Medina County GCD permits wells · ")
+      and "Edwards and Trinity aquifers" in _lndp20 and "Edwards / Trinity" not in _lndp20
+      and "minor aquifers Hickory and Marble Falls (Hickory: downdip; Marble Falls: outcrop)" in _lndp20,
+      "a parcel inside two districts gets each district's part of the groundwater line, the local district's clauses "
+      "among them, and two aquifers, major or minor, are said as two")
+_ln1dp20 = _sldp20.groundwater_line({"parcel.gcd": "Medina County GCD", "parcel.major_aquifer": "Trinity",
+                                     "parcel.county": "Medina"}) or ""
+check(_ln1dp20.startswith(_pBdp20 + " · Trinity aquifer") and "TCEQ's district layer places" not in _ln1dp20,
+      "a parcel in one district reads as it did")
+_wdp20 = _rddp20.water_readiness(_rdp20, {"water_afy": 0})
+check("Edwards Aquifer Authority and Medina County GCD permit wells here (TWDB district boundaries)" in _wdp20["facts"]
+      and "which of Edwards Aquifer Authority and Medina County GCD permits a well here, for the aquifer it would draw "
+      "from" in _wdp20["confirm"]
+      and any(f.startswith("of the two districts, this read follows ") for f in _wdp20["facts"])
+      and "Edwards and Trinity aquifers under the parcel (TWDB)" in _wdp20["facts"]
+      and any(e.startswith("Trinity: ") for e in _wdp20["estimates"]),
+      "the water read names both districts, says whose rules it follows and asks which permits a well, says two "
+      "aquifers as two, and names a description by the aquifer it describes")
+check(_isdp20.well_context(_rdp20) == "; Edwards Aquifer Authority and Medina County GCD permit wells · Edwards and "
+      "Trinity aquifers"
+      and _isdp20.well_context({"parcel.gcd": "Medina County GCD", "parcel.major_aquifer": "Trinity"})
+      == "; Medina County GCD permits wells · Trinity aquifer",
+      "the industrial card says two districts and two aquifers as two, and one as one")
+_mmdp20 = open(os.path.join(_REPO, "platform", "portal", "memo.py"), encoding="utf-8").read()
+_nsdp20 = {}
+exec(_re.search(r"^def _both\(.*?(?=^\S)", _mmdp20, _re.M | _re.S).group(0), _nsdp20)
+_ajdp20 = open(os.path.join(_REPO, "platform", "portal", "static", "app.js"), encoding="utf-8").read()
+_pjdp20 = open(os.path.join(_REPO, "platform", "portal", "static", "present.js"), encoding="utf-8").read()
+check(_nsdp20["_both"]("Edwards / Trinity") == "Edwards and Trinity" and _nsdp20["_both"](None) is None
+      and _nsdp20["_both"]("NONE") == "NONE"
+      and _nsdp20["_both"]("Barton Springs/Edwards Aquifer CD") == "Barton Springs/Edwards Aquifer CD"
+      and "<td>{_aq_gcd(o)}</td>" in _mmdp20 and '_stamp(_both(o.get("aquifer"))' in _mmdp20
+      and _ajdp20.count("noneWord(bothSaid(") == 4 and _pjdp20.count("none(bothSaid(") == 2,
+      "the memo's row, the portal's tract card and comparison table, and the presentation's water card show two "
+      "districts or two aquifers as both")
+del _rdp20, _lndp20, _pAdp20, _pBdp20, _ln1dp20, _wdp20, _mmdp20, _nsdp20, _ajdp20, _pjdp20
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

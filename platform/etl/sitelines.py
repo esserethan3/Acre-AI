@@ -1212,33 +1212,22 @@ def habitat_line(r: dict) -> str | None:
             f"(a 404 permit, federal money), Section 9 take rules without one; time and survey cost, not a bar — USFWS")
 
 
-def groundwater_line(r: dict) -> str | None:
-    """The water under the parcel (designations_bulk): the district that
-    permits wells, the major aquifer, the TCEQ Edwards zone, the PGMA. After the
-    district's fee schedule, its enabling law where the Special District Local
-    Laws Code holds one (districtlaws.py over data/water/district_enabling_laws.json):
-    the chapter, then each limit it sets with its section — the most the
-    district may tax per $100 of valuation, or that it may levy no tax; the most
-    a production or export fee may be; that it may appear before the Railroad
-    Commission on an injection well application, or that wells the Commission
-    permits are outside its rules; that it may not sell or supply water; that it
-    has no power of eminent domain — the Legislature's limits, not what the
-    district charges or levies. Silent for a district with no chapter in the
-    code and on anything the chapter does not state."""
-    gcd, aq = r.get("parcel.gcd"), r.get("parcel.major_aquifer")
-    if gcd is None and aq is None:
-        return None
+def _district_part(gcd: str, r: dict) -> list[str]:
+    """One district's part of the groundwater line: that it permits wells, and its clauses. TCEQ's layer stamps a
+    parcel inside two districts "Edwards Aquifer Authority / Medina County GCD", and each clause took the pair for
+    one name: it matched the first district alone, and the other's orders, fees, law, production, permits and
+    replies went unsaid (2026-12-20). Each district now gets its own part."""
     bits = []
     # A DISTRICT AN ENABLING ACT REPLACED (gcdnames: SUCCEEDS on TCEQ's layer). A parcel stamped before the change
     # names the dissolved district, whose rules are not its successor's; the successor's line says what it took over
     # from and that whatever was read under the earlier name is not read as its own.
-    _gone = gcdnames.succeeded_by(gcd) if gcd and str(gcd).upper() != "NONE" else None
+    _gone = gcdnames.succeeded_by(gcd)
     if _gone:
         bits.append(f"{gcd} was dissolved under {_gone.get('successor_act') or 'a later act'} "
                     f"({_gone.get('successor_established') or 'undated'}), and {_gone.get('successor')} succeeded it and "
                     f"permits wells (TCEQ's district layer) — the parcel's district was stamped before the change, and "
                     f"the dissolved district's rules are not read as its successor's")
-    elif gcd and str(gcd).upper() != "NONE":
+    else:
         bits.append(f"{gcd} permits wells")
         _suc = gcdnames.succeeds(gcd)
         if _suc:
@@ -1303,10 +1292,46 @@ def groundwater_line(r: dict) -> str | None:
         _unit = districtunits.unit_clause(gcd, r.get("location.lat"), r.get("location.lon"))
         if _unit:
             bits.append(_unit.lstrip("; "))
-    elif gcd:
+    return bits
+
+
+def _parts(v) -> list[str]:
+    """The names a stamp joins: TCEQ's and TWDB's layers can place two districts or two aquifers at one point, and
+    the stamp joins them with a spaced slash, "Edwards / Trinity", where one name read as one (2026-12-20)."""
+    return [x.strip() for x in str(v or "").split(" / ") if x.strip()]
+
+
+def _names_said(xs: list[str]) -> str:
+    return ", ".join(xs[:-1]) + " and " + xs[-1] if len(xs) > 1 else (xs[0] if xs else "")
+
+
+def groundwater_line(r: dict) -> str | None:
+    """The water under the parcel (designations_bulk): the district that
+    permits wells, the major aquifer, the TCEQ Edwards zone, the PGMA. After the
+    district's fee schedule, its enabling law where the Special District Local
+    Laws Code holds one (districtlaws.py over data/water/district_enabling_laws.json):
+    the chapter, then each limit it sets with its section — the most the
+    district may tax per $100 of valuation, or that it may levy no tax; the most
+    a production or export fee may be; that it may appear before the Railroad
+    Commission on an injection well application, or that wells the Commission
+    permits are outside its rules; that it may not sell or supply water; that it
+    has no power of eminent domain — the Legislature's limits, not what the
+    district charges or levies. Silent for a district with no chapter in the
+    code and on anything the chapter does not state."""
+    gcd, aq = r.get("parcel.gcd"), r.get("parcel.major_aquifer")
+    if gcd is None and aq is None:
+        return None
+    bits = []
+    ds = _parts(gcd) if gcd and str(gcd).upper() != "NONE" else []
+    if len(ds) > 1:
+        bits.append(f"TCEQ's district layer places the parcel inside {({2: 'two', 3: 'three'}).get(len(ds), len(ds))} "
+                    f"districts, {_names_said(ds)}, each with its own rules")
+    for _d in ds:
+        bits += _district_part(_d, r)
+    if gcd and not ds:
         bits.append("no groundwater district at the parcel's centroid — wells under the rule of capture, no permit")
     if aq and str(aq).upper() != "NONE":
-        bits.append(f"{aq} aquifer")
+        bits.append(f"{_names_said(_parts(aq))} aquifer" + ("s" if len(_parts(aq)) > 1 else ""))
     elif aq:
         bits.append("outside every major aquifer")
     if r.get("parcel.edwards_zone"):
@@ -1330,7 +1355,9 @@ def groundwater_line(r: dict) -> str | None:
     minor = r.get("parcel.minor_aquifer")
     if minor and str(minor).upper() != "NONE":
         mz = r.get("parcel.minor_aquifer_zone")
-        bits.append(f"minor aquifer {minor}" + (f" ({mz})" if mz and str(mz).upper() != "NONE" else ""))
+        mzs = "; ".join(_parts(mz)) if mz and str(mz).upper() != "NONE" else ""
+        bits.append(f"minor aquifer{'s' if len(_parts(minor)) > 1 else ''} {_names_said(_parts(minor))}"
+                    + (f" ({mzs})" if mzs else ""))
     gma = r.get("parcel.gma")
     if gma and str(gma).upper() != "NONE":
         bits.append(f"Groundwater Management Area {gma} plans the desired future conditions here")

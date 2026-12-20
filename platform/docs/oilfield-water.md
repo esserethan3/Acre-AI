@@ -6569,10 +6569,21 @@ record cites by hash is on `main`.
   in 18.8 minutes (01:44 to 02:03 UTC), its ETL suite at 9,608 checks on this machine. Its runner-parity stage
   found no builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests
   run 3812 (id 50568227689), passed every step from 02:03 to 02:09 UTC, in 5.2 minutes, on its first attempt: its
-  checkout took 70 seconds. #344 merged with a merge commit, `1692d09a`, at 02:09 UTC. The push that merged it
-  started the full job on main, run 3813 (id 50568796233), which had not ended when this was written: its figures
-  are owed to the next record. The merge commit went to the working branch with the commit after it, under that
-  commit's `checks.sh`.
+  checkout took 70 seconds. #344 merged with a merge commit, `1692d09a`, at 02:09 UTC. The push that merged it ran
+  the full job, run 3813 (id 50568796233), from 02:09 to 02:25 UTC: every suite and the type check passed, in 15.6
+  minutes, against run 3811's 18.7. The ETL suite took 7.5 minutes against 9.5, the app smoke 21 seconds against 7,
+  the presentation suite 45 against 55, the portal suite 99 against 124, the tenancy suite 37 against 46 and the
+  type check 73 against 85; the checkout took 56 seconds against 52. The job ended 14.4 minutes inside its
+  30-minute limit. The merge commit went to the working branch with the commit after it, under that commit's
+  `checks.sh`.
+- *2026-12-20, #345:* the short film says whose acreage it gives, and a lot count of one as one, `e312bb63`.
+  `checks.sh` passed in full in 18.7 minutes (02:10 to 02:28 UTC), its ETL suite at 9,610 checks on this machine.
+  Its runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing.
+  Its smoke job, tests run 3814 (id 50570601111), passed every step from 02:29 to 02:34 UTC, in 5.0 minutes, on its
+  first attempt: its checkout took 54 seconds. #345 merged with a merge commit, `3f66af7d`, at 02:34 UTC. The push
+  that merged it started the full job on main, run 3815 (id 50571100510), which had not ended when this was
+  written: its figures are owed to the next record. The merge commit went to the working branch with the commit
+  after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -21993,3 +22004,36 @@ October 2026 is not wrong, only silent on whose figure the Kimble County tract's
 
 **What the suite holds.** A block of two checks (this section's title, at the end of `test_etl.py`): the helpers'
 sayings, and the four lines saying the acreage and the lots through them.
+
+## Each of two overlapping districts gets its own part of the groundwater line (2026-12-20)
+
+**What was wrong.** TCEQ's district layer stamps a parcel inside two districts with both names, "Edwards Aquifer
+Authority / Medina County GCD". The groundwater site line looked each of its clauses up by the pair, and each found
+the first district alone: the other district's orders, fees, law, production, permits and replies went unsaid. Of
+nine pairs tried on 2026-12-20, eight with the Edwards Aquifer Authority and one of Bee and McMullen GCDs, the local
+district was the one left out in seven: Medina County GCD, Evergreen UWCD, Guadalupe County GCD, Plum Creek CD,
+Trinity Glen Rose GCD and Uvalde County UWCD beside the Authority, and McMullen GCD beside Bee GCD. Where the local
+district's name sorts first, Comal Trinity GCD's and Barton Springs/Edwards Aquifer CD's, the Authority's were left
+out. The line, the water read and the industrial card said the pair as one name, "Edwards Aquifer Authority / Medina
+County GCD permits wells", and two aquifers TWDB's map places at one point as one, "Edwards / Trinity aquifer"; the
+memo's row and the portal's card put both behind the slash that parts the aquifer from the district, "Edwards /
+Trinity / Clearwater UWCD".
+
+**The change.** `sitelines.py` gives each district its own part, `_district_part`, after a lead that names them:
+"TCEQ's district layer places the parcel inside two districts, Edwards Aquifer Authority and Medina County GCD, each
+with its own rules". A parcel in one district reads as it did. The line says two aquifers, major or minor, as two:
+"Edwards and Trinity aquifers", "minor aquifers Hickory and Marble Falls". The water read names both districts,
+"Edwards Aquifer Authority and Medina County GCD permit wells here", says that it follows the first of them whose
+rules are held here, as it did, and lists which of them permits a well there as a thing to confirm. It says two
+aquifers as two, and names an aquifer's description by the aquifer it describes, "Trinity: ...", where it named it
+by both. The industrial card says both as both, and the memo's row, the portal's tract card and comparison table and
+the presentation's water card show "Edwards and Trinity". A slash inside one district's name, "Barton
+Springs/Edwards Aquifer CD", parts nothing, as before.
+
+**Not changed.** The water read still follows one district's rules, the first held here, for its figures and its
+score: which district permits a well turns on the aquifer the well would draw from, which the record does not
+settle.
+
+**What the suite holds.** A block of five checks (this section's title, at the end of `test_etl.py`): the
+two-district line with each district's part and the aquifers said; a one-district line as before; the water read's
+facts and its thing to confirm; the industrial card; and the memo's, the portal's and the presentation's rows.

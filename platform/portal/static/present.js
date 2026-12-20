@@ -19,6 +19,8 @@
   const OIL_EXAMPLES = ['640 acres or more in Reeves, Loving and Ward counties', '1,280 acres or more in Pecos and Reeves counties', '640 acres or more in Midland, Ector and Upton counties'];
   const asks = () => oil() ? OIL_EXAMPLES : EXAMPLES;
   // a layer read with nothing found (NONE) is a fact; a layer never read (null) is not, and says so
+  // two of a layer's areas at one point are stamped "Edwards / Trinity", and are shown as both (2026-12-20)
+  const bothSaid = v => v == null ? v : String(v).split(' / ').map(x => x.trim()).join(' and ');
   const none = (v, w, unread = 'not read for this tract') => (v == null || String(v).trim() === '') ? unread : v === 'NONE' ? w : v;
   // a distance measured as the crow flies, said so beside the figure (the drive-time pass has not routed these counties)
   const sl = v => v === '—' ? v : v + ' straight-line';
@@ -255,8 +257,8 @@
           <div>Terrain</div><div>${(s.geometry_facts || []).find(f => /^grade on the tract/.test(f)) || (o.slope_pct != null ? `mean slope ${o.slope_pct.toFixed(1)}%` + (o.elev_m != null ? ` · elevation ${fmt(o.elev_m)} m` : '') : 'measured on the outline below')}</div></div></section>
         <section class="card" id="waterCard"><h2 style="margin:0 0 6px">Water: public supply, groundwater and the region</h2><div class="kv">
           <div>Water service area</div><div>${esc(none(o.water_ccn, 'no certificated water provider (PUC CCN)'))}</div>
-          <div>Aquifer</div><div>${esc(none(o.aquifer, 'outside every major aquifer'))}</div>
-          <div>Groundwater district</div><div>${esc(none(o.gcd, 'no groundwater conservation district at the tract'))}</div></div>${tiers(sec.water)}${lines(sec.water && sec.water.lines)}
+          <div>Aquifer</div><div>${esc(none(bothSaid(o.aquifer), 'outside every major aquifer'))}</div>
+          <div>Groundwater district</div><div>${esc(none(bothSaid(o.gcd), 'no groundwater conservation district at the tract'))}</div></div>${tiers(sec.water)}${lines(sec.water && sec.water.lines)}
           <p class="small"><a class="ul" href="#/records/tract/${enc(s.county)}/${enc(s.apn)}/water">Water desk: wells on record, district rules, the regional plan →</a></p></section>
         <section class="card" id="wwCard"><h2 style="margin:0 0 6px">Wastewater, flooding, soils and hazards</h2><div class="kv">
           <div>Sewer service area</div><div>${esc(none(o.sewer_ccn, 'no certificated sewer provider — on-site septic or a permitted plant'))}</div>

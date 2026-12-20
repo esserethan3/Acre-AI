@@ -450,6 +450,9 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
   await page.waitForFunction(() => document.querySelector('[data-psel]'), null, { timeout: 90000 }).catch(() => null);
   const pwt = await page.evaluate(() => [document.querySelectorAll('[data-psel]').length, (document.querySelector('#protWater') || {}).textContent || '']);
   check(psm && pwt[0] === psm.with_both && /below it at/.test(pwt[1]) && /never a finding/.test(pwt[1]), `the Water tab: the ${pwt[0]} wells with both figures listed, with what they are not`);
+  const bwm = (pwt[1].match(/(\d+) of the (\d+) wells with a shoe on file have one/) || []).slice(1).map(Number);
+  check(bwm.length === 2 && bwm[0] > 0 && bwm[0] <= bwm[1] && /Deepest water well within a mile/.test(pwt[1]) && /integrity/.test(pwt[1]),
+    `the Water tab: each shoe beside the deepest water well within a mile (${bwm[0]} of ${bwm[1]}), reported depths side by side, never a finding about integrity`);
   await page.waitForFunction(() => document.querySelector('#aqWater table'), null, { timeout: 90000 }).catch(() => null);
   const aqt = await page.evaluate(() => (document.querySelector('#aqWater') || {}).textContent || '');
   check(/from TWDB BRACS picks/.test(aqt) && /Dockum's base/.test(aqt) && /Cross-validated error/.test(aqt) && /never a finding/.test(aqt) && /the base of usable-quality water/.test(aqt),

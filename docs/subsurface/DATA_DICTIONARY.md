@@ -93,6 +93,8 @@ Local frame: x feet east, y feet north of `frame.lat0, frame.lon0`; z feet above
 | | its own depth and the letters' (`against_its_depth`, `against_the_letter`), two flags, zones |
 | `separation` | `to`, `how`, `interval_top_tvd_ft`, `distance_ft`, `tops_between[]` {unit, depth_ft}, `basis` |
 | `injection[]` | a UIC well's `depth_ft` and `years` from its own letter, its interval's top and the distance |
+| `water_wells` | the deepest water well within a mile of the surface location (drillers' report or TWDB), and |
+| | `shoe_below_it_ft`: the shoe less its reported depth, negative where the water well reaches below the shoe |
 
 ## A cross-section (`GET /xsection`, `xsection.py`)
 

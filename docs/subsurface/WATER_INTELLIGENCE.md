@@ -188,8 +188,17 @@ district's to say, and what a district's rules say about oilfield water is the w
 workspace's water read. A place outside every district on the layer is still under the Commission's and TCEQ's
 rules.
 
+## Each surface shoe beside the deepest water well (`protection.py`)
+
+For each well with a surface shoe on file, the deepest water well within a mile of its surface location, from the
+drillers' reports in the scene and TWDB's Groundwater Database round it, with how far the shoe lies below that
+well's reported depth (negative where the water well's depth reaches below the shoe). Round Section 70: 52 of the 65
+wells with a shoe have one; the shoe lies a median 1,299 ft below it (from 155 to 1,886 ft), and at none does a
+water well's reported depth reach below the shoe. Reported depths side by side: neither is a finding about a well's
+casing, cement or integrity, and a water well nearby is not proof of water there to protect; the protection depth
+the letters set is the measure Rule 13 reads.
+
 ## Not yet built
 
-Surface casing against the deepest water well (the casing strings are in each well's record); supply property search
-near planned activity (the integration's water search answers in plan); infrastructure and district rules in the
-alerts' priority.
+Supply property search near planned activity (the integration's water search answers in plan); infrastructure and
+district rules in the alerts' priority.

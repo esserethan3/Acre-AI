@@ -1833,6 +1833,35 @@ except Exception as exc:  # noqa: BLE001
     check(False, f"groundwater protection ({type(exc).__name__}: {exc})")
 
 
+def _beside() -> None:
+    """Each surface shoe beside the deepest water well within a mile: by hand, then round Section 70."""
+    from subsurface import api as API, protection as PROT, scene as SCN
+
+    ww = [{"source": "drillers' report", "id": "a", "x": 1000.0, "y": 0.0, "depth_ft": 300.0},
+          {"source": "drillers' report", "id": "b", "x": 0.0, "y": 2000.0, "depth_ft": 450.0},
+          {"source": "TWDB GWDB", "id": "TWDB c", "x": 6000.0, "y": 0.0, "depth_ft": 900.0}]
+    b, none, deep = PROT.beside(1200, 0, 0, ww), PROT.beside(1200, 0, 0, []), PROT.beside(400, 0, 0, ww)
+    check(b["count"] == 2 and b["deepest"]["id"] == "b" and b["deepest"]["distance_ft"] == 2000
+          and b["shoe_below_it_ft"] == 750 and none == {"within_ft": 5280.0, "count": 0}
+          and deep["shoe_below_it_ft"] == -50,
+          "a shoe beside water wells by hand: the deepest within a mile (a deeper one beyond it left out), the shoe "
+          "750 ft below it; none within a mile said as none; a water well reaching below the shoe as a negative")
+    sc = API.scene_for("tx:48317:a346:bB:s70", SCN.DEFAULT_RADIUS_MI)
+    s = PROT.for_scene(sc)["beside_water_wells"]
+    g = s["shoe_below_it_ft"] or {}
+    check(s["with_a_shoe"] >= 60 and s["with_a_water_well"] >= 40 and g.get("least", 0) > 0
+          and s["water_well_reaches_below_the_shoe"] == 0 and "integrity" in s["is_not"],
+          f"round Section 70: {s['with_a_water_well']} of the {s['with_a_shoe']} shoes have a water well within a "
+          f"mile, the shoe a median {g.get('median')} ft below the deepest (from {g.get('least')}), none reaching "
+          "below a shoe; reported depths side by side, never a finding about a well")
+
+
+try:
+    _beside()
+except Exception as exc:  # noqa: BLE001
+    check(False, f"shoes beside water wells ({type(exc).__name__}: {exc})")
+
+
 def _operator_changes() -> None:
     """A lease's operator numbers by month as events of its wells: worked out by hand, then round Section 70."""
     from subsurface import api as API, scene as SCN, well_report as WR

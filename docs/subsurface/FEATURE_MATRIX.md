@@ -66,6 +66,7 @@ it in a running portal with real records.
 | Water | injection and disposal wells (UIC) in 3D: each permitted interval, its unit inferred | Verified end to end |
 | Water | the UIC wells in the Water tab: permit, interval, rate, H-10 reports | Verified end to end |
 | Water | each well's protection depth and surface shoe, read against Rule 13's 200 ft | Verified end to end |
+| Water | each surface shoe beside the deepest water well within a mile, reported depths | Verified end to end |
 | Water | aquifer tops in 3D from TWDB BRACS picks, interpolated with their error | Verified end to end |
 | Water | water levels over the years and quality samples at TWDB GWDB wells round the property | Verified end to end |
 | Water | groundwater district boundaries round the property (TCEQ's layer), in 3D | Verified end to end |

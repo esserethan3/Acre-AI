@@ -101,7 +101,9 @@ Each route, its parameters, then what it answers:
   its plugs lie against its own usable-water depth and the letters'), `separation` (from the protection depth down to
   the completed interval, with the interpolated tops between); `summary`, `rule`, `sources`, `injection[]` (each UIC
   well's own letter against its permitted interval) and `is_not`. Numbers only. The well report carries the same
-  figures in its own section.
+  figures in its own section. Each well with a shoe also carries `water_wells` (the deepest water well within a
+  mile of its surface location: `source`, `id`, `depth_ft`, `distance_ft`, and `shoe_below_it_ft`), summed in
+  `beside_water_wells` with its own `is_not`.
 - `GET /tracts?pid=`: the tracts round the property by section, block and abstract, with their outlines in the
   scene's frame; `is_not` says the drawing is not a survey on the ground. A survey's name is never read.
 - `POST /screens` with a `name` and the same body, `GET /screens`, `POST /screens/{id}/seen|remove`: saved screens,

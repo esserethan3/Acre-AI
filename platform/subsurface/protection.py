@@ -24,11 +24,12 @@ lease or field name is read.
 from __future__ import annotations
 
 import functools
+import math
 import os
 import statistics
 import sys
 
-from . import formations as F, store
+from . import formations as F, groundwater as GW, store
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ETL = os.path.join(os.path.dirname(HERE), "etl")
@@ -53,6 +54,41 @@ PLUG_SAID = {0: "the W-3 gives no depth to read its plugs against", 1: "a plug i
              4: "every plug reported lies below it",
              5: "a plug whose depth is not given, or is given out of order, could lie across it",
              6: "it lies below the bore's own total depth on the same W-3"}
+
+NEAR_FT = 5280.0   # the water wells within a mile of a well's surface location
+BESIDE_IS_NOT = ("reported depths side by side: a water well's depth is what its driller or TWDB's database reports, a "
+                 "shoe what its operator reported; neither is a finding about a well's casing, cement or integrity, "
+                 "and a water well nearby is not proof of water there to protect")
+
+
+def water_wells_from(sc: dict, gw: dict | None) -> list[dict]:
+    """The water wells with a reported depth: the drillers' reports in the scene and TWDB's database wells round it."""
+    out = []
+    for w in (sc.get("water") or {}).get("wells") or []:
+        d = w.get("depth_ft")
+        if isinstance(d, (int, float)) and d > 0:
+            out.append({"source": "drillers' report", "id": w.get("id"), "x": w["x"], "y": w["y"],
+                        "depth_ft": float(d)})
+    for r in (gw or {}).get("wells") or []:
+        d = r.get("depth_ft")
+        if isinstance(d, (int, float)) and d > 0:
+            out.append({"source": "TWDB GWDB", "id": f"TWDB {r['well']}", "x": r["x"], "y": r["y"],
+                        "depth_ft": float(d)})
+    return out
+
+
+def beside(shoe_ft: float, sx: float, sy: float, ww: list[dict], near_ft: float = NEAR_FT) -> dict:
+    """The deepest water well within near_ft of a surface location, and how far the shoe lies below its reported depth
+    (negative where the water well's depth reaches below the shoe)."""
+    near = [(math.hypot(w["x"] - sx, w["y"] - sy), w) for w in ww]
+    near = [(d, w) for d, w in near if d <= near_ft]
+    if not near:
+        return {"within_ft": near_ft, "count": 0}
+    d, w = max(near, key=lambda t: (t[1]["depth_ft"], -t[0]))
+    return {"within_ft": near_ft, "count": len(near),
+            "deepest": {"source": w["source"], "id": w["id"], "depth_ft": round(w["depth_ft"]),
+                        "distance_ft": round(d)},
+            "shoe_below_it_ft": round(shoe_ft - w["depth_ft"])}
 
 
 def _etl():
@@ -224,6 +260,11 @@ def for_scene(sc: dict) -> dict:
     ints = [int(a) for a in a8 if a.isdigit()]
     letters, shoes = _letters(ints), _shoe_index()
     h15, w3, lw3 = PD.h15_records(a8), PD.plug_records(a8), PD.letter_records(a8)
+    try:
+        gw = GW.for_scene(sc, 5.0)
+    except (OSError, ValueError, KeyError):
+        gw = None
+    ww = water_wells_from(sc, gw)
     out: dict[str, dict] = {}
     for w, a in zip(wells, a8):
         if not a.isdigit():
@@ -238,16 +279,31 @@ def for_scene(sc: dict) -> dict:
             rec["separation"] = separation(w, let[0], surfaces)
         if sh:
             rec["shoe"] = {"depth_ft": sh[0], "completion_year": sh[1]}
+            sf = w.get("surface") or {}
+            if sf.get("x") is not None and sf.get("y") is not None:
+                rec["water_wells"] = beside(sh[0], float(sf["x"]), float(sf["y"]), ww)
         if let and sh:
             rec["against"] = against(let[0], sh[0])
             rec["dates_note"] = _dates_note(let[1], sh[1])
         out[a] = rec
-    return {"wells": out, "summary": summary(out), "rule": (CS.meta() or {}).get("rule"),
+    return {"wells": out, "summary": summary(out), "beside_water_wells": beside_summary(out),
+            "rule": (CS.meta() or {}).get("rule"),
             "sources": {"letters": {k: (PD.meta() or {}).get(k) for k in ("source", "retrieved", "version")},
                         "shoes": {k: (CS.meta() or {}).get(k) for k in ("source", "retrieved", "version",
                                                                         "selection", "completed_since")},
                         "strings": "the wells store's casing rows (data/oil/wells.meta.json rules.casing)"},
             "is_not": IS_NOT}
+
+
+def beside_summary(rows: dict) -> dict:
+    """The shoes beside the deepest water well within a mile: how many have one, the shoe's distance below it."""
+    vals = [r["water_wells"] for r in rows.values() if (r.get("water_wells") or {}).get("deepest")]
+    gaps = [v["shoe_below_it_ft"] for v in vals]
+    return {"within_ft": NEAR_FT, "with_a_shoe": sum(1 for r in rows.values() if r["shoe"]),
+            "with_a_water_well": len(vals),
+            "shoe_below_it_ft": {"median": statistics.median(gaps), "least": min(gaps), "most": max(gaps)}
+            if gaps else None,
+            "water_well_reaches_below_the_shoe": sum(1 for g in gaps if g < 0), "is_not": BESIDE_IS_NOT}
 
 
 def summary(rows: dict) -> dict:

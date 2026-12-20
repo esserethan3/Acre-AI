@@ -256,6 +256,12 @@
   districts; a new image of the Water tab's groundwater section; the counts brought to this commit, and section 11's
   test counts, which had been left at an earlier run, corrected.
 
+- Each surface shoe beside the deepest water well (brief section 19; `protection.py`): the deepest water well within
+  a mile of each well's surface location, from the drillers' reports and TWDB's database, and how far the shoe lies
+  below its reported depth. Round Section 70: 52 of the 65 wells with a shoe have one, the shoe a median 1,299 ft
+  below it, none reaching below a shoe. In the Water tab's protection section; reported depths side by side, never a
+  finding about a well's casing, cement or integrity. Suite 386 of 386; browser check 109 of 109.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

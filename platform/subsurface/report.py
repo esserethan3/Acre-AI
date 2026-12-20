@@ -303,8 +303,8 @@ def pipeline_lines(sc: dict) -> list[str]:
 
     by = "; ".join(f"{word(c)} {n(v['lines'], 'line', 'lines')} ({v['miles']:.1f} mi, {v['in_service']:,} in service)"
                    for c, v in s["by_commodity"].items())
-    out = [f"On the Commission's pipeline layer, read {d['read']}, {n(s['lines'], 'line runs', 'lines run')} within "
-           f"{d['within_mi']:g} mi of the property, {s['miles']:.1f} mi of line: {by}."]
+    out = [f"On the Commission's pipeline layer, read {d['read']}, {n(s['lines'], 'line runs', 'lines run')} in the "
+           f"square {d['within_mi']:g} mi each way from the property's centre, {s['miles']:.1f} mi of line: {by}."]
     near = []
     for c, r in s["nearest_in_service"].items():
         where = "crosses it" if r["to_property_ft"] == 0 else f"{r['to_property_ft']:,} ft {r['nearest_bearing']}"

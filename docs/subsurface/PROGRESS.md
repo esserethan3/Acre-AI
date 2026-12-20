@@ -280,12 +280,12 @@
 - Pipelines round the property (brief sections 18, 20 and 21; `pipelines.py`): the Commission's map-service layer 13
   read for the 6-mile box round Section 70 under robots.txt (340 lines; no operator, contact or system name asked
   for; a commodity, system type or status kept only where every word is a known one). Drawn on the ground by
-  commodity, abandoned lines dashed, each with a tip. The Water tab: within 2.9 mi, 303 lines and 170 mi of line, 265
-  in service; the nearest in service of each commodity (gas and crude lines cross the property; a highly volatile
-  liquid line lies 2.2 mi SE); the 10 lines that cross the property's drawing; the 10 operator numbers, each the
-  operator index holds opening its profile. The screener's distance from a pipeline in service, of any commodity or
-  one, a well too near the read's edge left out and said; the report's pipelines section; the nearest lines beside
-  each alert, unscored. Suite 397 of 397; browser check 113 of 113.
+  commodity, abandoned lines dashed, each with a tip. The Water tab: in the square 2.9 mi each way from the centre,
+  303 lines and 170 mi of line, 265 in service; the nearest in service of each commodity (gas and crude lines cross
+  the property; a highly volatile liquid line lies 2.2 mi SE); the 10 lines that cross the property's drawing; the
+  10 operator numbers, each the operator index holds opening its profile. The screener's distance from a pipeline in
+  service, of any commodity or one, a well too near the read's edge left out and said; the report's pipelines
+  section; the nearest lines beside each alert, unscored. Suite 397 of 397; browser check 113 of 113.
 
 ## Next
 

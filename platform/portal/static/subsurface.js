@@ -542,7 +542,7 @@ function pipeTip(p) {
 }
 function pipeFlash() {
   const g = state.pipe || {}, s = g.summary || {}, n = (s.crossing || []).length;
-  if (state.layers.pipes) flash(g.held ? `${fmt(s.lines)} line${s.lines === 1 ? '' : 's'} on the Commission's pipeline layer within ${fmt(g.within_mi, 1)} mi, ${fmt(s.miles, 1)} mi of line (${fmt(s.in_service)} in service; abandoned lines dashed); ${n} cross${n === 1 ? 'es' : ''} the property. Approximate courses, not a locate; water lines are not on the layer.` : (g.why || 'No pipeline read is held here.'));
+  if (state.layers.pipes) flash(g.held ? `${fmt(s.lines)} line${s.lines === 1 ? '' : 's'} on the Commission's pipeline layer in the square ${fmt(g.within_mi, 1)} mi each way from the centre, ${fmt(s.miles, 1)} mi of line (${fmt(s.in_service)} in service): gas yellow, crude brown, highly volatile liquid red, abandoned dashed; ${n} cross${n === 1 ? 'es' : ''} the property. Approximate courses, not a locate; water lines are not on the layer.` : (g.why || 'No pipeline read is held here.'));
 }
 function pipeWaterHtml() {
   const g = state.pipe || {}, s = g.summary || {};
@@ -553,7 +553,7 @@ function pipeWaterHtml() {
   const p5 = n => !n ? '—' : idx[n] ? `<a href="#" data-pop="${esc(n)}"><code>${esc(n)}</code></a>` : `<code>${esc(n)}</code>`;
   const yn = v => v === null || v === undefined ? '—' : v ? 'yes' : 'no';
   const dia = v => v === null || v === undefined ? null : fmt(v, 2);
-  return H + `<p>Within ${fmt(g.within_mi, 1)} mi of the property: <b>${fmt(s.lines)}</b> line${s.lines === 1 ? '' : 's'}, ${fmt(s.miles, 1)} mi of line, ${fmt(s.in_service)} in service; <b>${cr.length}</b> cross${cr.length === 1 ? 'es' : ''} the property. Distances are from ${esc(s.measured_from)}. Turn on the layer to draw them on the ground, coloured by commodity, an abandoned line dashed.</p>` +
+  return H + `<p>In the square ${fmt(g.within_mi, 1)} mi each way from the property's centre: <b>${fmt(s.lines)}</b> line${s.lines === 1 ? '' : 's'}, ${fmt(s.miles, 1)} mi of line, ${fmt(s.in_service)} in service; <b>${cr.length}</b> cross${cr.length === 1 ? 'es' : ''} the property. Distances are from ${esc(s.measured_from)}. Turn on the layer to draw them on the ground: natural gas yellow, crude oil brown, highly volatile liquid red, any other grey; an abandoned line dashed.</p>` +
     table(Object.entries(s.by_commodity || {}), [['Commodity', r => esc(pipeWord(r[0]))], ['Lines', r => r[1].lines], ['Miles', r => fmt(r[1].miles, 1)], ['In service', r => r[1].in_service], ['Abandoned', r => r[1].abandoned], ['Other or not stated', r => r[1].other + r[1].not_stated]]) +
     '<h3 id="pipeNear">The nearest line in service of each commodity</h3>' +
     (near.length ? table(near, [['Commodity', r => esc(pipeWord(r[0]))], ['From the property', r => r[1].to_property_ft === 0 ? 'crosses it' : `${fmt(r[1].to_property_ft)} ft (${fmt(r[1].to_property_ft / 5280, 2)} mi) ${esc(r[1].nearest_bearing)}`], ['Diameter, in', r => dia(r[1].diameter_in)], ['System', r => esc(r[1].system_type || '—')], ['Interstate', r => yn(r[1].interstate)], ['T-4 permit', r => esc(r[1].t4 || '—')], ['Operator (P-5)', r => p5(r[1].p5)]]) : '<p class="muted">No line in service on the layer within the distance.</p>') +

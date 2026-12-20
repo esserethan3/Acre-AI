@@ -268,6 +268,11 @@
   sentence each, each said as what it is; in the Markdown, the page and the PDF. Suite 387 of 387; browser check 109
   of 109.
 
+- The supply's groundwater district in each water alert (`alerts.evaluate`, `districts.at_point`): the district on
+  TCEQ's layer that holds the saved supply location, said in the alert's notes beside the priority and never scored,
+  or that it lies outside every district, where the Commission's and TCEQ's rules still apply. Suite 388 of 388;
+  browser check 109 of 109.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

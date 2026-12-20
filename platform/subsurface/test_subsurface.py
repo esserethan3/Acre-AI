@@ -1132,6 +1132,8 @@ def _alerts() -> None:
           "without a stated supply, demand against supply is not scored")
     check(set(ev["priority"]["not_scored"]) == {"existing_infrastructure", "regulatory"},
           "what the records cannot score is listed, never given a value")
+    check(any("supply location lies in Permian Basin UWCD" in n and "not scored" in n for n in ev["notes"]),
+          "the supply's groundwater district on TCEQ's layer said beside the alert, never scored")
     con = sqlite3.connect(":memory:", check_same_thread=False)
     con.row_factory = sqlite3.Row
 

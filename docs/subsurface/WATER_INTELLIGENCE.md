@@ -110,7 +110,8 @@ records were taken, unless stated). Read from the wells store each time the aler
   their lateral against 80,000 ft, nearness, median demand against a year of the stated supply, how many completions
   the intensity rests on, the share issued in the records' last 180 days, the share with a lateral worked out), every
   weight stated. Existing infrastructure and regulatory considerations are listed as not scored, never given a
-  value. It is a priority for where to look first, not a valuation, a likelihood or a forecast.
+  value. It is a priority for where to look first, not a valuation, a likelihood or a forecast. The supply's
+  groundwater district on TCEQ's layer is said in the alert's notes (`districts.at_point`), its rules not scored.
 
 The held permit record carries no operator number, so an operator filter is said not to apply. A person marks the
 permits seen (only later ones are new), adds notes (research tasks, calls made) and keeps a follow-up status
@@ -200,5 +201,5 @@ the letters set is the measure Rule 13 reads.
 
 ## Not yet built
 
-Supply property search near planned activity (the integration's water search answers in plan); infrastructure and
-district rules in the alerts' priority.
+Supply property search near planned activity (the integration's water search answers in plan); infrastructure in
+the alerts' priority, and a district's rules as a scored factor (the district is named beside each alert).

@@ -231,6 +231,16 @@ def evaluate(a: dict, today_records: dict | None = None) -> dict:
     else:
         due = demand["median"] >= (a.get("min_demand_bbl") or 0)
     notes = []
+    try:
+        from . import districts as GCD
+
+        held = GCD.at_point(a["lat"], a["lon"])
+        notes.append(f"On TCEQ's district layer the supply location lies in {' and '.join(held)}; the district's "
+                     "rules are read in the property's water read, not scored here." if held else
+                     "On TCEQ's district layer the supply location lies outside every groundwater district; the "
+                     "Commission's and TCEQ's rules still apply, and none is scored here.")
+    except (OSError, ValueError, ImportError):
+        pass
     if a.get("operators"):
         notes.append("The held permit record carries no operator number: the operator filter cannot be applied to "
                      "permits, so it is not.")

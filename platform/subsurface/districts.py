@@ -137,6 +137,14 @@ def districts_in(features: list, frame: geodesy.Frame, within_mi: float, prop_ri
     return out
 
 
+def at_point(lat: float, lon: float) -> list[str]:
+    """The districts whose polygons hold a point on TCEQ's layer, by name; [] outside them all or without the layer."""
+    from shapely.geometry import Point
+
+    p = Point(lon, lat)
+    return [props["name"] for props, g in _load() if g.contains(p)]
+
+
 def for_scene(sc: dict, within_mi: float = RADIUS_MI) -> dict:
     """The districts round a scene, the one or ones the property lies in first, with the layer's vintage."""
     fr = sc["frame"]

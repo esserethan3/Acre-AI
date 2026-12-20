@@ -39,6 +39,9 @@ const groups = {};
 for (const k of ['boundary', 'curtain', 'wellsA', 'wellsB', 'wellsC', 'wellsD', 'perfs', 'water', 'picks', 'contours', 'grid', 'forms', 'marks', 'measure', 'county']) {
   groups[k] = new THREE.Group(); scene3.add(groups[k]);
 }
+// The Layers panel's order is the draw order: the first is drawn last, over the others where they are see-through
+// (formation surfaces, walls, contours); solid paths still hide what lies behind them by depth.
+const ORDER0 = ['boundary', 'curtain', 'wellsB', 'wellsA', 'wellsC', 'wellsD', 'perfs', 'water', 'picks', 'contours', 'forms', 'grid'];
 const clipSlice = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e9);
 const clipA = new THREE.Plane(new THREE.Vector3(1, 0, 0), 1e9), clipB = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 1e9);
 renderer.clippingPlanes = [];
@@ -361,6 +364,31 @@ function buildWater() {
   }
 }
 
+function applyOrder() {
+  const o = state.order || ORDER0, n = o.length;
+  o.forEach((k, i) => { if (groups[k]) groups[k].renderOrder = n - i; });
+  const box = $('#layerList'); if (!box) return;
+  o.forEach(k => { const el = box.querySelector(`[data-ord="${k}"]`); if (el) box.appendChild(el); });
+}
+function moveLayer(k, d) {
+  const o = [...(state.order || ORDER0)], i = o.indexOf(k), j = i + d;
+  if (i < 0 || j < 0 || j >= o.length) return;
+  [o[i], o[j]] = [o[j], o[i]];
+  state.order = o; applyOrder(); writeHash();
+}
+function layerOrderControls() {
+  const box = $('#layerList'); if (!box) return;
+  $$('[data-ord]', box).forEach(el => {
+    const k = el.dataset.ord, span = document.createElement('span');
+    span.className = 'ord';
+    span.innerHTML = `<button type="button" data-up="${k}" title="Draw over the layer above" aria-label="Move up">▲</button><button type="button" data-down="${k}" title="Draw under the layer below" aria-label="Move down">▼</button>`;
+    span.querySelector('[data-up]').onclick = e => { e.preventDefault(); moveLayer(k, -1); };
+    span.querySelector('[data-down]').onclick = e => { e.preventDefault(); moveLayer(k, 1); };
+    el.appendChild(span);
+  });
+  $('#layerReset').onclick = () => { state.order = null; applyOrder(); writeHash(); };
+  applyOrder();
+}
 function applyLayers() {
   for (const [k, on] of Object.entries(state.layers)) if (groups[k]) groups[k].visible = on;
   groups.marks.visible = true;
@@ -759,7 +787,8 @@ function playStep(now) {
 function writeHash() {
   const s = { c: camera.position.toArray().map(v => Math.round(v)), t: controls.target.toArray().map(v => Math.round(v)), ve: state.ve,
     cb: state.colorBy, sel: state.selected !== null ? state.sc.wells[state.selected].api8 : null, o: camera === ortho ? 1 : 0,
-    L: Object.entries(state.layers).filter(([, v]) => v).map(([k]) => k), tl: +$('#tl').value };
+    L: Object.entries(state.layers).filter(([, v]) => v).map(([k]) => k), tl: +$('#tl').value,
+    lo: state.order && state.order.join() !== ORDER0.join() ? state.order : undefined };
   history.replaceState(null, '', '#v=' + encodeURIComponent(btoa(JSON.stringify(s))));
 }
 function readHash() {
@@ -1562,6 +1591,7 @@ function restore(s) {
   if (s.ve) { state.ve = s.ve; $('#ve').value = s.ve; $('#veOut').textContent = s.ve + '×'; }
   if (s.cb) { state.colorBy = s.cb; $('#colorBy').value = s.cb; }
   if (s.L) for (const k of Object.keys(state.layers)) { state.layers[k] = s.L.includes(k); const cb = $(`[data-layer="${k}"]`); if (cb) cb.checked = state.layers[k]; }
+  if (Array.isArray(s.lo)) { const o = s.lo.filter(k => ORDER0.includes(k)); ORDER0.forEach(k => { if (!o.includes(k)) o.push(k); }); state.order = o; applyOrder(); }
   if (s.o) { useCamera('ortho'); $('input[name=proj][value=ortho]').checked = true; }
   rebuild();
   if (s.sel) { const i = state.sc.wells.findIndex(w => w.api8 === s.sel); if (i >= 0) select(i); }
@@ -1572,6 +1602,7 @@ function restore(s) {
 // ------------------------------------------------------------------------------------------------ boot ---
 function wire() {
   $$('[data-layer]').forEach(cb => cb.onchange = () => { state.layers[cb.dataset.layer] = cb.checked; if (cb.dataset.layer === 'perfs') buildWells(); applyLayers(); writeHash(); });
+  layerOrderControls();
   $('#ve').oninput = e => { state.ve = +e.target.value; $('#veOut').textContent = state.ve + '×'; clearTimeout(state.veT); state.veT = setTimeout(() => { const t = unW(controls.target); rebuild(); const nt = W(t.x, t.y, t.z); camera.position.add(nt.clone().sub(controls.target)); controls.target.copy(nt); }, 120); };
   $('#ug').oninput = e => { state.ug = +e.target.value / 100; $('#ugOut').textContent = e.target.value + '%'; buildWells(); };
   $('#sf').oninput = e => { state.sf = +e.target.value / 100; $('#sfOut').textContent = e.target.value + '%'; buildGrid(); buildBoundary(); applyLayers(); };
@@ -1665,7 +1696,7 @@ async function boot() {
   const saved = readHash();
   if (saved) restore(saved); else setView('iso', false);
   window.__subsurface = { ready: true, wells: sc.wells.length, select, state, setView, setTime, groups, toggleCounty,
-    visible: () => state.sc.wells.filter(visibleByFilter).length, isolateOperator };
+    visible: () => state.sc.wells.filter(visibleByFilter).length, isolateOperator, moveLayer };
 }
 
 function frame(now) {

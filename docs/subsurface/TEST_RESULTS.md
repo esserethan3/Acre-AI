@@ -82,24 +82,25 @@ a scratch folder and not as a dependency: no error, warning, info or hint.
 
 ## The browser (`platform/subsurface/browser_check.js`)
 
-62 of 62 checks passed with the operators (a number's profile from the production tab; two compared; followed,
-marked seen and no longer followed; its 35 bores alone in 3D and every well back). Before them, 56 of 56 checks
-passed with the county scale (22,164 stick segments, 13.0 frames a second zoomed out on software rendering; back to
-the property). Before it, 54 of 54 with the water alerts (a supply saved, the permits near it with their demand
-range and timing said unverified; the priority with its weights and what is not scored). Before them, 52 of 52 with
-the Activity tab (drafts generated, nothing published or sent; an article's facts, each with how it was worked out,
-holding against the records; an administrator's approval). Before it, 49 of 49 with the formation maps (a structure
-map said not to be a geological model; a thickness map with its crossings counted and its error an indication; 653
-contour segments drawn on the surfaces in 3D). Before them, 46 of 46 with the Economics tab (a new well on the type
-curve with a stated cost: three cases, each input said as stated, an example or statute, said never to be a
-valuation; a water scenario with its lift said as the records'). Before it, 43 of 43 with the property card's
-research block and its link to the property workspace; before it, 42 of 42 with the survey queue (an analyst's
-upload waits; the Surveys tab shows the form and the queue; an administrator rejects it there, leaving the scene as
-it was). Before it, 39 of 39 with production (2026-12-20, about 07:00 UTC): the 32 below and seven more: a fitted
-well of its own lease and a shared-lease allocation in the scene; the first drawn with four curves said to be
-modelled; the second with the lease's months and its share drawn as a model; per-foot colour said to be a well's
-own; modelled recovery said not to be reserves; the production tab's groups, operators and type curve; operators
-shown as numbers only.
+65 of 65 checks passed with the layer order (the formation surfaces moved to the top are drawn over the rest; the
+order kept in the address and restored; back to the default). Before it, 62 of 62 checks passed with the operators
+(a number's profile from the production tab; two compared; followed, marked seen and no longer followed; its 35
+bores alone in 3D and every well back). Before them, 56 of 56 checks passed with the county scale (22,164 stick
+segments, 13.0 frames a second zoomed out on software rendering; back to the property). Before it, 54 of 54 with the
+water alerts (a supply saved, the permits near it with their demand range and timing said unverified; the priority
+with its weights and what is not scored). Before them, 52 of 52 with the Activity tab (drafts generated, nothing
+published or sent; an article's facts, each with how it was worked out, holding against the records; an
+administrator's approval). Before it, 49 of 49 with the formation maps (a structure map said not to be a geological
+model; a thickness map with its crossings counted and its error an indication; 653 contour segments drawn on the
+surfaces in 3D). Before them, 46 of 46 with the Economics tab (a new well on the type curve with a stated cost:
+three cases, each input said as stated, an example or statute, said never to be a valuation; a water scenario with
+its lift said as the records'). Before it, 43 of 43 with the property card's research block and its link to the
+property workspace; before it, 42 of 42 with the survey queue (an analyst's upload waits; the Surveys tab shows the
+form and the queue; an administrator rejects it there, leaving the scene as it was). Before it, 39 of 39 with
+production (2026-12-20, about 07:00 UTC): the 32 below and seven more: a fitted well of its own lease and a
+shared-lease allocation in the scene; the first drawn with four curves said to be modelled; the second with the
+lease's months and its share drawn as a model; per-foot colour said to be a well's own; modelled recovery said not
+to be reserves; the production tab's groups, operators and type curve; operators shown as numbers only.
 
 At the first commit, 32 of 32 checks passed against a portal on a throwaway database with `ACRE_SUBSURFACE=on`,
 headless Chromium with

@@ -14,7 +14,7 @@ it in a running portal with real records.
 | Viewer | PNG image, share link, saved views (in the browser) | Verified end to end |
 | Viewer | selection, hover, isolation by dimming, layer toggles and formation opacity | Verified end to end |
 | Viewer | depth slice, cross-section along N-S, E-W or a selected lateral with corridor width | Verified end to end |
-| Viewer | layer reordering | Not started |
+| Viewer | layer reordering: the panel's order is the draw order, kept in the address | Verified end to end |
 | Geometry | minimum curvature engine, validation, derived points | Tested (exact and independent references) |
 | Geometry | class A paths from a survey a person uploads, after review, per workspace | Verified end to end |
 | Geometry | class A paths for every well | Blocked by external infrastructure (surveys not retrievable) |

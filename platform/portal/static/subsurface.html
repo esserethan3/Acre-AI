@@ -38,17 +38,21 @@
     </section>
     <section>
       <h3>Layers</h3>
-      <label><input type="checkbox" data-layer="boundary" checked> Property polygon</label>
-      <label><input type="checkbox" data-layer="curtain"> Polygon walls to depth</label>
-      <label><input type="checkbox" data-layer="wellsB" checked> <i class="sw sw-B"></i> Approximate paths (B)</label>
-      <label><input type="checkbox" data-layer="wellsA" checked> <i class="sw sw-A"></i> Surveyed paths (A)</label>
-      <label><input type="checkbox" data-layer="wellsC" checked> <i class="sw sw-C"></i> Locations only (C)</label>
-      <label><input type="checkbox" data-layer="wellsD" checked> <i class="sw sw-D"></i> Permitted, not drilled (D)</label>
-      <label><input type="checkbox" data-layer="perfs" checked> Perforated intervals</label>
-      <label><input type="checkbox" data-layer="water" checked> Water wells (driller's reports)</label>
-      <label><input type="checkbox" data-layer="picks"> Formation picks</label>
-      <label><input type="checkbox" data-layer="contours"> Structure contours (interpolated)</label>
-      <label><input type="checkbox" data-layer="grid" checked> Ground grid</label>
+      <div id="layerList">
+      <label data-ord="boundary"><input type="checkbox" data-layer="boundary" checked> Property polygon</label>
+      <label data-ord="curtain"><input type="checkbox" data-layer="curtain"> Polygon walls to depth</label>
+      <label data-ord="wellsB"><input type="checkbox" data-layer="wellsB" checked> <i class="sw sw-B"></i> Approximate paths (B)</label>
+      <label data-ord="wellsA"><input type="checkbox" data-layer="wellsA" checked> <i class="sw sw-A"></i> Surveyed paths (A)</label>
+      <label data-ord="wellsC"><input type="checkbox" data-layer="wellsC" checked> <i class="sw sw-C"></i> Locations only (C)</label>
+      <label data-ord="wellsD"><input type="checkbox" data-layer="wellsD" checked> <i class="sw sw-D"></i> Permitted, not drilled (D)</label>
+      <label data-ord="perfs"><input type="checkbox" data-layer="perfs" checked> Perforated intervals</label>
+      <label data-ord="water"><input type="checkbox" data-layer="water" checked> Water wells (driller's reports)</label>
+      <label data-ord="picks"><input type="checkbox" data-layer="picks"> Formation picks</label>
+      <label data-ord="contours"><input type="checkbox" data-layer="contours"> Structure contours (interpolated)</label>
+      <label data-ord="forms"><span class="muted">Formation surfaces (each unit below)</span></label>
+      <label data-ord="grid"><input type="checkbox" data-layer="grid" checked> Ground grid</label>
+      </div>
+      <p class="small muted"><span>The first is drawn over the rest where they are see-through.</span> <button type="button" id="layerReset" class="linkish">Default order</button></p>
       <div id="formationLayers" class="formation-layers"></div>
     </section>
     <section>

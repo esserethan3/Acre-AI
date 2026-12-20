@@ -54,6 +54,10 @@ a { color: var(--accent); }
 .sw-A { background: var(--A); } .sw-B { background: repeating-linear-gradient(90deg, var(--B) 0 4px, transparent 4px 7px); }
 .sw-C { background: var(--C); height: 7px; width: 7px; border-radius: 50%; } .sw-D { background: repeating-linear-gradient(90deg, var(--D) 0 2px, transparent 2px 5px); }
 .formation-layers label { font-size: 12px; flex-wrap: nowrap !important; }
+#layerList .ord { margin-left: auto; display: inline-flex; gap: 2px; }
+#layerList .ord button { font-size: 9px; line-height: 1.3; padding: 0 4px; background: var(--panel2); color: var(--muted); border: 1px solid var(--line); border-radius: 3px; cursor: pointer; }
+#layerList .ord button:hover { color: inherit; }
+button.linkish { background: none; border: 0; padding: 0; color: var(--accent, inherit); text-decoration: underline; cursor: pointer; font: inherit; }
 .formation-layers .chip { width: 10px; height: 10px; border-radius: 2px; display: inline-block; flex: none; }
 .panel .formation-layers label input[type=range] { width: 64px; flex: none; margin-left: auto; }
 

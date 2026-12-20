@@ -271,6 +271,16 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
   if (dec) { await dec.click(); await page.waitForFunction(() => /approved/.test(document.querySelector('#arList').textContent), null, { timeout: 60000 }); }
   check(/approved/.test(await page.textContent('#arList')), 'activity: an administrator approves a draft; it stays in the workspace');
   await page.click('.tabs button[data-view=viewer]');
+  // layer order: the first in the panel is drawn over the rest where they are see-through; kept in the address
+  for (let i = 0; i < 12; i++) await page.click('#layerList [data-up="forms"]');
+  const lo = await page.evaluate(() => ({ first: document.querySelector('#layerList [data-ord]').dataset.ord, ro: window.__subsurface.groups.forms.renderOrder,
+    max: Math.max(...Object.values(window.__subsurface.groups).map(g => g.renderOrder || 0)), hash: location.hash }));
+  check(lo.first === 'forms' && lo.ro === lo.max && lo.ro > 0 && lo.hash.length > 4, 'layer order: the formation surfaces moved to the top are drawn over the rest');
+  await page.goto(page.url());
+  await page.waitForFunction(() => window.__subsurface && window.__subsurface.ready, null, { timeout: 90000 });
+  check((await page.evaluate(() => document.querySelector('#layerList [data-ord]').dataset.ord)) === 'forms', 'layer order: kept in the address and restored with the view');
+  await page.click('#layerReset');
+  check((await page.evaluate(() => [document.querySelector('#layerList [data-ord]').dataset.ord, window.__subsurface.groups.boundary.renderOrder])).join() === 'boundary,12', 'layer order: back to the default');
   // a sentence read into filters, never answered
   const pr = await ctx.request.post(`${BASE}/api/v1/subsurface/screen/parse`, { data: { q: 'Show me every lateral passing beneath this section completed in the last three years' } });
   const pj = await pr.json();

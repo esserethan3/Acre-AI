@@ -89,6 +89,10 @@
   production tab's profile panel, the Operator filter, follow and compare. One table, `subsurface_operator_watch`,
   with its rollback. Suite 242 of 242; browser check 62 of 62.
 
+- Layer reordering: up and down on each layer of the Layers panel, the formation surfaces among them; the panel's
+  order is the draw order (the first drawn over the rest where they are see-through), kept in the address and saved
+  views, with a way back to the default. Browser check 65 of 65.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

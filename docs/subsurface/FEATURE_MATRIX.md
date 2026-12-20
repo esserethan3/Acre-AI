@@ -25,7 +25,7 @@ it in a running portal with real records.
 | Surveys | reading scanned documents (OCR) | Blocked (OCR declined in this session) |
 | Formations | crosswalk (Midland, Delaware), picks, surfaces, cross-validation, set-aside picks | Verified end to end |
 | Formations | landing bench by depth, near-boundary and unread cases | Tested |
-| Formations | thickness maps, structure contours | Not started |
+| Formations | structure contours (3D and map), thickness between tops, nearest-pick distance | Verified end to end |
 | Measurement | point to point, well-to-well separation, lateral spacing | Tested; well-to-well in the browser |
 | Measurement | footage under a polygon | Tested |
 | Inspector | identification, geometry, checks, completion, production | Verified end to end |

@@ -16,7 +16,7 @@ Local frame: x feet east, y feet north of `frame.lat0, frame.lon0`; z feet above
 | `property.accounts[]` | number, roll acres, drawn acres, whether in the parcel inventory |
 | `boundaries[]` | `kind` (survey, appraisal), `rings` (local), `rings_wgs84`, `acres` (measured), `source`, `read` |
 | `wells[]` | see below |
-| `formations` | `surfaces{unit}`, `picks[]`, `counts`, `method`, `is_not` |
+| `formations` | `surfaces{unit}` (`grid`, `cross_validation`, `contours`), `picks[]`, `counts`, `method`, `is_not` |
 | `water` | drillers' reports: `wells[]`, `source`, `z_basis`, `is_not` |
 | `counts` | wells, by class, horizontal, under the property (all, drilled), surface on it, class A |
 | `production` | wells with months held, fitted and allocated; the extracts read; the rules and assumptions |

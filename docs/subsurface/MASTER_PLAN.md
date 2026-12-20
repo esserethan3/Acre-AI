@@ -30,8 +30,8 @@ wells, starting with the Permian Basin and Martin County's Section 70, Block B, 
 
 ## Next, in order
 
-1. Formation thickness and structure contours.
-2. Activity articles from the store's new permits and completions, held for review, never published.
-3. Water opportunity alerts from permits near a saved supply location.
+1. Activity articles from the store's new permits and completions, held for review, never published.
+2. Water opportunity alerts from permits near a saved supply location.
+3. Glossy depth-converted maps are out of reach without logs; the filed-top maps stand.
 4. Basin-scale tiles for counties at a time (aggregated draw, level of detail); leases and units from the county
    research.

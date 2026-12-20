@@ -53,6 +53,12 @@
   so the economics price exactly the forecast's months (all 1,203 bores' fits identical before and after). Suite
   160 of 160; browser check 46 of 46; pyright 0 errors.
 
+- Formation maps (brief section 10): structure contours on every surface (drawn on the surfaces in 3D and on a map),
+  the interval between two tops, and each node's distance to the nearest pick, from `GET /formations/map` and the
+  Formations tab. Marching squares written here (no contouring library is installed) and checked on a plane, a
+  cone, a hole and a saddle. Section 70: seven intervals, no crossing surfaces. Suite 172 of 172; browser check 49
+  of 49.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

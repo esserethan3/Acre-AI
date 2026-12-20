@@ -37,6 +37,27 @@ Around Section 70 (an 8-mile box, 365 wells read, 1,501 tops read, 24 names unre
 | Strawn | 42 | 45 ft |
 | Mississippian | 29 | 31 ft |
 
+## Maps from the surfaces
+
+Drawn from the surfaces above, so they keep the surfaces' limits: inside the picks' hull only, no faults, each with
+its error. In the scene each surface carries its structure contours; `GET /formations/map` draws three kinds, with
+contours, the picks (used or set aside) and the property's outline, in the Formations tab and the 3D view:
+
+- **Structure**: a unit's top against sea level, with its leave-one-out error. Contours by marching squares on the
+  500 ft grid at a round interval giving about ten lines (or a stated one); a cell with a missing corner is skipped,
+  so no line is drawn where there is no surface, and a saddle cell is read by its centre.
+- **Thickness (isopach)**: the interval from a unit's top to a deeper unit's, upper less lower, where both are
+  mapped; a gross interval between two sets of operators' filed tops, not net pay or a log-picked thickness. Where
+  the surfaces cross the node is left empty and counted (one of them is wrong there). Its error is given only as an
+  indication, the two surfaces' RMS errors taken as independent.
+- **Coverage**: each node's distance to the nearest pick the surface rests on: where the surface is the wells' and
+  where it is the interpolation's.
+
+Around Section 70 the eight mapped units give seven intervals, none crossing anywhere: Dean to Wolfcamp from 51 to
+458 ft (median 229, error about 87 ft), Lower Spraberry to Dean 700 to 1,031 ft, Wolfcamp to Strawn 1,228 to 1,694 ft.
+A Wolfcamp node lies a median 1,694 ft from a pick, the farthest 7,117 ft. Inverse distance weighting draws circles
+round single wells (bull's-eyes); they are the method's, shown as they are, and the error says how far to trust them.
+
 ## The landing bench
 
 A horizontal's landing depth is read against the surfaces at the middle of its lateral: the deepest top above it

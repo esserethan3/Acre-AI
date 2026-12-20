@@ -38,6 +38,10 @@ Each route, its parameters, then what it answers:
 - `GET /production/typecurve?pid=&unit=&since=&until=&min_lateral_ft=&max_lateral_ft=&months=&per_1000_ft=`: the
   curve by month from first production, with n each month; `months` 6 to 120, else 422.
 - `GET /operators?pid=`: the wells by the P-5 number their lease reports under now; numbers only.
+- `GET /formations/map?pid=&kind=structure|isopach|coverage&unit=&lower=&interval_ft=`: a grid drawn from the
+  surfaces (a top, the interval to a deeper top, the distance to the nearest pick), its `contours`, the `picks` with
+  `used`, `stats`, `said_as`, the property's `boundaries`; 422 for an unmapped unit, a `lower` not below `unit`, an
+  interval outside 1 to 5,000 ft or another kind.
 - `GET /economics/inputs`: each input of the well and the water scenarios with its unit, range, default and the
   default's source (`example`, `statute`, `records`, `not stated`).
 - `POST /economics/well` with `{"pid", "api", "interest": "working|royalty", "inputs", "low", "high", "model",

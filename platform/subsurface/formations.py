@@ -507,3 +507,187 @@ def bench_at(
             f"base of the {alt or 'unit above'} instead",
         }
     return out
+
+
+# ------------------------------------------------------------------------------------------- maps from the surfaces --
+# Structure contours, the interval between two tops (isopach), and how far each node is from a pick: drawn from the
+# surfaces above, so they carry the surfaces' limits: inside the picks' hull only, no faults, each with its error.
+CONTOUR_STEPS = (5, 10, 20, 25, 50, 100, 200, 250, 500, 1000)
+_GRID_KEYS = ("x0", "y0", "dx", "dy", "nx", "ny")
+
+# marching squares: corners a (i, j), b (i + 1, j), c (i + 1, j + 1), d (i, j + 1), a bit each when at or above the
+# level (a 1, b 2, c 4, d 8); edges 0 a-b, 1 b-c, 2 d-c, 3 a-d. The two saddles (5 and 10) are read by the centre.
+_CASES = {1: ((3, 0),), 2: ((0, 1),), 3: ((3, 1),), 4: ((1, 2),), 6: ((0, 2),), 7: ((3, 2),), 8: ((2, 3),),
+          9: ((0, 2),), 11: ((1, 2),), 12: ((1, 3),), 13: ((0, 1),), 14: ((3, 0),)}
+
+
+def contour_interval(lo: float, hi: float, lines: int = 10) -> float:
+    """A round interval that draws about `lines` contours over a range."""
+    span = max(hi - lo, 1e-9)
+    for st in CONTOUR_STEPS:
+        if span / st <= lines:
+            return float(st)
+    return float(CONTOUR_STEPS[-1])
+
+
+def grid_values(g: dict) -> list[float]:
+    return [v for row in g["z"] for v in row if v is not None]
+
+
+def _edge(g: dict, i: int, j: int, e: int, za, zb, zc, zd, lev: float):
+    x0, y0, dx, dy = g["x0"], g["y0"], g["dx"], g["dy"]
+    if e == 0:
+        t = (lev - za) / (zb - za)
+        return ("h", i, j), (x0 + (i + t) * dx, y0 + j * dy)
+    if e == 1:
+        t = (lev - zb) / (zc - zb)
+        return ("v", i + 1, j), (x0 + (i + 1) * dx, y0 + (j + t) * dy)
+    if e == 2:
+        t = (lev - zd) / (zc - zd)
+        return ("h", i, j + 1), (x0 + (i + t) * dx, y0 + (j + 1) * dy)
+    t = (lev - za) / (zd - za)
+    return ("v", i, j), (x0 + i * dx, y0 + (j + t) * dy)
+
+
+def _join(segs: list) -> list[list]:
+    """Segments sharing a cell edge joined into polylines: open ones from their ends first, then the closed."""
+    pts: dict = {}
+    adj: dict = {}
+    for k1, p1, k2, p2 in segs:
+        pts[k1], pts[k2] = p1, p2
+        adj.setdefault(k1, []).append(k2)
+        adj.setdefault(k2, []).append(k1)
+    used: set = set()
+
+    def walk(start):
+        path, cur = [start], start
+        while True:
+            nxt = [n for n in adj[cur] if frozenset((cur, n)) not in used]
+            if not nxt:
+                return path
+            n = nxt[0]
+            used.add(frozenset((cur, n)))
+            path.append(n)
+            cur = n
+            if n == start:
+                return path
+
+    out = []
+    for k in [k for k in adj if len(adj[k]) == 1] + list(adj):
+        if any(frozenset((k, n)) not in used for n in adj[k]):
+            out.append([[round(pts[p][0], 1), round(pts[p][1], 1)] for p in walk(k)])
+    return out
+
+
+def contour_lines(g: dict, interval: float | None = None, levels: list[float] | None = None) -> dict:
+    """Marching squares on a grid ({x0, y0, dx, dy, nx, ny, z[j][i]}, None where there is no surface): for each
+    level, the polylines where the grid crosses it. A cell with a missing corner is skipped, so no line is drawn
+    where the surface is not; a saddle cell is read by its centre's average."""
+    vals = grid_values(g)
+    if not vals:
+        return {"interval_ft": interval, "lines": []}
+    lo, hi = min(vals), max(vals)
+    if levels is None:
+        interval = interval or contour_interval(lo, hi)
+        levels = [k * interval for k in range(math.ceil(lo / interval), math.floor(hi / interval) + 1)]
+    z, nx, ny = g["z"], g["nx"], g["ny"]
+    lines = []
+    for lev in levels:
+        segs = []
+        for j in range(ny - 1):
+            for i in range(nx - 1):
+                za, zb, zc, zd = z[j][i], z[j][i + 1], z[j + 1][i + 1], z[j + 1][i]
+                if za is None or zb is None or zc is None or zd is None:
+                    continue
+                case = (za >= lev) | (zb >= lev) << 1 | (zc >= lev) << 2 | (zd >= lev) << 3
+                if case in (0, 15):
+                    continue
+                if case in (5, 10):
+                    centre_up = (za + zb + zc + zd) / 4.0 >= lev
+                    if case == 5:
+                        pairs = ((0, 1), (2, 3)) if centre_up else ((3, 0), (1, 2))
+                    else:
+                        pairs = ((3, 0), (1, 2)) if centre_up else ((0, 1), (2, 3))
+                else:
+                    pairs = _CASES[case]
+                for e1, e2 in pairs:
+                    k1, p1 = _edge(g, i, j, e1, za, zb, zc, zd, lev)
+                    k2, p2 = _edge(g, i, j, e2, za, zb, zc, zd, lev)
+                    segs.append((k1, p1, k2, p2))
+        paths = _join(segs)
+        if paths:
+            lines.append({"z": lev, "paths": paths})
+    return {"interval_ft": interval, "levels": levels, "lines": lines}
+
+
+def _same_grid(a: dict, b: dict) -> bool:
+    return all(a[k] == b[k] for k in _GRID_KEYS)
+
+
+def isopach(upper: dict, lower: dict) -> dict:
+    """The interval from one unit's top down to a deeper unit's top (subsea feet, upper minus lower), where both are
+    mapped. Where the two surfaces cross, the thickness would be below nought: that node is left empty and counted,
+    since one surface or both is wrong there. Its error is said only as an indication, from the two surfaces'
+    cross-validation errors taken as independent."""
+    gu, gl = upper["grid"], lower["grid"]
+    if not _same_grid(gu, gl):
+        raise ValueError("the two surfaces are not on one grid")
+    z, vals, crossed = [], [], 0
+    for j in range(gu["ny"]):
+        row = []
+        for i in range(gu["nx"]):
+            a, b = gu["z"][j][i], gl["z"][j][i]
+            if a is None or b is None:
+                row.append(None)
+                continue
+            t = a - b
+            if t < 0:
+                crossed += 1
+                row.append(None)
+                continue
+            row.append(round(t, 1))
+            vals.append(t)
+        z.append(row)
+    eu = (upper.get("cross_validation") or {}).get("rmse_ft")
+    el = (lower.get("cross_validation") or {}).get("rmse_ft")
+    vals.sort()
+    return {
+        "upper": upper["unit"],
+        "lower": lower["unit"],
+        "grid": {**{k: gu[k] for k in _GRID_KEYS}, "z": z},
+        "nodes": len(vals),
+        "crossed_nodes": crossed,
+        "thickness_ft": None if not vals else {"min": round(vals[0], 1), "median": round(vals[len(vals) // 2], 1),
+                                                "max": round(vals[-1], 1)},
+        "error_ft_indication": None if eu is None or el is None else round(math.hypot(eu, el), 1),
+        "said_as": f"the interval from the {upper['unit']} top to the {lower['unit']} top, as two surfaces of "
+        "operators' filed tops place them: a gross interval, not a net pay or a log-picked thickness",
+    }
+
+
+def coverage(s: dict, used: list[tuple[float, float]]) -> dict:
+    """How far each node of a surface is from the nearest pick it rests on, in feet: where the surface is a guess
+    between distant wells and where it sits on them."""
+    g = s["grid"]
+    z = []
+    vals = []
+    for j in range(g["ny"]):
+        row = []
+        for i in range(g["nx"]):
+            if g["z"][j][i] is None or not used:
+                row.append(None)
+                continue
+            x, y = g["x0"] + i * g["dx"], g["y0"] + j * g["dy"]
+            d = min(math.hypot(x - px, y - py) for px, py in used)
+            row.append(round(d))
+            vals.append(d)
+        z.append(row)
+    vals.sort()
+    return {
+        "unit": s["unit"],
+        "grid": {**{k: g[k] for k in _GRID_KEYS}, "z": z},
+        "distance_ft": None if not vals else {"median": round(vals[len(vals) // 2]), "max": round(vals[-1])},
+        "picks": len(used),
+        "said_as": "each node's distance to the nearest pick the surface rests on; the farther, the more the surface "
+        "there is the interpolation's and the less the wells'",
+    }

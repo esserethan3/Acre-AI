@@ -161,6 +161,23 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
     check(st.status === 'rejected', 'an administrator rejects it from the queue; the well stays as its records draw it');
   }
   await shot(page, 'sub-11-surveys.png');
+  // the maps drawn from the formation surfaces, and the contours in 3D
+  await page.click('.tabs button[data-view=formations]');
+  await page.waitForFunction(() => /Picks used/.test((document.querySelector('#fmStats') || {}).textContent || ''), null, { timeout: 30000 });
+  const fm = await page.evaluate(() => ({ drawn: !!document.querySelector('#fmMap').__map, note: document.querySelector('#fmNote').textContent }));
+  check(fm.drawn && /It is not a geological model/.test(fm.note), 'a structure map from the filed tops, said not to be a geological model');
+  await page.selectOption('#fmKind', 'isopach');
+  await page.waitForFunction(() => /Thickness/.test(document.querySelector('#fmStats').textContent), null, { timeout: 30000 });
+  const iso = (await page.textContent('#fmStats')).replace(/\s+/g, ' ');
+  check(/Nodes where the surfaces cross/.test(iso) && /an indication/.test(iso), 'a thickness map, its crossings counted and its error an indication');
+  await page.evaluate(() => { const m = document.querySelector('#fmMap'); document.querySelector('#tableView').scrollTop = m.offsetTop - 60; });
+  await shot(page, 'sub-13-isopach.png');
+  await page.click('.tabs button[data-view=viewer]');
+  await page.check('[data-layer=contours]');
+  await page.waitForTimeout(500);
+  const cl = await page.evaluate(() => { const g = window.__subsurface.groups.contours; let n = 0; g.children.forEach(o => { n += o.geometry.getAttribute('position').count / 2; }); return { on: g.visible, n }; });
+  check(cl.on && cl.n > 100, `structure contours drawn on the surfaces in 3D (${cl.n} segments)`);
+  await page.uncheck('[data-layer=contours]');
   // economics: a new well on the type curve with a stated cost, then a water scenario; every input says its source
   await page.click('.tabs button[data-view=economics]');
   await page.waitForSelector('#ecForm button[type=submit]', { timeout: 30000 });

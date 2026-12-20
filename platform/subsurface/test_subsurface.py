@@ -360,6 +360,51 @@ check(
 b3 = F.bench_at(-7500.0, 0.0, 0.0, {"Dean": s, "Wolfcamp": s2})
 check(b3["unit"] is None and "not mapped" in b3["why"], "a depth far below the deepest mapped top gets no bench")
 
+def _maps() -> None:
+    """Contours on exact shapes, an isopach that crosses, and the distance to a pick."""
+    g = {"x0": 0.0, "y0": 0.0, "dx": 100.0, "dy": 100.0, "nx": 11, "ny": 6,
+         "z": [[float(i * 100) for i in range(11)] for _j in range(6)]}
+    c = F.contour_lines(g, levels=[250.0])
+    xs = {p[0] for path in c["lines"][0]["paths"] for p in path}
+    check(len(c["lines"][0]["paths"]) == 1 and xs == {250.0}, "a plane's contour is a straight line where it should be")
+    n = 41
+    cone = {"x0": -2000.0, "y0": -2000.0, "dx": 100.0, "dy": 100.0, "nx": n, "ny": n,
+            "z": [[math.hypot(-2000 + i * 100, -2000 + j * 100) for i in range(n)] for j in range(n)]}
+    ring = F.contour_lines(cone, levels=[1000.0])["lines"][0]["paths"]
+    rr = [math.hypot(*q) for q in ring[0]]
+    check(len(ring) == 1 and ring[0][0] == ring[0][-1] and min(rr) > 990 and max(rr) < 1001,
+          "a cone's contour is one closed ring at its radius")
+    holed = dict(cone, z=[row[:] for row in cone["z"]])
+    holed["z"][20][20] = None
+    check(not F.contour_lines(holed, levels=[50.0])["lines"], "no contour is drawn where the surface is missing")
+    saddle = {"x0": 0.0, "y0": 0.0, "dx": 1.0, "dy": 1.0, "nx": 2, "ny": 2, "z": [[1.0, 0.0], [0.0, 1.0]]}
+    sl = F.contour_lines(saddle, levels=[0.5])["lines"][0]["paths"]
+    check(len(sl) == 2, "a saddle cell gives two lines, read by its centre")
+    check(F.contour_interval(-6636, -5959) == 100.0 and F.contour_interval(0, 40) == 5.0,
+          "the contour interval is a round step giving about ten lines")
+    up = {"unit": "A", "grid": {**{k: g[k] for k in ("x0", "y0", "dx", "dy", "nx", "ny")},
+                                "z": [[-1000.0, -1000.0], [-1000.0, None]]}, "cross_validation": {"rmse_ft": 30.0}}
+    up["grid"]["nx"] = up["grid"]["ny"] = 2
+    lo = {"unit": "B", "grid": dict(up["grid"], z=[[-1200.0, -900.0], [-1100.0, -1100.0]]),
+          "cross_validation": {"rmse_ft": 40.0}}
+    iso = F.isopach(up, lo)
+    check(iso["grid"]["z"] == [[200.0, None], [100.0, None]] and iso["crossed_nodes"] == 1 and iso["nodes"] == 2
+          and iso["error_ft_indication"] == 50.0,
+          "an isopach: upper top less lower; a crossing left empty and counted; the error an indication")
+    try:
+        F.isopach(up, dict(lo, grid=dict(lo["grid"], dx=50.0)))
+        ok = False
+    except ValueError:
+        ok = True
+    check(ok, "two surfaces on different grids are not differenced")
+    cov = F.coverage({"unit": "A", "grid": dict(up["grid"], z=[[1.0, 1.0], [1.0, None]])}, [(0.0, 0.0)])
+    check(cov["grid"]["z"] == [[0, 100], [100, None]] and cov["distance_ft"]["max"] == 100,
+          "coverage: each node's distance to the nearest pick, none outside the surface")
+
+
+_maps()
+
+
 # ----------------------------------------------------------------------------------------------- measurements --
 print("measurements")
 d, _, _ = M.segment_distance([0, 0, 0], [1000, 0, 0], [0, 660, 0], [1000, 660, 0])
@@ -504,6 +549,11 @@ try:
     check(lands and set(lands) <= set(F.MIDLAND_ORDER), "every landing read is a Midland Basin unit")
 except Exception as exc:  # noqa: BLE001
     check(False, f"the Martin County scene builds ({type(exc).__name__}: {exc})")
+
+_surf = (sc.get("formations") or {}).get("surfaces") or {}
+check(_surf and all((s.get("contours") or {}).get("lines") for s in _surf.values())
+      and all(ln["z"] % s["contours"]["interval_ft"] == 0 for s in _surf.values() for ln in s["contours"]["lines"]),
+      f"every surface of the real scene carries its structure contours ({len(_surf)} surfaces)")
 
 # ------------------------------------------------------------------------------------------------ production --
 print("production")
@@ -948,6 +998,16 @@ try:
     check(r.status_code == 200 and r.json()["wells"], "every well's months, compactly")
     r = cl.post("/api/v1/subsurface/screen/parse", json={"q": "plugged vertical wells"})
     check(r.json()["filters"] == {"horizontal": False, "status": "plugged"}, "the parse route returns filters only")
+    r = cl.get("/api/v1/subsurface/formations/map", params={"pid": pid, "kind": "isopach", "unit": "Dean"})
+    j = r.json()
+    check(r.status_code == 200 and j["lower"] and j["contours"]["lines"] and j["stats"]["crossed_nodes"] is not None
+          and all(p["unit"] in ("Dean", j["lower"]) for p in j["picks"]),
+          "an isopach map from the Dean top to the next mapped top, with contours and both units' picks")
+    r = cl.get("/api/v1/subsurface/formations/map", params={"pid": pid, "kind": "isopach", "unit": "Wolfcamp",
+                                                            "lower": "Dean"})
+    check(r.status_code == 422, "an isopach to a shallower unit is refused")
+    r = cl.get("/api/v1/subsurface/formations/map", params={"pid": pid, "kind": "coverage", "unit": "Wolfcamp"})
+    check(r.status_code == 200 and r.json()["stats"]["distance_ft"]["max"] > 0, "a coverage map")
     _eapi = next(w["api"] for w in sc["wells"]
                  if ((w.get("production") or {}).get("monthly") or {}).get("basis") == "well"
                  and (((w.get("production") or {}).get("monthly") or {}).get("decline") or {}).get("quality")

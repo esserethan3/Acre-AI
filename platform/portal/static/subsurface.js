@@ -16,7 +16,7 @@ const SEL = 0x38c6d9;
 
 const state = {
   sc: null, ve: 1, ug: 0.7, sf: 0.35, colorBy: 'class', selected: null, hover: null, measure: false, mpts: [],
-  layers: { boundary: true, curtain: false, wellsA: true, wellsB: true, wellsC: true, wellsD: true, perfs: true, water: true, picks: false, grid: true },
+  layers: { boundary: true, curtain: false, wellsA: true, wellsB: true, wellsC: true, wellsD: true, perfs: true, water: true, picks: false, contours: false, grid: true },
   formOn: {}, formOp: {}, time: null, timeAvail: false, playing: false, slice: 1, secAz: '', secW: 1000, filters: {},
   compareIn: 'scene', useAlloc: false, area: null, prodCache: {},
 };
@@ -36,7 +36,7 @@ controls.enableDamping = true; controls.dampingFactor = 0.12; controls.screenSpa
 scene3.add(new THREE.AmbientLight(0xffffff, 0.55));
 const sun = new THREE.DirectionalLight(0xffffff, 1.1); sun.position.set(6000, 12000, 4000); scene3.add(sun);
 const groups = {};
-for (const k of ['boundary', 'curtain', 'wellsA', 'wellsB', 'wellsC', 'wellsD', 'perfs', 'water', 'picks', 'grid', 'forms', 'marks', 'measure']) {
+for (const k of ['boundary', 'curtain', 'wellsA', 'wellsB', 'wellsC', 'wellsD', 'perfs', 'water', 'picks', 'contours', 'grid', 'forms', 'marks', 'measure']) {
   groups[k] = new THREE.Group(); scene3.add(groups[k]);
 }
 const clipSlice = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e9);
@@ -294,7 +294,7 @@ function buildGrid() {
 }
 
 function buildFormations() {
-  clearGroup(groups.forms); clearGroup(groups.picks);
+  clearGroup(groups.forms); clearGroup(groups.picks); clearGroup(groups.contours);
   const fs = ((state.sc.formations || {}).surfaces) || {};
   for (const [unit, s] of Object.entries(fs)) {
     if (state.formOn[unit] === false) continue;
@@ -324,6 +324,19 @@ function buildFormations() {
   }
   const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.Float32BufferAttribute(pp, 3)); pg.setAttribute('color', new THREE.Float32BufferAttribute(pc, 3));
   groups.picks.add(new THREE.Points(pg, new THREE.PointsMaterial({ size: 5, sizeAttenuation: false, vertexColors: true })));
+  for (const [unit, s] of Object.entries(fs)) {     // structure contours: each level drawn where the surface crosses it
+    if (state.formOn[unit] === false || !s.contours) continue;
+    const seg = [], H = state.half;
+    for (const ln of s.contours.lines) for (const path of ln.paths) for (let k = 1; k < path.length; k++) {
+      const a = path[k - 1], b = path[k];
+      if (Math.max(Math.abs(a[0]), Math.abs(a[1]), Math.abs(b[0]), Math.abs(b[1])) > H) continue;
+      const va = W(a[0], a[1], ln.z), vb = W(b[0], b[1], ln.z); seg.push(va.x, va.y, va.z, vb.x, vb.y, vb.z);
+    }
+    const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(seg, 3));
+    const col = new THREE.Color(s.color).lerp(new THREE.Color(0xffffff), 0.35);
+    const ls = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.85 }));
+    ls.userData = { formation: unit, contours: s.contours.interval_ft }; groups.contours.add(ls);
+  }
 }
 
 function buildWater() {
@@ -826,11 +839,12 @@ async function showView(v) {
     $$('[data-sel]', el).forEach(a => a.onclick = e => { e.preventDefault(); showView('viewer'); select(+a.dataset.sel); });
   } else if (v === 'formations') {
     const fs = (sc.formations || {}).surfaces || {};
-    el.innerHTML = '<h2>Formation surfaces</h2><p class="muted">' + esc((sc.formations || {}).method || '') + '. ' + esc((sc.formations || {}).is_not || '') + '.</p>' + table(Object.entries(fs), [
+    el.innerHTML = '<h2>Formation surfaces</h2><p class="muted">' + esc((sc.formations || {}).method || '') + '. It is not ' + esc((sc.formations || {}).is_not || '') + '.</p>' + table(Object.entries(fs), [
       ['Unit', r => esc(r[0])], ['System', r => esc(r[1].system || '')], ['Picks used', r => r[1].picks], ['Set aside', r => (r[1].set_aside || []).length],
       ['Leave-one-out mean error ft', r => r[1].cross_validation.mae_ft ? Math.round(r[1].cross_validation.mae_ft) : null],
       ['RMS error ft', r => r[1].cross_validation.rmse_ft ? Math.round(r[1].cross_validation.rmse_ft) : null],
-      ['Subsea range ft', r => `${fmt(r[1].subsea_range_ft[0])} to ${fmt(r[1].subsea_range_ft[1])}`]]) + `<p class="muted">Picks read: ${fmt(sc.formations.counts.read)}; names not read: ${fmt(sc.formations.counts.unread_names)}; tops without a depth: ${fmt(sc.formations.counts.read_without_depth)}; wells read: ${fmt(sc.formations.counts.wells_read)} in an ${sc.formations.counts.box_mi}-mile box.</p>`;
+      ['Subsea range ft', r => `${fmt(r[1].subsea_range_ft[0])} to ${fmt(r[1].subsea_range_ft[1])}`], ['Contours every ft', r => (r[1].contours || {}).interval_ft ?? null]]) + `<p class="muted">Picks read: ${fmt(sc.formations.counts.read)}; names not read: ${fmt(sc.formations.counts.unread_names)}; tops without a depth: ${fmt(sc.formations.counts.read_without_depth)}; wells read: ${fmt(sc.formations.counts.wells_read)} in an ${sc.formations.counts.box_mi}-mile box.</p>` + mapsHtml(Object.keys(fs));
+    wireMaps();
   } else if (v === 'production') {
     const q = `pid=${encodeURIComponent(PID)}${RADIUS ? '&radius_mi=' + RADIUS : ''}`;
     const sp = sc.production || {};
@@ -969,6 +983,86 @@ async function showView(v) {
       <li><a href="${API}/report?${q}&fmt=pdf" target="_blank">The report as a PDF (printed by the portal's browser)</a></li></ul>
       <p class="muted">A PNG of the current view: the PNG button on the viewer.</p>`;
   }
+}
+
+// ---------------------------------------------------------------------------------------- formation maps ---
+const MAP_KIND = { structure: ['subsea ft', 'the top, feet against sea level'], isopach: ['ft', 'the interval between two tops'], coverage: ['ft', 'distance to the nearest pick'] };
+function mapsHtml(units) {
+  return `<h3>Maps from the surfaces</h3><p class="small">Map <select id="fmKind"><option value="structure">structure: a unit's top</option><option value="isopach">thickness: a top to a deeper one</option><option value="coverage">coverage: distance to the nearest pick</option></select>
+    <select id="fmUnit" aria-label="Unit">${units.map(u => `<option${u === 'Wolfcamp' ? ' selected' : ''}>${esc(u)}</option>`).join('')}</select>
+    <span id="fmLowerWrap" hidden>to <select id="fmLower" aria-label="The deeper unit"></select></span>
+    contours every <input id="fmInt" type="number" min="1" max="5000" step="any" placeholder="auto" style="width:6em"> ft</p>
+    <div class="mapwrap"><canvas id="fmMap" class="map" role="img" aria-label="Map drawn from the formation surfaces"></canvas><div class="mapside"><div id="fmKey"></div><div id="fmStats" class="small"></div><div id="fmHover" class="muted small">&nbsp;</div></div></div>
+    <p id="fmNote" class="note small"></p>`;
+}
+function wireMaps() {
+  const go = async () => {
+    const kind = $('#fmKind').value, unit = $('#fmUnit').value, lo = $('#fmLower').value;
+    $('#fmLowerWrap').hidden = kind !== 'isopach';
+    const q = new URLSearchParams({ pid: PID, kind, unit }); if (RADIUS) q.set('radius_mi', RADIUS);
+    if (kind === 'isopach' && lo) q.set('lower', lo); if ($('#fmInt').value) q.set('interval_ft', $('#fmInt').value);
+    const r = await fetch(`${API}/formations/map?${q}`); const d = await r.json().catch(() => ({}));
+    if (!r.ok) { if (kind === 'isopach' && lo) { $('#fmLower').value = ''; return go(); } $('#fmNote').textContent = d.detail || 'The map could not be drawn.'; return; }
+    if (kind === 'isopach') { const below = d.units.slice(d.units.indexOf(unit) + 1); $('#fmLower').innerHTML = below.map(u => `<option${u === d.lower ? ' selected' : ''}>${esc(u)}</option>`).join(''); }
+    state.fmap = d; drawMap($('#fmMap'), d);
+    const st = d.stats || {}, cv = st.cross_validation || {};
+    $('#fmStats').innerHTML = dl([
+      d.kind === 'structure' && ['Picks used', `${fmt(st.picks)}${st.set_aside ? ` (${st.set_aside} set aside)` : ''}`],
+      d.kind === 'structure' && cv.tested && ['Leave-one-out error', `${fmt(cv.mae_ft)} ft mean, ${fmt(cv.rmse_ft)} ft RMS, worst ${fmt(cv.max_ft)} ft (${cv.tested} picks tested)`],
+      d.kind === 'isopach' && st.thickness_ft && ['Thickness', `${fmt(st.thickness_ft.min)} to ${fmt(st.thickness_ft.max)} ft, median ${fmt(st.thickness_ft.median)}`],
+      d.kind === 'isopach' && ['Error, an indication', st.error_ft_indication === null ? 'not known' : `about ${fmt(st.error_ft_indication)} ft`],
+      d.kind === 'isopach' && ['Nodes where the surfaces cross', `${fmt(st.crossed_nodes)} (left empty)`],
+      d.kind === 'coverage' && st.distance_ft && ['Distance to a pick', `median ${fmt(st.distance_ft.median)} ft, farthest ${fmt(st.distance_ft.max)} ft`],
+      ['Contours every', `${fmt(d.contours.interval_ft)} ft`]]);
+    $('#fmNote').textContent = `${d.said_as}.${d.is_not ? ' It is not ' + d.is_not + '.' : ''} Filled dots are picks used; open dots, picks set aside; the dashed square is the scene.`;
+  };
+  ['#fmKind', '#fmLower', '#fmInt'].forEach(s => $(s).onchange = go);
+  $('#fmUnit').onchange = () => { $('#fmLower').innerHTML = ''; go(); };   // a new top: the next unit below it, unless chosen
+  go().catch(() => { $('#fmNote').textContent = 'The map could not be drawn.'; });
+}
+function drawMap(cv, d) {
+  const dpr = window.devicePixelRatio || 1, Wd = cv.clientWidth || 520, Ht = cv.clientHeight || 520;
+  cv.width = Math.round(Wd * dpr); cv.height = Math.round(Ht * dpr);
+  const g2 = cv.getContext('2d'); g2.setTransform(dpr, 0, 0, dpr, 0, 0); g2.clearRect(0, 0, Wd, Ht);
+  const tk = tokens(), g = d.grid, vals = g.z.flat().filter(v => v !== null);
+  const xs1 = g.x0 + (g.nx - 1) * g.dx, ys1 = g.y0 + (g.ny - 1) * g.dy, pad = 12, bottom = 28;
+  const s = Math.min((Wd - 2 * pad) / (xs1 - g.x0), (Ht - pad - bottom) / (ys1 - g.y0));
+  const ox = pad + ((Wd - 2 * pad) - s * (xs1 - g.x0)) / 2;
+  const X = x => ox + (x - g.x0) * s, Y = y => pad + (ys1 - y) * s;
+  if (!vals.length) { g2.fillStyle = tk.muted; g2.fillText('nothing mapped', pad, pad + 14); cv.__map = null; return; }
+  const lo = Math.min(...vals), hi = Math.max(...vals), span = (hi - lo) || 1;
+  const f = v => d.kind === 'coverage' ? 1 - (v - lo) / span : (v - lo) / span;      // coverage: near a pick is the warm end
+  for (let j = 0; j < g.ny; j++) for (let i = 0; i < g.nx; i++) {
+    const v = g.z[j][i]; if (v === null) continue;
+    g2.fillStyle = rampColor(f(v)).getStyle(); const x = g.x0 + i * g.dx, y = g.y0 + j * g.dy;
+    g2.fillRect(X(x - g.dx / 2), Y(y + g.dy / 2), g.dx * s + 0.6, g.dy * s + 0.6);
+  }
+  g2.lineWidth = 1; g2.strokeStyle = 'rgba(10,14,20,0.6)'; g2.fillStyle = 'rgba(10,14,20,0.85)'; g2.font = '10px ' + (getComputedStyle(document.body).fontFamily || 'sans-serif');
+  for (const ln of d.contours.lines) for (const p of ln.paths) {
+    g2.beginPath(); p.forEach((q, k) => k ? g2.lineTo(X(q[0]), Y(q[1])) : g2.moveTo(X(q[0]), Y(q[1]))); g2.stroke();
+    if (p.length > 8) { const m = p[Math.floor(p.length / 2)]; g2.fillText(fmt(ln.z), X(m[0]) + 2, Y(m[1]) - 2); }
+  }
+  const H = state.half; g2.setLineDash([5, 4]); g2.strokeStyle = tk.ink; g2.strokeRect(X(-H), Y(H), 2 * H * s, 2 * H * s); g2.setLineDash([]);
+  g2.strokeStyle = getComputedStyle(document.body).getPropertyValue('--accent') || '#38c6d9'; g2.lineWidth = 2;
+  for (const b of d.boundaries || []) for (const ring of b.rings || []) { g2.beginPath(); ring.forEach((q, k) => k ? g2.lineTo(X(q[0]), Y(q[1])) : g2.moveTo(X(q[0]), Y(q[1]))); g2.closePath(); g2.stroke(); }
+  for (const p of d.picks) {
+    g2.beginPath(); g2.arc(X(p.x), Y(p.y), 2.6, 0, Math.PI * 2);
+    if (p.used) { g2.fillStyle = '#0d1117'; g2.fill(); g2.strokeStyle = '#ffffff'; g2.lineWidth = 0.8; g2.stroke(); } else { g2.strokeStyle = '#ff6b6b'; g2.lineWidth = 1.4; g2.stroke(); }
+  }
+  // north and a mile
+  g2.fillStyle = tk.ink; g2.strokeStyle = tk.ink; g2.lineWidth = 1.5; const nx0 = Wd - pad - 14;
+  g2.beginPath(); g2.moveTo(nx0, pad + 22); g2.lineTo(nx0, pad + 4); g2.stroke(); g2.beginPath(); g2.moveTo(nx0 - 4, pad + 10); g2.lineTo(nx0, pad + 3); g2.lineTo(nx0 + 4, pad + 10); g2.fill(); g2.fillText('N', nx0 - 3, pad + 34);
+  const mi = 5280 * s, by = Ht - 10; g2.beginPath(); g2.moveTo(ox, by); g2.lineTo(ox + mi, by); g2.moveTo(ox, by - 4); g2.lineTo(ox, by); g2.moveTo(ox + mi, by - 4); g2.lineTo(ox + mi, by); g2.stroke(); g2.fillText('1 mile', ox + mi + 6, by + 3);
+  const unit = MAP_KIND[d.kind][0];
+  $('#fmKey').innerHTML = `<div class="small">${esc(MAP_KIND[d.kind][1])}${d.kind === 'isopach' ? `: ${esc(d.unit)} to ${esc(d.lower)}` : `: ${esc(d.unit)}`}</div><div class="rampkey"><span>${fmt(d.kind === 'coverage' ? hi : lo)}</span><i style="background:linear-gradient(90deg,${RAMP.join(',')})"></i><span>${fmt(d.kind === 'coverage' ? lo : hi)} ${esc(unit)}</span></div>`;
+  cv.__map = { X, Y, s, ox, g, ys1, pad };
+  cv.onmousemove = ev => {
+    const m = cv.__map; if (!m) return; const r = cv.getBoundingClientRect();
+    const x = m.g.x0 + (ev.clientX - r.left - m.ox) / m.s, y = m.ys1 - (ev.clientY - r.top - m.pad) / m.s;
+    const i = Math.round((x - m.g.x0) / m.g.dx), j = Math.round((y - m.g.y0) / m.g.dy);
+    const v = (m.g.z[j] || [])[i];
+    $('#fmHover').textContent = v === undefined || v === null ? `${fmt(x)} ft east, ${fmt(y)} ft north: not mapped here` : `${fmt(x)} ft east, ${fmt(y)} ft north: ${fmt(v)} ${unit}`;
+  };
 }
 
 // -------------------------------------------------------------------------------------------- economics ---
@@ -1258,7 +1352,7 @@ async function boot() {
   formationControls(); rebuild(); inspector();
   const saved = readHash();
   if (saved) restore(saved); else setView('iso', false);
-  window.__subsurface = { ready: true, wells: sc.wells.length, select, state, setView, setTime };
+  window.__subsurface = { ready: true, wells: sc.wells.length, select, state, setView, setTime, groups };
 }
 
 function frame(now) {

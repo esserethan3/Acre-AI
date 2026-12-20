@@ -986,6 +986,7 @@ def _formations(raw: list[dict], frame: geodesy.Frame, basin: str, wells: list[d
     for unit in SURFACE_UNITS:
         s = F.surface(unit, ps, GRID_FT, (-half, -half, half, half))
         if s:
+            s["contours"] = F.contour_lines(s["grid"])
             surfaces[unit] = s
     for w in wells:
         if w["horizontal"] and w.get("heel") and w["class"] in ("A", "B"):

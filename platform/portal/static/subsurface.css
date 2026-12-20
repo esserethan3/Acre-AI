@@ -164,3 +164,9 @@ i.key { display: inline-block; width: 12px; height: 8px; border-radius: 2px; mar
 @media (max-width: 640px) { .trow { grid-template-columns: 1fr; } }
 .overlay-view dl { display: grid; grid-template-columns: minmax(120px, max-content) minmax(0, 1fr); gap: 3px 14px; max-width: 900px; }
 .overlay-view dt { color: var(--muted); } .overlay-view dd { margin: 0; }
+/* formation maps: the fill, contours, picks and the scene's square */
+.mapwrap { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; max-width: 1000px; }
+canvas.map { display: block; width: min(100%, 620px); aspect-ratio: 1 / 1; height: auto; background: var(--panel2); border: 1px solid var(--line); border-radius: 4px; }
+.mapside { flex: 1 1 220px; min-width: 0; display: grid; gap: 8px; }
+.rampkey { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--muted); }
+.rampkey i { flex: 1; height: 10px; border-radius: 2px; min-width: 80px; }

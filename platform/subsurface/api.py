@@ -20,6 +20,8 @@ scene. Nothing here writes to the portal's database.
     GET  /production/compare?pid=&by=              the wells in groups: landing, vintage, lateral, operator
     GET  /production/typecurve?pid=&unit=&...      P90, P50 and P10 by month since first production
     GET  /operators?pid=                           the wells by operator number (P-5), numbers only
+    GET  /formations/map?pid=&kind=&unit=&lower=   a unit's structure, the interval to a deeper top, or the distance to
+                                                   the nearest pick, gridded, with contours and the picks
     GET  /economics/inputs                         the economics' inputs: units, ranges, defaults and their sources
     POST /economics/well     {"pid", "api", ...}   a well's fitted months priced on stated inputs (economics.py)
     POST /economics/typecurve {"pid", "lateral_ft"} a new well from the area's type curve, on stated inputs
@@ -41,7 +43,7 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import HTMLResponse, PlainTextResponse, Response
 
 from . import flags as FL, measure as M, report as REP, scene as SC, screen as SCR, store, water as W, wellid
-from . import economics as EC, geodesy, production as PR, surveys as SV
+from . import economics as EC, formations as F, geodesy, production as PR, surveys as SV
 
 router = APIRouter(prefix="/api/v1/subsurface", tags=["subsurface"])
 _h: dict = {}
@@ -454,6 +456,80 @@ def production_typecurve(
 def operators(request: Request, pid: str, radius_mi: float | None = None):
     u = _user(request)
     return PR.operators(scene_for(pid, _radius(radius_mi), u)["wells"])
+
+
+# ------------------------------------------------------------------------------------------- the formation maps --
+@router.get("/formations/map")
+def formations_map(request: Request, pid: str, kind: str = "structure", unit: str | None = None,
+                   lower: str | None = None, interval_ft: float | None = None, radius_mi: float | None = None):
+    """A map drawn from the surfaces: a unit's top (structure), the interval from its top to a deeper unit's
+    (isopach), or each node's distance to the nearest pick the surface rests on (coverage); with contours, the picks
+    (used or set aside) and the property's outline. Each carries the surfaces' limits and errors."""
+    u = _user(request)
+    sc = scene_for(pid, _radius(radius_mi), u)
+    fo = sc.get("formations") or {}
+    fs = fo.get("surfaces") or {}
+    order = [x for x in F.MIDLAND_ORDER if x in fs] + sorted(x for x in fs if x not in F.MIDLAND_ORDER)
+    if not order:
+        raise HTTPException(422, "no formation surface is mapped here")
+    unit = unit or order[0]
+    if unit not in fs:
+        raise HTTPException(422, f"unit is one of the mapped units: {', '.join(order)}")
+    if interval_ft is not None and not 1 <= interval_ft <= 5000:
+        raise HTTPException(422, "interval_ft is from 1 to 5,000")
+
+    def used(un: str) -> set:
+        aside = {a["api"] for a in fs[un].get("set_aside") or []}
+        return {p["api"] for p in fo.get("picks") or [] if p["unit"] == un and p["subsea_ft"] is not None
+                and p["api"] not in aside}
+
+    shown = [unit]
+    if kind == "structure":
+        s = fs[unit]
+        grid, value = s["grid"], "subsea_ft"
+        stats = {"picks": s["picks"], "set_aside": len(s.get("set_aside") or []), "cross_validation":
+                 s.get("cross_validation"), "subsea_range_ft": s.get("subsea_range_ft")}
+        said = (f"the {unit} top, feet against sea level (below it is negative), interpolated from operators' "
+                "filed tops inside their hull; not a geologist's pick or a seismic surface")
+    elif kind == "isopach":
+        below = [x for x in order[order.index(unit) + 1:]]
+        lower = lower or (below[0] if below else None)
+        if lower not in fs or lower not in below:
+            raise HTTPException(422, f"lower is a mapped unit below {unit}: {', '.join(below) or 'none is mapped'}")
+        iso = F.isopach(fs[unit], fs[lower])
+        grid, value = iso["grid"], "thickness_ft"
+        stats = {k: iso[k] for k in ("nodes", "crossed_nodes", "thickness_ft", "error_ft_indication")}
+        said = iso["said_as"]
+        shown = [unit, lower]
+    elif kind == "coverage":
+        ok = used(unit)
+        xy = [(p["x"], p["y"]) for p in fo.get("picks") or [] if p["unit"] == unit and p["api"] in ok]
+        cov = F.coverage(fs[unit], xy)
+        grid, value = cov["grid"], "distance_ft"
+        stats = {"picks": cov["picks"], "distance_ft": cov["distance_ft"]}
+        said = cov["said_as"]
+    else:
+        raise HTTPException(422, "kind is structure, isopach or coverage")
+    picks = []
+    for un in shown:
+        ok = used(un)
+        picks += [{"api": p["api"], "unit": un, "x": p["x"], "y": p["y"], "subsea_ft": p["subsea_ft"],
+                   "used": p["api"] in ok} for p in fo.get("picks") or [] if p["unit"] == un]
+    return {
+        "kind": kind,
+        "unit": unit,
+        "lower": lower if kind == "isopach" else None,
+        "units": order,
+        "value": value,
+        "grid": grid,
+        "contours": F.contour_lines(grid, interval_ft),
+        "picks": picks,
+        "stats": stats,
+        "said_as": said,
+        "boundaries": sc.get("boundaries") or [],
+        "is_not": fo.get("is_not"),
+        "method": fo.get("method"),
+    }
 
 
 # -------------------------------------------------------------------------------------------- the economics --

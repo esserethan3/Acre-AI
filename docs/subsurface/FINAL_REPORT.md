@@ -13,7 +13,7 @@ held, so no well is drawn as surveyed until a person supplies one and it is revi
 
 Waiting on Ethan:
 
-1. Push: forty commits, this report's the last, sit on the local branch; the brief forbids pushing without the
+1. Push: forty-five commits, this report's the last, sit on the local branch; the brief forbids pushing without the
 go-ahead.
 2. Merge the water branch into it first, which should clear the three inherited ETL failures.
 3. Surveys: class A needs operators' or a licensed vendor's surveys; the upload and review path is built and
@@ -36,7 +36,7 @@ none differs.
 under Rule 13's 200 ft, filed figures and never a finding.
 - 85 / 3.4 ft: TWDB water wells within 10 miles of Section 70 / the median the water stood deeper at the 20 of them
 read in both 2016 and 2026: measurements at those wells, never the property's water.
-- 384 / 108: suite and browser checks passing; the only red is inherited (below).
+- 388 / 109: suite and browser checks passing; the only red is inherited (below).
 
 ## 1. What existed before: strong records, no subsurface view
 
@@ -126,7 +126,10 @@ change at the wells read in both years (at the 20 read in both 2016 and 2026 the
 and every reading as CSV; and the groundwater districts on TCEQ's layer, their boundaries drawn on the ground under
 the county and basin overviews (Section 70 lies wholly in Permian Basin UWCD; Mesa UWCD begins 6.5 miles north).
 Each says what it is not: never the property's water, a supply, a connection between wells, or a place freed of
-rules.
+rules. Since: each surface shoe beside the deepest water well within a mile of the well (52 of the 65 with a shoe
+have one, the shoe a median 1,299 ft below it, none reaching below a shoe: reported depths side by side, never a
+finding about a well); the water round the property in the property report and its PDF, one sentence each from the
+module that holds it; and the supply's district named beside each water alert, never scored.
 
 ## 3. What was reused rather than rebuilt
 
@@ -140,7 +143,7 @@ PDFs; openpyxl, pyproj, numpy and scipy, already pinned in requirements.txt.
 `platform/subsurface/`: 38 Python modules with the suite (scene, trajectory, mincurve, formations, measure,
 production, prodmonthly, economics, articles, alerts, county, basin, gltf, operators, notices, inventory, surveys,
 report, screen, water, rrcgis, uic, stories, well_report, protection, xsection, aquifers, groundwater, districts,
-api and the rest); about 19,900 lines with the viewer and its browser check. The viewer:
+api and the rest); about 20,100 lines with the viewer and its browser check. The viewer:
 `platform/portal/static/subsurface.{html,css,js}`. Vendored three.js. Data:
 `data/subsurface/rrcgis/martin-sec70.json`, `data/subsurface/production/martin-sec70.json.gz` (419 KB) and
 `data/subsurface/groundwater/martin-sec70.json.gz` (75 KB). `data/subsurface/operators/` (the operator profiles and
@@ -148,8 +151,8 @@ each county's bores by number, 6.1 MB). Seven portal tables: `subsurface_surveys
 `subsurface_water_alerts`, `subsurface_operator_watch`, `subsurface_notices`, `subsurface_screens` and
 `subsurface_stories`. Eighteen documents and this report in `docs/subsurface/`.
 
-Thirty-nine local commits on `feature/renovo-subsurface` before this report's own (b7af74ed to bd35e4e2): 329 files
-(257 of them the operator profiles data), about 23,900 lines added. Existing files touched: the portal's mount of
+Forty-four local commits on `feature/renovo-subsurface` before this report's own (b7af74ed to 7c3f5580): 329 files
+(257 of them the operator profiles data), about 24,200 lines added. Existing files touched: the portal's mount of
 the module (`app.py`), one line of `checks.sh`, and the property page's link to the viewer (`property.html`,
 `property.js`): 26 lines in all.
 
@@ -220,7 +223,7 @@ the corridors (not held). A scheduler for the builds and notices, and pushing an
 
 ## 11. Tests: what passed and what failed
 
-Passed: the subsurface suite, 384 of 384; the browser check, 108 of 108 against a running portal with software
+Passed: the subsurface suite, 388 of 388; the browser check, 109 of 109 against a running portal with software
 WebGL; pyright, 0 errors; the independent minimum-curvature cross-check; the production extract's reconciliation;
 every later block of the repository's gate (golden parcels, presentation, app smoke, engine regression, portal,
 tenancy, integration, subsurface, portal browser smoke, and the rest); the Khronos glTF validator on the scene's
@@ -286,12 +289,12 @@ described as production-ready.
 
 ## The feature matrix
 
-See FEATURE_MATRIX.md, which this report counts: 72 of 99 verified end to end, 16 tested or implemented, 1 not
+See FEATURE_MATRIX.md, which this report counts: 73 of 101 verified end to end, 17 tested or implemented, 1 not
 started, 10 blocked or awaiting authorization.
 
 ## Remaining work, in order
 
-1. Push and merge: Ethan's go-ahead to push `feature/renovo-subsurface` (forty commits), with the water branch
+1. Push and merge: Ethan's go-ahead to push `feature/renovo-subsurface` (forty-five commits), with the water branch
 merged in to clear the inherited ETL failures; then CI.
 2. Surveys for the wells that matter: Operators' or a vendor's surveys for the 15 drilled horizontals under Section
 70, uploaded and reviewed, so the section's own wells are class A.

@@ -23,10 +23,10 @@ under `records_requests/`, `records_requests/deeds/EMAIL_RULES.md`, `platform/do
 
 **The water requests' replies** follow `records_requests/water/REPLIES.md`: each is logged with `log_reply.py` (its
 date, kind and any fee in the request's log; each attachment's name, size and sha256), its records go to the store
-`REPLIES.md` names, and anything it needs back is a Gmail draft in the office's own thread for Ethan. An estimate gets
-an acceptance drafted the same day, since Ethan has said the cost does not matter (2026-11-01); paying is his, and no
-card or bank details are entered anywhere. No request is sent again to an office that has replied, and no person's
-name or personal address is kept, the requester's own included.
+`REPLIES.md` names, and anything it needs back is a Gmail draft in the office's own thread for Ethan. An estimate
+gets an acceptance drafted the same day, since Ethan has said the cost does not matter (2026-11-01); paying is
+Ethan's, and no card or bank details are entered anywhere. No request is sent again to an office that has replied,
+and no person's name or personal address is kept, the requester's own included.
 
 ## Rules that never change
 
@@ -42,7 +42,7 @@ a Texas county clerk, vendor or records office — read the full file, `ref-cler
   thing; a follow-up to a county that acknowledged is a short check-in referring to their reply; use the contact, form,
   portal or vendor the county gave; **when unsure, ask Ethan instead of sending**.
 - **Sending**: everything is a draft until Ethan reviews it and says to send. Do not submit external forms or portals
-  without his review. Record every draft, send and reply in `clerk_replies_tracker.csv`.
+  without Ethan's review. Record every draft, send and reply in `clerk_replies_tracker.csv`.
 
 **Across every program**:
 - Nothing is sent, no fee accepted, no data bought and no feed licensed without a person's decision (Ethan's).

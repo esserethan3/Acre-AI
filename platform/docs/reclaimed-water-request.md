@@ -6,7 +6,7 @@ requests, read that day: `records_requests/water/TCEQ_RECLAIMED_WATER_PACKET.md`
 follows this page's asks, and asks for an itemized estimate before any charge at all, because TCEQ fills a request
 costing $15 to $40 and invoices it unless an estimate is asked for.
 
-**Sent 2026-10-31; TCEQ's estimate of 2026-11-13.** The request went from Ethan's Gmail on 2026-10-31 at his
+**Sent 2026-10-31; TCEQ's estimate of 2026-11-13.** The request went from Ethan's Gmail on 2026-10-31 at Ethan's
 instruction, and TCEQ received it on 11-02 (PIR 122177). On 11-13 TCEQ wrote that it had located information
 responsive to the request and sent an Itemized Estimate of Charges: $72.00, for 240 minutes of non-programming labor
 and overhead, with no deposit. A written acceptance is due by the tenth business day after its letter, or the request

@@ -6617,10 +6617,20 @@ record cites by hash is on `main`.
   UTC), its ETL suite at 9,621 checks on this machine. Its runner-parity stage found the change reaches the
   earthquake source and ran it on the runner's terms, which passed in 147 seconds. Its smoke job, tests run 3820
   (id 50578714668), passed every step from 04:03 to 04:08 UTC, in 5.3 minutes, on its first attempt: its checkout
-  took 58 seconds. #348 merged with a merge commit, `a23176ee`, at 04:09 UTC. The push that merged it started the
-  full job on main, run 3821 (id 50579234230), which had not ended when this was written: its figures are owed to
-  the next record. The merge commit went to the working branch with the commit after it, under that commit's
-  `checks.sh`.
+  took 58 seconds. #348 merged with a merge commit, `a23176ee`, at 04:09 UTC. The push that merged it ran the full
+  job, run 3821 (id 50579234230), from 04:09 to 04:24 UTC: every suite and the type check passed, in 15.3 minutes,
+  against run 3819's 15.4. The ETL suite took 7.4 minutes against 7.7, the app smoke 14 seconds against 4, the
+  presentation suite 44 against 46, the portal suite 101 against 102, the tenancy suite 35 against 37 and the type
+  check 72 against 63; the checkout took 57 seconds against 65. The job ended 14.7 minutes inside its 30-minute
+  limit. The merge commit went to the working branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-20, #349:* a two-district stamp is said as two in the six other places that printed it as one name,
+  `a1cdd69d`. `checks.sh` passed in full in 21.2 minutes (04:09 to 04:30 UTC), its ETL suite at 9,624 checks on
+  this machine. Its runner-parity stage found the change reaches the earthquake source and ran it on the runner's
+  terms, which passed in 147 seconds. Its smoke job, tests run 3822 (id 50581155132), passed every step from 04:31
+  to 04:37 UTC, in 6.1 minutes, on its first attempt: its checkout took 50 seconds. #349 merged with a merge
+  commit, `e252bf41`, at 04:37 UTC. The push that merged it started the full job on main, run 3823 (id
+  50581736434), which had not ended when this was written: its figures are owed to the next record. The merge
+  commit went to the working branch with the commit after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -22135,3 +22145,20 @@ before everywhere.
 **What the suite holds.** A block of three checks (this section's title, at the end of `test_etl.py`): the energy
 score's penalty for two districts and for one; the list and the offers card's permit path; and the leads export, the
 springs line, the memo's action and the lot note.
+
+## The guides and platform docs name Ethan rather than a gendered pronoun (2026-12-20)
+
+**What was wrong.** After this file's own sweep ("This file names Ethan rather than a gendered pronoun"), four
+knowledge guides (09, 13, 15 and 18, under `docs/knowledge/guides/`) and four platform docs (`RUN.md`,
+`data-rights.md`, `reclaimed-water-request.md` and `water-coverage.md`) still gave Ethan a gendered pronoun, in nine
+lines.
+
+**The change.** Each names Ethan, or says their: "without Ethan's review", "on their own computer". A paragraph that
+a change lengthened past the line limit is wrapped again, and nothing else in it changes. Two table rows and one
+line of a code block were longer than the limit before and stay so. The coverage doc's paraphrase of a district's
+rule, of an operator who produces above the rate the operator represented, keeps the rule's own word. The records
+of the water requests under `records_requests/water/` are left as they are: their sent copies carry a fixed
+placeholder where the requester's address stood, and the suite reads it as written.
+
+**What the suite holds.** A block of one check (this section's title, at the end of `test_etl.py`): the seven docs
+hold no masculine pronoun, and no line of the coverage doc that names Ethan does.

@@ -57416,6 +57416,23 @@ check('" and ".join(x.strip() for x in str(gcd).split(" / ")) + " — permit req
       "the leads export, the springs line, the memo's action and the presentation's lot note say the districts as two")
 del _esjs20, _rdjs20, _ofjs20, _pnjs20, _twjs20, _srcjs20
 
+# -------------------- the guides and platform docs name Ethan rather than a gendered pronoun (2026-12-20)
+# Four knowledge guides and four platform docs gave Ethan a gendered pronoun in nine lines. They name Ethan, or say
+# their. A district rule paraphrased in water-coverage.md, of an operator who "produces above the rate he
+# represented", is the rule's own word and stays.
+print("\nthe guides and platform docs name Ethan rather than a gendered pronoun")
+_fspg20 = ("docs/knowledge/guides/09-water.md", "docs/knowledge/guides/13-land-records-and-deeds.md",
+           "docs/knowledge/guides/15-records-requests-and-outreach.md",
+           "docs/knowledge/guides/18-rules-and-guardrails.md", "platform/RUN.md", "platform/docs/data-rights.md",
+           "platform/docs/reclaimed-water-request.md")
+_mspg20 = r"\b(he|him|his|himself|He|His|Him)\b"
+_hipg20 = [f for f in _fspg20 if _re.search(_mspg20, open(os.path.join(_REPO, f), encoding="utf-8").read())]
+_wcpg20 = [ln for ln in open(os.path.join(_REPO, "platform", "docs", "water-coverage.md"), encoding="utf-8")
+           if "Ethan" in ln and _re.search(_mspg20, ln)]
+check(not _hipg20 and not _wcpg20,
+      f"the seven docs hold no masculine pronoun, and no line of water-coverage.md that names Ethan does ({_hipg20})")
+del _fspg20, _mspg20, _hipg20, _wcpg20
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

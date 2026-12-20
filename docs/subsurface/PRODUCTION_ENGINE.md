@@ -141,6 +141,12 @@ minutes (1.3 GB at its peak). Numbers only: no name is read, kept or returned.
   first twelve months a 1,000 ft for horizontals on a lease of their own, plays, and landing by filed tops (only
   where the filing gives a top below the FracFocus depth too; otherwise counted as not read). A number may not have
   drilled a bore it operates now.
+- Water sources, as filed: the FracFocus jobs with base water on a number's bores (joined by API number to
+  `data/water/fracfocus_tx.json.gz`), how many file a FracFocus 4.0 water-source table, and each category's share of
+  the water those tables cover, each table weighed by its job's water; a table short of 100% shows the rest as not
+  stated. 1,149 numbers have such jobs on their bores (105,477 jobs), 346 of them at least one table (10,923
+  tables). A job with no table is unknown, never taken as fresh water; the operator card says so, and the comparison
+  sets the produced-water share of two numbers side by side, empty where no table is filed.
 - Transfers (741,675 changes of the number of record), counties first filed in the last 36 months (expansion), and
   the share of active bores in the largest county (concentration). Corporate relationships are not in any record
   held; permits carry no operator number.

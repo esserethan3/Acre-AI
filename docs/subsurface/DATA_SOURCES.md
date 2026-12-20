@@ -22,7 +22,7 @@ Each record, where it comes from, how it is reached, and its state here:
 - **Completion water, proppant, TVD.** FracFocus registry download: bulk; in the store. State: in use.
 - **Where completion water came from.** FracFocus 4.0's water-source tables, in the registry download as held in
   `data/water/fracfocus_tx.json.gz`: each category in FracFocus's own words with its percent of the job's water.
-  Read by `sources.py`. State: in use.
+  Read by `sources.py`, and by `operators.py` for each number's bores. State: in use.
 - **Oilfield supply wells, disposal reported through TexNet, wastewater outfalls and their reported discharge,
   produced-water discharge applications, University Lands' charges.** The stores the parcel site lines read
   (`oilfield_supply_wells.json.gz`, `texnet_injection.json.gz`, `outfalls.json`, `dmr_flows.json`,

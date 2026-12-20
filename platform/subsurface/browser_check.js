@@ -511,6 +511,9 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
   await page.click('#pipeWater [data-pop]');
   await page.waitForFunction(() => document.querySelector('#opCard'), null, { timeout: 60000 }).catch(() => null);
   const pipeOp = await page.evaluate(() => { const c = document.querySelector('#opCard'); return c ? c.dataset.no : ''; });
+  const opWs = await page.evaluate(() => { const c = document.querySelector('#opCard'); return c ? c.textContent : ''; });
+  check(/Water sources, as filed/.test(opWs) && /(FracFocus jobs on its bores filed a water-source table|no FracFocus job with base water)/.test(opWs),
+    'the operator card says the water sources its bores\' FracFocus jobs filed, a job with no table said as unknown');
   check(/^\d{6}$/.test(pipeOp), `a pipeline operator's P-5 number opens that number's profile (${pipeOp})`);
   await page.click('.tabs button[data-view=viewer]');
   await page.check('[data-layer="aquifers"]');

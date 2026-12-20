@@ -12,6 +12,8 @@ READ (all held in this repository; nothing is fetched):
                                      number that reported each month, and the well bores on file for each
     data/oil/wells/<county>.json.gz  each bore's own records: completion date, horizontal, perforated length,
                                      FracFocus disclosure, plugging, filed formation tops and play
+    data/water/fracfocus_tx.json.gz  each FracFocus job's base water and, from FracFocus 4.0, its water-source table
+                                     (each category in FracFocus's own words with its percent of the job's water)
 
 CREDITED, AND HOW:
   - Production: every month filed, to the number of record that month, so a lease that changed hands gives each number
@@ -31,6 +33,9 @@ CREDITED, AND HOW:
     where the same filing gives a top below it too, read by the formation crosswalk in its basin. An inference,
     counted where it can be made; a depth no deeper top brackets, and a name the crosswalk does not read, are counted
     apart, never guessed; a play with no crosswalk (outside the Permian) is not read.
+  - Water sources, as filed: the FracFocus jobs on its bores with base water, how many file a water-source table,
+    and each category's share of the water those tables cover, each table weighed by its job's water. A job with no
+    table is unknown, never taken as fresh; a number may not have completed a bore it operates now.
   - Expansion: the counties where the number's first filed month falls in the 36 months to the latest month.
   - Concentration: the share of its active bores in its largest county, and how many counties hold nine in ten.
   - Transfers: each change of the number of record on a lease or gas well, with its month and the other number.
@@ -66,7 +71,9 @@ WELLS_META = os.path.join(ROOT, "data", "oil", "wells.meta.json")
 PRODUCTION = os.path.join(ROOT, "data", "oil", "production")
 OPERATORS = os.path.join(ROOT, "data", "oil", "operators.json.gz")
 OPERATORS_META = os.path.join(ROOT, "data", "oil", "operators.meta.json")
-VERSION = "subsurface-operators-1"
+FRACFOCUS = os.path.join(ROOT, "data", "water", "fracfocus_tx.json.gz")
+VERSION = "subsurface-operators-2"
+NOT_STATED = "not stated in the table"
 YEARS_FROM = 2005  # production by year is kept from here; earlier years are summed as one figure
 TREND_FROM = 2015  # the by-year medians of the bores' figures
 RECENT_MONTHS = 24  # transfers and completions listed for the watchlist
@@ -159,7 +166,8 @@ class _Acc:
 
     __slots__ = ("years", "first", "last", "months", "cc_first", "cc_last", "entities", "t_in", "t_out", "recent_t",
                  "bores", "cc_bores", "compl_years", "hz", "hz_years", "lat", "lat_years", "fluid", "prop", "fluids",
-                 "acid", "disclosures", "water_years", "per1000", "plays", "landing", "unread", "recent_c")
+                 "acid", "disclosures", "water_years", "per1000", "plays", "landing", "unread", "recent_c",
+                 "ws_jobs", "ws_tab", "ws_gal", "ws")
 
     def __init__(self) -> None:
         self.years: dict[int, list[float]] = defaultdict(lambda: [0.0, 0.0])
@@ -189,6 +197,34 @@ class _Acc:
         self.landing = Counter()
         self.unread = Counter()
         self.recent_c: list = []
+        self.ws_jobs = self.ws_tab = 0
+        self.ws_gal = 0.0
+        self.ws: dict[str, float] = {}
+
+
+def _ff_by_bore(path: str | None) -> tuple[dict, dict]:
+    """The FracFocus jobs with base water by the wells store's 8-digit bore number: [(gallons, table or None)], and
+    the store's dates. Nothing where the store is not held."""
+    if not path or not os.path.exists(path):
+        return {}, {}
+    d = _read_gz(path)
+    ix = {f: i for i, f in enumerate(d["meta"]["fields"])}
+    out: dict[str, list] = defaultdict(list)
+    for j in d["jobs"]:
+        api10, gal = str(j[ix["api10"]] or ""), j[ix["water_gal"]]
+        if len(api10) == 10 and api10.startswith("42") and gal and gal > 0:
+            out[api10[2:]].append((float(gal), j[ix["sources"]] or None))
+    m = d.get("meta") or {}
+    return dict(out), {"retrieved": m.get("retrieved"), "as_of": m.get("as_of")}
+
+
+def _water_sources(a: "_Acc") -> dict | None:
+    """The filed water-source mix of the jobs on a number's bores; None where no job with base water is on file."""
+    if not a.ws_jobs:
+        return None
+    shares = [[k, round(100.0 * v / a.ws_gal, 1)] for k, v in sorted(a.ws.items(), key=lambda kv: (-kv[1], kv[0]))
+              ] if a.ws_gal else []
+    return {"jobs": a.ws_jobs, "with_table": a.ws_tab, "shares": shares}
 
 
 def _landing(r: dict, basin: str | None) -> tuple[str | None, str | None]:
@@ -218,7 +254,7 @@ def _landing(r: dict, basin: str | None) -> tuple[str | None, str | None]:
 
 def build(out_dir: str = OUT_DIR, wells_dir: str = WELLS, production: str = PRODUCTION,
           operators_store: str = OPERATORS, operators_meta: str = OPERATORS_META, wells_meta: str = WELLS_META,
-          log=print) -> dict:
+          fracfocus: str | None = FRACFOCUS, log=print) -> dict:
     """Read the held stores and write profiles.json.gz, bores/<county>.json.gz and meta.json under out_dir."""
     t0 = time.time()
     pm = _read(os.path.join(production, "meta.json"))
@@ -227,6 +263,7 @@ def build(out_dir: str = OUT_DIR, wells_dir: str = WELLS, production: str = PROD
     om = _read(operators_meta)
     ostore = _read_gz(operators_store)["operators"]
     wm = _read(wells_meta) if os.path.exists(wells_meta) else {}
+    ff, ff_meta = _ff_by_bore(fracfocus)
     index = _read_gz(os.path.join(production, "index.json.gz"))["entities"]
     counts: Counter = Counter()
     acc: dict[str, _Acc] = defaultdict(_Acc)
@@ -367,6 +404,18 @@ def build(out_dir: str = OUT_DIR, wells_dir: str = WELLS, production: str = PROD
                     a.acid += 1
                 if f.get("water_gal") and yr and yr >= TREND_FROM:
                     a.water_years[yr] += f["water_gal"]
+            for gal, table in ff.get(api, ()):
+                a.ws_jobs += 1
+                if table:
+                    a.ws_tab += 1
+                    a.ws_gal += gal
+                    total = 0.0
+                    for cat, pct in table:
+                        if pct is not None:
+                            total += float(pct)
+                            a.ws[str(cat)] = a.ws.get(str(cat), 0.0) + gal * float(pct) / 100.0
+                    if total < 99.5:
+                        a.ws[NOT_STATED] = a.ws.get(NOT_STATED, 0.0) + gal * (100.0 - total) / 100.0
             if r.get("fluid_bbl_per_ft"):
                 a.fluid.append(r["fluid_bbl_per_ft"])
             if r.get("proppant_lb_per_ft"):
@@ -442,7 +491,8 @@ def build(out_dir: str = OUT_DIR, wells_dir: str = WELLS, production: str = PROD
                                                          for y, v in sorted(a.lat_years.items())}},
             "completion": {"disclosures": a.disclosures, "fluid": dict(a.fluids.most_common()), "acid": a.acid,
                            "fluid_bbl_per_ft": summary(a.fluid, 1), "proppant_lb_per_ft": summary(a.prop),
-                           "water_gal_by_year": {str(y): round(v) for y, v in sorted(a.water_years.items())}},
+                           "water_gal_by_year": {str(y): round(v) for y, v in sorted(a.water_years.items())},
+                           **({"water_sources": ws} if (ws := _water_sources(a)) else {})},
             "first12_liquids_per_1000_ft": summary(a.per1000),
             "plays": dict(a.plays.most_common()),
             "landing_by_tops": dict(a.landing.most_common()),
@@ -487,7 +537,8 @@ def build(out_dir: str = OUT_DIR, wells_dir: str = WELLS, production: str = PROD
                                       "latest_month": pm.get("latest_month"),
                                       "closed_through": pm.get("closed_through")},
                        "operators": {"version": om.get("version"), "built": om.get("built")},
-                       "wells": {"version": wm.get("version"), "built": wm.get("built")}},
+                       "wells": {"version": wm.get("version"), "built": wm.get("built")},
+                       "fracfocus": ff_meta},
         "latest_month": pm.get("latest_month"),
         "twelve_months": [_ym(lo12), _ym(latest)],
         "recent_from": _ym(lo_recent),
@@ -622,12 +673,24 @@ ROWS = [  # (label, how to read it from a profile, unit)
     ("perforated length, median", lambda p: p["lateral_ft"].get("median"), "ft"),
     ("perforated length, mean", lambda p: p["lateral_ft"].get("mean"), "ft"),
     ("FracFocus water a foot, median", lambda p: p["completion"]["fluid_bbl_per_ft"].get("median"), "bbl/ft"),
+    ("jobs filing a water-source table", lambda p: (p["completion"].get("water_sources") or {}).get("with_table"),
+     ""),
+    ("produced water, share of the tabled water", lambda p: _share(p, "Produced Water"), "%"),
     ("proppant a foot, median", lambda p: p["completion"]["proppant_lb_per_ft"].get("median"), "lb/ft"),
     ("first 12 months' liquids a 1,000 ft, median", lambda p: p["first12_liquids_per_1000_ft"].get("median"), "bbl"),
     ("completions in the last three years", lambda p: _last_years(p["completions_by_year"], 3), ""),
     ("largest county's share of active bores", lambda p: (p.get("concentration") or {}).get("share"), ""),
     ("counties first filed in the last 36 months", lambda p: len(p.get("expansion") or []), ""),
 ]
+
+
+def _share(p: dict, category: str):
+    """A category's share of the tabled water; None where no table is filed, nought only where tables are and none
+    names it."""
+    ws = p["completion"].get("water_sources") or {}
+    if not ws.get("with_table"):
+        return None
+    return next((v for k, v in ws["shares"] if k == category), 0.0)
 
 
 def _latest_year(p: dict, i: int):

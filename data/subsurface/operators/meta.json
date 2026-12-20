@@ -1,5 +1,9 @@
 {
  "built_from": {
+  "fracfocus": {
+   "as_of": "2026-10-29",
+   "retrieved": "2026-10-29"
+  },
   "operators": {
    "built": "2026-11-11",
    "version": "oil-operators-1"
@@ -17,7 +21,7 @@
  },
  "bytes": {
   "bores": 2437626,
-  "profiles": 3314682
+  "profiles": 3345995
  },
  "completions_from": "2024-11-17",
  "counts": {
@@ -149,6 +153,6 @@
   "2025-09",
   "2026-08"
  ],
- "version": "subsurface-operators-1",
+ "version": "subsurface-operators-2",
  "years_from": 2005
 }

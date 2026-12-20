@@ -49,6 +49,7 @@ it in a running portal with real records.
 | Operators | isolate a number's wells in 3D | Verified end to end |
 | Operators | watchlist: numbers a workspace follows, what each store refresh adds | Verified end to end |
 | Operators | transfers of a lease between numbers, by month; current and historical numbers | Tested |
+| Operators | water sources as filed: each number's FracFocus 4.0 tables, weighed by job | Verified end to end |
 | Operators | corporate relationships between numbers | Blocked by missing data (no record links two numbers) |
 | Land | survey polygon, roll and drawn acreage, footage under, P-16 tracts' acres | Verified end to end |
 | Land | the county research linked: counts on the property card, a link to the workspace | Verified end to end |

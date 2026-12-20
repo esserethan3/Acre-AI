@@ -2619,7 +2619,14 @@ def _op_fixture(root: str, tamper: bool = False) -> dict:
     wj(os.path.join(root, "wells", "003.json.gz"), {"wells": [
         {"api": "00300001", "horizontal": False, "plugged": "2018-07-01", "compl": "2009-12-01", "play": "Barnett"}]})
     wj(os.path.join(root, "wells.meta.json"), {"version": "t", "built": "2026-11-17"})
+    # FracFocus, made up for the test: a tabled job on 31700001, an untabled one on 31700002, a short table on 31700003
+    fields = ["api10", "job_end", "water_gal", "sources"]
+    wj(os.path.join(root, "fracfocus.json.gz"), {"meta": {"fields": fields, "retrieved": "t", "as_of": "t"}, "jobs": [
+        ["4231700001", "2025-03-01", 16800000.0, [["Produced Water", 75.0], ["Groundwater, < 1000TDS", 25.0]]],
+        ["4231700002", "2026-06-01", 20000000.0, None],
+        ["4231700003", "2023-02-01", 4000000.0, [["Groundwater, < 1000TDS", 90.0]]]]})
     return {"wells_dir": os.path.join(root, "wells"), "production": pr,
+            "fracfocus": os.path.join(root, "fracfocus.json.gz"),
             "operators_store": os.path.join(root, "operators.json.gz"),
             "operators_meta": os.path.join(root, "operators.meta.json"),
             "wells_meta": os.path.join(root, "wells.meta.json")}
@@ -2666,6 +2673,13 @@ def _operators() -> None:
               and b003 == {"now": {}, "last": {"00300001": "222222"}} and "31799999" not in json.dumps(b317),
               "bores: the number of record now, the last number of a gas well that left the cycle, and none for a "
               "bore on no lease with a month")
+        check(c["completion"].get("water_sources") == {"jobs": 2, "with_table": 1, "shares": [
+                  ["Produced Water", 75.0], ["Groundwater, < 1000TDS", 25.0]]}
+              and b["completion"].get("water_sources") == {"jobs": 1, "with_table": 1, "shares": [
+                  ["Groundwater, < 1000TDS", 90.0], [OP.NOT_STATED, 10.0]]}
+              and "water_sources" not in a["completion"] and m["built_from"]["fracfocus"]["retrieved"] == "t",
+              "water sources as filed: each table weighed by its job's water, a job with no table counted and said "
+              "unknown, a short table's rest not stated, and nothing for a number with no job on file")
         check(c["bores"] == {"active": 2, "plugged_on_current": 0, "historical": 0, "horizontal": 2}
               and b["bores"]["historical"] == 1 and b["bores"]["active"] == 1,
               "active and historical bores counted apart")

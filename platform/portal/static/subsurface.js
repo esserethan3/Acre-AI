@@ -1637,6 +1637,7 @@ async function openOperator(no) {
       ['Perforated length, ft', opS(p.lateral_ft)],
       ['FracFocus water a foot, bbl', opS(cs.fluid_bbl_per_ft, 1)], ['Proppant a foot, lb', opS(cs.proppant_lb_per_ft)],
       ['Fluid systems disclosed', `${opList(cs.fluid)}; acid in ${fmt(cs.acid)} of ${fmt(cs.disclosures)} disclosures`],
+      ['Water sources, as filed', cs.water_sources ? `${fmt(cs.water_sources.with_table)} of ${fmt(cs.water_sources.jobs)} FracFocus jobs on its bores filed a water-source table${cs.water_sources.shares.length ? ': ' + cs.water_sources.shares.map(([k, v]) => `${esc(k)} ${fmt(v, 1)}%`).join(', ') : ''} <span class="muted">(each table weighed by its job's water; a job with no table is unknown, never fresh; a number may not have completed a bore it operates now)</span>` : 'no FracFocus job with base water on its bores'],
       ['First 12 months\' liquids a 1,000 ft, bbl (horizontals on a lease of their own)', opS(p.first12_liquids_per_1000_ft)],
       ['Plays', opList(p.plays)],
       ['Concentration', c ? `${fmt(c.share * 100, 1)}% of its active bores in ${nm(c.largest_county)} County; ${fmt(c.counties_for_90pct)} counties hold nine in ten` : '—'],

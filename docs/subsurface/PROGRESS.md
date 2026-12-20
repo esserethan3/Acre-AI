@@ -322,6 +322,12 @@
   county files no table, or nothing is held nearby, the section says so and makes nothing up: no share, split, well
   count or zero; near a city the outfall table stops at the nearest ten. Suite 407 of 407.
 
+- Water sources as filed, by operator number (brief sections 18 and 20): the operator build joins each number's
+  bores to FracFocus by API and keeps the filed water-source mix of their jobs, each table weighed by its job's
+  water (1,149 numbers with jobs, 346 with a table); the operator card says it beside the fluid systems, with what
+  it is not, and the comparison adds the jobs filing a table and the produced-water share. The rebuilt profiles
+  differ from the last build only by the new field. Suite 408 of 408; browser check 116 of 116.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

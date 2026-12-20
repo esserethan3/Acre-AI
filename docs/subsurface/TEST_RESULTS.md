@@ -4,6 +4,9 @@ Recorded 2026-12-20 (UTC) on branch `feature/renovo-subsurface`. Every figure he
 
 ## The suite (`platform/subsurface/test_subsurface.py`)
 
+408 of 408 checks passed. The one added: on the operator builder's hand-worked stores, a made-up FracFocus file
+gives a number's water sources as filed, each table weighed by its job's water, a job with no table counted and said
+unknown, a short table's rest not stated, and nothing for a number with no job on file. Before it,
 407 of 407 checks passed. The 2 added: the property report carries the supply leads by number, the property's own
 among them, and where the completion water comes from, filed, estimated and round the property, each said for what
 it is; and a place in a county that files no table (Austin) gets no share, split, well count or zero made up, the
@@ -189,6 +192,7 @@ suite's optional values were made explicit. The subsurface package is not among 
 
 ## The browser (`platform/subsurface/browser_check.js`)
 
+116 of 116 checks passed with the operator card's water sources as filed. Before it,
 115 of 115 checks passed with where the completion water comes from (the Water tab's section: the filed mix by year
 and near the property, the planned demand set out in it as an estimate, the sources round the property kept apart,
 the CSV of the filed mix). Before it,

@@ -185,6 +185,13 @@
   operator changes, the overviews drawn to the timeline's year, a new screenshot of the period, thirty commits,
   suite 355 and browser check 96.
 
+- A well's path by tract in plan (brief section 12, lateral footage by tract; `GET /footage`): the tracts of the
+  Commission's survey drawing the path crosses, by number, with the plan length inside each and the part the
+  completion's perforated interval covers, in the inspector and the well report, each figure said by the well's
+  geometry class: on a surveyed path, approximate on a path built from the records, planned on a permitted path never
+  drilled, none for a well of locations only. A research figure: not an allocation, a unit share or a royalty
+  entitlement, and the drawing is not a title survey. Suite 358 of 358; browser check 97 of 97.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

@@ -429,6 +429,9 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
   const psm = await page.evaluate(async (pid) => (await (await fetch(`/api/v1/subsurface/protection?pid=${encodeURIComponent(pid)}`)).json()).summary, PID);
   await page.evaluate(() => { const s = window.__subsurface; s.select(s.state.sc.wells.findIndex(w => w.api8 === '31743576')); s.setView('shallow', false); });
   await page.waitForFunction(() => /Against the shoe/.test(document.querySelector('#inspector').textContent), null, { timeout: 30000 }).catch(() => null);
+  await page.waitForFunction(() => /Section \d+, Block/.test((document.querySelector('#tractFoot') || {}).textContent || ''), null, { timeout: 30000 }).catch(() => null);
+  const tfo = await page.evaluate(() => (document.querySelector('#tractFoot') || {}).textContent || '');
+  check(/Section \d+, Block [^,]+, Abstract \d+: [\d,]+ ft/.test(tfo) && /not an allocation/.test(tfo) && /(approximate|planned|surveyed)/.test(tfo), 'the inspector gives the path by tract in plan, by number, said by its class and as a research figure');
   const pin = (await page.textContent('#inspector')).replace(/\s+/g, ' ');
   check(npr > 0 && psm && npr <= psm.with_letter + psm.with_shoe && /Groundwater protection, as filed/.test(pin) && /within the 200 ft above the shoe/.test(pin) && /never a finding/.test(pin),
     `groundwater protection: ${npr} rings (letters and shoes) on the wells' own paths, the well's figures in the inspector, never a finding`);

@@ -22,6 +22,7 @@ scene. Nothing here writes to the portal's database.
     GET  /tracts?pid=                              the tracts round the property by number (the survey drawing)
     GET  /uic?pid=                                 injection and disposal wells round the property (UIC), numbers
     GET  /protection?pid=                          each well's protection depth, shoe, H-15 and W-3, as filed
+    GET  /footage?pid=&api=                        a well's path by tract in plan, by number (the survey drawing)
     GET  /report/well?pid=&api=&fmt=html|md|json|pdf   one well's report from the scene's record of it; no name
     GET  /stories?pid=, GET /stories/{id}           a workspace's own stories over a property: views and words
     POST /stories, /stories/{id}, /stories/{id}/remove   keep, change, forget a story (analysts, administrators)
@@ -75,7 +76,7 @@ from fastapi.responses import HTMLResponse, PlainTextResponse, Response
 from . import flags as FL, measure as M, report as REP, scene as SC, screen as SCR, store, water as W, wellid
 from . import alerts as AL, articles as AR, economics as EC, formations as F, geodesy, production as PR
 from . import basin as BA, county as CO, gltf as GL, inventory as INV, notices as NO, operators as OP, surveys as SV
-from . import protection as PROT, stories as ST, uic as UIC, well_report as WR
+from . import protection as PROT, quality as QU, stories as ST, uic as UIC, well_report as WR
 
 router = APIRouter(prefix="/api/v1/subsurface", tags=["subsurface"])
 _h: dict = {}
@@ -374,7 +375,8 @@ def report_well(request: Request, pid: str, api: str, fmt: str = "html", radius_
         op = None
     f = WR.facts(sc, w, tract=SCR._surface_tracts([w], tr).get(w["api"]) if tr else None, operator=op,
                  nearest_disposal_ft=SCR._nearest(w, SCR._disposal(_injection(sc))),
-                 protection=PROT.for_scene(sc)["wells"].get(str(w.get("api8") or "")))
+                 protection=PROT.for_scene(sc)["wells"].get(str(w.get("api8") or "")),
+                 tract_footage=SCR.footage_by_tract(w, tr) if tr else None)
     if fmt == "json":
         return f
     if fmt == "md":
@@ -908,6 +910,20 @@ def uic_get(request: Request, pid: str, radius_mi: float | None = None):
     interval, rate and pressure, what the H-10 reports carried, and the unit each interval lies in (inferred)."""
     u = _user(request)
     return _injection(scene_for(pid, _radius(radius_mi), u))
+
+
+@router.get("/footage")
+def footage(request: Request, pid: str, api: str, radius_mi: float | None = None):
+    """The tracts a well's path crosses in plan, by number, with the plan length inside each and its perforated part:
+    a research figure from the Commission's survey drawing, not an allocation or an entitlement."""
+    u = _user(request)
+    sc = scene_for(pid, _radius(radius_mi), u)
+    w = _well(sc, api)
+    tr = _tracts(sc)
+    if not tr:
+        raise HTTPException(404, "no tract outlines are held round this property")
+    return {"api": w["api"], "class": w["class"], "basis": QU.footage_basis(w["class"]),
+            "tracts": SCR.footage_by_tract(w, tr), "is_not": SCR.FOOTAGE_IS_NOT}
 
 
 @router.get("/protection")

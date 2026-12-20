@@ -176,6 +176,30 @@ def _surface_tracts(ws: list, tracts: list) -> dict:
     return out
 
 
+FOOTAGE_IS_NOT = ("the path's plan length inside each tract of the Commission's survey drawing: a research figure, "
+                  "not an allocation, a unit share or a royalty entitlement, and the drawing is not a title survey")
+
+
+def footage_by_tract(w: dict, tracts: list) -> list[dict]:
+    """The tracts a well's path crosses in plan, by number, with the plan length inside each and the part of it that
+    the completion's perforated interval covers where that is placed on the path; longest first."""
+    from . import measure as M
+
+    path = w.get("path") or []
+    perfs = [p["path"] for p in w.get("perforations") or [] if p.get("path")]
+    out = []
+    for t in tracts:
+        ring = t.get("ring")
+        if not ring or len(path) < 2:
+            continue
+        f = M.footage_inside(path, [ring])["plan_ft"]
+        if f < 1:
+            continue
+        pf = sum(M.footage_inside(pp, [ring])["plan_ft"] for pp in perfs) if perfs else None
+        out.append({**tract_label(t), "plan_ft": round(f), "perforated_plan_ft": None if pf is None else round(pf)})
+    return sorted(out, key=lambda r: -r["plan_ft"])
+
+
 def _unit_of(w: dict) -> set[str]:
     out = set()
     land = (w.get("landing") or {}).get("unit")

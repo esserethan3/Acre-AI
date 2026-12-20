@@ -4,35 +4,39 @@ Recorded 2026-12-20 (UTC) on branch `feature/renovo-subsurface`. Every figure he
 
 ## The suite (`platform/subsurface/test_subsurface.py`)
 
-355 of 355 checks passed. The 4 added with the timeline: a period compared from a month kept in a story, and one
-from a day not the first of a month refused; a change of number on a lease's months one event, dated its first
-month, and a run of the same number none; round Section 70 the operator changes on the wells' leases, numbers only,
-as many as the leases' runs give, listed by the well report. Before them, 351 of 351 checks passed. The 15 added
-with groundwater protection and the depth window: a depth against a shoe at the 200 ft edge, beyond it and below it;
-a letter dated after the completion said so; casing strings as filed, a blank kept blank; the distance down to the
-shallowest perforation and the tops between; a permit's landing said estimated; the summary; round Section 70 the
-counts `protectiondepths.against_casing` gives over the same wells; a well with no letter or no shoe read against
-nothing; one well worked out again from its path; no name; the report's section; the route; a story's depth window
-kept with an open end, and one with its top below its bottom or with no end refused. Before them, 336 of 336 checks
-passed. The 5 added with one well's report: its operator, lease and field by number, its surface tract and nearest
-disposal well; its production on its basis, the decline said to be modelled, the survey on file and a disagreement
-between two records raised; no operator, lease or survey name; a permit's missing figures said to be not on file;
-the route's page, Markdown, refusals. Before them, 331 of 331 checks passed. The 13 added with the stories: a step
-kept to the viewer's keys, each checked, its formation tops by the crosswalk's names; six stories stated wrongly
-refused; one kept, listed, changed; a member plays it, a viewer cannot keep one, another workspace finds none; the
-route's refusal; removal; the rollback. Before them, 318 of 318 checks passed. The 8 added with the injection and
-disposal wells: a store worked out by hand (the wells in the square nearest first, an interval stated upside down
-set aside and said so, a missing reported volume kept missing); round Section 70, four wells, three disposal and one
-recovery, with no name; two disposal intervals read in the San Andres as an inference; one below the deepest mapped
-top given no unit, with why; the screener's distance from a disposal well (45 wells within a mile, worked out
-again); each row's distance, and the filter refused where none is held; the route. Before them, 310 of 310 checks
-passed. The 8 added with the tracts round the property: the 56 of the survey drawing, by number only; Section 70,
-Block B, and Abstract 346 holding the 24 wells under the property or on it; a neighbouring tract, Section 73, Block
-B, holding 26 wells, worked out again from its outline; a tract not held and an abstract stated wrongly, refused; no
-tract screened where no outlines are held; each row's surface tract (the 9 surfaces on the property read as Section
-70); and the route, by number only. Before them, 302 of 302 checks passed. The 4 added with the lease and field
-numbers: a lease id written whole, as district and number, and as the number (3 bores on one lease); a field number
-(87 bores) and its first five digits; a lease and a field stated wrongly, refused. Before them, 298 of 298 checks
+358 of 358 checks passed. The 3 added with a path by tract: worked out by hand on two squares (1,000 and 500 ft,
+each with its perforated part; a vertical path crossing none); 42-317-43576 against the survey drawing, its tracts'
+footage adding up and numbers only; the route and the well report giving the same tracts, each said by its class (a
+permitted path as planned, a well of locations only as none), a well not in the scene not found. Before them, 355 of
+355 checks passed. The 4 added with the timeline: a period compared from a month kept in a story, and one from a day
+not the first of a month refused; a change of number on a lease's months one event, dated its first month, and a run
+of the same number none; round Section 70 the operator changes on the wells' leases, numbers only, as many as the
+leases' runs give, listed by the well report. Before them, 351 of 351 checks passed. The 15 added with groundwater
+protection and the depth window: a depth against a shoe at the 200 ft edge, beyond it and below it; a letter dated
+after the completion said so; casing strings as filed, a blank kept blank; the distance down to the shallowest
+perforation and the tops between; a permit's landing said estimated; the summary; round Section 70 the counts
+`protectiondepths.against_casing` gives over the same wells; a well with no letter or no shoe read against nothing;
+one well worked out again from its path; no name; the report's section; the route; a story's depth window kept with
+an open end, and one with its top below its bottom or with no end refused. Before them, 336 of 336 checks passed.
+The 5 added with one well's report: its operator, lease and field by number, its surface tract and nearest disposal
+well; its production on its basis, the decline said to be modelled, the survey on file and a disagreement between
+two records raised; no operator, lease or survey name; a permit's missing figures said to be not on file; the
+route's page, Markdown, refusals. Before them, 331 of 331 checks passed. The 13 added with the stories: a step kept
+to the viewer's keys, each checked, its formation tops by the crosswalk's names; six stories stated wrongly refused;
+one kept, listed, changed; a member plays it, a viewer cannot keep one, another workspace finds none; the route's
+refusal; removal; the rollback. Before them, 318 of 318 checks passed. The 8 added with the injection and disposal
+wells: a store worked out by hand (the wells in the square nearest first, an interval stated upside down set aside
+and said so, a missing reported volume kept missing); round Section 70, four wells, three disposal and one recovery,
+with no name; two disposal intervals read in the San Andres as an inference; one below the deepest mapped top given
+no unit, with why; the screener's distance from a disposal well (45 wells within a mile, worked out again); each
+row's distance, and the filter refused where none is held; the route. Before them, 310 of 310 checks passed. The 8
+added with the tracts round the property: the 56 of the survey drawing, by number only; Section 70, Block B, and
+Abstract 346 holding the 24 wells under the property or on it; a neighbouring tract, Section 73, Block B, holding 26
+wells, worked out again from its outline; a tract not held and an abstract stated wrongly, refused; no tract
+screened where no outlines are held; each row's surface tract (the 9 surfaces on the property read as Section 70);
+and the route, by number only. Before them, 302 of 302 checks passed. The 4 added with the lease and field numbers:
+a lease id written whole, as district and number, and as the number (3 bores on one lease); a field number (87
+bores) and its first five digits; a lease and a field stated wrongly, refused. Before them, 298 of 298 checks
 passed. The 21 added with the screener: by operator number and county code; by permit date, API number and play; by
 depth, a well without one left out and said so; by oil to date and disclosed water; a water minimum of nought
 keeping the 73 wells with a disclosure, not the 39 without; by distance from the property's polygon and from a
@@ -126,27 +130,28 @@ a scratch folder and not as a dependency: no error, warning, info or hint.
 
 ## The browser (`platform/subsurface/browser_check.js`)
 
-96 of 96 checks passed with the county and basin overviews following the timeline (at 2010 fewer sticks than with
-every record, and the legend counting at that year). Before it, 94 of 94 checks passed with the timeline (a month
-chosen goes to its last day, a step goes one year, the period from 2022-01 to the latest record counted by event
-date and by arrival, and cleared), the two demonstration stories played through their disposal and protection steps,
-and a redraw of the wells keeping the water wells, injection wells and rings pickable. Before it, 90 of 90 checks
-passed with groundwater protection (rings on the wells' own paths, the inspector's figures for one well, the Water
-tab's list of the wells with both figures) and the depth window (the surface to 3,000 ft at 4×, the surfaces wholly
-below it not drawn, kept in the address; a top below its bottom refused; all depths again). Before it, 86 of 86
-checks passed with one well's report, linked from the inspector, with its open questions and no name. Before it, 85
-of 85 checks passed with a person's own story (two steps kept in the workspace; opened by its link and played step
-by step, the well selected again, the words shown as written, never as markup). Before it, 83 of 83 checks passed
-with the injection and disposal wells (drawn with their permitted intervals and inspected; the Water tab's table, a
-permit and not what was injected). Before them, 81 of 81 checks passed with the tracts round the property (a
-neighbouring tract, Section 73, Block B, screened as the route counts it; the tracts drawn and the one under the
-cursor read by number) and the inspector's numbers (operator, lease and field, and the surface tract). Before them,
-78 of 78 checks passed with a lease id screened within the drawn area, as the route counts them. Before it, 77 of 77
-checks passed with the screener (an area of about 826 acres drawn on the ground in 3D with four clicks; the 30 wells
-it holds screened, as many as the route counts; combined with a status, as the route counts; shown alone in 3D and
-every well back; saved, with none entered or left; the CSV, numbers and codes, no name). Before it, 70 of 70 checks
-passed with the corridors (room in the Strawn at a stated 880 ft, drawn dashed and named hypothetical) and the basin
-(8 counties, 113,281 segments, 12.5 to 14.6 frames a second on software rendering, and back). Before them, 66 of 66
+97 of 97 checks passed with the inspector giving a well's path by tract in plan. Before it, 96 of 96 checks passed
+with the county and basin overviews following the timeline (at 2010 fewer sticks than with every record, and the
+legend counting at that year). Before it, 94 of 94 checks passed with the timeline (a month chosen goes to its last
+day, a step goes one year, the period from 2022-01 to the latest record counted by event date and by arrival, and
+cleared), the two demonstration stories played through their disposal and protection steps, and a redraw of the
+wells keeping the water wells, injection wells and rings pickable. Before it, 90 of 90 checks passed with
+groundwater protection (rings on the wells' own paths, the inspector's figures for one well, the Water tab's list of
+the wells with both figures) and the depth window (the surface to 3,000 ft at 4×, the surfaces wholly below it not
+drawn, kept in the address; a top below its bottom refused; all depths again). Before it, 86 of 86 checks passed
+with one well's report, linked from the inspector, with its open questions and no name. Before it, 85 of 85 checks
+passed with a person's own story (two steps kept in the workspace; opened by its link and played step by step, the
+well selected again, the words shown as written, never as markup). Before it, 83 of 83 checks passed with the
+injection and disposal wells (drawn with their permitted intervals and inspected; the Water tab's table, a permit
+and not what was injected). Before them, 81 of 81 checks passed with the tracts round the property (a neighbouring
+tract, Section 73, Block B, screened as the route counts it; the tracts drawn and the one under the cursor read by
+number) and the inspector's numbers (operator, lease and field, and the surface tract). Before them, 78 of 78 checks
+passed with a lease id screened within the drawn area, as the route counts them. Before it, 77 of 77 checks passed
+with the screener (an area of about 826 acres drawn on the ground in 3D with four clicks; the 30 wells it holds
+screened, as many as the route counts; combined with a status, as the route counts; shown alone in 3D and every well
+back; saved, with none entered or left; the CSV, numbers and codes, no name). Before it, 70 of 70 checks passed with
+the corridors (room in the Strawn at a stated 880 ft, drawn dashed and named hypothetical) and the basin (8
+counties, 113,281 segments, 12.5 to 14.6 frames a second on software rendering, and back). Before them, 66 of 66
 checks passed with the notices (a sweep from the Activity tab, kept in the workspace, the provider the outbox,
 nothing sent). Before them, 65 of 65 checks passed with the layer order (the formation surfaces moved to the top are
 drawn over the rest; the order kept in the address and restored; back to the default). Before it, 62 of 62 checks

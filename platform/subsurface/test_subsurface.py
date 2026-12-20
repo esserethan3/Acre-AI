@@ -1829,6 +1829,56 @@ except Exception as exc:  # noqa: BLE001
     check(False, f"operator changes ({type(exc).__name__}: {exc})")
 
 
+def _footage() -> None:
+    """A path by tract in plan: worked out by hand on two squares, then 42-317-43576 against the survey drawing."""
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    from subsurface import api as API, measure as M, scene as SCN, screen as SCR, well_report as WR
+
+    sq = lambda x0: [[x0, -500.0], [x0 + 1000.0, -500.0], [x0 + 1000.0, 500.0], [x0, 500.0]]  # noqa: E731
+    tracts = [{"ring": sq(0.0), "section": "1", "block": "B", "abstract": "317001"},
+              {"ring": sq(1000.0), "section": "2", "block": "B", "abstract": "317002"}]
+    w = {"path": [[0.0, 0.0, 100.0], [0.0, 0.0, -9000.0], [1500.0, 0.0, -9000.0]],
+         "perforations": [{"path": [[500.0, 0.0, -9000.0], [1500.0, 0.0, -9000.0]]}]}
+    ft = SCR.footage_by_tract(w, tracts)
+    check([(t["section"], t["plan_ft"], t["perforated_plan_ft"]) for t in ft] == [("1", 1000, 500), ("2", 500, 500)]
+          and ft[0]["abstract"] == "001" and SCR.footage_by_tract({"path": w["path"][:2]}, tracts) == [],
+          "a path by tract in plan, worked out by hand: 1,000 and 500 ft, each with its perforated part; a vertical "
+          "path crosses none")
+    pid = "tx:48317:a346:bB:s70"
+    sc = API.scene_for(pid, SCN.DEFAULT_RADIUS_MI)
+    w = API._well(sc, "42-317-43576")
+    tr = API._tracts(sc)
+    ft = SCR.footage_by_tract(w, tr)
+    plan = sum(x for x in (M.footage_inside(w["path"], [t["ring"]])["plan_ft"] for t in tr) if x >= 1)
+    check(ft and abs(sum(t["plan_ft"] for t in ft) - plan) <= len(ft)
+          and all(t["perforated_plan_ft"] is None or t["perforated_plan_ft"] <= t["plan_ft"] + 1 for t in ft)
+          and not any(k in t for t in ft for k in ("name", "survey")),
+          f"42-317-43576 crosses {len(ft)} tracts in plan, {sum(t['plan_ft'] for t in ft):,} ft, by number only")
+    md = WR.markdown(WR.facts(sc, w, tract_footage=ft))
+    app = FastAPI()
+    API.bind(current=lambda req: {"id": 1, "role": "analyst", "workspace_id": 1, "workspace": {"plan": "pro"}})
+    app.include_router(API.router)
+    cl = TestClient(app)
+    r = cl.get(f"/api/v1/subsurface/footage?pid={pid}&api=42-317-43576")
+    d = cl.get(f"/api/v1/subsurface/footage?pid={pid}&api=42-317-42212").json()
+    c = cl.get(f"/api/v1/subsurface/footage?pid={pid}&api=42-317-10251").json()
+    check(r.status_code == 200 and r.json()["tracts"] == ft and "not an allocation" in r.json()["is_not"]
+          and r.json()["basis"].startswith("approximate") and d["basis"].startswith("planned: on the permitted path")
+          and c["tracts"] == [] and c["basis"].startswith("none") and "**Path by tract, in plan:** Section" in md
+          and "(approximate: on the path built" in md
+          and cl.get(f"/api/v1/subsurface/footage?pid={pid}&api=42-317-99999").status_code == 404,
+          "the route and the well report give the same tracts, each said by its class (a permitted path as planned, "
+          "a well of locations only as none); a well not in the scene is not found")
+
+
+try:
+    _footage()
+except Exception as exc:  # noqa: BLE001
+    check(False, f"footage by tract ({type(exc).__name__}: {exc})")
+
+
 # ----------------------------------------------------------------------------------- operators, statewide --
 print("operators by number")
 

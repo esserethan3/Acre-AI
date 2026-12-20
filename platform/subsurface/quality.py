@@ -58,5 +58,18 @@ def allows(cls: str, measurement: str) -> bool | str:
     return CLASSES[cls]["measure"].get(measurement, False)
 
 
+FOOTAGE_BASIS = {
+    "A": "on the surveyed path",
+    "B": "approximate: on the path built from the well's records, its estimated parts included",
+    "C": "none: a well of locations only has no path drawn under ground",
+    "D": "planned: on the permitted path, not an as-drilled one",
+}
+
+
+def footage_basis(cls: str) -> str:
+    """What a footage measured along a well's path stands on, by its class (allows(cls, "footage_under"))."""
+    return FOOTAGE_BASIS[cls]
+
+
 def legend() -> list[dict]:
     return [describe(c) for c in sorted(CLASSES)]

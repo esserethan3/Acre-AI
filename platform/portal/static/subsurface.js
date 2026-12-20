@@ -825,6 +825,19 @@ function fieldCell(w) {
   const f = [...new Set(leasesOf(w).map(L => L.field_no).filter(Boolean))];
   return f.length ? `<code>${esc(f.join(' '))}</code>` : '<span class="muted">none on file</span>';
 }
+async function loadFootage(w) {   // the path by tract in plan, from the survey drawing: numbers only
+  const c = (state.footCache = state.footCache || {});
+  if (!c[w.api]) {
+    try { const r = await fetch(`${API}/footage?${OPQ()}&api=${encodeURIComponent(w.api)}`); c[w.api] = r.ok ? await r.json() : { tracts: null, detail: (await r.json().catch(() => ({}))).detail }; }
+    catch (e) { c[w.api] = { tracts: null }; }
+  }
+  const d = c[w.api], el = $('#tractFoot');
+  if (!el || state.selected === null || state.sc.wells[state.selected].api !== w.api) return;
+  el.className = '';
+  el.innerHTML = d.tracts === null ? `<span class="muted">${esc(d.detail || 'not read here')}</span>` : d.tracts.length
+    ? d.tracts.map(t => `${esc(tractText(t))}: ${fmt(t.plan_ft)} ft${t.perforated_plan_ft ? ` <span class="muted">(${fmt(t.perforated_plan_ft)} perforated)</span>` : ''}`).join('<br>') + `<div class="muted small">${esc(d.basis)}. ${esc(d.is_not)}.</div>`
+    : `<span class="muted">${d.class === 'C' ? esc(d.basis) : 'none: no plan length of the path crosses a tract held here'}</span>`;
+}
 function tractCell(w) {
   const s = w.surface, t = s && s.x !== undefined && s.x !== null ? tractAt(s.x, s.y) : null;
   return t ? `${esc(tractText(t))} <span class="muted">(the surface location on the Commission's survey drawing; survey names are not kept)</span>` : '<span class="muted">not on a tract held here</span>';
@@ -870,7 +883,8 @@ function inspector() {
   if (tops.length) h += '<h4>Formation tops filed</h4>' + dl(tops.map(t => [t.unit, t.depth_ft ? `${fmt(t.depth_ft)} ft${t.subsea_ft !== null ? ' (' + fmt(t.subsea_ft) + ' subsea)' : ''}` : 'no depth'])) + `<div class="note">${esc(w.formations.basis)}${w.formations.names_not_read ? '; ' + w.formations.names_not_read + ' name(s) not read' : ''}.</div>`;
   h += protHtml(w);
   h += '<h4>The property</h4>' + dl([['Surface location on it', rel.surface_on_property === undefined ? '—' : rel.surface_on_property ? 'yes' : 'no'],
-    ['Path under it (plan)', fmt(rel.path_under_property_plan_ft, 0, 'ft')], ['Perforated under it', fmt(rel.perforated_under_property_ft, 0, 'ft')],
+    ['Path under it (plan)', fmt(rel.path_under_property_plan_ft, 0, 'ft')],
+    ['Path by tract (plan)', '<span id="tractFoot" class="muted">reading the survey drawing…</span>'], ['Perforated under it', fmt(rel.perforated_under_property_ft, 0, 'ft')],
     ['In the county research', rel.in_dossier ? 'yes' : 'no'],
     rel.rrc_line && ['Commission drawing under it', fmt(rel.rrc_line.under_property_plan_ft, 0, 'ft')],
     rel.rrc_line && ['Drawing vs store ends', `${fmt(rel.rrc_line.start_vs_surface_ft, 1)} / ${fmt(rel.rrc_line.end_vs_bottom_ft, 1)} ft`]]);
@@ -881,7 +895,7 @@ function inspector() {
   h += '<h4>Documents</h4><ul>' + (w.documents || []).map(d => `<li><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.label)}</a> <span class="muted">${esc(d.how || '')}</span></li>`).join('') + '</ul>';
   h += `<p><button id="btnSecLat">Section along this lateral</button> <button id="btnClear">Clear selection</button></p>`;
   el.innerHTML = h;
-  loadProduction(w);
+  loadProduction(w); loadFootage(w);
   const bs = $('#btnSurvey'); if (bs) bs.onclick = e => { e.preventDefault(); state.surveyApi = w.api; showView('surveys'); };
   $('#btnClear').onclick = () => select(null);
   $('#btnSecLat').onclick = () => { $('#secAz').value = 'lat'; state.secAz = 'lat'; updateClip(); faceSection(); };

@@ -50,6 +50,7 @@ it in a running portal with real records.
 | Land | survey polygon, roll and drawn acreage, footage under, P-16 tracts' acres | Verified end to end |
 | Land | the county research linked: counts on the property card, a link to the workspace | Verified end to end |
 | Land | the tracts round the property drawn by number; the one under the cursor read | Verified end to end |
+| Land | a well's path by tract in plan, with its perforated part, by number | Verified end to end |
 | Land | leases, units, depth-limited interests drawn in 3D | Not started (needs mapped instruments) |
 | Timeline | replay by event date or by the record's arrival; play, step, speed | Verified end to end |
 | Timeline | a month chosen, a year a step, and what happened between two dates | Verified end to end |

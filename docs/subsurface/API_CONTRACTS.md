@@ -50,6 +50,12 @@ Each route, its parameters, then what it answers:
   in, inferred; the permitted rate and pressure; what the H-10 reports carried in the store's window), `counts`,
   `window`, `is_not`. Numbers only. The screener's `max_from_disposal_ft` takes the distance from a well's surface
   to the nearest disposal well (UIC types 1 and 2); rows and the CSV gain `nearest_disposal_ft`.
+- `GET /footage?pid=&api=`: the tracts of the Commission's survey drawing a well's path crosses in plan, by number
+  (`section`, `block`, `abstract`), with `plan_ft` inside each and `perforated_plan_ft` where the completion's
+  interval is placed on the path, longest first; the well's `class` and the `basis` that class gives the figure (on a
+  surveyed path; approximate, on the record-built path; planned, on a permitted path never drilled; none for a well of
+  locations only); `is_not`. 404 where no tract outline is held or the well is not in the scene. The well report
+  carries the same rows.
 - `GET /protection?pid=`: groundwater protection at each well as the Commission's records give it, by API (eight
   digits): `letter` (the protection depth its Groundwater Advisory Unit letters set, their years, field rules), `shoe`
   (the surface shoe from the casing store, wells completed since 2014, and the completion year), `against` (where the

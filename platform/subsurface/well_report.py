@@ -13,6 +13,7 @@ from __future__ import annotations
 import html as _html
 
 from .protection import IS_NOT as PROTECTION_IS_NOT
+from .quality import footage_basis
 from .report import _fmt
 
 CHECK_FT = 50.0  # two records of one depth further apart than this are raised as an open question
@@ -20,7 +21,8 @@ STANDING = {"now": "the number of record now", "last": "the last number of recor
 
 
 def facts(sc: dict, w: dict, *, tract: dict | None = None, operator: tuple | None = None,
-          nearest_disposal_ft: float | None = None, protection: dict | None = None) -> dict:
+          nearest_disposal_ft: float | None = None, protection: dict | None = None,
+          tract_footage: list | None = None) -> dict:
     """The report's facts for well w of scene sc; the surface tract, the operator's number ((number, now or last)),
     the distance to the nearest disposal well and the protection figures (protection.for_scene's record of the well)
     come from the caller, which reads them from their own stores."""
@@ -74,6 +76,7 @@ def facts(sc: dict, w: dict, *, tract: dict | None = None, operator: tuple | Non
         "relation": {"path_under_property_plan_ft": rel.get("path_under_property_plan_ft"),
                      "surface_on_property": rel.get("surface_on_property"), "p16_tracts": tracts},
         "parent_child": w.get("parent_child"), "nearest_disposal_ft": nearest_disposal_ft, "protection": protection,
+        "tract_footage": tract_footage,
         "documents": [{k: d.get(k) for k in ("kind", "label", "url", "how")} for d in w.get("documents") or []],
         "assumptions": w.get("assumptions") or [], "limitations": w.get("limitations") or [],
         "questions": questions(w),
@@ -268,7 +271,19 @@ def _place(f: dict) -> list:
     near = _fmt(f.get("nearest_disposal_ft"), "ft")
     if f.get("nearest_disposal_ft") is not None:
         near += " surface to surface"
-    return [("Path under the property, in plan", under), ("Surface on the property", "yes" if r.get(
+    tf, cls = f.get("tract_footage"), (f.get("geometry") or {}).get("class")
+    basis = footage_basis(cls) if cls in ("A", "B", "C", "D") else None
+    by = "; ".join(f"Section {t['section']}, Block {t['block']}, Abstract {t['abstract']}: {t['plan_ft']:,} ft"
+                   + (f" ({t['perforated_plan_ft']:,} ft perforated)" if t.get("perforated_plan_ft") else "")
+                   for t in tf or [])
+    if by:
+        by += f" ({basis + '; ' if basis else ''}in plan: a research figure, not an allocation)"
+    elif tf is None:
+        by = "no tract outline held"
+    else:
+        by = basis if cls == "C" else "none: no plan length of the path crosses a tract held here"
+    return [("Path under the property, in plan", under), ("Path by tract, in plan", by),
+            ("Surface on the property", "yes" if r.get(
         "surface_on_property") else "no"), ("P-16 acreage tracts", p16), ("Nearest disposal well (UIC)", near),
         ("Offsets", f"{pc.get('class') or 'not read'}; nearest {_fmt(pc.get('nearest_offset_ft'), 'ft')}")]
 

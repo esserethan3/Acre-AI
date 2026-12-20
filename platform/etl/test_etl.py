@@ -57223,6 +57223,16 @@ check('f" over {aquifers_said(aq)}" if aq else ""' in _srcaq20
       "helpers, never the joined field as it stands")
 del _srcaq20, _nsaq20, _naq20, _asaq20, _dsaq20
 
+# -------------------- this file names Ethan rather than a gendered pronoun (2026-12-20)
+# Ethan's pronouns are not stated, and oilfield-water.md said "he", "him" or "his" of Ethan in 66 lines, from the
+# letters of October to the notes of December. It names Ethan, or says they, them or their.
+print("\nthis file names Ethan rather than a gendered pronoun")
+_dcpr20 = open(os.path.join(_REPO, "platform", "docs", "oilfield-water.md"), encoding="utf-8").read().split("\n")
+_htpr20 = [_i for _i, _l in enumerate(_dcpr20, 1) if _re.search(r"\b(he|him|his|himself|He|His|Him)\b", _l)]
+check(not _htpr20, "oilfield-water.md names Ethan, or says they, them or their, never he, him or his "
+      f"({len(_htpr20)} lines do)")
+del _dcpr20, _htpr20
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

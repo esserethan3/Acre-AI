@@ -287,6 +287,11 @@
   service, of any commodity or one, a well too near the read's edge left out and said; the report's pipelines
   section; the nearest lines beside each alert, unscored. Suite 397 of 397; browser check 113 of 113.
 
+- The gate on 9451d3e8 (18:40 to 19:02 UTC): the three inherited ETL failures and nothing else; every later block
+  passed, 21 of 21.
+- The build report refreshed a tenth time: the pipelines round the property, with two figures; the counts brought to
+  9451d3e8 (suite 397, browser check 113).
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

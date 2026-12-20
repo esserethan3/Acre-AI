@@ -13,7 +13,7 @@ held, so no well is drawn as surveyed until a person supplies one and it is revi
 
 Waiting on Ethan:
 
-1. Push: forty-five commits, this report's the last, sit on the local branch; the brief forbids pushing without the
+1. Push: forty-eight commits, this report's the last, sit on the local branch; the brief forbids pushing without the
 go-ahead.
 2. Merge the water branch into it first, which should clear the three inherited ETL failures.
 3. Surveys: class A needs operators' or a licensed vendor's surveys; the upload and review path is built and
@@ -36,7 +36,7 @@ none differs.
 under Rule 13's 200 ft, filed figures and never a finding.
 - 85 / 3.4 ft: TWDB water wells within 10 miles of Section 70 / the median the water stood deeper at the 20 of them
 read in both 2016 and 2026: measurements at those wells, never the property's water.
-- 388 / 109: suite and browser checks passing; the only red is inherited (below).
+- 397 / 113: suite and browser checks passing; the only red is inherited (below).
 
 ## 1. What existed before: strong records, no subsurface view
 
@@ -129,7 +129,13 @@ Each says what it is not: never the property's water, a supply, a connection bet
 rules. Since: each surface shoe beside the deepest water well within a mile of the well (52 of the 65 with a shoe
 have one, the shoe a median 1,299 ft below it, none reaching below a shoe: reported depths side by side, never a
 finding about a well); the water round the property in the property report and its PDF, one sentence each from the
-module that holds it; and the supply's district named beside each water alert, never scored.
+module that holds it; and the supply's district named beside each water alert, never scored. Then the Commission's
+pipelines round the property, read from its map layer for the 6-mile box without any operator, contact or system
+name: drawn on the ground by commodity, the nearest line in service of each (gas and crude lines cross Section 70;
+an interstate highly volatile liquid line lies 2.25 mi SE), the 10 lines crossing the property's drawing by T-4
+permit and P-5 number, a screen's distance from a line in service, a section in the property report, and the nearest
+lines beside each alert, never scored. A map-scale drawing, not a survey or a locate; no water line is on the layer,
+and nearness is not capacity or a right to connect.
 
 ## 3. What was reused rather than rebuilt
 
@@ -143,7 +149,7 @@ PDFs; openpyxl, pyproj, numpy and scipy, already pinned in requirements.txt.
 `platform/subsurface/`: 38 Python modules with the suite (scene, trajectory, mincurve, formations, measure,
 production, prodmonthly, economics, articles, alerts, county, basin, gltf, operators, notices, inventory, surveys,
 report, screen, water, rrcgis, uic, stories, well_report, protection, xsection, aquifers, groundwater, districts,
-api and the rest); about 20,100 lines with the viewer and its browser check. The viewer:
+pipelines, api and the rest); about 20,900 lines with the viewer and its browser check. The viewer:
 `platform/portal/static/subsurface.{html,css,js}`. Vendored three.js. Data:
 `data/subsurface/rrcgis/martin-sec70.json`, `data/subsurface/production/martin-sec70.json.gz` (419 KB) and
 `data/subsurface/groundwater/martin-sec70.json.gz` (75 KB). `data/subsurface/operators/` (the operator profiles and
@@ -151,8 +157,8 @@ each county's bores by number, 6.1 MB). Seven portal tables: `subsurface_surveys
 `subsurface_water_alerts`, `subsurface_operator_watch`, `subsurface_notices`, `subsurface_screens` and
 `subsurface_stories`. Eighteen documents and this report in `docs/subsurface/`.
 
-Forty-four local commits on `feature/renovo-subsurface` before this report's own (b7af74ed to 7c3f5580): 329 files
-(257 of them the operator profiles data), about 24,200 lines added. Existing files touched: the portal's mount of
+Forty-seven local commits on `feature/renovo-subsurface` before this report's own (b7af74ed to 9451d3e8): 331 files
+(257 of them the operator profiles data), about 25,100 lines added. Existing files touched: the portal's mount of
 the module (`app.py`), one line of `checks.sh`, and the property page's link to the viewer (`property.html`,
 `property.js`): 26 lines in all.
 
@@ -217,13 +223,14 @@ modelled recovery (graded fits; never reserves); water demand estimates.
 Class A for every well (retrieval barred; needs operators' or a licensed vendor's surveys). Reading scanned
 documents (OCR declined). Produced water volumes (not in Texas production reports). Terrain (no elevation model
 held). Renovo's own tables (no PostGIS). LAS export (no well logs are held). Leases and units in 3D (the Martin
-County title work is paused). Infrastructure in the alerts' priority (pipelines, pits and transfer routes are not
-held here). Corporate relationships between operator numbers (no record links two). Lease and unit boundaries for
-the corridors (not held). A scheduler for the builds and notices, and pushing and deploying (authorization).
+County title work is paused). Infrastructure scored in the alerts' priority (the Commission's pipelines are listed
+beside each alert, unscored until a source is agreed; pits, transfer routes and water lines are not held). Corporate
+relationships between operator numbers (no record links two). Lease and unit boundaries for the corridors (not
+held). A scheduler for the builds and notices, and pushing and deploying (authorization).
 
 ## 11. Tests: what passed and what failed
 
-Passed: the subsurface suite, 388 of 388; the browser check, 109 of 109 against a running portal with software
+Passed: the subsurface suite, 397 of 397; the browser check, 113 of 113 against a running portal with software
 WebGL; pyright, 0 errors; the independent minimum-curvature cross-check; the production extract's reconciliation;
 every later block of the repository's gate (golden parcels, presentation, app smoke, engine regression, portal,
 tenancy, integration, subsurface, portal browser smoke, and the rest); the Khronos glTF validator on the scene's
@@ -232,7 +239,7 @@ export: no errors, warnings, notes or hints.
 Failed: 3 checks of the ETL suite, all one kind: the water rules store quotes four passages (Rolling Plains GCD,
 Pineywoods GCD) that the rulebooks now held on this machine no longer bear. This branch inherits that store; the
 water branch has corrected all four, and its own gate passed on this machine the same morning. Merging it in should
-clear them. The gate on b11a54c1 (16:05 to 16:27 UTC) gave the same three and nothing else; all 21 later blocks
+clear them. The gate on 9451d3e8 (18:40 to 19:02 UTC) gave the same three and nothing else; all 21 later blocks
 passed.
 
 ## 12. External resources needed
@@ -289,12 +296,12 @@ described as production-ready.
 
 ## The feature matrix
 
-See FEATURE_MATRIX.md, which this report counts: 73 of 101 verified end to end, 17 tested or implemented, 1 not
+See FEATURE_MATRIX.md, which this report counts: 77 of 107 verified end to end, 19 tested or implemented, 1 not
 started, 10 blocked or awaiting authorization.
 
 ## Remaining work, in order
 
-1. Push and merge: Ethan's go-ahead to push `feature/renovo-subsurface` (forty-five commits), with the water branch
+1. Push and merge: Ethan's go-ahead to push `feature/renovo-subsurface` (forty-eight commits), with the water branch
 merged in to clear the inherited ETL failures; then CI.
 2. Surveys for the wells that matter: Operators' or a vendor's surveys for the 15 drilled horizontals under Section
 70, uploaded and reviewed, so the section's own wells are class A.
@@ -304,9 +311,10 @@ available here.
 Martin County title work resumes.
 5. A scheduler for the builds and notices: operators.py --build and notices.py after each store refresh; both exist,
 and setting one up is a deployment decision.
-6. Infrastructure in the alerts: Pipelines, pits and transfer routes in the priority, once a source is agreed.
-7. Distance from infrastructure in the screener: Pipelines and other infrastructure as a screen's distance, once a
-layer is held; lease and field numbers are screened already.
+6. Infrastructure in the alerts: The Commission's pipelines, listed beside each alert now, scored in the priority
+once a source is agreed; pits and transfer routes once a layer of them is held.
+7. Another place's pipelines: pipelines.py reads the Commission's layer for any place under robots.txt; the
+screener's distance from a pipeline works wherever a read is held.
 
 ## Screenshots
 
@@ -350,15 +358,21 @@ and said so on the legend. The Water tab's groundwater observations from TWDB's 
 within 10 miles, the change in depth to water at the wells read in both years of each span (each well's first usable
 reading of the year), a hydrograph of the nearest wells with five or more usable readings, readings more than three
 years apart left unjoined, and the wells nearest first with their latest samples. Measured at those wells, never the
-property's water, a supply or a connection with any oil or gas well. An injection well inspected by its UIC number:
-the permitted interval drawn below the ground and read against the interpolated tops, said to be a permit and not
-what was injected; a cancellation on file is said beside the permit's flag. The 56 tracts of the Commission's survey
-drawing round the property, by number; the one under the cursor read as Section 73, Block B, Abstract 349. Survey
-names are not kept. A person's own story, opened by its link and played to its second step: the selected well
-restored, the words shown as written, never as markup. Development corridors in the Strawn at a stated 880 ft:
-hypothetical room in plan, said not to be reserves or a drilling design, with the ten things the records cannot
-settle. The survey queue: a person's upload, checked against the records, waits for an administrator other than the
-uploader. The viewer at phone width.
+property's water, a supply or a connection with any oil or gas well. The Commission's pipelines round Section 70
+from above, on the ground in the scene's frame: natural gas yellow, crude oil brown, highly volatile liquid red,
+abandoned lines dashed; 511 pieces of the 303 lines in the square 2.9 mi each way from the centre. A map-scale
+drawing of the lines the Commission permits: not a survey or a locate, and no water line is on it. The Water tab's
+pipelines section: lines, miles and status by commodity; the nearest line in service of each (crude and gas lines
+cross the property; the nearest highly volatile liquid line, interstate, 2.25 mi SE); the 10 lines crossing the
+property's drawing by T-4 permit and P-5 number; the operator numbers, each the operator index holds linked to its
+profile. Never a name. An injection well inspected by its UIC number: the permitted interval drawn below the ground
+and read against the interpolated tops, said to be a permit and not what was injected; a cancellation on file is
+said beside the permit's flag. The 56 tracts of the Commission's survey drawing round the property, by number; the
+one under the cursor read as Section 73, Block B, Abstract 349. Survey names are not kept. A person's own story,
+opened by its link and played to its second step: the selected well restored, the words shown as written, never as
+markup. Development corridors in the Strawn at a stated 880 ft: hypothetical room in plan, said not to be reserves
+or a drilling design, with the ten things the records cannot settle. The survey queue: a person's upload, checked
+against the records, waits for an administrator other than the uploader. The viewer at phone width.
 
 _Research and screening only: not a title opinion, an engineering design, a reserves estimate or anti-collision
 analysis. No operator, lease, well or survey name appears in the product or this report._

@@ -281,6 +281,55 @@ def water_lines(sc: dict) -> list[str]:
     return out
 
 
+def pipeline_lines(sc: dict) -> list[str]:
+    """The Railroad Commission's pipelines round the property in plain sentences (pipelines.py): what runs within the
+    read's reach by commodity, the nearest line in service of each, the lines that cross the property's drawing, and
+    what the layer is not. A read not held says so; nothing here is scored."""
+    from . import pipelines as PIPE
+
+    try:
+        d = PIPE.for_scene(sc)
+    except Exception:  # noqa: BLE001
+        return ["The pipeline layer could not be read here."]
+    if not d.get("held"):
+        return ["No read of the Commission's pipeline layer is held for this place."]
+    s = d["summary"]
+
+    def word(c: str | None) -> str:
+        return c.lower() if c else "a commodity not shown"
+
+    def n(k: int, one: str, many: str) -> str:
+        return f"{k:,} {one if k == 1 else many}"
+
+    by = "; ".join(f"{word(c)} {n(v['lines'], 'line', 'lines')} ({v['miles']:.1f} mi, {v['in_service']:,} in service)"
+                   for c, v in s["by_commodity"].items())
+    out = [f"On the Commission's pipeline layer, read {d['read']}, {n(s['lines'], 'line runs', 'lines run')} within "
+           f"{d['within_mi']:g} mi of the property, {s['miles']:.1f} mi of line: {by}."]
+    near = []
+    for c, r in s["nearest_in_service"].items():
+        where = "crosses it" if r["to_property_ft"] == 0 else f"{r['to_property_ft']:,} ft {r['nearest_bearing']}"
+        bits = ", ".join(x for x in (f"{r['diameter_in']:g} in" if r["diameter_in"] else "",
+                                     (r["system_type"] or "").lower(), "interstate" if r["interstate"] else "") if x)
+        near.append(f"{word(c)} {where}" + (f" ({bits})" if bits else ""))
+    if near:
+        out.append(f"The nearest line in service of each commodity, from {s['measured_from']}: {'; '.join(near)}.")
+    cr = s["crossing"]
+    if cr:
+        live = sum(1 for r in cr if r["status_class"] == "in service")
+        out.append(f"{n(len(cr), 'line crosses', 'lines cross')} the property's drawing ({live:,} in service, "
+                   f"{sum(r['on_property_ft'] for r in cr):,} ft on it): the layer's drawing over the survey's, not a "
+                   "finding of an easement.")
+    else:
+        out.append("No line on the layer crosses the property's drawing.")
+    ops = s["operators"]
+    if ops:
+        out.append(f"The lines are filed under {n(len(ops), 'operator number', 'operator numbers')} (P-5), the most "
+                   f"miles under {ops[0]['p5']} ({ops[0]['miles']:.1f} mi); numbers only, never a name.")
+    out.append("A map-scale drawing of the lines the Commission permits, not a survey or a locate; water lines are not "
+               "on the layer, and nearness is not capacity, access or a right to connect.")
+    return out
+
+
 def markdown(sc: dict) -> str:
     f = facts(sc)
     L = [
@@ -327,6 +376,7 @@ def markdown(sc: dict) -> str:
             f"{s['set_aside']} set aside"
         )
     L += ["", "## Water round the property", ""] + [f"- {q}" for q in water_lines(sc)]
+    L += ["", "## Pipelines round the property", ""] + [f"- {q}" for q in pipeline_lines(sc)]
     L += ["", "## Open questions", ""] + [f"- {q}" for q in f["questions"]]
     L += ["", "## Limitations", ""] + [f"- {q}" for q in f["limitations"] or []]
     L += [
@@ -540,6 +590,7 @@ def html(sc: dict) -> str:
     )
     qs = "".join(f"<li>{e(q)}</li>" for q in f["questions"])
     wat = "".join(f"<li>{e(q)}</li>" for q in water_lines(sc))
+    pip = "".join(f"<li>{e(q)}</li>" for q in pipeline_lines(sc))
     lim = "".join(f"<li>{e(q)}</li>" for q in f["limitations"] or [])
     c = f["counts"]
     return f"""<!doctype html><html lang=en><head><meta charset=utf-8>
@@ -571,6 +622,7 @@ constructed path in plan: a research figure, not a production allocation.</p>
 {_production_html(f["production"], e)}
 <h2>The formations</h2><ul>{forms}</ul>
 <h2>Water round the property</h2><ul>{wat}</ul>
+<h2>Pipelines round the property</h2><ul>{pip}</ul>
 <h2>Open questions</h2><ul>{qs}</ul>
 <h2>Limitations</h2><ul>{lim}</ul>
 <p class=note>Research and screening only: not a title opinion, an engineering design, a reserves estimate or

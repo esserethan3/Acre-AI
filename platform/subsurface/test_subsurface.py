@@ -1134,6 +1134,9 @@ def _alerts() -> None:
           "what the records cannot score is listed, never given a value")
     check(any("supply location lies in Permian Basin UWCD" in n and "not scored" in n for n in ev["notes"]),
           "the supply's groundwater district on TCEQ's layer said beside the alert, never scored")
+    check(any("pipeline layer (read" in n and "Listed, not scored" in n and "natural gas" in n for n in ev["notes"])
+          and "not scored until a source is agreed" in ev["priority"]["not_scored"]["existing_infrastructure"],
+          "the nearest pipeline in service of each commodity said beside the alert from the area's read, never scored")
     con = sqlite3.connect(":memory:", check_same_thread=False)
     con.row_factory = sqlite3.Row
 
@@ -1744,9 +1747,10 @@ def _protection() -> None:
           and [x["shoe_below_depth_ft"] for x in a] == [157, 200, 201, 0, -93]
           and "at the shoe" in a[3]["said"] and "93 ft below the shoe" in a[4]["said"],
           "a protection depth against a shoe: within the 200 ft above it at its edge, more than 200 ft, below it")
-    check(PROT._dates_note([2021, 2021], 2022) is None and "every letter" in PROT._dates_note([2023, 2024], 2022)
-          and "latest letter on file (2023)" in PROT._dates_note([2018, 2023], 2022)
-          and "no date" in PROT._dates_note(None, 2022) and PROT._dates_note([2021, 2021], None) is None,
+    check(PROT._dates_note([2021, 2021], 2022) is None
+          and "every letter" in (PROT._dates_note([2023, 2024], 2022) or "")
+          and "latest letter on file (2023)" in (PROT._dates_note([2018, 2023], 2022) or "")
+          and "no date" in (PROT._dates_note(None, 2022) or "") and PROT._dates_note([2021, 2021], None) is None,
           "a letter dated after the completion is said so; undated letters are said undated")
     s = PROT.strings({"casing": [[9.625, None, 6915, None, 390, 12.25, "4918"], [None] * 7,
                                  [13.375, 54.5, 507, None, 515, 17.5, "0"]]})
@@ -1760,6 +1764,7 @@ def _protection() -> None:
     surf = {"Upper": {"grid": {**flat, "z": [[2500.0] * 3] * 3}}, "Middle": {"grid": {**flat, "z": [[2000.0] * 3] * 3}},
             "Deep": {"grid": {**flat, "z": [[500.0] * 3] * 3}}}
     sep = PROT.separation(w, 300, surf)
+    assert sep is not None
     check(PROT._tvd_at_md(w, 1500.0) == 1500.0 and PROT._tvd_at_md(w, 2500.0) is None
           and sep["interval_top_tvd_ft"] == 1500 and sep["distance_ft"] == 1200
           and [t["unit"] for t in sep["tops_between"]] == ["Middle"] and sep["tops_between"][0]["depth_ft"] == 700
@@ -1767,6 +1772,7 @@ def _protection() -> None:
           "down to the completed interval: the shallowest perforation by measured depth, and the tops between")
     d = dict(w, perforations=[], horizontal=True, heel={"z": 0.0}, **{"class": "D"})
     sd = PROT.separation(d, 300, None)
+    assert sd is not None
     check(sd["to"] == "the landing" and "estimated" in sd["how"] and sd["distance_ft"] == 2400
           and PROT.separation(dict(w, perforations=[]), 300, None) is None,
           "a permit's landing is said estimated; a vertical well with no perforation on file gives none")
@@ -1921,6 +1927,7 @@ def _footage() -> None:
     sc = API.scene_for(pid, SCN.DEFAULT_RADIUS_MI)
     w = API._well(sc, "42-317-43576")
     tr = API._tracts(sc)
+    assert w is not None and tr is not None
     ft = SCR.footage_by_tract(w, tr)
     plan = sum(x for x in (M.footage_inside(w["path"], [t["ring"]])["plan_ft"] for t in tr) if x >= 1)
     check(ft and abs(sum(t["plan_ft"] for t in ft) - plan) <= len(ft)
@@ -2116,6 +2123,7 @@ def _aquifers() -> None:
     picks, wells = AQ.picks_from(hits, fr)
     s = AQ.surfaces_from(picks, (-5280.0, -5280.0, 5280.0, 5280.0), 1000.0)
     z_up, z_base = AQ.at(s["Upper Dockum Group"], 0, 0), AQ.at(s["Permian - Dewey Lake or Rustler"], 0, 0)
+    assert z_up is not None and z_base is not None
     check(len(picks) == 17 and len(wells) == 6 and list(s) == ["Upper Dockum Group", "Permian - Dewey Lake or Rustler"]
           and abs(z_up - 2900.0) < 0.5 and abs(z_base - 1775.0) < 5
           and "Dockum's base" in s["Permian - Dewey Lake or Rustler"]["said"],
@@ -2283,6 +2291,124 @@ try:
     _districts()
 except Exception as exc:  # noqa: BLE001
     check(False, f"groundwater districts ({type(exc).__name__}: {exc})")
+
+
+def _pipelines() -> None:
+    """Pipelines round a property: the layer's fields kept by hand, lines measured against a square property and a
+    distance at the read's edge by hand; then Section 70 on the held read, the route, the screen and the report."""
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+    from shapely import STRtree
+    from shapely.geometry import MultiLineString, Polygon
+
+    from subsurface import api as API, geodesy, pipelines as PL, report as REP, scene as SCN, screen as SCR
+
+    check(PL.worded("NATURAL GAS") == ("NATURAL GAS", True)
+          and PL.worded(" Highly Volatile Liquid  Transmission ") == ("Highly Volatile Liquid Transmission", True)
+          and PL.worded("Example Midstream Gathering") == (None, False) and PL.worded("") == (None, True),
+          "a commodity, system type or status is kept only where every word of it is a known one; a filer's other "
+          "words are not shown")
+    fr = geodesy.Frame(32.0, -102.0)
+
+    def geo(pts):
+        return [list(fr.to_geo(x, y)) for x, y in pts]
+
+    feat = {"attributes": {"OBJECTID": 7, "COMMODITY": "NATURAL GAS", "DIAMETER": 0, "T4PERMIT": "09393",
+                           "T4PERMIT_MILES": None, "INTERSTATE": "No", "SYSTEM_TYPE": "Example Gathering",
+                           "STATUS": "In Service", "COUNTY_FIPS": "317", "P5_NUM": "2017"},
+            "geometry": {"paths": [geo([(-2000, 0), (2000, 0)])]}}
+    c = PL.clean(feat)
+    assert c is not None
+    check(c["diameter_in"] is None and c["system_type"] is None and c["not_shown"] == ["system_type"]
+          and c["interstate"] is False and c["p5"] == "002017" and c["t4"] == "09393"
+          and PL.clean({"attributes": {}, "geometry": {"paths": [geo([(0, 0)])]}}) is None
+          and [PL.status_class(s) for s in ("In Service", "Abandoned", "Idle", None)]
+          == ["in service", "abandoned", "other", "not stated"],
+          "a feature kept by hand: a diameter of nought kept as not stated, a system type with a word not known not "
+          "shown, the P-5 number as six digits, a one-point path dropped, a status never assumed to be in service")
+
+    def line(oid, com, status, pts):
+        return {"oid": oid, "commodity": com, "system_type": None, "status": status, "interstate": None,
+                "diameter_in": 4.5, "t4": None, "t4_miles": None, "p5": "000001", "paths": [geo(pts)]}
+
+    ex = {"lines": [line(1, "NATURAL GAS", "In Service", [(-2000, 0), (2000, 0)]),
+                    line(2, "CRUDE OIL", "Abandoned", [(2500, -500), (2500, 500)]),
+                    line(3, "CRUDE OIL", "In Service", [(-500, 3500), (500, 3500)]),
+                    line(4, "CRUDE OIL", "In Service", [(9000, 9000), (9500, 9500)])]}
+    prop = Polygon([(-500, -500), (500, -500), (500, 500), (-500, 500)])
+    rows = PL.lines_in(ex, fr, 1.0, prop)
+    s = PL.summary(rows, "the property's drawing")
+    by = {r["oid"]: r for r in rows}
+    crude = s["by_commodity"]["CRUDE OIL"]
+    check(set(by) == {1, 2, 3} and by[1]["crosses_property"] and abs(by[1]["on_property_ft"] - 1000) <= 2
+          and abs(by[1]["length_ft"] - 4000) <= 2 and abs(by[2]["to_property_ft"] - 2000) <= 2
+          and abs(by[3]["to_property_ft"] - 3000) <= 2 and s["nearest_in_service"]["NATURAL GAS"]["to_property_ft"] == 0
+          and abs(s["nearest_in_service"]["CRUDE OIL"]["to_property_ft"] - 3000) <= 2
+          and (crude["lines"], crude["in_service"], crude["abandoned"]) == (2, 1, 1) and len(s["crossing"]) == 1,
+          "lines by hand round a square property: the one crossing it and its length on it, an abandoned line never "
+          "the nearest in service, a line past the square left out")
+    g = MultiLineString([[(-2000.0, 0.0), (2000.0, 0.0)]])
+    pl = {"read": "test", "box_ft": (-10000.0, -10000.0, 10000.0, 10000.0), "commodities": ["NATURAL GAS"],
+          "trees": {"NATURAL GAS": (STRtree([g]), [g]), "*": (STRtree([g]), [g])}}
+    a1, r1 = PL.nearest_ft(pl, 0.0, 300.0)
+    a2, r2 = PL.nearest_ft(pl, 9900.0, 5000.0)
+    check(a1 is not None and abs(a1 - 300) < 0.01 and abs(r1 - 9700) < 0.01 and r2 == 100 and a2 is not None
+          and a2 > r2 and PL.nearest_ft(pl, 20000.0, 0.0) == (None, 0.0)
+          and SCR._pipe_row({"surface": {"x": 0.0, "y": 300.0}}, pl) == 300
+          and SCR._pipe_row({"surface": {"x": 9900.0, "y": 5000.0}}, pl) is None,
+          "the distance to a line by hand, with the room to the read's edge: a distance past that room is not given, "
+          "since a nearer line could lie beyond the read")
+    pid = "tx:48317:a346:bB:s70"
+    sc = API.scene_for(pid, SCN.DEFAULT_RADIUS_MI)
+    d = PL.for_scene(sc)
+    s = d["summary"]
+    held = PL.load_all()[0]
+    kept = {k for r in held["lines"] for k in r}
+    allowed = {"oid", "commodity", "system_type", "status", "interstate", "diameter_in", "t4", "t4_miles", "p5",
+               "county_fips", "not_shown", "paths"}
+    words_ok = all(r[k] is None or PL.worded(r[k]) == (r[k], True) for r in held["lines"]
+                   for k in ("commodity", "system_type", "status"))
+    check(d["held"] and kept <= allowed and words_ok
+          and {"OPERATOR", "CONTACT_PHONE_NUMBER", "SYSTEM_NAME", "SUBSYSTEM_NAME"} <= set(held["meta"]["not_asked"])
+          and all(r["p5"] is None or (len(r["p5"]) == 6 and r["p5"].isdigit()) for r in held["lines"])
+          and s["lines"] >= 100 and s["crossing"] and s["nearest_in_service"]["NATURAL GAS"]["to_property_ft"] == 0
+          and "not a survey" in d["is_not"] and "Water lines" in d["is_not"],
+          f"round Section 70 on the held read: {s['lines']} lines within {d['within_mi']:g} mi ({s['miles']:.0f} mi of "
+          f"line), {len(s['crossing'])} crossing the property, by P-5 and T-4 numbers; no operator, contact or system "
+          "name asked for, and what the layer is not said with it")
+    app = FastAPI()
+    API.bind(current=lambda req: {"id": 1, "role": "analyst", "workspace_id": 1, "workspace": {"plan": "pro"}})
+    app.include_router(API.router)
+    cl = TestClient(app)
+    r = cl.get(f"/api/v1/subsurface/pipelines?pid={pid}")
+    cv = cl.get(f"/api/v1/subsurface/pipelines?pid={pid}&fmt=csv")
+    check(r.status_code == 200 and r.json()["summary"]["lines"] == s["lines"] and cv.status_code == 200
+          and cv.text.startswith("objectid,commodity,system_type,status,interstate,diameter_in,t4_permit")
+          and cv.text.count("\n") - 1 == s["lines"]
+          and cl.get(f"/api/v1/subsurface/pipelines?pid={pid}&within_mi=9").status_code == 422
+          and cl.get(f"/api/v1/subsurface/pipelines?pid={pid}&fmt=xml").status_code == 422,
+          "the route gives the same lines, one a row as CSV; a radius past 6 mi or another format refused")
+    near = cl.post("/api/v1/subsurface/screen", json={"pid": pid, "filters": {"max_from_pipeline_ft": 500}}).json()
+    every = cl.post("/api/v1/subsurface/screen", json={"pid": pid, "filters": {}, "limit": 1000}).json()
+    bad = cl.post("/api/v1/subsurface/screen",
+                  json={"pid": pid, "filters": {"max_from_pipeline_ft": 500, "pipeline_commodity": "water"}})
+    check(0 < near["count"] < every["count"]
+          and all(w["nearest_pipeline_ft"] is None or w["nearest_pipeline_ft"] <= 500 for w in near["wells"])
+          and any("Commission's layer" in n for n in near["notes"]) and bad.status_code == 422
+          and "nearest_pipeline_ft" in SCR.to_csv(near).splitlines()[0],
+          f"the screener keeps the {near['count']} of {every['count']} wells within 500 ft of a line in service, says "
+          "whose layer, and refuses a commodity the read does not hold")
+    md = REP.markdown(sc)
+    check("## Pipelines round the property" in md and "cross the property's drawing" in md
+          and "not a finding of an easement" in md and "numbers only, never a name" in md,
+          "the report carries the pipelines round the property: by commodity, the nearest in service, the crossings, "
+          "and what the layer is not")
+
+
+try:
+    _pipelines()
+except Exception as exc:  # noqa: BLE001
+    check(False, f"pipelines round a property ({type(exc).__name__}: {exc})")
 
 
 # ----------------------------------------------------------------------------------- operators, statewide --

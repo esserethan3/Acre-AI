@@ -50,6 +50,13 @@ Each record, where it comes from, how it is reached, and its state here:
   Public/GCDs, read 2026-11-06 by the water work into `data/overlays/gcd.geojson`, never simplified; the newest
   boundary change on it is of 2025-12-17). Read by `districts.py`; the lines are thinned by 50 ft for drawing only.
   State: in use.
+- **Pipelines.** The Commission's public map service (RRC_Public_Viewer_Srvs), layer 13, Pipelines, read by
+  `pipelines.py` on 2026-12-20 for a box three miles each way from Section 70's centre, under robots.txt, one request
+  at a time: 340 lines, 301 in service and 39 abandoned. Asked for: commodity, diameter, system type, status,
+  interstate, the T-4 permit and its miles, the P-5 number and the county code; never the operator's name, its
+  telephone, or a system's or subsystem's name. A commodity, system type or status is kept only where every word of
+  it is a known one. Held in `data/subsurface/pipelines/NAME.json.gz`. The layer holds the lines the Commission
+  permits, at map scale; water lines are not on it. State: in use.
 - **County research for the tract.** The Martin dossier: `data/records/martin` (read only), through
   `platform/integration`. State: in use.
 

@@ -157,3 +157,19 @@ Local frame: x feet east, y feet north of `frame.lat0, frame.lon0`; z feet above
 | `districts[].edge_ft`, `edge_bearing` | the nearest point of a district's boundary from the centre |
 | `districts[].lines` | its boundary inside the square, in the scene's frame (feet), thinned 50 ft to draw |
 | `vintage` | the layer as read, and the newest boundary change recorded on it |
+
+## Pipelines (`GET /pipelines`, `pipelines.py`)
+
+| Field | Meaning |
+|---|---|
+| `lines[].commodity`, `system_type`, `status` | as the layer gives them, where every word is a known one; else null |
+| `lines[].status_class` | in service, abandoned, other (idle, removed and the like) or not stated: never assumed |
+| `lines[].diameter_in` | the layer's diameter, inches (an outside diameter: 4.5 is a 4-inch line); null where none |
+| `lines[].t4`, `t4_miles`, `p5` | the T-4 permit number and its miles, the operator's P-5 number; never a name |
+| `lines[].length_ft` | its length inside the square, on the layer as held |
+| `lines[].to_property_ft`, `nearest_bearing` | from the property's drawing (or its centre), and where |
+| `lines[].crosses_property`, `on_property_ft` | the layer's drawing over the survey's, and its length on it |
+| `lines[].draw` | its course inside the square in the scene's frame (feet), thinned 10 ft to draw |
+| `summary.nearest_in_service` | the nearest line in service of each commodity |
+| `summary.operators[].in_index` | whether the operator index (wells and leases) holds the number too |
+| `nearest_pipeline_ft` (screener) | to the nearest line in service; null where the read does not reach all round |

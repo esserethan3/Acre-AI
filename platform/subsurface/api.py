@@ -28,6 +28,7 @@ scene. Nothing here writes to the portal's database.
     GET  /aquifers?pid=&within_mi=                 aquifer tops interpolated from TWDB BRACS picks, with their error
     GET  /groundwater?pid=&within_mi=&fmt=json|csv TWDB GWDB wells round the property: levels over time, samples
     GET  /districts?pid=&within_mi=                the groundwater districts round the property (TCEQ's layer)
+    GET  /pipelines?pid=&within_mi=&fmt=json|csv   the Commission's pipelines round the property, numbers only
     GET  /report/well?pid=&api=&fmt=html|md|json|pdf   one well's report from the scene's record of it; no name
     GET  /stories?pid=, GET /stories/{id}           a workspace's own stories over a property: views and words
     POST /stories, /stories/{id}, /stories/{id}/remove   keep, change, forget a story (analysts, administrators)
@@ -82,7 +83,7 @@ from . import flags as FL, measure as M, report as REP, scene as SC, screen as S
 from . import alerts as AL, aquifers as AQ, articles as AR, economics as EC, formations as F, geodesy, production as PR
 from . import basin as BA, county as CO, gltf as GL, inventory as INV, notices as NO, operators as OP, surveys as SV
 from . import protection as PROT, quality as QU, stories as ST, uic as UIC, well_report as WR, xsection as XS
-from . import districts as GCD, groundwater as GW
+from . import districts as GCD, groundwater as GW, pipelines as PIPE
 
 router = APIRouter(prefix="/api/v1/subsurface", tags=["subsurface"])
 _h: dict = {}
@@ -329,6 +330,24 @@ def districts(request: Request, pid: str, within_mi: float = GCD.RADIUS_MI, radi
     if not 2 <= within_mi <= GCD.MAX_MI:
         raise HTTPException(422, f"within_mi is from 2 to {GCD.MAX_MI:g}")
     return GCD.for_scene(scene_for(pid, _radius(radius_mi), u), within_mi)
+
+
+@router.get("/pipelines")
+def pipelines(request: Request, pid: str, within_mi: float | None = None, fmt: str = "json",
+              radius_mi: float | None = None):
+    """The Railroad Commission's pipelines within within_mi of the property, as far as the area's read reaches: each
+    line drawn in the scene's frame with its commodity, diameter, system type, status, T-4 permit and operator's P-5
+    number, its distance from the property and whether it crosses it. Never a name. fmt=csv gives a line a row."""
+    u = _user(request)
+    if within_mi is not None and not 0.5 <= within_mi <= PIPE.MAX_MI:
+        raise HTTPException(422, f"within_mi is from 0.5 to {PIPE.MAX_MI:g}")
+    if fmt not in ("json", "csv"):
+        raise HTTPException(422, "fmt is json or csv")
+    d = PIPE.for_scene(scene_for(pid, _radius(radius_mi), u), within_mi)
+    if fmt == "csv":
+        return PlainTextResponse(PIPE.csv_text(d), media_type="text/csv",
+                                 headers={"Content-Disposition": 'attachment; filename="pipelines.csv"'})
+    return d
 
 
 @router.get("/water/demand")
@@ -793,6 +812,14 @@ def _injection(sc: dict) -> dict:
                     ground_ft=sc.get("ground_ft"), surfaces=(sc.get("formations") or {}).get("surfaces"))
 
 
+def _pipe_lines(sc: dict) -> dict | None:
+    """The area's read of the Commission's pipeline layer in the scene's frame, for the screener; None where none."""
+    try:
+        return PIPE.frame_lines(sc)
+    except (OSError, ValueError, ImportError):
+        return None
+
+
 def _screen_filters(d: dict, sc: dict) -> dict:
     """The filters as stated, with a drawn area and a point turned into the scene's frame."""
     if not isinstance(d.get("filters") or {}, dict):
@@ -823,7 +850,7 @@ async def screen_post(request: Request):
     sc = scene_for(str(d.get("pid") or ""), _radius(d.get("radius_mi")), u)
     try:
         out = SCR.run(sc["wells"], _screen_filters(d, sc), limit=int(d.get("limit") or 500), rings=_rings(sc),
-                      tracts=_tracts(sc), injection=_injection(sc))
+                      tracts=_tracts(sc), injection=_injection(sc), pipelines=_pipe_lines(sc))
     except (ValueError, TypeError) as e:
         raise HTTPException(422, str(e))
     if d.get("fmt") == "csv":
@@ -836,7 +863,7 @@ def _screen_view(u: dict, row) -> dict:
     s = SCR.row_to_screen(row)
     sc = scene_for(s["pid"], _radius(s["body"].get("radius_mi")), u)
     out = SCR.run(sc["wells"], _screen_filters(s["body"], sc), limit=0, rings=_rings(sc), tracts=_tracts(sc),
-                  injection=_injection(sc))
+                  injection=_injection(sc), pipelines=_pipe_lines(sc))
     now, was = set(out["apis"]), set(s["apis"])
     return {**{k: s[k] for k in ("id", "name", "pid", "body", "created_at", "seen_at")}, "count": out["count"],
             "entered": sorted(now - was), "left": sorted(was - now),

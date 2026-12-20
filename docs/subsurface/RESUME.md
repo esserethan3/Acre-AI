@@ -5,7 +5,7 @@ Last updated 2026-12-20 (UTC). Branch `feature/renovo-subsurface`, cut from `fea
 
 ## Where it stands
 
-- `platform/subsurface/`: the engine (see ARCHITECTURE.md), its suite (388 checks), its browser check (109 checks).
+- `platform/subsurface/`: the engine (see ARCHITECTURE.md), its suite (397 checks), its browser check (113 checks).
 - Surveys (GEOMETRY_ENGINE.md): `surveys.py` and the Surveys tab; one table, `subsurface_surveys`, per workspace.
 - Production (PRODUCTION_ENGINE.md): `prodmonthly.py` reads an area's months from the held dump into
   `data/subsurface/production/martin-sec70.json.gz`; `production.py` reads figures, fits, allocations, groups.
@@ -34,6 +34,7 @@ Last updated 2026-12-20 (UTC). Branch `feature/renovo-subsurface`, cut from `fea
    priority once a source is agreed.
 3. Another area's production months: `python3 platform/subsurface/prodmonthly.py --name NAME --lat .. --lon ..`.
 4. Another area's groundwater: `python3 platform/subsurface/groundwater.py --name NAME --lat .. --lon .. --miles 15`.
+5. Another area's pipelines: `python3 platform/subsurface/pipelines.py --name NAME --lat .. --lon .. --miles 3`.
 
 ## Map
 
@@ -50,6 +51,7 @@ Last updated 2026-12-20 (UTC). Branch `feature/renovo-subsurface`, cut from `fea
 | `platform/subsurface/prodmonthly.py` | an area's months from the held production dump |
 | `platform/subsurface/groundwater.py` | an area's GWDB water levels and samples from the held tables |
 | `platform/subsurface/districts.py` | the groundwater districts round a scene, on TCEQ's layer |
+| `platform/subsurface/pipelines.py` | the Commission's pipelines round a scene, by number, never a name |
 | `platform/subsurface/production.py` | figures, decline fits, allocation, groups, type curves, operators |
 | `platform/subsurface/surveys.py` | a person's survey: read, checked, reviewed, drawn as class A |
 | `platform/subsurface/economics.py` | well, new-well and water-supply scenarios on stated inputs |

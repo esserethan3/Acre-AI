@@ -323,7 +323,7 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
   check(/^Checked .*new notices?\.$/.test(ntm) && /Provider: outbox/.test(ntb) && /Nothing is sent/.test(ntb), `notices: a sweep of what the workspace follows (${ntm})`);
   await page.click('.tabs button[data-view=viewer]');
   // layer order: the first in the panel is drawn over the rest where they are see-through; kept in the address
-  for (let i = 0; i < 15; i++) await page.click('#layerList [data-up="forms"]');
+  for (let i = 0; i < 16; i++) await page.click('#layerList [data-up="forms"]');
   const lo = await page.evaluate(() => ({ first: document.querySelector('#layerList [data-ord]').dataset.ord, ro: window.__subsurface.groups.forms.renderOrder,
     max: Math.max(...Object.values(window.__subsurface.groups).map(g => g.renderOrder || 0)), hash: location.hash }));
   check(lo.first === 'forms' && lo.ro === lo.max && lo.ro > 0 && lo.hash.length > 4, 'layer order: the formation surfaces moved to the top are drawn over the rest');
@@ -331,7 +331,7 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
   await page.waitForFunction(() => window.__subsurface && window.__subsurface.ready, null, { timeout: 90000 });
   check((await page.evaluate(() => document.querySelector('#layerList [data-ord]').dataset.ord)) === 'forms', 'layer order: kept in the address and restored with the view');
   await page.click('#layerReset');
-  check((await page.evaluate(() => [document.querySelector('#layerList [data-ord]').dataset.ord, window.__subsurface.groups.boundary.renderOrder])).join() === 'boundary,17', 'layer order: back to the default');
+  check((await page.evaluate(() => [document.querySelector('#layerList [data-ord]').dataset.ord, window.__subsurface.groups.boundary.renderOrder])).join() === 'boundary,18', 'layer order: back to the default');
   // the screener: an area drawn on the ground in 3D, the wells it holds screened, shown alone, saved, given as CSV
   await page.selectOption('#secAz', ''); await page.evaluate(() => window.__subsurface.setView('top', false)); await page.waitForTimeout(600);
   await page.click('#btnArea');
@@ -373,6 +373,15 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
     body: JSON.stringify({ pid, filters: { lease: l }, polygon: window.__subsurface.area() }) }); return (await r.json()).count; }, [PID, lid]);
   check(!!lid && n3 === want3 && n3 > 0 && /Commission's lease or gas well id/.test(st3), `by a lease id within the drawn area: ${n3}, as the route counts them`);
   await page.fill('#scrForm [name=lease]', ''); await page.click('#scrForm button[type=submit]');
+  await page.waitForFunction((b) => document.querySelector('#scrOut').textContent === b, before, { timeout: 30000 }).catch(() => null);
+  await page.fill('#scrForm [name=max_from_pipeline_ft]', '500'); await page.click('#scrForm button[type=submit]');
+  await page.waitForFunction((b) => document.querySelector('#scrOut').textContent !== b, before, { timeout: 30000 }).catch(() => null);
+  const stP = (await page.textContent('#scrOut')).replace(/\s+/g, ' ').trim();
+  const nP = +((stP.match(/^([\d,]+) wells?/) || [])[1] || '-1').replace(/,/g, '');
+  const wantP = await page.evaluate(async (pid) => { const r = await fetch('/api/v1/subsurface/screen', { method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ pid, filters: { max_from_pipeline_ft: 500 }, polygon: window.__subsurface.area() }) }); return (await r.json()).count; }, PID);
+  check(nP === wantP && nP >= 0 && /Commission's layer/.test(stP), `within 500 ft of a pipeline in service, in the drawn area: ${nP}, as the route counts them`);
+  await page.fill('#scrForm [name=max_from_pipeline_ft]', ''); await page.click('#scrForm button[type=submit]');
   await page.waitForFunction((b) => document.querySelector('#scrOut').textContent === b, before, { timeout: 30000 }).catch(() => null);
   await page.click('#scrShow');
   await page.waitForFunction(() => document.querySelector('#tableView').hidden, null, { timeout: 30000 });
@@ -471,6 +480,20 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
   const gct = await page.evaluate(() => (document.querySelector('#gcdWater') || {}).textContent || '');
   check(/lies in Permian Basin UWCD/.test(gct) && /Mesa UWCD/.test(gct) && /TCEQ/.test(gct) && /not a survey/.test(gct) && /still under/.test(gct),
     'the Water tab: the property in Permian Basin UWCD on TCEQ\'s layer, the districts round it with their nearest edges, a drawing not a survey');
+  // pipelines: the Commission's layer round the property, the nearest in service of each commodity, every line as CSV
+  await page.waitForFunction(() => document.querySelector('#pipeWater table'), null, { timeout: 90000 }).catch(() => null);
+  const pipeT = await page.evaluate(async () => {
+    const el = document.querySelector('#pipeWater'), a = document.querySelector('#pipeCsv');
+    let csv = '';
+    try { csv = a ? await (await fetch(a.href)).text() : ''; } catch (e) { csv = ''; }
+    return { text: el ? el.textContent : '', links: document.querySelectorAll('#pipeWater [data-pop]').length, head: csv.split('\n')[0], rows: csv.trim().split('\n').length };
+  });
+  check(/on the Commission's layer/.test(pipeT.text) && /cross(es)? the property/.test(pipeT.text) && /crosses it/.test(pipeT.text) && /not a survey/.test(pipeT.text) && /are not on the layer/.test(pipeT.text) && /never the operator's name/.test(pipeT.text) && pipeT.links >= 1 && pipeT.head.startsWith('objectid,commodity,') && pipeT.rows > 100,
+    `the Water tab: the Commission's pipelines round the property by commodity, the nearest in service of each, those crossing it, by P-5 number (${pipeT.links} linked to a profile), every line as CSV (${pipeT.rows - 1} rows)`);
+  await page.click('#pipeWater [data-pop]');
+  await page.waitForFunction(() => document.querySelector('#opCard'), null, { timeout: 60000 }).catch(() => null);
+  const pipeOp = await page.evaluate(() => { const c = document.querySelector('#opCard'); return c ? c.dataset.no : ''; });
+  check(/^\d{6}$/.test(pipeOp), `a pipeline operator's P-5 number opens that number's profile (${pipeOp})`);
   await page.click('.tabs button[data-view=viewer]');
   await page.check('[data-layer="aquifers"]');
   await page.waitForFunction(() => window.__subsurface.aq() > 0, null, { timeout: 60000 }).catch(() => null);
@@ -486,6 +509,11 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
   const gcn = await page.evaluate(() => window.__subsurface.gcd());
   check(gcn >= 3, `the groundwater district boundaries within 20 mi drawn on the ground: ${gcn} lines`);
   await page.uncheck('[data-layer="gcd"]');
+  await page.check('[data-layer="pipes"]');
+  await page.waitForFunction(() => window.__subsurface.pipes()[0] > 0, null, { timeout: 60000 }).catch(() => null);
+  const pipeN = await page.evaluate(() => window.__subsurface.pipes());
+  check(pipeN[0] >= 100 && pipeN[0] === pipeN[1], `the Commission's pipelines drawn on the ground, coloured by commodity: ${pipeN[0]} pieces of the ${pipeN[1]} the read gives`);
+  await page.uncheck('[data-layer="pipes"]');
   // the depth window: the surface to 3,000 ft, the formation surfaces wholly below it not drawn, kept in the address
   const f0 = await page.evaluate(() => window.__subsurface.depthWindow().forms);
   await page.click('#dwShallow'); await page.waitForTimeout(1600);

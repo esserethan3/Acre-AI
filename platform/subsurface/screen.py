@@ -10,10 +10,12 @@ code; a distance from a point or from the property's survey polygon; an area a p
 surface location or any point of its path in plan must lie; and a lease by the Commission's lease or gas well id and a
 field by its number, as the monthly extract files them for the bore (a bore with none on file is left out); and a
 tract round the property by its section, block or abstract on the Commission's survey drawing, in which a well's
-surface location or any point of its path in plan must lie.
+surface location or any point of its path in plan must lie; and a distance from a line in service on the Commission's
+pipeline layer, of any commodity or of one, where the area's read of the layer reaches (pipelines.py).
 
 What cannot be screened, and why: an operator, a lease, a well or a survey by name (names are not stored, under
-this work's data rules; a survey's name is a grantee's); a distance from infrastructure the scene does not carry.
+this work's data rules; a survey's name is a grantee's); a distance from infrastructure no read here holds (pits,
+transfer routes, water lines), or from a pipeline where the read does not reach all round a well.
 
 Saved screens (a watchlist of a sort): a workspace keeps a screen's statement and the wells it matched when saved, or
 when last marked seen; listed again, it says which wells have entered and which have left since.
@@ -31,7 +33,7 @@ import json
 import math
 import re
 
-from . import formations as F
+from . import formations as F, pipelines as P
 
 SCHEMA = """
 create table if not exists subsurface_screens (id integer primary key, workspace_id integer not null,
@@ -211,10 +213,11 @@ def _unit_of(w: dict) -> set[str]:
 
 
 def run(wells: list[dict], f: dict, limit: int = 200, rings: list | None = None, tracts: list | None = None,
-        injection: dict | None = None) -> dict:
+        injection: dict | None = None, pipelines: dict | None = None) -> dict:
     """The scene's wells through the filters; rings are the property's survey polygon in the scene's frame, for a
     distance from the property; tracts are the survey drawing's tracts round it ({section, block, abstract, ring});
-    injection is the UIC wells round it (uic.near), for a distance from a disposal well."""
+    injection is the UIC wells round it (uic.near), for a distance from a disposal well; pipelines is the area's read
+    of the Commission's pipeline layer (pipelines.frame_lines), for a distance from a line in service."""
     notes = []
     sel = list(wells)
     if f.get("operator"):
@@ -303,6 +306,31 @@ def run(wells: list[dict], f: dict, limit: int = 200, rings: list | None = None,
         sel = [w for w in sel if _within(_nearest(w, disp), None, v)]
         notes.append(f"distance from a disposal well is from the well's surface location to the nearest of the "
                      f"{len(disp)} disposal wells (UIC types 1 and 2) held round the property, surface to surface")
+    v = _number(f, "max_from_pipeline_ft")
+    if v is not None or f.get("pipeline_commodity"):
+        if v is None:
+            raise ValueError("pipeline_commodity goes with max_from_pipeline_ft, a distance in feet")
+        if not pipelines:
+            raise ValueError("no read of the Commission's pipeline layer is held round this property: no distance from "
+                             "a pipeline")
+        com = _pipe_commodity(f.get("pipeline_commodity"), pipelines)
+        keep, edge = [], 0
+        for w in sel:
+            s = w.get("surface") or {}
+            if s.get("x") is None:
+                continue
+            d, room = P.nearest_ft(pipelines, s["x"], s["y"], com)
+            if d is not None and d <= v:
+                keep.append(w)
+            elif room < v:
+                edge += 1
+        sel = keep
+        notes.append(f"distance from a pipeline is from the well's surface location to the nearest line in service "
+                     f"{'carrying ' + com.lower() + ' ' if com else ''}on the Commission's layer (read "
+                     f"{pipelines['read']}): a map-scale drawing, not a survey")
+        if edge:
+            notes.append(f"{edge} well{'s' if edge != 1 else ''} too near the edge of the layer's read to say: "
+                         "left out, not counted as far")
     area = f.get("polygon")
     if area:
         try:
@@ -409,10 +437,34 @@ def run(wells: list[dict], f: dict, limit: int = 200, rings: list | None = None,
             "field_nos": sorted({str(L["field_no"]) for L in _leases(w) if L.get("field_no")}),
             "surface_tract": tract_of.get(w["api"]),
             "nearest_disposal_ft": _nearest(w, disp),
+            "nearest_pipeline_ft": _pipe_row(w, pipelines),
         }
         for w in sel[:limit]
     ]
     return {"filters": f, "count": len(sel), "wells": rows, "notes": notes, "apis": [w["api"] for w in sel]}
+
+
+def _pipe_commodity(c, pipelines: dict) -> str | None:
+    """A commodity as stated, read against the layer's own ("gas", "crude" and "hvl" for short); None for any."""
+    s = " ".join(str(c or "").upper().split())
+    if not s or s == "ANY":
+        return None
+    short = {"GAS": "NATURAL GAS", "CRUDE": "CRUDE OIL", "OIL": "CRUDE OIL", "HVL": "HIGHLY VOLATILE LIQUID"}
+    s = short.get(s, s)
+    if s not in pipelines["commodities"]:
+        have = ", ".join(x.lower() for x in pipelines["commodities"])
+        raise ValueError(f"pipeline_commodity is one of the read's: {have}")
+    return s
+
+
+def _pipe_row(w: dict, pipelines: dict | None):
+    """Feet from a well's surface location to the nearest line in service of any commodity, or None where the read
+    does not reach all round it at that distance (a nearer line could lie past its edge) or holds no line."""
+    s = w.get("surface") or {}
+    if not pipelines or s.get("x") is None:
+        return None
+    d, room = P.nearest_ft(pipelines, s["x"], s["y"])
+    return round(d) if d is not None and d <= room else None
 
 
 def _operator(w: dict):
@@ -427,7 +479,7 @@ def _operator(w: dict):
 CSV_COLUMNS = ("api", "class", "horizontal", "status", "landing", "permit_issued", "completed", "lateral_ft",
                "depth_ft", "under_property_ft", "cum_oil_bbl", "production_basis", "water_gal", "play", "county",
                "operator_no", "lease_ids", "field_nos", "surface_section", "surface_block", "surface_abstract",
-               "nearest_disposal_ft")
+               "nearest_disposal_ft", "nearest_pipeline_ft")
 
 
 def _cell(r: dict, c: str):

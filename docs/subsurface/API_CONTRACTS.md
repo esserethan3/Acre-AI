@@ -84,6 +84,14 @@ Each route, its parameters, then what it answers:
   then by nearest edge: `name`, `number`, `established`, `boundary_type`, `square_miles`, `counties`, `home_page`,
   `holds_centre`, `property_share`, `edge_ft`, `edge_bearing`, `lines` in the scene's frame), `source`, `vintage`,
   `is_not`. 422 for a radius outside 2 to 60 miles.
+- `GET /pipelines?pid=&within_mi=&fmt=`: the Commission's pipelines within `within_mi` (0.5 to 6; by default, and at
+  most, as far as the area's read reaches round the scene's origin), nearest first: `lines[]` (`oid`, `commodity`,
+  `system_type`, `status`, `status_class`, `interstate`, `diameter_in`, `t4`, `t4_miles`, `p5`, `length_ft`,
+  `to_property_ft`, `nearest_bearing`, `crosses_property`, `on_property_ft`, `draw` in the scene's frame), `summary`
+  (`lines`, `miles`, `in_service`, `by_commodity`, `by_system_type`, `nearest_in_service`, `crossing`, `operators`
+  with `in_index`), `read`, `source`, `not_asked`, `is_not`. `fmt=csv` gives a line a row. 422 for a radius outside
+  0.5 to 6 miles or another format. `POST /screen` takes `max_from_pipeline_ft` with `pipeline_commodity` (natural
+  gas, crude oil, highly volatile liquid; gas, crude or hvl for short) and gives each well's `nearest_pipeline_ft`.
 - `GET /groundwater?pid=&within_mi=&fmt=`: the water wells TWDB's Groundwater Database holds within `within_mi` (2
   to 15, default 10), nearest first, by state well number: each well's place in the frame, `distance_mi`, `aquifer`,
   `use`, `depth_ft`, `land_surface_ft` and how it was found, `located_by`, `levels` (`readings`, `usable`,

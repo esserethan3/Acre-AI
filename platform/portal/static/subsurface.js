@@ -16,7 +16,7 @@ const SEL = 0x38c6d9;
 
 const state = {
   sc: null, ve: 1, ug: 0.7, sf: 0.35, colorBy: 'class', selected: null, hover: null, measure: false, mpts: [],
-  layers: { boundary: true, curtain: false, wellsA: true, wellsB: true, wellsC: true, wellsD: true, perfs: true, water: true, uic: false, prot: false, aquifers: false, gwdb: false, gcd: false, picks: false, contours: false, grid: true },
+  layers: { boundary: true, curtain: false, wellsA: true, wellsB: true, wellsC: true, wellsD: true, perfs: true, water: true, uic: false, prot: false, aquifers: false, gwdb: false, gcd: false, pipes: false, picks: false, contours: false, grid: true },
   formOn: {}, formOp: {}, time: null, timeAvail: false, tlFrom: null, playing: false, slice: 1, dwin: { from: null, to: null }, secAz: '', secW: 1000, secDeg: 45, secOff: 0, secLine: null, secDrawing: false, secPts: [], filters: {},
   compareIn: 'scene', useAlloc: false, area: null, prodCache: {},
 };
@@ -36,12 +36,12 @@ controls.enableDamping = true; controls.dampingFactor = 0.12; controls.screenSpa
 scene3.add(new THREE.AmbientLight(0xffffff, 0.55));
 const sun = new THREE.DirectionalLight(0xffffff, 1.1); sun.position.set(6000, 12000, 4000); scene3.add(sun);
 const groups = {};
-for (const k of ['boundary', 'curtain', 'wellsA', 'wellsB', 'wellsC', 'wellsD', 'perfs', 'water', 'picks', 'contours', 'grid', 'forms', 'marks', 'measure', 'county', 'basin', 'inventory', 'area', 'secline', 'tracts', 'uic', 'prot', 'aquifers', 'gwdb', 'gcd']) {
+for (const k of ['boundary', 'curtain', 'wellsA', 'wellsB', 'wellsC', 'wellsD', 'perfs', 'water', 'picks', 'contours', 'grid', 'forms', 'marks', 'measure', 'county', 'basin', 'inventory', 'area', 'secline', 'tracts', 'uic', 'prot', 'aquifers', 'gwdb', 'gcd', 'pipes']) {
   groups[k] = new THREE.Group(); scene3.add(groups[k]);
 }
 // The Layers panel's order is the draw order: the first is drawn last, over the others where they are see-through
 // (formation surfaces, walls, contours); solid paths still hide what lies behind them by depth.
-const ORDER0 = ['boundary', 'curtain', 'wellsB', 'wellsA', 'wellsC', 'wellsD', 'perfs', 'water', 'uic', 'prot', 'aquifers', 'gwdb', 'gcd', 'picks', 'contours', 'forms', 'grid'];
+const ORDER0 = ['boundary', 'curtain', 'wellsB', 'wellsA', 'wellsC', 'wellsD', 'perfs', 'water', 'uic', 'prot', 'aquifers', 'gwdb', 'gcd', 'pipes', 'picks', 'contours', 'forms', 'grid'];
 const clipSlice = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e9);
 const clipA = new THREE.Plane(new THREE.Vector3(1, 0, 0), 1e9), clipB = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 1e9);
 // the depth window: keep from a depth below the scene's ground (y at or below -from·ve) to a deeper one (at or above -to·ve)
@@ -509,6 +509,59 @@ function gcdWaterHtml() {
       ['Boundary', r => esc(r.boundary_type || '—')], ['Its site', r => r.home_page ? `<a href="${esc(r.home_page)}" target="_blank" rel="noopener">${esc(r.home_page.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</a>` : '—']]) +
     `<p class="muted">${esc(g.source || '')}; ${esc(g.vintage || '')}. ${esc(g.is_not || '')}. What a district's rules say about oilfield water is in the property workspace's water read.</p>`;
 }
+// ------------------------------------------------------------------------ pipelines (the Commission's layer) ---
+// The lines the Railroad Commission permits, from the area's read (pipelines.py): drawn on the ground in the scene's
+// frame and coloured by commodity, an abandoned line dashed. Approximate courses, not a locate; water lines are not on
+// the layer; a line near the property is not capacity or a right to connect.
+const PIPE_COL = { 'NATURAL GAS': 0xffca28, 'CRUDE OIL': 0xa1887f, 'HIGHLY VOLATILE LIQUID': 0xef5350 };
+const pipeWord = c => c ? c.charAt(0) + c.slice(1).toLowerCase() : 'Not shown or not stated';
+function loadPipelines() {
+  if (!state.pipeLoading) state.pipeLoading = (async () => {
+    try { const r = await fetch(`${API}/pipelines?${OPQ()}`); state.pipe = r.ok ? await r.json() : { lines: [] }; }
+    catch (e) { state.pipe = { lines: [] }; }
+    buildPipelines(); applyLayers();
+  })();
+  return state.pipeLoading;
+}
+function buildPipelines() {
+  clearGroup(groups.pipes);
+  ((state.pipe || {}).lines || []).forEach((p, i) => {
+    const col = PIPE_COL[p.commodity] ?? 0xb0bec5, live = p.status_class === 'in service';
+    for (const ln of p.draw || []) {
+      const geo = new THREE.BufferGeometry().setFromPoints(ln.map(q => W(q[0], q[1], state.ground + 4)));
+      const line = new THREE.Line(geo, live ? new THREE.LineBasicMaterial({ color: col }) : new THREE.LineDashedMaterial({ color: col, dashSize: 120, gapSize: 90, transparent: true, opacity: 0.7 }));
+      if (!live) line.computeLineDistances();
+      line.userData = { pipe: i }; groups.pipes.add(line); pickables.push(line);
+    }
+  });
+}
+function pipeTip(p) {
+  if (!p) return '';
+  const where = p.crosses_property ? `crosses the property (${fmt(p.on_property_ft)} ft on its drawing)` : `${fmt(p.to_property_ft)} ft from the property`;
+  return `<b>${esc(p.system_type || pipeWord(p.commodity))}</b><br>${esc(p.status || 'status not stated')}${p.diameter_in ? ' · ' + fmt(p.diameter_in, 2) + ' in' : ''}${p.interstate ? ' · interstate' : ''}<br>T-4 ${esc(p.t4 || '—')} · operator (P-5) ${esc(p.p5 || '—')}<br>${where}<br><span class="muted">the Commission's layer: an approximate course, not a locate</span>`;
+}
+function pipeFlash() {
+  const g = state.pipe || {}, s = g.summary || {}, n = (s.crossing || []).length;
+  if (state.layers.pipes) flash(g.held ? `${fmt(s.lines)} line${s.lines === 1 ? '' : 's'} on the Commission's pipeline layer within ${fmt(g.within_mi, 1)} mi, ${fmt(s.miles, 1)} mi of line (${fmt(s.in_service)} in service; abandoned lines dashed); ${n} cross${n === 1 ? 'es' : ''} the property. Approximate courses, not a locate; water lines are not on the layer.` : (g.why || 'No pipeline read is held here.'));
+}
+function pipeWaterHtml() {
+  const g = state.pipe || {}, s = g.summary || {};
+  const H = '<h2 style="margin-top:18px">Pipelines round the property, on the Commission\'s layer</h2>';
+  if (!g.held) return H + `<p class="muted">${esc(g.why || 'No pipeline read is held here.')}</p>`;
+  const near = Object.entries(s.nearest_in_service || {}), cr = s.crossing || [];
+  const idx = {}; (s.operators || []).forEach(o => { idx[o.p5] = o.in_index; });
+  const p5 = n => !n ? '—' : idx[n] ? `<a href="#" data-pop="${esc(n)}"><code>${esc(n)}</code></a>` : `<code>${esc(n)}</code>`;
+  const yn = v => v === null || v === undefined ? '—' : v ? 'yes' : 'no';
+  const dia = v => v === null || v === undefined ? null : fmt(v, 2);
+  return H + `<p>Within ${fmt(g.within_mi, 1)} mi of the property: <b>${fmt(s.lines)}</b> line${s.lines === 1 ? '' : 's'}, ${fmt(s.miles, 1)} mi of line, ${fmt(s.in_service)} in service; <b>${cr.length}</b> cross${cr.length === 1 ? 'es' : ''} the property. Distances are from ${esc(s.measured_from)}. Turn on the layer to draw them on the ground, coloured by commodity, an abandoned line dashed.</p>` +
+    table(Object.entries(s.by_commodity || {}), [['Commodity', r => esc(pipeWord(r[0]))], ['Lines', r => r[1].lines], ['Miles', r => fmt(r[1].miles, 1)], ['In service', r => r[1].in_service], ['Abandoned', r => r[1].abandoned], ['Other or not stated', r => r[1].other + r[1].not_stated]]) +
+    '<h3 id="pipeNear">The nearest line in service of each commodity</h3>' +
+    (near.length ? table(near, [['Commodity', r => esc(pipeWord(r[0]))], ['From the property', r => r[1].to_property_ft === 0 ? 'crosses it' : `${fmt(r[1].to_property_ft)} ft (${fmt(r[1].to_property_ft / 5280, 2)} mi) ${esc(r[1].nearest_bearing)}`], ['Diameter, in', r => dia(r[1].diameter_in)], ['System', r => esc(r[1].system_type || '—')], ['Interstate', r => yn(r[1].interstate)], ['T-4 permit', r => esc(r[1].t4 || '—')], ['Operator (P-5)', r => p5(r[1].p5)]]) : '<p class="muted">No line in service on the layer within the distance.</p>') +
+    (cr.length ? `<h3 id="pipeCross">Lines that cross the property (${cr.length})</h3>` + table(cr, [['Commodity', r => esc(pipeWord(r.commodity))], ['Status', r => esc(r.status || 'not stated')], ['On the property, ft', r => r.on_property_ft], ['Diameter, in', r => dia(r.diameter_in)], ['System', r => esc(r.system_type || '—')], ['T-4 permit', r => esc(r.t4 || '—')], ['Operator (P-5)', r => p5(r.p5)]]) : '') +
+    '<h3 id="pipeOps">By operator number (P-5)</h3>' + table(s.operators || [], [['Operator (P-5)', r => p5(r.p5)], ['Lines', r => r.lines], ['Miles', r => fmt(r.miles, 1)], ['Wells or leases in the operator index', r => yn(r.in_index)]]) +
+    `<p><a id="pipeCsv" href="${API}/pipelines?${OPQ()}&fmt=csv">Every line (CSV)</a> · <a id="pipeJson" href="${API}/pipelines?${OPQ()}">The lines (JSON)</a></p>` +
+    `<p class="muted">${esc(g.source || '')}. Asked for: commodity, diameter, system type, status, interstate, the T-4 permit and its miles, and the operator's P-5 number; never the operator's name, its telephone or a system's name. A crossing is the layer's drawing over the survey's drawing, not a finding of an easement. Existing lines are listed beside an alert, not scored in its priority. ${esc(g.is_not || '')}.</p>`;
+}
 function buildFormations() {
   clearGroup(groups.forms); clearGroup(groups.picks); clearGroup(groups.contours);
   const fs = ((state.sc.formations || {}).surfaces) || {};
@@ -599,6 +652,7 @@ function rebuild() {
   if (state.aq) buildAquifers();
   if (state.gw) buildGroundwater();
   if (state.gcd) buildDistricts();
+  if (state.pipe) buildPipelines();
 }
 
 // --------------------------------------------------------------------------------------------- the camera ---
@@ -840,6 +894,8 @@ renderer.domElement.addEventListener('pointermove', ev => {
       tip.innerHTML = uicTip(state.uic.wells[u.uic]);
     } else if (u.gwdb !== undefined) {
       tip.innerHTML = gwTip((state.gw || { wells: [] }).wells[u.gwdb]);
+    } else if (u.pipe !== undefined) {
+      tip.innerHTML = pipeTip(((state.pipe || {}).lines || [])[u.pipe]);
     } else if (u.water) {
       const ww = state.sc.water.wells.find(x => x.id === u.water);
       tip.innerHTML = `<b>Water well</b> (driller's report)<br>depth ${fmt(ww.depth_ft)} ft${ww.levels.length ? '<br>water at ' + fmt(ww.levels[0].ft_below_surface) + ' ft below surface (' + esc(ww.levels[0].date || 'undated') + ')' : ''}${ww.tests.length ? '<br>test ' + fmt(ww.tests[0].gpm) + ' gpm (' + esc(ww.tests[0].type || '') + ')' : ''}`;
@@ -1723,7 +1779,7 @@ async function showView(v) {
         ['Permitted interval, ft', r => r.interval ? `${fmt(r.interval.top_ft)}–${fmt(r.interval.bottom_ft)}` : '—'], ['Its top in (inferred)', r => esc(((r.interval || {}).unit_at_top || {}).unit || '—')],
         ['Permitted bbl/day', r => (r.permitted || {}).max_bbl_day ?? null], ['Reported bbl in the window', r => (r.reported || {}).months ? r.reported.bbl : null], ['Miles from the centre', r => fmt(r.distance_ft / 5280, 2)]]) : '<p class="muted">None held round this property.</p>');
     // after the alerts: the protection records can arrive late, and nothing above should move when they do
-    el.innerHTML = h + alertsHtml() + `<div id="protWater">${state.prot === undefined ? '<h2 style="margin-top:18px">Groundwater protection at the wells, as filed</h2><p class="muted">Reading the protection records…</p>' : ''}</div><div id="aqWater"><h2 style="margin-top:18px">Aquifer tops round the property</h2><p class="muted">Reading TWDB's BRACS picks…</p></div><div id="gwWater"><h2 style="margin-top:18px">Groundwater observations round the property</h2><p class="muted">Reading TWDB's Groundwater Database…</p></div><div id="gcdWater"><h2 style="margin-top:18px">Groundwater districts round the property</h2><p class="muted">Reading TCEQ's district layer…</p></div>`;
+    el.innerHTML = h + alertsHtml() + `<div id="protWater">${state.prot === undefined ? '<h2 style="margin-top:18px">Groundwater protection at the wells, as filed</h2><p class="muted">Reading the protection records…</p>' : ''}</div><div id="aqWater"><h2 style="margin-top:18px">Aquifer tops round the property</h2><p class="muted">Reading TWDB's BRACS picks…</p></div><div id="gwWater"><h2 style="margin-top:18px">Groundwater observations round the property</h2><p class="muted">Reading TWDB's Groundwater Database…</p></div><div id="gcdWater"><h2 style="margin-top:18px">Groundwater districts round the property</h2><p class="muted">Reading TCEQ's district layer…</p></div><div id="pipeWater"><h2 style="margin-top:18px">Pipelines round the property</h2><p class="muted">Reading the Commission's pipeline layer…</p></div>`;
     wireAlerts();
     const fillProt = () => {
       const pw = $('#protWater'); if (!pw) return;
@@ -1737,6 +1793,12 @@ async function showView(v) {
     if (state.gw === undefined) loadGroundwater().then(fillGw); else fillGw();
     const fillGcd = () => { const gc = $('#gcdWater'); if (gc) gc.innerHTML = gcdWaterHtml(); };
     if (state.gcd === undefined) loadDistricts().then(fillGcd); else fillGcd();
+    const fillPipe = () => {
+      const pw = $('#pipeWater'); if (!pw) return;
+      pw.innerHTML = pipeWaterHtml();
+      $$('[data-pop]', pw).forEach(a => a.onclick = async e => { e.preventDefault(); const no = a.dataset.pop; await showView('production'); await openOperator(no); const op = $('#opProfile'); if (op) op.scrollIntoView(); });
+    };
+    if (state.pipe === undefined) loadPipelines().then(fillPipe); else fillPipe();
   } else if (v === 'surveys') {
     el.innerHTML = `<h2>Directional surveys</h2><p class="muted">The Commission's completion packets, where surveys are filed, bar automated retrieval: nothing here fetches one. A survey a person holds (from the operator, a licensed vendor, or a packet opened by hand) is read from its text, validated, computed by minimum curvature and held against the well's records. It waits here until an administrator other than the uploader accepts it; only then is the well drawn as surveyed (class A), in this workspace alone. No scanned page is read: key or paste the stations.</p>
       <h3>Upload</h3><form id="svForm" class="svform">
@@ -2185,7 +2247,7 @@ async function inventoryView(el) {
   await run();
 }
 // ------------------------------------------------------------------------------------------- the screen ---
-const SCR_NUM = ['min_lateral_ft', 'min_tvd_ft', 'max_tvd_ft', 'min_cum_oil_bbl', 'min_water_gal', 'max_from_property_ft'];
+const SCR_NUM = ['min_lateral_ft', 'min_tvd_ft', 'max_tvd_ft', 'min_cum_oil_bbl', 'min_water_gal', 'max_from_property_ft', 'max_from_pipeline_ft'];
 async function screenView(el) {
   const sc = state.sc, units = [...new Set(sc.wells.map(w => (w.landing || {}).unit).filter(Boolean))].sort();
   const plays = [...new Set(sc.wells.map(w => w.play).filter(Boolean))].sort(), hasArea = (state.area || []).length >= 3;
@@ -2211,6 +2273,8 @@ async function screenView(el) {
       <label>Least oil to date, bbl <input name="min_cum_oil_bbl" type="number" min="0" step="1000"></label>
       <label>Least water, gal <input name="min_water_gal" type="number" min="0" step="100000"></label>
       <label>Within ft of the property <input name="max_from_property_ft" type="number" min="0" step="100"></label>
+      <label title="From the well's surface location to the nearest line in service on the Commission's pipeline layer, where the area's read reaches; a map-scale drawing">Within ft of a pipeline in service <input name="max_from_pipeline_ft" type="number" min="0" step="100"></label>
+      <label>carrying <select name="pipeline_commodity"><option value="">any commodity</option><option value="natural gas">natural gas</option><option value="crude oil">crude oil</option><option value="highly volatile liquid">highly volatile liquid</option></select></label>
       <label><input name="in_area" type="checkbox" ${hasArea ? '' : 'disabled'}> Only in the drawn area ${hasArea ? `(${fmt(areaAcres(), 0)} acres)` : '(draw one with Area in 3D)'}</label>
       <label>Sort <select name="sort"><option value="">as listed</option><option value="-cum_oil">oil to date, most first</option><option value="-lateral">lateral, longest first</option><option value="-completed">completed, latest first</option><option value="-water">water, most first</option></select></label>
       <button type="submit">Screen</button></form>
@@ -2235,7 +2299,7 @@ async function screenView(el) {
     $('#scrOut').innerHTML = `<p><b>${fmt(d.count)}</b> well${d.count === 1 ? '' : 's'}${d.count > d.wells.length ? ` (the first ${fmt(d.wells.length)} listed)` : ''}.</p>` + (d.notes.length ? `<p class="muted small">${d.notes.map(esc).join(' · ')}</p>` : '') +
       table(d.wells, [['API', r2 => `<a href="#" data-sel="${idx.get(r2.api)}">${esc(r2.api)}</a>`], ['Class', r2 => r2.class], ['Status', r2 => esc(r2.status || '')], ['Landing', r2 => esc(r2.landing || '')],
         ['Operator (P-5)', r2 => r2.operator_no ? `<code>${esc(r2.operator_no)}</code>` : '—'], ['Lease', r2 => (r2.lease_ids || []).length ? `<code>${esc(r2.lease_ids.join(' '))}</code>` : '—'], ['Surface tract', r2 => r2.surface_tract ? esc(`Sec ${r2.surface_tract.section} · Blk ${r2.surface_tract.block} · A-${r2.surface_tract.abstract}`) : '—'], ['Permitted', r2 => esc(r2.permit_issued || '')], ['Completed', r2 => esc(r2.completed || '')],
-        ['Lateral, ft', r2 => r2.lateral_ft], ['Under the property, ft', r2 => r2.under_property_ft], ['Depth, ft', r2 => r2.depth_ft], ['Oil to date, bbl', r2 => r2.cum_oil_bbl === null || r2.cum_oil_bbl === undefined ? '—' : `${fmt(r2.cum_oil_bbl)} <span class="muted">${esc(r2.production_basis || '')}</span>`], ['Water, gal', r2 => r2.water_gal]]);
+        ['Lateral, ft', r2 => r2.lateral_ft], ['Under the property, ft', r2 => r2.under_property_ft], ['Depth, ft', r2 => r2.depth_ft], ['Nearest pipeline in service, ft', r2 => r2.nearest_pipeline_ft], ['Oil to date, bbl', r2 => r2.cum_oil_bbl === null || r2.cum_oil_bbl === undefined ? '—' : `${fmt(r2.cum_oil_bbl)} <span class="muted">${esc(r2.production_basis || '')}</span>`], ['Water, gal', r2 => r2.water_gal]]);
     $$('[data-sel]', $('#scrOut')).forEach(a => a.onclick = e => { e.preventDefault(); showView('viewer'); select(+a.dataset.sel); });
   };
   const saved = async () => {
@@ -2618,6 +2682,7 @@ function restore(s, ms = 0) {
   if (s.L && s.L.includes('aquifers')) { if (state.aq === undefined) loadAquifers(); else if (!groups.aquifers.children.length) buildAquifers(); }
   if (s.L && s.L.includes('gwdb')) { if (state.gw === undefined) loadGroundwater(); else if (!groups.gwdb.children.length) buildGroundwater(); }
   if (s.L && s.L.includes('gcd')) { if (state.gcd === undefined) loadDistricts(); else if (!groups.gcd.children.length) buildDistricts(); }
+  if (s.L && s.L.includes('pipes')) { if (state.pipe === undefined) loadPipelines(); else if (!groups.pipes.children.length) buildPipelines(); }
   if (s.sel) { const i = state.sc.wells.findIndex(w => w.api8 === s.sel); if (i >= 0) select(i); }
   else if (ms && state.selected !== null) select(null);
   if (s.tl !== undefined) setTime(s.tl);
@@ -2626,7 +2691,7 @@ function restore(s, ms = 0) {
 
 // ------------------------------------------------------------------------------------------------ boot ---
 function wire() {
-  $$('[data-layer]').forEach(cb => cb.onchange = () => { state.layers[cb.dataset.layer] = cb.checked; if (cb.dataset.layer === 'perfs') buildWells(); if (cb.dataset.layer === 'uic' && cb.checked) { if (!state.uic) loadUic(); else { if (!groups.uic.children.length) buildUic(); uicFlash(); } } if (cb.dataset.layer === 'prot' && cb.checked) { if (state.prot === undefined) loadProtection().then(protFlash); else { if (!groups.prot.children.length) buildProt(); protFlash(); } } if (cb.dataset.layer === 'aquifers' && cb.checked) { if (state.aq === undefined) loadAquifers().then(aqFlash); else { if (!groups.aquifers.children.length) buildAquifers(); aqFlash(); } } if (cb.dataset.layer === 'gwdb' && cb.checked) { if (state.gw === undefined) loadGroundwater().then(gwFlash); else { if (!groups.gwdb.children.length) buildGroundwater(); gwFlash(); } } if (cb.dataset.layer === 'gcd' && cb.checked) { if (state.gcd === undefined) loadDistricts().then(gcdFlash); else { if (!groups.gcd.children.length) buildDistricts(); gcdFlash(); } } applyLayers(); writeHash(); });
+  $$('[data-layer]').forEach(cb => cb.onchange = () => { state.layers[cb.dataset.layer] = cb.checked; if (cb.dataset.layer === 'perfs') buildWells(); if (cb.dataset.layer === 'uic' && cb.checked) { if (!state.uic) loadUic(); else { if (!groups.uic.children.length) buildUic(); uicFlash(); } } if (cb.dataset.layer === 'prot' && cb.checked) { if (state.prot === undefined) loadProtection().then(protFlash); else { if (!groups.prot.children.length) buildProt(); protFlash(); } } if (cb.dataset.layer === 'aquifers' && cb.checked) { if (state.aq === undefined) loadAquifers().then(aqFlash); else { if (!groups.aquifers.children.length) buildAquifers(); aqFlash(); } } if (cb.dataset.layer === 'gwdb' && cb.checked) { if (state.gw === undefined) loadGroundwater().then(gwFlash); else { if (!groups.gwdb.children.length) buildGroundwater(); gwFlash(); } } if (cb.dataset.layer === 'gcd' && cb.checked) { if (state.gcd === undefined) loadDistricts().then(gcdFlash); else { if (!groups.gcd.children.length) buildDistricts(); gcdFlash(); } } if (cb.dataset.layer === 'pipes' && cb.checked) { if (state.pipe === undefined) loadPipelines().then(pipeFlash); else { if (!groups.pipes.children.length) buildPipelines(); pipeFlash(); } } applyLayers(); writeHash(); });
   layerOrderControls();
   $('#ve').oninput = e => { state.ve = +e.target.value; $('#veOut').textContent = state.ve + '×'; clearTimeout(state.veT); state.veT = setTimeout(() => { const t = unW(controls.target); rebuild(); const nt = W(t.x, t.y, t.z); camera.position.add(nt.clone().sub(controls.target)); controls.target.copy(nt); }, 120); };
   $('#ug').oninput = e => { state.ug = +e.target.value / 100; $('#ugOut').textContent = e.target.value + '%'; buildWells(); };
@@ -2741,7 +2806,7 @@ async function boot() {
   window.__subsurface = { ready: true, wells: sc.wells.length, select, state, setView, setTime, groups, toggleCounty,
     visible: () => state.sc.wells.filter(visibleByFilter).length, isolateOperator, moveLayer, toggleBasin, basinInView, toScreen,
     area: () => state.area || [], tracts: () => groups.tracts.children.length, tractAt, uic: () => groups.uic.children.length, showUic, openStory, viewState,
-    prot: () => groups.prot.children.length, loadProtection, aq: () => groups.aquifers.children.length, loadAquifers, gw: () => [groups.gwdb.children.filter(o => o.geometry && o.geometry.type === 'OctahedronGeometry').length, ((state.gw || {}).wells || []).filter(w => Math.abs(w.x) <= state.half && Math.abs(w.y) <= state.half).length], loadGroundwater, gcd: () => groups.gcd.children.length, loadDistricts, setDepthWindow, setTimeDate, setPeriod, stepYear,
+    prot: () => groups.prot.children.length, loadProtection, aq: () => groups.aquifers.children.length, loadAquifers, gw: () => [groups.gwdb.children.filter(o => o.geometry && o.geometry.type === 'OctahedronGeometry').length, ((state.gw || {}).wells || []).filter(w => Math.abs(w.x) <= state.half && Math.abs(w.y) <= state.half).length], loadGroundwater, gcd: () => groups.gcd.children.length, loadDistricts, pipes: () => [groups.pipes.children.length, ((state.pipe || {}).lines || []).reduce((n, p) => n + (p.draw || []).length, 0)], loadPipelines, setDepthWindow, setTimeDate, setPeriod, stepYear,
     pickable: k => pickables.filter(o => o.parent && o.userData[k] !== undefined).length,
     ovDrawn: g => { let n = 0; groups[g].traverse(o => { if (o.isLineSegments) n += Math.min(o.geometry.drawRange.count, o.geometry.attributes.position.count); }); return n / 2; },
     period: () => { const cnt = {}; state.sc.wells.filter(w => visibleByFilter(w) && timeState(w) !== null).forEach(w => { const k = periodKey(w); cnt[k] = (cnt[k] || 0) + 1; }); return { from: state.tlFrom, to: state.time, colorBy: state.colorBy, cnt }; },

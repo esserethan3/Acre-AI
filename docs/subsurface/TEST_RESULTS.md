@@ -4,6 +4,11 @@ Recorded 2026-12-20 (UTC) on branch `feature/renovo-subsurface`. Every figure he
 
 ## The suite (`platform/subsurface/test_subsurface.py`)
 
+397 of 397 checks passed. The 9 added with the pipelines round the property: by hand, the word rule (a filer's other
+words not shown), a feature kept field by field, lines measured round a square property, and a distance with the room
+to the read's edge; round Section 70, the held read (no operator, contact or system name; P-5 numbers as six digits),
+the route and its CSV, the screener's distance, the report's section, and the nearest lines beside each alert, never
+scored. Before it,
 388 of 388 checks passed. The 1 added with the supply's groundwater district said beside each alert on TCEQ's layer,
 never scored. Before it, 387 of 387 checks passed. The 1 added with the water round the property in the report: its
 section in the Markdown and the page, the district, TWDB's wells and readings, the aquifer tops and the protection
@@ -165,10 +170,16 @@ a scratch folder and not as a dependency: no error, warning, info or hint.
 
 ## Types
 
-`pyright platform/subsurface`: 0 errors, 0 warnings.
+`python3 -m pyright platform/subsurface`, Pyright 1.1.408 as CI pins it: 0 errors, 0 warnings, once nine of the
+suite's optional values were made explicit. The subsurface package is not among the folders of CI's type ratchet
+(`platform/qa/type_ratchet.py`), so this run is its type check.
 
 ## The browser (`platform/subsurface/browser_check.js`)
 
+113 of 113 checks passed with the pipelines round the property: the Water tab's section (by commodity, the nearest in
+service of each, the lines crossing the property, every line as CSV), a pipeline operator's P-5 number opening its
+profile, the lines drawn on the ground (511 pieces), and the screener's distance in the drawn area as the route counts
+it (25 wells within 500 ft). Before it,
 109 of 109 checks passed with each shoe beside the deepest water well within a mile (the Water tab's sentence and
 columns, never a finding about integrity). Before it, 108 of 108 checks passed with the groundwater districts (the
 Water tab's section on TCEQ's layer, the property in Permian Basin UWCD and the districts round it; their boundaries

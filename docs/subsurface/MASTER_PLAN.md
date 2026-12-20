@@ -34,8 +34,8 @@ wells, starting with the Permian Basin and Martin County's Section 70, Block B, 
    failures; then CI.
 2. A scheduler to run `operators.py --build` and `notices.py --db` after each store refresh: both exist and are
    tested; none is set up, which is a deployment decision.
-3. Infrastructure in the alerts' priority once a source is agreed; the supply's district is named beside each alert,
-   and its rules are not scored.
+3. Infrastructure scored in the alerts' priority once a source is agreed: the Commission's pipelines nearest the
+   supply and the supply's district are named beside each alert now, and neither is scored.
 4. Lease and unit boundaries for the corridors, and leases and units in 3D, once the county research resumes and
    maps instruments.
 5. Glossy depth-converted maps are out of reach without logs; the filed-top maps stand.

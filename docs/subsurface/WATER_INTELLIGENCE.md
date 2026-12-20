@@ -111,7 +111,9 @@ records were taken, unless stated). Read from the wells store each time the aler
   the intensity rests on, the share issued in the records' last 180 days, the share with a lateral worked out), every
   weight stated. Existing infrastructure and regulatory considerations are listed as not scored, never given a
   value. It is a priority for where to look first, not a valuation, a likelihood or a forecast. The supply's
-  groundwater district on TCEQ's layer is said in the alert's notes (`districts.at_point`), its rules not scored.
+  groundwater district on TCEQ's layer is said in the alert's notes (`districts.at_point`), its rules not scored,
+  and, where an area's read of the Commission's pipeline layer reaches the supply, the nearest line in service of each
+  commodity (`pipelines.near_point`), never scored: nearness is not capacity or a right to connect.
 
 The held permit record carries no operator number, so an operator filter is said not to apply. A person marks the
 permits seen (only later ones are new), adds notes (research tasks, calls made) and keeps a follow-up status
@@ -201,5 +203,7 @@ the letters set is the measure Rule 13 reads.
 
 ## Not yet built
 
-Supply property search near planned activity (the integration's water search answers in plan); infrastructure in
-the alerts' priority, and a district's rules as a scored factor (the district is named beside each alert).
+Supply property search near planned activity (the integration's water search answers in plan); existing
+infrastructure and a district's rules as scored factors in the alerts' priority (the district and the nearest pipeline
+in service of each commodity are named beside each alert, unscored, until a source is agreed). Water transfer lines
+are not on the Commission's pipeline layer, so none is shown and none is ruled out.

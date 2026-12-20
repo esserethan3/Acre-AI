@@ -70,6 +70,11 @@ it in a running portal with real records.
 | Water | aquifer tops in 3D from TWDB BRACS picks, interpolated with their error | Verified end to end |
 | Water | water levels over the years and quality samples at TWDB GWDB wells round the property | Verified end to end |
 | Water | groundwater district boundaries round the property (TCEQ's layer), in 3D | Verified end to end |
+| Infrastructure | the Commission's pipelines round the property in 3D, by commodity | Verified end to end |
+| Infrastructure | the nearest line in service of each commodity; those crossing the property | Verified end to end |
+| Infrastructure | a pipeline operator's P-5 number opened as that number's profile | Verified end to end |
+| Infrastructure | existing pipelines beside a supply's alert, listed and never scored | Tested |
+| Infrastructure | water transfer lines, pits and transfer routes | Blocked by missing data (not on the layer) |
 | Water | casing strings, latest H-15 and W-3 as filed, in the inspector and the well report | Verified end to end |
 | Water | from the protection depth down to the completed interval, the interpolated tops between | Tested |
 | Water | an injection well's own letter against its permitted interval | Tested |
@@ -81,7 +86,7 @@ it in a running portal with real records.
 | Screener | a field by its number, or its first five digits for every reservoir of the field | Tested |
 | Screener | a section, block or abstract round the property, on the Commission's survey drawing | Verified end to end |
 | Screener | distance from a disposal well (UIC types 1 and 2), surface to surface | Tested |
-| Screener | distance from pipelines | Blocked by missing data (no pipeline layer held) |
+| Screener | distance from a pipeline in service, any commodity or one, where the read reaches | Verified end to end |
 | Stories | a demonstration story built from the scene's records | Verified end to end |
 | Stories | two more from the scene's records: stacked pay, and water round the property | Verified end to end |
 | Stories | a person's own: views and words, kept in the workspace, played with smooth moves | Verified end to end |
@@ -96,6 +101,7 @@ it in a running portal with real records.
 | Reports | a section's drawing (SVG), CSV, JSON: wells projected, each off-plane distance said | Verified end to end |
 | Reports | production in the report: operators by P-5, groups, fits with their grade | Tested |
 | Reports | the water round the property in the report: district, TWDB wells, aquifer tops, protection | Tested |
+| Reports | the pipelines round the property in the report: commodities, the nearest, the crossings | Tested |
 | Reports | PDF (printed by the portal's browser), Excel workbook, production months CSV | Verified end to end |
 | Reports | glTF (binary): wells by API number, perforations, surfaces, outline | Verified end to end |
 | Reports | LAS | Blocked by missing data (no log curves are held) |

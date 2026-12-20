@@ -53,7 +53,8 @@ WEIGHTS = {
     "completeness": 0.10,  # the share of permits whose lateral could be worked out
 }
 NOT_SCORED = {
-    "existing_infrastructure": "pipelines, pits and transfer routes are not held here",
+    "existing_infrastructure": "the Commission's pipelines are listed beside the alert where an area's read reaches "
+                               "the supply, not scored until a source is agreed; pits and transfer routes are not held",
     "regulatory": "the groundwater district's rules are read in the property's water read, not scored here",
 }
 
@@ -240,6 +241,22 @@ def evaluate(a: dict, today_records: dict | None = None) -> dict:
                      "On TCEQ's district layer the supply location lies outside every groundwater district; the "
                      "Commission's and TCEQ's rules still apply, and none is scored here.")
     except (OSError, ValueError, ImportError):
+        pass
+    try:
+        from . import pipelines as PIPE
+
+        near = PIPE.near_point(a["lat"], a["lon"])
+        if near and near["nearest"]:
+            said = "; ".join(f"{c.lower()} {v['miles']:.2f} mi" + (" (a nearer one may lie past the read's edge)"
+                                                                     if v["beyond_room"] else "")
+                             for c, v in near["nearest"].items())
+            notes.append(f"On the Commission's pipeline layer (read {near['read']}), the nearest line in service of "
+                         f"each commodity to the supply location: {said}. Listed, not scored: nearness is not "
+                         "capacity or a right to connect, and water lines are not on the layer.")
+        elif near:
+            notes.append(f"The Commission's pipeline layer, read {near['read']} round the supply location, holds no "
+                         "line in service there; water lines are not on the layer.")
+    except (OSError, ValueError, KeyError, ImportError):
         pass
     if a.get("operators"):
         notes.append("The held permit record carries no operator number: the operator filter cannot be applied to "

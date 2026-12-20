@@ -43,6 +43,7 @@ it in a running portal with real records.
 | Production | allocation among a shared lease's bores by three rules, reconciled (modelled) | Verified end to end |
 | Production | comparable groups, type curves (P90, P50, P10) | Verified end to end |
 | Production | colour by production, decline, recovery, GOR, water cut; percentile within groups | Verified end to end |
+| Production | colour by gas (to date, first year, the month); the top or bottom kept alone | Verified end to end |
 | Production | produced water volumes | Blocked by missing data (not reported in Texas) |
 | Operators | profiles and comparison by P-5 number, in the scene and statewide (numbers only) | Verified end to end |
 | Operators | isolate a number's wells in 3D | Verified end to end |

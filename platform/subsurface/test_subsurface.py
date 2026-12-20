@@ -1556,6 +1556,9 @@ def _stories() -> None:
     check(xs == [{"m": "line", "w": 800.0, "o": 0.0, "a": [0.0, -1000.0, 0.0, 1000.0]},
                  {"m": "az", "w": 1000.0, "o": -300.0, "az": 45.0}] and "xs" not in v,
           "a section kept (a drawn line; an azimuth moved across), and none where none was set")
+    xk = ST.clean({"title": "x", "steps": [{"view": {**view, "x": "top10"}}]})[1][0]["view"]["x"]
+    check(xk == "top10" and "x" not in v,
+          "the top tenth by the colouring kept in a step, and nothing where none was set")
     for bad, why in (({"title": "", "steps": [{"view": view}]}, "a title"), ({"title": "x", "steps": []}, "from 1 to"),
                      ({"title": "x", "steps": [{"view": {**view, "c": [1, 2]}}]}, "three numbers"),
                      ({"title": "x", "steps": [{"view": {**view, "sel": "abc"}}]}, "eight-digit"),
@@ -1566,7 +1569,8 @@ def _stories() -> None:
                      ({"title": "x", "steps": [{"view": {**view, "tf": "2021-13-01"}}]}, "first day of a month"),
                      ({"title": "x", "steps": [{"view": {**view, "xs": {"m": "diag"}}}]}, "a section's mode"),
                      ({"title": "x", "steps": [{"view": {**view, "xs": {"m": "line", "a": [0, 0, 10, 10]}}}]},
-                      "at least 200 ft")):
+                      "at least 200 ft"),
+                     ({"title": "x", "steps": [{"view": {**view, "x": "best"}}]}, "kept by the colouring")):
         try:
             ST.clean(bad)
             msg = ""

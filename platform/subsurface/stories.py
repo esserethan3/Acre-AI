@@ -88,7 +88,14 @@ def clean_view(v) -> dict:
         out["tf"] = v["tf"]
     if v.get("xs") is not None:
         out["xs"] = _section(v["xs"])
+    if v.get("x") is not None:
+        if v["x"] not in EXTREMES:
+            raise ValueError(f"the wells kept by the colouring are one of {', '.join(EXTREMES)}")
+        out["x"] = v["x"]
     return out
+
+
+EXTREMES = ("top25", "bottom25", "top10", "bottom10")
 
 
 SECTION_MODES = ("ns", "ew", "lat", "az", "line")

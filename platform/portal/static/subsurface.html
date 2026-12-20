@@ -66,6 +66,8 @@
       <label>Operator (P-5) <select id="fOperator"><option value="">All</option></select></label>
       <label><input type="checkbox" id="fUnder"> Only paths under the property</label>
       <label>Completed since <input id="fSince" type="number" min="1900" max="2100" placeholder="year"></label>
+      <label title="The highest- or lowest-performing wells by the numeric colouring, its percentile read within the comparison group chosen under Display">By the colouring <select id="fExtreme"><option value="">every well</option><option value="top25">its top quarter</option><option value="bottom25">its bottom quarter</option><option value="top10">its top tenth</option><option value="bottom10">its bottom tenth</option></select></label>
+      <output id="fExtremeOut" class="small"></output>
     </section>
     <section>
       <h3>Display</h3>
@@ -77,6 +79,8 @@
           <option value="cum_oil">Cumulative oil</option><option value="first12_oil">First 12 months' oil</option>
           <option value="per1000_first12">First 12 months a 1,000 ft</option><option value="per1000_cum">To date a 1,000 ft</option>
           <option value="month_oil">Oil in the timeline's month</option><option value="gor">Gas-oil ratio</option>
+          <option value="cum_gas">Cumulative gas</option><option value="first12_gas">First 12 months' gas</option>
+          <option value="month_gas">Gas in the timeline's month</option>
           <option value="water_cut">Water cut (well test)</option>
         </optgroup>
         <optgroup label="Modelled">

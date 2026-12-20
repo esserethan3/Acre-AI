@@ -88,6 +88,9 @@ const RAMP_MODES = {
   per1000_first12: ['bbl / 1,000 ft', 'first twelve months\' oil and condensate a thousand completed feet, a well\'s own'],
   per1000_cum: ['bbl / 1,000 ft', 'oil and condensate to date a thousand completed feet, a well\'s own'],
   month_oil: ['bbl', 'oil and condensate reported for the timeline\'s month (the newest held without a date)'],
+  cum_gas: ['mcf', 'a well\'s own gas to date, gas-well and casinghead gas together; a shared lease is not coloured'],
+  first12_gas: ['mcf', 'a well\'s own first twelve months\' gas, gas-well and casinghead together; a shared lease is not coloured'],
+  month_gas: ['mcf', 'gas reported for the timeline\'s month, gas-well and casinghead together (the newest held without a date)'],
   gor: ['scf/bbl', 'gas-oil ratio to date, a well\'s own'],
   decline: ['%', 'first-year decline of the fitted curve (modelled); a weak fit is left uncoloured'],
   eur: ['bbl', 'modelled recovery from the fitted curve: a research estimate, not reserves; weak fits left out'],
@@ -100,13 +103,17 @@ const RAMP_MODES = {
 const CAT = ['#ffb648', '#38c6d9', '#b48cff', '#39d07a', '#ff7a7a', '#e2d36b', '#7fa7ff', '#f29bd2', '#9aa6b4', '#62d6b4'];
 function mon(w) { return ((w.production || {}).monthly) || {}; }
 function own(w) { const mo = mon(w); return mo.held ? mo.basis === 'well' : (w.production || {}).basis === 'well'; }
-function monthOil(w) {    // the month's oil and condensate at the timeline's date, a well's own months only
+function monthOil(w, col = 1) {    // the month's oil and condensate (col 1) or gas (col 2) at the timeline's date, a well's own months only
   const a = state.area; if (!a || !own(w)) return null;
   const e = a.wells[w.api]; if (!e || !e.months) return null;
   const t = state.time ? +state.time.slice(0, 7).replace('-', '') : (a.newest_month ? +a.newest_month.replace('-', '') : null);
   if (!t) return null;
   const row = e.months.find(r => r[0] === t);
-  return row ? row[1] : (e.months.length && e.months[0][0] <= t ? 0 : null);
+  return row ? row[col] : (e.months.length && e.months[0][0] <= t ? 0 : null);
+}
+function gasOf(c) {   // gas-well gas and casinghead gas together; unknown when either part is
+  const g = c.gas_mcf, h = c.casinghead_mcf;
+  return typeof g === 'number' && typeof h === 'number' ? g + h : null;
 }
 function allocPer(w, k) {    // a shared-lease well's modelled figure, only where the viewer asks for allocations
   const a = mon(w).allocated; if (!state.useAlloc || !a || !a.methods || !a.methods.test) return null;
@@ -124,6 +131,9 @@ function metric(w, m) {
     case 'decline': return (dc.first_year_decline ?? null) === null || dc.quality === 'weak' ? null : dc.first_year_decline * 100;
     case 'eur': return dc.quality === 'weak' ? null : (dc.modelled_recovery_bbl ?? null);
     case 'month_oil': return monthOil(w);
+    case 'cum_gas': return own(w) && p.cumulative ? gasOf(p.cumulative) : null;
+    case 'first12_gas': return own(w) && p.first_12_months ? gasOf(p.first_12_months) : null;
+    case 'month_gas': return monthOil(w, 2);
     case 'water_cut': { const t = mm.water_cut_from_test; return t && t.value !== null && t.value !== undefined ? t.value * 100 : null; }
     case 'tvd': return (w.derived || {}).landing_tvd_ft ?? null;
     case 'proppant': return (f.proppant_lb && (w.depths || {}).lateral_ft) ? f.proppant_lb / w.depths.lateral_ft : null;
@@ -188,7 +198,20 @@ function visibleByFilter(w) {
   if (f.only && !f.only.has(w.api)) return false;
   if (f.under && !((w.relation || {}).path_under_property_plan_ft > 0)) return false;
   if (f.since && !(((w.dates || {}).completed || '') >= String(f.since))) return false;
+  if (f.extreme && RAMP_MODES[state.colorBy] && state.rank) {   // the top or bottom of the colouring, within its group
+    const r = state.rank(metric(w, state.colorBy), w), q = EXTREMES[f.extreme];
+    if (r === null || !q) return false;
+    if (q[0] === 'top' ? r < 1 - q[1] : r > q[1]) return false;
+  }
   return true;
+}
+const EXTREMES = { top25: ['top', 0.25, 'top quarter'], bottom25: ['bottom', 0.25, 'bottom quarter'], top10: ['top', 0.1, 'top tenth'], bottom10: ['bottom', 0.1, 'bottom tenth'] };
+function extremeSaid() {   // what the 'By the colouring' filter keeps, said beside it and on the legend
+  const x = EXTREMES[state.filters.extreme || ''];
+  if (!x) return '';
+  if (!RAMP_MODES[state.colorBy]) return `the ${x[2]} applies to a numeric colouring; every well is shown`;
+  const g = state.compareIn || 'scene', shown = state.sc.wells.filter(w => visibleByFilter(w) && timeState(w) !== null).length;
+  return `the ${x[2]} by the colouring's percentile ${g === 'scene' ? 'in the whole scene' : 'within each ' + { landing: 'landing unit', vintage: 'completion year', lateral: 'lateral band' }[g]}: ${shown} well${shown === 1 ? '' : 's'} shown; wells without a value are hidden`;
 }
 function eventDate(w, kinds) {
   const e = (w.events || []).filter(e => kinds.includes(e.kind)).map(e => state.timeAvail ? (e.available || e.date) : e.date).sort()[0];
@@ -1131,6 +1154,7 @@ function propertyCard() {
 function legend() {
   const el = $('#legend'), m = state.colorBy, sc = state.sc;
   const shown = sc.wells.filter(w => visibleByFilter(w) && timeState(w) !== null);
+  const xo = $('#fExtremeOut'); if (xo) xo.textContent = extremeSaid();
   if (m === 'class') {
     const cnt = {}; shown.forEach(w => cnt[w.class] = (cnt[w.class] || 0) + 1);
     el.innerHTML = sc.legend.map(c => `<span class="k"><i style="background:#${CLASS_COLOR[c.class].toString(16).padStart(6, '0')}"></i>${c.class} ${esc(c.name)} (${cnt[c.class] || 0})</span>`).join('') + '<span class="k"><i style="background:#ff4d5e"></i>perforated interval</span>';
@@ -1146,7 +1170,8 @@ function legend() {
     const [unit, what] = RAMP_MODES[m] || ['', ''];
     const g = state.compareIn || 'scene', gs = state.groupSizes || {};
     const within = g === 'scene' ? `percentile among ${vals.length} wells` : `percentile within each ${{ landing: 'landing unit', vintage: 'completion year', lateral: 'lateral band' }[g]}: ${Object.keys(gs).length} groups of ${Object.values(gs).join(', ')}`;
-    el.innerHTML = vals.length ? `<span class="k">${fmt(vals[0])} ${unit}</span><span class="ramp" style="background:linear-gradient(90deg,${RAMP.join(',')})"></span><span class="k">${fmt(vals[vals.length - 1])} ${unit}</span><span class="k">${esc(within)}</span><span class="k"><i style="background:#56606c"></i>no value (${miss})</span><span class="k muted">${esc(what)}</span>` : `<span class="k">no well has this value</span><span class="k muted">${esc(what)}</span>`;
+    const xs = state.filters.extreme ? `<span class="k">${esc(extremeSaid())}</span>` : '';
+    el.innerHTML = xs + (vals.length ? `<span class="k">${fmt(vals[0])} ${unit}</span><span class="ramp" style="background:linear-gradient(90deg,${RAMP.join(',')})"></span><span class="k">${fmt(vals[vals.length - 1])} ${unit}</span><span class="k">${esc(within)}</span><span class="k"><i style="background:#56606c"></i>no value (${miss})</span><span class="k muted">${esc(what)}</span>` : `<span class="k">no well has this value</span><span class="k muted">${esc(what)}</span>`);
   }
   if (state.inventory && state.inventory.corridors.length) {
     el.innerHTML += `<span class="k"><i style="background:repeating-linear-gradient(90deg,${INV_COLOR} 0 5px,transparent 5px 8px)"></i>hypothetical corridor, ${esc(state.inventory.inputs.unit)} (${state.inventory.corridors.length}; research only, not a drilling design)</span>`;
@@ -1234,7 +1259,7 @@ function viewState() {    // what a saved view, the address and a story's step k
     L: Object.entries(state.layers).filter(([, v]) => v).map(([k]) => k), tl: +$('#tl').value,
     lo: state.order && state.order.join() !== ORDER0.join() ? state.order : undefined,
     f: Object.keys(state.formOn).filter(k => state.formOn[k]), dw: dwOn() ? [state.dwin.from, state.dwin.to] : undefined,
-    tf: state.tlFrom || undefined, xs: secView() };
+    tf: state.tlFrom || undefined, xs: secView(), x: state.filters.extreme || undefined };
 }
 function writeHash() {
   history.replaceState(null, '', '#v=' + encodeURIComponent(btoa(JSON.stringify(viewState()))));
@@ -2388,7 +2413,8 @@ function restore(s, ms = 0) {
   if (!s) return;
   if (Array.isArray(s.f)) { for (const u of Object.keys(state.formOn)) state.formOn[u] = s.f.includes(u); $$('#formationLayers [data-form]').forEach(cb => { cb.checked = !!state.formOn[cb.dataset.form]; }); }
   if (s.ve) { state.ve = s.ve; $('#ve').value = s.ve; $('#veOut').textContent = s.ve + '×'; }
-  if (s.cb) { state.colorBy = s.cb; $('#colorBy').value = s.cb; }
+  if (s.cb) { state.colorBy = s.cb; $('#colorBy').value = s.cb; if (s.cb === 'month_oil' || s.cb === 'month_gas') loadArea().then(() => buildWells()); }
+  state.filters = { ...state.filters, extreme: EXTREMES[s.x] ? s.x : '' }; $('#fExtreme').value = state.filters.extreme;
   if (s.L) for (const k of Object.keys(state.layers)) { state.layers[k] = s.L.includes(k); const cb = $(`[data-layer="${k}"]`); if (cb) cb.checked = state.layers[k]; }
   if (Array.isArray(s.lo)) { const o = s.lo.filter(k => ORDER0.includes(k)); ORDER0.forEach(k => { if (!o.includes(k)) o.push(k); }); state.order = o; applyOrder(); }
   state.dwin = (Array.isArray(s.dw) && cleanWindow(s.dw[0], s.dw[1])) || { from: null, to: null };
@@ -2424,13 +2450,13 @@ function wire() {
   $('#secOff').oninput = e => { state.secOff = +e.target.value; $('#secOffOut').textContent = offSaid(); updateClip(); };
   $('#secOff').onchange = () => writeHash();
   $('#btnSecLine').onclick = () => toggleSecLine();
-  $('#colorBy').onchange = async e => { state.colorBy = e.target.value; if (state.colorBy === 'month_oil') await loadArea(); buildWells(); writeHash(); };
+  $('#colorBy').onchange = async e => { state.colorBy = e.target.value; if (state.colorBy === 'month_oil' || state.colorBy === 'month_gas') await loadArea(); buildWells(); writeHash(); };
   $('#compareIn').onchange = e => { state.compareIn = e.target.value; buildWells(); };
   $('#useAlloc').onchange = e => { state.useAlloc = e.target.checked; buildWells(); };
   $$('input[name=proj]').forEach(r => r.onchange = () => useCamera(r.value));
   $$('input[name=bg]').forEach(r => r.onchange = () => { document.body.classList.toggle('light', r.value === 'light'); renderer.setClearColor(r.value === 'light' ? 0xeef1f4 : 0x0d1117); });
-  const refilter = () => { state.filters = { only: state.filters.only, profile: $('#fProfile').value, status: $('#fStatus').value, landing: $('#fLanding').value, operator: $('#fOperator').value, under: $('#fUnder').checked, since: $('#fSince').value }; buildWells(); };
-  ['#fProfile', '#fStatus', '#fLanding', '#fOperator', '#fUnder', '#fSince'].forEach(s => $(s).onchange = refilter);
+  const refilter = () => { state.filters = { only: state.filters.only, profile: $('#fProfile').value, status: $('#fStatus').value, landing: $('#fLanding').value, operator: $('#fOperator').value, under: $('#fUnder').checked, since: $('#fSince').value, extreme: $('#fExtreme').value }; buildWells(); writeHash(); };
+  ['#fProfile', '#fStatus', '#fLanding', '#fOperator', '#fUnder', '#fSince', '#fExtreme'].forEach(s => $(s).onchange = refilter);
   $$('[data-cam]').forEach(b => b.onclick = () => b.dataset.cam === 'reset' ? (useCamera('persp'), $('input[name=proj][value=persp]').checked = true, setView('iso')) : setView(b.dataset.cam));
   $('#btnMeasure').onclick = () => { state.measure = !state.measure; state.mpts = []; $('#btnMeasure').setAttribute('aria-pressed', state.measure); drawMeasure(); };
   $('#btnShot').onclick = () => { renderer.render(scene3, camera); const a = document.createElement('a'); a.href = renderer.domElement.toDataURL('image/png'); a.download = `subsurface_${PID.replace(/:/g, '_')}.png`; a.click(); };

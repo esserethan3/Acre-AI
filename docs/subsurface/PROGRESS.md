@@ -207,6 +207,12 @@
   interpolated tops with that unit's thickness there (an isopach, not a measured thickness), with what these are not.
   Suite 370 of 370; browser check 100 of 100.
 
+- Production colouring (brief section 14): gas to date, in the first twelve months and in the timeline's month, a
+  well's own, gas-well and casinghead gas together and unknown when either part is; and the highest- and
+  lowest-performing wells kept alone, the top or bottom quarter or tenth by the colouring's percentile within its
+  comparison group, the wells without a value hidden and said so, kept in views and stories. A view or step coloured
+  by a month now loads the months it needs. Suite 372 of 372; browser check 101 of 101.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

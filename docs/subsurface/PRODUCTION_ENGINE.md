@@ -154,13 +154,16 @@ Nothing is sent.
 ## In the viewer
 
 The inspector draws a well's months (log or linear, monthly or cumulative), the fitted curves dashed, the
-allocation's share dashed with the rules' spread as a band, and completion, frac and first-production marks; a
-table of the four fits; the bootstrap spread on request. Colour modes: a well's own oil to date, first twelve
-months, either a 1,000 ft, oil in the timeline's month, gas-oil ratio, water cut (test), first-year decline
-(fitted), modelled recovery, operator number; percentiles within the whole scene, a landing unit, a completion year
-or a lateral band, with the group sizes on the legend; shared-lease wells are coloured by their modelled allocation
-only when the viewer asks. The production tab holds the groups, the type curve, the operators and every well's
-figures on its own basis.
+allocation's share dashed with the rules' spread as a band, and completion, frac and first-production marks; a table
+of the four fits; the bootstrap spread on request. Colour modes: a well's own oil to date, first twelve months,
+either a 1,000 ft, oil in the timeline's month, gas to date, in the first twelve months and in the timeline's month
+(gas-well and casinghead gas together, unknown when either part is), gas-oil ratio, water cut (test), first-year
+decline (fitted), modelled recovery, operator number; percentiles within the whole scene, a landing unit, a
+completion year or a lateral band, with the group sizes on the legend; shared-lease wells are coloured by their
+modelled allocation only when the viewer asks. A filter keeps the top or bottom quarter or tenth of a numeric
+colouring alone, by the same percentile within the same group, the wells without a value hidden and said so, kept in
+views and stories. The production tab holds the groups, the type curve, the operators and every well's figures on
+its own basis.
 
 ## Economics on stated assumptions (`platform/subsurface/economics.py`)
 

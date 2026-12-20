@@ -468,6 +468,18 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
     'the depth window: a top below its bottom refused, said so; all depths again draws every surface');
   await page.uncheck('[data-layer="prot"]');
   await page.evaluate(() => window.__subsurface.select(null));
+  // gas to date, then the top quarter and the bottom tenth by it, kept in the address; then every well again
+  const nAll = await page.evaluate(() => window.__subsurface.visible());
+  await page.selectOption('#colorBy', 'cum_gas'); await page.waitForTimeout(600);
+  const gl = await page.evaluate(() => document.querySelector('#legend').textContent.replace(/\s+/g, ' '));
+  await page.selectOption('#fExtreme', 'top25'); await page.waitForTimeout(600);
+  const gt = await page.evaluate(() => { let h = null; try { h = JSON.parse(atob(decodeURIComponent(location.hash.slice(3)))).x; } catch (e) { h = null; } return [window.__subsurface.visible(), document.querySelector('#fExtremeOut').textContent, h]; });
+  await page.selectOption('#fExtreme', 'bottom10'); await page.waitForTimeout(600);
+  const gb = await page.evaluate(() => window.__subsurface.visible());
+  await page.selectOption('#fExtreme', ''); await page.selectOption('#colorBy', 'class'); await page.waitForTimeout(600);
+  const g0 = await page.evaluate(() => window.__subsurface.visible());
+  check(/mcf/.test(gl) && /gas-well and casinghead gas together/.test(gl) && gt[0] > 0 && gt[0] < nAll && gb > 0 && gb < gt[0] && /top quarter/.test(gt[1]) && /without a value are hidden/.test(gt[1]) && gt[2] === 'top25' && g0 === nAll,
+    `gas to date coloured; its top quarter (${gt[0]} wells) and bottom tenth (${gb}) kept alone, by the percentile, in the address; every well again (${g0})`);
   // a cross-section: a line drawn on the ground with two clicks, its drawing from the server, the plane moved across
   // and kept in the address, then an azimuth, then off
   await page.selectOption('#secAz', 'line'); await page.waitForTimeout(300);

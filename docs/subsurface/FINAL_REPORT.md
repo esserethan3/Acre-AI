@@ -13,7 +13,7 @@ held, so no well is drawn as surveyed until a person supplies one and it is revi
 
 Waiting on Ethan:
 
-1. Push: twelve commits sit on the local branch; the brief forbids pushing without the go-ahead.
+1. Push: seventeen commits sit on the local branch; the brief forbids pushing without the go-ahead.
 2. Merge the water branch into it first, which should clear the three inherited ETL failures.
 3. Surveys: class A needs operators' or a licensed vendor's surveys; the upload and review path is built and
 waiting.
@@ -29,7 +29,9 @@ sums exactly.
 - 11: horizontal permits within 3 miles with no completion on file; at the area's disclosed intensity about 7.8
 million barrels of completion water, an estimate.
 - 17,445: bores of Martin County drawn at county scale, 214 filed depths set aside as filing errors.
-- 213 / 56: suite and browser checks passing; the only red is inherited (below).
+- 23,592: operator numbers profiled statewide; all 8,453 with twelve months reported agree with the operator store,
+none differs.
+- 277 / 70: suite and browser checks passing; the only red is inherited (below).
 
 ## 1. What existed before: strong records, no subsurface view
 
@@ -73,6 +75,13 @@ published; water opportunity alerts from new permits near a saved supply locatio
 with two levels of detail; and a glTF export of the property scene, which the Khronos validator passes with no
 errors or warnings.
 
+Then: every operator number statewide (23,592), built from the held stores with each filed month credited to the
+number that filed it, and held to the operator store (8,453 equal, none differs); a profile, two compared, a
+number's wells isolated in 3D, a watchlist with what each refresh adds; notices of what the records add for a
+workspace, kept once and sent nowhere by default; the Layers panel's order as the draw order; the basin: the
+counties within 25 miles as tiles, nearest first, inside a drawing budget; and development corridors (brief section
+16): hypothetical room in a landing unit at a stated spacing, never a drilling design, with a research report.
+
 ## 3. What was reused rather than rebuilt
 
 The integration's adapters (property ids, the dossier, appraisal outlines); `robotsrule.py` for every fetch; the
@@ -82,17 +91,19 @@ PDFs; openpyxl, pyproj, numpy and scipy, already pinned in requirements.txt.
 
 ## 4. What is new
 
-`platform/subsurface/`: 26 Python modules with the suite (scene, trajectory, mincurve, formations, measure,
-production, prodmonthly, economics, articles, alerts, county, gltf, surveys, report, screen, water, rrcgis, api and
-the rest); about 12,200 lines with the viewer and its browser check. The viewer:
-`platform/portal/static/subsurface.{html,css,js}`. Vendored three.js. Data:
-`data/subsurface/rrcgis/martin-sec70.json` and `data/subsurface/production/martin-sec70.json.gz` (419 KB). Three
-portal tables: `subsurface_surveys`, `subsurface_articles` and `subsurface_water_alerts`. Eighteen documents and
-this report in `docs/subsurface/`.
+`platform/subsurface/`: 30 Python modules with the suite (scene, trajectory, mincurve, formations, measure,
+production, prodmonthly, economics, articles, alerts, county, basin, gltf, operators, notices, inventory, surveys,
+report, screen, water, rrcgis, api and the rest); about 14,600 lines with the viewer and its browser check. The
+viewer: `platform/portal/static/subsurface.{html,css,js}`. Vendored three.js. Data:
+`data/subsurface/rrcgis/martin-sec70.json` and `data/subsurface/production/martin-sec70.json.gz` (419 KB).
+`data/subsurface/operators/` (the operator profiles and each county's bores by number, 6.1 MB). Five portal tables:
+`subsurface_surveys`, `subsurface_articles`, `subsurface_water_alerts`, `subsurface_operator_watch` and
+`subsurface_notices`. Eighteen documents and this report in `docs/subsurface/`.
 
-Twelve local commits on `feature/renovo-subsurface` (b7af74ed to eb59ad93): 59 files, about 15,100 lines added.
-Existing files touched: the portal's mount of the module (`app.py`), one line of `checks.sh`, and the property
-page's link to the viewer (`property.html`, `property.js`): 26 lines in all.
+Seventeen local commits on `feature/renovo-subsurface` (b7af74ed to 6b0cba44): 320 (257 of them the operator
+profiles data) files, about 17,900 lines added. Existing files touched: the portal's mount of the module (`app.py`),
+one line of `checks.sh`, and the property page's link to the viewer (`property.html`, `property.js`): 26 lines in
+all.
 
 ## 5. What data is available
 
@@ -110,6 +121,9 @@ a lease of their own, 68 on shared leases.
 Martin County at county scale: 17,445 bores from the wells store (5,923 horizontal, 4,401 other, 4,214 plugged, 891
 permitted, 2,016 locations only); 214 filed depths are set aside as filing errors and 47 elevations far from the
 county's median are drawn at it, each counted.
+
+Operators statewide: 23,592 numbers with months or bores; 8,257 current; 722,254 bores linked to a lease or gas
+well, 583,928 with a number of record now; 741,675 changes of the number of record on file.
 
 ## 6. Directional survey coverage: none held, by rule, with a reviewed way in
 
@@ -148,11 +162,12 @@ Class A for every well (retrieval barred; needs operators' or a licensed vendor'
 documents (OCR declined). Produced water volumes (not in Texas production reports). Terrain (no elevation model
 held). Renovo's own tables (no PostGIS). LAS export (no well logs are held). Leases and units in 3D (the Martin
 County title work is paused). Infrastructure in the alerts' priority (pipelines, pits and transfer routes are not
-held here). Pushing and deploying (authorization).
+held here). Corporate relationships between operator numbers (no record links two). Lease and unit boundaries for
+the corridors (not held). A scheduler for the builds and notices, and pushing and deploying (authorization).
 
 ## 11. Tests: what passed and what failed
 
-Passed: the subsurface suite, 213 of 213; the browser check, 56 of 56 against a running portal with software WebGL;
+Passed: the subsurface suite, 277 of 277; the browser check, 70 of 70 against a running portal with software WebGL;
 pyright, 0 errors; the independent minimum-curvature cross-check; the production extract's reconciliation; every
 later block of the repository's gate (golden parcels, presentation, app smoke, engine regression, portal, tenancy,
 integration, subsurface, portal browser smoke, and the rest); the Khronos glTF validator on the scene's export: no
@@ -161,15 +176,15 @@ errors, warnings, notes or hints.
 Failed: 3 checks of the ETL suite, all one kind: the water rules store quotes four passages (Rolling Plains GCD,
 Pineywoods GCD) that the rulebooks now held on this machine no longer bear. This branch inherits that store; the
 water branch has corrected all four, and its own gate passed on this machine the same morning. Merging it in should
-clear them. The gate on eb59ad93 (08:44 to 09:09 UTC) gave the same three and nothing else; all 21 later blocks
+clear them. The gate on 0dd405ce (09:38 to 10:03 UTC) gave the same three and nothing else; all 21 later blocks
 passed.
 
 ## 12. External resources needed
 
 Directional surveys from operators or a licensed vendor; a GPU workstation to measure rendering (only software
 rendering was available: the property scene at 9 to 13 frames a second, the county's 17,445 bores at 12.7 zoomed out
-and 8.5 close in); well logs, for LAS; an elevation model, if a source is agreed; a PostGIS instance for Renovo; a
-hosting environment; the go-ahead to push.
+and 8.5 close in, the basin's 113,281 segments at 12.5 to 14.6); well logs, for LAS; an elevation model, if a source
+is agreed; a PostGIS instance for Renovo; a hosting environment; the go-ahead to push.
 
 ## 13. Launching it locally
 
@@ -184,7 +199,8 @@ formation surfaces; cut a section along its lateral; replay the timeline to 2015
 months a 1,000 ft within each landing unit; open the production tab; open the report and its PDF; open the property
 workspace from the property card for the county's land research. Then the newer tabs: Economics (a well's or the
 type curve's scenarios), the Formations tab's maps, Activity (generate drafts, check one, approve it as an
-administrator), the Water tab's alerts, and the County button.
+administrator, check the notices), the Water tab's alerts, an operator's profile from the Production tab, the
+Inventory tab's corridors, and the County and Basin buttons.
 
 ## 15. Expanding to more counties
 
@@ -196,14 +212,15 @@ dossier exists, and any place opens by coordinates.
 
 The wells store is rebuilt from the Commission's downloads by `platform/bulk/build_oil_wells.py`; the monthly
 extract is re-run when a newer production dump is held; map-service reads are small, recorded and never retried on a
-refusal. Formation surfaces and scenes are computed on request and cached 15 minutes. Articles and alerts are worked
-out on request from the current store; nothing runs on a schedule yet, and nothing is sent.
+refusal. Formation surfaces and scenes are computed on request and cached 15 minutes. After a store is rebuilt,
+`operators.py --build` (about three minutes) and `notices.py --db` bring the operator profiles and each workspace's
+notices up to date; a scheduler may run them, none is set up, and nothing is sent by default.
 
 ## 17. Deploying
 
-Set `ACRE_SUBSURFACE=on` where the portal runs; the module creates its three tables if missing; unset the flag to
-roll back, and run the `ROLLBACK` of `surveys`, `articles` or `alerts` to drop what people saved there too.
-`SUBSURFACE_BRAND`, `SUBSURFACE_TAGLINE` and `SUBSURFACE_PLANS` set the name and who has it.
+Set `ACRE_SUBSURFACE=on` where the portal runs; the module creates its five tables if missing; unset the flag to
+roll back, and run the `ROLLBACK` of `surveys`, `articles`, `alerts`, `operators` or `notices` to drop what people
+saved there too. `SUBSURFACE_BRAND`, `SUBSURFACE_TAGLINE` and `SUBSURFACE_PLANS` set the name and who has it.
 
 ## 18. What commercialization requires
 
@@ -216,23 +233,22 @@ described as production-ready.
 
 ## The feature matrix
 
-See FEATURE_MATRIX.md, which this report counts: 38 of 56 verified end to end, 9 tested or implemented, 4 not
-started, 5 blocked or awaiting authorization.
+See FEATURE_MATRIX.md, which this report counts: 44 of 65 verified end to end, 11 tested or implemented, 1 not
+started, 9 blocked or awaiting authorization.
 
 ## Remaining work, in order
 
-1. Push and merge: Ethan's go-ahead to push `feature/renovo-subsurface` (twelve commits), with the water branch
+1. Push and merge: Ethan's go-ahead to push `feature/renovo-subsurface` (seventeen commits), with the water branch
 merged in to clear the inherited ETL failures; then CI.
 2. Surveys for the wells that matter: Operators' or a vendor's surveys for the 15 drilled horizontals under Section
 70, uploaded and reviewed, so the section's own wells are class A.
-3. Basin scale: Several counties at once, tiled by county and loaded by view, measured on a GPU; one county is built
-and measured only on a software renderer.
+3. A GPU measurement: The county and basin scales measured on real graphics hardware; only a software renderer was
+available here.
 4. Leases and units in 3D: From mapped instruments, with depth limits where the instruments state them, once the
 Martin County title work resumes.
-5. Articles and alerts on a schedule: Worked out again after each store refresh, still held for review, and never
-sent or published without a person.
-6. Operator watchlist and layer order: Follow operators by Commission number; let a person reorder layers.
-7. Infrastructure in the alerts: Pipelines, pits and transfer routes in the priority, once a source is agreed.
+5. A scheduler for the builds and notices: operators.py --build and notices.py after each store refresh; both exist,
+and setting one up is a deployment decision.
+6. Infrastructure in the alerts: Pipelines, pits and transfer routes in the priority, once a source is agreed.
 
 ## Screenshots
 
@@ -254,8 +270,13 @@ cross, the node is left empty and counted.; Activity: a draft from the records, 
 worked out again from the current records. Each fact says how it was worked out; nothing is published.; A water
 opportunity alert: horizontal permits near a stated supply location, their demand from the disclosed completions'
 intensity, and a research priority from stated weights, not a valuation.; County scale: Martin County's 17,445 bores
-as overview sticks; zoomed out only the horizontals and permits are drawn.; The survey queue: a person's upload,
-checked against the records, waits for an administrator other than the uploader.; The viewer at phone width.
+as overview sticks; zoomed out only the horizontals and permits are drawn.; Basin scale: 8 counties round the
+property, a tile each, read nearest first: 113,281 stick segments.; An operator number's profile, statewide:
+standing, its P-5 code, production credited month by month to the number that filed it, its bores' own figures;
+isolate, follow or compare. Numbers only.; Development corridors in the Strawn at a stated 880 ft: hypothetical room
+in plan, said not to be reserves or a drilling design, with the ten things the records cannot settle.; The survey
+queue: a person's upload, checked against the records, waits for an administrator other than the uploader.; The
+viewer at phone width.
 
 _Research and screening only: not a title opinion, an engineering design, a reserves estimate or anti-collision
 analysis. No operator, lease, well or survey name appears in the product or this report._

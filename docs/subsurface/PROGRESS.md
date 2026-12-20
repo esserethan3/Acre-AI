@@ -106,6 +106,9 @@
 - The gate on 0dd405ce (09:38 to 10:03 UTC): the three inherited ETL failures and nothing else; every later block
   passed, 21 of 21.
 
+- The build report (FINAL_REPORT.md and its page) refreshed again: operators, notices, the layer order, the basin
+  and the development corridors, three new screenshots, seventeen commits, suite 277 and browser check 70.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

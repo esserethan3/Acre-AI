@@ -39,8 +39,11 @@ it in a running portal with real records.
 | Production | comparable groups, type curves (P90, P50, P10) | Verified end to end |
 | Production | colour by production, decline, recovery, GOR, water cut; percentile within groups | Verified end to end |
 | Production | produced water volumes | Blocked by missing data (not reported in Texas) |
-| Operators | profiles and comparison by P-5 number (numbers only) | Verified end to end |
-| Operators | watchlist | Not started |
+| Operators | profiles and comparison by P-5 number, in the scene and statewide (numbers only) | Verified end to end |
+| Operators | isolate a number's wells in 3D | Verified end to end |
+| Operators | watchlist: numbers a workspace follows, what each store refresh adds | Verified end to end |
+| Operators | transfers of a lease between numbers, by month; current and historical numbers | Tested |
+| Operators | corporate relationships between numbers | Blocked by missing data (no record links two numbers) |
 | Land | survey polygon, roll and drawn acreage, footage under, P-16 tracts' acres | Verified end to end |
 | Land | the county research linked: counts on the property card, a link to the workspace | Verified end to end |
 | Land | leases, units, depth-limited interests drawn in 3D | Not started (needs mapped instruments) |

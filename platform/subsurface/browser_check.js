@@ -142,6 +142,39 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
   check(tab.groups > 0 && tab.ops > 0 && tab.tc, `the production tab: ${tab.groups} groups, ${tab.ops} operators, a type curve`);
   check(tab.codes.length > 0 && tab.codes.every(c => /^\d+$/.test(c)), 'operators are numbers, never names');
   await shot(page, 'sub-10-production-tab.png');
+  // operators by number, statewide: a profile, isolated in 3D, followed, marked seen and compared; numbers only
+  const opNo = tab.codes[0], opNo2 = tab.codes.find(c => c !== tab.codes[0]);
+  const old = await page.$(`#opWatch [data-op="${opNo}"]`);
+  if (old) { await page.click(`#opWatch tr:has([data-op="${opNo}"]) [data-wrm]`); await page.waitForFunction((no) => !document.querySelector(`#opWatch [data-op="${no}"]`), opNo, { timeout: 30000 }); }
+  await page.click(`#opOut [data-op="${opNo}"]`);
+  await page.waitForFunction(() => document.querySelector('#opCard') && (document.querySelector('#opProd') || {}).__chart !== undefined, null, { timeout: 60000 }).catch(() => null);
+  const opt = await page.textContent('#opProfile');
+  check(/(current|historical)/.test(opt) && /Numbers only/.test(opt) && /P-5 status code/.test(opt) && /credited to the number that filed it/.test(opt), `operators: the profile of ${opNo}, its standing and P-5 code, numbers only`);
+  const ins = await (await ctx.request.get(`${BASE}/api/v1/subsurface/operators/${opNo}?pid=${encodeURIComponent(PID)}`)).json();
+  await page.evaluate(() => document.querySelector('#opCard').scrollIntoView());
+  await shot(page, 'sub-16-operator.png');
+  if (opNo2) {
+    await page.fill('#opCmpNo', opNo2);
+    await page.click('#opCmpGo');
+    await page.waitForFunction(() => document.querySelectorAll('#opCmpOut tr').length > 10, null, { timeout: 60000 }).catch(() => null);
+    const ct = await page.textContent('#opCmpOut');
+    check(ct.includes(opNo) && ct.includes(opNo2) && /latest full year/.test(ct), `operators: ${opNo} and ${opNo2} compared row by row`);
+  }
+  await page.click('#opFollow');
+  await page.waitForFunction((no) => document.querySelector(`#opWatch [data-op="${no}"]`), opNo, { timeout: 30000 }).catch(() => null);
+  const wt = await page.textContent('#opWatch');
+  check(wt.includes(opNo) && /Nothing is sent/.test(wt), `operators: ${opNo} followed in the workspace; nothing is sent`);
+  await page.click(`#opWatch tr:has([data-op="${opNo}"]) [data-wseen]`);
+  await page.waitForFunction((no) => /^0 of/.test((document.querySelector(`#opWatch tr:has([data-op="${no}"]) td:nth-child(4)`) || {}).textContent || ''), opNo, { timeout: 30000 }).catch(() => null);
+  check(/^0 of/.test(await page.textContent(`#opWatch tr:has([data-op="${opNo}"]) td:nth-child(4)`)), 'operators: marked seen, nothing new until a refresh adds something');
+  await page.click(`#opWatch tr:has([data-op="${opNo}"]) [data-wrm]`);
+  await page.click('#opIso');
+  await page.waitForFunction(() => document.querySelector('#tableView').hidden, null, { timeout: 30000 });
+  const opIso = await page.evaluate(() => ({ n: window.__subsurface.visible(), sel: document.querySelector('#fOperator').value }));
+  check(opIso.sel === opNo && opIso.n === ins.in_scene.now + ins.in_scene.last && opIso.n > 0, `operators: only ${opNo}'s ${opIso.n} bores shown in 3D`);
+  await page.evaluate(() => window.__subsurface.isolateOperator(''));
+  check(await page.evaluate(() => window.__subsurface.visible()) > opIso.n, 'operators: every well back when the filter is cleared');
+  await page.click('.tabs button[data-view=production]');
   // the survey queue: an analyst's upload of a short SYNTHETIC survey waits; an administrator rejects it here, so the
   // scene is left as it was (an accepted survey would make the well class A in this throwaway database)
   const an = await browser.newContext();

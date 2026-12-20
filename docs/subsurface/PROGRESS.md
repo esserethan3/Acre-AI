@@ -84,6 +84,11 @@
   passed, 21 of 21. The build report (FINAL_REPORT.md and its page) refreshed with the economics, maps, activity,
   alerts, county scale and glTF work, five new screenshots and the new counts.
 
+- Operators statewide (brief section 20): `operators.py` builds 23,592 numbers' profiles from the held stores, held
+  to the operator store (8,453 equal, none differ); the profile, comparison, bores and watchlist routes; the
+  production tab's profile panel, the Operator filter, follow and compare. One table, `subsurface_operator_watch`,
+  with its rollback. Suite 242 of 242; browser check 62 of 62.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

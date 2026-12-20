@@ -18,6 +18,8 @@ engine   scene.py      the scene: property, wells, formations, water, events, in
          alerts.py     a saved water supply: the permits near it, their demand range, a research priority
          county.py     every bore of a county as overview sticks in the scene's frame, depth errors set aside
          gltf.py       the scene as binary glTF, built by hand (no library), checked by the Khronos validator
+         operators.py  every operator number statewide from the held stores: profiles, bores, transfers;
+                       the workspace's followed numbers
          articles.py   activity drafts from the records by fixed templates; each fact checked again before
                        approval; revisions for corrections; never published
          economics.py  a well's fitted months, a new well on the type curve, or a water supply, priced on stated

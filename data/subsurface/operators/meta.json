@@ -1,0 +1,154 @@
+{
+ "built_from": {
+  "operators": {
+   "built": "2026-11-11",
+   "version": "oil-operators-1"
+  },
+  "production": {
+   "built": "2026-11-10",
+   "closed_through": "2024-12",
+   "latest_month": "2026-08",
+   "version": "oil-production-1"
+  },
+  "wells": {
+   "built": "2026-11-17",
+   "version": "oil-wells-12"
+  }
+ },
+ "bytes": {
+  "bores": 2437626,
+  "profiles": 3314682
+ },
+ "completions_from": "2024-11-17",
+ "counts": {
+  "bores_linked": 722254,
+  "bores_with_a_last_number": 138326,
+  "bores_with_a_number_now": 583928,
+  "closed_entities": 380579,
+  "current": 8257,
+  "profiles": 23592,
+  "recent_entities": 244094,
+  "transfers": 741675
+ },
+ "expansion_from": "2023-09",
+ "held_to": {
+  "operator_store_last12": {
+   "differing": 0,
+   "differing_numbers": [],
+   "equal": 8453
+  },
+  "state_by_year_equals_the_numbers_sum": true
+ },
+ "is_not": "a finding about any operator, its finances, its conduct or who is behind it; not reserves, a valuation or a forecast",
+ "kept": "operator (P-5) numbers, lease and gas well numbers, API numbers, months, volumes and the bores' own figures; numbers only",
+ "latest_month": "2026-08",
+ "not_kept": "operator, lease, field and well names; filed formation names (read through the crosswalk into a unit, never kept as filed)",
+ "p5_codes": {
+  "from": "RRC's P-5 Organization data set manual (ora001, October 2014), on its Data Sets Available for Download page",
+  "note": "the P-5 manual tells I from D by whether the organization holds specialty codes or activity indicators; a status the manual does not list is kept as its letter and is undefined here. RRC's organization query form (read 2026-11-11) lists the statuses in words, Active, Active-Ext, Conditional, Delinquent, Division, Hearing, Inactive, Injunction and Revoked, and no RRC document read ties a letter of the dump to one of them, so none is tied here",
+  "values": {
+   "A": "active (required to refile Form P-5 annually)",
+   "D": "delinquent (required to refile, but did not file)",
+   "I": "inactive (required to refile, but did not file)",
+   "S": "see remarks (not required to file)"
+  },
+  "what": "the status of the organization (dump manual); the status of Form P-5 annual refiling (P-5 manual)"
+ },
+ "recent_from": "2024-09",
+ "state_by_year": {
+  "2005": [
+   392600929,
+   5988424613
+  ],
+  "2006": [
+   392473769,
+   6310552147
+  ],
+  "2007": [
+   391238024,
+   6868823154
+  ],
+  "2008": [
+   405903164,
+   7693887985
+  ],
+  "2009": [
+   399311179,
+   7570216837
+  ],
+  "2010": [
+   426877203,
+   7455526657
+  ],
+  "2011": [
+   529674020,
+   7808959092
+  ],
+  "2012": [
+   725503613,
+   8049358412
+  ],
+  "2013": [
+   928355864,
+   8190362191
+  ],
+  "2014": [
+   1160247920,
+   8547002633
+  ],
+  "2015": [
+   1262656147,
+   8671235804
+  ],
+  "2016": [
+   1170496832,
+   8058326013
+  ],
+  "2017": [
+   1277254635,
+   7962378013
+  ],
+  "2018": [
+   1613136666,
+   8926749108
+  ],
+  "2019": [
+   1864789501,
+   10205453384
+  ],
+  "2020": [
+   1774771778,
+   10241584735
+  ],
+  "2021": [
+   1746104037,
+   10518455658
+  ],
+  "2022": [
+   1873238795,
+   11449204674
+  ],
+  "2023": [
+   2008229355,
+   12345150303
+  ],
+  "2024": [
+   2078288011,
+   12910544418
+  ],
+  "2025": [
+   2092796571,
+   13621876865
+  ],
+  "2026": [
+   1304289227,
+   9135101893
+  ]
+ },
+ "twelve_months": [
+  "2025-09",
+  "2026-08"
+ ],
+ "version": "subsurface-operators-1",
+ "years_from": 2005
+}

@@ -120,6 +120,37 @@ this is a model and is labelled one wherever it appears. In the Section 70 scene
   a well), completions by year, landing units, and the median first twelve months a 1,000 ft of their own-lease
   horizontals. Numbers only; a person can look a number up in the Commission's organization query.
 
+## Operators statewide (`platform/subsurface/operators.py`)
+
+A profile of every operator number, statewide, built from the stores the repository already holds (the production
+store's months with the number that reported each, the operator store's P-5 codes, the wells store's bores) by
+`python3 platform/subsurface/operators.py --build` into `data/subsurface/operators/`: 23,592 numbers in about three
+minutes (1.3 GB at its peak). Numbers only: no name is read, kept or returned.
+
+- Production: every filed month to the number that filed it, so a lease that changed hands gives each number its own
+  months; the numbers' years add up to the state's, and every one of the 8,453 numbers' twelve months to 2026-08
+  equals the operator store's own reading (none differs). A month not filed is not credited.
+- Standing: current where the number is the operator of record of a lease or gas well on RRC's cycle in the twelve
+  months (8,257 numbers), historical otherwise; RRC's P-5 status code beside it, with a meaning only where an RRC
+  document gives one.
+- Bores: 722,254 bores on a lease or gas well with months; 583,928 with a number of record now, 138,326 with the
+  last number before their lease left the cycle. Against the Section 70 area's own extract, 92 of 93 bores carry the
+  same number; the one apart is on a lease that stopped filing in 2005 but stayed on the cycle under a later number
+  until 2013, and the extract keeps the last filed month's number.
+- The bores' figures: completions by year, perforated length, FracFocus water and proppant a foot, fluid systems,
+  first twelve months a 1,000 ft for horizontals on a lease of their own, plays, and landing by filed tops (only
+  where the filing gives a top below the FracFocus depth too; otherwise counted as not read). A number may not have
+  drilled a bore it operates now.
+- Transfers (741,675 changes of the number of record), counties first filed in the last 36 months (expansion), and
+  the share of active bores in the largest county (concentration). Corporate relationships are not in any record
+  held; permits carry no operator number.
+
+In the viewer: the operator numbers in the production tab open a profile (standing, P-5 code, key figures,
+production and completions by year, counties, landing, recent activity); `Show only its wells in 3D` sets the new
+Operator filter; `Follow this number` adds it to the workspace's watchlist, which lists the completions and
+transfers the stores hold since the date and keeps items marked seen apart; `Compare` sets two numbers side by side.
+Nothing is sent.
+
 ## In the viewer
 
 The inspector draws a well's months (log or linear, monthly or cumulative), the fitted curves dashed, the

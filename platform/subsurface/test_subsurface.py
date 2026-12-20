@@ -1188,6 +1188,240 @@ def _county() -> None:
 _county()
 
 
+# ----------------------------------------------------------------------------------- operators, statewide --
+print("operators by number")
+
+
+def _op_fixture(root: str, tamper: bool = False) -> dict:
+    """Stores small enough to work out by hand: a lease that changes hands inside the twelve months, a lease whose
+    last month is not filed, a gas well that left the cycle in 2018, and bores with and without a bracketed top."""
+    import gzip as _gz
+
+    def wj(p, o):
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        if p.endswith(".gz"):
+            with _gz.open(p, "wt", encoding="utf-8") as fh:
+                json.dump(o, fh)
+        else:
+            with open(p, "w", encoding="utf-8") as fh:
+                json.dump(o, fh)
+
+    pr = os.path.join(root, "production")
+    wj(os.path.join(pr, "meta.json"), {"latest_month": "2026-08", "closed_through": "2024-12",
+                                       "recent_from": "2025-01", "version": "t", "built": "2026-11-10"})
+    wj(os.path.join(pr, "index.json.gz"), {"entities": {
+        "O-08-000001": {"cc": "317", "first": "2020-01", "last": "2026-08", "wells": ["31700001", "31700002"]},
+        "O-08-000002": {"cc": "317", "first": "2023-01", "last": "2026-08", "wells": ["31700003"]},
+        "G-08-000003": {"cc": "003", "first": "2000-01", "last": "2018-06", "wells": ["00300001"]}}})
+    wj(os.path.join(pr, "closed", "317.json.gz"), {"county_code": "317", "closed_through": "2024-12", "entities": {
+        "O-08-000001": {"s": "2020-01", "f": "Y" * 60, "oil": [100] * 60, "op": [["2020-01", "111111"]]},
+        "O-08-000002": {"s": "2023-01", "f": "Y" * 24, "oil": [50] * 24, "csg": [10] * 24,
+                        "op": [["2023-01", "222222"]]}}})
+    wj(os.path.join(pr, "closed", "003.json.gz"), {"county_code": "003", "closed_through": "2024-12", "entities": {
+        "G-08-000003": {"s": "2000-01", "f": "Y" * 221 + "N", "gas": [1000] * 221 + [None],
+                        "op": [["2000-01", "222222"]]}}})
+    wj(os.path.join(pr, "recent.json.gz"), {"from": "2025-01", "to": "2026-08", "entities": {
+        "O-08-000001": {"s": "2025-01", "f": "Y" * 20, "oil": [80] * 20,
+                        "op": [["2025-01", "111111"], ["2026-02", "333333"]]},
+        "O-08-000002": {"s": "2025-01", "f": "Y" * 19 + "N", "oil": [40] * 19 + [None],
+                        "op": [["2025-01", "222222"]]}}})
+    rep = {"111111": [400, 0, 0, 0], "222222": [440, 0, 0, 0], "333333": [560 + (1 if tamper else 0), 0, 0, 0]}
+    wj(os.path.join(root, "operators.json.gz"), {"operators": {
+        no: {"p5": ["A", "2026-01-05", "Y", "Y", "02"], "reported": {"last12": v}} for no, v in rep.items()}})
+    wj(os.path.join(root, "operators.meta.json"), {"version": "t", "built": "2026-11-11",
+                                                   "codes": {"p5_status": {"values": {"A": "active"}}}})
+    wj(os.path.join(root, "wells", "317.json.gz"), {"wells": [
+        {"api": "31700001", "horizontal": True, "compl": "2025-03-01", "lateral_ft": 10000, "fluid_bbl_per_ft": 40.0,
+         "proppant_lb_per_ft": 2000, "play": "Permian (Midland)",
+         "frac": {"tvd": 9500, "water_gal": 16800000, "fluid": "slickwater", "acid": True},
+         "forms": [["SPRABERRY", 8000], ["DEAN", 9300], ["WOLFCAMP", 9600]],
+         "production": {"basis": "lease", "months": 18, "m12": [9000, 10, 0, 5]}},
+        {"api": "31700002", "horizontal": True, "compl": "2026-06-01", "lateral_ft": 12000, "play": "Permian (Midland)",
+         "frac": {"tvd": 9800, "water_gal": 20000000, "fluid": "slickwater"},
+         "forms": [["DEAN", 9300], ["WOLFCAMP", None]]},
+        {"api": "31700003", "horizontal": True, "compl": "2023-02-01", "lateral_ft": 8000, "play": "Permian (Midland)",
+         "frac": {"tvd": 9000}, "forms": [["SPRABERRY", 8000], ["DEAN", 9300]],
+         "production": {"basis": "well", "months": 30, "m12": [60000, 1000, 0, 500]}},
+        {"api": "31799999", "horizontal": False, "play": "other"}]})
+    wj(os.path.join(root, "wells", "003.json.gz"), {"wells": [
+        {"api": "00300001", "horizontal": False, "plugged": "2018-07-01", "compl": "2009-12-01", "play": "Barnett"}]})
+    wj(os.path.join(root, "wells.meta.json"), {"version": "t", "built": "2026-11-17"})
+    return {"wells_dir": os.path.join(root, "wells"), "production": pr,
+            "operators_store": os.path.join(root, "operators.json.gz"),
+            "operators_meta": os.path.join(root, "operators.meta.json"),
+            "wells_meta": os.path.join(root, "wells.meta.json")}
+
+
+def _operators() -> None:
+    """The builder on stores worked out by hand; the real build's checks; the profile, the comparison, the bores of
+    the scene and the watchlist through the routes."""
+    import sqlite3
+    import tempfile
+
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    from subsurface import api as API, operators as OP, scene as SCN
+
+    with tempfile.TemporaryDirectory() as tmp:
+        src = _op_fixture(os.path.join(tmp, "in"))
+        m = OP.build(out_dir=os.path.join(tmp, "out"), log=lambda *a: None, **src)
+        OP.build(out_dir=os.path.join(tmp, "again"), log=lambda *a: None, **src)
+        same = all(open(os.path.join(tmp, "out", f), "rb").read() == open(os.path.join(tmp, "again", f), "rb").read()
+                   for f in ("profiles.json.gz", "bores/317.json.gz", "bores/003.json.gz"))
+        P = OP._read_gz(os.path.join(tmp, "out", "profiles.json.gz"))["operators"]
+        b317 = OP._read_gz(os.path.join(tmp, "out", "bores", "317.json.gz"))
+        b003 = OP._read_gz(os.path.join(tmp, "out", "bores", "003.json.gz"))
+        check(m["held_to"]["operator_store_last12"] == {"equal": 3, "differing": 0, "differing_numbers": []}
+              and m["held_to"]["state_by_year_equals_the_numbers_sum"] and same,
+              "each filed month credited to the number that filed it: the twelve months equal the operator store's, "
+              "the numbers' years add up to the state's, and a rebuild is the same bytes")
+        a, b, c = P["111111"], P["222222"], P["333333"]
+        check(a["production_by_year"]["2025"][0] == 12 * 80 and a["production_by_year"]["2026"][0] == 80
+              and c["production_by_year"]["2026"][0] == 7 * 80 and c["months"] == {"first": "2026-02",
+                                                                                     "last": "2026-08", "filed": 7},
+              "a lease that changed hands in 2026-02 gives each number its own months, never both")
+        check(not a["current"] and c["current"] and b["current"] and a["entities"]["transferred_out"] == 1
+              and c["entities"]["transferred_in"] == 1 and c["recent"]["transfers"] == [["O-08-000001", "2026-02",
+                                                                                          "in", "111111"]],
+              "standing: the number that gave the lease up is historical, the one that took it current, the "
+              "transfer kept with its month and the other number")
+        check(b["production_by_year"]["2026"][0] == 7 * 40 and b["production_before"] == [0, 5 * 12 * 1000]
+              and b["production_by_year"]["2018"][1] == 5 * 1000 and b["months"]["filed"] == 221 + 24 + 19,
+              "a month not filed is not credited, nought or otherwise; years before 2005 are summed apart")
+        check(b317["now"] == {"31700001": "333333", "31700002": "333333", "31700003": "222222"}
+              and b003 == {"now": {}, "last": {"00300001": "222222"}} and "31799999" not in json.dumps(b317),
+              "bores: the number of record now, the last number of a gas well that left the cycle, and none for a "
+              "bore on no lease with a month")
+        check(c["bores"] == {"active": 2, "plugged_on_current": 0, "historical": 0, "horizontal": 2}
+              and b["bores"]["historical"] == 1 and b["bores"]["active"] == 1,
+              "active and historical bores counted apart")
+        check(c["landing_by_tops"] == {"Dean": 1} and c["landing_not_read"] == {"unbracketed": 1}
+              and b["landing_by_tops"] == {"Spraberry": 1},
+              "landing by filed tops only where the filing brackets the depth; an unbracketed one counted, not read")
+        check(b["first12_liquids_per_1000_ft"]["median"] == 7500 and c["first12_liquids_per_1000_ft"] == {"n": 0},
+              "first twelve months a 1,000 ft only for a horizontal on a lease of its own")
+        check(c["expansion"] == ["317"] and b["expansion"] == [] and c["concentration"]["share"] == 1.0
+              and [x[0] for x in c["recent"]["completions"]] == ["31700001", "31700002"],
+              "a county first filed in the last 36 months is an expansion; recent completions listed with dates")
+        check("name" not in json.dumps(P).lower(), "no name anywhere in what the builder writes")
+        m2 = OP.build(out_dir=os.path.join(tmp, "t2"), log=lambda *a: None,
+                      **_op_fixture(os.path.join(tmp, "in2"), tamper=True))
+        check(m2["held_to"]["operator_store_last12"]["differing_numbers"] == ["333333"],
+              "a twelve-month figure that differs from the operator store is reported by its number")
+        saved = OP.OUT_DIR
+        OP.OUT_DIR = os.path.join(tmp, "out")
+        try:
+            act = OP.activity(OP.profile("333333"), "2026-01-01")
+            seen = OP.activity(OP.profile("333333"), "2026-01-01", OP.item_keys(act))
+            check(act["new"] == 2 and len(act["transfers_in"]) == 1 and seen["new"] == 0 and seen["listed"] == 2,
+                  "what is new for a followed number since a date, and nothing once marked seen")
+            check(OP.of_bore("42-317-00001") == ("333333", "now") and OP.of_bore("4200300001") == ("222222", "last")
+                  and OP.of_bore("31799999") == (None, None), "a bore's number by its API number, in any form")
+        finally:
+            OP.OUT_DIR = saved
+    for bad in ("12345", "abcdef", "1234567", None):
+        try:
+            OP.valid(bad)
+            ok = False
+        except ValueError:
+            ok = True
+        check(ok, f"an operator number that is not six digits is refused ({bad!r})")
+
+    m = OP.meta()
+    if not m:
+        check(False, "the operator profiles are built (python3 platform/subsurface/operators.py --build)")
+        return
+    h = m["held_to"]["operator_store_last12"]
+    check(h["differing"] == 0 and h["equal"] > 8000 and m["held_to"]["state_by_year_equals_the_numbers_sum"],
+          f"the statewide build: {h['equal']} numbers' twelve months equal the operator store's, none differ")
+    p = OP.profile("217012")
+    check(p["current"] and p["counties"]["317"]["name"] == "Martin" and p["counties"]["317"]["bores_active"] > 100
+          and p["p5"]["status"] and p["p5"]["means"] and p["lateral_ft"]["n"] > 100,
+          "a number's profile: standing, its P-5 code said by an RRC document, counties by name, its bores' figures")
+    pid = "tx:48317:a346:bB:s70"
+    sc = API.scene_for(pid, SCN.DEFAULT_RADIUS_MI)
+    agree = total = off = 0
+    for w in sc["wells"]:
+        now = (((w.get("production") or {}).get("monthly") or {}).get("operators_now")) or []
+        if len(now) == 1:
+            no, how = OP.of_bore(w["api"])
+            total += 1
+            agree += no == now[0]
+            off += no != now[0] and how == "last"
+    check(total > 50 and agree + off == total and off <= 3,
+          f"the statewide numbers agree with the area's own monthly extract for {agree} of {total} bores; the {off} "
+          "apart are on leases off the cycle, where the extract keeps the last filed month's number and the "
+          "statewide build the number of record at the last month on the cycle")
+    con = sqlite3.connect(":memory:", check_same_thread=False)
+    con.row_factory = sqlite3.Row
+
+    def q(sql, args=()):
+        return [dict(r) for r in con.execute(sql, args)]
+
+    def q1(sql, args=()):
+        r = con.execute(sql, args).fetchone()
+        return dict(r) if r else None
+
+    def x(sql, args=()):
+        cur = con.execute(sql, args)
+        con.commit()
+        return cur.lastrowid
+
+    users = {"analyst": {"id": 1, "role": "analyst", "workspace_id": 1, "workspace": {"plan": "pro"}},
+             "viewer": {"id": 2, "role": "viewer", "workspace_id": 1, "workspace": {"plan": "pro"}},
+             "other": {"id": 3, "role": "admin", "workspace_id": 2, "workspace": {"plan": "pro"}}}
+
+    def roles(u, *rs):
+        from fastapi import HTTPException
+
+        if u["role"] not in rs:
+            raise HTTPException(403, "role")
+
+    app = FastAPI()
+    API.bind(current=lambda req: users[req.headers.get("x-test-user", "analyst")], require=roles, q=q, q1=q1, x=x,
+             con=con)
+    app.include_router(API.router)
+    cl = TestClient(app)
+    base = "/api/v1/subsurface/operators"
+    j = cl.get(f"{base}/217012", params={"pid": pid}).json()
+    check(j["in_scene"]["now"] > 0 and j["no"] == "217012", "the profile route, with the number's bores in the scene")
+    check(cl.get(f"{base}/abc123").status_code == 422 and cl.get(f"{base}/000001").status_code == 404,
+          "a malformed number is refused; one no store holds is a 404")
+    bo = cl.get(f"{base}/bores", params={"pid": pid}).json()["bores"]
+    other = next(v[0] for v in bo.values() if v[0] != "217012" and v[1] == "now")
+    r = cl.get(f"{base}/compare", params={"a": "217012", "b": other})
+    j = r.json()
+    check(r.status_code == 200 and len(j["rows"]) >= 15 and j["a"]["no"] == "217012" and j["b"]["no"] == other,
+          "two numbers compared row by row, statewide")
+    check(cl.get(f"{base}/compare", params={"a": "217012", "b": "217012"}).status_code == 422,
+          "a number compared with itself is refused")
+    r = cl.post(f"{base}/watch", json={"operator_no": "217012", "since": "2025-01-01"})
+    j = r.json()
+    check(r.status_code == 200 and j["activity"]["listed"] > 0 and j["activity"]["new"] == j["activity"]["listed"],
+          "a number followed: what the stores list for it since the date, all new at first")
+    check(cl.post(f"{base}/watch", json={"operator_no": "217012"}).status_code == 409
+          and cl.post(f"{base}/watch", json={"operator_no": "217012"}, headers={"x-test-user": "viewer"}).status_code
+          == 403 and cl.post(f"{base}/watch", json={"operator_no": other, "since": "1990-01-01"}).status_code == 422,
+          "following twice, following without the role, and a start before 2000 are refused")
+    s = cl.post(f"{base}/watch/{j['id']}/seen").json()
+    lst = cl.get(f"{base}/watch").json()["watching"]
+    check(s["activity"]["new"] == 0 and s["seen_count"] == j["activity"]["listed"] and len(lst) == 1
+          and not cl.get(f"{base}/watch", headers={"x-test-user": "other"}).json()["watching"],
+          "marked seen: nothing new until the stores add something; another workspace sees none of it")
+    cl.post(f"{base}/watch/{j['id']}/remove")
+    check(not cl.get(f"{base}/watch").json()["watching"], "a number no longer followed")
+    con.executescript(OP.ROLLBACK)
+    check(not q("select name from sqlite_master where name='subsurface_operator_watch'"),
+          "the rollback drops the table")
+
+
+try:
+    _operators()
+except Exception as exc:  # noqa: BLE001
+    check(False, f"the operators ({type(exc).__name__}: {exc})")
+
+
 def _api_extra(cl, pid: str, sc: dict) -> None:
     """The routes added since the first commit: the glTF export, the county, the formation maps, the economics."""
     r = cl.get("/api/v1/subsurface/export", params={"pid": pid, "fmt": "glb"})

@@ -21,6 +21,12 @@ scene. Nothing here writes to the portal's database.
     GET  /production/compare?pid=&by=              the wells in groups: landing, vintage, lateral, operator
     GET  /production/typecurve?pid=&unit=&...      P90, P50 and P10 by month since first production
     GET  /operators?pid=                           the wells by operator number (P-5), numbers only
+    GET  /operators/bores?pid=                     the scene's bores with their operator number of record
+    GET  /operators/compare?a=&b=                  two numbers side by side, statewide (operators.py)
+    GET  /operators/watch                          the numbers this workspace follows, with what is new
+    POST /operators/watch    {"operator_no", ...}  follow a number; nothing is sent
+    POST /operators/watch/{id}/seen|remove         keep what is listed now as seen; stop following
+    GET  /operators/{no}?pid=                      a number's profile, statewide, and its bores in the scene
     GET  /formations/map?pid=&kind=&unit=&lower=   a unit's structure, the interval to a deeper top, or the distance to
                                                    the nearest pick, gridded, with contours and the picks
     POST /articles/generate  {"pid", "since"}      drafts from the records round a property; never published
@@ -52,7 +58,7 @@ from fastapi.responses import HTMLResponse, PlainTextResponse, Response
 
 from . import flags as FL, measure as M, report as REP, scene as SC, screen as SCR, store, water as W, wellid
 from . import alerts as AL, articles as AR, economics as EC, formations as F, geodesy, production as PR
-from . import county as CO, gltf as GL, surveys as SV
+from . import county as CO, gltf as GL, operators as OP, surveys as SV
 
 router = APIRouter(prefix="/api/v1/subsurface", tags=["subsurface"])
 _h: dict = {}
@@ -69,6 +75,7 @@ def bind(*, current, require=None, chrome: str | None = None, q=None, q1=None, x
         SV.ensure(con)
         AR.ensure(con)
         AL.ensure(con)
+        OP.ensure(con)
 
 
 def _user(request: Request) -> dict:
@@ -484,6 +491,133 @@ def production_typecurve(
 def operators(request: Request, pid: str, radius_mi: float | None = None):
     u = _user(request)
     return PR.operators(scene_for(pid, _radius(radius_mi), u)["wells"])
+
+
+# --------------------------------------------------------------------------------- operators, statewide --
+def _opno(no) -> str:
+    try:
+        return OP.valid(no)
+    except ValueError as e:
+        raise HTTPException(422, str(e))
+
+
+def _in_scene(sc: dict) -> dict:
+    """{api: [number, "now" or "last"]} for the scene's bores that have one."""
+    out = {}
+    for w in sc["wells"]:
+        no, how = OP.of_bore(w["api"])
+        if no:
+            out[w["api"]] = [no, how]
+    return out
+
+
+@router.get("/operators/bores")
+def operator_bores(request: Request, pid: str, radius_mi: float | None = None):
+    """The scene's bores with the number of record of their lease or gas well now, or the last one before it left
+    RRC's cycle. Numbers only."""
+    u = _user(request)
+    sc = scene_for(pid, _radius(radius_mi), u)
+    return {"bores": _in_scene(sc), "as_of": OP.meta().get("latest_month"),
+            "said_as": "now: the operator of record of the bore's lease or gas well in the twelve months to the "
+            "latest month held; last: the number its last month on file was under. A bore on no lease with a month "
+            "on file (a permit, a new lease's first completion) has none here."}
+
+
+@router.get("/operators/compare")
+def operator_compare(request: Request, a: str, b: str):
+    _user(request)
+    try:
+        return OP.compare(_opno(a), _opno(b))
+    except LookupError as e:
+        raise HTTPException(404, str(e))
+    except ValueError as e:
+        raise HTTPException(422, str(e))
+
+
+def _watch(u: dict, wid: int) -> dict:
+    _q, q1, _x = _db()
+    row = q1("select * from subsurface_operator_watch where id=? and workspace_id=?", (wid, u["workspace_id"]))
+    if not row:
+        raise HTTPException(404, "this workspace follows no such number")
+    return OP.row_to_watch(row)
+
+
+@router.get("/operators/watch")
+def operator_watch_list(request: Request):
+    u = _user(request)
+    q, _q1, _x = _db()
+    rows = q("select * from subsurface_operator_watch where workspace_id=? order by created_at desc limit 100",
+             (u["workspace_id"],))
+    return {"watching": [OP.watch_view(OP.row_to_watch(r)) for r in rows],
+            "said_as": "what the held stores show for each number since it was followed; items already marked seen "
+            "are kept apart. Nothing is sent: a store refresh brings what is new."}
+
+
+@router.post("/operators/watch")
+async def operator_watch_add(request: Request):
+    u = _user(request)
+    _roles(u, "admin", "analyst")
+    _q, q1, x = _db()
+    d = await _body(request, "operator_no, and optionally since (YYYY-MM-DD) and note")
+    no = _opno(d.get("operator_no"))
+    try:
+        OP.profile(no)
+        since = OP.check_since(d.get("since"))
+    except LookupError as e:
+        raise HTTPException(404, str(e))
+    except ValueError as e:
+        raise HTTPException(422, str(e))
+    if q1("select id from subsurface_operator_watch where workspace_id=? and operator_no=?", (u["workspace_id"], no)):
+        raise HTTPException(409, "this workspace already follows that number")
+    note = str(d.get("note") or "").strip()[:500] or None
+    x("insert into subsurface_operator_watch (workspace_id, operator_no, since, seen_json, note, created_by, "
+      "created_at) values (?, ?, ?, ?, ?, ?, ?)", (u["workspace_id"], no, since, "[]", note, u.get("id"), time.time()))
+    row = q1("select * from subsurface_operator_watch where workspace_id=? and operator_no=?", (u["workspace_id"], no))
+    return OP.watch_view(OP.row_to_watch(row))
+
+
+@router.post("/operators/watch/{wid}/seen")
+def operator_watch_seen(request: Request, wid: int):
+    """What is listed for the number now is kept as seen: from here only later items are new."""
+    u = _user(request)
+    _roles(u, "admin", "analyst")
+    _q, _q1, x = _db()
+    w = _watch(u, wid)
+    keys = OP.watch_view(w)["activity"]
+    seen = sorted(set(w["seen"]) | set(OP.item_keys(keys))) if keys else w["seen"]
+    x("update subsurface_operator_watch set seen_json=?, seen_at=? where id=? and workspace_id=?",
+      (json.dumps(seen), time.time(), wid, u["workspace_id"]))
+    return OP.watch_view(_watch(u, wid))
+
+
+@router.post("/operators/watch/{wid}/remove")
+def operator_watch_remove(request: Request, wid: int):
+    u = _user(request)
+    _roles(u, "admin", "analyst")
+    _q, _q1, x = _db()
+    _watch(u, wid)
+    x("delete from subsurface_operator_watch where id=? and workspace_id=?", (wid, u["workspace_id"]))
+    return {"removed": wid}
+
+
+@router.get("/operators/{no}")
+def operator_profile(request: Request, no: str, pid: str | None = None, radius_mi: float | None = None):
+    """A number's profile, statewide, from the held stores; with pid, its bores in that property's scene too."""
+    u = _user(request)
+    try:
+        p = OP.profile(_opno(no))
+    except LookupError as e:
+        raise HTTPException(404, str(e))
+    if pid:
+        sc = scene_for(pid, _radius(radius_mi), u)
+        mine = {a: v for a, v in _in_scene(sc).items() if v[0] == p["no"]}
+        ws = [w for w in sc["wells"] if w["api"] in mine]
+        p["in_scene"] = {"now": sum(1 for v in mine.values() if v[1] == "now"),
+                         "last": sum(1 for v in mine.values() if v[1] == "last"),
+                         "horizontal": sum(1 for w in ws if w.get("horizontal")),
+                         "under_property": sum(1 for w in ws if ((w.get("relation") or {})
+                                                                 .get("path_under_property_plan_ft") or 0) > 0)}
+    return p
 
 
 # ------------------------------------------------------------------------------------------- the formation maps --

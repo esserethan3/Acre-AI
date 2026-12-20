@@ -60,6 +60,15 @@ Each route, its parameters, then what it answers:
 - `GET /alerts`, `GET /alerts/{id}`: the workspace's saved supplies with what the records hold near them now.
 - `POST /alerts/{id}/acknowledge`, `/note` with `{"text"}`, `/status` with `{"status":
   "watching|researching|in discussion|closed"}`: the permits marked seen, a note, the follow-up; nothing is sent.
+- `GET /operators/{no}?pid=`: a number's profile, statewide (operators.py), with `in_scene` (bores now and last,
+  horizontal, under the property) when a property is given. 422 for a number that is not six digits; 404 for one no
+  store holds.
+- `GET /operators/compare?a=&b=`: two numbers' rows side by side, each with its unit, and both profiles; 422 for a
+  number compared with itself.
+- `GET /operators/bores?pid=`: the scene's bores with `[number, now|last]`.
+- `GET /operators/watch`, `POST /operators/watch` with `{"operator_no", "since", "note"}` (analyst or administrator;
+  409 if followed already, 422 for a start before 2000), `POST /operators/watch/{id}/seen`, `/remove`: the
+  workspace's followed numbers with what the stores list since the date, new or seen. Nothing is sent.
 - `GET /economics/inputs`: each input of the well and the water scenarios with its unit, range, default and the
   default's source (`example`, `statute`, `records`, `not stated`).
 - `POST /economics/well` with `{"pid", "api", "interest": "working|royalty", "inputs", "low", "high", "model",

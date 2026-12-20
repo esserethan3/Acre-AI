@@ -177,6 +177,7 @@ function visibleByFilter(w) {
   if (f.profile === 'v' && w.horizontal) return false;
   if (f.status && !w.status.toLowerCase().includes(f.status)) return false;
   if (f.landing && ((w.landing || {}).unit || '') !== f.landing) return false;
+  if (f.operator && ((state.opOf || {})[w.api] || [])[0] !== f.operator) return false;
   if (f.under && !((w.relation || {}).path_under_property_plan_ft > 0)) return false;
   if (f.since && !(((w.dates || {}).completed || '') >= String(f.since))) return false;
   return true;
@@ -773,6 +774,118 @@ function mIndex(ym) { const t = String(ym).replace('-', ''); return (+t.slice(0,
 function mLabel(i) { return `${Math.floor(i / 12)}-${String(i % 12 + 1).padStart(2, '0')}`; }
 function niceMax(v) { if (!(v > 0)) return 1; const e = Math.pow(10, Math.floor(Math.log10(v))), f = v / e; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * e; }
 function tokens() { const c = getComputedStyle(document.body); const g = n => (c.getPropertyValue(n) || '').trim(); return { ink: g('--ink') || '#d6dee8', muted: g('--muted') || '#8796a8', line: g('--line') || '#243142' }; }
+// ---------------------------------------------------------------------------------- operators by number ---
+const OPQ = () => `pid=${encodeURIComponent(PID)}${RADIUS ? '&radius_mi=' + RADIUS : ''}`;
+async function loadOperatorBores() {
+  try {
+    const d = await (await fetch(`${API}/operators/bores?${OPQ()}`)).json();
+    state.opOf = d.bores || {};
+  } catch (e) { state.opOf = {}; }
+  const n = {};
+  Object.values(state.opOf).forEach(([no, how]) => { if (how === 'now') n[no] = (n[no] || 0) + 1; });
+  state.opNos = Object.entries(n).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
+  const sel = $('#fOperator');
+  if (sel) sel.innerHTML = '<option value="">All</option>' + state.opNos.map(([no, c]) => `<option value="${esc(no)}">${esc(no)} (${c})</option>`).join('');
+}
+function isolateOperator(no) {
+  const sel = $('#fOperator');
+  if (sel && no && ![...sel.options].some(o => o.value === no)) sel.insertAdjacentHTML('beforeend', `<option value="${esc(no)}">${esc(no)} (none here now)</option>`);
+  if (sel) sel.value = no || '';
+  state.filters = { ...state.filters, operator: no || '' };
+  buildWells();
+}
+const opS = (s, d = 0) => s && s.n ? `${fmt(s.median, d)} <span class="muted">(mean ${fmt(s.mean, d)}; ${fmt(s.p10, d)} to ${fmt(s.p90, d)}; n ${fmt(s.n)})</span>` : '—';
+const opList = (o, f = (k, v) => `${esc(k)} ${fmt(v)}`) => Object.entries(o || {}).map(([k, v]) => f(k, v)).join(', ') || '—';
+async function openOperator(no) {
+  const el = $('#opProfile'); if (!el) return;
+  el.innerHTML = '<p class="muted">Reading…</p>';
+  const r = await fetch(`${API}/operators/${encodeURIComponent(no)}?${OPQ()}`);
+  const p = await r.json().catch(() => ({}));
+  if (!r.ok) { el.innerHTML = `<p class="note">${esc(p.detail || r.statusText)}</p>`; return; }
+  const cty = Object.entries(p.counties || {}).sort((a, b) => b[1].bores_active - a[1].bores_active || b[1].entities_now - a[1].entities_now);
+  const nm = cc => esc(((p.counties || {})[cc] || {}).name || cc);
+  const cs = p.completion || {}, b = p.bores || {}, e = p.entities || {}, c = p.concentration;
+  const nl = p.landing_not_read || {};
+  const rec = p.recent || {}, tr = rec.transfers || [], co = rec.completions || [], ao = p.as_of || {};
+  el.innerHTML = `<div class="opcard" id="opCard" data-no="${esc(p.no)}">
+    <h3>Operator <code>${esc(p.no)}</code> <span class="pill ${p.current ? 'ok' : ''}">${p.current ? 'current' : 'historical'}</span></h3>
+    <p class="muted">${esc(p.standing)}. RRC's P-5 status code: <b>${esc((p.p5 || {}).status || 'none held')}</b>${(p.p5 || {}).means ? ', ' + esc(p.p5.means) : ''}${(p.p5 || {}).last_filed ? '; last P-5 filed ' + esc(p.p5.last_filed) : ''}. ${esc(p.said_as)} A person can find the name in <a href="${esc(p.lookup)}" target="_blank" rel="noopener">the Commission's organization lookup</a>.</p>
+    <div class="row"><button id="opIso">Show only its wells in 3D</button><button id="opFollow">Follow this number</button>
+      <label>Compare with <input id="opCmpNo" inputmode="numeric" maxlength="6" placeholder="six digits" list="opNos"></label>
+      <datalist id="opNos">${(state.opNos || []).filter(([n]) => n !== p.no).map(([n]) => `<option value="${esc(n)}">`).join('')}</datalist>
+      <button id="opCmpGo">Compare</button><span id="opMsg" class="muted"></span></div>
+    ${p.in_scene ? `<p>In this scene: <b>${fmt(p.in_scene.now)}</b> bores on its leases and gas wells now and <b>${fmt(p.in_scene.last)}</b> whose lease's last month was under it; ${fmt(p.in_scene.horizontal)} horizontal, ${fmt(p.in_scene.under_property)} under the property.</p>` : ''}
+    ${table([
+      ['Months filed under it', p.months.first ? `${esc(p.months.first)} to ${esc(p.months.last)} (${fmt(p.months.filed)} lease and gas well months)` : '—'],
+      ['Leases and gas wells now', `${fmt(e.now_oil_leases)} oil leases, ${fmt(e.now_gas_wells)} gas wells, in ${fmt(cty.filter(x => x[1].entities_now).length)} counties`],
+      ['Ever filed under it', `${fmt(e.ever_filed)}; taken over ${fmt(e.transferred_in)} times, given up ${fmt(e.transferred_out)}`],
+      ['Bores', `${fmt(b.active)} active, ${fmt(b.plugged_on_current)} plugged on its current leases, ${fmt(b.historical)} on leases last filed under it; ${fmt(b.horizontal)} horizontal`],
+      ['Perforated length, ft', opS(p.lateral_ft)],
+      ['FracFocus water a foot, bbl', opS(cs.fluid_bbl_per_ft, 1)], ['Proppant a foot, lb', opS(cs.proppant_lb_per_ft)],
+      ['Fluid systems disclosed', `${opList(cs.fluid)}; acid in ${fmt(cs.acid)} of ${fmt(cs.disclosures)} disclosures`],
+      ['First 12 months\' liquids a 1,000 ft, bbl (horizontals on a lease of their own)', opS(p.first12_liquids_per_1000_ft)],
+      ['Plays', opList(p.plays)],
+      ['Concentration', c ? `${fmt(c.share * 100, 1)}% of its active bores in ${nm(c.largest_county)} County; ${fmt(c.counties_for_90pct)} counties hold nine in ten` : '—'],
+      ['First filed in the last 36 months', (p.expansion || []).map(cc => nm(cc) + ' County').join(', ') || 'no new county']],
+      [['', x => `<span class="muted">${esc(x[0])}</span>`], ['', x => x[1]]])}
+    <h4>Production filed under it, by year</h4><p class="small"><select id="opStream"><option value="0">liquids, bbl</option><option value="1">gas, mcf</option></select></p>
+    <canvas id="opProd" class="chart wide" role="img" aria-label="Production by year"></canvas><div id="opProdHover" class="muted small">&nbsp;</div>
+    <p class="muted small">Each month credited to the number that filed it${p.production_before ? `; before ${esc(ao.years_from)}: ${fmt(p.production_before[0])} bbl and ${fmt(p.production_before[1])} mcf` : ''}. Texas reports carry no water.</p>
+    <h4>Completions by year on its leases and gas wells</h4><canvas id="opCompl" class="chart wide" role="img" aria-label="Completions by year"></canvas><div id="opComplKey"></div>
+    <p class="muted small">The bores' own completion dates; a number may not have drilled a bore it operates now.</p>
+    <h4>Landing by filed tops</h4><p>${opList(p.landing_by_tops)}</p><p class="muted small">An inference: the deepest top a bore's own filing gives at or above its FracFocus depth, where the filing gives a deeper top too. Not read: ${fmt(nl.unbracketed || 0)} with no deeper top filed, ${fmt(nl.unread || 0)} whose top's name the crosswalk does not read; outside the Permian none is read.</p>
+    <h4>Counties</h4>${table(cty.slice(0, 15), [['County', x => `${nm(x[0])} <span class="muted">${esc(x[0])}</span>`], ['Leases and gas wells now', x => x[1].entities_now], ['Active bores', x => x[1].bores_active], ['First month filed', x => esc(x[1].first || '—')], ['Latest', x => esc(x[1].last || '—')]])}
+    <h4>Recent activity</h4><p>${fmt(co.length)} completions on file on its leases and gas wells dated from ${esc(ao.completions_from || '—')}; ${fmt(tr.filter(t => t[2] === 'in').length)} leases or gas wells taken over and ${fmt(tr.filter(t => t[2] === 'out').length)} given up from ${esc(ao.recent_from || '—')} to ${esc(ao.latest_month || '—')}.</p>
+    <p class="muted small">${esc(p.is_not || '')}</p>
+    <div id="opCmpOut"></div></div>`;
+  const years = Object.entries(p.production_by_year || {}).map(([y, v]) => [+y, v]);
+  const prod = () => { const k = +$('#opStream').value; const lines = [{ name: k ? 'gas, mcf' : 'liquids, bbl', color: '#f2b33d', pts: years.map(([y, v]) => [y, v[k]]) }]; drawChart($('#opProd'), lines, { months: true, xlabel: 'year', empty: `no month filed under it since ${ao.years_from || ''}` }); chartHover($('#opProd'), $('#opProdHover')); };
+  prod(); $('#opStream').onchange = prod;
+  const cy = Object.entries(p.completions_by_year || {}).filter(([y]) => +y >= 1990), hy = p.horizontals_by_year || {};
+  const cl = [{ name: 'completions', color: '#38c6d9', pts: cy.map(([y, n]) => [+y, n]) }, { name: 'of them horizontal', color: '#f2b33d', pts: cy.map(([y]) => [+y, hy[y] || 0]) }];
+  drawChart($('#opCompl'), cl, { months: true, xlabel: 'year (from 1990)', empty: 'no completion date on file' }); $('#opComplKey').innerHTML = chartLegend(cl);
+  $('#opIso').onclick = () => { isolateOperator(p.no); showView('viewer'); };
+  $('#opFollow').onclick = async () => {
+    const rr = await fetch(`${API}/operators/watch`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ operator_no: p.no }) });
+    const dd = await rr.json().catch(() => ({}));
+    $('#opMsg').textContent = rr.ok ? 'Followed: what the stores list for it is shown above, after each refresh.' : (dd.detail || rr.statusText);
+    renderWatch();
+  };
+  $('#opCmpGo').onclick = () => compareOperators(p.no, ($('#opCmpNo').value || '').trim());
+}
+async function compareOperators(a, b) {
+  const el = $('#opCmpOut');
+  const r = await fetch(`${API}/operators/compare?a=${encodeURIComponent(a)}&b=${encodeURIComponent(b)}`);
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) { el.innerHTML = `<p class="note">${esc(d.detail || r.statusText)}</p>`; return; }
+  const v = (x, u) => x === null || x === undefined ? '—' : typeof x === 'number' ? fmt(x, u === '' && x < 1 && x > 0 ? 3 : u === 'bbl/ft' ? 1 : 0) : esc(x);
+  el.innerHTML = `<h4>Compared: <code>${esc(d.a.no)}</code> and <code>${esc(d.b.no)}</code></h4><p class="muted small">${esc(d.said_as)}; the latest full year is ${esc(d.full_year)}.</p>` +
+    table(d.rows, [['', x => `<span class="muted">${esc(x.what)}</span>`], [d.a.no, x => v(x.a, x.unit)], [d.b.no, x => v(x.b, x.unit)], ['Unit', x => esc(x.unit)]]) +
+    `<canvas id="opCmpChart" class="chart wide" role="img" aria-label="Liquids by year, both numbers"></canvas><div id="opCmpKey"></div>`;
+  const L = (p, color) => ({ name: p.no + ', liquids bbl', color, pts: Object.entries(p.production_by_year || {}).map(([y, x]) => [+y, x[0]]) });
+  const lines = [L(d.a, '#f2b33d'), L(d.b, '#38c6d9')];
+  drawChart($('#opCmpChart'), lines, { months: true, xlabel: 'year', empty: 'no month filed under either since 2005' });
+  $('#opCmpKey').innerHTML = chartLegend(lines);
+}
+async function renderWatch() {
+  const el = $('#opWatch'); if (!el) return;
+  const r = await fetch(`${API}/operators/watch`);
+  if (!r.ok) { el.innerHTML = ''; return; }
+  const d = await r.json();
+  if (!d.watching.length) { el.innerHTML = '<p class="muted small">No operator number is followed in this workspace. Open a number below to follow it.</p>'; return; }
+  const n = (w, k, dir) => w.activity ? (w.activity[k] || []).filter(x => x.new && (!dir || x.direction === dir)).length : '—';
+  el.innerHTML = `<h4>Followed numbers</h4><p class="muted small">${esc(d.said_as)}</p>` + table(d.watching, [
+    ['Number', w => `<a href="#" data-op="${esc(w.operator_no)}"><code>${esc(w.operator_no)}</code></a>`],
+    ['Standing', w => w.profile ? (w.profile.current ? 'current' : 'historical') : 'not in the stores'], ['Since', w => esc(w.since)],
+    ['New', w => w.activity ? `<b>${fmt(w.activity.new)}</b> of ${fmt(w.activity.listed)}` : '—'],
+    ['Completions', w => n(w, 'completions')], ['Taken over', w => n(w, 'transfers_in')], ['Given up', w => n(w, 'transfers_out')],
+    ['Latest month filed', w => esc((w.activity || {}).latest_month_filed || '—')],
+    ['', w => `<button data-wseen="${w.id}">Mark seen</button> <button data-wrm="${w.id}">Stop following</button>`]]);
+  $$('[data-op]', el).forEach(a => a.onclick = e => { e.preventDefault(); openOperator(a.dataset.op); });
+  $$('[data-wseen]', el).forEach(bt => bt.onclick = async () => { await fetch(`${API}/operators/watch/${bt.dataset.wseen}/seen`, { method: 'POST' }); renderWatch(); });
+  $$('[data-wrm]', el).forEach(bt => bt.onclick = async () => { await fetch(`${API}/operators/watch/${bt.dataset.wrm}/remove`, { method: 'POST' }); renderWatch(); });
+}
+
 function drawChart(cv, lines, o = {}) {
   const dpr = window.devicePixelRatio || 1, Wd = cv.clientWidth || 320, Ht = cv.clientHeight || 190;
   cv.width = Math.round(Wd * dpr); cv.height = Math.round(Ht * dpr);
@@ -858,7 +971,7 @@ async function showView(v) {
       <h3>Comparable groups</h3><p class="small">Group the drilled horizontals by <select id="cmpBy"><option value="landing">landing unit</option><option value="vintage">completion year</option><option value="lateral">lateral length</option><option value="operator">operator number</option></select></p><div id="cmpOut" class="muted">Reading…</div>
       <h3>Type curve</h3><p class="small">Landing unit <select id="tcUnit"><option value="">any</option>${units.map(u => `<option>${esc(u)}</option>`).join('')}</select> completed since <input id="tcSince" type="number" min="1990" max="2100" placeholder="year" style="width:6em"> <label><input type="checkbox" id="tcPer" checked> a 1,000 completed ft</label> <label><input type="checkbox" id="tcLog"> log</label></p>
       <canvas id="tcChart" class="chart wide" role="img" aria-label="Type curve"></canvas><div id="tcKey"></div><div id="tcHover" class="muted small">&nbsp;</div><div id="tcNote" class="note"></div>
-      <h3>Operators</h3><div id="opOut" class="muted">Reading…</div>
+      <h3>Operators</h3><div id="opWatch" class="opwatch"></div><div id="opOut" class="muted">Reading…</div><div id="opProfile"></div>
       <h3>Every well</h3><div id="pwOut"></div>`;
     const cmp = async () => {
       const d = await (await fetch(`${API}/production/compare?${q}&by=${$('#cmpBy').value}`)).json();
@@ -885,7 +998,7 @@ async function showView(v) {
     const ops = async () => {
       const d = await (await fetch(`${API}/operators?${q}`)).json();
       $('#opOut').innerHTML = `<p class="muted small">Operator numbers only, never names. ${esc(d.said_as)} A person can find a number's name in <a href="${esc(d.lookup)}" target="_blank" rel="noopener">the Commission's organization lookup</a>.</p>` + table(d.operators, [
-        ['Operator number', r => `<code>${esc(r.operator_no)}</code>`], ['Wells', r => r.wells], ['Horizontal', r => r.horizontal], ['Under the property', r => r.under_property],
+        ['Operator number', r => `<a href="#" data-op="${esc(r.operator_no)}"><code>${esc(r.operator_no)}</code></a>`], ['Wells', r => r.wells], ['Horizontal', r => r.horizontal], ['Under the property', r => r.under_property],
         ['Leases', r => r.leases], ['Leases\' oil + condensate bbl', r => r.leases_liquids_bbl], ['Completions by year', r => esc(Object.entries(r.completed_by_year).map(([y, n]) => `${y}: ${n}`).join(', '))],
         ['Landing units', r => esc(Object.entries(r.landing_units).map(([u, n]) => `${u} ${n}`).join(', '))],
         ['First 12 mo a 1,000 ft (own lease), P50', r => r.first_12_liquids_per_1000_ft.n ? `${fmt(r.first_12_liquids_per_1000_ft.p50)} <span class="muted">n ${r.first_12_liquids_per_1000_ft.n}</span>` : '—']]);
@@ -904,7 +1017,9 @@ async function showView(v) {
     $('#cmpBy').onchange = cmp; ['#tcUnit', '#tcSince', '#tcPer', '#tcLog'].forEach(s => $(s).onchange = tc);
     cmp().catch(() => { $('#cmpOut').textContent = 'The groups could not be read.'; });
     tc().catch(() => { $('#tcNote').textContent = 'The type curve could not be read.'; });
-    ops().catch(() => { $('#opOut').textContent = 'The operators could not be read.'; });
+    ops().then(() => $$('[data-op]', $('#opOut')).forEach(a => a.onclick = e => { e.preventDefault(); openOperator(a.dataset.op); }))
+      .catch(() => { $('#opOut').textContent = 'The operators could not be read.'; });
+    renderWatch().catch(() => { $('#opWatch').textContent = 'The followed numbers could not be read.'; });
   } else if (v === 'water') {
     el.innerHTML = '<h2>Water</h2><p class="muted">Reading…</p>';
     let d = null;
@@ -1468,8 +1583,8 @@ function wire() {
   $('#useAlloc').onchange = e => { state.useAlloc = e.target.checked; buildWells(); };
   $$('input[name=proj]').forEach(r => r.onchange = () => useCamera(r.value));
   $$('input[name=bg]').forEach(r => r.onchange = () => { document.body.classList.toggle('light', r.value === 'light'); renderer.setClearColor(r.value === 'light' ? 0xeef1f4 : 0x0d1117); });
-  const refilter = () => { state.filters = { profile: $('#fProfile').value, status: $('#fStatus').value, landing: $('#fLanding').value, under: $('#fUnder').checked, since: $('#fSince').value }; buildWells(); };
-  ['#fProfile', '#fStatus', '#fLanding', '#fUnder', '#fSince'].forEach(s => $(s).onchange = refilter);
+  const refilter = () => { state.filters = { profile: $('#fProfile').value, status: $('#fStatus').value, landing: $('#fLanding').value, operator: $('#fOperator').value, under: $('#fUnder').checked, since: $('#fSince').value }; buildWells(); };
+  ['#fProfile', '#fStatus', '#fLanding', '#fOperator', '#fUnder', '#fSince'].forEach(s => $(s).onchange = refilter);
   $$('[data-cam]').forEach(b => b.onclick = () => b.dataset.cam === 'reset' ? (useCamera('persp'), $('input[name=proj][value=persp]').checked = true, setView('iso')) : setView(b.dataset.cam));
   $('#btnMeasure').onclick = () => { state.measure = !state.measure; state.mpts = []; $('#btnMeasure').setAttribute('aria-pressed', state.measure); drawMeasure(); };
   $('#btnShot').onclick = () => { renderer.render(scene3, camera); const a = document.createElement('a'); a.href = renderer.domElement.toDataURL('image/png'); a.download = `subsurface_${PID.replace(/:/g, '_')}.png`; a.click(); };
@@ -1546,9 +1661,11 @@ async function boot() {
   $('#propTitle').textContent = (p.dossier || {}).title || 'Subsurface scene';
   $('#propFacts').innerHTML = `<b>${sc.counts.wells}</b> well bores within ${sc.radius_mi} mi · <b>${sc.counts.under_property}</b> paths under the property · class A <b>${sc.counts.class_a}</b> · ground ${fmt(sc.ground_ft)} ft`;
   formationControls(); rebuild(); inspector();
+  loadOperatorBores();
   const saved = readHash();
   if (saved) restore(saved); else setView('iso', false);
-  window.__subsurface = { ready: true, wells: sc.wells.length, select, state, setView, setTime, groups, toggleCounty };
+  window.__subsurface = { ready: true, wells: sc.wells.length, select, state, setView, setTime, groups, toggleCounty,
+    visible: () => state.sc.wells.filter(visibleByFilter).length, isolateOperator };
 }
 
 function frame(now) {

@@ -50,3 +50,23 @@ Local frame: x feet east, y feet north of `frame.lat0, frame.lon0`; z feet above
 | | the dossier's flags; the P-16 tracts' acres; the check against the Commission's drawn line |
 | `events[]` | kind, date, the date the record reached the Commission where known, source |
 | `documents[]` | links for a person (GIS viewer, W-1 query, wellbore query, completion records, P-16) |
+
+## Operator profiles (`subsurface-operators-1`, `data/subsurface/operators/`)
+
+| Field | Meaning |
+|---|---|
+| `no`, `p5` | the six-digit number; RRC's P-5 status code and last P-5 filed, as the operator store holds them |
+| `current`, `reported_12` | operator of record in the twelve months; the operator store's twelve-month reading |
+| `months` | first and last month filed under the number, and how many lease and gas well months |
+| `production_by_year`, `production_before` | [liquids bbl, gas mcf] by year from 2005; the years before, summed |
+| `entities` | leases and gas wells ever filed, now (oil, gas), transfers in and out |
+| `counties{code}` | first and last month filed there, leases and gas wells now, active bores |
+| `bores` | active, plugged on its current leases, historical (last number), horizontal |
+| `completions_by_year`, `horizontals_by_year` | the bores' own completion dates |
+| `lateral_ft`, `first12_liquids_per_1000_ft` | n, p10, median, mean, p90 (and medians by year from 2015) |
+| `completion` | disclosures, fluid systems, acid, water and proppant a foot, disclosed water by year |
+| `plays`, `landing_by_tops`, `landing_not_read` | the store's plays; units read where a filing brackets the depth |
+| `concentration`, `expansion` | largest county's share of active bores; counties first filed in 36 months |
+| `recent` | transfers [lease, month, in or out, other number] and completions [api, date, horizontal] |
+| `bores/<county>.json.gz` | `now` and `last`: {api8: number} |
+| table `subsurface_operator_watch` | workspace, number, since, items seen, note, user id, when |

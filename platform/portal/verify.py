@@ -128,7 +128,8 @@ def district_questions(site: dict, authority: str) -> list[str]:
     each without the district's name before it; none where the site carries no water read."""
     o = site.get("overview") or {}
     confirm = ((site.get("sections") or {}).get("water") or {}).get("confirm") or []
-    rule = _rd.district_rule(o.get("gcd")) if _named(o.get("gcd")) else None
+    rule = (_rd.district_rule(o.get("gcd"), {"parcel.major_aquifer": o.get("aquifer")}) if _named(o.get("gcd"))
+            else None)
     names = [str(n) for n in (o.get("gcd"), rule[0] if rule else None) if n]
     out: list[str] = []
     for line in (str(x) for x in confirm):

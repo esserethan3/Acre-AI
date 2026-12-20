@@ -190,7 +190,9 @@ def threshold_rules(site: dict) -> list[str]:
         import readiness
     except ImportError:                                    # the engine is not on the path: nothing is added
         return []
-    found = readiness.district_rule((site.get("overview") or {}).get("gcd"))
+    o = site.get("overview") or {}
+    # the district the water read follows: the Edwards Aquifer Authority passed over where no Edwards is mapped
+    found = readiness.district_rule(o.get("gcd"), {"parcel.major_aquifer": o.get("aquifer")})
     if not found:
         return []
     name, rule = found

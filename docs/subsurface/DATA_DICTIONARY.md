@@ -41,6 +41,7 @@ Local frame: x feet east, y feet north of `frame.lat0, frame.lon0`; z feet above
 | `survey_on_file` | directional survey or inclination report on file at the Commission; `held_here` false |
 | `production` | the wells store's summary: basis, months, volumes, peak, shared, note, source |
 | `production.monthly` | from the months held (PRODUCTION_ENGINE.md): `held`, `basis`, `leases`, `operators_now` |
+| | each lease with its `operator_history`: [first month, last month, P-5 number] as the months were filed |
 | | `metrics` (first months, peak, GOR, shut-in, water cut from a test, per 1,000 ft), `decline` (modelled) |
 | | `allocated` (modelled; three rules, their range, the bores sharing), `also_on`, `dump`, `newest_month` |
 | `completion` | FracFocus job, per-foot intensities, perforations, casing strings |
@@ -48,7 +49,8 @@ Local frame: x feet east, y feet north of `frame.lat0, frame.lon0`; z feet above
 | `landing` | the bench read against the surfaces, its distances, `near_boundary` or why none |
 | `relation` | surface on the property; footage under it (plan, along hole, lateral, perforated) |
 | | the dossier's flags; the P-16 tracts' acres; the check against the Commission's drawn line |
-| `events[]` | kind, date, the date the record reached the Commission where known, source |
+| `events[]` | kind, date, the date the record reached the Commission where known, source; an `operator_change` |
+| | also carries the lease and the numbers before and after (`from_no`, `to_no`), with no arrival date |
 | `documents[]` | links for a person (GIS viewer, W-1 query, wellbore query, completion records, P-16) |
 
 ## Operator profiles (`subsurface-operators-1`, `data/subsurface/operators/`)

@@ -81,6 +81,10 @@ def clean_view(v) -> dict:
         out["f"] = sorted({u for u in (F.read_name(str(n)) for n in v["f"]) if u})
     if v.get("dw") is not None:
         out["dw"] = _window(v["dw"])
+    if v.get("tf") is not None:
+        if not (isinstance(v["tf"], str) and re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])-01", v["tf"])):
+            raise ValueError("the period compared from is the first day of a month")
+        out["tf"] = v["tf"]
     return out
 
 

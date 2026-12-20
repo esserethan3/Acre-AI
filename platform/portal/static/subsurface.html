@@ -72,6 +72,7 @@
       <label>Colour by <select id="colorBy">
         <option value="class">Geometry class</option><option value="status">Status</option>
         <option value="landing">Landing unit</option><option value="year">Completion year</option>
+        <option value="period">What happened in the period compared</option>
         <optgroup label="Production (a well's own)">
           <option value="cum_oil">Cumulative oil</option><option value="first12_oil">First 12 months' oil</option>
           <option value="per1000_first12">First 12 months a 1,000 ft</option><option value="per1000_cum">To date a 1,000 ft</option>
@@ -143,10 +144,12 @@
 <footer class="bottom" aria-label="Timeline and legend">
   <div class="timeline">
     <button id="play" aria-label="Play the development history">▶</button>
-    <button id="stepB" aria-label="Step back a year">‹</button>
-    <button id="stepF" aria-label="Step forward a year">›</button>
+    <button id="stepB" aria-label="Step back a year" title="Back a year">‹</button>
+    <button id="stepF" aria-label="Step forward a year" title="Forward a year">›</button>
     <input id="tl" type="range" min="0" max="1000" value="1000" aria-label="Date">
     <output id="tlDate">all records</output>
+    <label class="small">Month <input id="tlMonth" type="month" aria-label="Go to a month"></label>
+    <label class="small">Compare from <input id="tlFrom" type="month" aria-label="Compare the timeline's date with an earlier month"></label>
     <label class="small">Speed <select id="speed"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
     <label class="small"><input type="checkbox" id="tlAvail"> by the date the record reached the Commission</label>
   </div>

@@ -35,11 +35,11 @@ Each route, its parameters, then what it answers:
   `section`, `block` and `abstract` take a tract round the property on the Commission's survey drawing (a well whose
   surface lies in it or whose path crosses it in plan); rows gain `surface_tract` and the CSV its three numbers.
 - `GET /stories?pid=`, `GET /stories/{id}`: a workspace's own stories over a property, each `steps[]` of a `view`
-  (camera, target, exaggeration, colouring, layers and their order, formation tops shown, selected well, timeline,
-  depth window) and the author's `text`. `POST /stories` with `{pid, title, steps}`, `POST /stories/{id}` with
-  `{title, steps}` and `POST /stories/{id}/remove` for analysts and administrators; 422 for a story stated wrongly;
-  404 from another workspace. A step keeps only the viewer's keys, each checked; formation tops by the crosswalk's
-  names.
+  (camera, target, exaggeration, colouring, layers and their order, formation tops shown, selected well, timeline, the
+  period compared, depth window) and the author's `text`. `POST /stories` with `{pid, title, steps}`, `POST
+  /stories/{id}` with `{title, steps}` and `POST /stories/{id}/remove` for analysts and administrators; 422 for a
+  story stated wrongly; 404 from another workspace. A step keeps only the viewer's keys, each checked; formation tops
+  by the crosswalk's names.
 - `GET /report/well?pid=&api=&fmt=html|md|json|pdf`: one well's report from the scene's record of it: its numbers
   (API, P-5, the lease's Commission id, the field number, the surface tract), geometry and how the path was built,
   dates, completion, production on its basis with any fit said to be modelled, the tops filed nearby and the

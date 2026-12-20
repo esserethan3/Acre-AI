@@ -1549,13 +1549,16 @@ def _stories() -> None:
           "a step keeps the viewer's keys, each checked; formation tops by the crosswalk's names; the rest dropped")
     dw = ST.clean({"title": "x", "steps": [{"view": {**view, "dw": [None, 3000]}}]})[1][0]["view"]["dw"]
     check(dw == [None, 3000.0] and "dw" not in v, "a depth window kept with an open end, and none where none was set")
+    tf = ST.clean({"title": "x", "steps": [{"view": {**view, "tf": "2021-06-01"}}]})[1][0]["view"]["tf"]
+    check(tf == "2021-06-01" and "tf" not in v, "a period compared from a month kept, and none where none was set")
     for bad, why in (({"title": "", "steps": [{"view": view}]}, "a title"), ({"title": "x", "steps": []}, "from 1 to"),
                      ({"title": "x", "steps": [{"view": {**view, "c": [1, 2]}}]}, "three numbers"),
                      ({"title": "x", "steps": [{"view": {**view, "sel": "abc"}}]}, "eight-digit"),
                      ({"title": "x", "steps": [{"view": view, "text": "w" * 1201}]}, "at most 1200"),
                      ({"title": "x", "steps": [{"view": {**view, "ve": 99}}]}, "0.1 to 20"),
                      ({"title": "x", "steps": [{"view": {**view, "dw": [3000, 1000]}}]}, "top lies above"),
-                     ({"title": "x", "steps": [{"view": {**view, "dw": [None, None]}}]}, "has an end")):
+                     ({"title": "x", "steps": [{"view": {**view, "dw": [None, None]}}]}, "has an end"),
+                     ({"title": "x", "steps": [{"view": {**view, "tf": "2021-13-01"}}]}, "first day of a month")):
         try:
             ST.clean(bad)
             msg = ""
@@ -1793,6 +1796,37 @@ try:
     _protection()
 except Exception as exc:  # noqa: BLE001
     check(False, f"groundwater protection ({type(exc).__name__}: {exc})")
+
+
+def _operator_changes() -> None:
+    """A lease's operator numbers by month as events of its wells: worked out by hand, then round Section 70."""
+    from subsurface import api as API, scene as SCN, well_report as WR
+
+    ls = [{"lease": "O-10-000001", "operator_history": [["1993-01", "2000-03", "416330"], ["2000-04", "2006-04",
+                                                         "760599"], ["2006-05", "2026-09", "760599"]]},
+          {"lease": "O-10-000002", "operator_history": [["2001-01", "2026-09", "628658"]]}]
+    ev = SCN.operator_changes(ls)
+    check(len(ev) == 1 and ev[0]["date"] == "2000-04-01" and (ev[0]["from_no"], ev[0]["to_no"]) == ("416330", "760599")
+          and ev[0]["available"] is None and ev[0]["lease"] == "O-10-000001",
+          "a change of number on a lease's months is one event, dated its first month; a run of the same number is not")
+    sc = API.scene_for("tx:48317:a346:bB:s70", SCN.DEFAULT_RADIUS_MI)
+    want = got = 0
+    for w in sc["wells"]:
+        leases = (((w.get("production") or {}).get("monthly") or {}).get("leases")) or []
+        want += sum(1 for L in leases for a, b in zip(L["operator_history"], L["operator_history"][1:]) if a[2] != b[2])
+        got += sum(1 for e in w.get("events") or [] if e["kind"] == "operator_change")
+    oc = [e for w in sc["wells"] for e in w.get("events") or [] if e["kind"] == "operator_change"]
+    w = API._well(sc, "42-317-43576")
+    md = WR.markdown(WR.facts(sc, w))
+    check(got == want and got > 0 and all(str(e["from_no"]).isdigit() and str(e["to_no"]).isdigit() for e in oc)
+          and "**Operators of record by month (P-5):**" in md,
+          f"round Section 70: {got} operator changes on the wells' leases, numbers only; the well report lists them")
+
+
+try:
+    _operator_changes()
+except Exception as exc:  # noqa: BLE001
+    check(False, f"operator changes ({type(exc).__name__}: {exc})")
 
 
 # ----------------------------------------------------------------------------------- operators, statewide --

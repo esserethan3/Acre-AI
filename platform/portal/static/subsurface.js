@@ -17,7 +17,7 @@ const SEL = 0x38c6d9;
 const state = {
   sc: null, ve: 1, ug: 0.7, sf: 0.35, colorBy: 'class', selected: null, hover: null, measure: false, mpts: [],
   layers: { boundary: true, curtain: false, wellsA: true, wellsB: true, wellsC: true, wellsD: true, perfs: true, water: true, uic: false, prot: false, picks: false, contours: false, grid: true },
-  formOn: {}, formOp: {}, time: null, timeAvail: false, playing: false, slice: 1, dwin: { from: null, to: null }, secAz: '', secW: 1000, filters: {},
+  formOn: {}, formOp: {}, time: null, timeAvail: false, tlFrom: null, playing: false, slice: 1, dwin: { from: null, to: null }, secAz: '', secW: 1000, filters: {},
   compareIn: 'scene', useAlloc: false, area: null, prodCache: {},
 };
 
@@ -160,13 +160,14 @@ function catKey(w, m) {
   if (m === 'class') return w.class;
   if (m === 'status') return w.status.split(' (')[0].split(' since')[0];
   if (m === 'landing') return (w.landing || {}).unit || (w.horizontal ? 'not read' : 'vertical');
+  if (m === 'period') return periodKey(w);
   if (m === 'operator') { const mo = mon(w); return mo.held ? (mo.operator_no ? 'P-5 ' + mo.operator_no : (mo.operators_now || []).length > 1 ? 'more than one' : 'none on file') : 'no months held'; }
   return null;
 }
 function wellColor(w) {
   const m = state.colorBy;
   if (m === 'class') return new THREE.Color(CLASS_COLOR[w.class]);
-  if (m === 'status' || m === 'landing' || m === 'operator') {
+  if (m === 'status' || m === 'landing' || m === 'operator' || m === 'period') {
     const keys = state.catKeys || [];
     const k = catKey(w, m), i = keys.indexOf(k);
     return new THREE.Color(i < 0 ? '#9aa6b4' : CAT[i % CAT.length]);
@@ -207,13 +208,14 @@ function timeState(w) {    // at the timeline's date: hidden (not yet), 'planned
 
 function buildWells() {
   for (const k of ['wellsA', 'wellsB', 'wellsC', 'wellsD', 'perfs', 'marks']) clearGroup(groups[k]);
-  pickables.length = 0;
+  for (let k = pickables.length - 1; k >= 0; k--) if (!pickables[k].parent) pickables.splice(k, 1);
   const sc = state.sc;
   if (RAMP_MODES[state.colorBy]) state.rank = rankOf(state.colorBy);
   if (['status', 'landing', 'operator'].includes(state.colorBy)) {
     const cnt = {}; sc.wells.forEach(w => { const k = catKey(w, state.colorBy); cnt[k] = (cnt[k] || 0) + 1; });
     state.catKeys = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]);
   }
+  if (state.colorBy === 'period') state.catKeys = PERIOD_KEYS;
   const R = 16;
   sc.wells.forEach((w, idx) => {
     if (!visibleByFilter(w)) return;
@@ -815,6 +817,10 @@ function leaseCell(w) {
   const ids = leasesOf(w).map(L => L.lease).filter(Boolean);
   return (ids.length ? `<code>${esc(ids.join(' '))}</code> <span class="muted">the Commission's id</span>` : '<span class="muted">none on file in the monthly extract</span>') + '; ' + NAMES;
 }
+function opHistCell(w) {     // a lease's operator numbers by month filed, where they changed
+  const hs = leasesOf(w).filter(L => (L.operator_history || []).length > 1);
+  return hs.length ? hs.map(L => `<code>${esc(L.lease)}</code> ` + L.operator_history.map(r => `${esc(r[2])} <span class="muted">from ${esc(r[0])}</span>`).join(', ')).join('<br>') : '<span class="muted">one number throughout, or no months held</span>';
+}
 function fieldCell(w) {
   const f = [...new Set(leasesOf(w).map(L => L.field_no).filter(Boolean))];
   return f.length ? `<code>${esc(f.join(' '))}</code>` : '<span class="muted">none on file</span>';
@@ -834,7 +840,7 @@ function inspector() {
   if (w.survey) h += `<div class="note"><b>Survey ${w.survey.id}</b>: ${w.survey.stations} stations, accepted ${esc(new Date(w.survey.accepted_at * 1000).toISOString().slice(0, 10))} by a workspace administrator (user ${esc(w.survey.accepted_by)}), uploaded by user ${esc(w.survey.uploaded_by)}. ${esc(w.survey.source_note || '')}</div>`;
   else if (w.class !== 'A') h += `<div class="note"><a href="#" id="btnSurvey">Upload this well's directional survey</a> to have it reviewed and drawn as surveyed.</div>`;
   h += '<h4>Identification</h4>' + dl([['API', esc(w.api)], ['Well id', `<code>${esc(w.uid)}</code>`], ['Play', esc(w.play || '—')],
-    ['Operator (P-5)', opCell(w)], ['Lease', leaseCell(w)], ['Field number', fieldCell(w)], ['Surface tract', tractCell(w)],
+    ['Operator (P-5)', opCell(w)], ['Operators of record by month', opHistCell(w)], ['Lease', leaseCell(w)], ['Field number', fieldCell(w)], ['Surface tract', tractCell(w)],
     ['This well\'s report', ['html', 'md', 'pdf'].map(k => `<a href="${API}/report/well?pid=${encodeURIComponent(PID)}&api=${encodeURIComponent(w.api)}${RADIUS ? '&radius_mi=' + RADIUS : ''}&fmt=${k}" target="_blank" rel="noopener" data-wrep="${k}">${{ html: 'page', md: 'Markdown', pdf: 'PDF' }[k]}</a>`).join(' · ')]]);
   h += '<h4>Geometry</h4>' + dl([
     w.surface && ['Surface location', `${w.surface.lat.toFixed(6)}, ${w.surface.lon.toFixed(6)}`],
@@ -999,6 +1005,9 @@ function legend() {
   if (m === 'class') {
     const cnt = {}; shown.forEach(w => cnt[w.class] = (cnt[w.class] || 0) + 1);
     el.innerHTML = sc.legend.map(c => `<span class="k"><i style="background:#${CLASS_COLOR[c.class].toString(16).padStart(6, '0')}"></i>${c.class} ${esc(c.name)} (${cnt[c.class] || 0})</span>`).join('') + '<span class="k"><i style="background:#ff4d5e"></i>perforated interval</span>';
+  } else if (m === 'period') {
+    const cnt = {}; shown.forEach(w => { const k = catKey(w, m); cnt[k] = (cnt[k] || 0) + 1; });
+    el.innerHTML = state.tlFrom ? PERIOD_KEYS.map((k, i) => `<span class="k"><i style="background:${CAT[i % CAT.length]}"></i>${esc(k)} (${cnt[k] || 0})</span>`).join('') + `<span class="k muted" title="${esc(periodSaid())}">${esc(state.tlFrom)} to ${esc(state.time || (state.dateRange || ['', 'the latest'])[1])}, by ${state.timeAvail ? 'arrival' : 'event date'}</span>` : '<span class="k muted">Set a month to compare from, beside the timeline.</span>';
   } else if (m === 'status' || m === 'landing' || m === 'operator') {
     const cnt = {}; shown.forEach(w => { const k = catKey(w, m); cnt[k] = (cnt[k] || 0) + 1; });
     el.innerHTML = (state.catKeys || []).slice(0, 14).map((k, i) => `<span class="k"><i style="background:${CAT[i % CAT.length]}"></i>${esc(k)} (${cnt[k] || 0})</span>`).join('') + (m === 'landing' ? '<span class="k muted">landing read against filed tops: an inference</span>' : '') + (m === 'operator' ? '<span class="k muted">the number the lease reports under now (P-5); names are not shown</span>' : '');
@@ -1040,6 +1049,39 @@ function setTime(v) {
   $('#tlDate').textContent = state.time ? state.time : 'all records';
   buildWells();
 }
+function monthEnd(ym) { const [y, m] = ym.split('-').map(Number); return new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10); }
+function setTimeDate(iso) {   // the timeline at a date; the slider set as near as its thousand steps allow
+  const r = state.dateRange; if (!r || !iso || !isFinite(Date.parse(iso))) return;
+  if (iso >= r[1]) { setTime(1000); return; }
+  const t = iso < r[0] ? r[0] : iso, a = Date.parse(r[0]), b = Date.parse(r[1]);
+  $('#tl').value = Math.max(0, Math.min(999, Math.round((Date.parse(t) - a) / (b - a) * 1000)));
+  state.time = t; $('#tlDate').textContent = t; buildWells();
+}
+function stepYear(d) {      // a year back or forward from the timeline's date (the latest record's when it shows all)
+  const r = state.dateRange; if (!r) return;
+  const cur = state.time || r[1], md = cur.slice(5) === '02-29' ? '02-28' : cur.slice(5);
+  setTimeDate(`${String(+cur.slice(0, 4) + d).padStart(4, '0')}-${md}`);
+}
+const PERIOD_KEYS = ['permitted in the period', 'drilled in the period', 'plugged in the period', 'operator changed in the period', 'on record before it'];
+function periodKey(w) {     // what a well's records say happened between the month compared from and the timeline's date
+  if (!state.tlFrom) return null;
+  const from = state.tlFrom, to = state.time || '9999-12-31', inP = d => !!d && d >= from && d <= to;
+  if (inP(eventDate(w, ['plugged']))) return PERIOD_KEYS[2];
+  if (inP(eventDate(w, ['spud', 'drilling_completed', 'completed', 'first_production', 'frac_job']))) return PERIOD_KEYS[1];
+  if (inP(eventDate(w, ['permit_issued']))) return PERIOD_KEYS[0];
+  if ((w.events || []).some(e => e.kind === 'operator_change' && inP(e.date))) return PERIOD_KEYS[3];
+  return PERIOD_KEYS[4];
+}
+function periodSaid() {
+  const to = state.time || (state.dateRange || ['', 'the latest record'])[1];
+  return `from ${state.tlFrom} to ${to}, by ${state.timeAvail ? 'the date each record reached the Commission' : 'the date each event occurred'}; a well counts once, by its latest kind of event in the period`;
+}
+function setPeriod(ym) {
+  state.tlFrom = ym ? ym + '-01' : null; $('#tlFrom').value = ym || '';
+  if (state.tlFrom && state.colorBy !== 'period') { state.prevColor = state.colorBy; state.colorBy = 'period'; $('#colorBy').value = 'period'; }
+  if (!state.tlFrom && state.colorBy === 'period') { state.colorBy = state.prevColor || 'class'; $('#colorBy').value = state.colorBy; }
+  buildWells(); writeHash();
+}
 let lastTick = 0;
 function playStep(now) {
   if (!state.playing) return;
@@ -1055,7 +1097,8 @@ function viewState() {    // what a saved view, the address and a story's step k
     cb: state.colorBy, sel: state.selected !== null ? state.sc.wells[state.selected].api8 : null, o: camera === ortho ? 1 : 0,
     L: Object.entries(state.layers).filter(([, v]) => v).map(([k]) => k), tl: +$('#tl').value,
     lo: state.order && state.order.join() !== ORDER0.join() ? state.order : undefined,
-    f: Object.keys(state.formOn).filter(k => state.formOn[k]), dw: dwOn() ? [state.dwin.from, state.dwin.to] : undefined };
+    f: Object.keys(state.formOn).filter(k => state.formOn[k]), dw: dwOn() ? [state.dwin.from, state.dwin.to] : undefined,
+    tf: state.tlFrom || undefined };
 }
 function writeHash() {
   history.replaceState(null, '', '#v=' + encodeURIComponent(btoa(JSON.stringify(viewState()))));
@@ -2190,6 +2233,7 @@ function restore(s, ms = 0) {
   if (s.L) for (const k of Object.keys(state.layers)) { state.layers[k] = s.L.includes(k); const cb = $(`[data-layer="${k}"]`); if (cb) cb.checked = state.layers[k]; }
   if (Array.isArray(s.lo)) { const o = s.lo.filter(k => ORDER0.includes(k)); ORDER0.forEach(k => { if (!o.includes(k)) o.push(k); }); state.order = o; applyOrder(); }
   state.dwin = (Array.isArray(s.dw) && cleanWindow(s.dw[0], s.dw[1])) || { from: null, to: null };
+  state.tlFrom = typeof s.tf === 'string' && /^\d{4}-\d{2}-01$/.test(s.tf) ? s.tf : null; $('#tlFrom').value = state.tlFrom ? state.tlFrom.slice(0, 7) : '';
   $('#dwFrom').value = state.dwin.from ?? ''; $('#dwTo').value = state.dwin.to ?? '';
   if (s.o) { useCamera('ortho'); $('input[name=proj][value=ortho]').checked = true; }
   else if (ms && camera === ortho) { useCamera('persp'); $('input[name=proj][value=persp]').checked = true; }
@@ -2234,8 +2278,10 @@ function wire() {
   $('#btnFull').onclick = () => { const el = document.querySelector('.center'); (document.fullscreenElement ? document.exitFullscreen() : el.requestFullscreen && el.requestFullscreen()); };
   $('#tl').oninput = e => setTime(+e.target.value);
   $('#play').onclick = () => { state.playing = !state.playing; $('#play').textContent = state.playing ? '❚❚' : '▶'; if (state.playing && +$('#tl').value >= 1000) setTime(0); };
-  $('#stepB').onclick = () => setTime(Math.max(0, +$('#tl').value - 50));
-  $('#stepF').onclick = () => setTime(Math.min(1000, +$('#tl').value + 50));
+  $('#stepB').onclick = () => stepYear(-1);
+  $('#stepF').onclick = () => stepYear(1);
+  $('#tlMonth').onchange = e => { if (e.target.value) { setTimeDate(monthEnd(e.target.value)); writeHash(); } };
+  $('#tlFrom').onchange = e => setPeriod(e.target.value);
   $('#tlAvail').onchange = e => { state.timeAvail = e.target.checked; buildWells(); };
   $$('.tabs button').forEach(b => b.onclick = () => showView(b.dataset.view));
   $$('.collapse').forEach(b => b.onclick = () => { $('.shell').classList.toggle('no-' + b.dataset.target); setTimeout(resize, 10); });
@@ -2312,7 +2358,9 @@ async function boot() {
   window.__subsurface = { ready: true, wells: sc.wells.length, select, state, setView, setTime, groups, toggleCounty,
     visible: () => state.sc.wells.filter(visibleByFilter).length, isolateOperator, moveLayer, toggleBasin, basinInView, toScreen,
     area: () => state.area || [], tracts: () => groups.tracts.children.length, tractAt, uic: () => groups.uic.children.length, showUic, openStory, viewState,
-    prot: () => groups.prot.children.length, loadProtection, setDepthWindow,
+    prot: () => groups.prot.children.length, loadProtection, setDepthWindow, setTimeDate, setPeriod, stepYear,
+    pickable: k => pickables.filter(o => o.parent && o.userData[k] !== undefined).length,
+    period: () => { const cnt = {}; state.sc.wells.filter(w => visibleByFilter(w) && timeState(w) !== null).forEach(w => { const k = periodKey(w); cnt[k] = (cnt[k] || 0) + 1; }); return { from: state.tlFrom, to: state.time, colorBy: state.colorBy, cnt }; },
     depthWindow: () => ({ ...state.dwin, planes: renderer.clippingPlanes.length, forms: groups.forms.children.length, ve: state.ve }),
     corridors: () => groups.inventory.children.length };
 }

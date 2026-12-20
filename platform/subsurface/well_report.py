@@ -35,6 +35,8 @@ def facts(sc: dict, w: dict, *, tract: dict | None = None, operator: tuple | Non
         "operator_no": no, "operator_standing": STANDING.get(how or ""),
         "lease_ids": [L["lease"] for L in leases if L.get("lease")],
         "field_nos": sorted({str(L["field_no"]) for L in leases if L.get("field_no")}),
+        "operator_history": [{"lease": L["lease"], "runs": L["operator_history"]} for L in leases
+                             if len(L.get("operator_history") or []) > 1],
         "surface_tract": tract,
     }
     pos = {k: {c: (w.get(k) or {}).get(c) for c in ("lat", "lon")} if w.get(k) else None for k in ("surface", "bottom")}
@@ -133,7 +135,15 @@ def _ident(f: dict) -> list:
             ("County code", i.get("county_code") or "not on file"), ("Operator (P-5)", op),
             ("Lease (the Commission's id)", ", ".join(i["lease_ids"]) or "none on file in the monthly extract"),
             ("Field number", ", ".join(i["field_nos"]) or "none on file"),
+            ("Operators of record by month (P-5)", _history(i.get("operator_history") or [])),
             ("Surface tract", _tract(i.get("surface_tract"))), ("Status", f.get("status") or "not on file")]
+
+
+def _history(hs: list) -> str:
+    """A lease's operator numbers in the order they filed its months, each from its first month."""
+    if not hs:
+        return "one number throughout, or no months held"
+    return "; ".join(f"{h['lease']}: " + ", ".join(f"{r[2]} from {r[0]}" for r in h["runs"]) for h in hs)
 
 
 def _geometry(f: dict) -> list:

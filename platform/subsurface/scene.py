@@ -869,6 +869,22 @@ def completed_length(w: dict) -> tuple[float | None, str | None]:
     return None, None
 
 
+def operator_changes(leases: list[dict]) -> list[dict]:
+    """Each change of the operator number on a lease's filed months, as an event of the wells on it: the first month
+    of the new number's run, the numbers before and after (no name). When the change reached the Commission is not
+    held, so it has no arrival date."""
+    out = []
+    for L in leases:
+        hist = L.get("operator_history") or []
+        for prev, run in zip(hist, hist[1:]):
+            if run[0] and run[2] and prev[2] and run[2] != prev[2]:
+                out.append({"kind": "operator_change", "date": f"{run[0]}-01", "available": None,
+                            "lease": L.get("lease"), "from_no": prev[2], "to_no": run[2],
+                            "source": "RRC Production Data Query dump: the operator number on the lease's filed "
+                                      "months"})
+    return out
+
+
 def _monthly_all(wells: list[dict], raw_by_api: dict) -> dict:
     """Each well's monthly figures where an extract of the production dump holds its leases (prodmonthly.py), and a
     modified hyperbolic curve for a well-basis well with a year of months from its peak; the months themselves are
@@ -942,8 +958,8 @@ def _monthly_all(wells: list[dict], raw_by_api: dict) -> dict:
             "held": True,
             "extract": s["extract"],
             "basis": s["basis"],
-            "leases": [{k: L[k] for k in ("lease", "kind", "bores_on_it", "operator_no", "field_no")}
-                       for L in s["leases"]],
+            "leases": [{**{k: L[k] for k in ("lease", "kind", "bores_on_it", "operator_no", "field_no")},
+                        "operator_history": L.get("operator_history") or []} for L in s["leases"]],
             "operator_no": ops[0] if len(ops) == 1 else None,
             "operators_now": ops,
             "metrics": m,
@@ -954,6 +970,7 @@ def _monthly_all(wells: list[dict], raw_by_api: dict) -> dict:
             "newest_month": s["newest_month"],
             "dump": s.get("dump"),
         }
+        w.setdefault("events", []).extend(operator_changes(s["leases"]))
         if isinstance(p, dict):
             p["monthly"] = mon
         else:

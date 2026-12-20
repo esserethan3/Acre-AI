@@ -161,6 +161,17 @@
   view, the tracts, the injection wells and a person's story, four new screenshots, twenty-seven commits, suite 351
   and browser check 90.
 
+- The timeline (brief section 17): a month chosen beside the slider, a step of one year (it had moved a twentieth of
+  the record's span), and a period compared: from a month to the timeline's date, each well coloured by what its
+  records say happened in between (permitted, drilled, plugged, or on record before it, or a new operator number on
+  its lease), by event date or by the record's arrival; kept in views and stories. Operator changes are events: where
+  a lease's filed months change operator number, each well on it gains the change, dated the new number's first month,
+  numbers only; the inspector and the well report list a lease's numbers by month. The two demonstration stories are
+  played in the browser check. A redraw of the wells no longer empties the hover and click list, which had left the
+  water wells, the injection wells and the protection rings without hover or click after any selection. The timeline's
+  row wraps where it runs out of width, so the legend never covers one of its controls. Suite 355 of 355; browser
+  check 94 of 94.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

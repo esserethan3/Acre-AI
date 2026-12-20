@@ -52,6 +52,8 @@ it in a running portal with real records.
 | Land | the tracts round the property drawn by number; the one under the cursor read | Verified end to end |
 | Land | leases, units, depth-limited interests drawn in 3D | Not started (needs mapped instruments) |
 | Timeline | replay by event date or by the record's arrival; play, step, speed | Verified end to end |
+| Timeline | a month chosen, a year a step, and what happened between two dates | Verified end to end |
+| Timeline | operator changes as events: a lease's number changing on its filed months | Verified end to end |
 | Water | completion water intensity, estimates, planned demand, conversions | Verified end to end |
 | Water | drillers' reports in 3D with screens and levels | Verified end to end |
 | Water | opportunity alerts round a saved supply: permits, demand range, priority, notes | Verified end to end |
@@ -71,7 +73,7 @@ it in a running portal with real records.
 | Screener | distance from a disposal well (UIC types 1 and 2), surface to surface | Tested |
 | Screener | distance from pipelines | Blocked by missing data (no pipeline layer held) |
 | Stories | a demonstration story built from the scene's records | Verified end to end |
-| Stories | two more from the scene's records: stacked pay, and water round the property | Implemented |
+| Stories | two more from the scene's records: stacked pay, and water round the property | Verified end to end |
 | Stories | a person's own: views and words, kept in the workspace, played with smooth moves | Verified end to end |
 | Stories | a story's link, opening for members of the workspace alone | Verified end to end |
 | Articles | drafts from permits, completions, open permits' water; checked before approval | Verified end to end |

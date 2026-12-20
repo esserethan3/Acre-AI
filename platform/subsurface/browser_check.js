@@ -422,6 +422,8 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
   const pin = (await page.textContent('#inspector')).replace(/\s+/g, ' ');
   check(npr > 0 && psm && npr <= psm.with_letter + psm.with_shoe && /Groundwater protection, as filed/.test(pin) && /within the 200 ft above the shoe/.test(pin) && /never a finding/.test(pin),
     `groundwater protection: ${npr} rings (letters and shoes) on the wells' own paths, the well's figures in the inspector, never a finding`);
+  const pk = await page.evaluate(() => [window.__subsurface.pickable('prot'), window.__subsurface.pickable('water'), window.__subsurface.pickable('well')]);
+  check(pk[0] > 0 && pk[1] > 0 && pk[2] > 0, `a redraw of the wells keeps the rest pickable: ${pk[0]} rings, ${pk[1]} water-well parts, ${pk[2]} well parts`);
   await shot(page, 'sub-24-protection.png');
   await page.click('.tabs button[data-view=water]');
   await page.waitForFunction(() => document.querySelector('[data-psel]'), null, { timeout: 90000 }).catch(() => null);
@@ -445,6 +447,46 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
     'the depth window: a top below its bottom refused, said so; all depths again draws every surface');
   await page.uncheck('[data-layer="prot"]');
   await page.evaluate(() => window.__subsurface.select(null));
+  // the timeline: a month chosen, a year a step, and what happened between two dates
+  await page.fill('#tlMonth', '2019-06'); await page.dispatchEvent('#tlMonth', 'change'); await page.waitForTimeout(300);
+  const tm = await page.evaluate(() => [window.__subsurface.state.time, document.querySelector('#tlDate').textContent]);
+  await page.click('#stepF'); await page.waitForTimeout(300);
+  const ty = await page.evaluate(() => window.__subsurface.state.time);
+  check(tm[0] === '2019-06-30' && tm[1] === '2019-06-30' && ty === '2020-06-30', 'the timeline: a month chosen goes to its last day, and a step goes one year');
+  await page.evaluate(() => window.__subsurface.setTime(1000));
+  const cb0 = await page.evaluate(() => window.__subsurface.state.colorBy);
+  await page.fill('#tlFrom', '2022-01'); await page.dispatchEvent('#tlFrom', 'change'); await page.waitForTimeout(500);
+  const pr1 = await page.evaluate(() => [window.__subsurface.period(), document.querySelector('#legend').textContent]);
+  const prn = Object.values(pr1[0].cnt).reduce((a, b) => a + b, 0);
+  await shot(page, 'sub-26-period.png');
+  await page.click('#tlAvail'); await page.waitForTimeout(400);
+  const pr2 = await page.evaluate(() => [window.__subsurface.period(), document.querySelector('#legend').textContent]);
+  await page.click('#tlAvail');
+  await page.fill('#tlFrom', ''); await page.dispatchEvent('#tlFrom', 'change'); await page.waitForTimeout(300);
+  const pr3 = await page.evaluate(() => window.__subsurface.period());
+  check(pr1[0].colorBy === 'period' && pr1[0].from === '2022-01-01' && (pr1[0].cnt['drilled in the period'] || 0) > 0 && (pr1[0].cnt['on record before it'] || 0) > 0
+    && /by event date/.test(pr1[1]) && /by arrival/.test(pr2[1]) && pr3.colorBy === cb0 && pr3.from === null,
+    `the period compared, 2022-01 to the latest record: ${pr1[0].cnt['drilled in the period'] || 0} drilled, ${pr1[0].cnt['permitted in the period'] || 0} permitted, ${pr1[0].cnt['plugged in the period'] || 0} plugged, ${pr1[0].cnt['operator changed in the period'] || 0} with a new operator number, of ${prn}; by arrival too; cleared, the colouring goes back`);
+  // the demonstration stories from the scene's records: stacked pay, and water round the property
+  await page.click('.tabs button[data-view=stories]'); await page.waitForSelector('[data-story="1"]');
+  await page.click('[data-story="1"]'); await page.waitForTimeout(900);
+  const sp1 = await page.textContent('#banner');
+  await page.click('#sNext'); await page.waitForTimeout(1300);
+  const sp2 = await page.textContent('#banner');
+  await page.click('#sNext');
+  await page.click('.tabs button[data-view=stories]'); await page.waitForSelector('[data-story="2"]');
+  await page.click('[data-story="2"]'); await page.waitForTimeout(900);
+  for (let k = 0; k < 2; k++) { await page.click('#sNext'); await page.waitForTimeout(1300); }
+  await page.waitForFunction(() => window.__subsurface.uic() > 0, null, { timeout: 60000 }).catch(() => null);
+  const ws3 = await page.evaluate(() => [document.querySelector('#banner').textContent, window.__subsurface.state.layers.uic]);
+  await page.click('#sNext');
+  await page.waitForFunction(() => window.__subsurface.prot() > 0, null, { timeout: 90000 }).catch(() => null);
+  await page.waitForTimeout(800);
+  const ws4 = await page.evaluate(() => [document.querySelector('#banner').textContent, window.__subsurface.state.layers.prot, window.__subsurface.state.layers.uic, window.__subsurface.prot()]);
+  await page.click('#sNext');
+  check(/1 of 2/.test(sp1) && /The benches/.test(sp1) && /2 of 2/.test(sp2) && /3 of 4/.test(ws3[0]) && ws3[1] === true && /4 of 4/.test(ws4[0]) && /never a finding/.test(ws4[0]) && ws4[1] === true && ws4[2] === false && ws4[3] > 0,
+    'the demonstration stories: stacked pay in two steps; water round the property through its disposal and protection steps, each layer turned on in turn');
+  await page.uncheck('[data-layer="prot"]');
   // stories: a person's own, kept in the workspace, opened by its link and played step by step with smooth moves
   await page.evaluate(() => window.__subsurface.setView('top', false)); await page.waitForTimeout(300);
   await page.click('.tabs button[data-view=stories]'); await page.waitForSelector('#stAdd');

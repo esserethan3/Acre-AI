@@ -154,6 +154,13 @@
   or more), clipped both ways, the formation surfaces wholly outside it not drawn, kept in views and stories. Suite
   351 of 351; browser check 90 of 90.
 
+- The gate on dd04b922 (12:47 to 13:10 UTC): the three inherited ETL failures and nothing else; every later block
+  passed, 21 of 21.
+
+- The build report (FINAL_REPORT.md and its page) refreshed a fifth time: groundwater protection and the shallow
+  view, the tracts, the injection wells and a person's story, four new screenshots, twenty-seven commits, suite 351
+  and browser check 90.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

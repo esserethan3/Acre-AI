@@ -13,8 +13,8 @@ held, so no well is drawn as surveyed until a person supplies one and it is revi
 
 Waiting on Ethan:
 
-1. Push: twenty commits, this report's the last, sit on the local branch; the brief forbids pushing without the
-go-ahead.
+1. Push: twenty-seven commits, this report's the last, sit on the local branch; the brief forbids pushing without
+the go-ahead.
 2. Merge the water branch into it first, which should clear the three inherited ETL failures.
 3. Surveys: class A needs operators' or a licensed vendor's surveys; the upload and review path is built and
 waiting.
@@ -32,7 +32,9 @@ million barrels of completion water, an estimate.
 - 17,445: bores of Martin County drawn at county scale, 214 filed depths set aside as filing errors.
 - 23,592: operator numbers profiled statewide; all 8,453 with twelve months reported agree with the operator store,
 none differs.
-- 298 / 77: suite and browser checks passing; the only red is inherited (below).
+- 91 / 65: wells round Section 70 with a protection letter / a surface shoe on file; 64 read against each other
+under Rule 13's 200 ft, filed figures and never a finding.
+- 351 / 90: suite and browser checks passing; the only red is inherited (below).
 
 ## 1. What existed before: strong records, no subsurface view
 
@@ -89,6 +91,14 @@ area drawn on the ground in 3D; the screened wells alone in 3D, a CSV of numbers
 list the wells that entered and left since last marked seen. A well without the figure a filter needs is left out,
 never taken as nought.
 
+Since: lease and field numbers in the screener; the tracts round the property by section, block and abstract (the
+survey drawing, numbers only); the injection and disposal wells (UIC) with their permitted intervals in 3D; a
+person's own 3D stories, kept in the workspace and opened by a link (brief section 23); one well's report as a page,
+Markdown, JSON or PDF (brief section 29); and groundwater protection at each well (brief section 19): the protection
+depth its letters set and its surface shoe read against Rule 13's 200 ft, its casing strings, latest H-15 and W-3 as
+filed, and the distance down to its completed interval, with a depth window and a shallow view (the surface to 3,000
+ft at 4x) that leaves deeper surfaces undrawn. Filed figures side by side, never a finding about a well.
+
 ## 3. What was reused rather than rebuilt
 
 The integration's adapters (property ids, the dossier, appraisal outlines); `robotsrule.py` for every fetch; the
@@ -98,17 +108,18 @@ PDFs; openpyxl, pyproj, numpy and scipy, already pinned in requirements.txt.
 
 ## 4. What is new
 
-`platform/subsurface/`: 30 Python modules with the suite (scene, trajectory, mincurve, formations, measure,
+`platform/subsurface/`: 34 Python modules with the suite (scene, trajectory, mincurve, formations, measure,
 production, prodmonthly, economics, articles, alerts, county, basin, gltf, operators, notices, inventory, surveys,
-report, screen, water, rrcgis, api and the rest); about 15,200 lines with the viewer and its browser check. The
-viewer: `platform/portal/static/subsurface.{html,css,js}`. Vendored three.js. Data:
-`data/subsurface/rrcgis/martin-sec70.json` and `data/subsurface/production/martin-sec70.json.gz` (419 KB).
-`data/subsurface/operators/` (the operator profiles and each county's bores by number, 6.1 MB). Six portal tables:
+report, screen, water, rrcgis, uic, stories, well_report, protection, api and the rest); about 17,200 lines with the
+viewer and its browser check. The viewer: `platform/portal/static/subsurface.{html,css,js}`. Vendored three.js.
+Data: `data/subsurface/rrcgis/martin-sec70.json` and `data/subsurface/production/martin-sec70.json.gz` (419 KB).
+`data/subsurface/operators/` (the operator profiles and each county's bores by number, 6.1 MB). Seven portal tables:
 `subsurface_surveys`, `subsurface_articles`, `subsurface_water_alerts`, `subsurface_operator_watch`,
-`subsurface_notices` and `subsurface_screens`. Eighteen documents and this report in `docs/subsurface/`.
+`subsurface_notices`, `subsurface_screens` and `subsurface_stories`. Eighteen documents and this report in
+`docs/subsurface/`.
 
-Nineteen local commits on `feature/renovo-subsurface` before this report's own (b7af74ed to 43cdc71d): 320 files
-(257 of them the operator profiles data), about 18,600 lines added. Existing files touched: the portal's mount of
+Twenty-six local commits on `feature/renovo-subsurface` before this report's own (b7af74ed to dd04b922): 324 files
+(257 of them the operator profiles data), about 20,800 lines added. Existing files touched: the portal's mount of
 the module (`app.py`), one line of `checks.sh`, and the property page's link to the viewer (`property.html`,
 `property.js`): 26 lines in all.
 
@@ -174,7 +185,7 @@ the corridors (not held). A scheduler for the builds and notices, and pushing an
 
 ## 11. Tests: what passed and what failed
 
-Passed: the subsurface suite, 298 of 298; the browser check, 77 of 77 against a running portal with software WebGL;
+Passed: the subsurface suite, 351 of 351; the browser check, 90 of 90 against a running portal with software WebGL;
 pyright, 0 errors; the independent minimum-curvature cross-check; the production extract's reconciliation; every
 later block of the repository's gate (golden parcels, presentation, app smoke, engine regression, portal, tenancy,
 integration, subsurface, portal browser smoke, and the rest); the Khronos glTF validator on the scene's export: no
@@ -183,7 +194,7 @@ errors, warnings, notes or hints.
 Failed: 3 checks of the ETL suite, all one kind: the water rules store quotes four passages (Rolling Plains GCD,
 Pineywoods GCD) that the rulebooks now held on this machine no longer bear. This branch inherits that store; the
 water branch has corrected all four, and its own gate passed on this machine the same morning. Merging it in should
-clear them. The gate on 43cdc71d (10:40 to 11:09 UTC) gave the same three and nothing else; all 21 later blocks
+clear them. The gate on dd04b922 (12:47 to 13:10 UTC) gave the same three and nothing else; all 21 later blocks
 passed.
 
 ## 12. External resources needed
@@ -240,13 +251,13 @@ described as production-ready.
 
 ## The feature matrix
 
-See FEATURE_MATRIX.md, which this report counts: 46 of 71 verified end to end, 12 tested or implemented, 4 not
-started, 9 blocked or awaiting authorization.
+See FEATURE_MATRIX.md, which this report counts: 59 of 87 verified end to end, 17 tested or implemented, 1 not
+started, 10 blocked or awaiting authorization.
 
 ## Remaining work, in order
 
-1. Push and merge: Ethan's go-ahead to push `feature/renovo-subsurface` (twenty commits), with the water branch
-merged in to clear the inherited ETL failures; then CI.
+1. Push and merge: Ethan's go-ahead to push `feature/renovo-subsurface` (twenty-seven commits), with the water
+branch merged in to clear the inherited ETL failures; then CI.
 2. Surveys for the wells that matter: Operators' or a vendor's surveys for the 15 drilled horizontals under Section
 70, uploaded and reviewed, so the section's own wells are class A.
 3. A GPU measurement: The county and basin scales measured on real graphics hardware; only a software renderer was
@@ -284,10 +295,18 @@ horizontals and permits are drawn. Basin scale: 8 counties round the property, a
 by month to the number that filed it, its bores' own figures; isolate, follow or compare. Numbers only. The
 screener: an area of about 826 acres drawn on the ground in 3D holds 30 wells. Every filter is a field the records
 hold; a well without the figure is left out, never taken as nought; operators are numbers. The 30 screened wells
-alone in 3D under the drawn area; the legend counts only what is shown (26 approximate, 4 permitted). Development
-corridors in the Strawn at a stated 880 ft: hypothetical room in plan, said not to be reserves or a drilling design,
-with the ten things the records cannot settle. The survey queue: a person's upload, checked against the records,
-waits for an administrator other than the uploader. The viewer at phone width.
+alone in 3D under the drawn area; the legend counts only what is shown (26 approximate, 4 permitted). The shallow
+view: the surface to 3,000 ft at 4x exaggeration, the formation surfaces below it not drawn; each well's protection
+depth from its letters (blue) and its surface shoe from the casing store (amber) as rings on its own path. Filed
+figures side by side, never a finding about a well. An injection well inspected by its UIC number: the permitted
+interval drawn below the ground and read against the interpolated tops, said to be a permit and not what was
+injected; a cancellation on file is said beside the permit's flag. The 56 tracts of the Commission's survey drawing
+round the property, by number; the one under the cursor read as Section 73, Block B, Abstract 349. Survey names are
+not kept. A person's own story, opened by its link and played to its second step: the selected well restored, the
+words shown as written, never as markup. Development corridors in the Strawn at a stated 880 ft: hypothetical room
+in plan, said not to be reserves or a drilling design, with the ten things the records cannot settle. The survey
+queue: a person's upload, checked against the records, waits for an administrator other than the uploader. The
+viewer at phone width.
 
 _Research and screening only: not a title opinion, an engineering design, a reserves estimate or anti-collision
 analysis. No operator, lease, well or survey name appears in the product or this report._

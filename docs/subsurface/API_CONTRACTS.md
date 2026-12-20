@@ -29,6 +29,9 @@ Each route, its parameters, then what it answers:
   `permitted_since`, `permitted_before`, `min_tvd_ft`, `max_tvd_ft`, `min_cum_oil_bbl`, `min_water_gal` and
   `max_from_property_ft`. `polygon` is `[[x, y], ...]` in the scene's frame; `near` is `{lat, lon, miles}`. A well
   without the figure a filter needs is left out, never taken as nought; 422 for a filter stated wrongly.
+  `lease` takes the Commission's lease or gas well id whole (the kind, the district and the number), as district
+  and number, or as the number; `field` takes eight digits, or the first five for every reservoir of the field.
+  Both are read as the monthly extract files them for each bore; rows and the CSV gain `lease_ids` and `field_nos`.
 - `POST /screens` with a `name` and the same body, `GET /screens`, `POST /screens/{id}/seen|remove`: saved screens,
   each with `count`, `entered` and `left` (API numbers) since it was saved or last marked seen; analysts and
   administrators save, mark and remove; a workspace sees its own.

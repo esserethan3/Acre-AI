@@ -1306,6 +1306,18 @@ def _screener() -> None:
     late = sum(1 for w in wells if (w["dates"].get("permit_issued") or "") >= "2025-01-01")
     check(n({"permitted_since": "2025-01-01"}) == late and n({"api": "4231743576"}) == 1
           and n({"play": "midland"}) == len(wells), "by permit date, API number and play")
+    one = next(L for w in wells for L in SCR._leases(w) if (L.get("bores_on_it") or 0) > 1)
+    on = {w["api"] for w in wells if any(L.get("lease") == one["lease"] for L in SCR._leases(w))}
+    _k, dist, num = one["lease"].split("-")
+    got = [set(SCR.run(wells, {"lease": x}, rings=rings)["apis"]) for x in (one["lease"], f"{dist}-{num}", num)]
+    check(len(on) > 1 and got[0] == on and got[1] >= on and got[2] >= on,
+          f"by lease id, written whole, as district and number, and as the number ({len(on)} bores on one lease)")
+    fno = str(one["field_no"])
+    in_f = {w["api"] for w in wells if any(str(L.get("field_no")) == fno for L in SCR._leases(w))}
+    in_5 = {w["api"] for w in wells if any(str(L.get("field_no") or "").startswith(fno[:5]) for L in SCR._leases(w))}
+    check(set(SCR.run(wells, {"field": fno}, rings=rings)["apis"]) == in_f
+          and set(SCR.run(wells, {"field": fno[:5]}, rings=rings)["apis"]) == in_5 >= in_f,
+          f"by field number ({len(in_f)} bores) and by its first five digits for every reservoir ({len(in_5)})")
     out = SCR.run(wells, {"min_tvd_ft": 9000, "max_tvd_ft": 9500}, rings=rings)
     check(all(9000 <= r["depth_ft"] <= 9500 for r in out["wells"]) and "not counted as nought" in out["notes"][-1],
           "by depth: a horizontal's landing or a well's total depth; one without is left out, said so")
@@ -1323,7 +1335,8 @@ def _screener() -> None:
              or w["relation"].get("surface_on_property")}
     got = set(SCR.run(wells, {"polygon": [[p[0], p[1]] for p in rings[0]]}, rings=rings)["apis"])
     check(got == under, f"a drawn area the property's own outline holds the {len(under)} wells under it or on it")
-    for bad in ({"operator": "abc"}, {"county": "x1"}, {"polygon": [[0, 0], [1, 1]]}, {"min_tvd_ft": "deep"}):
+    for bad in ({"operator": "abc"}, {"county": "x1"}, {"polygon": [[0, 0], [1, 1]]}, {"min_tvd_ft": "deep"},
+                {"lease": "lease one"}, {"field": "12"}):
         try:
             SCR.run(wells, bad, rings=rings)
             ok = False

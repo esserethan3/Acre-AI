@@ -121,6 +121,10 @@
 - The build report (FINAL_REPORT.md and its page) refreshed a fourth time: the screener, two new screenshots,
   twenty commits, suite 298 and browser check 77.
 
+- The screener takes a lease by the Commission's id (whole, as district and number, or as the number) and a
+  field by its number or first five digits, as the monthly extract files them for each bore; rows and the CSV
+  carry both, numbers only. Suite 302 of 302; browser check 78 of 78.
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

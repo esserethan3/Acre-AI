@@ -1548,6 +1548,8 @@ async function screenView(el) {
       <label>County code <input name="county" inputmode="numeric" placeholder="317"></label>
       <label>Play <select name="play"><option value="">any</option>${plays.map(p => `<option>${esc(p)}</option>`).join('')}</select></label>
       <label>API contains <input name="api" inputmode="numeric" placeholder="digits"></label>
+      <label>Lease (Commission id) <input name="lease" placeholder="O-10-nnnnnn"></label>
+      <label>Field number <input name="field" inputmode="numeric" placeholder="8 digits, or the first 5"></label>
       <label>Permitted since <input name="permitted_since" type="date"></label>
       <label>Completed since <input name="completed_since" type="date"></label>
       <label>Least lateral, ft <input name="min_lateral_ft" type="number" min="0" step="100"></label>
@@ -1579,7 +1581,7 @@ async function screenView(el) {
     const idx = new Map(sc.wells.map((w, i) => [w.api, i]));
     $('#scrOut').innerHTML = `<p><b>${fmt(d.count)}</b> well${d.count === 1 ? '' : 's'}${d.count > d.wells.length ? ` (the first ${fmt(d.wells.length)} listed)` : ''}.</p>` + (d.notes.length ? `<p class="muted small">${d.notes.map(esc).join(' · ')}</p>` : '') +
       table(d.wells, [['API', r2 => `<a href="#" data-sel="${idx.get(r2.api)}">${esc(r2.api)}</a>`], ['Class', r2 => r2.class], ['Status', r2 => esc(r2.status || '')], ['Landing', r2 => esc(r2.landing || '')],
-        ['Operator (P-5)', r2 => r2.operator_no ? `<code>${esc(r2.operator_no)}</code>` : '—'], ['Permitted', r2 => esc(r2.permit_issued || '')], ['Completed', r2 => esc(r2.completed || '')],
+        ['Operator (P-5)', r2 => r2.operator_no ? `<code>${esc(r2.operator_no)}</code>` : '—'], ['Lease', r2 => (r2.lease_ids || []).length ? `<code>${esc(r2.lease_ids.join(' '))}</code>` : '—'], ['Permitted', r2 => esc(r2.permit_issued || '')], ['Completed', r2 => esc(r2.completed || '')],
         ['Lateral, ft', r2 => r2.lateral_ft], ['Under the property, ft', r2 => r2.under_property_ft], ['Depth, ft', r2 => r2.depth_ft], ['Oil to date, bbl', r2 => r2.cum_oil_bbl === null || r2.cum_oil_bbl === undefined ? '—' : `${fmt(r2.cum_oil_bbl)} <span class="muted">${esc(r2.production_basis || '')}</span>`], ['Water, gal', r2 => r2.water_gal]]);
     $$('[data-sel]', $('#scrOut')).forEach(a => a.onclick = e => { e.preventDefault(); showView('viewer'); select(+a.dataset.sel); });
   };

@@ -6,8 +6,9 @@ answer to a screen is always the scene's own wells, filtered and sorted: nothing
 
 What can be screened beyond the scene's own fields: an operator by its Commission number (P-5), the number of record
 of the bore's lease or gas well now or the last before it left the cycle (operators.py); a county by the API number's
-code; a distance from a point or from the property's survey polygon; and an area a person draws, in which a well's
-surface location or any point of its path in plan must lie.
+code; a distance from a point or from the property's survey polygon; an area a person draws, in which a well's
+surface location or any point of its path in plan must lie; and a lease by the Commission's lease or gas well id and a
+field by its number, as the monthly extract files them for the bore (a bore with none on file is left out).
 
 What cannot be screened, and why: an operator, a lease or a well by name (names are not stored, under this work's
 data rules); a distance from infrastructure the scene does not carry.
@@ -86,6 +87,32 @@ SORTS = {
 }
 
 
+_LEASE = re.compile(r"^(?:([OG])[\s-]*)?(?:(\d{1,2}[A-Z]?)[\s-]+)?(\d{1,6})$")
+
+
+def _leases(w: dict) -> list:
+    """The leases and gas wells the monthly extract files the bore on: their ids, field and operator numbers."""
+    return ((w.get("production") or {}).get("monthly") or {}).get("leases") or []
+
+
+def _lease_key(s: str) -> tuple:
+    """(kind, district, number) from a lease id as a person writes it: O-10-nnnnnn, 10-nnnnnn or the number alone."""
+    m = _LEASE.match(s.strip().upper())
+    if not m:
+        raise ValueError("lease is the Commission's lease or gas well id: kind, district and number (O-10-nnnnnn), "
+                         "district and number, or the number alone")
+    kind, dist, num = m.groups()
+    return kind, dist.zfill(2) if dist else None, num.lstrip("0") or "0"
+
+
+def _lease_hit(key: tuple, lease: dict) -> bool:
+    p = str(lease.get("lease") or "").split("-")
+    if len(p) != 3:
+        return False
+    kind, dist, num = key
+    return num == (p[2].lstrip("0") or "0") and dist in (None, p[1]) and kind in (None, p[0])
+
+
 def _unit_of(w: dict) -> set[str]:
     out = set()
     land = (w.get("landing") or {}).get("unit")
@@ -123,6 +150,21 @@ def run(wells: list[dict], f: dict, limit: int = 200, rings: list | None = None)
         if len(d) < 3:
             raise ValueError("api is at least three digits of an API number")
         sel = [w for w in sel if d in "".join(ch for ch in str(w["api"]) if ch.isdigit())]
+    if f.get("lease"):
+        keys = [_lease_key(x) for x in str(f["lease"]).split(",") if x.strip()]
+        n0 = len(sel)
+        sel = [w for w in sel if any(_lease_hit(k, L) for k in keys for L in _leases(w))]
+        notes.append(f"lease is the Commission's lease or gas well id the monthly extract files the bore on; a bore "
+                     f"with none on file is left out ({n0 - len(sel)} left out or on another)")
+    if f.get("field"):
+        fs = ["".join(ch for ch in x if ch.isdigit()) for x in str(f["field"]).split(",") if x.strip()]
+        if not fs or not all(5 <= len(x) <= 8 for x in fs):
+            raise ValueError("field is the Commission's field number: eight digits, or the first five for every "
+                             "reservoir of the field")
+        n0 = len(sel)
+        sel = [w for w in sel if any(str(L.get("field_no") or "").startswith(x) for x in fs for L in _leases(w))]
+        notes.append(f"field is the field number of a lease the bore is filed on; a bore with none on file is left "
+                     f"out ({n0 - len(sel)} left out or in another)")
     for key, cmp in (("permitted_since", lambda d, v: d >= v), ("permitted_before", lambda d, v: d < v)):
         if f.get(key):
             v = str(f[key])
@@ -254,6 +296,8 @@ def run(wells: list[dict], f: dict, limit: int = 200, rings: list | None = None)
             "play": w.get("play"),
             "county": str(w.get("api8") or "")[:3] or None,
             "operator_no": _operator(w),
+            "lease_ids": [L["lease"] for L in _leases(w) if L.get("lease")],
+            "field_nos": sorted({str(L["field_no"]) for L in _leases(w) if L.get("field_no")}),
         }
         for w in sel[:limit]
     ]
@@ -271,7 +315,7 @@ def _operator(w: dict):
 
 CSV_COLUMNS = ("api", "class", "horizontal", "status", "landing", "permit_issued", "completed", "lateral_ft",
                "depth_ft", "under_property_ft", "cum_oil_bbl", "production_basis", "water_gal", "play", "county",
-               "operator_no")
+               "operator_no", "lease_ids", "field_nos")
 
 
 def to_csv(out: dict) -> str:
@@ -280,7 +324,8 @@ def to_csv(out: dict) -> str:
     wr = csv.writer(buf)
     wr.writerow(CSV_COLUMNS)
     for r in out["wells"]:
-        wr.writerow(["" if r.get(c) is None else r.get(c) for c in CSV_COLUMNS])
+        wr.writerow([" ".join(r[c]) if isinstance(r.get(c), list) else "" if r.get(c) is None else r.get(c)
+                     for c in CSV_COLUMNS])
     return buf.getvalue()
 
 

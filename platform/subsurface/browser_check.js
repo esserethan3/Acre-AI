@@ -340,6 +340,17 @@ const shot = async (pg, name) => { if (OUT) await pg.screenshot({ path: `${OUT}/
   check(n2 === want2 && n2 < shown, `filters combined: the plugged wells in the drawn area, ${n2} of ${shown}, as the route counts them`);
   await page.selectOption('#scrForm [name=status]', ''); await page.click('#scrForm button[type=submit]');
   await page.waitForFunction((b) => document.querySelector('#scrOut').textContent === b, before, { timeout: 30000 }).catch(() => null);
+  const lid = await page.evaluate(async (pid) => { const r = await fetch('/api/v1/subsurface/screen', { method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ pid, filters: {}, polygon: window.__subsurface.area() }) }); const w = (await r.json()).wells.find(x => (x.lease_ids || []).length); return w ? w.lease_ids[0] : null; }, PID);
+  await page.fill('#scrForm [name=lease]', lid || ''); await page.click('#scrForm button[type=submit]');
+  await page.waitForFunction((b) => document.querySelector('#scrOut').textContent !== b, before, { timeout: 30000 }).catch(() => null);
+  const st3 = (await page.textContent('#scrOut')).replace(/\s+/g, ' ').trim();
+  const n3 = +((st3.match(/^([\d,]+) wells?/) || [])[1] || '-1').replace(/,/g, '');
+  const want3 = await page.evaluate(async ([pid, l]) => { const r = await fetch('/api/v1/subsurface/screen', { method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ pid, filters: { lease: l }, polygon: window.__subsurface.area() }) }); return (await r.json()).count; }, [PID, lid]);
+  check(!!lid && n3 === want3 && n3 > 0 && /Commission's lease or gas well id/.test(st3), `by a lease id within the drawn area: ${n3}, as the route counts them`);
+  await page.fill('#scrForm [name=lease]', ''); await page.click('#scrForm button[type=submit]');
+  await page.waitForFunction((b) => document.querySelector('#scrOut').textContent === b, before, { timeout: 30000 }).catch(() => null);
   await page.click('#scrShow');
   await page.waitForFunction(() => document.querySelector('#tableView').hidden, null, { timeout: 30000 });
   check((await page.evaluate(() => window.__subsurface.visible())) === shown, 'the screened wells shown alone in 3D');

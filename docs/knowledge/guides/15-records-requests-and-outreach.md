@@ -65,4 +65,4 @@ a Texas county clerk, vendor or records office — read the full file, `ref-cler
 | Water requests | the four logs in `records_requests/water/` (sent, due, reply, kind, fee), `reply_attachments.csv` |
 | Water queue | `data/water/district_request_queue.json` |
 | Ordinances | the research ledger `cad_local/.research_blocked.json`; `contacts/ordinance_sent.json` once anything is sent |
-| The person-only steps from the corridor work (the Blanco call, the HTGCD re-verify, the Travis interpretation, the broker calibration packet; written 2026-08-26) | `docs/operator-actions.md` |
+| The person-only steps from the corridor work (the HTGCD re-verify, the Travis interpretation, the broker calibration packet; written 2026-08-26, rewritten 2026-12-21 with the Blanco call and Medina's stage marked done) | `docs/operator-actions.md` |

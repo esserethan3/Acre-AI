@@ -413,6 +413,35 @@ def _the_list(items: list[str]) -> str:
     return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
 
 
+def well_in(k) -> str:
+    """"a well in the Trinity", and of a catch-all key "a well in any other aquifer": the read said "in the any
+    aquifer other than ..." of Medina County GCD's catch-all, and the like of two more entries' (2026-12-20)."""
+    k = str(k)
+    return f"a well in {k}" if k.lower().startswith(("any ", "other ", "all ")) else f"a well in the {k}"
+
+
+def other_district_line(name: str, rule: dict) -> str | None:
+    """The production rule of the parcel's other district in one line, where the read follows the first district's
+    rules and both may reach a well there (2026-12-20); None where the entry states no rule the line can say."""
+    dated = f"as of {rule['as_of']}" if rule.get("as_of") else "undated"
+    cite = f"{rule.get('source_title')}, {dated}; {rule.get('status')}"
+    cap = _num(rule.get("production_limit_afy_per_acre"))
+    by = rule.get("production_limit_by_aquifer_afy_per_acre") or rule.get("by_aquifer_afy_per_acre") or {}
+    by = {k: _num(v) for k, v in by.items() if _num(v) is not None} if isinstance(by, dict) else {}
+    if by:
+        brief = ("caps production by aquifer, in acre-ft per contiguous acre a year: "
+                 + ", ".join(f"{v:g} for {well_in(k)}" for k, v in by.items()))
+    elif cap:
+        brief = f"caps production at {cap:g} acre-ft per contiguous acre a year"
+    elif rule.get("production_rule_in_brief"):
+        brief = "states its production rule: " + str(rule["production_rule_in_brief"])
+    elif rule.get("status") == "NO_CAP":
+        brief = "sets no per-acre production cap for a new permit"
+    else:
+        return None
+    return f"{name}, the parcel's other district, {brief} ({cite})"
+
+
 def names_said(items: list[str], conj: str = "and") -> str:
     """Names as a sentence lists them, "A and B" or, of the districts one of which would permit a well, "A or B"."""
     return items[0] if len(items) == 1 else ", ".join(items[:-1]) + f" {conj} " + items[-1] if items else ""
@@ -676,6 +705,14 @@ def water_readiness(rec: dict, target: dict) -> dict:
                 if len(gds) > 1:
                     c["facts"].append(f"of the {({2: 'two', 3: 'three'}).get(len(gds), len(gds))} districts, this read "
                                       f"follows {name}'s rules" + ("" if eaa_out else ", the first of them held here"))
+                    # THE OTHER DISTRICT'S RULE, IN ONE LINE (2026-12-20). Where both districts may reach a well, the
+                    # read follows the first held here and said nothing of the other's rule, Medina County GCD's figure
+                    # for a Trinity well beside the Authority's rules among them. It is said beside, and not scored.
+                    for other in gds:
+                        odr = None if eaa_out and _eaa(other) else district_rule(other)
+                        said = other_district_line(*odr) if odr and odr[0] != name else None
+                        if said:
+                            c["facts"].append(said)
                 cap = _num(rule.get("production_limit_afy_per_acre"))
                 # A rulebook that prints no date is cited as undated (2026-12-15): the read said "as of None" of
                 # Llano Estacado UWCD's, whose entry says in `undated` that the document carries no year at all.
@@ -716,8 +753,8 @@ def water_readiness(rec: dict, target: dict) -> dict:
                             if rule.get("limit_as_the_rule_states_it") else "")
                     cases.append(f"{name}'s rules cap {rule.get('capped_permit') or 'an operating permit'} at the "
                                  "lesser of the board's own determination and "
-                                 + ", ".join(f"{v:g} acre-ft per contiguous controlled acre a year for a well in the "
-                                             f"{k}" for k, v in by_aq.items())
+                                 + ", ".join(f"{v:g} acre-ft per contiguous controlled acre a year for {well_in(k)}"
+                                             for k, v in by_aq.items())
                                  + f"{said} — a ceiling on a permit, not a grant ({cite})")
                     if rule.get("where_the_cap_does_not_reach"):
                         cases.append(f"{name}: {rule['where_the_cap_does_not_reach']} ({cite})")

@@ -57433,6 +57433,41 @@ check(not _hipg20 and not _wcpg20,
       f"the seven docs hold no masculine pronoun, and no line of water-coverage.md that names Ethan does ({_hipg20})")
 del _fspg20, _mspg20, _hipg20, _wcpg20
 
+# -------------------- the water read says the parcel's other district's rule in one line (2026-12-20)
+# Where a parcel lies in two districts that may each reach a well, the Edwards Aquifer Authority and Medina County
+# GCD over the Edwards and the Trinity, the water read follows the first held here and said nothing of the other's
+# rule. It says the other's production rule in one line beside, unscored; and a catch-all key reads "a well in any
+# aquifer other than ...", where it read "in the any aquifer".
+print("\nthe water read says the parcel's other district's rule in one line")
+import readiness as _rdod20                                          # noqa: E402
+_stod20 = "Edwards Aquifer Authority / Medina County GCD"
+_w1od20 = _rdod20.water_readiness({"parcel.gcd": _stod20, "parcel.major_aquifer": "Edwards / Trinity",
+                                   "parcel.county": "Medina"}, {"water_afy": 0})
+_w2od20 = _rdod20.water_readiness({"parcel.gcd": _stod20, "parcel.major_aquifer": "Trinity", "parcel.county": "Medina"},
+                                  {"water_afy": 0})
+_w3od20 = _rdod20.water_readiness({"parcel.gcd": "Medina County GCD", "parcel.major_aquifer": "Trinity",
+                                   "parcel.county": "Medina", "parcel.gross_acres": 100.0}, {"water_afy": 0})
+_otod20 = [f for f in _w1od20["facts"] if ", the parcel's other district, " in f]
+check(len(_otod20) == 1 and _otod20[0].startswith(
+          "Medina County Groundwater Conservation District, the parcel's other district, caps production by aquifer, "
+          "in acre-ft per contiguous acre a year: 2 for a well in the Carrizo-Wilcox, 1 for a well in the Trinity, 0.5 "
+          "for a well in any aquifer other than Carrizo-Wilcox, Trinity or Leona Gravel (")
+      and not any(", the parcel's other district, " in f for f in _w2od20["facts"]),
+      "with the Edwards mapped the read says Medina County GCD's rule beside the Authority's; with no Edwards mapped, "
+      "where it follows Medina County GCD's own, it says nothing of the Authority's")
+check(_rdod20.well_in("Trinity") == "a well in the Trinity" and _rdod20.well_in("any other aquifer")
+      == "a well in any other aquifer" and _rdod20.well_in("other water bearing formations")
+      == "a well in other water bearing formations"
+      and any("for a well in any aquifer other than Carrizo-Wilcox" in f for f in _w3od20["facts"])
+      and not any(" in the any " in f or " in the other water" in f for w in (_w1od20, _w3od20) for f in w["facts"]),
+      "a catch-all key reads as a sentence says it, in the main read and in the other district's line")
+_ctod20 = _rdod20.district_rule("Comal Trinity GCD")
+check(bool(_ctod20) and (_rdod20.other_district_line(*_ctod20) or "").startswith(
+          "Comal Trinity Groundwater Conservation District, the parcel's other district, sets no per-acre production "
+          "cap for a new permit ("),
+      "a district whose rules set no per-acre cap is said so")
+del _rdod20, _stod20, _w1od20, _w2od20, _w3od20, _otod20, _ctod20
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

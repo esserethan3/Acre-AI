@@ -280,6 +280,13 @@ Performance on that software renderer (no GPU in this environment): the scene re
 9 to 13 frames a second while idle-rendering. A machine with a GPU renders the same scene at display rate; this was
 not measured here. The scene answer is about 1.3 MB of JSON, built in about 1.8 to 2.6 s, cached 15 minutes.
 
+## The repository's checks on the pushed branch, 24963afd
+
+Run 2026-12-21 00:36 to 00:56 UTC, after the water branch (a9ef7601) was merged in: `platform/checks.sh` ran every
+block in full and printed "all checks passed". The three ETL checks this branch had inherited pass with the water
+branch's corrected quotes. The branch was pushed from that run. The subsurface suite on the merged branch: 409 of
+409.
+
 ## The repository's gate on 1ba3156b
 
 Run 2026-12-20 20:46 to 21:06 UTC: the same three inherited ETL failures and nothing else; every later block run on

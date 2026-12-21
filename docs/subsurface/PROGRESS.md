@@ -339,6 +339,11 @@
   county, linked to its profile (Martin County: 22 numbers, 15 with a table). A number may not have completed a bore
   it operates now; a share is not what it will buy. Suite 409 of 409; browser check 117 of 117.
 
+- The water branch merged in (24963afd: its 93 commits since 5327d2ec, a clean merge) and the branch pushed on
+  Ethan's go-ahead of 2026-12-21: `platform/checks.sh` ran in full on 24963afd, 00:36 to 00:56 UTC, and every check
+  passed, the three ETL failures this branch had inherited cleared by the merge. The water branch's od20 went to
+  main as #353 (smoke passed; merged with a merge commit, 6df90e61).
+
 ## Next
 
 See MASTER_PLAN.md, "Next, in order".

@@ -1,7 +1,8 @@
 # Resume here — Renovo Subsurface
 
-Last updated 2026-12-20 (UTC). Branch `feature/renovo-subsurface`, cut from `feature/renovo-acre-integration` at
-84583324; committed locally, **not pushed** (the brief: no push without authorization).
+Last updated 2026-12-21 (UTC). Branch `feature/renovo-subsurface`, cut from `feature/renovo-acre-integration` at
+84583324; the water branch merged in (24963afd) and **pushed** on Ethan's go-ahead of 2026-12-21, after every check
+passed; not merged into main. Later commits are local until Ethan says to push them.
 
 ## Where it stands
 
@@ -28,8 +29,8 @@ Last updated 2026-12-20 (UTC). Branch `feature/renovo-subsurface`, cut from `fea
 
 ## Next steps
 
-1. Push and merge, on Ethan's go-ahead (MASTER_PLAN.md, "Next, in order"); leases and units from the county
-   research when it resumes.
+1. A pull request into main and its merge, on Ethan's go-ahead (MASTER_PLAN.md, "Next, in order"); leases and
+   units from the county research when it resumes.
 2. A scheduler for the operator build and the notices after each store refresh; infrastructure in the alerts'
    priority once a source is agreed.
 3. Another area's production months: `python3 platform/subsurface/prodmonthly.py --name NAME --lat .. --lon ..`.

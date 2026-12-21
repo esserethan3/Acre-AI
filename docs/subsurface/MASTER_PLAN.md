@@ -30,8 +30,8 @@ wells, starting with the Permian Basin and Martin County's Section 70, Block B, 
 
 ## Next, in order
 
-1. Ethan's go-ahead to push `feature/renovo-subsurface`, with the water branch merged in to clear the inherited ETL
-   failures; then CI.
+1. Pushed 2026-12-21 at 24963afd, the water branch merged in and every check passing. Next: Ethan's go-ahead for a
+   pull request into main, and its merge after CI.
 2. A scheduler to run `operators.py --build` and `notices.py --db` after each store refresh: both exist and are
    tested; none is set up, which is a deployment decision.
 3. Infrastructure scored in the alerts' priority once a source is agreed: the Commission's pipelines nearest the

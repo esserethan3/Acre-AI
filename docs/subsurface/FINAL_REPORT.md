@@ -1,8 +1,8 @@
 # Renovo Subsurface: the build report
 
-Written 2026-12-20 (UTC) for Ethan, from this machine's runs; branch `feature/renovo-subsurface`, committed locally
-and not pushed. A page with the screenshots is kept beside the session; every figure here is also in the other
-documents of `docs/subsurface/`, with its source.
+Written 2026-12-21 (UTC) for Ethan, from this machine's runs; branch `feature/renovo-subsurface`, pushed on
+2026-12-21 with the water branch merged in, not merged into main. A page with the screenshots is kept beside the
+session; every figure here is also in the other documents of `docs/subsurface/`, with its source.
 
 ## In brief
 
@@ -13,10 +13,9 @@ held, so no well is drawn as surveyed until a person supplies one and it is revi
 
 Waiting on Ethan:
 
-1. Push: fifty-four commits, this report's the last, sit on the local branch; the brief forbids pushing without the
-go-ahead.
-2. Merge the water branch into it first, which should clear the three inherited ETL failures.
-3. Surveys: class A needs operators' or a licensed vendor's surveys; the upload and review path is built and
+1. Merge: the branch is pushed with the water branch merged in and every check passing; a pull request into main
+waits on Ethan's go-ahead.
+2. Surveys: class A needs operators' or a licensed vendor's surveys; the upload and review path is built and
 waiting.
 
 Key figures:
@@ -36,7 +35,7 @@ none differs.
 under Rule 13's 200 ft, filed figures and never a finding.
 - 85 / 3.4 ft: TWDB water wells within 10 miles of Section 70 / the median the water stood deeper at the 20 of them
 read in both 2016 and 2026: measurements at those wells, never the property's water.
-- 408 / 116: suite and browser checks passing; the only red is inherited (below).
+- 409 / 117: suite and browser checks passing, and every check of the repository on the pushed branch.
 
 ## 1. What existed before: strong records, no subsurface view
 
@@ -153,7 +152,10 @@ number's water sources as filed: the operator build joins each number's bores to
 carry the filed mix of their bores' jobs, 346 of them with at least one table (the largest, 1,499 tables of 6,967
 jobs, 60.3% produced water); the operator card says it with what it is not, and the comparison sets two numbers'
 produced-water shares side by side, empty where no table is filed. A number may not have completed a bore it
-operates now.
+operates now. And the operator numbers on the county's bores by what their jobs filed, in the Water tab: 22 in
+Martin County with FracFocus jobs since 2017, 15 with a table, some putting most of their tabled water down as fresh
+groundwater and others all as produced water, each linked to its profile; numbers only, and a share is not what a
+number will buy.
 
 ## 3. What was reused rather than rebuilt
 
@@ -167,7 +169,7 @@ PDFs; openpyxl, pyproj, numpy and scipy, already pinned in requirements.txt.
 `platform/subsurface/`: 40 Python modules with the suite (scene, trajectory, mincurve, formations, measure,
 production, prodmonthly, economics, articles, alerts, county, basin, gltf, operators, notices, inventory, surveys,
 report, screen, water, rrcgis, uic, stories, well_report, protection, xsection, aquifers, groundwater, districts,
-pipelines, supply, sources, api and the rest); about 21,900 lines with the viewer and its browser check. The viewer:
+pipelines, supply, sources, api and the rest); about 22,000 lines with the viewer and its browser check. The viewer:
 `platform/portal/static/subsurface.{html,css,js}`. Vendored three.js. Data:
 `data/subsurface/rrcgis/martin-sec70.json`, `data/subsurface/production/martin-sec70.json.gz` (419 KB) and
 `data/subsurface/groundwater/martin-sec70.json.gz` (75 KB). `data/subsurface/operators/` (the operator profiles and
@@ -175,10 +177,11 @@ each county's bores by number, 6.1 MB). Seven portal tables: `subsurface_surveys
 `subsurface_water_alerts`, `subsurface_operator_watch`, `subsurface_notices`, `subsurface_screens` and
 `subsurface_stories`. Eighteen documents and this report in `docs/subsurface/`.
 
-Fifty-three local commits on `feature/renovo-subsurface` before this report's own (b7af74ed to 1ba3156b): 333 files
-(257 of them the operator profiles data), about 26,300 lines added. Existing files touched: the portal's mount of
-the module (`app.py`), one line of `checks.sh`, and the property page's link to the viewer (`property.html`,
-`property.js`): 26 lines in all.
+Fifty-five commits of this work on `feature/renovo-subsurface` (b7af74ed to 302230ab): 333 files (257 of them the
+operator profiles data), about 26,500 lines added; then the water branch merged in (24963afd) and the branch pushed
+on 2026-12-21; this report's own commit follows. Existing files touched: the portal's mount of the module
+(`app.py`), one line of `checks.sh`, and the property page's link to the viewer (`property.html`, `property.js`): 26
+lines in all.
 
 ## 5. What data is available
 
@@ -255,17 +258,16 @@ held). A scheduler for the builds and notices, and pushing and deploying (author
 
 ## 11. Tests: what passed and what failed
 
-Passed: the subsurface suite, 408 of 408; the browser check, 116 of 116 against a running portal with software
+Passed: the subsurface suite, 409 of 409; the browser check, 117 of 117 against a running portal with software
 WebGL; pyright, 0 errors; the independent minimum-curvature cross-check; the production extract's reconciliation;
 every later block of the repository's gate (golden parcels, presentation, app smoke, engine regression, portal,
 tenancy, integration, subsurface, portal browser smoke, and the rest); the Khronos glTF validator on the scene's
 export: no errors, warnings, notes or hints.
 
-Failed: 3 checks of the ETL suite, all one kind: the water rules store quotes four passages (Rolling Plains GCD,
-Pineywoods GCD) that the rulebooks now held on this machine no longer bear. This branch inherits that store; the
-water branch has corrected all four, and its own gate passed on this machine the same morning. Merging it in should
-clear them. The gate on 1ba3156b (20:46 to 21:06 UTC) gave the same three and nothing else; all 21 later blocks
-passed.
+Failed: none on the pushed branch. Before the merge, 3 checks of the ETL suite failed, all one kind: the water rules
+store quoted four passages (Rolling Plains GCD, Pineywoods GCD) that the rulebooks now held on this machine no
+longer bear; the water branch had corrected all four, and with it merged in they pass. The full checks on the pushed
+branch (24963afd, 2026-12-21 00:36 to 00:56 UTC) passed: every block, the ETL suite included.
 
 ## 12. External resources needed
 
@@ -321,13 +323,13 @@ described as production-ready.
 
 ## The feature matrix
 
-See FEATURE_MATRIX.md, which this report counts: 82 of 113 verified end to end, 20 tested or implemented, 1 not
+See FEATURE_MATRIX.md, which this report counts: 83 of 114 verified end to end, 20 tested or implemented, 1 not
 started, 10 blocked or awaiting authorization.
 
 ## Remaining work, in order
 
-1. Push and merge: Ethan's go-ahead to push `feature/renovo-subsurface` (fifty-four commits), with the water branch
-merged in to clear the inherited ETL failures; then CI.
+1. A pull request and its merge: The branch is pushed (24963afd, the water branch merged in, every check passing); a
+pull request into main and its merge wait on Ethan's go-ahead, then CI.
 2. Surveys for the wells that matter: Operators' or a vendor's surveys for the 15 drilled horizontals under Section
 70, uploaded and reviewed, so the section's own wells are class A.
 3. A GPU measurement: The county and basin scales measured on real graphics hardware; only a software renderer was

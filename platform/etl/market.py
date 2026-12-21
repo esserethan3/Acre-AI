@@ -448,10 +448,15 @@ def _summary_acs_hpi(tract, county) -> dict:
     if hit:
         r = hit["row"]
         mv, rent = r.get("B25077_001") or [None, None], r.get("B25064_001") or [None, None]
+        jam = (_acs() or {}).get("meta", {}).get("jam_values", {})
         out["acs"] = {"level": hit["level"], "geoid": hit["geoid"],
                       "median_value": mv[0] if _ok(mv[0]) else None, "median_value_moe": mv[1] if _ok(mv[1]) else None,
                       "median_rent": rent[0] if _ok(rent[0]) else None, "median_rent_moe": rent[1] if _ok(rent[1]) else None,
-                      "top_coded_value": mv[0] == 2000001}
+                      "top_coded_value": mv[0] == 2000001,
+                      # the Census's own words where it codes a median at the top or bottom of its table, a figure
+                      # that is a code and not dollars: $2,000,001 is "$2,000,000 or more" (2026-12-19)
+                      "value_coded": (jam.get("B25077_001") or {}).get(str(mv[0])),
+                      "rent_coded": (jam.get("B25064_001") or {}).get(str(rent[0]))}
     h = hpi_for(tract, county)
     if h:
         s, lvl = (h["tract_series"], "tract") if h["tract_series"] else (h["county_series"], "county")

@@ -20246,11 +20246,14 @@ if _st:
     check("not a cap" in (_st.get("permit_threshold_means") or ""),
           "and the field says plainly that a threshold is not a cap")
 # a gallons-per-acre rule converted to acre-feet keeps its arithmetic honest
+# Restated 2026-12-19: the entry's figure is the East Kerr Management Zone's 65,000 gallons, the lower of its two, and
+# the 80,000 of the rest of Kerr County is under figure_by_management_zone.
 _hw = _ruls.get("Headwaters Groundwater Conservation District")
 if _hw:
-    check(abs(_hw["production_limit_afy_per_acre"] - 80000.0 / 325851.0) < 0.001,
-          f"Headwaters' 80,000 gallons per acre per year is {_hw['production_limit_afy_per_acre']} af/ac, "
-          "the conversion the basis shows")
+    check(abs(_hw["production_limit_afy_per_acre"] - 65000.0 / 325851.0) < 0.001
+          and abs(_hw["figure_by_management_zone"]["most_afy_per_acre"] - 80000.0 / 325851.0) < 0.001,
+          f"Headwaters' 65,000 and 80,000 gallons per acre per year are {_hw['production_limit_afy_per_acre']} and "
+          f"{_hw['figure_by_management_zone']['most_afy_per_acre']} af/ac, the conversions the basis shows")
     check("80,000 gallons per acre per year" in _hw["basis"],
           "with the district's own figure and unit kept beside the converted one")
     check("do not automatically receive the maximum" in (_hw.get("not_an_entitlement") or ""),
@@ -37865,9 +37868,15 @@ check(any("6 acre-ft/yr allowed on 200 acres against" in p for p in _w276["penal
       and any("needs a permit, outside the cases the rules except (Rule 3-1.3.1(A), (B)" in c
               and c.endswith("only if water leaves the district") for c in _w276["confirm"]),
       "  200 acres carry about 6 acre-feet a year at the Middle Trinity figure, and the transport permit is a thing to confirm")
+# Restated 2026-12-19: Central Texas GCD's entry holds its management zone and its curtailment in brief, and the read
+# says each as a fact of its own after the cap. The two facts counted are the others.
+# Restated again the same day: its spacing in brief is a third fact of the kind (the second spacing block).
 _wc276 = _rd276.water_readiness({"parcel.gcd": "Central Texas GCD", "parcel.gross_acres": 200.0}, _rd276.TARGETS["data_center"])
-check(len(_wc276["facts"]) == 2 and "rules cap an operating permit at the lesser of the board's own determination and 1 acre-ft" in _wc276["facts"][1]
-      and "the rule states it as" not in _wc276["facts"][1],
+_fc276 = [_f for _f in _wc276["facts"] if "District's management zones: " not in _f
+          and "District's rules on curtailment: " not in _f and "District's rules on spacing: " not in _f]
+check(len(_fc276) == 2 and len(_wc276["facts"]) == 5
+      and "rules cap an operating permit at the lesser of the board's own determination and 1 acre-ft" in _fc276[1]
+      and "the rule states it as" not in _fc276[1],
       "  and a district whose entry names neither reads as it did")
 
 # the directory of authorities and the table made from it
@@ -37878,7 +37887,7 @@ with open(os.path.join(_REPO, "platform", "docs", "groundwater-districts.md"), e
 check(len(_gd276) == 1 and _gd276[0]["rules_status"] == "VERIFIED" and len(_gt276) == 1 and "| VERIFIED |" in _gt276[0]
       and "Rules-and-Bylaws-Volume-1-10.16.2026_FINAL.pdf" in _gt276[0] and "production limit" in _gt276[0],
       "the directory of authorities and its table give the District's rules as VERIFIED, with a production limit, from the amended edition")
-del _od276, _gd276, _gt276, _w276, _wc276
+del _od276, _gd276, _gt276, _w276, _wc276, _fc276
 release_stores()
 # ---------------------------------------------------------------- the dossier reads the utility, rail, a counted road, the highway and posted bridges at the wells' point (2026-11-11)
 print("\noil dossier: the utility's territory, rail, the nearest counted road, the nearest state highway and the posted bridges measured at the wells' point from the layers held, and what cannot be measured there said")
@@ -49814,14 +49823,17 @@ check(_vctp13["deep_saline_limits_afy_per_acre"] == {"slightly saline": 6, "mode
       "and drawdown figures, and a figure Texana's rule prints two ways taken neither way")
 _trtp13 = {r["name"]: r for r in _tbtp13.rows()[0]}
 _thtp13 = lambda n: _trtp13[n]["topics"]["permit threshold"]                                       # noqa: E731
+# Restated 2026-12-19: the Edwards Aquifer Authority's permit threshold, held open here while its exemptions were
+# not read, is read from § 711.20 of its own rules, and the table holds it.
 check(_thtp13("Kenedy County Groundwater Conservation District")
       and _thtp13("Bluebonnet Groundwater Conservation District")
-      and _thtp13("Mesa Underground Water Conservation District") and not _thtp13("Edwards Aquifer Authority")
+      and _thtp13("Mesa Underground Water Conservation District") and _thtp13("Edwards Aquifer Authority")
       and _trtp13["Brazos Valley Groundwater Conservation District"]["status"] == "PARTIAL"
       and _trtp13["Brazos Valley Groundwater Conservation District"]["topics"]["production limit"]
       and "no single per-acre figure is true" in _trtp13["Brazos Valley Groundwater Conservation District"]["next"],
-      "the districts table counts a permit threshold read and found to be by use, with no volume, as read, leaves "
-      "the Edwards Aquifer Authority's open, and shows Brazos Valley GCD's production limit as held by formula")
+      "the districts table counts a permit threshold read and found to be by use, with no volume, as read, holds "
+      "the Edwards Aquifer Authority's as read from its own rules, and shows Brazos Valley GCD's production limit "
+      "as held by formula")
 _tdtp13 = _tftp13.mkdtemp()
 _dptp13, _optp13 = os.path.join(_tdtp13, "directory.json"), os.path.join(_tdtp13, "docs.json")
 _e1tp13 = {"kind": "k", "rules_status": "VERIFIED", "website": "https://x.org", "contact_list": None,
@@ -50393,8 +50405,9 @@ check(_CAPmz14.format(1) + _ONmz14.format(200) + ", the figure of the Bosque Cou
       "and in Coryell County its half, 100, each saying whom the figure is for and that an earlier well keeps three")
 check([_RXmz14.search(f).groups() for f in (_fbmz14, _fcmz14, _femz14, _fnmz14)]
       == [("1", "200"), ("0.5", "100"), ("3", "600"), ("3", "600")]
-      and _RXmz14.pattern in open(os.path.join(_REPO, "platform", "video", "ctx", "build_narration.py"),
-                                  encoding="utf-8").read(),
+      # Restated 2026-12-19: the builder's pattern reads a volume under an acre-foot too (the narration block)
+      and _RXmz14.pattern.replace("([\\d,]+)", "((?:under )?[\\d,.]+)")
+      in open(os.path.join(_REPO, "platform", "video", "ctx", "build_narration.py"), encoding="utf-8").read(),
       "  each sentence still opens with the two figures the narration builder reads out of it, by its own pattern")
 check(_CAPmz14.format(3) + _ONmz14.format(600) + " (" in _femz14
       and "Management Zone" not in _femz14 and "names no county" not in _femz14
@@ -50730,6 +50743,8 @@ _itth14 = [t for v in _withth14.values() for t in v]
 # above nought and no longer a whole one: eight entries and eleven items. An entry read later may list its own (Post
 # Oak Savannah GCD did the same day), so these eight and their eleven are held as the least there is, and every item
 # of every entry to the same form.
+# Restated 2026-12-19: an item may name the target uses it reaches at any volume (Evergreen UWCD's Rule
+# 7.13, the block of that date at the end)
 check({"Blanco-Pedernales Groundwater Conservation District",
        "Hickory Underground Water Conservation District No. 1", "Lower Trinity Groundwater Conservation District",
        "Middle Pecos Groundwater Conservation District", "Pecan Valley Groundwater Conservation District",
@@ -50739,7 +50754,9 @@ check({"Blanco-Pedernales Groundwater Conservation District",
       and all(isinstance(t, dict) and t.get("unit") in _rdth14.THRESHOLD_UNITS
               and isinstance(t.get("volume"), (int, float)) and not isinstance(t.get("volume"), bool)
               and t["volume"] > 0 and t.get("asks") and t.get("rule") and t.get("reached_when") in (None, "above")
-              and set(t) <= {"volume", "unit", "reached_when", "under", "asks", "counted", "rule"}
+              and set(t) <= {"volume", "unit", "reached_when", "under", "asks", "counted", "rule",
+                             "at_any_volume_for"}
+              and all(_u in _rdth14.TARGETS for _u in t.get("at_any_volume_for") or [])
               for t in _itth14)
       and not any(ch in str(t.get(f) or "") for t in _itth14 for f in ("asks", "counted", "rule") for ch in ";'\""),
       f"{len(_withth14)} entries list {len(_itth14)} application thresholds, the eight of 2026-12-15 among them, each "
@@ -51295,11 +51312,14 @@ check(_wnlp15["penalties"] == ["district cap short of the target: at most 320 ac
       and not any("allow together" in e for e in _wnlp15["estimates"])
       and sorted(n for n, e in _alllp15.items() if isinstance(e, dict) and e.get("per_aquifer_layer"))
       == ["Lost Pines GCD", "McMullen Groundwater Conservation District"]
+      # Restated 2026-12-19: Plum Creek CD's entry holds its figures in the older form too, whose plain wording fits
+      # a table the Board may depart from (its Rule 19.H), where the newer form says a lesser-of ceiling.
       and sorted(n for n, e in _alllp15.items() if isinstance(e, dict) and e.get("by_aquifer_afy_per_acre"))
-      == ["Jeff Davis County UWCD", "Presidio County Underground Water Conservation District"]
+      == ["Jeff Davis County UWCD", "Plum Creek Conservation District",
+          "Presidio County Underground Water Conservation District"]
       and any("caps production by aquifer: Igneous Aquifer 2 af/ac" in f for f in _prlp15["facts"]),
       "  the same six figures without the entry's word that acreage is counted unit by unit hold 700 to the best "
-      "one and call it short: two entries carry that word, and the two that hold figures by aquifer in the older "
+      "one and call it short: two entries carry that word, and the three that hold figures by aquifer in the older "
       "form are read as they were")
 _MMlp15 = "McMullen Groundwater Conservation District"
 
@@ -51318,8 +51338,11 @@ with open(os.path.join(_REPO, "platform", "video", "ctx", "build_narration.py"),
     _nrlp15 = _fhlp15.read()
 check(len(_fmlp15) == 1 and " — 100 acre-ft/yr on this tract's 200 acres, for each aquifer layer under the land ("
       in _fmlp15[0] and _rxlp15.search(_fmlp15[0]).groups() == ("0.5", "100")
-      and _rxlp15.pattern in _nrlp15 and '", for each aquifer layer under the land" in cap' in _nrlp15
-      and "on this tract{each}." in _nrlp15
+      # Restated 2026-12-19: the builder's pattern reads a volume under an acre-foot too (the narration block)
+      and _rxlp15.pattern.replace("([\\d,]+)", "((?:under )?[\\d,.]+)") in _nrlp15
+      and '", for each aquifer layer under the land" in cap' in _nrlp15
+      # Restated 2026-12-19: a figure set by management zone is said between the tract and the layers (the zone block)
+      and "on this tract{zone_said(cap)}{each}." in _nrlp15
       and any("supports 80 acre-ft/yr on this acreage alone" in e for e in _m8lp15["estimates"])
       and _m8lp15["score"] - _m0lp15["score"] == 8.0,
       "McMullen GCD's half acre-foot is said for each aquifer layer under the land, in the water read and by the "
@@ -52022,8 +52045,11 @@ with open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="
 # Restated the same day: an entry that states its own next step keeps it, as the builder says. Two read districts
 # have one since: Calhoun County, whose later rules are a scan, and Refugio, whose revision is pending.
 _owtb15 = [_r["name"] for _r in _rdtb15 if (_rutb15.get(_r["rules_key"]) or {}).get("next_step")]
+# Restated 2026-12-19: a rulebook that carries no date anywhere has its date counted as read, and once every other
+# topic is read its row asks the District when the rules were adopted or last amended, as the builder says.
 check(all(_r["next"] == ((_rutb15.get(_r["rules_key"]) or {}).get("next_step")
-                         or _dttb15.next_for(_r["topics"], _r["none"])) for _r in _rdtb15)
+                         or _dttb15.next_for(_r["topics"], _r["none"], "adopted / amended" in _r["none"]))
+          for _r in _rdtb15)
       and not any(_r["next"] == "read the remaining topics" for _r in _rwtb15)
       and len(_fltb15) >= 9 and all(_cltb15[_n][4].startswith("every topic is read") for _n in _fltb15)
       and sum(1 for _c in _cltb15.values() if _c[4].startswith("every topic is read")) == len(_fltb15),
@@ -52224,10 +52250,12 @@ _STnr15 = [_k for _k in _BLnr15 + _SInr15 if _dtnr15.says_not_read(_ennr15(_k).g
 _THnr15 = [_k for _k in _bknr15 if _dtnr15.says_not_read(_ennr15(_k).get("exempt_gpd"))]
 # Restated 2026-12-15: 4 where 13. The export notes of thirteen of these entries were said again from their blocks
 # the same day, so a base field holds their finding now, and four entries are credited from a block alone.
+# Restated 2026-12-19: 2 where 3. Uvalde County UWCD's threshold, noted as not read in a first pass, is read
+# from its Rule 5.1.
 check(len(_BLnr15) >= 4 and all(_bknr15[_k]["topics"]["export"] for _k in _BLnr15)
       and all("export" in _bknr15[_k]["none"] and not _bknr15[_k]["topics"]["export"] for _k in _SInr15)
       and not any(_bknr15[_k]["topics"]["export"] or "export" in _bknr15[_k]["none"] for _k in _OPnr15)
-      and len(_OPnr15) <= 10 and len(_THnr15) == 3
+      and len(_OPnr15) <= 10 and len(_THnr15) == 2
       and not any(_bknr15[_k]["topics"]["permit threshold"] for _k in _THnr15),
       f"  of the entries with no export finding in a base field, {len(_BLnr15)} hold one in their oilfield block "
       f"and are credited, {len(_SInr15)} have a block that is silent and are counted as read with none, and "
@@ -52241,9 +52269,12 @@ _hxnr15 = sum(1 for _r in _rwnr15 if _r["topics"]["export"])
 _nxnr15 = sum(1 for _r in _rwnr15 if "export" in _r["none"])
 _htnr15 = sum(1 for _r in _rwnr15 if _r["topics"]["permit threshold"])
 _rdnr15 = [_k for _k in _OPnr15 if _bknr15[_k]["status"] in ("VERIFIED", "NO_CAP") and not _ennr15(_k).get("next_step")]
+# Restated 2026-12-19: 91 where 90. The Edwards Aquifer Authority's and Uvalde County UWCD's thresholds are read,
+# and the two entries still noted as not read would carry the count past it if they were credited. Restated again
+# the same day: 92, as Plum Creek CD's entry, read from its archived rules, holds a threshold of its own.
 check(f"| export | {_hxnr15} | {len(_rwnr15) - _hxnr15 - _nxnr15} | {_nxnr15} |" in _pgnr15
       and f"| permit threshold | {_htnr15} | {len(_rwnr15) - _htnr15} | 0 |" in _pgnr15
-      and _hxnr15 >= 85 and _nxnr15 == len(_SInr15) + len(_SYnr15) >= 3 and _htnr15 <= 90
+      and _hxnr15 >= 85 and _nxnr15 == len(_SInr15) + len(_SYnr15) >= 3 and _htnr15 <= 92
       and all("no export rule (read)" in _clnr15[_bknr15[_k]["name"]][2] for _k in _SInr15 + _SYnr15)
       and all("export" in _clnr15[_bknr15[_k]["name"]][2].split(", ") for _k in _BLnr15)
       and all("export" in _bknr15[_k]["next"] for _k in _rdnr15),
@@ -52497,7 +52528,9 @@ for _kxl15, _exl15 in _ruxl15.items():
     _axl15 = (_exl15.get("oilfield") or {}).get(_Qxl15)
     if not isinstance(_axl15, dict):
         _nonexl15.append(_kxl15)
-        _badxl15 += [_kxl15] if _cxl15 else []
+        # Restated 2026-12-19: an entry with no block prints its own export field where the field names a permit,
+        # the fallback above. Plum Creek CD's, read with no block from a copy that has no public address, does.
+        _badxl15 += [_kxl15] if _cxl15 and "permit" not in str(_exl15.get("export") or "").lower() else []
         continue
     _vxl15 = str(_axl15.get("value"))
     _sxl15 = (_rdxl15.EXPORT_SILENT if _vxl15 == "SILENT"
@@ -52512,8 +52545,8 @@ for _kxl15, _exl15 in _ruxl15.items():
     _revxl15 += [_kxl15] if _rdxl15.EXPORT_REVISED in _lnxl15[_kxl15] else []
 check(not _badxl15 and len(_lnxl15) >= 90 and len(_nonexl15) <= 6 and _revxl15 == _supxl15,
       f"  each of the {len(_lnxl15)} entries whose block answers on export prints exactly the statement built from "
-      f"its answer and rule, the {len(_nonexl15)} with no such answer print none, and a line says the rules were "
-      f"since revised just where the block is superseded ({len(_supxl15)})")
+      f"its answer and rule, the {len(_nonexl15)} with no such answer print none unless their export field names a "
+      f"permit, and a line says the rules were since revised just where the block is superseded ({len(_supxl15)})")
 _Lxl15 = sorted(len(_v) for _v in _lnxl15.values()) or [0]
 _WDxl15 = ("not read", "Read on 20", "oilfield", "OCR", "CORRECTED", "this pass", "page images")
 check(_Lxl15[-1] <= 270 and _stxl15.median(_Lxl15) <= 180
@@ -52523,14 +52556,19 @@ check(_Lxl15[-1] <= 270 and _stxl15.median(_Lxl15) <= 180
       "word of the store's about how a rule was read")
 _NWxl15 = [_k for _k in _lnxl15 if _k.startswith(("Panhandle", "Rusk County", "Bee ", "Hudspeth County"))]
 _SIxl15 = [_k for _k in _lnxl15 if _ruxl15[_k]["oilfield"][_Qxl15].get("value") == "SILENT"]
-check(len(_NWxl15) == 4 and all("moving water out of the district needs a permit (" in _lnxl15[_k]
-                                and "permit" not in str(_ruxl15[_k].get("export") or "").lower() for _k in _NWxl15)
+# Restated 2026-12-19: Panhandle GCD's export field, which said the definitions read did not state the rule, states
+# Rule 4.7(a)'s transport permit now, read from the rulebook its block names. The line still prints the permit.
+check(len(_NWxl15) == 4 and all("moving water out of the district needs a permit (" in _lnxl15[_k] for _k in _NWxl15)
+      and all("permit" not in str(_ruxl15[_k].get("export") or "").lower()
+              for _k in _NWxl15 if not _k.startswith("Panhandle"))
+      and str(_ruxl15["Panhandle GCD"].get("export")).startswith("a transport permit is required (Rule 4.7(a))")
       and len(_SIxl15) >= 6 and all(_rdxl15.EXPORT_SILENT in _lnxl15[_k] for _k in _SIxl15)
       and sum(1 for _k in _lnxl15 if "permit" not in str(_ruxl15[_k].get("export") or "").lower()
               and _ruxl15[_k]["oilfield"][_Qxl15].get("value") in ("YES", "CONDITIONAL", "WITHIN_PERMIT")) >= 12,
       "  Panhandle, Rusk County and Bee GCDs and Hudspeth County UWCD No. 1 print that export needs a permit: their "
-      "blocks found the rule, their export field is absent or names no permit, and a parcel's reader was told "
-      f"nothing. The {len(_SIxl15)} entries whose rules are silent say so, since silence is not an exemption")
+      "blocks found the rule, and a parcel's reader was told nothing where the export field is absent or names no "
+      "permit, as three still do; Panhandle GCD's states the permit now. The "
+      f"{len(_SIxl15)} entries whose rules are silent say so, since silence is not an exemption")
 del (_doxl15, _rdxl15, _stxl15, _ymlxl15, _fhxl15, _ruxl15, _Qxl15, _Vxl15, _STxl15, _NTxl15, _lnxl15, _badxl15,
      _nonexl15, _revxl15, _supxl15, _kxl15, _exl15, _wxl15, _cxl15, _axl15, _vxl15, _sxl15, _Lxl15, _WDxl15, _NWxl15,
      _SIxl15)
@@ -53188,11 +53226,12 @@ check(not _thcc15(_wcc15(325.0, 2000.0)) and len(_t326cc15) == 1
       and len(_t1251cc15) == 2 and "is over the 1,250 acre-ft a year" in _t1251cc15[1]
       and "of a permit in Management Zone 1, where the District may require them" in _t1251cc15[1]
       and _t1251cc15[1].endswith("(Rule 3.4.5(a))")
-      and not [_k for _k, _e in _rucc15.items() if isinstance(_e, dict) and _k != _CCcc15
-               and _e.get("figure_by_management_zone")],
+      # Restated 2026-12-19: Headwaters GCD's East Kerr zone holds a figure by management zone too
+      and [_k for _k, _e in _rucc15.items() if isinstance(_e, dict) and _k != _CCcc15
+           and _e.get("figure_by_management_zone")] == ["Headwaters Groundwater Conservation District"],
       "  a need of 326 acre-feet a year is told of the reports Management Zone 2 requires and 325 is not, and 1,251 "
-      "is told as well of those the District may require in Management Zone 1. Colorado County GCD's is the one "
-      "entry that holds a figure by management zone")
+      "is told as well of those the District may require in Management Zone 1. Colorado County GCD's and Headwaters "
+      "GCD's are the entries that hold a figure by management zone")
 _bcc15 = _dofcc15.blocks().get(_CCcc15) or {}
 _mcc15, _xcc15 = _bcc15.get("meter_or_report") or {}, _bcc15.get("export_permit_required") or {}
 _clcc15 = _dofcc15.clause("Colorado County GCD")
@@ -54601,14 +54640,15 @@ check(_acrehd16({"acres": 150.4})
       "the roll holds none, or neither. It said 'roll acreage 0.0 ac; no drawn outline held' of the last two")
 _scanhd16 = {_k: len(_v) for _k, _v in _eshd16.nought_for_missing(_REPO).items()}
 _smhd16 = _eshd16.sweep_memo(60)
-check(_scanhd16 == {"criteria.py": 2, "platform/portal/aerial.py": 3, "platform/portal/offers.py": 1,
-                    "platform/portal/present.py": 1, "platform/video/ctx/deliverables.py": 2, "strategyscore.py": 4}
+# Restated 2026-12-19: twelve of the 13 fields it listed are said as missing now (the block of that date near the
+# end of the file), and the one left is the count of a county's recorded instruments.
+check(_scanhd16 == {"platform/portal/present.py": 1}
       and _smhd16["records"] == 60 and _smhd16["lines"] > 2000 and not _smhd16["hits"]
       and _eshd16.self_test(quiet=True) == 0,
       "  a scan of the source lists every f-string field that prints a nought where a value is missing: none in the "
-      f"memo builder, the letters or the evidence register, and {sum(_scanhd16.values())} elsewhere that were looked "
-      "at and left (an alternate text, two ranked lists, a table, four lines of the lot score, and two counts that "
-      "may be nought). A new one fails here until it is looked at. The sweep reads the memos as rendered: "
+      f"memo builder, the letters or the evidence register, and {sum(_scanhd16.values())} elsewhere, looked at and "
+      "left: the count of a county's recorded instruments (the others it listed on 2026-12-16 are said as missing "
+      "since 2026-12-19). A new one fails here until it is looked at. The sweep reads the memos as rendered: "
       f"{_smhd16['lines']:,} lines of {_smhd16['records']} drawn records here, and the block above at its default size")
 del (_rdhd16, _crhd16, _eshd16, _evhd16, _mhd16, _NOAChd16, _NOXYhd16, _tfhd16, _Thd16, _sitehd16, _WShd16, _mdhd16,
      _md0hd16, _fmhd16, _fm0hd16, _achd16, _acrehd16, _scanhd16, _smhd16)
@@ -55093,6 +55133,2340 @@ check(f"| {_MZmz18} | {_hmz18} | {len(_allmz18) - _hmz18 - _nnmz18} | {_nnmz18} 
 del (_spmz18, _pmz18, _dtmz18, _rqmz18, _jsmz18, _ymlmz18, _fhmz18, _rumz18, _nmmz18, _allmz18, _rwmz18, _MZmz18,
      _CUmz18, _PBmz18, _GLmz18, _NWmz18, _RDmz18, _NOmz18, _LFmz18, _EVmz18, _hdmz18, _msmz18, _wdmz18, _kmz18,
      _wmz18, _xmz18, _pgmz18, _hmz18, _nnmz18, _dnmz18)
+
+# -------------------- the management zones of twenty-two more districts, read from their rulebooks (2026-12-18)
+# Twenty-two districts whose rulebooks are held here still left management zones open, with curtailment or
+# spacing. Each was read for zones through the masked reader. Seventeen draw none. Five do: the Edwards Aquifer
+# Authority's two pools, Central Texas's Trinity zone in northeast Burnet County, the East Kerr zone of Headwaters
+# GCD, the zones Kinney County's Board divides the district into, and Goliad's three. Calhoun County's rulebook
+# held here was superseded on December 9, 2026, by rules posted as a scan, and is not read for them.
+print("\nthe management zones of twenty-two more districts are read from their rulebooks")
+_spmzb18 = list(sys.path)
+for _pmzb18 in ("qa", "bulk"):
+    sys.path.insert(0, os.path.join(_REPO, "platform", _pmzb18))
+import district_table as _dtmzb18                                             # noqa: E402
+import rule_quotes_check as _rqmzb18                                          # noqa: E402
+import json as _jsmzb18                                                       # noqa: E402
+import yaml as _ymlmzb18                                                      # noqa: E402
+sys.path[:] = _spmzb18
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhmzb18:
+    _rumzb18 = _ymlmzb18.safe_load(_fhmzb18)["districts"]
+with open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="utf-8") as _fhmzb18:
+    _nmmzb18 = {_r["rules_key"]: _r["name"] for _r in _jsmzb18.load(_fhmzb18)["districts"] if _r.get("rules_key")}
+_allmzb18 = _dtmzb18.rows()[0]
+_rwmzb18 = {_r["rules_key"]: _r for _r in _allmzb18}
+_MZmzb18 = "management zones"
+_HDmzb18 = {
+    "Edwards Aquifer Authority": "the Uvalde Pool",
+    "Central Texas Groundwater Conservation District": "Northeast Burnet County Trinity Aquifer Management Zone",
+    "Headwaters Groundwater Conservation District": "East Kerr Management Zone",
+    "Kinney County Groundwater Conservation District": "the Board shall divide the District into zones",
+    "Goliad County Groundwater Conservation District":
+        "the maximum allowable well size is based on the location in the county"}
+_NNmzb18 = {
+    "Llano Estacado Underground Water Conservation District":
+        "which use neither the word zone nor the words management area",
+    "Brewster County Groundwater Conservation District": "zone appears once, of the zones of origin",
+    "Coastal Bend Groundwater Conservation District": "Groundwater Management Area 15",
+    "Coastal Plains Groundwater Conservation District": "management area does not appear",
+    "High Plains UWCD No.1": "which do not use the word zone",
+    "Kenedy County Groundwater Conservation District": "Groundwater Management Area 16",
+    "McMullen Groundwater Conservation District": "definition (20) and Rule 23",
+    "Medina County Groundwater Conservation District": "must not commingle in a borehole",
+    "Pecan Valley Groundwater Conservation District": "Production Limitation Management Area",
+    "Sterling County Underground Water Conservation District": "(zones of origin, the undesirable water zones",
+    "Sutton County Underground Water Conservation District": "definition 36 and Chapter 17",
+    "Trinity Glen Rose Groundwater Conservation District": "Depletion Management Zones",
+    "Uvalde County UWCD": "Rule 17.1(b)",
+    "Wintergarden Groundwater Conservation District": "Rule 7.1's reservation of special spacing orders",
+    "Jeff Davis County UWCD": "Due to the lack of scientific study",
+    "Menard County Underground Water District": "Rule 11.01's reservation",
+    "Mesquite GCD": "the non-oil or gas producing zone"}
+_ALmzb18 = {**_HDmzb18, **_NNmzb18}
+check(len(_HDmzb18) == 5 and len(_NNmzb18) == 17 and len(_ALmzb18) == 22
+      and all(_w in str(_rumzb18[_k].get("management_zones") or "") for _k, _w in _ALmzb18.items())
+      and all(_rumzb18[_k]["source_url"] == _rumzb18[_k]["oilfield"]["source_url"] for _k in _ALmzb18),
+      "twenty-two more entries say what their rules draw by way of management zones, each from the document its "
+      "oilfield block names, in the words of its rule")
+_NOmzb18 = [_k for _k in _ALmzb18 if str(_rumzb18[_k]["management_zones"]).startswith(_dtmzb18.NO_ZONES)]
+check(sorted(_NOmzb18) == sorted(_NNmzb18)
+      and all(_MZmzb18 in _rwmzb18[_k]["none"] and not _rwmzb18[_k]["topics"][_MZmzb18] for _k in _NNmzb18)
+      and all(_rwmzb18[_k]["topics"][_MZmzb18] and _MZmzb18 not in _rwmzb18[_k]["none"] for _k in _HDmzb18)
+      and "management_zones" not in _rumzb18["Calhoun County Groundwater Conservation District"],
+      "  seventeen draw none and are counted as read with none, and the five that draw zones hold the topic, so "
+      "none of the twenty-two rows leaves management zones open; Calhoun County's superseded rulebook is not read")
+_Z0mzb18 = ("Llano Estacado Underground Water Conservation District", "High Plains UWCD No.1")
+_Z1mzb18 = ("Brewster County Groundwater Conservation District", "McMullen Groundwater Conservation District",
+            "Mesquite GCD")
+_A0mzb18 = (_Z0mzb18[0], _Z1mzb18[0], _Z1mzb18[2], "Coastal Plains Groundwater Conservation District",
+            "Medina County Groundwater Conservation District")
+_INmzb18 = {"Edwards Aquifer Authority": ("San Antonio Pool", "Uvalde Pool"),
+            "Central Texas Groundwater Conservation District":
+                ("Northeast Burnet County Trinity Aquifer Management Zone",),
+            "Headwaters Groundwater Conservation District": ("East Kerr Management Zone",),
+            "Pecan Valley Groundwater Conservation District": ("Production Limitation Management Area",),
+            "Trinity Glen Rose Groundwater Conservation District": ("Depletion Management Zones",)}
+_hdmzb18, _msmzb18, _wdmzb18, _nzmzb18 = [], [], [], 0      # a rulebook not held here binds no count
+for _kmzb18 in _ALmzb18:
+    _wmzb18, _xmzb18 = _rqmzb18.why_not(_nmmzb18.get(_kmzb18) or _kmzb18, _rqmzb18.block_of(_rumzb18[_kmzb18]),
+                                        _REPO)
+    if not _xmzb18:
+        continue
+    _hdmzb18.append(_kmzb18)
+    _msmzb18 += [(_kmzb18, _m) for _m in _rqmzb18.hold(_rumzb18[_kmzb18], _xmzb18)["misses"]]
+    _nzmzb18 = len(_re.findall(r"\bzones?\b", _xmzb18, _re.I))
+    if ((_kmzb18 in _Z0mzb18 and _nzmzb18) or (_kmzb18 in _Z1mzb18 and _nzmzb18 != 1)
+            or (_kmzb18 in _A0mzb18 and _re.search(r"management\s+area", _xmzb18, _re.I))
+            or any(_p not in _rqmzb18.flat(_xmzb18) for _p in _INmzb18.get(_kmzb18, ()))):
+        _wdmzb18.append(_kmzb18)
+check(not _msmzb18 and not _wdmzb18,
+      f"  in the {len(_hdmzb18)} of those rulebooks held on this machine every quoted passage is the text's own; "
+      "two never use the word zone and three use it once, five never say management area, and the zones and areas "
+      "the fields name are named in the text")
+with open(os.path.join(_REPO, "platform", "docs", "groundwater-districts.md"), encoding="utf-8") as _fhmzb18:
+    _pgmzb18 = _fhmzb18.read()
+_hmzb18 = sum(1 for _r in _allmzb18 if _r["topics"][_MZmzb18])
+_nnmzb18 = sum(1 for _r in _allmzb18 if _MZmzb18 in _r["none"])
+check(f"| {_MZmzb18} | {_hmzb18} | {len(_allmzb18) - _hmzb18 - _nnmzb18} | {_nnmzb18} |" in _pgmzb18
+      and _hmzb18 >= 18 and _nnmzb18 >= 46,
+      f"  the page counts them: {_hmzb18} authorities hold management zones and {_nnmzb18} were read and draw "
+      "none, from 13 and 29")
+del (_spmzb18, _pmzb18, _dtmzb18, _rqmzb18, _jsmzb18, _ymlmzb18, _fhmzb18, _rumzb18, _nmmzb18, _allmzb18, _rwmzb18,
+     _MZmzb18, _HDmzb18, _NNmzb18, _ALmzb18, _NOmzb18, _Z0mzb18, _Z1mzb18, _A0mzb18, _INmzb18, _hdmzb18, _msmzb18,
+     _wdmzb18, _kmzb18, _wmzb18, _xmzb18, _nzmzb18, _pgmzb18, _hmzb18, _nnmzb18)
+
+# -------------------- curtailment in twenty-one districts, read from their rulebooks (2026-12-18)
+# Twenty-one districts whose rulebooks are held here still left curtailment open after their zones were read (Goliad
+# County holds the topic, and Calhoun County's superseded rulebook is not read). Each was read for it through the
+# masked reader. The Edwards Aquifer Authority's critical period plan is the one schedule of cuts among them; four
+# more cut by proportional adjustment or pro rata, Coastal Bend's Board may declare a depletion area that denies
+# new permits and cuts use, and most of the rest set no stage or cut of their own. Every quote is held to the text.
+print("\ncurtailment in twenty-one districts is read from their rulebooks")
+_spcu18 = list(sys.path)
+for _pcu18 in ("qa", "bulk"):
+    sys.path.insert(0, os.path.join(_REPO, "platform", _pcu18))
+import district_table as _dtcu18                                              # noqa: E402
+import rule_quotes_check as _rqcu18                                           # noqa: E402
+import json as _jscu18                                                        # noqa: E402
+import yaml as _ymlcu18                                                       # noqa: E402
+sys.path[:] = _spcu18
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhcu18:
+    _rucu18 = _ymlcu18.safe_load(_fhcu18)["districts"]
+with open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="utf-8") as _fhcu18:
+    _nmcu18 = {_r["rules_key"]: _r["name"] for _r in _jscu18.load(_fhcu18)["districts"] if _r.get("rules_key")}
+_allcu18 = _dtcu18.rows()[0]
+_rwcu18 = {_r["rules_key"]: _r for _r in _allcu18}
+_CTcu18 = "curtailment / moratorium"
+_MOcu18 = "moratorium"
+_NOcu18 = "no moratorium, drought stage or curtailment schedule appears in the rules"
+_RDcu18 = {
+    "Edwards Aquifer Authority": ("curtailment", "to holders of initial regular permits, or their contract users"),
+    "Llano Estacado Underground Water Conservation District":
+        (_MOcu18, "the management plan, which the Board reviews at least every fifth year"),
+    "High Plains UWCD No.1": (_MOcu18, "amend, suspend, or repeal, in part or in whole, these rules"),
+    "McMullen Groundwater Conservation District": (_MOcu18, "with exceptions the Board may grant under Rule 12"),
+    "Mesquite GCD": (_MOcu18, "to impose allowable Annual production limits on each Groundwater Production Unit"),
+    "Brewster County Groundwater Conservation District":
+        (_MOcu18, "shall proportionally reduce the authorized production amount of each and every production permit"),
+    "Central Texas Groundwater Conservation District":
+        (_MOcu18, "the Board may order that all permitted withdrawals authorized"),
+    "Coastal Bend Groundwater Conservation District": (_MOcu18, "temporary denial of new well permits"),
+    "Coastal Plains Groundwater Conservation District":
+        (_MOcu18, "are encouraged to implement the corresponding drought measures"),
+    "Headwaters Groundwater Conservation District":
+        (_MOcu18, "as the rule by which the District shall manage the use of Groundwater"),
+    "Kenedy County Groundwater Conservation District":
+        (_MOcu18, "reduce Production Limits in the area affected by the drought on a pro rata basis"),
+    "Kinney County Groundwater Conservation District":
+        (_MOcu18, "the lower priority permits will be curtailed completely"),
+    "Medina County Groundwater Conservation District":
+        (_MOcu18, "the duty to reduce water or production or consumption during times of drought"),
+    "Pecan Valley Groundwater Conservation District":
+        (_MOcu18, "Water flow gradients must be demonstrated to be maintained during drought conditions"),
+    "Sterling County Underground Water Conservation District":
+        (_MOcu18, "The District shall monitor drought and its specific stages"),
+    "Sutton County Underground Water Conservation District":
+        (_MOcu18, "may suspend permit conditions without notice to a well owner or permit holder"),
+    "Trinity Glen Rose Groundwater Conservation District":
+        (_MOcu18, "is currently limited by Section 8870.103 of the District Act"),
+    "Uvalde County UWCD": (_MOcu18, "due to drought conditions, critical periods or any other reason"),
+    "Wintergarden Groundwater Conservation District":
+        (_MOcu18, "a drought contingency plan prescribed by the District"),
+    "Jeff Davis County UWCD": (_MOcu18, "notify all public water suppliers within the District"),
+    "Menard County Underground Water District": (_MOcu18, "drop to 85% of their original static water levels")}
+check(len(_RDcu18) == 21
+      and all(_p in str(_rucu18[_k].get(_f) or "") for _k, (_f, _p) in _RDcu18.items())
+      and all(_rucu18[_k]["source_url"] == _rucu18[_k]["oilfield"]["source_url"] for _k in _RDcu18),
+      "twenty-one entries say what their rules do by way of curtailment, each from the document its oilfield block "
+      "names, in the words of its rule")
+_N0cu18 = [_k for _k in _RDcu18 if str(_rucu18[_k].get(_MOcu18) or "").startswith(_NOcu18)]
+check(all(_rwcu18[_k]["topics"][_CTcu18] for _k in _RDcu18) and len(_N0cu18) == 9
+      and not any(_f in _rucu18["Calhoun County Groundwater Conservation District"] for _f in ("curtailment", _MOcu18)),
+      "  the twenty-one hold the topic, nine of them saying no moratorium, drought stage or curtailment schedule "
+      "appears in their rules, and Calhoun County's superseded rulebook is not read for it")
+_W0cu18 = ("Llano Estacado Underground Water Conservation District", "High Plains UWCD No.1",
+           "McMullen Groundwater Conservation District", "Mesquite GCD")
+_hdcu18, _mscu18, _wdcu18 = [], [], []
+for _kcu18 in _RDcu18:
+    _wcu18, _xcu18 = _rqcu18.why_not(_nmcu18.get(_kcu18) or _kcu18, _rqcu18.block_of(_rucu18[_kcu18]), _REPO)
+    if not _xcu18:
+        continue
+    _hdcu18.append(_kcu18)
+    _mscu18 += [(_kcu18, _m) for _m in _rqcu18.hold(_rucu18[_kcu18], _xcu18)["misses"]]
+    if (_re.search(r"moratori", _xcu18, _re.I)
+            or (_kcu18 in _W0cu18 and _re.search(r"drought|curtail", _xcu18, _re.I))
+            or (_kcu18 == "Pecan Valley Groundwater Conservation District"
+                and len(_re.findall(r"drought", _xcu18, _re.I)) != 2)):
+        _wdcu18.append(_kcu18)
+check(not _mscu18 and not _wdcu18,
+      f"  in the {len(_hdcu18)} of those rulebooks held on this machine every quoted passage is the text's own; none "
+      "uses the word moratorium, four use neither drought nor curtail, and Pecan Valley's says drought twice")
+with open(os.path.join(_REPO, "platform", "docs", "groundwater-districts.md"), encoding="utf-8") as _fhcu18:
+    _pgcu18 = _fhcu18.read()
+_hcu18 = sum(1 for _r in _allcu18 if _r["topics"][_CTcu18])
+_nncu18 = sum(1 for _r in _allcu18 if _CTcu18 in _r["none"])
+_dncu18 = sum(1 for _r in _allcu18 if _r["next"].startswith("every topic is read"))
+check(f"| {_CTcu18} | {_hcu18} | {len(_allcu18) - _hcu18 - _nncu18} | {_nncu18} |" in _pgcu18
+      and _hcu18 >= 75 and _dncu18 >= 39,
+      f"  the page counts them: {_hcu18} authorities hold curtailment, from 54, and {_dncu18} rows have no topic "
+      "left to read, from 37")
+del (_spcu18, _pcu18, _dtcu18, _rqcu18, _jscu18, _ymlcu18, _fhcu18, _rucu18, _nmcu18, _allcu18, _rwcu18, _CTcu18,
+     _MOcu18, _NOcu18, _RDcu18, _N0cu18, _W0cu18, _hdcu18, _mscu18, _wdcu18, _kcu18, _wcu18, _xcu18, _pgcu18, _hcu18,
+     _nncu18, _dncu18)
+
+# -------------------- spacing in eighteen districts, read from their rulebooks (2026-12-18)
+# Eighteen districts whose rulebooks are held here still left spacing open after their zones and curtailment were
+# read. Each was read for it through the masked reader: the distances a well keeps from property lines and from other
+# wells, by its rate, its casing or its yearly permit, and the tract it needs. The Edwards Aquifer Authority sets no
+# spacing at all, only water-quality setbacks. Every quote is held to the text, and nothing here is bound only for a
+# rulebook held on this machine, so the block runs as well on CI's runner, which holds none.
+print("\nspacing in eighteen districts is read from their rulebooks")
+_spsp18 = list(sys.path)
+for _psp18 in ("qa", "bulk"):
+    sys.path.insert(0, os.path.join(_REPO, "platform", _psp18))
+import district_table as _dtsp18                                              # noqa: E402
+import rule_quotes_check as _rqsp18                                           # noqa: E402
+import json as _jssp18                                                        # noqa: E402
+import yaml as _ymlsp18                                                       # noqa: E402
+sys.path[:] = _spsp18
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhsp18:
+    _rusp18 = _ymlsp18.safe_load(_fhsp18)["districts"]
+with open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="utf-8") as _fhsp18:
+    _nmsp18 = {_r["rules_key"]: _r["name"] for _r in _jssp18.load(_fhsp18)["districts"] if _r.get("rules_key")}
+_allsp18 = _dtsp18.rows()[0]
+_rwsp18 = {_r["rules_key"]: _r for _r in _allsp18}
+_SPsp18 = "spacing / tract size"
+_EAsp18 = "Edwards Aquifer Authority"
+_LEsp18 = "Llano Estacado Underground Water Conservation District"
+_RDsp18 = {
+    _EAsp18: "and 50 feet from any property line provided the well is located",
+    _LEsp18: "no closer than 300 feet to any property line",
+    "Brewster County Groundwater Conservation District":
+        "the smaller of 750 feet or the distance equal to the radius of influence",
+    "Central Texas Groundwater Conservation District": "a tract of 10 acres if platted after January 23, 2026",
+    "Coastal Bend Groundwater Conservation District": "creates a permanent, maximum permit amount",
+    "Coastal Plains Groundwater Conservation District":
+        "a minimum of 2,500 feet from any other permitted or registered well",
+    "Headwaters Groundwater Conservation District": "determines the maximum gallons per minute allowed",
+    "High Plains UWCD No.1": "the point(s) at which the Well is screened",
+    "Kenedy County Groundwater Conservation District": "5 feet per every gallon per minute",
+    "Kinney County Groundwater Conservation District":
+        "must not be within three hundred (300) yards of a neighboring property line",
+    "McMullen Groundwater Conservation District":
+        "Wells may not be drilled within one hundred (100) feet of any property line",
+    "Medina County Groundwater Conservation District":
+        "A new well may not be drilled within 50 feet from the property line of any adjoining landowner",
+    "Pecan Valley Groundwater Conservation District":
+        "2 foot for every gallon per minute (gpm) of the permitted groundwater production",
+    "Sterling County Underground Water Conservation District":
+        "No more than a cumulative total of four (4) non-exempt wells for any aquifer",
+    "Sutton County Underground Water Conservation District":
+        "In no event shall a spacing distance of more than 1,500 feet be required",
+    "Trinity Glen Rose Groundwater Conservation District":
+        "Only wells registered or permitted with the District have the protection of the spacing",
+    "Wintergarden Groundwater Conservation District":
+        "No well shall be drilled such that the well is located closer than one hundred feet to the property line",
+    "Goliad County Groundwater Conservation District":
+        "may not be drilled within 135 feet from the property line or water rights line of any adjoining landowner"}
+check(len(_RDsp18) == 18
+      and all(_p in str(_rusp18[_k].get("spacing") or "") for _k, _p in _RDsp18.items())
+      and all(_rusp18[_k]["source_url"] == _rusp18[_k]["oilfield"]["source_url"] for _k in _RDsp18),
+      "eighteen entries say what their rules set by way of spacing, each from the document its oilfield block names, "
+      "in the words of its rule")
+_OPsp18 = {_k: [_t for _t, _v in _rwsp18[_k]["topics"].items() if not _v and _t not in _rwsp18[_k]["none"]]
+           for _k in _RDsp18}
+check(all(_rwsp18[_k]["topics"][_SPsp18] for _k in _RDsp18)
+      # Restated 2026-12-19: Llano Estacado UWCD's rulebook, which carries no date, counts its date read and absent
+      and {_k: _v for _k, _v in _OPsp18.items() if _v} == {}
+      and sum(1 for _k in _RDsp18 if _rwsp18[_k]["next"].startswith("every topic is read")) == 18
+      and "spacing" not in _rusp18["Calhoun County Groundwater Conservation District"],
+      "  the eighteen hold the topic, and all eighteen rows now say every topic is read, the Edwards Aquifer "
+      "Authority's since its threshold was read and Llano Estacado UWCD's since its missing date counts as read, on "
+      "2026-12-19; Calhoun County's superseded rulebook is not read")
+_hdsp18, _mssp18, _wdsp18 = [], [], []
+for _ksp18 in _RDsp18:
+    _wsp18, _xsp18 = _rqsp18.why_not(_nmsp18.get(_ksp18) or _ksp18, _rqsp18.block_of(_rusp18[_ksp18]), _REPO)
+    if not _xsp18:
+        continue
+    _hdsp18.append(_ksp18)
+    _mssp18 += [(_ksp18, _m) for _m in _rqsp18.hold(_rusp18[_ksp18], _xsp18)["misses"]]
+    if _ksp18 == _EAsp18 and _re.search(r"spacing", _xsp18, _re.I):
+        _wdsp18.append(_ksp18)
+check(not _mssp18 and not _wdsp18,
+      f"  in the {len(_hdsp18)} of those rulebooks held on this machine every quoted passage is the text's own, and "
+      "the Edwards Aquifer Authority's does not use the word spacing")
+with open(os.path.join(_REPO, "platform", "docs", "groundwater-districts.md"), encoding="utf-8") as _fhsp18:
+    _pgsp18 = _fhsp18.read()
+_hsp18 = sum(1 for _r in _allsp18 if _r["topics"][_SPsp18])
+_nnsp18 = sum(1 for _r in _allsp18 if _SPsp18 in _r["none"])
+_dnsp18 = sum(1 for _r in _allsp18 if _r["next"].startswith("every topic is read"))
+check(f"| {_SPsp18} | {_hsp18} | {len(_allsp18) - _hsp18 - _nnsp18} | {_nnsp18} |" in _pgsp18
+      and _hsp18 >= 84 and _dnsp18 >= 55,
+      f"  the page counts them: {_hsp18} authorities hold spacing, from 66, and {_dnsp18} rows have no topic left to "
+      "read, from 39")
+del (_spsp18, _psp18, _dtsp18, _rqsp18, _jssp18, _ymlsp18, _fhsp18, _rusp18, _nmsp18, _allsp18, _rwsp18, _SPsp18,
+     _EAsp18, _LEsp18, _RDsp18, _OPsp18, _hdsp18, _mssp18, _wdsp18, _ksp18, _wsp18, _xsp18, _pgsp18, _hsp18, _nnsp18,
+     _dnsp18)
+
+# -------------------- the permit thresholds of the Edwards Aquifer Authority and Uvalde County UWCD (2026-12-19)
+# Two thresholds were left open among the districts read on 2026-12-18: the Authority's, held open while its
+# exemptions were not read, and Uvalde County UWCD's, noted as not read in a first pass. Both are read from the
+# rulebooks their oilfield blocks name, and both are 25,000 gallons a day of domestic or livestock use. Llano
+# Estacado UWCD's adopted date stays open: its held text states none. Nothing here is bound only for a rulebook
+# held on this machine.
+print("\nthe permit thresholds of the Edwards Aquifer Authority and Uvalde County UWCD are read")
+_spth19 = list(sys.path)
+for _pth19 in ("qa", "bulk"):
+    sys.path.insert(0, os.path.join(_REPO, "platform", _pth19))
+import district_table as _dtth19                                              # noqa: E402
+import rule_quotes_check as _rqth19                                           # noqa: E402
+import json as _jsth19                                                        # noqa: E402
+import yaml as _ymlth19                                                       # noqa: E402
+sys.path[:] = _spth19
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhth19:
+    _ruth19 = _ymlth19.safe_load(_fhth19)["districts"]
+with open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="utf-8") as _fhth19:
+    _nmth19 = {_r["rules_key"]: _r["name"] for _r in _jsth19.load(_fhth19)["districts"] if _r.get("rules_key")}
+_allth19 = _dtth19.rows()[0]
+_rwth19 = {_r["rules_key"]: _r for _r in _allth19}
+_PTth19 = "permit threshold"
+_EAth19, _UVth19 = "Edwards Aquifer Authority", "Uvalde County UWCD"
+_LEth19 = "Llano Estacado Underground Water Conservation District"
+_eath19, _uvth19 = _ruth19[_EAth19], _ruth19[_UVth19]
+check(_eath19.get("exempt_gpd") == 25000 == _uvth19.get("exempt_gpd")
+      and "not Water Code Chapter 36" in str(_eath19.get("exempt_note"))
+      and "(1) capable of producing no more than 25,000 gallons of water a day" in str(_eath19.get("exempt_note"))
+      and "does not produce more than 1.4 acre-feet of water in a calendar year" in str(_eath19.get("exempt_note"))
+      and "incapable of producing more than twenty-five thousand (25,000) gallons" in str(_uvth19.get("exempt_note"))
+      and all(_ruth19[_k]["source_url"] == _ruth19[_k]["oilfield"]["source_url"] for _k in (_EAth19, _UVth19)),
+      "the Edwards Aquifer Authority's and Uvalde County UWCD's permit thresholds are read from the documents their "
+      "oilfield blocks name: 25,000 gallons a day of domestic or livestock use, the Authority's by its own § 711.20")
+_OPth19 = {_k: [_t for _t, _v in _rwth19[_k]["topics"].items() if not _v and _t not in _rwth19[_k]["none"]]
+           for _k in (_EAth19, _UVth19, _LEth19)}
+check(all(_rwth19[_k]["topics"][_PTth19] for _k in (_EAth19, _UVth19))
+      # Restated 2026-12-19: Llano Estacado UWCD's rulebook, which carries no date, counts its date read and absent
+      and _OPth19 == {_EAth19: [], _UVth19: [], _LEth19: []}
+      and _rwth19[_EAth19]["next"].startswith("every topic is read") and _ruth19[_LEth19].get("as_of") is None,
+      "  both rows hold the topic and leave none open, the Authority's now saying every topic is read; Llano "
+      "Estacado UWCD's date, which its held text states nowhere, counts as read and absent")
+_msth19 = []
+for _kth19 in (_EAth19, _UVth19):
+    _wth19, _xth19 = _rqth19.why_not(_nmth19.get(_kth19) or _kth19, _rqth19.block_of(_ruth19[_kth19]), _REPO)
+    if _xth19:
+        _msth19 += [(_kth19, _m) for _m in _rqth19.hold(_ruth19[_kth19], _xth19)["misses"]]
+check(not _msth19, "  every passage the two notes quote is the text's own, where the rulebooks are held")
+with open(os.path.join(_REPO, "platform", "docs", "groundwater-districts.md"), encoding="utf-8") as _fhth19:
+    _pgth19 = _fhth19.read()
+_hth19 = sum(1 for _r in _allth19 if _r["topics"][_PTth19])
+_nnth19 = sum(1 for _r in _allth19 if _PTth19 in _r["none"])
+check(f"| {_PTth19} | {_hth19} | {len(_allth19) - _hth19 - _nnth19} | {_nnth19} |" in _pgth19 and _hth19 >= 91,
+      f"  the page counts them: {_hth19} authorities hold a permit threshold, from 89")
+del (_spth19, _pth19, _dtth19, _rqth19, _jsth19, _ymlth19, _fhth19, _ruth19, _nmth19, _allth19, _rwth19, _PTth19,
+     _EAth19, _UVth19, _LEth19, _eath19, _uvth19, _OPth19, _msth19, _kth19, _wth19, _xth19, _pgth19, _hth19, _nnth19)
+
+# -------------------- the open topics of five districts whose rulebooks were not held here (2026-12-19)
+# Twenty-one oilfield blocks named a rulebook this machine did not hold. Three of them, North Plains', Panhandle's
+# and Pineywoods GCDs', are archived in the repository under sources/districts/, the same bytes by sha256. Held from
+# those copies, they are read for the topics their rows left open, and North Plains' and Panhandle's entries name
+# the rulebook now, so their base fields are held to it too. Rolling Plains GCD's came from its site by the rules
+# reader's route, the bytes of its block. Neches and Trinity Valleys GCD's management zones are read from the text
+# layer of its rules that the repository archives. Nothing here is bound only for a rulebook held on this machine.
+print("\nthe open topics of five districts whose rulebooks were not held here are read")
+_spnh19 = list(sys.path)
+for _pnh19 in ("qa", "bulk"):
+    sys.path.insert(0, os.path.join(_REPO, "platform", _pnh19))
+import district_table as _dtnh19                                              # noqa: E402
+import rule_quotes_check as _rqnh19                                           # noqa: E402
+import json as _jsnh19                                                        # noqa: E402
+import yaml as _ymlnh19                                                       # noqa: E402
+import hashlib as _hlnh19                                                     # noqa: E402
+sys.path[:] = _spnh19
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhnh19:
+    _runh19 = _ymlnh19.safe_load(_fhnh19)["districts"]
+with open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="utf-8") as _fhnh19:
+    _nmnh19 = {_r["rules_key"]: _r["name"] for _r in _jsnh19.load(_fhnh19)["districts"] if _r.get("rules_key")}
+_allnh19 = _dtnh19.rows()[0]
+_rwnh19 = {_r["rules_key"]: _r for _r in _allnh19}
+_NPnh19, _PHnh19, _PWnh19 = "North Plains GCD", "Panhandle GCD", "Pineywoods GCD"
+_NTnh19 = "Neches and Trinity Valleys Groundwater Conservation District"
+_RPnh19 = "Rolling Plains GCD"
+_ARnh19 = {_NPnh19: "north-plains-gcd-rules-effective-2025-09-01.pdf",
+           _PHnh19: "panhandle-gcd-rules-approved-2026-07-09.pdf",
+           _PWnh19: "pineywoods-gcd-rules-effective-2026-03-23.pdf"}
+_shnh19 = {}
+for _knh19, _fnnh19 in _ARnh19.items():
+    with open(os.path.join(_REPO, "sources", "districts", _fnnh19), "rb") as _fhnh19:
+        _shnh19[_knh19] = _hlnh19.sha256(_fhnh19.read()).hexdigest()
+check(all(_shnh19[_k] == _runh19[_k]["oilfield"]["source_sha256"] for _k in _ARnh19),
+      "the three rulebooks the repository archives under sources/districts/ are the documents North Plains', "
+      "Panhandle's and Pineywoods GCDs' oilfield blocks name, by sha256")
+_npnh19, _phnh19, _pwnh19, _ntnh19, _rpnh19 = (_runh19[_k] for _k in (_NPnh19, _PHnh19, _PWnh19, _NTnh19, _RPnh19))
+_NZnh19 = _dtnh19.NO_ZONES
+check("(class S), 50 and 17" in _npnh19["spacing"] and "greater than 801 (D), 500 and 100" in _npnh19["spacing"]
+      and "Management Zone 1, Dallam, Hartley, Sherman and Moore Counties" in _npnh19["management_zones"]
+      and _npnh19["moratorium"].startswith("no moratorium or drought stage appears") and "(Rule 8.4)"
+      in _npnh19["moratorium"] and all(_runh19[_k]["source_url"] == _runh19[_k]["oilfield"]["source_url"]
+                                       for _k in (_NPnh19, _PHnh19)),
+      "  North Plains GCD: Rule 3.1's spacing by pumping class, two management zones by county under Rule 8.1, and "
+      "no moratorium but a cut to the production limit by zone (Rule 8.4); it and Panhandle GCD name the rulebook")
+check("1-inch 50 and 25" in _phnh19["spacing"] and "14-inch or larger 1,250 and 750" in _phnh19["spacing"]
+      and _phnh19["moratorium"].startswith("no moratorium, drought stage or curtailment schedule appears")
+      and _phnh19["management_zones"].startswith(_NZnh19)
+      and _phnh19["export"].startswith("a transport permit is required (Rule 4.7(a))"),
+      "  Panhandle GCD: Rule 8.1's spacing by pump size, no moratorium or curtailment schedule, no management zone, "
+      "and its export note said again from Rule 4.7(a), where it had said the definitions read did not state it")
+check("Rule 17.1(d)" in _pwnh19["moratorium"] and "Rule 5.15" in _pwnh19["moratorium"]
+      and _pwnh19["management_zones"].startswith(_NZnh19)
+      and "Depletion Management Zones" in _pwnh19["management_zones"]
+      and "'District rules are available" not in _pwnh19["why_this_was_unread_until_now"]
+      and "'Proposed Policy" not in _pwnh19["earlier_versions_are_published_beside_it_and_are_not_read_as_current"],
+      "  Pineywoods GCD: the curtailment of Rule 17.1(d)'s DFC Threshold Level 3 and Rule 5.15's large projects, "
+      "zones held back for a time of decline, and two passages of other documents out of quote marks")
+with open(os.path.join(_REPO, "sources", "districts", "ntvgcd-rules-2026-10-15.txt"), encoding="utf-8") as _fhnh19:
+    _ttnh19 = " ".join(_fhnh19.read().split())
+_qqnh19 = _rqnh19.quoted(_ntnh19["management_zones"])
+check(_ntnh19["management_zones"].startswith(_NZnh19) and len(_qqnh19) == 1 and all(_q in _ttnh19 for _q in _qqnh19),
+      "  Neches and Trinity Valleys GCD: no management zone is drawn, and the power its § 5.101(d) holds is quoted "
+      "as the text layer the repository archives has it")
+check(_rpnh19["management_zones"].startswith(_NZnh19) and "'In no case" not in _rpnh19["export_fee_ceiling"]
+      and "'The district's boundaries" not in _rpnh19["counties"],
+      "  Rolling Plains GCD: no management zone is drawn, and a passage of its 2020 copy and one of its enabling "
+      "statute are out of quote marks, as its 2024 rulebook does not have them")
+check(all(_rwnh19[_k]["next"].startswith("every topic is read")
+          for _k in (_NPnh19, _PHnh19, _PWnh19, _NTnh19, _RPnh19))
+      and _rwnh19[_NPnh19]["topics"]["management zones"]
+      and all("management zones" in _rwnh19[_k]["none"] for _k in (_PHnh19, _PWnh19, _NTnh19, _RPnh19)),
+      "  all five rows leave no topic open; North Plains GCD's holds management zones, the other four read none")
+_msnh19 = []
+for _knh19 in (_NPnh19, _PHnh19, _PWnh19, _RPnh19):
+    _wnh19, _xnh19 = _rqnh19.why_not(_nmnh19.get(_knh19) or _knh19, _rqnh19.block_of(_runh19[_knh19]), _REPO)
+    if _xnh19:
+        _msnh19 += [(_knh19, _m) for _m in _rqnh19.hold(_runh19[_knh19], _xnh19)["misses"]]
+check(not _msnh19, "  every passage the four entries quote is the text's own, where the rulebooks are held")
+with open(os.path.join(_REPO, "platform", "docs", "groundwater-districts.md"), encoding="utf-8") as _fhnh19:
+    _pgnh19 = _fhnh19.read()
+_lnnh19 = []
+for _tnh19 in ("spacing / tract size", "curtailment / moratorium", "management zones"):
+    _hnh19 = sum(1 for _r in _allnh19 if _r["topics"][_tnh19])
+    _nnnh19 = sum(1 for _r in _allnh19 if _tnh19 in _r["none"])
+    _lnnh19.append((f"| {_tnh19} | {_hnh19} | {len(_allnh19) - _hnh19 - _nnnh19} | {_nnnh19} |", _hnh19, _nnnh19))
+check(all(_l in _pgnh19 for _l, _h, _n in _lnnh19) and _lnnh19[0][1] >= 86 and _lnnh19[1][1] >= 78
+      and _lnnh19[2][1] >= 19 and _lnnh19[2][2] >= 50,
+      f"  the page counts them: spacing held by {_lnnh19[0][1]} authorities, curtailment by {_lnnh19[1][1]}, "
+      f"management zones by {_lnnh19[2][1]} and read with none by {_lnnh19[2][2]}")
+del (_spnh19, _pnh19, _dtnh19, _rqnh19, _jsnh19, _ymlnh19, _hlnh19, _fhnh19, _runh19, _nmnh19, _allnh19, _rwnh19,
+     _NPnh19, _PHnh19, _PWnh19, _NTnh19, _RPnh19, _ARnh19, _shnh19, _knh19, _fnnh19, _npnh19, _phnh19, _pwnh19,
+     _ntnh19, _rpnh19, _NZnh19, _ttnh19, _qqnh19, _msnh19, _wnh19, _xnh19, _pgnh19, _lnnh19, _tnh19, _hnh19, _nnnh19)
+
+# -------------------- Plum Creek CD's rules, read from the copy the repository archives (2026-12-19)
+# Plum Creek CD's row said NOT_RESEARCHED: its site answers this reader HTTP 406. But the repository has archived its
+# rules since 2026-09-02, read then for Caldwell County's record only, and TWDB's copy of its amended management plan
+# of December 8, 2023 names the revision effective December 16, 2018 as the latest. So the entry is read from that copy.
+# It has no oilfield block: a block names its document's address, which the quarterly change check asks, and this
+# copy has none the reader may ask. Its quotes are held to the archived PDF's text wherever pdftotext is on the
+# machine.
+print("\nPlum Creek CD's rules are read from the copy the repository archives")
+_sppc19 = list(sys.path)
+for _ppc19 in ("qa", "bulk"):
+    sys.path.insert(0, os.path.join(_REPO, "platform", _ppc19))
+import district_table as _dtpc19                                              # noqa: E402
+import rule_quotes_check as _rqpc19                                           # noqa: E402
+import readiness as _rdpc19                                                   # noqa: E402
+import json as _jspc19                                                        # noqa: E402
+import yaml as _ymlpc19                                                       # noqa: E402
+import hashlib as _hlpc19                                                     # noqa: E402
+import shutil as _shpc19                                                      # noqa: E402
+import subprocess as _sbpc19                                                  # noqa: E402
+sys.path[:] = _sppc19
+_KYpc19 = "Plum Creek Conservation District"
+_PFpc19 = os.path.join(_REPO, "sources", "districts", "plum-creek-cd-rules-amended-2018-11-20.pdf")
+_SHpc19 = "a5397093ef2c87ed564391332a7c0245c9da0ea6153c6ef9300174e227301028"
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhpc19:
+    _rupc19 = _ymlpc19.safe_load(_fhpc19)["districts"]
+_epc19 = _rupc19.get(_KYpc19) or {}
+with open(_PFpc19, "rb") as _fhpc19:
+    _hpc19 = _hlpc19.sha256(_fhpc19.read()).hexdigest()
+check(_hpc19 == _SHpc19 and _SHpc19 in str(_epc19.get("read_from_copy"))
+      and "sources/districts/plum-creek-cd-rules-amended-2018-11-20.pdf" in str(_epc19.get("read_from_copy"))
+      and _epc19.get("status") == "VERIFIED" and _epc19.get("as_of") == "2018-11-20"
+      and "effective December 16, 2018" in str(_epc19.get("source_title")) and "oilfield" not in _epc19
+      and str(_epc19.get("oilfield_note")).startswith("read from the rules, with no oilfield block"),
+      "Plum Creek CD's entry is read from the rules adopted November 20, 2018 that the repository archives, by their "
+      "sha256, VERIFIED, with no oilfield block and the oilfield rules said in a note")
+check(_epc19.get("by_aquifer_afy_per_acre") == {"Alluvium": 0.5, "Leona": 0.5, "Wilcox": 0.5, "Carrizo": 1,
+                                                "Reklaw": 0.5, "Queen City": 0.5}
+      and _epc19.get("production_limit_afy_per_acre") is None and _epc19.get("exempt_gpd") == 25000
+      and "Tier I: 50 feet from the lines" in str(_epc19.get("spacing"))
+      and "Rule 19.L: 'Water wells drilled after December 31, 2003" in str(_epc19.get("spacing"))
+      and str(_epc19.get("management_zones")).startswith("Rule 19.P draws one")
+      and str(_epc19.get("moratorium")).startswith("no moratorium appears in the rules; production may be cut by study")
+      and [_t.get("volume") for _t in _epc19.get("application_thresholds") or []] == [300],
+      "  Rule 19's limits by aquifer (half an acre-foot, the Carrizo's one), its spacing tables and the hydrocarbon "
+      "well's spacing, a brackish and saline management zone, study-area cuts, and the 300 acre-foot Tier II line")
+with open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="utf-8") as _fhpc19:
+    _dipc19 = next(_d for _d in _jspc19.load(_fhpc19)["districts"] if _d.get("name") == _KYpc19)
+_rwpc19 = next(_r for _r in _dtpc19.rows()[0] if _r["rules_key"] == _KYpc19)
+check(_dipc19.get("rules_key") == _KYpc19 and _dipc19.get("rules_status") == "VERIFIED"
+      and _rwpc19["next"].startswith("every topic is read") and _rwpc19["topics"]["management zones"],
+      "  the directory restamped finds the entry, and its row on the districts page leaves no topic open")
+_wpc19 = _rdpc19.water_readiness({"parcel.gcd": _KYpc19, "parcel.gross_acres": 200.0}, {"water_afy": 500.0})
+_lspc19 = [_x for _k in ("facts", "confirm", "penalties", "estimates") for _x in _wpc19.get(_k) or []]
+check(any(_x.startswith(f"{_KYpc19} caps production by aquifer: Alluvium 0.5 af/ac") for _x in _lspc19)
+      and f"{_KYpc19}: {_epc19.get('export')} — only if water leaves the district" in _wpc19["confirm"]
+      and not [_x for _x in _lspc19 if "not researched" in _x.lower()],
+      "  a parcel in the District reads its limits by aquifer and its transport permit, and nothing says the rules "
+      "were not researched")
+_txpc19 = None
+if _shpc19.which("pdftotext"):
+    _txpc19 = _sbpc19.run(["pdftotext", "-layout", _PFpc19, "-"], capture_output=True, text=True, timeout=300).stdout
+_hdpc19 = _rqpc19.hold(dict(_epc19, oilfield={"source_url": "-"}, source_url="-"), _txpc19) if _txpc19 else {}
+check(not _hdpc19.get("misses") and (not _txpc19 or _hdpc19.get("quotes", 0) >= 12),
+      "  every passage the entry quotes is the archived rulebook's own words, where pdftotext is on the machine "
+      f"({_hdpc19.get('quotes', 0)} quotes held)")
+with open(os.path.join(_REPO, "platform", "docs", "groundwater-districts.md"), encoding="utf-8") as _fhpc19:
+    _pgpc19 = _fhpc19.read()
+_vpc19 = sum(1 for _r in _dtpc19.rows()[0] if _r["status"] == "VERIFIED")
+_npc19 = sum(1 for _r in _dtpc19.rows()[0] if _r["status"] == "NOT_RESEARCHED")
+check(f"| VERIFIED | {_vpc19} |" in _pgpc19 and f"| NOT_RESEARCHED | {_npc19} |" in _pgpc19 and _vpc19 >= 46
+      and _npc19 <= 5,
+      f"  the page counts {_vpc19} authorities VERIFIED and {_npc19} not researched, where it counted 45 and 6")
+del (_sppc19, _ppc19, _dtpc19, _rqpc19, _rdpc19, _jspc19, _ymlpc19, _hlpc19, _shpc19, _sbpc19, _KYpc19, _PFpc19,
+     _SHpc19, _fhpc19, _rupc19, _epc19, _hpc19, _dipc19, _rwpc19, _wpc19, _lspc19, _txpc19, _hdpc19, _pgpc19, _vpc19,
+     _npc19)
+
+# -------------------- Comal Trinity GCD's management zones, and its Chapter 8 of November 2026 (2026-12-19)
+# Comal Trinity GCD files its rules a chapter to a file, and management zones was the one topic its row left open.
+# All eleven chapters were fetched again on 2026-12-19 from the links of its rules page: none draws a management
+# zone. Chapter 8 carries a revision of November 9, 2026, procedural, and no other chapter one after October 19, 2020.
+print("\nComal Trinity GCD's management zones are read, and its Chapter 8 of November 2026 is noted")
+_spct19 = list(sys.path)
+sys.path.insert(0, os.path.join(_REPO, "platform", "bulk"))
+import district_table as _dtct19                                              # noqa: E402
+import yaml as _ymlct19                                                       # noqa: E402
+sys.path[:] = _spct19
+_KYct19 = "Comal Trinity Groundwater Conservation District"
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhct19:
+    _ect19 = _ymlct19.safe_load(_fhct19)["districts"][_KYct19]
+_rwct19 = next(_r for _r in _dtct19.rows()[0] if _r["rules_key"] == _KYct19)
+check(str(_ect19.get("management_zones")).startswith(_dtct19.NO_ZONES)
+      and "(Chapter 4, definition (28))" in str(_ect19.get("management_zones"))
+      and "revised November 9, 2026" in str(_ect19.get("later_chapter_revision"))
+      and "is the same file by sha256" in str(_ect19.get("later_chapter_revision"))
+      and _ect19["oilfield"]["source_sha256"].startswith("3bbf4cd916a8d5ee")
+      and _ect19.get("as_of") == "2020-10-19",
+      "Comal Trinity GCD's rules draw no management zone in any of the eleven chapters, and Chapter 8's revision of "
+      "November 9, 2026 is noted, the readings standing on chapters last revised October 19, 2020")
+check(_rwct19["next"].startswith("every topic is read") and "management zones" in _rwct19["none"],
+      "  its row leaves no topic open, management zones read with none")
+del _spct19, _dtct19, _ymlct19, _KYct19, _fhct19, _ect19, _rwct19
+
+# -------------------- an entry's date is its rules' date, not the day they were read (2026-12-19)
+# A sweep of every entry's as_of against the dates its source title names found one apart: Upper Trinity GCD's said
+# 2026-09-17, the day its rules were read, and the rulebook it was read from, the same document as its oilfield
+# block's by address, says "As Adopted on August 27, 2026". No entry's date is now the day it was read.
+print("\nan entry's date is its rules' date, not the day they were read")
+_sput19 = list(sys.path)
+sys.path.insert(0, os.path.join(_REPO, "platform", "qa"))
+import rule_quotes_check as _rqut19                                           # noqa: E402
+import yaml as _ymlut19                                                       # noqa: E402
+import json as _jsut19                                                        # noqa: E402
+sys.path[:] = _sput19
+with open(os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8") as _fhut19:
+    _ruut19 = _ymlut19.safe_load(_fhut19)["districts"]
+with open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="utf-8") as _fhut19:
+    _nmut19 = {_r["rules_key"]: _r["name"] for _r in _jsut19.load(_fhut19)["districts"] if _r.get("rules_key")}
+_eut19 = _ruut19["Upper Trinity GCD"]
+_wut19, _xut19 = _rqut19.why_not(_nmut19.get("Upper Trinity GCD") or "Upper Trinity GCD",
+                                 _rqut19.block_of(_eut19), _REPO)
+check(_eut19.get("as_of") == "2026-08-27" and "as adopted August 27, 2026" in str(_eut19.get("source_title"))
+      and _eut19.get("source_url") == _eut19["oilfield"]["source_url"]
+      and "as adopted on August 27, 2026" in str(_eut19["oilfield"].get("read_from"))
+      and (not _xut19 or "As Adopted on August 27, 2026" in " ".join(_xut19.split()))
+      and not [_k for _k, _e in _ruut19.items() if isinstance(_e, dict) and _e.get("as_of")
+               and str(_e.get("as_of")) == str(_e.get("read_on"))],
+      "Upper Trinity GCD's date is its rules' adoption, August 27, 2026, as the rulebook says where it is held here, "
+      "and no entry's date is the day it was read")
+del _sput19, _rqut19, _ymlut19, _jsut19, _fhut19, _ruut19, _nmut19, _eut19, _wut19, _xut19
+
+# -------------------- the fields the nought scan left, each said as missing (2026-12-19)
+# The scan of 2026-12-16 left 13 f-string fields that print a nought where a value is missing. Twelve are now said as
+# missing or left out. The two ranked lists of a search (criteria.py) say a tract with no acreage on the roll as such,
+# and one under an acre to two decimals, where both printed "0 ac". The aerial's alternate text leaves out a size its
+# image's record lacks and says a parcel with no acreage has none, where it said 0 acres, 0 m across and a radius of
+# 0 m; the memo's caption of the same image says its circle then marks the centroid, not the parcel's area. The video's
+# coverage table gives a dash for an acreage the portal's response does not hold, where it printed 0.0. The lot
+# score's memo line and its boundary-survey step say which acreage is missing, where they printed 0.0 ac. An offer's
+# rounds leave out the days where the first round has no date, where they said "over 0 days". One is left: the count
+# of a county's recorded instruments in the presentation's records paragraph, which the paused clerk-records work keeps.
+print("\nthe fields the nought scan left, each said as missing")
+_spnm19 = list(sys.path)
+sys.path[:0] = [_REPO, os.path.join(_REPO, "platform", "portal"), os.path.join(_REPO, "platform", "qa")]
+import ast as _astnm19                                                        # noqa: E402
+import criteria as _crnm19                                                    # noqa: E402
+import aerial as _aenm19                                                      # noqa: E402
+import strategyscore as _ssnm19                                               # noqa: E402
+import offers as _ofnm19                                                      # noqa: E402
+import memo as _mnm19                                                         # noqa: E402
+import engine_sweep as _esnm19                                                # noqa: E402
+import shutil as _shnm19                                                      # noqa: E402
+import tempfile as _tfnm19                                                    # noqa: E402
+sys.path[:] = _spnm19
+
+
+def _xnm19(rank, acres, readiness=61.2):
+    """A made-up row of a search's Tier 1."""
+    return {"rank": rank, "county": "Kendall", "apn": f"X-{rank}", "acres": acres, "readiness": readiness,
+            "verdict": "go", "top_pct": 1.5, "highlights": ["a highlight"], "strategy_band": (50.0, 60.0),
+            "strategy_score": 55.0, "strategy_version": "dsl-2", "strategy_financial": None}
+
+
+_fnm19 = {"profile": {"understood": ["acres"], "ignored": []}, "analysed": 10, "matched": 3, "qualified": 3,
+          "tier1": [_xnm19(1, None), _xnm19(2, 0.4), _xnm19(3, 423.2)]}
+_l1nm19 = _crnm19.funnel_text(_fnm19).split("\n")[2:]
+_l2nm19 = _crnm19.funnel_text(dict(_fnm19, strategy=True, strategy_label="Lot score",
+                                   tier1=[_xnm19(1, None, None), _xnm19(2, 1.0)])).split("\n")[2:]
+check(len(_l1nm19) == 3 and "X-1  no acreage on the roll  readiness 61" in _l1nm19[0]
+      and "X-2  0.40 acres  readiness" in _l1nm19[1] and "X-3  423 acres  readiness" in _l1nm19[2]
+      and "X-1  no acreage on the roll  Lot score 55.0" in _l2nm19[0] and _l2nm19[0].endswith("readiness not scored")
+      and "X-2  1 acre  Lot score" in _l2nm19[1] and not [_y for _y in _l1nm19 + _l2nm19 if " 0 ac" in _y],
+      "a search's two ranked lists say a tract with no acreage on the roll as such, one under an acre to two "
+      "decimals and one acre as one, where both printed 0 ac; the lot score's list says a readiness not scored, "
+      "where it printed None")
+_mtnm19 = {"date": "2024-10-01", "gsd_m": 0.6, "side_m": 900, "radius_m": 280, "outline": True}
+_a1nm19 = _aenm19.alt_text(_mtnm19, "Kendall", "X-1", 60)
+_a2nm19 = _aenm19.alt_text(dict(_mtnm19, radius_m=15, outline=False), "Kendall", "X-1", None)
+_a3nm19 = _aenm19.alt_text({}, "Kendall", "X-1", None)
+check("about 900 m across" in _a1nm19 and "(60 acres, radius 280 m) drawn on it and the parcel's outline" in _a1nm19
+      and "a circle drawn on its centroid (radius 15 m); the roll gives no acreage, so the circle is not the "
+      "parcel's area; what the camera saw" in _a2nm19
+      and " m across" not in _a3nm19 and "radius" not in _a3nm19 and "0 acres" not in _a3nm19
+      and "(0.40 acres, radius 15 m)" in _aenm19.alt_text({"radius_m": 15}, "Kendall", "X-1", 0.4)
+      and "(1 acre, radius 15 m)" in _aenm19.alt_text({"radius_m": 15}, "Kendall", "X-1", 1)
+      and not [_y for _y in (_a1nm19, _a2nm19, _a3nm19) if " 0 " in _y],
+      "the aerial's alternate text leaves out a size its image's record lacks, and says of a parcel with no acreage "
+      "on the roll that its circle marks the centroid, where it said 0 acres, 0 m across and a radius of 0 m")
+_tdnm19 = _tfnm19.mkdtemp()
+_pngnm19 = os.path.join(_tdnm19, "aerial.png")
+with open(_pngnm19, "wb") as _fhnm19:
+    _fhnm19.write(b"\x89PNG\r\n\x1a\n")
+_cachednm19 = _mnm19.aerial.cached
+setattr(_mnm19.aerial, "cached", lambda _c, _a: {"date": "2024-10-01", "gsd_m": 0.6, "side_m": 900, "radius_m": 15,
+                                                 "png": _pngnm19})
+try:
+    _g0nm19 = _mnm19._aerial_figure({"county": "Kendall", "apn": "X-1", "overview": {"acres": None}})
+    _g1nm19 = _mnm19._aerial_figure({"county": "Kendall", "apn": "X-1", "overview": {"acres": 60.0}})
+finally:
+    setattr(_mnm19.aerial, "cached", _cachednm19)
+    _shnm19.rmtree(_tdnm19, ignore_errors=True)
+check("; the circle marks the centroid: the roll gives no acreage — " in _g0nm19
+      and "about 900 m across; the circle is the parcel's own area on its centroid — " in _g1nm19
+      and "own area" not in _g0nm19,
+      "the memo's caption of the aerial says the circle marks the centroid where the roll gives no acreage, and is "
+      "the parcel's own area only where the roll gives one")
+with open(os.path.join(_REPO, "platform", "video", "ctx", "deliverables.py"), encoding="utf-8") as _fhnm19:
+    _tnm19 = _astnm19.parse(_fhnm19.read())
+_dfnm19 = [_n for _n in _tnm19.body if isinstance(_n, _astnm19.FunctionDef) and _n.name == "_ac1"]
+_rtnm19 = _dfnm19[0].body[-1] if _dfnm19 else None
+_clnm19 = sorted(_astnm19.unparse(_n.args[0]) for _n in _astnm19.walk(_tnm19)
+                 if isinstance(_n, _astnm19.Call) and isinstance(_n.func, _astnm19.Name) and _n.func.id == "_ac1")
+check(isinstance(_rtnm19, _astnm19.Return) and isinstance(_rtnm19.value, _astnm19.IfExp)
+      and isinstance(_rtnm19.value.orelse, _astnm19.Constant) and _rtnm19.value.orelse.value == "—"
+      and _clnm19 == ["x['acres_outline']", "x['acres_roll']", "x['net_developable']"],
+      "the video's coverage table puts its three acreage cells through one helper, which gives a dash where the "
+      "portal's response holds no figure, where the outline's and the net developable acres printed 0.0 (read from "
+      "the script's source: it needs a running portal to run)")
+_pnm19 = {"score": 61.2, "band": (55.0, 67.0), "model_version": "dsl-2", "gates_passed": True, "blocking": [],
+          "components": {}, "lots": {}, "deductions": [], "missing_data": [],
+          "acreage": {"acquisition_acres": None, "acquisition_basis": "mapped polygon", "legal_acres": None,
+                      "polygon_acres": None, "discrepancy_pct": None, "material_discrepancy": False,
+                      "net_developable_acres": None}}
+_m1nm19 = _ssnm19.memo_lines(_pnm19)[1]
+_pnm19["acreage"].update(acquisition_acres=423.0, acquisition_basis="roll", polygon_acres=420.1, legal_acres=310.0,
+                         discrepancy_pct=35.5, material_discrepancy=True, net_developable_acres=300.2)
+_m2nm19 = _ssnm19.memo_lines(_pnm19)[1]
+_s2nm19 = [_y for _y in _ssnm19.next_steps(_pnm19) if "boundary survey" in _y]
+_pnm19["acreage"]["legal_acres"] = None
+_s3nm19 = [_y for _y in _ssnm19.next_steps(_pnm19) if "boundary survey" in _y]
+check(_m1nm19 == "  acreage: no acquisition acreage on the record; no mapped polygon measured"
+      and _m2nm19.startswith("  acreage: acquisition 423.0 ac (roll); mapped polygon 420.1 ac; district legal 310.0 ac")
+      and _s2nm19 == ["Order a boundary survey to settle the acreage: 310.0 legal acres against a 420.1-acre "
+                      "mapped outline."]
+      and _s3nm19 == ["Order a boundary survey to settle the acreage: the record's two figures disagree, and one "
+                      "of them is not held here."],
+      "the lot score's memo line says an acquisition acreage and a mapped polygon the record lacks, where it printed "
+      "0.0 ac of each, and its boundary-survey step names the two figures only where both are held")
+check(_ofnm19.facts({"n": 2, "days": None}) == ["2 round(s)."]
+      and _ofnm19.facts({"n": 3, "days": 19, "comms": 1}) == ["3 round(s) over 19 days; 1 communication(s) logged."]
+      and _ofnm19.facts({"n": 1, "days": 1}) == ["1 round(s) over 1 day."],
+      "an offer's rounds leave out the days where the first round has no date, where they said over 0 days, and "
+      "say one day as one")
+_scnm19 = _esnm19.nought_for_missing(_REPO)
+check({_k: len(_v) for _k, _v in _scnm19.items()} == {"platform/portal/present.py": 1}
+      and _scnm19["platform/portal/present.py"][0][1] == "ix.get('instruments') or 0",
+      "the source scan finds one field that prints a nought where a value is missing, where it found 13: the count of "
+      "a county's recorded instruments in the presentation's records paragraph, which the paused clerk-records work "
+      "keeps")
+del (_spnm19, _astnm19, _crnm19, _aenm19, _ssnm19, _ofnm19, _mnm19, _esnm19, _shnm19, _tfnm19, _xnm19, _fnm19,
+     _l1nm19, _l2nm19, _mtnm19, _a1nm19, _a2nm19, _a3nm19, _tdnm19, _pngnm19, _fhnm19, _cachednm19, _g0nm19, _g1nm19,
+     _tnm19, _dfnm19, _rtnm19, _clnm19, _pnm19, _m1nm19, _m2nm19, _s2nm19, _s3nm19, _scnm19)
+
+# -------------------- the ETL readers scanned for a nought printed for a missing value (2026-12-19)
+# The scan of the portal's modules, the engines and the video's builders now takes its globs, and reads the ETL
+# readers too. Three said a figure nobody reported as nought. The reservoir line said a flood-control lake held 0
+# acre-ft where TWDB gave no volume reading, as it gives none for two of the store's 37 flood-control lakes. A well
+# test's phrase said 0.0 bbl/d of oil or condensate where the test reported none (no test in the wells store does),
+# and the NFIP clause said a discount of 0% on a side the list gives no figure for (no community's row lacks one).
+# Two are left: a deeds layout's record length, in the deeds work, which is left alone, and a W-3 zone's top, which
+# the protection-depths store writes as 0 for the surface and never leaves empty.
+print("\nthe ETL readers scanned for a nought printed for a missing value")
+_spet19 = list(sys.path)
+sys.path[:0] = [os.path.join(_REPO, "platform", "etl"), os.path.join(_REPO, "platform", "qa")]
+import json as _jset19                                                        # noqa: E402
+import shutil as _shet19                                                      # noqa: E402
+import tempfile as _tfet19                                                    # noqa: E402
+import engine_sweep as _eset19                                                # noqa: E402
+import reservoirs as _rvet19                                                  # noqa: E402
+import sitelines as _slet19                                                   # noqa: E402
+import oilwells as _owet19                                                    # noqa: E402
+import nfip_communities as _nfet19                                            # noqa: E402
+sys.path[:] = _spet19
+_tdet19 = _tfet19.mkdtemp()
+_rpet19 = os.path.join(_tdet19, "reservoirs.json")
+with open(_rpet19, "w", encoding="utf-8") as _fhet19:
+    _jset19.dump({"meta": {"retrieved": "2026-12-01"}, "reservoirs": [
+        {"key": "Example Dry", "full_name": "Example Dry Lake", "lat": 30.0, "lon": -97.0, "timestamp": "2026-12-01",
+         "flood_control_lake": True, "flood_control": True},
+        {"key": "Example Held", "full_name": "Example Held Lake", "lat": 32.0, "lon": -99.0, "timestamp": "2026-12-01",
+         "flood_control_lake": True, "flood_control": True, "volume": 1234.4}]}, _fhet19)
+_pathet19 = _rvet19.PATH
+_rvet19.PATH = _rpet19
+_rvet19.reload()
+try:
+    _r0et19 = _slet19.reservoir_line({"location.lat": 30.0, "location.lon": -97.0}) or ""
+    _r1et19 = _slet19.reservoir_line({"location.lat": 32.0, "location.lon": -99.0}) or ""
+finally:
+    _rvet19.PATH = _pathet19
+    _rvet19.reload()
+    _shet19.rmtree(_tdet19, ignore_errors=True)
+_fcet19 = [_v for _v in _rvet19._load().get("reservoirs") or [] if _v.get("flood_control_lake")
+           and _v.get("volume") is None and _v.get("percent_full") is None]
+_realet19 = [_slet19.reservoir_line({"location.lat": _v["lat"], "location.lon": _v["lon"]}) or "" for _v in _fcet19]
+check("a flood-control lake, normally empty — no volume reading on 2026-12-01" in _r0et19
+      and "a flood-control lake, normally empty — 1,234 acre-ft held on 2026-12-01" in _r1et19
+      and " 0 acre-ft" not in _r0et19
+      and all("no volume reading" in _y and " 0 acre-ft" not in _y for _y in _realet19),
+      f"the reservoir line says a flood-control lake TWDB gave no volume reading for has none, where it said 0 "
+      f"acre-ft held, and gives one that has a reading as it was ({len(_fcet19)} such lakes in the store here)")
+_w10et19 = {"form": "W-10", "date": "2026-07-29", "water_bpd": 6, "oil_bpd": None, "gas_mcfd": 33,
+            "water_oil_ratio": None}
+_g10et19 = {"form": "G-10", "date": "2026-07-29", "water_bpd": 5, "oil_bpd": None, "gas_mcfd": 100,
+            "water_gas_ratio": None}
+check(_owet19.test_phrase({"test": _w10et19})
+      == "latest test (W-10, 2026-07-29): 6 bbl/d of water with 33 mcf/d of gas"
+      and _owet19.test_phrase({"test": _g10et19})
+      == "latest test (G-10, 2026-07-29): 5 bbl/d of water with 100 mcf/d of gas"
+      and _owet19.test_phrase({"test": dict(_w10et19, gas_mcfd=None)})
+      == "latest test (W-10, 2026-07-29): 6 bbl/d of water"
+      and _owet19.test_phrase({"test": dict(_w10et19, oil_bpd=3.1, water_oil_ratio=1.9)})
+      == "latest test (W-10, 2026-07-29): 6 bbl/d of water with 3.1 bbl/d of oil and 33 mcf/d of gas (1.9 bbl of water "
+         "a barrel of oil)",
+      "a well test's phrase leaves out an oil or condensate figure the test did not report, where it said 0.0 bbl/d, "
+      "and says one the test reports as it did")
+_crset19 = {"participating": True, "program": "regular", "joined": "1980-01-01", "crs_class": 7}
+_n1et19 = _nfet19.standing(dict(_crset19, sfha_discount_pct=15, non_sfha_discount_pct=None))
+_n2et19 = _nfet19.standing(dict(_crset19, sfha_discount_pct=None, non_sfha_discount_pct=5))
+_n3et19 = _nfet19.standing(dict(_crset19, sfha_discount_pct=15, non_sfha_discount_pct=5))
+check(_n1et19.endswith("NFIP premiums 15% lower inside the Special Flood Hazard Area; no figure is given outside it")
+      and _n2et19.endswith("NFIP premiums 5% lower outside the Special Flood Hazard Area; no figure is given inside it")
+      and _n3et19.endswith("NFIP premiums 15% lower inside the Special Flood Hazard Area, 5% outside")
+      and "0%" not in _n1et19 + _n2et19,
+      "the NFIP clause says a discount the list gives for one side only, and no figure for the other, where it said "
+      "0%; a discount on both sides reads as it did")
+_scet19 = _eset19.nought_for_missing(_REPO, ("platform/etl/*.py",))
+check({_k: len(_v) for _k, _v in _scet19.items()}
+      == {"platform/etl/deeds_refs.py": 1, "platform/etl/protectiondepths.py": 1}
+      and _scet19["platform/etl/protectiondepths.py"][0][1] == "t or 0"
+      and {_k: len(_v) for _k, _v in _eset19.nought_for_missing(_REPO).items()} == {"platform/portal/present.py": 1},
+      "the ETL readers hold two fields that print a nought where a value is missing, looked at and left: a deeds "
+      "layout's record length, in the deeds work, and a W-3 zone's top, which the store writes as 0 for the surface; "
+      "the portal's modules, the engines and the video's builders still hold one")
+del (_spet19, _jset19, _shet19, _tfet19, _eset19, _rvet19, _slet19, _owet19, _nfet19, _tdet19, _rpet19, _fhet19,
+     _pathet19, _r0et19, _r1et19, _fcet19, _realet19, _w10et19, _g10et19, _crset19, _n1et19, _n2et19, _n3et19, _scet19)
+
+# -------------------- the aquifers a district's rules list, and those TWDB's maps place under the parcel (2026-12-19)
+# Nine districts give a per-acre figure aquifer by aquifer, and the water read asked which of the aquifers listed lie
+# under the tract. The record carries TWDB's major and minor aquifer maps in TWDB's names. The read now says which of
+# those the maps place under the parcel, and which of the aquifers the rules list lie within them, by the words each
+# goes by: the Carrizo, the Wilcox and its Simsboro, Calvert Bluff and Hooper within the Carrizo-Wilcox, a subdivision
+# of the Hickory within the Hickory. A rule's catch-all names none, nor does a formation the maps do not show. The
+# read's figures, its scores and what it asks are as they were: the maps place an aquifer, and a well's depth decides
+# which one it produces from.
+print("\nthe aquifers a district's rules list, and those TWDB's maps place under the parcel")
+_spaq19 = list(sys.path)
+sys.path.insert(0, _REPO)
+import readiness as _rdaq19                                                   # noqa: E402
+sys.path[:] = _spaq19
+check(_rdaq19.aquifers_named("Carrizo deeper than 800 feet") == ["carrizo-wilcox"]
+      and _rdaq19.aquifers_named("Simsboro") == ["carrizo-wilcox"]
+      and _rdaq19.aquifers_named("EDWARDS-TRINITY (PLATEAU)") == ["edwards-trinity"]
+      and _rdaq19.aquifers_named("Edwards (BFZ)") == ["edwards"]
+      and _rdaq19.aquifers_named("YEGUA JACKSON") == ["yegua-jackson"]
+      and _rdaq19.aquifers_named("Hickory subdivision") == ["hickory"]
+      and _rdaq19.aquifers_named("Trinity, Marble Falls or Ellenburger-San Saba subdivision")
+      == ["trinity", "marble falls", "ellenburger-san saba"]
+      and _rdaq19.aquifers_named("any aquifer other than Carrizo-Wilcox, Trinity or Leona Gravel") == []
+      and _rdaq19.aquifers_named("Alluvium") == [] and _rdaq19.aquifers_named("Reklaw") == [],
+      "a rule's words for an aquifer are read for the aquifers of TWDB's maps they name, the Edwards-Trinity as itself "
+      "and not as the Edwards or the Trinity; a catch-all and a formation the maps do not show name none")
+
+
+def _waq19(gcd, major, minor, acres=200.0):
+    """The water read's facts that say which listed aquifers lie under a made-up parcel."""
+    rec = {"parcel.gcd": gcd, "parcel.major_aquifer": major, "parcel.minor_aquifer": minor}
+    if acres:
+        rec["parcel.gross_acres"] = acres
+    w = _rdaq19.water_readiness(rec, {"water_afy": 300.0})
+    return [_f for _f in w["facts"] if _f.startswith("TWDB's aquifer maps place")], w
+
+
+_saq19, _wsaq19 = _waq19("Saratoga UWCD", "NONE", "HICKORY")
+_s2aq19, _ = _waq19("Saratoga UWCD", "TRINITY", "HICKORY", None)
+_paq19, _ = _waq19("Plum Creek CD", "CARRIZO", "QUEEN CITY")
+_maq19, _ = _waq19("Medina County GCD", "EDWARDS (BFZ)", "NONE")
+_naq19, _wnaq19 = _waq19("Saratoga UWCD", "NONE", "NONE")
+_kaq19, _ = _waq19("Clearwater UWCD", "TRINITY", "NONE")
+check(len(_saq19) == 1 and _saq19[0].startswith("TWDB's aquifer maps place the Hickory aquifer under this parcel; ")
+      and _saq19[0].endswith("the Hickory subdivision lies within them")
+      and len(_s2aq19) == 1 and _s2aq19[0].startswith("TWDB's aquifer maps place the Trinity and Hickory aquifers")
+      and _s2aq19[0].endswith("subdivision and Hickory subdivision lie within them")
+      and len(_paq19) == 1 and _paq19[0].endswith("the Wilcox, Carrizo and Queen City lie within them")
+      and len(_maq19) == 1 and _maq19[0].endswith("rules list by name lies within them")
+      and _maq19[0].startswith("TWDB's aquifer maps place the Edwards aquifer under this parcel; none of the aquifers")
+      and not _naq19 and not _kaq19,
+      "the water read says which aquifers TWDB's maps place under the parcel, and which of those a district's rules "
+      "list lie within them, with acres on the record and without, in the newer form of the rule and the older; a "
+      "record that maps none says nothing of it, nor does a district whose rules give one figure")
+_baq19 = [_f for _f in _wsaq19["facts"] if not _f.startswith("TWDB's aquifer maps place")]
+_cqaq19 = _rdaq19.water_readiness({"parcel.gcd": "Saratoga UWCD", "parcel.major_aquifer": "NONE",
+                                   "parcel.minor_aquifer": "NONE", "parcel.gross_acres": 200.0}, {"water_afy": 300.0})
+check(_baq19 == _cqaq19["facts"] and _wsaq19["confirm"] == _cqaq19["confirm"]
+      and _wsaq19["penalties"] == _cqaq19["penalties"] and _wsaq19["estimates"] == _cqaq19["estimates"]
+      and _wsaq19["score"] == _cqaq19["score"],
+      "the read's other facts, what it asks, its estimates, its penalties and its score are what they are for the "
+      "same parcel with no minor aquifer mapped: the line is said beside them and changes nothing else")
+del _spaq19, _rdaq19, _waq19, _saq19, _wsaq19, _s2aq19, _paq19, _maq19, _naq19, _wnaq19, _kaq19, _baq19, _cqaq19
+
+# -------------------- four site lines an exploratory sweep found printing a missing value (2026-12-19)
+# The site page's 143 lines were read over drawn records, by hand and not in the suite: the draws took a field's kind
+# from the readiness engine's demonstration record, which holds few of the site page's fields, so most of what the
+# sweep showed was its own draws. Four were the lines' own. The stream line said "unnamed stream stream" of a stream
+# the record gives no kind. The power line's ERCOT queue said "1 projects", and "0 projects" and "0 MW with a signed
+# agreement" of a count or a figure the record lacks. And the planned transmission project said "planned: None" of a
+# project ERCOT's plan gives no name.
+print("\nfour site lines an exploratory sweep found printing a missing value")
+_spsl19 = list(sys.path)
+sys.path.insert(0, os.path.join(_REPO, "platform", "etl"))
+import sitelines as _slsl19                                                   # noqa: E402
+sys.path[:] = _spsl19
+_st0sl19 = _slsl19.LINES["streams"]({"parcel.stream_m": 14.0, "parcel.stream_checked_m": 5000.0}) or ""
+_st1sl19 = _slsl19.LINES["streams"]({"parcel.stream_m": 14.0, "parcel.stream_name": "Example Creek"}) or ""
+_st2sl19 = _slsl19.LINES["streams"]({"parcel.stream_m": 610.0, "parcel.stream_kind": "ephemeral"}) or ""
+check(_st0sl19.startswith("unnamed stream 14 m") and "stream stream" not in _st0sl19
+      and _st1sl19.startswith("Example Creek 14 m") and "(None)" not in _st1sl19
+      and _st2sl19.startswith("unnamed ephemeral stream 610 m"),
+      "the stream line says a stream the record gives no kind once, where it read 'unnamed stream stream', and names a "
+      "named one with no kind in brackets; one with a kind reads as it did")
+_q1sl19 = _slsl19.power_line({"parcel.ercot_queue_mw": 300.0, "parcel.ercot_queue_n": 1.0,
+                              "parcel.ercot_queue_ia_mw": 0.0}) or ""
+_q2sl19 = _slsl19.power_line({"parcel.ercot_queue_mw": 300.0}) or ""
+_q3sl19 = _slsl19.power_line({"parcel.ercot_queue_mw": 8503.0, "parcel.ercot_queue_n": 41.0,
+                              "parcel.ercot_queue_ia_mw": 5180.0}) or ""
+check("ERCOT queue in the county: 300 MW in 1 project, 0 MW with a signed agreement" in _q1sl19
+      and "ERCOT queue in the county: 300 MW (" in _q2sl19 and "0 projects" not in _q2sl19
+      and "signed agreement" not in _q2sl19
+      and "ERCOT queue in the county: 8,503 MW in 41 projects, 5,180 MW with a signed agreement" in _q3sl19,
+      "the power line's ERCOT queue says one project as one, where it said '1 projects', and leaves out a count or a "
+      "signed-agreement figure the record lacks, where it said 0 of each; a signed figure of nought is said")
+_u1sl19 = _slsl19.upgrade_clause({"parcel.grid_upgrade_asof": "2026-11", "parcel.grid_upgrade_m": 2000.0}) or ""
+_u2sl19 = _slsl19.upgrade_clause({"parcel.grid_upgrade_asof": "2026-11", "parcel.grid_upgrade_m": 2000.0,
+                                  "parcel.grid_upgrade": "Example 138-kV line"}) or ""
+check(_u1sl19.startswith("planned: an unnamed project ") and "None" not in _u1sl19
+      and _u2sl19.startswith("planned: Example 138-kV line ") and _u2sl19.endswith("(ERCOT TPIT 2026-11)"),
+      "the planned transmission project says a project ERCOT's plan gives no name is unnamed, where it read "
+      "'planned: None'; a named one reads as it did")
+del _spsl19, _slsl19, _st0sl19, _st1sl19, _st2sl19, _q1sl19, _q2sl19, _q3sl19, _u1sl19, _u2sl19
+
+# -------------------- two more site lines a typed sweep found printing a missing value (2026-12-19)
+# The same sweep, run again by hand with each field drawn as the line's own code reads it (a number where the code
+# reads one, a name where it reads a name), showed two more of the lines' own: the enforcement line's "1 quarters out
+# of compliance", and the groundwater evidence line's "TWDB GWDB , well locations" of a record with no GWDB vintage,
+# which the line's other ending already leaves out. What else it showed was a count drawn as 1.2, a fraction no
+# record holds, printed "1" beside a plural that a count of one would have made singular.
+print("\ntwo more site lines a typed sweep found printing a missing value")
+_spsx19 = list(sys.path)
+sys.path.insert(0, os.path.join(_REPO, "platform", "etl"))
+import sitelines as _slsx19                                                   # noqa: E402
+sys.path[:] = _spsx19
+_e1sx19 = _slsx19.enforcement_line({"parcel.enforce_m": 800.0, "parcel.enforce_qtrs_nc": 1.0}) or ""
+_e3sx19 = _slsx19.enforcement_line({"parcel.enforce_m": 800.0, "parcel.enforce_qtrs_nc": 3.0}) or ""
+check("1 quarter out of compliance" in _e1sx19 and "1 quarters" not in _e1sx19
+      and "3 quarters out of compliance" in _e3sx19,
+      "the enforcement line says one quarter out of compliance as one, where it read '1 quarters'")
+_gwsx19 = {"parcel.gw_checked_m": 3200.0, "parcel.gw_evidence": "level", "parcel.gw_level_ft": 120.0,
+           "parcel.gw_level_date": "2024-03-01", "parcel.gw_level_well_m": 900.0, "parcel.gw_level_same_aquifer": True,
+           "parcel.gw_level_aquifer": "Trinity"}
+_g0sx19 = _slsx19.groundwater_evidence_line(_gwsx19) or ""
+_g1sx19 = _slsx19.groundwater_evidence_line(dict(_gwsx19, **{"parcel.gw_source_vintage": "2026-11"})) or ""
+check("nearby wells, not this parcel; TWDB GWDB, well locations unverified by TWDB" in _g0sx19
+      and "GWDB ," not in _g0sx19
+      and "nearby wells, not this parcel; TWDB GWDB 2026-11, well locations unverified by TWDB" in _g1sx19,
+      "the groundwater evidence line leaves out a GWDB vintage the record lacks at its end, as its other ending does, "
+      "where it read 'TWDB GWDB , well locations'")
+del _spsx19, _slsx19, _e1sx19, _e3sx19, _gwsx19, _g0sx19, _g1sx19
+
+# -------------------- the management zones a district's rules draw, said in the water read (2026-12-19)
+# Seventy-one entries say in `management_zones` whether the rules draw zones, and the districts table showed only that
+# the topic was read. Of the nineteen whose rules draw them, or make them the frame of permitting, the water read said
+# the zones of two, whose figures turn on them: Middle Trinity's two counties and Colorado County's line. The other
+# seventeen hold `zones_in_brief`, one sentence of what the zones are and what turns on them, and the read says it.
+# Where the record's county settles the zone (North Plains' two groups of counties, the Edwards Aquifer Authority's
+# Uvalde Pool) the read names it, and where no zone reaches the county (Lost Pines' GMZ 1 lies in Lee County) it
+# says so; otherwise it asks the district. No score moves.
+print("\nthe management zones a district's rules draw, said in the water read")
+_spmz19 = list(sys.path)
+sys.path.insert(0, _REPO)
+sys.path.insert(0, os.path.join(_REPO, "platform", "portal"))
+import readiness as _rdmz19                                                   # noqa: E402
+import research as _rsmz19                                                    # noqa: E402
+sys.path[:] = _spmz19
+_dmz19 = _rdmz19.district_rules()
+_bmz19 = {_k: _v["zones_in_brief"] for _k, _v in _dmz19.items() if isinstance(_v.get("zones_in_brief"), dict)}
+# the entries whose rules draw zones, or make them the frame of permitting, and hold no brief: the read already turns
+# a figure on the zones of two, and Red River's rules only let the Board create zones, and the entry records none
+# Restated 2026-12-19: Headwaters GCD's figure turns on its East Kerr zone now, and its brief went (the next block).
+_LEFTmz19 = {"Middle Trinity GCD": "production_limit_by_county_afy_per_acre",
+             "Colorado County Groundwater Conservation District": "figure_by_management_zone",
+             "Headwaters Groundwater Conservation District": "figure_by_management_zone",
+             "Red River Groundwater Conservation District": None}
+_drawnmz19 = {_k for _k, _v in _dmz19.items() if _v.get("management_zones")
+              and not str(_v["management_zones"]).lstrip().startswith("none is drawn in the rules")}
+check(len(_bmz19) == 16 and set(_bmz19) == _drawnmz19 - set(_LEFTmz19)
+      and all(_k in _drawnmz19 and (_f is None or _dmz19[_k].get(_f)) for _k, _f in _LEFTmz19.items())
+      and all(_v.get("says") and not str(_v["says"]).endswith(".") for _v in _bmz19.values())
+      and all(set(_v) <= {"says", "by_county", "otherwise", "in_counties", "ask"} for _v in _bmz19.values()),
+      f"every entry whose rules draw management zones holds them in brief ({len(_bmz19)}), but the three whose "
+      "figures the read already turns on a zone and one whose rules only reserve the power")
+
+
+def _wmz19(gcd, county=None, acres=200.0):
+    """The water read of a made-up parcel in a district, and its lines on the district's management zones."""
+    rec = {"parcel.gcd": gcd, "parcel.major_aquifer": "TRINITY", "parcel.gross_acres": acres}
+    if county:
+        rec["parcel.county"] = county
+    w = _rdmz19.water_readiness(rec, {"water_afy": 300.0})
+    return ([_f for _f in w["facts"] if "management zones: " in _f or _f.startswith("the record's county, ")],
+            [_x for _x in w["confirm"] if any(_x.endswith(": " + str(_v.get("ask"))) for _v in _bmz19.values())], w)
+
+
+_npmz19, _npcmz19, _ = _wmz19("North Plains GCD", "Moore")
+_np2mz19, _np2cmz19, _ = _wmz19("North Plains GCD", "Lipscomb")
+_npxmz19, _npxcmz19, _ = _wmz19("North Plains GCD")
+_eamz19, _, _ = _wmz19("Edwards Aquifer Authority", "Bexar")
+_eaumz19, _, _ = _wmz19("Edwards Aquifer Authority", "Uvalde")
+check(len(_npmz19) == 2 and _npmz19[0].startswith("North Plains GCD's management zones: two, for the Ogallala and Rita "
+                                                  "Blanca Aquifers, each a group of whole counties")
+      and _npmz19[1] == "the record's county, Moore, places the tract in Management Zone 1" and not _npcmz19
+      and _np2mz19[1] == "the record's county, Lipscomb, places the tract in Management Zone 2" and not _np2cmz19
+      and len(_npxmz19) == 1 and _npxcmz19 == ["North Plains GCD: which of its two management zones this tract lies "
+                                              "in — each is a group of whole counties"]
+      and _eamz19[1] == "the record's county, Bexar, places the tract in the San Antonio Pool"
+      and _eaumz19[1] == "the record's county, Uvalde, places the tract in the Uvalde Pool"
+      and "from 20% at Stage I to 44% at Stage V in the San Antonio Pool" in _eamz19[0],
+      "the water read names the zone a tract lies in where its zones are whole counties, the North Plains GCD's two "
+      "and the Edwards Aquifer Authority's two pools, and asks for it where the record names no county")
+_lpmz19, _lpcmz19, _ = _wmz19("Lost Pines GCD", "Bastrop")
+_lplmz19, _lplcmz19, _ = _wmz19("Lost Pines GCD", "Lee")
+_kwmz19, _kwcmz19, _ = _wmz19("Clearwater UWCD", "Bell")
+_vcmz19, _vccmz19, _ = _wmz19("Victoria County GCD", "Victoria")
+check(_lpmz19[1] == "the record's county, Bastrop, is outside every zone the rules draw, all of which lie in Lee "
+                    "County" and not _lpcmz19
+      and len(_lplmz19) == 1 and len(_lplcmz19) == 1 and _lplcmz19[0].startswith("Lost Pines GCD: whether this tract "
+                                                                                "lies inside GMZ 1")
+      and len(_kwmz19) == 1 and _kwcmz19 == ["Clearwater UWCD: which of its five management zones this tract lies in, "
+                                             "on the map in Figures 1 and 2 of its rules — the zone sets a well's "
+                                             "spacing, tract size and column pipe size"]
+      and len(_vcmz19) == 1 and "zones of kind, not of place" in _vcmz19[0] and not _vccmz19,
+      "a county no zone reaches is said to be outside them (Lost Pines' GMZ 1 lies in Lee County), a zone the county "
+      "does not settle is asked of the district, and a zone of kind is said and not asked")
+_nomz19 = []
+for _k in sorted(_bmz19):
+    _r = dict(_dmz19[_k])
+    _r.pop("zones_in_brief")
+    _with = _wmz19(_k, "Nowhere", 200.0)[2]
+    _orig = _rdmz19.district_rule
+    _rdmz19.district_rule = lambda g, _k=_k, _r=_r: (_k, _r)
+    try:
+        _without = _rdmz19.water_readiness({"parcel.gcd": _k, "parcel.major_aquifer": "TRINITY",
+                                            "parcel.gross_acres": 200.0, "parcel.county": "Nowhere"},
+                                           {"water_afy": 300.0})
+    finally:
+        _rdmz19.district_rule = _orig
+    _extra = [_f for _f in _with["facts"] if _f not in _without["facts"]]
+    _ask = [_x for _x in _with["confirm"] if _x not in _without["confirm"]]
+    _route = [_rsmz19.classify(_x, {"gcd": _k}, "water") for _x in _ask]
+    _placed = _rdmz19.zone_placed(_bmz19[_k], "Nowhere")
+    if (_with["score"] != _without["score"] or _with["penalties"] != _without["penalties"]
+            or _with["estimates"] != _without["estimates"] or _extra[1:] != ([_placed] if _placed else [])
+            or not _extra or not _extra[0].startswith(f"{_k}'s management zones: ")
+            or len(_ask) != (1 if _bmz19[_k].get("ask") and not _placed else 0)
+            or any((_c["method"], _c["request_kind"], _c["authority"]) != ("ask", "water", _k) for _c in _route)):
+        _nomz19.append(_k)
+check(not _nomz19,
+      f"  each of the {len(_bmz19)} entries adds its fact, and the tract's zone or one question, which the research "
+      f"plan sends to the district, and moves no score, penalty or estimate ({_nomz19 or 'none differs'})")
+del (_spmz19, _rdmz19, _rsmz19, _dmz19, _bmz19, _LEFTmz19, _drawnmz19, _wmz19, _npmz19, _npcmz19, _np2mz19,
+     _np2cmz19, _npxmz19, _npxcmz19, _eamz19, _eaumz19, _lpmz19, _lpcmz19, _lplmz19, _lplcmz19, _kwmz19, _kwcmz19,
+     _vcmz19, _vccmz19, _nomz19, _k, _r, _with, _orig, _without, _extra, _ask, _route, _placed)
+
+# -------------------- Headwaters GCD's figure held to its East Kerr zone (2026-12-19)
+# Headwaters GCD's rules cap a new Operating Permit at up to 65,000 gallons an acre a year in the East Kerr Management
+# Zone, mapped in Appendix D of the rules, and at up to 80,000 in the rest of Kerr County (Rules 7.A.1 and 7.A.3). The
+# entry held the 80,000 as its figure, and the read multiplied it out on every Kerr County tract, so a need between
+# the two was called supported where the tract may lie in the zone. The entry now holds the zone's figure, with the
+# rest of the county's beside it in the form Colorado County GCD's two zones take: a need between the two turns on the
+# zone, which the read asks of the District. Its brief of the zone went, since the figure asks for the zone itself.
+print("\nHeadwaters GCD's figure held to its East Kerr zone")
+_sphw19 = list(sys.path)
+sys.path.insert(0, _REPO)
+import readiness as _rdhw19                                                   # noqa: E402
+sys.path[:] = _sphw19
+_nmhw19 = "Headwaters Groundwater Conservation District"
+_ehw19 = _rdhw19.district_rules()[_nmhw19]
+_zhw19 = _ehw19["figure_by_management_zone"]
+check(abs(_ehw19["production_limit_afy_per_acre"] - 65000.0 / 325851.0) < 0.001
+      and abs(_zhw19["most_afy_per_acre"] - 80000.0 / 325851.0) < 0.001
+      and _zhw19["scalar_in"] == "the East Kerr Management Zone" and _zhw19["most_in"] == "the rest of Kerr County"
+      and "zones_in_brief" not in _ehw19 and "65,000 / 325,851 = 0.199" in _ehw19["basis"]
+      and "'The Production Cap for all of Kerr County outside the East Kerr Management Zone is up to a maximum of "
+          "80,000 gallons per acre per year'" in _ehw19["basis"],
+      "the entry's figure is the East Kerr zone's 65,000 gallons an acre a year, 0.199 acre-feet, with the 80,000 of "
+      "the rest of Kerr County beside it, and the basis keeps its quotations")
+
+
+def _whw19(need, acres=200.0):
+    """The water read of a made-up Kerr County tract in the District."""
+    return _rdhw19.water_readiness({"parcel.gcd": _nmhw19, "parcel.county": "Kerr", "parcel.gross_acres": acres,
+                                    "parcel.major_aquifer": "EDWARDS-TRINITY (PLATEAU)"}, {"water_afy": need})
+
+
+_lohw19, _midhw19, _hihw19 = _whw19(30.0), _whw19(45.0), _whw19(60.0)
+_caphw19 = [_f for _f in _lohw19["facts"] if "rules cap production at" in _f]
+check(len(_caphw19) == 1
+      and _caphw19[0].startswith(f"{_nmhw19}'s rules cap production at 0.199 acre-ft per contiguous acre a year — 40 "
+                                 "acre-ft/yr on this tract's 200 acres, the figure of the East Kerr Management Zone; "
+                                 "in the rest of Kerr County it is 0.245, 49 acre-ft/yr on this tract, and the record "
+                                 "does not place the tract in a zone (")
+      and any(_x.startswith(f"{_nmhw19}: which management zone the tract lies in decides the figure: up to 65,000 "
+                            "gallons an acre a year") for _x in _lohw19["confirm"])
+      and not any("management zones: " in _f for _f in _lohw19["facts"]),
+      "the read multiplies out the zone's figure and says the rest of the county's beside it, and asks the District "
+      "which zone the tract lies in")
+check(_lohw19["estimates"].count("the district's per-acre rule supports 30 acre-ft/yr on this acreage alone; the "
+                                 "permit is still the board's decision") == 1
+      and "45 acre-ft/yr is over the 40 the rules allow this acreage in the East Kerr Management Zone and within the "
+          "49 they allow it in the rest of Kerr County: it turns on which zone the tract lies in"
+      in _midhw19["estimates"]
+      and not any("supports 45" in _x for _x in _midhw19["estimates"])
+      and _midhw19["score"] == _lohw19["score"] - 8.0
+      and any(_p.startswith("district cap short of the target in either zone: 49 acre-ft/yr allowed on 200 acres in "
+                            "the rest of Kerr County and 40 in the East Kerr Management Zone, against 60 needed")
+              for _p in _hihw19["penalties"]),
+      "on 200 acres a need of 30 acre-feet is within the zone's figure, one of 45 turns on the zone where it was "
+      "called supported, and one of 60 is short in either zone")
+del _sphw19, _rdhw19, _nmhw19, _ehw19, _zhw19, _whw19, _lohw19, _midhw19, _hihw19, _caphw19
+
+# -------------------- how a district's rules can cut permitted production, said in the water read (2026-12-19)
+# Fifteen entries hold a reading, in `curtailment`, of how the district's rules can cut production a permit already
+# allows: threshold levels of drawdown, proportional adjustment, a declared depletion area or drought, or a cut
+# permit by permit after a hearing. Others hold it in their `moratorium` reading, where that topic was read under one
+# field. The water read said none of it. Twenty-seven now hold `curtailment_in_brief`, one sentence written from the
+# reading and what to ask the district, since the rules cannot say whether a cut is in force: fourteen of the fifteen,
+# the Edwards Aquifer Authority's critical-period cuts being said with its two pools, and thirteen read from
+# `moratorium`. The read says it as a fact of the district and asks, and no score moves.
+print("\nhow a district's rules can cut permitted production, said in the water read")
+_spcu19 = list(sys.path)
+sys.path.insert(0, _REPO)
+sys.path.insert(0, os.path.join(_REPO, "platform", "portal"))
+import readiness as _rdcu19                                                   # noqa: E402
+import research as _rscu19                                                    # noqa: E402
+sys.path[:] = _spcu19
+_dcu19 = _rdcu19.district_rules()
+_bcu19 = {_k: _v["curtailment_in_brief"] for _k, _v in _dcu19.items()
+          if isinstance(_v.get("curtailment_in_brief"), dict)}
+_readcu19 = {_k for _k, _v in _dcu19.items() if _v.get("curtailment")}
+_MORcu19 = {"Brazos Valley GCD", "Duval County Groundwater Conservation District",
+            "Trinity Glen Rose Groundwater Conservation District", "Central Texas Groundwater Conservation District",
+            "Brewster County Groundwater Conservation District", "Victoria County Groundwater Conservation District",
+            "Texana Groundwater Conservation District", "Kenedy County Groundwater Conservation District",
+            "Barton Springs/Edwards Aquifer Conservation District", "Rusk County Groundwater Conservation District",
+            "Saratoga Underground Water Conservation District", "Pineywoods GCD",
+            "Southwestern Travis County Groundwater Conservation District"}
+# Restated 2026-12-19: ten more moratorium readings hold a brief (the next block), each short of a schedule
+_MORcu19 |= {"Panhandle GCD", "Sutton County Underground Water Conservation District",
+             "Medina County Groundwater Conservation District", "Coastal Bend Groundwater Conservation District",
+             "Corpus Christi ASRCD", "Menard County Underground Water District", "Plum Creek Conservation District",
+             "Hudspeth County UWCD No. 1", "Culberson County GCD", "Bee Groundwater Conservation District"}
+check(len(_bcu19) == 37 and set(_bcu19) == (_readcu19 - {"Edwards Aquifer Authority"}) | _MORcu19
+      and not _readcu19 & _MORcu19 and all(_dcu19[_k].get("moratorium") for _k in _MORcu19)
+      and "critical period" in _dcu19["Edwards Aquifer Authority"]["zones_in_brief"]["says"]
+      and all(set(_v) <= {"says", "ask"} and _v.get("says") and not str(_v["says"]).endswith(".")
+              and ": " not in str(_v["says"]) for _v in _bcu19.values())
+      and [_k for _k, _v in _bcu19.items()
+           if not _v.get("ask")] == ["Mid-East Texas Groundwater Conservation District"],
+      f"every entry with a reading of its curtailment rules holds it in brief, and twenty-three whose moratorium "
+      f"reading describes a cut ({len(_bcu19)}), but the Edwards Aquifer Authority, whose cuts are said with its "
+      "pools; each asks the district whether a cut is in force, but the one whose rules cut permit by permit")
+
+
+def _wcu19(gcd, county="Nowhere"):
+    """The water read of a made-up 200-acre parcel in a district."""
+    return _rdcu19.water_readiness({"parcel.gcd": gcd, "parcel.county": county, "parcel.major_aquifer": "TRINITY",
+                                    "parcel.gross_acres": 200.0}, {"water_afy": 300.0})
+
+
+_kwcu19 = _wcu19("Clearwater UWCD", "Bell")
+_mecu19 = _wcu19("Mid-East Texas GCD")
+_fcu19 = [_f for _f in _kwcu19["facts"] if "'s rules on curtailment: " in _f]
+_stcu19 = _wcu19("Southwestern Travis County GCD", "Travis")
+check(len(_fcu19) == 1 and _fcu19[0].startswith("Clearwater UWCD's rules on curtailment: by proportional adjustment, "
+                                                "where production from an aquifer in a management zone exceeds")
+      and any(_f.startswith("Southwestern Travis County Groundwater Conservation District's rules on curtailment: in "
+                            "D-4 Exceptional Drought no new well may be drilled") for _f in _stcu19["facts"])
+      and "Southwestern Travis County Groundwater Conservation District: whether the District is in D-4 Exceptional "
+          "Drought" in _stcu19["confirm"]
+      and "Clearwater UWCD: whether proportional adjustment regulations are in force in the management zone this "
+          "tract lies in" in _kwcu19["confirm"]
+      and len([_f for _f in _mecu19["facts"] if "'s rules on curtailment: " in _f]) == 1
+      and not any("in force" in _x for _x in _mecu19["confirm"]),
+      "the water read says how a district's rules can cut permitted production or halt new permits, from either "
+      "reading, and asks whether a cut is in force, but not of a district whose rules cut permit by permit")
+_nocu19 = []
+for _k in sorted(_bcu19):
+    _r = dict(_dcu19[_k])
+    _r.pop("curtailment_in_brief")
+    _with = _wcu19(_k)
+    _orig = _rdcu19.district_rule
+    _rdcu19.district_rule = lambda g, _k=_k, _r=_r: (_k, _r)
+    try:
+        _without = _wcu19(_k)
+    finally:
+        _rdcu19.district_rule = _orig
+    _extra = [_f for _f in _with["facts"] if _f not in _without["facts"]]
+    _ask = [_x for _x in _with["confirm"] if _x not in _without["confirm"]]
+    _route = [_rscu19.classify(_x, {"gcd": _k}, "water") for _x in _ask]
+    if (_with["score"] != _without["score"] or _with["penalties"] != _without["penalties"]
+            or _with["estimates"] != _without["estimates"] or len(_extra) != 1
+            or not _extra[0].startswith(f"{_k}'s rules on curtailment: ")
+            or _ask != ([f"{_k}: {_bcu19[_k]['ask']}"] if _bcu19[_k].get("ask") else [])
+            or any((_c["method"], _c["request_kind"], _c["authority"]) != ("ask", "water", _k) for _c in _route)):
+        _nocu19.append(_k)
+check(not _nocu19,
+      f"  each of the {len(_bcu19)} entries adds its one fact and at most one question, which the research plan sends "
+      f"to the district, and moves no score, penalty or estimate ({_nocu19 or 'none differs'})")
+del (_spcu19, _rdcu19, _rscu19, _dcu19, _bcu19, _readcu19, _MORcu19, _wcu19, _kwcu19, _mecu19, _fcu19, _stcu19,
+     _nocu19, _k, _r, _with, _orig, _without, _extra, _ask, _route)
+
+# -------------------- ten more readings of how a district can cut production, said in the water read (2026-12-19)
+# Of the moratorium readings left after the block above, ten describe a cut or a halt short of a schedule: a review
+# against the desired future conditions (Panhandle GCD), a drought plan outside the rules (Sutton County UWCD, Medina
+# County GCD), a depletion area (Coastal Bend GCD), a reserved power to pro-rate (Corpus Christi ASRCD), a cut of
+# transport wells at a falling water level (Menard County UWD), a study area (Plum Creek CD), an allocation that falls
+# with the aquifer (Hudspeth County UWCD No. 1), a proportional reduction (Culberson County GCD) and a ceiling on new
+# permits (Bee GCD). Each holds `curtailment_in_brief` now. Those whose readings say nothing orders a cut, and the
+# two whose rulebooks are scans, hold none.
+print("\nten more readings of how a district can cut production, said in the water read")
+_spcv19 = list(sys.path)
+sys.path.insert(0, _REPO)
+import readiness as _rdcv19                                                   # noqa: E402
+sys.path[:] = _spcv19
+_wcv19 = {_g: _rdcv19.water_readiness({"parcel.gcd": _g, "parcel.county": "Nowhere", "parcel.gross_acres": 200.0,
+                                       "parcel.major_aquifer": "TRINITY"}, {"water_afy": 300.0})
+          for _g in ("Hudspeth County UWCD No. 1", "Bee GCD")}
+_hcv19 = _wcv19["Hudspeth County UWCD No. 1"]
+check(any(_f.startswith("Hudspeth County UWCD No. 1's rules on curtailment: no drought stage, but the allocation "
+                        "itself falls as the measured aquifer elevation falls") for _f in _hcv19["facts"])
+      and "Hudspeth County UWCD No. 1: the aquifer elevation it last measured, and the Water Allocation now in force"
+      in _hcv19["confirm"]
+      and any("new permits stop once permitted production reaches the modeled available groundwater" in _f
+              for _f in _wcv19["Bee GCD"]["facts"]),
+      "the read says a falling allocation and a ceiling on new permits as the district's rules on curtailment, and "
+      "asks for the allocation in force")
+_dcv19 = _rdcv19.district_rules()
+_noncv19 = [_k for _k in ("Coastal Plains Groundwater Conservation District",
+                          "Sterling County Underground Water Conservation District",
+                          "Mesa Underground Water Conservation District", "Red Sands Groundwater Conservation District",
+                          "Plateau Underground Water Conservation and Supply District")
+            if _k not in _dcv19 or "curtailment_in_brief" in _dcv19[_k]]
+check(not _noncv19,
+      "  and no brief is written where the reading says nothing in the rules orders a cut, or where the rulebook is a "
+      f"scan ({_noncv19 or 'none'})")
+del _spcv19, _rdcv19, _wcv19, _hcv19, _dcv19, _noncv19
+
+# -------------------- the district's own questions in its inquiry letter (2026-12-19)
+# The letter to a groundwater district asked what any district could be asked. The water read asks more of a tract,
+# from the district's rules as the store holds them (its zone, whether a cut is in force, the application step a need
+# reaches, what moving water out takes), and the research plan sends each to the district. The letter now lists them
+# after its general asks, each without the district's name, leaving out the general permit question it already asks.
+# A site with no water read beside it is asked as before.
+print("\nthe district's own questions in its inquiry letter")
+_spvl19 = list(sys.path)
+sys.path.insert(0, _REPO)
+sys.path.insert(0, os.path.join(_REPO, "platform", "portal"))
+import readiness as _rdvl19                                                   # noqa: E402
+import verify as _vfvl19                                                      # noqa: E402
+sys.path[:] = _spvl19
+_tvl19 = dict(_rdvl19.TARGETS["data_center"], use="data_center")
+_ovl19 = {"gcd": "Clearwater UWCD", "water_ccn": "EXAMPLE WSC", "acres": 200.0, "lat": 31.05, "lon": -97.46}
+_wvl19 = _rdvl19.water_readiness({"parcel.gcd": "Clearwater UWCD", "parcel.county": "Bell", "parcel.gross_acres": 200.0,
+                                  "parcel.major_aquifer": "TRINITY", "parcel.water_ccn": "EXAMPLE WSC"}, _tvl19)
+_svl19 = {"county": "Bell", "apn": "R000", "target": _tvl19, "overview": _ovl19,
+          "sections": {"water": {"confirm": list(_wvl19["confirm"])}}}
+_qvl19 = _vfvl19.district_questions(_svl19, "Clearwater UWCD")
+_lvl19 = _vfvl19.letter("water", _svl19, "Clearwater UWCD", "a question")
+_bvl19 = {_r["kind"]: _r["body"] for _r in _vfvl19.plan(_svl19)}
+# Restated 2026-12-19: Clearwater UWCD's spacing question is a fifth (the spacing block, at the end)
+check(len(_qvl19) == 5 and not any(_q.startswith("Clearwater UWCD") for _q in _qvl19)
+      and _qvl19[3].startswith("the spacing, column pipe size, tract size and property-line setback that Figures")
+      and _qvl19[1].startswith("which of its five management zones this tract lies in")
+      and _qvl19[2] == ("whether proportional adjustment regulations are in force in the management zone this "
+                        "tract lies in")
+      and _vfvl19.GENERAL_PERMIT not in _qvl19 and not any("will-serve" in _q for _q in _qvl19)
+      and "From the district's rules as we have read them, we ask you to confirm or answer:" in _lvl19
+      and f"  b. {_qvl19[1]}." in _lvl19.split("\n")
+      and _lvl19.index("Specifically: a question.") < _lvl19.index("confirm or answer") < _lvl19.index("Attached:")
+      and "confirm or answer" in _bvl19["water"] and "confirm or answer" not in _bvl19["water_ccn"],
+      f"the inquiry letter lists the {len(_qvl19)} questions the read sends to the district, its zone and whether a "
+      "cut is in force among them, without the district's name and without the general permit question, and the "
+      "will-serve letter none")
+_nvl19 = dict(_svl19)
+_nvl19.pop("sections")
+check(_vfvl19.district_questions(_nvl19, "Clearwater UWCD") == []
+      and "confirm or answer" not in _vfvl19.letter("water", _nvl19, "Clearwater UWCD", "a question")
+      and _vfvl19.district_questions(_svl19, "Some Other District") == [],
+      "  a site with no water read beside it, or a letter to another authority, is asked as before")
+del (_spvl19, _rdvl19, _vfvl19, _tvl19, _ovl19, _wvl19, _svl19, _qvl19, _lvl19, _bvl19, _nvl19)
+
+# -------------------- a district's zones and curtailment rules in the oilfield lens (2026-12-19)
+# The oilfield lens's supply part says a district's own oilfield rules, its enabling law and its records. The rules
+# store now holds, for many districts, what their management zones decide and how their rules can cut a permit's
+# volume or halt new permits, and the water read says both. They are rules on drawing water too, and the lens says
+# them in its supply part, one fact each, dated as the district's other rules are, before its law and its records,
+# and whether or not the supply row speaks of the district's oilfield rules.
+print("\na district's zones and curtailment rules in the oilfield lens")
+_splz19 = list(sys.path)
+sys.path.insert(0, os.path.join(_REPO, "platform", "etl"))
+import districtoilfield as _dolz19                                            # noqa: E402
+import oilfieldlens as _ollz19                                                # noqa: E402
+sys.path[:] = _splz19
+
+
+def _suplz19(gcd, lines=None):
+    """The supply part's facts of the lens for a parcel stamped with a district."""
+    lz = _ollz19.lens({"parcel.gcd": gcd}, lines=lines if lines is not None else {})
+    return next(p for p in lz["parts"] if p["part"] == "supply")["facts"]
+
+
+_cwlz19 = _suplz19("Clearwater UWCD")
+_bflz19 = [_f for _f in _cwlz19 if _f["row"] == "district_rules_in_brief"]
+_rowslz19 = [_f["row"] for _f in _cwlz19]
+_spklz19 = [_f for _f in _suplz19("Clearwater UWCD", {_ollz19.PARTS[0][3][0][0]: "the supply row speaks"})
+            if _f["row"] == "district_rules_in_brief"]
+# Restated 2026-12-19: Clearwater UWCD's spacing in brief is a third fact (the spacing block below)
+check(_dolz19.briefs("Clearwater UWCD") == [_f["text"] for _f in _bflz19] and len(_bflz19) == 3
+      and _bflz19[0]["text"].startswith("Clearwater UWCD's management zones: five, drawn in the rules")
+      and _bflz19[1]["text"].startswith("Clearwater UWCD's rules on curtailment: by proportional adjustment")
+      and _bflz19[2]["text"].startswith("Clearwater UWCD's rules on spacing: a non-exempt well drilled since")
+      and all(_f["reach"].startswith("Clearwater UWCD, the parcel's groundwater district") for _f in _bflz19)
+      and all(set(_f["stores"]) == {"data/water/district_rules.yaml", "data/overlays/gcd.geojson"} for _f in _bflz19)
+      and [_f["text"] for _f in _spklz19] == [_f["text"] for _f in _bflz19]
+      and all(_rowslz19.index("district_rules_in_brief") < _rowslz19.index(_r)
+              for _r in ("district_enabling_law", "district_water_records") if _r in _rowslz19),
+      "the lens's supply part says a district's management zones and its rules on curtailment, one fact each with the "
+      "store's date, whether or not the supply row speaks, before the district's law and records")
+# Restated 2026-12-19: the Edwards Aquifer Authority's entry holds its spacing in brief too (the second spacing block)
+check(_dolz19.briefs("Starr County GCD") == [] and _dolz19.briefs("Example GCD") == []
+      and not [_f for _f in _suplz19("Example GCD") if _f["row"] == "district_rules_in_brief"]
+      and _dolz19.briefs("Edwards Aquifer Authority")[0].startswith("Edwards Aquifer Authority's management zones: two "
+                                                                     "pools")
+      and len(_dolz19.briefs("Edwards Aquifer Authority")) == 2
+      and _dolz19.briefs("Edwards Aquifer Authority")[1].startswith("Edwards Aquifer Authority's rules on spacing: the "
+                                                                "rules set no spacing between wells"),
+      "  none for a dissolved district or one the store does not hold, and two where the entry holds only its zones "
+      "and its spacing")
+del _splz19, _dolz19, _ollz19, _suplz19, _cwlz19, _bflz19, _rowslz19, _spklz19
+
+# -------------------- a district's spacing rules in brief, said in the water read (2026-12-19)
+# Eighty entries hold, in `spacing`, a reading of how far a new well stands from the property lines and from other
+# wells, and the water read said none of it: it asked for the spacing with the rest of the operating permit. Twenty
+# now hold `spacing_in_brief`, the first twenty in the store's order but two whose rules are scans and one whose
+# distances were not extracted: one sentence of the rule, the one distance from every property line the rules ask of
+# a well they name, where they ask one, and what to ask the district where the rules leave the figure to it. The read
+# says the rule as a fact of the district. A tract smaller than a circle of that radius has no point that far from
+# all its lines, whatever its shape, and the read asks whether the district would grant an exception. No score
+# moves, and the oilfield lens says the same sentence in its supply part.
+print("\na district's spacing rules in brief, said in the water read")
+_pathsp19 = list(sys.path)
+sys.path.insert(0, _REPO)
+sys.path.insert(0, os.path.join(_REPO, "platform", "portal"))
+sys.path.insert(0, os.path.join(_REPO, "platform", "etl"))
+import readiness as _rdsp19                                                   # noqa: E402
+import research as _rssp19                                                    # noqa: E402
+import present as _prsp19                                                     # noqa: E402
+import districtoilfield as _dosp19                                            # noqa: E402
+sys.path[:] = _pathsp19
+_ensp19 = _rdsp19.district_rules()
+_brsp19 = {_k: _v["spacing_in_brief"] for _k, _v in _ensp19.items() if isinstance(_v.get("spacing_in_brief"), dict)}
+_firstsp19 = [_k for _k, _v in _ensp19.items() if _v.get("spacing")][:23]
+_STsp19 = "Sterling County Underground Water Conservation District"
+# Restated 2026-12-19: twenty more entries hold a brief (the block after the next), and this check holds the
+# first twenty
+# Restated again the same day: Uvalde County UWCD's brief came after the rest (its own block, at the end)
+_onesp19 = {_k: _v for _k, _v in _brsp19.items() if _k in _firstsp19 and _k != "Uvalde County UWCD"}
+check(list(_onesp19) == [_k for _k in _firstsp19
+                        if _k not in ("Garza County UWCD", "Lone Wolf GCD", "Uvalde County UWCD")]
+      and len(_onesp19) == 20
+      and all(set(_v) <= {"says", "line_ft", "line_for", "ask"} and _v.get("says")
+              and not str(_v["says"]).endswith(".") and ("line_ft" in _v) == ("line_for" in _v)
+              and ("line_ft" not in _v or (type(_v["line_ft"]) is int and _v["line_ft"] > 0))
+              and not _prsp19.OILGAS.search(str(_v["says"])) for _v in _onesp19.values())
+      and sorted(_k for _k, _v in _onesp19.items() if "line_ft" not in _v)
+      == ["Bluebonnet GCD", "Clearwater UWCD", "Middle Trinity GCD",
+          "Trinity Glen Rose Groundwater Conservation District"]
+      and sorted(_k for _k, _v in _onesp19.items() if _v.get("ask"))
+      == ["Bluebonnet GCD", "Clearwater UWCD", "Prairielands GCD"]
+      and max(_v.get("line_ft", 0) for _v in _onesp19.values()) == 330 == _onesp19[_STsp19]["line_ft"],
+      "twenty entries hold their spacing reading in brief, the first twenty in the store's order but two scans and "
+      "one not extracted: a sentence with no word the developer presentation drops, a distance from every property "
+      "line with the well it is asked of where the rules ask one, and a question where they leave it to the district")
+
+
+def _rdsp(gcd, acres=200.0, bare=False):
+    """The water read of a made-up parcel in a district; bare, with the district's entry read without its brief."""
+    rd = lambda: _rdsp19.water_readiness({"parcel.gcd": gcd, "parcel.county": "Nowhere",   # noqa: E731
+                                          "parcel.major_aquifer": "TRINITY", "parcel.gross_acres": acres},
+                                         {"water_afy": 300.0})
+    if not bare:
+        return rd()
+    r = {_k: _v for _k, _v in _ensp19[gcd].items() if _k != "spacing_in_brief"}
+    orig = _rdsp19.district_rule
+    _rdsp19.district_rule = lambda g: (gcd, r)
+    try:
+        return rd()
+    finally:
+        _rdsp19.district_rule = orig
+
+
+_smsp19, _edsp19, _owsp19 = _rdsp(_STsp19, 5.0), _rdsp(_STsp19, 7.8), _rdsp(_STsp19, 7.9)
+_exsp19 = [_x for _x in _smsp19["confirm"] if "exception to its spacing rule" in _x]
+check([_f for _f in _smsp19["facts"] if "'s rules on spacing: " in _f][0].startswith(
+          f"{_STsp19}'s rules on spacing: no new well is drilled closer than 330 feet to any property line, except "
+          "within the City of Sterling City (Rule 5.102(b)); a non-exempt well stands 660 feet")
+      and _exsp19 == [f"{_STsp19}: whether it would grant an exception to its spacing rule for a well on this "
+                      "tract — were its 5.0 acres one circle, the centre would lie 263 feet from the edge, short of "
+                      "the 330 feet the rules ask of a new well outside the City of Sterling City"]
+      and any("the centre would lie 328 feet from the edge, short of the 330 feet" in _x for _x in _edsp19["confirm"])
+      and not any("exception to its spacing rule" in _x for _x in _owsp19["confirm"])
+      and all((_c["method"], _c["request_kind"], _c["authority"]) == ("ask", "water", _STsp19)
+              for _c in [_rssp19.classify(_exsp19[0], {"gcd": _STsp19}, "water")])
+      and all(_smsp19[_x] == _rdsp(_STsp19, 5.0, bare=True)[_x] for _x in ("score", "penalties", "estimates")),
+      "the read says Sterling County UWCD's spacing, and of 5 acres, or 7.8, that were the tract one circle its centre "
+      "would lie short of the 330 feet the rules ask, so it asks the district for an exception, which the research "
+      "plan sends to the district; of 7.9 acres it asks nothing, a circle of 330 feet being 7.85 acres")
+_dfsp19 = []
+for _k in sorted(_brsp19):
+    _with, _without = _rdsp(_k), _rdsp(_k, bare=True)
+    _extra = [_f for _f in _with["facts"] if _f not in _without["facts"]]
+    _ask = [_x for _x in _with["confirm"] if _x not in _without["confirm"]]
+    _route = [_rssp19.classify(_x, {"gcd": _k}, "water") for _x in _ask]
+    if (_with["score"] != _without["score"] or _with["penalties"] != _without["penalties"]
+            or _with["estimates"] != _without["estimates"] or len(_extra) != 1
+            or not _extra[0].startswith(f"{_k}'s rules on spacing: {_brsp19[_k]['says']} (")
+            or _ask != ([f"{_k}: {_brsp19[_k]['ask']}"] if _brsp19[_k].get("ask") else [])
+            or any((_c["method"], _c["request_kind"], _c["authority"]) != ("ask", "water", _k) for _c in _route)
+            or _dosp19.briefs(_k)[-1] != f"{_k}'s rules on spacing: {_brsp19[_k]['says']}"):
+        _dfsp19.append(_k)
+check(not _dfsp19,
+      f"  each of the {len(_brsp19)} entries adds its one fact to the read of 200 acres and at most its one question, "
+      "which the research plan sends to the district, moves no score, penalty or estimate, and gives the oilfield "
+      f"lens the same sentence ({_dfsp19 or 'none differs'})")
+del (_pathsp19, _rdsp19, _rssp19, _prsp19, _dosp19, _ensp19, _brsp19, _firstsp19, _STsp19, _rdsp, _smsp19, _edsp19,
+     _owsp19, _exsp19, _dfsp19, _k, _with, _without, _extra, _ask, _route, _onesp19)
+
+# -------------------- twenty more districts' spacing rules in brief (2026-12-19)
+# The next twenty entries in the store's order that hold a spacing reading, Central Texas GCD to Hemphill County
+# UWCD, hold it in brief as the block above describes. Fourteen ask one distance from every property line of a well
+# they name, from 50 feet to Kinney County GCD's 300 yards, which a non-exempt well keeps from a neighbouring line
+# unless the neighbour files a statement of no objection: a tract of under 58.42 acres has no point that far from
+# all its lines. Six set the distance by a well's rate, or by its owner's cement, and give none. None leaves a figure
+# to the district.
+print("\ntwenty more districts' spacing rules in brief")
+_pathsb19 = list(sys.path)
+sys.path.insert(0, _REPO)
+sys.path.insert(0, os.path.join(_REPO, "platform", "portal"))
+import readiness as _rdsb19                                                   # noqa: E402
+import research as _rssb19                                                    # noqa: E402
+import present as _prsb19                                                     # noqa: E402
+sys.path[:] = _pathsb19
+_ensb19 = _rdsb19.district_rules()
+_nextsb19 = [_k for _k, _v in _ensb19.items() if _v.get("spacing")][23:43]
+_brsb19 = {_k: _ensb19[_k].get("spacing_in_brief") for _k in _nextsb19}
+_KIsb19 = "Kinney County Groundwater Conservation District"
+check(len(_nextsb19) == 20 and _nextsb19[0] == "Central Texas Groundwater Conservation District"
+      and _nextsb19[-1] == "Hemphill County Underground Water Conservation District"
+      and all(isinstance(_v, dict) and set(_v) <= {"says", "line_ft", "line_for"} and _v.get("says")
+              and not str(_v["says"]).endswith(".") and ("line_ft" in _v) == ("line_for" in _v)
+              and ("line_ft" not in _v or (type(_v["line_ft"]) is int and _v["line_ft"] > 0))
+              and not _prsb19.OILGAS.search(str(_v["says"])) for _v in _brsb19.values())
+      and sorted(_k for _k, _v in _brsb19.items() if "line_ft" not in _v)
+      == ["Coastal Bend Groundwater Conservation District", "Colorado County Groundwater Conservation District",
+          "Refugio Groundwater Conservation District", "Sutton County Underground Water Conservation District",
+          "Texana Groundwater Conservation District", "Victoria County Groundwater Conservation District"]
+      and max(_v.get("line_ft", 0) for _v in _brsb19.values()) == 900 == _brsb19[_KIsb19]["line_ft"]
+      # Restated 2026-12-19: thirty more hold a brief (the last spacing block), and forty of the first forty-three
+      and sum(isinstance(_ensb19[_k].get("spacing_in_brief"), dict)
+              for _k in [_k for _k, _v in _ensb19.items() if _v.get("spacing")][:43]) == 41,
+      "the next twenty entries in the store's order hold their spacing reading in brief, fourteen with a distance from "
+      "every property line, Kinney County GCD's 300 yards the largest, and six with none: forty-one of the first "
+      "forty-three, Uvalde County UWCD's among them since")
+
+
+def _rdsb(acres):
+    """The water read of a made-up parcel in Kinney County GCD."""
+    return _rdsb19.water_readiness({"parcel.gcd": _KIsb19, "parcel.county": "Nowhere",
+                                    "parcel.major_aquifer": "TRINITY", "parcel.gross_acres": acres},
+                                   {"water_afy": 300.0})
+
+
+_exsb19 = [[_x for _x in _rdsb(_a)["confirm"] if "exception to its spacing rule" in _x] for _a in (50.0, 58.4, 58.5)]
+check(_exsb19[0] == [f"{_KIsb19}: whether it would grant an exception to its spacing rule for a well on this tract — "
+                     "were its 50 acres one circle, the centre would lie 832 feet from the edge, short of the 900 feet "
+                     "the rules ask of a non-exempt well, unless the neighbour files a statement of no objection"]
+      and len(_exsb19[1]) == 1 and "the centre would lie 899 feet from the edge, short of the 900" in _exsb19[1][0]
+      and _exsb19[2] == []
+      and (lambda _c: (_c["method"], _c["request_kind"], _c["authority"]))(
+          _rssb19.classify(_exsb19[0][0], {"gcd": _KIsb19}, "water")) == ("ask", "water", _KIsb19),
+      "of 50 acres, or 58.4, Kinney County GCD is asked for an exception, a circle of 900 feet being 58.42 acres; of "
+      "58.5 it is not, and the research plan sends the question to the district")
+del _pathsb19, _rdsb19, _rssb19, _prsb19, _ensb19, _nextsb19, _brsb19, _KIsb19, _rdsb, _exsb19
+
+# -------------------- the narration builder says one well and one acre-foot, and a volume under one (2026-12-19)
+# The video's narration builder reads the water read's cap sentence by a pattern of its own, which took the tract's
+# volume as a whole number alone. The water read says a volume under one acre-foot to two decimals, or as under 0.01,
+# and such a tract got no narrated line of the cap. The builder said a figure of one as "1 acre-feet", and a count of
+# one well as "1 water wells on record" with a median of one. It runs against a live portal and is not imported
+# here: its pattern and its acre_feet helper are read out of its source and run on the read's own sentences.
+print("\nthe narration builder says one well and one acre-foot, and a volume under one")
+_srcnr19 = open(os.path.join(_REPO, "platform", "video", "ctx", "build_narration.py"), encoding="utf-8").read()
+_capnr19 = _re.compile(_re.search(r'^CAP = re\.compile\(r"(.+)"\)$', _srcnr19, _re.M).group(1))
+_nsnr19 = {}
+exec(_re.search(r"^def acre_feet\(v\):.*?(?=^\S)", _srcnr19, _re.M | _re.S).group(0), _nsnr19)
+_pathnr19 = list(sys.path)
+sys.path.insert(0, _REPO)
+import readiness as _rdnr19                                                   # noqa: E402
+sys.path[:] = _pathnr19
+_MCnr19 = "McMullen Groundwater Conservation District"
+_capsnr19 = [next(_f for _f in _rdnr19.water_readiness({"parcel.gcd": _MCnr19, "parcel.gross_acres": _a},
+                                                       {"water_afy": 300.0})["facts"] if "cap production at" in _f)
+             for _a in (200.0, 1.0, 0.002)]
+check([_capnr19.search(_f).groups() for _f in _capsnr19] == [("0.5", "100"), ("0.5", "0.50"), ("0.5", "under 0.01")]
+      and [_nsnr19["acre_feet"](_v) for _v in ("1", "about 1", "0.5", "about 0.50", "under 0.01", "about 1,000")]
+      == ["1 acre-foot", "about 1 acre-foot", "0.5 acre-feet", "about 0.50 acre-feet", "under 0.01 acre-feet",
+          "about 1,000 acre-feet"]
+      and 'on = m.group(2) if m.group(2).startswith("under") else f"about {m.group(2)}"' in _srcnr19
+      and "{acre_feet(m.group(1))} per contiguous acre" in _srcnr19
+      # Restated 2026-12-19: a figure set by management zone is said between the tract and the layers (the zone block)
+      and "{acre_feet(on)} on this tract{zone_said(cap)}{each}." in _srcnr19
+      and "m = CAP.search(cap)" in _srcnr19 and "acre-ft/yr\", cap)" not in _srcnr19,
+      "the narration builder's own pattern reads McMullen GCD's cap sentence of 200 acres, of 1 acre at 0.50 acre-feet "
+      "and of a sliver at under 0.01, where it read the first alone; it says one acre-foot as one and the rest with "
+      "their noun, and a volume under 0.01 without an about")
+check("one = sm[\"supply_wells\"] == 1" in _srcnr19
+      and "{sm['supply_wells']} water {'well' if one else 'wells'} on record within" in _srcnr19
+      and "{med}depth" in _srcnr19 and "{'' if one else 'a median '}" in _srcnr19 and "{med}reported yield" in _srcnr19
+      and "water wells on record within" not in _srcnr19,
+      "  and a count of one water well as one, with its own depth, level and yield, where it said 1 water wells and a "
+      "median of one")
+del _srcnr19, _capnr19, _nsnr19, _pathnr19, _rdnr19, _MCnr19, _capsnr19
+
+# -------------------- the rest of the districts' spacing rules in brief (2026-12-19)
+# Every entry after the second batch in the store's order that holds a spacing reading holds it in brief, but the
+# seven whose rules are scans: thirty more, seventy in all. Twenty-five ask one distance from every property line of
+# a well they name, Glasscock GCD's 660 feet the largest: a tract under 31.42 acres has no point that far from all
+# its lines. Five give none: Northern Trinity GCD and Culberson County GCD space a well from other wells alone,
+# Culberson County's by a quarter mile from any well its permittee does not own; Rusk County GCD sets a well back by
+# its rate; Crockett County GCD lets a pressure-cemented well come nearer; Southeast Texas GCD leaves it to the state.
+# The ten entries that keep their spacing only in the reading are the nine whose rules are scans and Uvalde County
+# UWCD's, whose distances were not extracted.
+print("\nthe rest of the districts' spacing rules in brief")
+_pathsc19 = list(sys.path)
+sys.path.insert(0, _REPO)
+sys.path.insert(0, os.path.join(_REPO, "platform", "portal"))
+import readiness as _rdsc19                                                   # noqa: E402
+import research as _rssc19                                                    # noqa: E402
+import present as _prsc19                                                     # noqa: E402
+sys.path[:] = _pathsc19
+_ensc19 = _rdsc19.district_rules()
+_spsc19 = [_k for _k, _v in _ensc19.items() if _v.get("spacing")]
+_brsc19 = {_k: _ensc19[_k].get("spacing_in_brief") for _k in _spsc19[43:]}
+_GLsc19 = "Glasscock Groundwater Conservation District"
+# Restated again the same day: Uvalde County UWCD's spacing is read and in brief (its own block, at the end)
+_LEFTsc19 = ["Garza County UWCD", "Lone Wolf GCD",
+             "Plateau Underground Water Conservation and Supply District",
+             "Red River Groundwater Conservation District", "Red Sands Groundwater Conservation District",
+             "Coke County UWCD", "Southern Trinity Groundwater Conservation District", "Clear Fork GCD",
+             "Starr County GCD"]
+check(len(_spsc19) == 80 and [_k for _k in _spsc19 if not isinstance(_ensc19[_k].get("spacing_in_brief"), dict)]
+      == _LEFTsc19
+      and all(set(_v) <= {"says", "line_ft", "line_for"} and _v.get("says")
+              and not str(_v["says"]).endswith(".") and ("line_ft" in _v) == ("line_for" in _v)
+              and ("line_ft" not in _v or (type(_v["line_ft"]) is int and _v["line_ft"] > 0))
+              and not _prsc19.OILGAS.search(str(_v["says"])) for _v in _brsc19.values() if isinstance(_v, dict))
+      and len([_v for _v in _brsc19.values() if isinstance(_v, dict)]) == 30
+      and sorted(_k for _k, _v in _brsc19.items() if isinstance(_v, dict) and "line_ft" not in _v)
+      == ["Crockett County GCD", "Culberson County GCD", "Northern Trinity Groundwater Conservation District",
+          "Rusk County Groundwater Conservation District", "Southeast Texas Groundwater Conservation District"]
+      and max(_v.get("line_ft", 0) for _v in _brsc19.values() if isinstance(_v, dict)) == 660
+      == _brsc19[_GLsc19]["line_ft"],
+      "thirty more entries hold their spacing reading in brief, seventy of the eighty in all, twenty-five with a "
+      "distance from every property line, Glasscock GCD's 660 feet the largest; the nine left are scans")
+
+
+def _rdsc(acres):
+    """The water read of a made-up parcel in Glasscock GCD."""
+    return _rdsc19.water_readiness({"parcel.gcd": _GLsc19, "parcel.county": "Nowhere",
+                                    "parcel.major_aquifer": "TRINITY", "parcel.gross_acres": acres},
+                                   {"water_afy": 300.0})
+
+
+_exsc19 = [[_x for _x in _rdsc(_a)["confirm"] if "exception to its spacing rule" in _x] for _a in (30.0, 31.4, 31.5)]
+check(_exsc19[0] == [f"{_GLsc19}: whether it would grant an exception to its spacing rule for a well on this tract — "
+                     "were its 30 acres one circle, the centre would lie 644 feet from the edge, short of the 660 feet "
+                     "the rules ask of a well drilled since April 15, 1986"]
+      and len(_exsc19[1]) == 1 and "the centre would lie 659 feet from the edge, short of the 660" in _exsc19[1][0]
+      and _exsc19[2] == []
+      and (lambda _c: (_c["method"], _c["request_kind"], _c["authority"]))(
+          _rssc19.classify(_exsc19[0][0], {"gcd": _GLsc19}, "water")) == ("ask", "water", _GLsc19),
+      "of 30 acres, or 31.4, Glasscock GCD is asked for an exception, a circle of 660 feet being 31.42 acres; of 31.5 "
+      "it is not, and the research plan sends the question to the district")
+del _pathsc19, _rdsc19, _rssc19, _prsc19, _ensc19, _spsc19, _brsc19, _GLsc19, _LEFTsc19, _rdsc, _exsc19
+
+# -------------------- a rule that reaches a data center at any volume (2026-12-19)
+# Evergreen UWCD's Rule 7.13 asks a well for monitoring of a permit over 4,000 acre-feet a year, and of any permit
+# for power generation or a data or computing center: 'Monitoring wells shall be required for permits for power
+# generation and/or data/computing centers'. The water read held a need to the volume alone, so a data center's
+# assumed 1,500 acre-feet a year was told nothing of it. The item names the uses it reaches whatever their volume, and
+# a target of such a use is told so, in place of the line its need would bring.
+print("\na rule that reaches a data center at any volume")
+_pathev19 = list(sys.path)
+sys.path.insert(0, _REPO)
+sys.path.insert(0, os.path.join(_REPO, "platform", "portal"))
+import readiness as _rdev19                                                   # noqa: E402
+import research as _rsev19                                                    # noqa: E402
+sys.path[:] = _pathev19
+_anyev19 = [(_k, _t) for _k, _v in _rdev19.district_rules().items() for _t in _v.get("application_thresholds") or []
+            if isinstance(_t, dict) and "at_any_volume_for" in _t]
+
+
+def _rdev(use, need):
+    """The water read of a made-up 200-acre parcel in Evergreen UWCD, for a target of a use and a need."""
+    return _rdev19.water_readiness({"parcel.gcd": "Evergreen UWCD", "parcel.county": "Nowhere",
+                                    "parcel.gross_acres": 200.0},
+                                   dict(_rdev19.TARGETS[use], use=use, water_afy=need))
+
+
+_lnev19 = ("Evergreen UWCD: the rules ask a well provided to the District for monitoring of any permit for a data "
+           "center, whatever its volume (Rule 7.13)")
+_dcev19, _dc6ev19, _inev19 = _rdev("data_center", 1500.0), _rdev("data_center", 6000.0), _rdev("industrial", 6000.0)
+check(_anyev19 == [("Evergreen UWCD", _anyev19[0][1])] and _anyev19[0][1]["at_any_volume_for"] == ["data_center"]
+      and _anyev19[0][1]["rule"] == "Rule 7.13"
+      and _lnev19 in _dcev19["confirm"] and not any("Rule 7.13" in _x and _x != _lnev19 for _x in _dcev19["confirm"])
+      and [_x for _x in _dc6ev19["confirm"] if "Rule 7.13" in _x] == [_lnev19]
+      and [_x for _x in _inev19["confirm"] if "Rule 7.13" in _x] != [] and _lnev19 not in _inev19["confirm"]
+      and (lambda _c: (_c["method"], _c["request_kind"], _c["authority"]))(
+          _rsev19.classify(_lnev19, {"gcd": "Evergreen UWCD"}, "water")) == ("ask", "water", "Evergreen UWCD"),
+      "Evergreen UWCD's Rule 7.13 is the one item that names a use; a data center is told of its monitoring well at "
+      "1,500 acre-feet a year and, once only, at 6,000, an industrial site of 6,000 by its volume as before, and the "
+      "research plan sends the question to the district")
+del _pathev19, _rdev19, _rsev19, _anyev19, _rdev, _lnev19, _dcev19, _dc6ev19, _inev19
+
+# -------------------- Uvalde County UWCD's spacing, read from its Rule 12.1 (2026-12-19)
+# Uvalde County UWCD's entry said that Rule 12 governs spacing and production together and that its distances were not
+# extracted. Its rules are held as text, and Rule 12.1 is read into the entry and in brief: a new or re-equipped well
+# stands from the nearest existing well a foot for each gallon a minute of the two wells' rates together, never more
+# than 1,500 feet, and the rule sets no distance from a property line. Seventy-one entries hold their spacing in brief,
+# and the nine left are the scans.
+print("\nUvalde County UWCD's spacing, read from its Rule 12.1")
+_pathuv19 = list(sys.path)
+sys.path.insert(0, _REPO)
+import readiness as _rduv19                                                   # noqa: E402
+sys.path[:] = _pathuv19
+_enuv19 = _rduv19.district_rules()["Uvalde County UWCD"]
+_rdgv19 = _rduv19.water_readiness({"parcel.gcd": "Uvalde County UWCD", "parcel.gross_acres": 200.0},
+                                  {"water_afy": 300.0})
+check("not extracted" not in _enuv19["spacing"] and _enuv19["spacing"].startswith("Rule 12.1(a): a new or re-equipped")
+      and "no spacing of more than 1,500 feet" in _enuv19["spacing"]
+      and set(_enuv19["spacing_in_brief"]) == {"says"}
+      and "never more than 1,500 feet" in _enuv19["spacing_in_brief"]["says"]
+      and any(_f.startswith("Uvalde County UWCD's rules on spacing: a new or re-equipped well applied for on or after "
+                            "December 10, 2002") for _f in _rdgv19["facts"])
+      and sum(isinstance(_v.get("spacing_in_brief"), dict) for _v in _rduv19.district_rules().values()) == 71,
+      "Uvalde County UWCD's spacing is read from its Rule 12.1 and said in brief, a foot a gallon a minute of the two "
+      "rates together up to 1,500 feet and no distance from the line: seventy-one entries in all")
+del _pathuv19, _rduv19, _enuv19, _rdgv19
+
+# -------------------- the film's market line says the census tract's figures as the tract's (2026-12-19)
+# The Central Texas film said "the Census puts Lampasas County's median home value at $335,800": that is census tract
+# 48281950302's median, and the county's is $250,400. The presentation's market card labelled every median the
+# county's, though the summary holds the census tract's wherever the parcel's tract is in the file, and printed a
+# median the Census codes at the top or bottom of its table as dollars, $2,000,001 for "$2,000,000 or more". The
+# builder's wells line stopped the build where the drillers' reports give no depth or level. Both of its lines are
+# helpers now, read out of its source and run here, and the summary carries the Census's words for a coded median.
+print("\nthe film's market line says the census tract's figures as the tract's")
+_srcmk19 = open(os.path.join(_REPO, "platform", "video", "ctx", "build_narration.py"), encoding="utf-8").read()
+_nsmk19 = {}
+for _nmk19 in ("wells_line", "market_line"):
+    exec(_re.search(r"^def " + _nmk19 + r"\(.*?(?=^\S)", _srcmk19, _re.M | _re.S).group(0), _nsmk19)
+_pathmk19 = list(sys.path)
+sys.path.insert(0, os.path.join(_REPO, "platform", "etl"))
+import market as _mkmk19                                                      # noqa: E402
+sys.path[:] = _pathmk19
+_lamk19, _lcmk19 = _mkmk19.summary("48281950302", "Lampasas")["acs"], _mkmk19.summary(None, "Lampasas")["acs"]
+_dlmk19, _cnmk19 = _mkmk19.summary("48113007604", "Dallas")["acs"], _mkmk19.summary("48085030302", "Collin")["acs"]
+_mlmk19 = _nsmk19["market_line"]
+check(_lamk19["level"] == "tract" and (_lamk19["median_value"], _lamk19["median_rent"]) == (335800, 1250)
+      and _lcmk19["level"] == "county" and (_lcmk19["median_value"], _lcmk19["median_rent"]) == (250400, 1059)
+      # Restated 2026-12-19: FHFA's index is said with the census tract or county it is of and its years
+      and _mlmk19("Lampasas", _lamk19, {"level": "tract", "year": 2025, "chg_5y": 31.2})
+      == "Market: the Census puts the median home value in this land's census tract at $335,800 and the median rent "
+         "at $1,250 a month; FHFA's house price index for this land's census tract rose 31% from 2020 to 2025."
+      and _mlmk19("Lampasas", _lcmk19, {"level": "county", "year": 2025, "chg_5y": -3.4})
+      == "Market: the Census puts the median home value in Lampasas County at $250,400 and the median rent at $1,059 "
+         "a month; FHFA's house price index for Lampasas County fell 3% from 2020 to 2025."
+      and "County's median home value" not in _srcmk19 and "market_line(c, hm[\"acs\"], hm.get(\"hpi\"))" in _srcmk19,
+      "the film says Lampasas's census tract median, $335,800, as the census tract's and the county's, $250,400, as "
+      "the county's, where it called the tract's figure the county's; a fall in FHFA's index is said as one")
+check(_dlmk19["value_coded"] == "$2,000,000 or more" and _dlmk19["median_rent"] is None
+      and _dlmk19["rent_coded"] is None and _cnmk19["rent_coded"] == "$3,500 or more"
+      and _cnmk19["value_coded"] is None and _lamk19["value_coded"] is None and _lamk19["rent_coded"] is None
+      and _mlmk19("Dallas", _dlmk19, None)
+      == "Market: the Census puts the median home value in this land's census tract at $2,000,000 or more."
+      and _mlmk19("Collin", dict(_cnmk19, median_value=None), {"chg_5y": None})
+      == "Market: the Census puts the median rent in this land's census tract at $3,500 or more a month."
+      and _mlmk19("Kerr", {"level": "county", "median_value": None, "median_rent": None}, {"chg_5y": 5}) is None,
+      "  and says a coded median in the Census's words, $2,000,000 or more and $3,500 or more a month, never as "
+      "dollars; leaves out a median not published, and says nothing where neither is")
+_srcpj19 = open(os.path.join(_REPO, "platform", "portal", "static", "present.js"), encoding="utf-8").read()
+check("const acsWhere = a => a.level === 'tract' ? 'Census tract' : 'County';" in _srcpj19
+      and "${acsWhere(hm.acs)} median home value" in _srcpj19 and "${acsWhere(hm.acs)} median rent" in _srcpj19
+      and "acsMoney(hm.acs.median_value, hm.acs.value_coded, '')" in _srcpj19
+      and "acsMoney(hm.acs.median_rent, hm.acs.rent_coded, ' a month')" in _srcpj19
+      and "<div>County median home value</div>" not in _srcpj19,
+      "  the presentation's market card names the census tract or the county the medians are of, and prints a coded "
+      "median in the Census's words and an unpublished one as not published")
+_wlmk19 = _nsmk19["wells_line"]
+check(_wlmk19({"supply_wells": 12, "median_depth_ft": 310.0, "median_level_ft": 120.0, "median_yield_gpm": 15.0}, 2)
+      == "12 water wells on record within 2 miles: median depth 310 feet, water found at a median 120 feet while "
+         "drilling, median reported yield 15 gallons a minute."
+      and _wlmk19({"supply_wells": 1, "median_depth_ft": 310.0, "median_level_ft": None,
+                   "median_yield_gpm": None}, 2) == "1 water well on record within 2 miles: depth 310 feet."
+      and _wlmk19({"supply_wells": 3, "median_depth_ft": None, "median_level_ft": None,
+                   "median_yield_gpm": None}, 2.5) == "3 water wells on record within 2.5 miles."
+      and "lines.append(L(wells_line(sm, (f[\"wat\"] or {}).get(\"radius_mi\", 2))" in _srcmk19,
+      "  the wells line says the depth, level and yield the drillers' reports give, and leaves out a median they do "
+      "not, where a missing depth or level stopped the build")
+del _srcmk19, _nsmk19, _nmk19, _pathmk19, _mkmk19, _lamk19, _lcmk19, _dlmk19, _cnmk19, _mlmk19, _srcpj19, _wlmk19
+
+# -------------------- the house-price index says whose it is and which years, and fiber at nought (2026-12-19)
+# The film and the presentation's market card said FHFA's five-year change as "up 68% over five years" and "House
+# prices +67.8% over five years", without saying it is census tract 48281950302's series and that its five years
+# are 2020 to 2025: a tract's series can end early, Dallas County's census tract 48113007604's in 2021. Both now say
+# the census tract or county the index is of, and its years. A fiber distance of nought, a provider in the census
+# block at the tract's centre, read "0.0 mi away" on the card and "0.0 miles away" in the film.
+print("\nthe house-price index says whose it is and which years, and fiber at nought")
+_srcfh19 = open(os.path.join(_REPO, "platform", "video", "ctx", "build_narration.py"), encoding="utf-8").read()
+_nsfh19 = {}
+for _nfh19 in ("market_line", "internet_line"):
+    exec(_re.search(r"^def " + _nfh19 + r"\(.*?(?=^\S)", _srcfh19, _re.M | _re.S).group(0), _nsfh19)
+_pathfh19 = list(sys.path)
+sys.path.insert(0, os.path.join(_REPO, "platform", "etl"))
+import market as _mkfh19                                                      # noqa: E402
+sys.path[:] = _pathfh19
+_lafh19, _lcfh19 = _mkfh19.summary("48281950302", "Lampasas"), _mkfh19.summary(None, "Lampasas")
+_dlfh19 = _mkfh19.summary("48113007604", "Dallas")
+_mlfh19, _ilfh19 = _nsfh19["market_line"], _nsfh19["internet_line"]
+check((_lafh19["hpi"]["level"], _lafh19["hpi"]["year"]) == ("tract", 2025)
+      and (_lcfh19["hpi"]["level"], _lcfh19["hpi"]["year"]) == ("county", 2025)
+      and (_dlfh19["hpi"]["level"], _dlfh19["hpi"]["year"]) == ("tract", 2021)
+      and _mlfh19("Lampasas", _lafh19["acs"], _lafh19["hpi"]).endswith(
+          "; FHFA's house price index for this land's census tract rose 68% from 2020 to 2025.")
+      and _mlfh19("Lampasas", _lcfh19["acs"], _lcfh19["hpi"]).endswith(
+          "; FHFA's house price index for Lampasas County rose 63% from 2020 to 2025.")
+      and _mlfh19("Dallas", _dlfh19["acs"], _dlfh19["hpi"])
+      == "Market: the Census puts the median home value in this land's census tract at $2,000,000 or more; FHFA's "
+         "house price index for this land's census tract rose 24% from 2016 to 2021."
+      and _mlfh19("Lampasas", _lcfh19["acs"], {"level": "county", "chg_5y": 5.0}).endswith("$1,059 a month."),
+      "the film says FHFA's five-year change of Lampasas's census tract and of the county as each one's, from 2020 to "
+      "2025, and of a Dallas census tract whose series ends early as 2016 to 2021, where it said over five years")
+check(_ilfh19({"fiber_provider": "Example Fiber", "fiber_m": 0.0})
+      == "Internet: fiber is offered by Example Fiber in the census block at this land's centre, by the FCC's map."
+      and _ilfh19({"fiber_provider": "Example Fiber", "fiber_m": 3218.7})
+      == "Internet: fiber is offered by Example Fiber 2.0 miles away, by the FCC's map."
+      and _ilfh19({"fiber_m": 0.0}) is None
+      and "lines.append(L(internet_line(su) or" in _srcfh19 and "su.get('fiber_m', 0) / 1609.344" not in _srcfh19,
+      "  and fiber at a distance of nought as a provider in the census block at the land's centre, not 0.0 miles away")
+_srcpjfh19 = open(os.path.join(_REPO, "platform", "portal", "static", "present.js"), encoding="utf-8").read()
+check("<div>${acsWhere(hm.hpi)} house prices</div><div>${hpiText(hm.hpi)}</div>" in _srcpjfh19
+      and "% over ${h.year - 5}–${h.year}" in _srcpjfh19 and "% in ${h.year}" in _srcpjfh19
+      and "<div>House prices</div>" not in _srcpjfh19 and "'% over five years'" not in _srcpjfh19
+      and "const CENTRE_BLOCK = \"in the census block at the tract's centre\";" in _srcpjfh19
+      and "${su.fiber_m === 0 ? CENTRE_BLOCK : mi(su.fiber_m) + ' away'}" in _srcpjfh19
+      and "o.fiber_m === 0 ? 'fiber ' + CENTRE_BLOCK" in _srcpjfh19,
+      "  the market card's house-price row names the census tract or county and its years, and the internet row says "
+      "fiber at nought in the census block at the tract's centre")
+del _srcfh19, _nsfh19, _nfh19, _pathfh19, _mkfh19, _lafh19, _lcfh19, _dlfh19, _mlfh19, _ilfh19, _srcpjfh19
+
+# -------------------- the film names each water plan, and the readiness text a target as it states (2026-12-19)
+# The film's water line said "the State Water Plan projects Lampasas County's demand at 5,427 acre-feet a year in
+# 2030": the 2022 plan's figure, where the page holds beside it the 2027 cycle's, from the regional plans adopted in
+# 2026, 6,230. Loving County's is 7,542 in the one and 12,050 in the other. The builder's line names the 2022 plan and
+# gives the 2027 cycle's 2030 demand, read from the line's whole text, since the card's head stops at its first dash.
+# The readiness text said "0 MW · 0 acre-ft/yr" of a land investment, which states neither; it says only what a
+# target states now, and the sweep holds the text's target line, which none of its lists held.
+print("\nthe film names each water plan, and the readiness text a target as it states")
+_srcpl19 = open(os.path.join(_REPO, "platform", "video", "ctx", "build_narration.py"), encoding="utf-8").read()
+_nspl19 = {"re": _re}
+exec(_re.search(r"^PLAN = re\.compile\(.*?(?=^def )", _srcpl19, _re.M | _re.S).group(0), _nspl19)
+exec(_re.search(r"^def plan_line\(.*?(?=^\S)", _srcpl19, _re.M | _re.S).group(0), _nspl19)
+_pathpl19 = list(sys.path)
+sys.path[:0] = [_REPO, os.path.join(_REPO, "platform", "etl"), os.path.join(_REPO, "platform", "qa")]
+import sitelines as _slpl19                                                   # noqa: E402
+import waterplan as _wppl19                                                   # noqa: E402
+import readiness as _rdpl19                                                   # noqa: E402
+import engine_sweep as _espl19                                                # noqa: E402
+sys.path[:] = _pathpl19
+_plpl19 = _nspl19["plan_line"]
+_lapl19 = _plpl19("Lampasas", _slpl19.water_plan_line({"parcel.county": "Lampasas"}))
+_lvpl19 = _plpl19("Loving", _slpl19.water_plan_line({"parcel.county": "Loving"}))
+_d27pl19 = {_c: f"{_wppl19.cycle(_c, '2027')['demand']['2030']:,.0f}" for _c in ("Lampasas", "Loving")}
+_hdpl19 = ("state water plan: Lampasas County's water user groups project demand of 5,427 acre-ft/yr in 2030 and "
+           "6,419 in 2070 against existing supply of 4,442 in 2030; identified needs")
+check(_lapl19 == "And the region: the 2022 State Water Plan projects Lampasas County's demand at 5,427 acre-feet a "
+                 "year in 2030 and 6,419 in 2070, against 4,442 of existing supply in 2030; the regional plans "
+                 f"adopted in 2026 for the 2027 plan put its 2030 demand at {_d27pl19['Lampasas']}."
+      and _lvpl19.startswith("And the region: the 2022 State Water Plan projects Loving County's demand at 7,542 ")
+      and _lvpl19.endswith(f"put its 2030 demand at {_d27pl19['Loving']}.")
+      and _plpl19("Lampasas", _hdpl19) == "And the region: the State Water Plan projects Lampasas County's demand at "
+                                         "5,427 acre-feet a year in 2030 and 6,419 in 2070, against 4,442 of existing "
+                                         "supply in 2030."
+      and _plpl19("Lampasas", "no figures here") is None
+      and "said = plan_line(c, plan.get(\"text\") or plan[\"head\"]) if plan else None" in _srcpl19,
+      "the film names the 2022 State Water Plan beside its figures and gives the 2027 cycle's 2030 demand, "
+      f"{_d27pl19['Lampasas']} acre-feet in Lampasas County and {_d27pl19['Loving']} in Loving County; from the "
+      "card's head alone it names no plan")
+_tlpl19 = _rdpl19.readiness_text(_rdpl19.readiness({"parcel.gross_acres": 300.0}, "land")).split("\n")[1]
+_tdpl19 = _rdpl19.readiness_text(_rdpl19.readiness({"parcel.gross_acres": 300.0}, "data_center")).split("\n")[1]
+check(_tlpl19 == "target: land investment · 100–5,000 acres"
+      and _tdpl19 == "target: data center · 150 MW · 1,500 acre-ft/yr · 200–600 acres"
+      and not _espl19.defects(_tlpl19) and _espl19.defects("target: land investment · 0 MW · 0 acre-ft/yr")
+      and "hits += defects(text.split(\"\\n\")[1])" in open(_espl19.__file__, encoding="utf-8").read(),
+      "  and the readiness text says a land investment's target with no load or need and a data center's with both; "
+      "the sweep holds that line, and would have caught the noughts")
+del _srcpl19, _nspl19, _pathpl19, _slpl19, _wppl19, _rdpl19, _espl19, _plpl19, _lapl19, _lvpl19, _d27pl19, _hdpl19
+del _tlpl19, _tdpl19
+
+# -------------------- a rulebook that carries no date counts its date as read in the districts table (2026-12-19)
+# Llano Estacado UWCD's rules are held as text and read for every topic, but they carry no adoption, amendment or
+# effective date anywhere, which the entry says in `undated`. The table showed the date open for good, with the next
+# step "read the remaining topic, or say the rules have none". It now counts the date read and absent, as it counts a
+# rulebook that draws no management zone, and the next step asks the District for the date.
+print("\na rulebook that carries no date counts its date as read in the districts table")
+_pathud19 = list(sys.path)
+sys.path.insert(0, os.path.join(_REPO, "platform", "bulk"))
+import district_table as _dtud19                                              # noqa: E402
+sys.path[:] = _pathud19
+_rsud19 = {_r["rules_key"]: _r for _r in _dtud19.rows()[0]}
+_LEud19 = "Llano Estacado Underground Water Conservation District"
+_mdud19 = open(os.path.join(_REPO, "platform", "docs", "groundwater-districts.md"), encoding="utf-8").read()
+check(_rsud19[_LEud19]["none"][-1] == "adopted / amended" and not _rsud19[_LEud19]["topics"]["adopted / amended"]
+      and _rsud19[_LEud19]["next"].startswith("every topic is read, but the rules carry no date anywhere: ask the ")
+      and [_k for _k, _r in _rsud19.items() if "adopted / amended" in _r["none"]] == [_LEud19]
+      and _dtud19.NONE_WORDS["adopted / amended"] == "no date in the rules (read)"
+      and "| adopted / amended | 95 | 5 | 1 |" in _mdud19 and "no date in the rules (read)" in _mdud19,
+      "Llano Estacado UWCD's date, which its rules state nowhere, is read and absent in the districts table, the one "
+      "such entry, and its next step asks the District for it; the five open are the districts nobody has read")
+del _pathud19, _dtud19, _rsud19, _LEud19, _mdud19
+
+# -------------------- the film says whose acreage the net line's second figure is (2026-12-19)
+# A short tract's lines say its acreage once, by the roll or by the mapped polygon, and then "Net developable:
+# 3,714.9 of 3,737.6 acres": the second figure is the drawn outline's, and only where the two differ by 5% or more,
+# or the outline alone puts the tract over the ask, does a line between say so. Kimble County's tract was said as
+# 3,723 acres and then 3,737.6, Burnet County's as 3,882 and then 3,870.9. The net line now says "of the drawn
+# outline's 3,737.6 acres" where no line has.
+print("\nthe film says whose acreage the net line's second figure is")
+_srcac19 = open(os.path.join(_REPO, "platform", "video", "ctx", "build_narration.py"), encoding="utf-8").read()
+_nsac19 = {}
+for _nac19 in ("n1", "outline_of"):
+    exec(_re.search(r"^def " + _nac19 + r"\(.*?(?=^\S)", _srcac19, _re.M | _re.S).group(0), _nsac19)
+_ofac19 = _nsac19["outline_of"]
+check(_ofac19(3723.0, 3737.6, False) == "the drawn outline's 3,737.6 acres"
+      and _ofac19(3882.0, 3870.9, False) == "the drawn outline's 3,870.9 acres"
+      and _ofac19(2499.5, 2541.3, True) == "2,541.3 acres" and _ofac19(3459.4, 3459.4, False) == "3,459.4 acres"
+      and "told = roll < MIN <= (g.get(\"gross_acres\") or 0) or gap >= 5" in _srcac19
+      and "{outline_of(roll, g['gross_acres'], told)}" in _srcac19,
+      "the net line says the drawn outline's acreage as the outline's where the tract was said by another figure and "
+      "no line said whose the second is, Kimble's 3,737.6 after 3,723 and Burnet's 3,870.9 after 3,882; as a bare "
+      "figure where a line said it, or where the two are one")
+del _srcac19, _nsac19, _nac19, _ofac19
+
+# -------------------- the film and the card say whose risk rating it is, and the tornadoes' own years (2026-12-19)
+# FEMA's National Risk Index rates census tracts and counties, and the hazards store gives a parcel its census tract's
+# rating where the release holds the tract, the county's otherwise, with the level beside it. The film said every
+# rating as the county's: Lampasas County's tract, relatively low, where the county's own is very low. The card read
+# "county level" of every one. And the tornado count is every track since 1950, said by both under the hail record's
+# years: Bell County's 18 tracks since 1950, 9 of them since 1996, were said as 18 since 1996.
+print("\nthe film and the card say whose risk rating it is, and the tornadoes' own years")
+_srcnr19 = open(os.path.join(_REPO, "platform", "video", "ctx", "build_narration.py"), encoding="utf-8").read()
+_nsnr19 = {}
+for _nnr19 in ("tornadoes", "hazards_line"):
+    exec(_re.search(r"^def " + _nnr19 + r"\(.*?(?=^\S)", _srcnr19, _re.M | _re.S).group(0), _nsnr19)
+_hlnr19, _tonr19 = _nsnr19["hazards_line"], _nsnr19["tornadoes"]
+_svnr19 = {"radius_mi": 10, "since": 1996, "hail_1in": 37, "tornado": 4, "tornado_since": 3, "tornado_from": 1950}
+check(_hlnr19("Lampasas", {"nri": {"level": "tract", "risk": "Relatively Low"}, "severe": _svnr19})
+      == "Hazards: FEMA's National Risk Index rates this land's census tract relatively low. Within 10 miles, NOAA "
+         "records 37 reports of inch-or-larger hail since 1996, and 4 tornadoes since 1950, 3 of them since 1996."
+      and _hlnr19("Lampasas", {"nri": {"level": "county", "risk": "Very Low"}, "severe": _svnr19}).startswith(
+          "Hazards: FEMA's National Risk Index rates Lampasas County very low. ")
+      and _hlnr19("Bell", {"nri": {"level": "tract", "risk": "Relatively Moderate"},
+                           "severe": dict(_svnr19, hail_1in=1, tornado=1, tornado_since=1)}).endswith(
+          "NOAA records 1 report of inch-or-larger hail since 1996, and 1 tornado since 1950, in 1996 or later.")
+      and _tonr19(6, 1, 1950, 1996) == "6 tornadoes since 1950, 1 of them since 1996"
+      and _tonr19(18, 18, 1950, 1996) == "18 tornadoes since 1950, all since 1996"
+      and _tonr19(2, 0, 1950, 1996) == "2 tornadoes since 1950, none since 1996"
+      and _tonr19(0, 0, 1950, 1996) == "no tornado since 1950"
+      and _tonr19(3, None, None, 1996) == "3 tornadoes on record"
+      and _hlnr19("Kerr", {"nri": {"level": "tract", "risk": None}, "severe": _svnr19}) is None
+      and _hlnr19("Kerr", {"nri": None, "severe": _svnr19}) is None
+      and "said = hazards_line(c, site.get(\"hazards\") or {})" in _srcnr19
+      and "rates the county {hz['nri']['risk'].lower()}" not in _srcnr19,
+      "the film's hazards line names the census tract or the county FEMA's rating is of, counts the tornadoes from "
+      "1950 with how many came since the hail record's start, and says one as one; it says nothing without a rating")
+_srcpjnr19 = open(os.path.join(_REPO, "platform", "portal", "static", "present.js"), encoding="utf-8").read()
+check("const nriWhere = n => [n.level === 'tract' ? 'census tract level' : 'county level'" in _srcpjnr19
+      and "(${nriWhere(hz.nri)})" in _srcpjnr19 and "(county level, ${esc(hz.nri.version || '')})" not in _srcpjnr19
+      and "<div>${severeText(hz.severe)}</div>" in _srcpjnr19 and "const severeText = v => {" in _srcpjnr19
+      and "${fmt(hz.severe.tornado)} tornadoes (${hz.severe.since}" not in _srcpjnr19,
+      "  the presentation's card names the level of FEMA's rating, and gives the tornadoes from 1950 with how many "
+      "came since the hail record's start")
+del _srcnr19, _nsnr19, _nnr19, _hlnr19, _tonr19, _svnr19, _srcpjnr19
+
+# -------------------- the film's counts of one, an empty checklist, and the roll's value by its own name (2026-12-19)
+# The film's lines said a count as a plural whatever it was, "1 items need confirmation" and "1 cited items", and a
+# deep tract's checklist read "Needing confirmation: ." where nothing needed it. Its value line called the first
+# assessed figure in the ledger the roll's land value, which is the appraiser's market value of the open-space land
+# where the roll gives no land value, and would have said a value under $50,000 as "$0.0 million".
+print("\nthe film's counts of one, an empty checklist, and the roll's value by its own name")
+_srccl19 = open(os.path.join(_REPO, "platform", "video", "ctx", "build_narration.py"), encoding="utf-8").read()
+_nscl19 = {"speak": lambda _s: "<" + _s + ">"}
+for _ncl19 in ("need_line", "roll_value"):
+    exec(_re.search(r"^def " + _ncl19 + r"\(.*?(?=^\S)", _srccl19, _re.M | _re.S).group(0), _nscl19)
+_nlcl19, _rvcl19 = _nscl19["need_line"], _nscl19["roll_value"]
+check(_nlcl19(0) == "no item needs confirmation" and _nlcl19(1) == "1 item needs confirmation"
+      and _nlcl19(7) == "7 items need confirmation"
+      and _rvcl19({"label": "Assessed land value", "value": 12345678})
+      == ("The appraisal roll's land value, $12.3 million", "The appraisal roll's land value, <12.3> million dollars")
+      and _rvcl19({"label": "District market value (open-space land)", "value": 840000})
+      == ("The appraisal district's market value of the open-space land, $840,000",
+          "<The appraisal district's market value of the open-space land, $840,000>")
+      and _rvcl19({"label": "Assessed land value", "value": 45500})[0] == "The appraisal roll's land value, $45,500"
+      and "if conf\n" in _srccl19 and "else \"Nothing on this tract needs confirmation.\"" in _srccl19
+      and "noun, each = (\"item\", \"with\") if g[\"n\"] == 1 else (\"items\", \"each with\")" in _srccl19
+      and "cited {noun} for {c} County, " in _srccl19 and "The checklist: {need_line(len(conf))}" in _srccl19
+      and "vc, vs = roll_value(av)" in _srccl19 and "${av['value'] / 1e6:.1f} million" not in _srccl19,
+      "the film says one checklist item, one cited rule item and none as such, says so where nothing needs "
+      "confirmation, and names the roll's figure it says, in dollars under a million")
+_srcpjcl19 = open(os.path.join(_REPO, "platform", "portal", "static", "present.js"), encoding="utf-8").read()
+check("${s.gates.n} cited rule ${s.gates.n === 1 ? 'item' : 'items'} for" in _srcpjcl19
+      and "${s.gates.n} cited rule items for" not in _srcpjcl19,
+      "  the presentation's rules card says one cited rule item as one")
+del _srccl19, _nscl19, _ncl19, _nlcl19, _rvcl19, _srcpjcl19
+
+# -------------------- the county's population change is said over its own years, 2020 to 2024 (2026-12-19)
+# The roll's county growth field is the Census's estimate for July 2024 against July 2020 (growth_bulk.py), four
+# years, where the presentation's card said "+3.4% over five years", the county brief "Population grew 3.4% over five
+# years" and would have said a fall as growth, and the briefs' comparison table headed it "Population growth, 5 years".
+print("\nthe county's population change is said over its own years, 2020 to 2024")
+_srcgr19 = open(os.path.join(_REPO, "platform", "portal", "memo.py"), encoding="utf-8").read()
+_nsgr19 = {}
+exec(_re.search(r"^def _growth_said\(.*?(?=^\S)", _srcgr19, _re.M | _re.S).group(0), _nsgr19)
+_gsgr19 = _nsgr19["_growth_said"]
+_bugr19 = open(os.path.join(_REPO, "platform", "bulk", "growth_bulk.py"), encoding="utf-8").read()
+_pjgr19 = open(os.path.join(_REPO, "platform", "portal", "static", "present.js"), encoding="utf-8").read()
+check(_gsgr19(3.41) == " The county's population rose 3.4% from 2020 to 2024, by the Census's estimates."
+      and _gsgr19(-1.26) == " The county's population fell 1.3% from 2020 to 2024, by the Census's estimates."
+      and _gsgr19(0.02) == " The county's population was about the same in 2024 as in 2020, by the Census's estimates."
+      and _gsgr19(None) == ""
+      and 'row.get("POPESTIMATE2020")' in _bugr19 and 'row.get("POPESTIMATE2024")' in _bugr19
+      and "+ _growth_said(f.get(\"growth_5yr_pct\"))" in _srcgr19
+      and "(\"Population change, 2020 to 2024\", lambda c: c[\"facts\"][\"growth_5yr_pct\"]," in _srcgr19
+      and "}% over five years" not in _srcgr19 and "Population growth, 5 years" not in _srcgr19
+      and "${fmt(su.county_growth_5yr_pct, 1)}% from 2020`" in _pjgr19 and "% over five years`" not in _pjgr19,
+      "the county's population change, the Census's July 2020 to July 2024 estimates, is said from 2020 to 2024 in "
+      "the county brief, its comparison table and the presentation's card, never over five years, and a fall as one")
+del _srcgr19, _nsgr19, _gsgr19, _bugr19, _pjgr19
+
+# -------------------- the film says the water-level trend as the aquifer's under the land (2026-12-19)
+# The page leads its aquifer condition with the trend in the aquifer mapped under the land where enough of its wells
+# hold a record, and gives the county's wells in every aquifer together beside it. The film said every lead "across
+# the county", and dropped the page's word where the wells disagree: Lampasas County's 4 Trinity wells, 2 falling and 2
+# rising, the middle half straddling zero, were said as the county's trend, where the county's 7 wells are rising.
+print("\nthe film says the water-level trend as the aquifer's under the land")
+_srcaq19 = open(os.path.join(_REPO, "platform", "video", "ctx", "build_narration.py"), encoding="utf-8").read()
+_nsaq19 = {"re": _re}
+exec(_re.search(r"^def trend_line\(.*?(?=^\S)", _srcaq19, _re.M | _re.S).group(0), _nsaq19)
+_tlaq19 = _nsaq19["trend_line"]
+import aquifercondition as _acaq19                                  # noqa: E402
+_t1aq19 = {"median_depth_change_ft_yr": 0.03, "wells": 4, "wells_falling": 2, "wells_rising": 2,
+           "agree_with_median": 0.5, "p25_ft_yr": -0.08, "p75_ft_yr": 0.09}
+_t2aq19 = {"median_depth_change_ft_yr": 4.42, "wells": 48, "wells_falling": 47, "wells_rising": 1,
+           "agree_with_median": 0.98, "p25_ft_yr": 2.65, "p75_ft_yr": 6.14}
+_x1aq19 = ("Aquifer condition across Lampasas County: " + _acaq19._phrase(_t1aq19, "in the Trinity mapped under this "
+           "parcel") + ". Across every aquifer in the county together, 7 wells give a median 0.02 ft/yr (rising).")
+_x2aq19 = ("Aquifer condition across Bell County: " + _acaq19._phrase(_t2aq19, "in the Trinity mapped under this "
+           "parcel") + ". Across every aquifer in the county together, 73 wells give a median 2.63 ft/yr (falling).")
+_x3aq19 = ("Aquifer condition across Bell County: " + _acaq19._phrase(_t2aq19, "across the county, in every aquifer "
+           "together") + ".")
+_srcacaq19 = open(os.path.join(_REPO, "platform", "etl", "aquifercondition.py"), encoding="utf-8").read()
+check(_tlaq19(_x1aq19) == "In the Trinity aquifer under this land, 4 wells with a long record put the depth to water "
+      "growing by a median 0.03 feet a year, but they split, 2 falling and 2 rising: a disagreement, not a trend. "
+      "Across every aquifer in the county, 7 wells give a median change of 0.02 feet a year, rising."
+      and _tlaq19(_x2aq19) == "In the Trinity aquifer under this land, 48 wells with a long record show the level "
+      "falling, the depth to water growing by a median 4.42 feet a year; 47 falling and 1 rising. Across every aquifer "
+      "in the county, 73 wells give a median change of 2.63 feet a year, falling."
+      and _tlaq19(_x3aq19) == "Across the county, in every aquifer together, 48 wells with a long record show the "
+      "level falling, the depth to water growing by a median 4.42 feet a year; 47 falling and 1 rising."
+      and _tlaq19(None) is None and _tlaq19("the median change in depth to water is zero") is None
+      and "Across every aquifer in the county together, {ct['wells']} wells give a median " in _srcacaq19
+      and "said = trend_line(trend)" in _srcaq19 and "Across the county, {m.group(1)} wells" not in _srcaq19,
+      "the film says a trend in the aquifer under the land as that aquifer's, with the county's wells together beside "
+      "it, says a median the page calls a disagreement as one, and the county's trend as the county's")
+del _srcaq19, _nsaq19, _tlaq19, _acaq19, _t1aq19, _t2aq19, _x1aq19, _x2aq19, _x3aq19, _srcacaq19
+
+# -------------------- the growth line says whose median household income it gives (2026-12-19)
+# The growth line printed "median household income $64,250" with no owner, beside the census tract's jobs, and would
+# have printed the Census's top code for the tract, 250,001, as dollars. The figure is the tract's ACS 5-year median
+# (B19013), stamped by the growth pass.
+print("\nthe growth line says whose median household income it gives")
+import sitelines as _slin19                                         # noqa: E402
+_l1in19 = _slin19.growth_line({"parcel.area_income": 64250, "parcel.tract_jobs_per_sqmi": 120.0})
+_l2in19 = _slin19.growth_line({"parcel.area_income": 250001, "parcel.growth_score": 61})
+check("the tract's median household income $64,250 (ACS 5-year)" in _l1in19
+      and "the tract's median household income $250,000 or more (ACS 5-year)" in _l2in19
+      and "250,001" not in _l2in19 and "· median household income" not in _l1in19,
+      "the growth line names the census tract whose median household income it gives, says the survey, and says the "
+      "Census's top code in its words, never as dollars")
+del _slin19, _l1in19, _l2in19
+
+# -------------------- the film says a figure set by management zone as the page says it (2026-12-19)
+# Two districts set their production figure by management zone, and the record does not place a tract in a zone: the
+# page gives the lower figure, names its zone, and gives the other's beside it. The film's cap line read only the
+# first figure: of a Colorado County GCD tract it would have said 1 acre-foot an acre, Management Zone 2's, and left
+# out Management Zone 1's 10.5 acre-feet as an average over three years.
+print("\nthe film says a figure set by management zone as the page says it")
+_srccz19 = open(os.path.join(_REPO, "platform", "video", "ctx", "build_narration.py"), encoding="utf-8").read()
+_nscz19 = {"re": _re}
+for _ncz19 in ("acre_feet", "zone_said"):
+    exec(_re.search(r"^def " + _ncz19 + r"\(.*?(?=^\S)", _srccz19, _re.M | _re.S).group(0), _nscz19)
+_zscz19 = _nscz19["zone_said"]
+_rdcz19 = open(os.path.join(_REPO, "readiness.py"), encoding="utf-8").read()
+_f1cz19 = ("Colorado County Groundwater Conservation District's rules cap production at 1 acre-ft per "
+           "contiguous acre a year \u2014 3,000 acre-ft/yr on this tract's 3,000 acres, the figure of "
+           "Management Zone 2; in Management Zone 1 it is 10.5 as an average over three years, 31,500 "
+           "acre-ft/yr on this tract, and the record does not place the tract in a zone (Rule 3.4.7)")
+_f2cz19 = ("Headwaters Groundwater Conservation District's rules cap production at 0.199 acre-ft per "
+           "contiguous acre a year \u2014 597 acre-ft/yr on this tract's 3,000 acres, the figure of the "
+           "East Kerr Management Zone; in the rest of Kerr County it is 0.245, 735 acre-ft/yr on this "
+           "tract, and the record does not place the tract in a zone")
+check(_zscz19(_f1cz19) == ", the figure of Management Zone 2; in Management Zone 1 they allow 10.5 "
+      "acre-feet an acre as an average over three years, about 31,500 acre-feet on this tract, and the "
+      "record does not place the tract in a zone"
+      and _zscz19(_f2cz19) == ", the figure of the East Kerr Management Zone; in the rest of Kerr County "
+      "they allow 0.245 acre-feet an acre, about 735 acre-feet on this tract, and the record does not place "
+      "the tract in a zone"
+      and _zscz19("X's rules cap production at 2 acre-ft per contiguous acre a year \u2014 6,000 acre-ft/yr "
+                  "on this tract's 3,000 acres") == "" and _zscz19(None) == ""
+      and ", the figure of {zone_low}; in {zone_high} it is {zone_most:g}{counted}, " in _rdcz19
+      and "acre-ft/yr on this tract, and the record does not " in _rdcz19
+      and "on this tract{zone_said(cap)}{each}." in _srccz19,
+      "the film's cap line says a figure set by management zone with the other zone's beside it, as the "
+      "page does, and nothing more where the district sets one figure")
+del _srccz19, _nscz19, _ncz19, _zscz19, _rdcz19, _f1cz19, _f2cz19
+
+# -------------------- the water desk's closed head says where the wells disagree (2026-12-19)
+# The water desk cuts each line to its claim, before its caveat, for the card's closed head. The aquifer condition's
+# claim is its median, and its caveat, where the middle half of the wells straddle zero, takes the claim back: the
+# head of Lampasas County's line said "4 wells with a fitted record show that the depth to water has GROWN by a median
+# 0.03 ft/yr" of wells 2 falling and 2 rising. The head now says they disagree, within the 200 characters shown.
+print("\nthe water desk's closed head says where the wells disagree")
+sys.path.insert(0, os.path.join(_REPO, "platform", "portal"))
+import waterdesk as _wdwd19                                         # noqa: E402
+import aquifercondition as _acwd19                                  # noqa: E402
+_t1wd19 = {"median_depth_change_ft_yr": 0.03, "wells": 4, "wells_falling": 2, "wells_rising": 2,
+           "agree_with_median": 0.5, "p25_ft_yr": -0.08, "p75_ft_yr": 0.09}
+_t2wd19 = {"median_depth_change_ft_yr": 4.42, "wells": 48, "wells_falling": 47, "wells_rising": 1,
+           "agree_with_median": 0.98, "p25_ft_yr": 2.65, "p75_ft_yr": 6.14}
+
+
+def _hdwd19(t):
+    _x = ("**Aquifer condition across Lampasas County**: " + _acwd19._phrase(t, "in the Trinity mapped under this "
+          "parcel") + ". Across every aquifer in the county together, 7 wells give a median 0.02 ft/yr (rising).")
+    _a = _wdwd19.availability({"aquifer_condition": _x}, {})
+    return next(_i for _g in _a["groups"] for _i in _g["items"] if _i["key"] == "aquifer_condition")
+
+
+_h1wd19, _h2wd19 = _hdwd19(_t1wd19), _hdwd19(_t2wd19)
+check(_h1wd19["head"] == "Aquifer condition across Lampasas County: in the Trinity mapped under this parcel, 4 wells "
+      "with a fitted record disagree, and their median, the depth to water GROWN by 0.03 ft/yr, is the middle of a "
+      "disagreement rather than a trend"
+      and _h1wd19["head"].index(" disagree, ") < 196 and "2 falling and 2 rising" in _h1wd19["text"]
+      and _h2wd19["head"] == "Aquifer condition across Lampasas County: in the Trinity mapped under this parcel, 48 "
+      "wells with a fitted record show that the depth to water has GROWN by a median 4.42 ft/yr",
+      "the water desk's closed head says the wells disagree where the line calls its median the middle of a "
+      "disagreement, early enough for the card to show it, and keeps the claim of wells that agree")
+del _wdwd19, _acwd19, _t1wd19, _t2wd19, _hdwd19, _h1wd19, _h2wd19
+
+# -------------------- the county's other planned aquifers are said with their years (2026-12-19)
+# The groundwater planning line says the aquifer mapped under the parcel with its years, and listed the county's other
+# planned aquifers by their first decade's figure alone: Bailey County's Ogallala and Edwards-Trinity (High Plains),
+# 65,138 acre-ft/yr in 2030 and 32,675 in 2080, read "65,138 acre-ft/yr", and a constant figure carried no years.
+print("\nthe county's other planned aquifers are said with their years")
+import sitelines as _slmg19                                         # noqa: E402
+_b1mg19 = _slmg19.LINES["groundwater_planning"]({"parcel.county": "Bailey", "parcel.gma": "2",
+                                                 "parcel.major_aquifer": "NONE", "parcel.minor_aquifer": "DOCKUM"})
+_b2mg19 = _slmg19.LINES["groundwater_planning"]({"parcel.county": "Bell", "parcel.gma": "8",
+                                                 "parcel.major_aquifer": "TRINITY", "parcel.minor_aquifer": "NONE"})
+check("for the aquifer mapped here \u2014 Dockum 949 acre-ft/yr (2030\u20132080)" in _b1mg19
+      and "other aquifers planned in the county: Ogallala and Edwards-Trinity (High Plains) 65,138 acre-ft/yr in 2030 "
+      "\u2192 32,675 in 2080" in _b1mg19
+      and "other aquifers planned in the county: Edwards (Balcones Fault Zone) 6,469 acre-ft/yr (2030\u20132080)"
+      in _b2mg19,
+      "the groundwater planning line says the county's other planned aquifers with their years, a changing figure "
+      "from its first decade to its last and a constant one with its span, as it says the aquifer under the parcel")
+del _slmg19, _b1mg19, _b2mg19
+
+# -------------------- the comparison table says a severe-weather record with no end year from its start (2026-12-20)
+# The portal's comparison table gives the hail and wind record's years from the store's own periods, "(1996–2025)",
+# and a store whose periods carry no end year would have printed "(1996–null)", as the presentation's card would have
+# until 2026-12-19. It says such a record from its start.
+print("\nthe comparison table says a severe-weather record with no end year from its start")
+_srcsn19 = open(os.path.join(_REPO, "platform", "portal", "static", "app.js"), encoding="utf-8").read()
+check("(${v.through ? v.since + '\u2013' + v.through : 'since ' + v.since})" in _srcsn19
+      and "(${v.since}\u2013${v.through})" not in _srcsn19,
+      "the comparison table says the hail and wind record's years where the store gives an end year, and from its "
+      "start where it does not")
+del _srcsn19
+
+# -------------------- the film says two aquifers under a tract as two (2026-12-20)
+# The parcel's major-aquifer field joins every aquifer TWDB's map places at its point: "Edwards / Trinity" at the Bell
+# County tract of the Central Texas film. The builder said it as one aquifer, "It sits over the Edwards / Trinity
+# aquifer", and the voice, which reads " / " as "or", said "the Edwards or Trinity aquifer". It now says "the Edwards
+# and Trinity aquifers", and a point inside two districts on TCEQ's layer is in both.
+print("\nthe film says two aquifers under a tract as two")
+_srcaq20 = open(os.path.join(_REPO, "platform", "video", "ctx", "build_narration.py"), encoding="utf-8").read()
+_nsaq20 = {}
+for _naq20 in ("named", "join", "parts", "aquifers_said", "districts_said"):
+    exec(_re.search(r"^def " + _naq20 + r"\(.*?(?=^\S)", _srcaq20, _re.M | _re.S).group(0), _nsaq20)
+_asaq20, _dsaq20 = _nsaq20["aquifers_said"], _nsaq20["districts_said"]
+check(_asaq20("Edwards / Trinity") == "the Edwards and Trinity aquifers"
+      and _asaq20("Trinity") == "the Trinity aquifer" and _asaq20("Edwards-Trinity") == "the Edwards-Trinity aquifer"
+      and _asaq20("NONE") is None and _asaq20(None) is None and _asaq20("") is None,
+      "the film says each aquifer TWDB's map places under a tract, two as two, and one by its own name")
+check(_dsaq20("Clearwater UWCD") == "the Clearwater UWCD"
+      and _dsaq20("Edwards Aquifer Authority / Uvalde County UWCD")
+      == "the Edwards Aquifer Authority and the Uvalde County UWCD" and _dsaq20("NONE") is None,
+      "the film says a point inside two districts is in both")
+check('f" over {aquifers_said(aq)}" if aq else ""' in _srcaq20
+      and 'f", over {aquifers_said(aq)}." if aq else "."' in _srcaq20
+      and 'k_aq, k_gcd = aquifers_said(ko.get("aquifer")), districts_said(ko.get("gcd"))' in _srcaq20
+      and "{ko.get('aquifer')}" not in _srcaq20 and "{ko.get('gcd')}" not in _srcaq20
+      and '"It sits over the " + aq' not in _srcaq20,
+      "the walkthrough, every county and the short film's water lines say the aquifers and districts through the "
+      "helpers, never the joined field as it stands")
+del _srcaq20, _nsaq20, _naq20, _asaq20, _dsaq20
+
+# -------------------- this file names Ethan rather than a gendered pronoun (2026-12-20)
+# Ethan's pronouns are not stated, and oilfield-water.md said "he", "him" or "his" of Ethan in 66 lines, from the
+# letters of October to the notes of December. It names Ethan, or says they, them or their.
+print("\nthis file names Ethan rather than a gendered pronoun")
+_dcpr20 = open(os.path.join(_REPO, "platform", "docs", "oilfield-water.md"), encoding="utf-8").read().split("\n")
+_htpr20 = [_i for _i, _l in enumerate(_dcpr20, 1) if _re.search(r"\b(he|him|his|himself|He|His|Him)\b", _l)]
+check(not _htpr20, "oilfield-water.md names Ethan, or says they, them or their, never he, him or his "
+      f"({len(_htpr20)} lines do)")
+del _dcpr20, _htpr20
+
+# -------------------- the short film says whose acreage it gives (2026-12-20)
+# The roll records no acreage for the Kimble County tract, and its 3,723 acres are the mapped polygon's: the full
+# film says so, and the short film's tour said it as it said the roll's figures of the others, "Kimble: 3,723 acres".
+# Its tract line said "on the roll" of any figure, a missing acreage was said as 0 in a chapter's subtitle and the
+# tour, and a lot count of one would have read "1 lots".
+print("\nthe short film says whose acreage it gives")
+_srcac20 = open(os.path.join(_REPO, "platform", "video", "ctx", "build_narration.py"), encoding="utf-8").read()
+_nsac20 = {}
+for _nac20 in ("ac", "acres_on", "lots_of"):
+    exec(_re.search(r"^def " + _nac20 + r"\(.*?(?=^\S)", _srcac20, _re.M | _re.S).group(0), _nsac20)
+_aoac20, _loac20 = _nsac20["acres_on"], _nsac20["lots_of"]
+check(_aoac20({"acres": 3441, "legal_acres": 3441}) == "3,441 acres on the roll"
+      and _aoac20({"acres": 3723.2, "legal_acres": None}) == "3,723 acres by the mapped polygon"
+      and _aoac20({"acres": None}) == "no acreage on record"
+      and _loac20(1) == "1 lot" and _loac20(600) == "600 lots" and _loac20(1234) == "1,234 lots",
+      "the short film says the roll's acreage as the roll's, the mapped polygon's as the polygon's, none as none, and "
+      "one lot as one")
+check("{c}: {acres_on(o)}, {j}" in _srcac20 and "{jur(ko).split(',')[0]}: {acres_on(ko)}, measured on" in _srcac20
+      and "else acres_on(o))" in _srcac20 and "about {lots_of(p5['lots'])} of" in _srcac20
+      and "acres on the roll, measured on its own outline" not in _srcac20 and "or 0)} acres" not in _srcac20,
+      "the tour, the tract line, the chapter's subtitle and the lot line say the acreage and the lots through the "
+      "helpers")
+del _srcac20, _nsac20, _nac20, _aoac20, _loac20
+
+# -------------------- each of two overlapping districts gets its own part of the groundwater line (2026-12-20)
+# TCEQ's layer stamps a parcel inside two districts "Edwards Aquifer Authority / Medina County GCD", and the
+# groundwater line looked each clause up by the pair: it matched the first district alone, and the other's orders,
+# fees, law, production, permits and replies went unsaid. In seven of nine such pairs of the Edwards region the one
+# left out was the local district. The line now gives each district its part, and the line, the water read, the
+# industrial card, the memo, the portal and the presentation say two districts or two aquifers as two.
+print("\neach of two overlapping districts gets its own part of the groundwater line")
+import sitelines as _sldp20                                          # noqa: E402
+import readiness as _rddp20                                          # noqa: E402
+import industrialscore as _isdp20                                    # noqa: E402
+_rdp20 = {"parcel.gcd": "Edwards Aquifer Authority / Medina County GCD", "parcel.major_aquifer": "Edwards / Trinity",
+          "parcel.county": "Medina", "parcel.minor_aquifer": "Hickory / Marble Falls",
+          "parcel.minor_aquifer_zone": "Hickory: downdip / Marble Falls: outcrop"}
+_lndp20 = _sldp20.groundwater_line(_rdp20) or ""
+_pAdp20 = " · ".join(_sldp20._district_part("Edwards Aquifer Authority", _rdp20))
+_pBdp20 = " · ".join(_sldp20._district_part("Medina County GCD", _rdp20))
+check(_lndp20.startswith("TCEQ's district layer places the parcel inside two districts, Edwards Aquifer Authority "
+                         "and Medina County GCD, each with its own rules · ")
+      and _pAdp20 in _lndp20 and _pBdp20 in _lndp20 and _pBdp20.startswith("Medina County GCD permits wells · ")
+      and "Edwards and Trinity aquifers" in _lndp20 and "Edwards / Trinity" not in _lndp20
+      and "minor aquifers Hickory and Marble Falls (Hickory: downdip; Marble Falls: outcrop)" in _lndp20,
+      "a parcel inside two districts gets each district's part of the groundwater line, the local district's clauses "
+      "among them, and two aquifers, major or minor, are said as two")
+_ln1dp20 = _sldp20.groundwater_line({"parcel.gcd": "Medina County GCD", "parcel.major_aquifer": "Trinity",
+                                     "parcel.county": "Medina"}) or ""
+check(_ln1dp20.startswith(_pBdp20 + " · Trinity aquifer") and "TCEQ's district layer places" not in _ln1dp20,
+      "a parcel in one district reads as it did")
+_wdp20 = _rddp20.water_readiness(_rdp20, {"water_afy": 0})
+check("Edwards Aquifer Authority and Medina County GCD permit wells here (TWDB district boundaries)" in _wdp20["facts"]
+      and "which of Edwards Aquifer Authority and Medina County GCD permits a well here, for the aquifer it would draw "
+      "from" in _wdp20["confirm"]
+      and any(f.startswith("of the two districts, this read follows ") for f in _wdp20["facts"])
+      and "Edwards and Trinity aquifers under the parcel (TWDB)" in _wdp20["facts"]
+      and any(e.startswith("Trinity: ") for e in _wdp20["estimates"]),
+      "the water read names both districts, says whose rules it follows and asks which permits a well, says two "
+      "aquifers as two, and names a description by the aquifer it describes")
+check(_isdp20.well_context(_rdp20) == "; Edwards Aquifer Authority and Medina County GCD permit wells · Edwards and "
+      "Trinity aquifers"
+      and _isdp20.well_context({"parcel.gcd": "Medina County GCD", "parcel.major_aquifer": "Trinity"})
+      == "; Medina County GCD permits wells · Trinity aquifer",
+      "the industrial card says two districts and two aquifers as two, and one as one")
+_mmdp20 = open(os.path.join(_REPO, "platform", "portal", "memo.py"), encoding="utf-8").read()
+_nsdp20 = {}
+exec(_re.search(r"^def _both\(.*?(?=^\S)", _mmdp20, _re.M | _re.S).group(0), _nsdp20)
+_ajdp20 = open(os.path.join(_REPO, "platform", "portal", "static", "app.js"), encoding="utf-8").read()
+_pjdp20 = open(os.path.join(_REPO, "platform", "portal", "static", "present.js"), encoding="utf-8").read()
+check(_nsdp20["_both"]("Edwards / Trinity") == "Edwards and Trinity" and _nsdp20["_both"](None) is None
+      and _nsdp20["_both"]("NONE") == "NONE"
+      and _nsdp20["_both"]("Barton Springs/Edwards Aquifer CD") == "Barton Springs/Edwards Aquifer CD"
+      and "<td>{_aq_gcd(o)}</td>" in _mmdp20 and '_stamp(_both(o.get("aquifer"))' in _mmdp20
+      and _ajdp20.count("noneWord(bothSaid(") == 4 and _pjdp20.count("none(bothSaid(") == 2,
+      "the memo's row, the portal's tract card and comparison table, and the presentation's water card show two "
+      "districts or two aquifers as both")
+del _rdp20, _lndp20, _pAdp20, _pBdp20, _ln1dp20, _wdp20, _mmdp20, _nsdp20, _ajdp20, _pjdp20
+
+# -------------------- the Edwards Aquifer Authority's rules reach the Edwards alone (2026-12-20)
+# The Authority's rules apply to "the Edwards Aquifer within the Authority's boundaries" (its entry's applies_to), and
+# its boundaries take in whole counties where TWDB's maps place other aquifers under much of the land. A parcel
+# stamped "Edwards Aquifer Authority / Medina County GCD" was read by the Authority's rules, the first held, wherever
+# it lay. Where no Edwards is mapped under it, the water read, the presentation's thresholds and the letters' district
+# questions now read the other district.
+print("\nthe Edwards Aquifer Authority's rules reach the Edwards alone")
+import readiness as _rdea20                                          # noqa: E402
+_stea20 = "Edwards Aquifer Authority / Medina County GCD"
+_pkea20 = lambda aq: (_rdea20.district_rule(_stea20, {"parcel.major_aquifer": aq}) or ("",))[0]  # noqa: E731
+check((_rdea20.district_rule(_stea20) or ("",))[0] == "Edwards Aquifer Authority"
+      and _pkea20("Trinity") == "Medina County Groundwater Conservation District"
+      and _pkea20("Edwards-Trinity (Plateau)") == "Medina County Groundwater Conservation District"
+      and _pkea20("Edwards / Trinity") == "Edwards Aquifer Authority" and _pkea20("NONE") == "Edwards Aquifer Authority"
+      and _pkea20(None) == "Edwards Aquifer Authority"
+      and (_rdea20.district_rule("Comal Trinity GCD / Edwards Aquifer Authority", {"parcel.major_aquifer": "Trinity"})
+           or ("",))[0] == "Comal Trinity Groundwater Conservation District",
+      "with no Edwards mapped under the parcel the Authority is passed over for the other district; with the Edwards "
+      "mapped, or nothing mapped, or no record given, the first district held is read as before")
+_wea20 = _rdea20.water_readiness({"parcel.gcd": _stea20, "parcel.major_aquifer": "Trinity", "parcel.county": "Medina"},
+                                 {"water_afy": 0})
+check("the Edwards Aquifer Authority's rules apply to the Edwards Aquifer within its boundaries, and TWDB's maps "
+      "place no Edwards aquifer under the parcel" in _wea20["facts"]
+      and "of the two districts, this read follows Medina County Groundwater Conservation District's rules"
+      in _wea20["facts"]
+      and not any(x.startswith("which of ") for x in _wea20["confirm"]),
+      "the water read says why the Authority's rules do not reach the parcel, follows the other district's, and asks "
+      "nothing of which permits a well")
+_prea20 = open(os.path.join(_REPO, "platform", "portal", "present.py"), encoding="utf-8").read()
+_vfea20 = open(os.path.join(_REPO, "platform", "portal", "verify.py"), encoding="utf-8").read()
+check('readiness.district_rule(o.get("gcd"), {"parcel.major_aquifer": o.get("aquifer")})' in _prea20
+      and '_rd.district_rule(o.get("gcd"), {"parcel.major_aquifer": o.get("aquifer")})' in _vfea20,
+      "the presentation's thresholds and the letters' district questions pick the district as the water read does")
+del _rdea20, _stea20, _pkea20, _wea20, _prea20, _vfea20
+
+# -------------------- the timeline names the district that would permit a well (2026-12-20)
+# The entitlement timeline's permit step named a two-district stamp as one board, "Operating permit from Edwards
+# Aquifer Authority / Medina County GCD", and the district water-quality clause matched the stamp's first word alone,
+# so a parcel in the Authority's part of Atascosa County lost Evergreen UWCD's county sampling. The step names the
+# district that would permit the well, passing over the Authority where no Edwards is mapped as the water read does,
+# or both, by the aquifer the well draws from; the clause reads each district of the stamp.
+print("\nthe timeline names the district that would permit a well")
+import timeline as _tltl20                                           # noqa: E402
+import districtquality as _dqtl20                                    # noqa: E402
+import readiness as _rdtl20                                          # noqa: E402
+_sttl20 = "Edwards Aquifer Authority / Medina County GCD"
+_gptl20 = lambda rec: next((s for s in _tltl20.steps_for(rec, {"water_afy": 500}) if s["key"] == "gcd_permit"),  # noqa
+                           {})
+_t1tl20 = _gptl20({"parcel.gcd": _sttl20, "parcel.major_aquifer": "Trinity"})
+_t2tl20 = _gptl20({"parcel.gcd": _sttl20, "parcel.major_aquifer": "Edwards / Trinity"})
+_t3tl20 = _gptl20({"parcel.gcd": "Medina County GCD", "parcel.major_aquifer": "Trinity"})
+check(_t1tl20.get("label") == "Operating permit from Medina County GCD"
+      and _t1tl20.get("authority") == "Medina County GCD board — application, notice, hearing"
+      and _t2tl20.get("label") == ("Operating permit from Edwards Aquifer Authority or Medina County GCD, by the "
+                                   "aquifer the well draws from")
+      and _t2tl20.get("authority") == ("Edwards Aquifer Authority's or Medina County GCD's board — application, "
+                                       "notice, hearing")
+      and _t3tl20.get("label") == "Operating permit from Medina County GCD",
+      "the timeline's permit step names the district that would permit the well, or both by the aquifer it draws from, "
+      "and one district as before")
+check(all((len(_tltl20.permitting(_sttl20, {"parcel.major_aquifer": a})) == 1)
+          == _rdtl20.edwards_absent({"parcel.major_aquifer": a})
+          for a in ("Trinity", "Edwards / Trinity", "Edwards-Trinity (Plateau)", "Carrizo-Wilcox", "NONE",
+                    "Edwards (Balcones Fault Zone)", "Edwards Bfz / Trinity")),
+      "the timeline passes over the Authority on the same aquifers the water read does")
+check(_dqtl20.county_clause("Edwards Aquifer Authority / Evergreen UWCD", "Atascosa")
+      == _dqtl20.county_clause("Evergreen UWCD", "Atascosa") != "",
+      "the district water-quality clause reaches Evergreen UWCD's county sampling from a two-district stamp")
+del _tltl20, _dqtl20, _rdtl20, _sttl20, _gptl20, _t1tl20, _t2tl20, _t3tl20
+
+# -------------------- a two-district stamp is said as two in the other places that printed it (2026-12-20)
+# Six more places printed a two-district stamp, "Edwards Aquifer Authority / Medina County GCD", as one name: the
+# energy score's penalty, the energy leads export's district column, the springs line's district, the memo's action,
+# the offers card's water path and the presentation's lot note. Each says the districts as two, and where a permit is
+# meant, the district that would permit the well, passing over the Authority where no Edwards is mapped.
+print("\na two-district stamp is said as two in the other places that printed it")
+import energyscore as _esjs20                                        # noqa: E402
+import readiness as _rdjs20                                          # noqa: E402
+sys.path.insert(0, os.path.join(_REPO, "platform", "portal"))
+import offers as _ofjs20                                             # noqa: E402
+_pnjs20 = _esjs20.score_water({"parcel.gcd": "Edwards Aquifer Authority / Medina County GCD",
+                                "parcel.aquifers": ["Trinity"]}).penalties
+check("Edwards Aquifer Authority and Medina County GCD regulate production — permit required" in _pnjs20
+      and "Medina County GCD regulates production — permit required"
+      in _esjs20.score_water({"parcel.gcd": "Medina County GCD", "parcel.aquifers": ["Trinity"]}).penalties,
+      "the energy score says two regulators as two, and one as one")
+_twjs20 = "Edwards Aquifer Authority / Medina County GCD"
+check(_rdjs20.names_said(["A"]) == "A" and _rdjs20.names_said(["A", "B"], "or") == "A or B"
+      and _rdjs20.names_said(["A", "B", "C"]) == "A, B and C" and _rdjs20.names_said([]) == ""
+      and _ofjs20.permit_from({"gcd": _twjs20, "aquifer": "Trinity"}) == "Medina County GCD"
+      and _ofjs20.permit_from({"gcd": _twjs20, "aquifer": "Edwards / Trinity"})
+      == "Edwards Aquifer Authority or Medina County GCD"
+      and _ofjs20.permit_from({"gcd": "Medina County GCD"}) == "Medina County GCD",
+      "the offers card's permit path names the district that would permit the well, or both, as the water read does")
+_srcjs20 = {n: open(os.path.join(_REPO, *p), encoding="utf-8").read() for n, p in (
+    ("leads", ("platform", "etl", "export_energy_leads.py")), ("lines", ("platform", "etl", "sitelines.py")),
+    ("memo", ("platform", "portal", "memo.py")), ("present", ("platform", "portal", "present.py")))}
+check('" and ".join(x.strip() for x in str(gcd).split(" / ")) + " — permit required to pump"' in _srcjs20["leads"]
+      and 'f" — the districts here are {_names_said(_parts(gcd))}"' in _srcjs20["lines"]
+      and "Ask {_rd.names_said(gs, 'or')}" in _srcjs20["memo"] and "Ask {o['gcd']}" not in _srcjs20["memo"]
+      and 'gcd = readiness.stamp_read(gcd, {"parcel.major_aquifer": o.get("aquifer")})' in _srcjs20["present"],
+      "the leads export, the springs line, the memo's action and the presentation's lot note say the districts as two")
+del _esjs20, _rdjs20, _ofjs20, _pnjs20, _twjs20, _srcjs20
+
+# -------------------- the guides and platform docs name Ethan rather than a gendered pronoun (2026-12-20)
+# Four knowledge guides and four platform docs gave Ethan a gendered pronoun in nine lines. They name Ethan, or say
+# their. A district rule paraphrased in water-coverage.md, of an operator who "produces above the rate he
+# represented", is the rule's own word and stays.
+print("\nthe guides and platform docs name Ethan rather than a gendered pronoun")
+_fspg20 = ("docs/knowledge/guides/09-water.md", "docs/knowledge/guides/13-land-records-and-deeds.md",
+           "docs/knowledge/guides/15-records-requests-and-outreach.md",
+           "docs/knowledge/guides/18-rules-and-guardrails.md", "platform/RUN.md", "platform/docs/data-rights.md",
+           "platform/docs/reclaimed-water-request.md")
+_mspg20 = r"\b(he|him|his|himself|He|His|Him)\b"
+_hipg20 = [f for f in _fspg20 if _re.search(_mspg20, open(os.path.join(_REPO, f), encoding="utf-8").read())]
+_wcpg20 = [ln for ln in open(os.path.join(_REPO, "platform", "docs", "water-coverage.md"), encoding="utf-8")
+           if "Ethan" in ln and _re.search(_mspg20, ln)]
+check(not _hipg20 and not _wcpg20,
+      f"the seven docs hold no masculine pronoun, and no line of water-coverage.md that names Ethan does ({_hipg20})")
+del _fspg20, _mspg20, _hipg20, _wcpg20
+
+# -------------------- the water read says the parcel's other district's rule in one line (2026-12-20)
+# Where a parcel lies in two districts that may each reach a well, the Edwards Aquifer Authority and Medina County
+# GCD over the Edwards and the Trinity, the water read follows the first held here and said nothing of the other's
+# rule. It says the other's production rule in one line beside, unscored; and a catch-all key reads "a well in any
+# aquifer other than ...", where it read "in the any aquifer".
+print("\nthe water read says the parcel's other district's rule in one line")
+import readiness as _rdod20                                          # noqa: E402
+_stod20 = "Edwards Aquifer Authority / Medina County GCD"
+_w1od20 = _rdod20.water_readiness({"parcel.gcd": _stod20, "parcel.major_aquifer": "Edwards / Trinity",
+                                   "parcel.county": "Medina"}, {"water_afy": 0})
+_w2od20 = _rdod20.water_readiness({"parcel.gcd": _stod20, "parcel.major_aquifer": "Trinity", "parcel.county": "Medina"},
+                                  {"water_afy": 0})
+_w3od20 = _rdod20.water_readiness({"parcel.gcd": "Medina County GCD", "parcel.major_aquifer": "Trinity",
+                                   "parcel.county": "Medina", "parcel.gross_acres": 100.0}, {"water_afy": 0})
+_otod20 = [f for f in _w1od20["facts"] if ", the parcel's other district, " in f]
+check(len(_otod20) == 1 and _otod20[0].startswith(
+          "Medina County Groundwater Conservation District, the parcel's other district, caps production by aquifer, "
+          "in acre-ft per contiguous acre a year: 2 for a well in the Carrizo-Wilcox, 1 for a well in the Trinity, 0.5 "
+          "for a well in any aquifer other than Carrizo-Wilcox, Trinity or Leona Gravel (")
+      and not any(", the parcel's other district, " in f for f in _w2od20["facts"]),
+      "with the Edwards mapped the read says Medina County GCD's rule beside the Authority's; with no Edwards mapped, "
+      "where it follows Medina County GCD's own, it says nothing of the Authority's")
+check(_rdod20.well_in("Trinity") == "a well in the Trinity" and _rdod20.well_in("any other aquifer")
+      == "a well in any other aquifer" and _rdod20.well_in("other water bearing formations")
+      == "a well in other water bearing formations"
+      and any("for a well in any aquifer other than Carrizo-Wilcox" in f for f in _w3od20["facts"])
+      and not any(" in the any " in f or " in the other water" in f for w in (_w1od20, _w3od20) for f in w["facts"]),
+      "a catch-all key reads as a sentence says it, in the main read and in the other district's line")
+_ctod20 = _rdod20.district_rule("Comal Trinity GCD")
+check(bool(_ctod20) and (_rdod20.other_district_line(*_ctod20) or "").startswith(
+          "Comal Trinity Groundwater Conservation District, the parcel's other district, sets no per-acre production "
+          "cap for a new permit ("),
+      "a district whose rules set no per-acre cap is said so")
+del _rdod20, _stod20, _w1od20, _w2od20, _w3od20, _otod20, _ctod20
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

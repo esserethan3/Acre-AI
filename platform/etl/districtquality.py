@@ -162,10 +162,12 @@ def county_clause(gcd, county) -> str:
     only this way. A district whose roll-ups are by two-year round (Panhandle) has no such clause."""
     if not gcd or not county:
         return ""
-    g = str(gcd).strip().upper()
+    # each district of a two-district stamp, "Edwards Aquifer Authority / Evergreen UWCD", in turn: the stamp's first
+    # word alone reached only the first district (2026-12-20)
+    gs = [p.strip().upper() for p in str(gcd).split(" / ") if p.strip()]
     c = re.sub(r"\s+county$", "", str(county).strip(), flags=re.I)
     for dist in meta().get("districts") or []:
-        if not g.startswith(dist.split()[0].upper()):
+        if not any(g.startswith(dist.split()[0].upper()) for g in gs):
             continue
         r = rollup(dist, "county", c)
         if not r or (r.get("samples") or 0) < 2 or r.get("median_tds_mg_l") is None:

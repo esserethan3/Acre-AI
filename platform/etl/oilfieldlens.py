@@ -15,7 +15,8 @@ a rules file's own date, or the day a district's answer to a records request was
 oldest store. A line with nothing to say is said as an absence within
 its reach, never left out, and a line whose store is not built yet says so. The lens adds no figure the rows do not
 carry: the only facts of its own are which groundwater district the parcel's point lies in, from TWDB's district map,
-that district's own rules where the supply row is silent, what its enabling law says of oilfield water (districtlaws.py:
+that district's own rules where the supply row is silent, its management zones and rules on curtailment and on
+spacing in brief (districtoilfield.briefs), what its enabling law says of oilfield water (districtlaws.py:
 wells the Railroad Commission permits, water leaving the district and the chapter's own lines on oil and gas in the
 supply part, its standing before the Commission on an injection well in the disposal part),
 what its own records give of what it has permitted and what was used, in the groundwater line's own words, in the
@@ -386,8 +387,9 @@ def _district_facts(supply: dict, rec: dict, district: str | None, known_by: str
         return [{"row": "groundwater_district", "reach": "the parcel's point", "stores": dated, **_span(dated),
                  "text": (f"no groundwater conservation district: {where} outside every district on TWDB's district map, so "
                           "no district's rules or fees reach a well here (the rule of capture)")}]
+    brief = _brief_facts(district, known_by)
     if supply.get("text") and known_by == "the parcel's own stamp":
-        return []                                                      # the supply row already says the district's rules
+        return brief                         # the supply row already says the district's oilfield rules, and not these
     out = []
     exp = oilfieldsupply.export_clause(district)
     own = districtoilfield.clause(district)
@@ -397,6 +399,23 @@ def _district_facts(supply: dict, rec: dict, district: str | None, known_by: str
         if text:
             out.append({"row": "groundwater_district", "reach": f"{district}, the parcel's groundwater district ({known_by})",
                         "text": text, "stores": dated, **_span(dated)})
+    return out + brief
+
+
+def _brief_facts(district: str, known_by: str) -> list[dict]:
+    """The district's management zones and its rules on curtailment and on spacing, as its entry holds them in brief
+    (2026-12-19): the rules on drawing water a well here is held to beside its oilfield rules, which zone decides what,
+    how a permit's volume can be cut or new permits halted, and how far a well stands from the property lines and from
+    other wells. One fact each, for each district the point lies in, dated as the district's other rules are, beside
+    TWDB's district map. The water read says the same sentences."""
+    out = []
+    for name in district.split(" / "):
+        dated = {"data/water/district_rules.yaml": store_date("data/water/district_rules.yaml", name),
+                 "data/overlays/gcd.geojson": store_date("data/overlays/gcd.geojson")}
+        reach = f"{name}, the parcel's groundwater district ({known_by})"
+        for text in districtoilfield.briefs(name):
+            out.append({"row": "district_rules_in_brief", "reach": reach, "text": text, "stores": dated,
+                        **_span(dated)})
     return out
 
 

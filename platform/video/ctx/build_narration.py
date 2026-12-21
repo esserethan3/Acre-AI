@@ -64,6 +64,204 @@ def ac(v):
     return f"{v:,.0f}" if v >= 100 else f"{v:,.1f}"
 
 
+def acres_on(o):
+    # the roll's acreage where it records one, else the mapped polygon's, said as such: the short film said Kimble
+    # County's 3,723 acres, the polygon's, as it said the roll's of the others, and a tract with none as 0 (2026-12-20)
+    a = o.get("acres")
+    if a is None:
+        return "no acreage on record"
+    return f"{ac(a)} acres " + ("on the roll" if o.get("legal_acres") is not None else "by the mapped polygon")
+
+
+def lots_of(n):
+    return f"{n:,} lot" + ("" if n == 1 else "s")
+
+
+def acre_feet(v):
+    """A volume as the page prints it, with its noun: "1 acre-foot", "about 1 acre-foot", and acre-feet for any other
+    figure, "0.50" and "under 0.01" among them (2026-12-19)."""
+    return f"{v} acre-foot" if str(v).split()[-1] == "1" else f"{v} acre-feet"
+
+
+def zone_said(fact):
+    """A figure the district sets by management zone, said as the page says it where the record does not place the
+    tract in a zone, where the film would have said the lower zone's alone: Colorado County GCD's 1 acre-foot an acre
+    is Management Zone 2's, and Management Zone 1 allows 10.5 as an average over three years (2026-12-19). Empty
+    where the fact names no zones."""
+    z = re.search(r", the figure of (.+?); in (.+?) it is ([\d.]+)((?: [^,]+)?), ((?:under )?[\d,.]+) acre-ft/yr on "
+                  r"this tract, and the record does not place the tract in a zone", fact or "")
+    if not z:
+        return ""
+    on = z.group(5) if z.group(5).startswith("under") else f"about {z.group(5)}"
+    return (f", the figure of {z.group(1)}; in {z.group(2)} they allow {acre_feet(z.group(3))} an acre{z.group(4)}, "
+            f"{acre_feet(on)} on this tract, and the record does not place the tract in a zone")
+
+
+def wells_line(sm, radius):
+    """The water desk's wells from its summary: one well said as one, with its own depth, level and yield, and a
+    median the drillers' reports do not give left unsaid, where a missing depth or level stopped the build
+    (2026-12-19)."""
+    one = sm["supply_wells"] == 1
+    med = "" if one else "median "
+    said = []
+    if sm.get("median_depth_ft") is not None:
+        said.append(f"{med}depth {sm['median_depth_ft']:,.0f} feet")
+    if sm.get("median_level_ft") is not None:
+        said.append(f"water found at {'' if one else 'a median '}{sm['median_level_ft']:,.0f} feet while drilling")
+    if sm.get("median_yield_gpm") is not None:
+        said.append(f"{med}reported yield {sm['median_yield_gpm']:g} gallons a minute")
+    return (f"{sm['supply_wells']} water {'well' if one else 'wells'} on record within {radius:g} miles"
+            + (": " + ", ".join(said) if said else "") + ".")
+
+
+def market_line(c, acs, hpi):
+    """The Census medians as the page shows them: the census tract's where the parcel's tract is in the file and the
+    county's otherwise, where every one was said as the county's; a median the Census codes at the top or bottom of
+    its table in the Census's words; one it does not publish left unsaid. None where it publishes neither
+    (2026-12-19). FHFA's index is said with the census tract or county it is of and its years, where it said "up 68%
+    over five years" of a tract's series, and a fall as a fall, where it said up by a negative figure."""
+    where = "this land's census tract" if acs.get("level") == "tract" else f"{c} County"
+    value = acs.get("value_coded") or (f"${acs['median_value']:,}" if acs.get("median_value") is not None else None)
+    rent = acs.get("rent_coded") or (f"${acs['median_rent']:,}" if acs.get("median_rent") is not None else None)
+    said = ([f"the median home value in {where} at {value}"] if value else []) + (
+        [f"the median rent{'' if value else ' in ' + where} at {rent} a month"] if rent else [])
+    if not said:
+        return None
+    hp = hpi or {}
+    chg, yr = hp.get("chg_5y"), hp.get("year")
+    hwhere = "this land's census tract" if hp.get("level") == "tract" else f"{c} County"
+    return (f"Market: the Census puts {' and '.join(said)}"
+            + (f"; FHFA's house price index for {hwhere} {'rose' if chg >= 0 else 'fell'} {abs(chg):.0f}% from "
+               f"{yr - 5} to {yr}." if chg is not None and yr else "."))
+
+
+PLAN = re.compile(r"project demand of ([\d,]+) acre-ft/yr in 2030 and ([\d,]+) in 2070 against existing supply of "
+                  r"([\d,]+) in 2030")
+
+
+def plan_line(c, text):
+    """The county's planning figures as the page's line holds them, each plan named: the 2022 State Water Plan's
+    demand and existing supply, and the 2027 cycle's demand in 2030 where the line carries it. The film said "the
+    State Water Plan" of the 2022 plan's figures, the 2027 cycle's held beside them: Loving County's 2030 demand is
+    7,542 acre-feet in the one and 12,050 in the other (2026-12-19). None where the pattern finds no figures."""
+    m = PLAN.search(text)
+    if not m:
+        return None
+    yr = re.search(r"\(TWDB (\d{4}) State Water Plan\b", text)
+    plan = f"the {yr.group(1)} State Water Plan" if yr else "the State Water Plan"
+    nxt = re.search(r"; 2027 cycle \(.*?\): demand ([\d,]+) acre-ft/yr in 2030", text)
+    return (f"And the region: {plan} projects {c} County's demand at {m.group(1)} acre-feet a year in 2030 and "
+            f"{m.group(2)} in 2070, against {m.group(3)} of existing supply in 2030"
+            + (f"; the regional plans adopted in 2026 for the 2027 plan put its 2030 demand at {nxt.group(1)}."
+               if nxt else "."))
+
+
+def internet_line(su):
+    """The FCC's fiber as the page shows it: a provider in the census block at the land's centre said so, where a
+    distance of nought was said as 0.0 miles away. None where the map names no provider (2026-12-19)."""
+    fp = su.get("fiber_provider")
+    if not fp:
+        return None
+    d = su.get("fiber_m")
+    where = ("in the census block at this land's centre" if d == 0
+             else f"{d / 1609.344:.1f} miles away" if d is not None else "near this land")
+    return f"Internet: fiber is offered by {fp} {where}, by the FCC's map."
+
+
+def tornadoes(n, ts, tf, since):
+    """NOAA's tornado tracks over their own years: the count from the tornado record's start, 1950, and how many of
+    them since the hail record's start, where the film said the whole count as "since 1996": Bell County's 18 tracks
+    since 1950, 9 of them since 1996, were said as 18 since 1996 (2026-12-19). One said as one."""
+    start = f"since {tf}" if tf else "on record"
+    if not n:
+        return f"no tornado {start}"
+    head = f"{n} {'tornado' if n == 1 else 'tornadoes'} {start}"
+    if ts is None or not tf:
+        return head
+    if ts == n:
+        return head + (f", all since {since}" if n > 1 else f", in {since} or later")
+    return head + (f", none since {since}" if ts == 0 else f", {ts} of them since {since}")
+
+
+def hazards_line(c, hz):
+    """FEMA's rating and NOAA's counts as the page holds them. The rating is the census tract's where the store rates
+    the tract and the county's otherwise, where the film said a tract's as the county's: Lampasas County's tract was
+    said as "relatively low", the county's rating being very low (2026-12-19). The hail is counted from the hail
+    record's start, the tornadoes as `tornadoes` says, and a count of one is one. None where either is not held, or
+    FEMA gives no rating."""
+    nri, sv = hz.get("nri"), hz.get("severe")
+    if not (nri and sv and nri.get("risk")):
+        return None
+    whose = "this land's census tract" if nri.get("level") == "tract" else f"{c} County"
+    hail = sv["hail_1in"]
+    said = ("no report of inch-or-larger hail" if not hail else
+            f"{hail} {'report' if hail == 1 else 'reports'} of inch-or-larger hail")
+    return (f"Hazards: FEMA's National Risk Index rates {whose} {nri['risk'].lower()}. Within {sv['radius_mi']} miles, "
+            f"NOAA records {said} since {sv['since']}, and "
+            f"{tornadoes(sv['tornado'], sv.get('tornado_since'), sv.get('tornado_from'), sv['since'])}.")
+
+
+def trend_line(text):
+    """The water-level trend as the page holds it, where the film said every one "across the county". A trend in the
+    aquifer mapped under the land is said as that aquifer's, with the county's wells in every aquifer together beside
+    it, and a median the page calls a disagreement, its middle half of wells straddling zero, is said as one: the film
+    said Lampasas County's 4 Trinity wells, 2 falling and 2 rising, as the county's trend, where the county's 7 wells
+    together are rising (2026-12-19). None where the page fits no trend."""
+    m = re.search(r"(in the (.+?) mapped under this parcel|across the county, in every aquifer together), (\d+) "
+                  r"wells? with a fitted record show that the depth to water has (GROWN|SHRUNK) by a median ([\d.]+) "
+                  r"ft/yr — the level is (?:falling|rising), with (\d+) falling and (\d+) rising", text or "")
+    if not m:
+        return None
+    n, down, v, fal, ris = int(m.group(3)), m.group(4) == "GROWN", m.group(5), m.group(6), m.group(7)
+    where = (f"In the {m.group(2)} aquifer under this land" if m.group(2)
+             else "Across the county, in every aquifer together")
+    wells = f"{n} {'well' if n == 1 else 'wells'} with a long record"
+    depth = f"the depth to water {'growing' if down else 'shrinking'} by a median {v} feet a year"
+    if "rather than a trend" in text[m.end():].split(". ", 1)[0]:
+        said = (f"{where}, {wells} {'puts' if n == 1 else 'put'} {depth}, but they split, {fal} falling and {ris} "
+                "rising: a disagreement, not a trend.")
+    else:
+        said = (f"{where}, {wells} {'shows' if n == 1 else 'show'} the level {'falling' if down else 'rising'}, "
+                f"{depth}; {fal} falling and {ris} rising.")
+    c = re.search(r"Across every aquifer in the county together, (\d+) wells give a median ([\d.]+) ft/yr "
+                  r"\((falling|rising|flat)\)", text)
+    if m.group(2) and c:
+        said += (f" Across every aquifer in the county, {c.group(1)} wells give a median of no change."
+                 if c.group(3) == "flat" else
+                 f" Across every aquifer in the county, {c.group(1)} wells give a median change of {c.group(2)} feet "
+                 f"a year, {c.group(3)}.")
+    return said
+
+
+def outline_of(roll, gross, told):
+    """The drawn outline's acreage as the net line says it: "the drawn outline's 3,737.6 acres" where the tract was
+    said by another figure, Kimble County's 3,723 acres by the mapped polygon, and no line between said whose the
+    second figure is, where the film said "3,714.9 of 3,737.6 acres" after it (2026-12-19); "3,737.6 acres" where a
+    line said it, or where the two are one figure."""
+    if told or abs((gross or 0) - (roll or 0)) < 0.05:
+        return f"{n1(gross)} acres"
+    return f"the drawn outline's {n1(gross)} acres"
+
+
+def need_line(n):
+    """How many checklist items need confirmation, one said as one and none as none, where a count of one would have
+    read "1 items need confirmation" (2026-12-19)."""
+    return "no item needs confirmation" if not n else f"{n} {'item needs' if n == 1 else 'items need'} confirmation"
+
+
+def roll_value(e):
+    """The roll's figure by its own name, as written and as said: the land value, or the appraiser's market value of
+    the open-space land where the roll gives no land value, which the film would have called the land value; a
+    million and more in millions, and less in dollars, where a value under $50,000 would have read "$0.0 million"
+    (2026-12-19)."""
+    name = ("The appraisal roll's land value" if e.get("label") == "Assessed land value"
+            else "The appraisal district's market value of the open-space land")
+    v = e["value"]
+    if v >= 1e6:
+        return f"{name}, ${v / 1e6:.1f} million", f"{name}, " + speak(f"{v / 1e6:.1f}") + " million dollars"
+    return f"{name}, ${v:,.0f}", speak(f"{name}, ${v:,.0f}")
+
+
 def named(v):
     return None if v in (None, "", "NONE") else v
 
@@ -76,6 +274,12 @@ def title(v):                                            # "KEMPNER WSC" as a na
             return w.lower()
         return "-".join(p.capitalize() for p in w.split("-"))
     return " ".join(word(w, i == 0) for i, w in enumerate(str(v).split()))
+
+
+# The water read's cap sentence, its figure an acre and the tract's volume as the page prints them: whole from one
+# acre-foot up, to two decimals below it, or "under 0.01" (readiness._afy). The volume was read as a whole number
+# alone, so a tract under one acre-foot got no narrated line of the cap (2026-12-19).
+CAP = re.compile(r"cap production at ([\d.]+) acre-ft per contiguous acre a year — ((?:under )?[\d,.]+) acre-ft/yr")
 
 
 def L(cap, do=None, then=None, say=None):
@@ -120,6 +324,26 @@ def miles(m):
 
 def join(xs):
     return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1] if xs else ""
+
+
+def parts(v):
+    # the parcel's field joins what a layer places at its point: TWDB's major-aquifer map put the Edwards and the
+    # Trinity under the Bell County tract, one above the other, and the field reads "Edwards / Trinity"
+    return [x.strip() for x in str(v).split(" / ") if x.strip()] if named(v) else []
+
+
+def aquifers_said(v):
+    # said as one aquifer, "the Edwards / Trinity aquifer" read as a name close to the Edwards-Trinity's, which the
+    # film says of the Gillespie County tract, and the voice, which reads " / " as "or", said "the Edwards or Trinity
+    # aquifer" (2026-12-20)
+    ns = parts(v)
+    return f"the {join(ns)} aquifer" + ("s" if len(ns) > 1 else "") if ns else None
+
+
+def districts_said(v):
+    # a point inside two districts on TCEQ's layer, the Edwards Aquifer Authority's and another's, is in both
+    ns = parts(v)
+    return join([f"the {x}" for x in ns]) if ns else None
 
 
 SITE_WAIT = "#checkCard"
@@ -236,7 +460,8 @@ def walkthrough(n, c, a, label, sub, deep=True):
         miss = [i for i, x in ck.items() if x["status"] == "missing"]
         semi = lambda xs: "; ".join(x.lower().replace(" researched", "") for x in xs)
         lines.append(L(f"Documented here: {semi(docd)}." if docd else "Nothing on this tract is documented beyond the public layers."))
-        lines.append(L(f"Needing confirmation: {semi(conf)}."))
+        lines.append(L(f"Needing confirmation: {semi(conf)}." if conf
+                       else "Nothing on this tract needs confirmation."))
         if miss:
             lines.append(L(f"Missing: {semi(miss)}. Nobody has ordered them yet."))
     wccn, gcd, aq = named(o.get("water_ccn")), named(o.get("gcd")), named(o.get("aquifer"))
@@ -246,41 +471,43 @@ def walkthrough(n, c, a, label, sub, deep=True):
     elif o.get("water_ccn") == "NONE":
         wl.append("No certificated water provider serves this ground: wells under the groundwater district's rules, or an extension a provider agrees to build.")
     if gcd or aq:
-        wl.append(("It sits over the " + aq + " aquifer" if aq else "It sits") + (f", in the {gcd}." if gcd else "."))
+        over = f" over {aquifers_said(aq)}" if aq else ""
+        wl.append(f"It sits{over}" + (("," if over else "") + f" in {districts_said(gcd)}." if gcd else "."))
     lines.append(L("Water. " + wl[0], do=[{"unhl": 1}, {"scroll": "#waterCard", "off": 70}], then=[{"hl": "#waterCard"}]))
     for x in wl[1:]:
         lines.append(L(x))
     wf = (f["site"].get("sections") or {}).get("water", {}).get("facts") or []
     cap = next((x for x in wf if "cap production" in x or "acre-ft per" in x), None)
     if cap and deep:
-        m = re.search(r"cap production at ([\d.]+) acre-ft per contiguous acre a year — ([\d,]+) acre-ft/yr", cap)
+        m = CAP.search(cap)
         if m:
             # a figure the district counts for each aquifer layer is said so, as the page says it (McMullen GCD)
             each = " for each aquifer layer under it" if ", for each aquifer layer under the land" in cap else ""
-            lines.append(L(f"The district's rules cap production at {m.group(1)} acre-feet per contiguous acre a "
-                           f"year: about {m.group(2)} acre-feet on this tract{each}. The page cites the rules and "
-                           "their date.",
+            # a volume under one acre-foot is said as the page prints it, where the pattern read whole numbers alone
+            # and the line went unsaid, and a figure of one is one acre-foot (2026-12-19)
+            on = m.group(2) if m.group(2).startswith("under") else f"about {m.group(2)}"
+            lines.append(L(f"The district's rules cap production at {acre_feet(m.group(1))} per contiguous acre a "
+                           f"year: {acre_feet(on)} on this tract{zone_said(cap)}{each}. The page cites the rules "
+                           "and their date.",
                            then=[{"hl": "#waterCard li|cap production"}]))
     if deep:
         sm = (f["wat"] or {}).get("summary") or {}
         lines.append(L("The water desk adds the drillers' reports around the tract.",
                        do=[{"unhl": 1}, {"go": f"#/records/tract/{c.replace(' ', '%20')}/{a}/water", "wait": "#wtTiles", "t": 300}, {"zz": 1.5}], then=[{"hl": "#wtTiles"}]))
         if sm.get("supply_wells"):
-            lines.append(L(f"{sm['supply_wells']} water wells on record within {(f['wat'] or {}).get('radius_mi', 2):g} miles: median depth {sm['median_depth_ft']:,.0f} feet, water found at a median {sm['median_level_ft']:,.0f} feet while drilling"
-                           + (f", median reported yield {sm['median_yield_gpm']:g} gallons a minute." if sm.get("median_yield_gpm") is not None else "."), then=[{"hl": "#wtChart"}]))
+            lines.append(L(wells_line(sm, (f["wat"] or {}).get("radius_mi", 2)), then=[{"hl": "#wtChart"}]))
         groups = ((f["wat"] or {}).get("availability") or {}).get("groups") or []
-        trend = next((i["head"] for g_ in groups for i in g_["items"] if "depth to water has" in i["head"]), None)
-        if trend:
-            m = re.search(r"(\d+) wells with a fitted record show that the depth to water has (GROWN|SHRUNK|\w+) by a median ([\d.]+) ft/yr", trend)
-            if m:
-                lines.append(L(f"Across the county, {m.group(1)} wells with a long record show the depth to water {m.group(2).lower()} by a median {m.group(3)} feet a year.",
-                               then=[{"scroll": ".wt-group[data-g]|What the aquifer allows", "off": 90}, {"hl": ".wt-group[data-g]|What the aquifer allows"}]))
-        plan = next((i["head"] for g_ in groups for i in g_["items"] if i["head"].startswith("state water plan")), None)
-        if plan:
-            m = re.search(r"project demand of ([\d,]+) acre-ft/yr in 2030 and ([\d,]+) in 2070 against existing supply of ([\d,]+) in 2030", plan)
-            if m:
-                lines.append(L(f"And the region: the State Water Plan projects {c} County's demand at {m.group(1)} acre-feet a year in 2030 and {m.group(2)} in 2070, against {m.group(3)} of existing supply in 2030.",
-                               then=[{"scroll": ".wt-group[data-g]|What the region plans", "off": 90}, {"hl": ".wt-group[data-g]|What the region plans"}]))
+        trend = next((i.get("text") or i["head"] for g_ in groups for i in g_["items"]
+                      if "depth to water has" in i["head"]), None)
+        said = trend_line(trend)
+        if said:
+            lines.append(L(said, then=[{"scroll": ".wt-group[data-g]|What the aquifer allows", "off": 90},
+                                       {"hl": ".wt-group[data-g]|What the aquifer allows"}]))
+        plan = next((i for g_ in groups for i in g_["items"] if i["head"].startswith("state water plan")), None)
+        said = plan_line(c, plan.get("text") or plan["head"]) if plan else None
+        if said:
+            lines.append(L(said, then=[{"scroll": ".wt-group[data-g]|What the region plans", "off": 90},
+                                       {"hl": ".wt-group[data-g]|What the region plans"}]))
         lines.append(L("Each line names its source and date, so it can be checked."))
     scenes.append({"id": f"{k}_water", "tag": [f"LIVE · {c.upper()} COUNTY · TWDB · PUC", True], "lines": lines})
     return f
@@ -301,10 +528,9 @@ def more(c, a, k, full=True, net=True):
     if m1 and m2:
         lines.append(L(f"Soils: the soil survey rates the dominant map unit {m1.group(1).strip().lower()} for septic fields and {m2.group(1).strip().lower()} for slab foundations, for {m2.group(2)}. A rating of the map unit, not a site evaluation.",
                        then=[{"hl": "#wwCard li|SSURGO"}]))
-    hz = site.get("hazards") or {}
-    if hz.get("nri") and hz.get("severe"):
-        sv = hz["severe"]
-        lines.append(L(f"Hazards: FEMA's National Risk Index rates the county {hz['nri']['risk'].lower()}; NOAA records {sv['hail_1in']} reports of inch-or-larger hail and {sv['tornado']} tornadoes within {sv['radius_mi']} miles since {sv['since']}."))
+    said = hazards_line(c, site.get("hazards") or {})
+    if said:
+        lines.append(L(said))
     eu = named(o.get("electric_utility"))
     euname = lambda e: re.sub(r"\bAssn\b", "Association", re.sub(r"\bElec\b", "Electric", re.sub(r"\bCoop\b", "Cooperative", e.replace(" / ", " and ").replace(", Inc", "").replace(" Inc", "").replace(" LLC", ""))))
     lines.append(L((f"Electric service: the retail territory of {euname(eu)}. Extending lines to lots is the provider's to price, under its tariff."
@@ -312,7 +538,7 @@ def more(c, a, k, full=True, net=True):
                    do=[{"unhl": 1}, {"scroll": "#powerCard", "off": 70}], then=[{"hl": "#powerCard"}]))
     fp = su.get("fiber_provider")
     if (full and net) or fp:
-        lines.append(L(f"Internet: fiber is offered by {fp} {su.get('fiber_m', 0) / 1609.344:.1f} miles away, by the FCC's map." if fp else
+        lines.append(L(internet_line(su) or
                        "Internet: the FCC broadband layer is not on this host, and the page says it was not read rather than guess."))
     if full:
         sd = named(su.get("school_district"))
@@ -329,21 +555,22 @@ def more(c, a, k, full=True, net=True):
 def econ(c, a, k, first=True):
     f = tract(c, a); site = f["site"]; hm = site.get("housing_market") or {}; lot = site.get("lot_scenarios") or {}
     lines = []
-    if hm.get("acs"):
-        lines.append(L(f"Market: the Census puts {c} County's median home value at ${hm['acs']['median_value']:,} and median rent at ${hm['acs']['median_rent']:,} a month"
-                       + (f"; FHFA's index is up {hm['hpi']['chg_5y']:.0f}% over five years." if (hm.get("hpi") or {}).get("chg_5y") is not None else "."),
-                       do=[{"unhl": 1}, {"scroll": "#marketCard", "off": 70}], then=[{"hl": "#marketCard"}]))
-    av = next((e for e in (site.get("values") or {}).get("entries") or [] if e["kind"] == "assessed"), None)
+    said = market_line(c, hm["acs"], hm.get("hpi")) if hm.get("acs") else None
+    if said:
+        lines.append(L(said, do=[{"unhl": 1}, {"scroll": "#marketCard", "off": 70}], then=[{"hl": "#marketCard"}]))
+    av = next((e for e in (site.get("values") or {}).get("entries") or []
+               if e["kind"] == "assessed" and e.get("value")), None)
     if av:
         tail = " Texas discloses no sale price, and the value ledger keeps each kind of figure apart." if first else " It is not a price."
-        lines.append(L(f"The appraisal roll's land value, ${av['value'] / 1e6:.1f} million, is a value for taxation." + tail,
-                       say="The appraisal roll's land value, " + speak(f"{av['value'] / 1e6:.1f}") + " million dollars, is a value for taxation." + tail,
+        vc, vs = roll_value(av)
+        lines.append(L(vc + ", is a value for taxation." + tail, say=vs + ", is a value for taxation." + tail,
                        then=[{"hl": "#marketCard table"}]))
     prods = lot.get("products") or []
     if prods:
         p5 = prods[0]; p10 = prods[1] if len(prods) > 1 else None
         lead = f"Lot scenarios are arithmetic on the net acres after a {p5['row_width_ft']:.0f}-foot street right-of-way" if first else "Lot scenarios on the same rule"
-        lines.append(L(f"{lead}: about {p5['lots']} lots of {p5['lot_acres']:g} acres" + (f" or {p10['lots']} of {p10['lot_acres']:g}." if p10 else "."),
+        lines.append(L(f"{lead}: about {lots_of(p5['lots'])} of {p5['lot_acres']:g} acres"
+                       + (f" or {p10['lots']:,} of {p10['lot_acres']:g}." if p10 else "."),
                        do=[{"unhl": 1}, {"scroll": "#lotCard", "off": 70}], then=[{"hl": "#lotCard"}]))
         for x in lot.get("left_out") or []:
             m = re.match(r"([\d.]+)-acre lots are below the legal minimum ([\d.]+) ac", x)
@@ -355,7 +582,9 @@ def econ(c, a, k, first=True):
                        do=[{"unhl": 1}, {"scroll": "#tlCard", "off": 70}], then=[{"hl": "#tlCard"}]))
     g = site.get("gates") or {}
     if g.get("n"):
-        lines.append(L(f"And the county's subdivision rules on file: {g['n']} cited items for {c} County, each with its status and date.",
+        noun, each = ("item", "with") if g["n"] == 1 else ("items", "each with")
+        lines.append(L(f"And the county's subdivision rules on file: {g['n']} cited {noun} for {c} County, "
+                       f"{each} its status and date.",
                        do=[{"unhl": 1}, {"scroll": "#rulesCard", "off": 70}], then=[{"hl": "#rulesCard"}]))
     scenes.append({"id": f"{k}_econ", "tag": [f"LIVE · {c.upper()} COUNTY · ACRE ARITHMETIC", True], "lines": lines})
 
@@ -392,7 +621,8 @@ def memo(c, a, k):
 
 def sub(c, a):
     o = tract(c, a)["o"]; w = named(o.get("water_ccn"))
-    return f"Account {a} · " + (f"{jur(o).split(',')[0]}" if named(o.get("etj_of")) or named(o.get("in_city")) else "inside a public water service area" if w else f"{ac(o.get('acres') or 0)} acres")
+    return f"Account {a} · " + (f"{jur(o).split(',')[0]}" if named(o.get("etj_of")) or named(o.get("in_city"))
+                                else "inside a public water service area" if w else acres_on(o))
 
 
 DEEP = [d.split("|") for d in SEL["deep"]]
@@ -420,9 +650,12 @@ for j, t in enumerate(tour):
     conf = [i for i, x in ck.items() if x["status"] == "needs confirmation"]
     miss = [i for i, x in ck.items() if x["status"] == "missing"]
     if ck:
-        lines.append(L(f"The checklist: {len(conf)} items need confirmation" + (f"; missing: {'; '.join(x.lower().replace(' researched', '') for x in miss)}." if miss else ", and none is missing."),
+        gone = "; ".join(x.lower().replace(" researched", "") for x in miss)
+        lines.append(L(f"The checklist: {need_line(len(conf))}"
+                       + (f"; missing: {gone}." if miss else ", and none is missing."),
                        do=[{"unhl": 1}, {"scroll": "#checkCard", "off": 70}], then=[{"hl": "#checkCard"}]))
     gap = abs((g.get("gross_acres") or 0) - roll) / (roll or 1) * 100
+    told = roll < MIN <= (g.get("gross_acres") or 0) or gap >= 5
     if roll < MIN <= (g.get("gross_acres") or 0):
         lines.append(L(f"Its own drawn outline measures {n1(g['gross_acres'])} acres, which is what puts it over {MIN:,}: the page measures the outline and shows both figures.",
                        do=[{"unhl": 1}, {"scroll": "#aerialCard", "off": 70}], then=[{"hl": "#aerialCard"}]))
@@ -430,11 +663,12 @@ for j, t in enumerate(tour):
         lines.append(L(f"The drawn outline measures {n1(g['gross_acres'])} acres, {gap:.0f}% from the roll's figure: the page measures the outline and shows both.",
                        do=[{"unhl": 1}, {"scroll": "#aerialCard", "off": 70}], then=[{"hl": "#aerialCard"}]))
     t_ = taken(cons)
-    lines.append(L(f"Net developable: {n1(g['net_developable_acres'])} of {n1(g['gross_acres'])} acres" + (f", after {join(t_)}." if t_ else ", with nothing mapped against it."),
+    lines.append(L(f"Net developable: {n1(g['net_developable_acres'])} of {outline_of(roll, g['gross_acres'], told)}"
+                   + (f", after {join(t_)}." if t_ else ", with nothing mapped against it."),
                    do=[{"unhl": 1}, {"waitjs": "document.querySelector('#geomBody table')", "t": 240}, {"scroll": "#geomCard", "off": 70}], then=[{"hl": "#geomBody table"}]))
     wccn, gcd, aq = named(o.get("water_ccn")), named(o.get("gcd")), named(o.get("aquifer"))
     w = (f"Water: inside {title(wccn)}'s service area" if wccn else "Water: no certificated provider" if o.get("water_ccn") == "NONE" else "Water: the service area was not read")
-    w += (f"; {gcd}" if gcd else "") + (f", over the {aq} aquifer." if aq else ".")
+    w += (f"; {join(parts(gcd))}" if gcd else "") + (f", over {aquifers_said(aq)}." if aq else ".")
     fr = frontage(f["gf"])
     lines.append(L(w + (f" Frontage: {fr[0][0]} feet on {fr[0][1].strip()}." if fr else " No mapped road beside the boundary."),
                    do=[{"unhl": 1}, {"scroll": "#waterCard", "off": 70}], then=[{"hl": "#waterCard"}]))
@@ -503,12 +737,13 @@ print("full:", len(scenes), "scenes,", sum(len(x["lines"]) for x in scenes), "li
 c0, a0 = DEEP[0]
 kf = tract(c0, a0); ko, kg = kf["o"], kf["g"]
 k_ccn = named(ko.get("water_ccn"))
+k_aq, k_gcd = aquifers_said(ko.get("aquifer")), districts_said(ko.get("gcd"))
 
 
 def one_liner(c, a):
     o = tract(c, a)["o"]; w = named(o.get("water_ccn"))
     j = jur(o).split(",")[0]
-    return f"{c}: {ac(o.get('acres') or 0)} acres, {j}" + (f", inside {title(w)}'s water service area." if w else ".")
+    return f"{c}: {acres_on(o)}, {j}" + (f", inside {title(w)}'s water service area." if w else ".")
 
 
 TOUR_S = [(t["county"], t["apn"]) for t in SEL["tracts"] if [t["county"], t["apn"]] != [c0, a0]]
@@ -532,7 +767,7 @@ short = [
         L(f"Ask for a residential subdivision of {MIN:,} acres or more in those counties, and {matched:,} tracts meet it: listed by county and size, never ranked.",
           do=[{"unhl": 1}, {"go": "#/search/" + ASK.replace(" ", "%20").replace(",", "%2C"), "wait": "#factRows table", "t": 300}], then=[{"hl": ".funnel"}])]},
     {"id": "s_tract", "chapter": [3, "One tract", f"{c0} County · " + ("inside a public water service area" if k_ccn else jur(ko).split(",")[0])], "tag": [f"LIVE · {c0.upper()} COUNTY", True], "lines": [
-        L(f"One of them, in {c0} County, {jur(ko).split(',')[0]}: {ac(ko['acres'])} acres on the roll, measured on its own outline.",
+        L(f"One of them, in {c0} County, {jur(ko).split(',')[0]}: {acres_on(ko)}, measured on its own outline.",
           do=[{"unhl": 1}, {"go": site_hash(c0, a0), "wait": SITE_WAIT, "t": 300}, {"waitjs": "document.querySelector('#aerialCard:not([hidden])')", "t": 120}, {"zz": 0.6}],
           then=[{"hl": ".hero"}, {"at": 4.5, "scroll": "#aerialCard", "off": 70}, {"hl": "#aerialCard"}]),
         L(f"Floodplain, wetlands, grade and corridors taken out leave {n1(kg['net_developable_acres'])} net developable acres, before setbacks or streets.",
@@ -541,8 +776,11 @@ short = [
           if frontage(kf["gf"]) else "No mapped public road runs beside the boundary: legal access is the title company's question.",
           then=[{"hl": "#geomBody li|road frontage"} if frontage(kf["gf"]) else {"hl": "#geomBody .t"}]),
         L("The evidence checklist says what is documented, what needs confirmation and from whom, and what is missing.", do=[{"unhl": 1}, {"scroll": "#checkCard", "off": 70}], then=[{"hl": "#checkCard"}]),
-        L((f"Water: inside {title(k_ccn)}'s service area, which is an obligation to serve the area, not a commitment to this tract; the {ko.get('aquifer')} aquifer underneath." if k_ccn else
-           f"Water: no certificated provider here; the {ko.get('aquifer')} aquifer, in the {ko.get('gcd')}, whose rules and drillers' reports are on the page."),
+        L(((f"Water: inside {title(k_ccn)}'s service area, which is an obligation to serve the area, not a "
+            "commitment to this tract" + (f"; {k_aq} underneath." if k_aq else ".")) if k_ccn else
+           ("Water: no certificated provider here" + (f"; {k_aq}" if k_aq else "")
+            + (f", in {k_gcd}, whose rules and drillers' reports are on the page." if k_gcd
+               else "; the drillers' reports are on the page."))),
           do=[{"unhl": 1}, {"scroll": "#waterCard", "off": 70}], then=[{"hl": "#waterCard"}]),
         L("The water desk adds the drillers' reports around the tract, the aquifer's trend across the county and the State Water Plan's projections, each with its source.",
           do=[{"unhl": 1}, {"go": f"#/records/tract/{c0.replace(' ', '%20')}/{a0}/water", "wait": "#wtTiles", "t": 300}, {"zz": 1.2}], then=[{"hl": "#wtTiles"}]),

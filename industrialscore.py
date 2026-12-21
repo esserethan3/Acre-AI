@@ -768,12 +768,16 @@ def well_context(rec: dict) -> str:
     """Who permits a well here and what it draws from (designations_bulk)."""
     gcd, aq = rec.get("parcel.gcd"), rec.get("parcel.major_aquifer")
     bits = []
-    if gcd and str(gcd).upper() != "NONE":
-        bits.append(f"{gcd} permits wells")
+    # two districts or two aquifers at one point are stamped "A / B", and are said as two (2026-12-20)
+    gds = [x.strip() for x in str(gcd or "").split(" / ") if x.strip()]
+    aqs = [x.strip() for x in str(aq or "").split(" / ") if x.strip()]
+    said = lambda xs: ", ".join(xs[:-1]) + " and " + xs[-1] if len(xs) > 1 else xs[0]
+    if gcd and str(gcd).upper() != "NONE" and gds:
+        bits.append(f"{said(gds)} permit{'s' if len(gds) == 1 else ''} wells")
     elif gcd:
         bits.append("no groundwater district (rule of capture)")
-    if aq and str(aq).upper() != "NONE":
-        bits.append(f"{aq} aquifer")
+    if aq and str(aq).upper() != "NONE" and aqs:
+        bits.append(f"{said(aqs)} aquifer" + ("s" if len(aqs) > 1 else ""))
     elif aq:
         bits.append("outside every major aquifer")
     return ("; " + " · ".join(bits)) if bits else ""

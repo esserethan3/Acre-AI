@@ -61,6 +61,19 @@ def _n(v):
         return None
 
 
+def permit_from(o: dict) -> str:
+    """The district a permit would come from, or each of a two-district stamp, "A or B", with the Edwards Aquifer
+    Authority passed over where no Edwards is mapped, as the water read reads it (2026-12-20)."""
+    gcd = o.get("gcd")
+    try:
+        import readiness as _rd
+        gcd = _rd.stamp_read(gcd, {"parcel.major_aquifer": o.get("aquifer")})
+    except ImportError:                                    # the engine is not on the path: the stamp as it stands
+        pass
+    gs = [x.strip() for x in str(gcd).split(" / ") if x.strip()]
+    return gs[0] if len(gs) == 1 else ", ".join(gs[:-1]) + " or " + gs[-1] if gs else str(gcd)
+
+
 def _named(v) -> bool:
     return bool(v) and str(v).strip().upper() not in ("NONE", "NULL", "")
 
@@ -139,7 +152,10 @@ def contingencies(site: dict) -> list[dict]:
         out.append({"key": "power", "label": "Utility capacity", "why": f"a written confirmation from {o.get('electric_utility') or 'the transmission service provider'} that {load:,.0f} MW can be served on a schedule the buyer accepts; the study's cost is the buyer's"})
     need = _n(t.get("water_afy")) or 0.0
     if need > 0 and "water" not in ver and "water_ccn" not in ver:
-        out.append({"key": "water", "label": "Water supply", "why": (f"a permit path from {o['gcd']} for about {need:,.0f} acre-feet a year" if _named(o.get("gcd")) else f"a supply of about {need:,.0f} acre-feet a year confirmed by a test well or a will-serve") + "; the seller to allow a test well during feasibility"})
+        path = (f"a permit path from {permit_from(o)} for about {need:,.0f} acre-feet a year" if _named(o.get("gcd"))
+                else f"a supply of about {need:,.0f} acre-feet a year confirmed by a test well or a will-serve")
+        out.append({"key": "water", "label": "Water supply",
+                    "why": path + "; the seller to allow a test well during feasibility"})
     if _named(o.get("in_city")) and "zoning" not in ver:
         out.append({"key": "zoning", "label": "Zoning and entitlement", "why": f"the City of {str(o['in_city']).title()} approving the zoning the program needs, the seller to join any application"})
     elif _named(o.get("etj_of")) and "zoning" not in ver:
@@ -280,7 +296,10 @@ def facts(h: dict | None) -> list[str]:
     elif h.get("rejected"):
         out.append(f"{h['rejected']} round(s) rejected.")
     if h.get("n"):
-        out.append(f"{h['n']} round(s) over {h['days'] or 0} days" + (f"; {h['comms']} communication(s) logged" if h.get("comms") else "") + ".")
+        d = h.get("days")
+        over = "" if d is None else f" over {d} day" + ("" if d == 1 else "s")
+        logged = f"; {h['comms']} communication(s) logged" if h.get("comms") else ""
+        out.append(f"{h['n']} round(s){over}{logged}.")
     if h.get("open_tasks"):
         out.append(f"{h['open_tasks']} task(s) open" + (f", {h['overdue']} overdue" if h.get("overdue") else "") + (f"; next: {h['next_due']['title']} by {h['next_due']['date']}" if h.get("next_due") else "") + ".")
     return out

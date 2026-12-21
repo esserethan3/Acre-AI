@@ -35,6 +35,20 @@ def _named(v) -> bool:
     return bool(v) and str(v).strip().upper() not in ("NONE", "NULL", "")
 
 
+def permitting(gcd, rec: dict) -> list[str]:
+    """The districts that would permit a well on the parcel: each of a two-district stamp, "Edwards Aquifer Authority /
+    Medina County GCD", with the Authority passed over where the record maps aquifers and no Edwards (Balcones Fault
+    Zone) among them, since its rules reach the Edwards alone, as the water read reads it (2026-12-20)."""
+    ds = [x.strip() for x in str(gcd or "").split(" / ") if x.strip()]
+    aqs = [" ".join(x.lower().split()) for f in ("parcel.major_aquifer", "parcel.minor_aquifer")
+           for x in str(rec.get(f) or "").split(" / ") if x.strip() and x.strip().upper() != "NONE"]
+    # the Edwards, not the Edwards-Trinity: its words go first, as in the water read's word table
+    edw = any("edwards" in a.replace("edwards-trinity", " ").replace("edwards trinity", " ") for a in aqs)
+    if len(ds) > 1 and aqs and not edw:
+        ds = [x for x in ds if " ".join(x.lower().split()) != "edwards aquifer authority"] or ds
+    return ds
+
+
 def _step(key, label, authority, best, expected, difficult, basis, deps=(), phase="entitlement", default=False):
     return {"key": key, "label": label, "authority": authority, "months": [float(best), float(expected), float(difficult)], "basis": basis,
             "depends_on": list(deps), "phase": phase, "default_basis": bool(default)}
@@ -83,7 +97,16 @@ def steps_for(rec: dict, target: dict, county_rules: dict | None = None) -> list
         if _named(wccn):
             S.append(_step("water_serve", f"Water will-serve and service agreement from {wccn}", f"{wccn} (the CCN holder; PUC ch. 24 on a refusal)", 1, 3, 6, "a will-serve letter in weeks; a capacity reservation and an extension agreement in months; a decertification petition at the PUC if the holder cannot serve"))
         elif _named(gcd):
-            S.append(_step("gcd_permit", f"Operating permit from {gcd}", f"{gcd} board — application, notice, hearing", 3, 6, 12, "a groundwater district's operating permit: an application, a spacing and production review, a public hearing, the board's vote; a contested case doubles it"))
+            # a two-district stamp named the pair as one board (2026-12-20): the step names the district that would
+            # permit the well, or both, by the aquifer it draws from
+            ds = permitting(gcd, o) or [str(gcd)]
+            who = ds[0] if len(ds) == 1 else ", ".join(ds[:-1]) + " or " + ds[-1]
+            board = f"{ds[0]} board" if len(ds) == 1 else ", ".join(f"{d}'s" for d in ds[:-1]) + f" or {ds[-1]}'s board"
+            S.append(_step("gcd_permit", f"Operating permit from {who}" + ("" if len(ds) == 1 else
+                                                                         ", by the aquifer the well draws from"),
+                           f"{board} — application, notice, hearing", 3, 6, 12,
+                           "a groundwater district's operating permit: an application, a spacing and production "
+                           "review, a public hearing, the board's vote; a contested case doubles it"))
             S.append(_step("test_well", "Test well and aquifer test", "a hydrogeologist and a licensed driller", 2, 3, 5, "a test well, a pump test and the yield report", deps=()))
         else:
             S.append(_step("test_well", "Test well and aquifer test (rule of capture, no district)", "a hydrogeologist and a licensed driller", 2, 4, 8, "no groundwater district: no permit, so the yield is the risk — a test well settles it", default=False))

@@ -303,9 +303,11 @@ def streams_line(r: dict) -> str | None:
         assert checked is not None  # the guard above returned when both were missing
         bits = [f"no mapped stream within {checked / 1000:,.0f} km"]
     else:
-        kind = r.get("parcel.stream_kind") or "stream"
+        kind = r.get("parcel.stream_kind")
         name = r.get("parcel.stream_name")
-        bits = [f"{name} ({kind}) {_dist(m)}" if name else f"unnamed {kind} stream {_dist(m)}"]
+        # a stream the record gives no kind is a stream, said once: it read "unnamed stream stream" (2026-12-19)
+        bits = [(f"{name} ({kind}) {_dist(m)}" if kind else f"{name} {_dist(m)}") if name
+                else f"unnamed {kind + ' ' if kind else ''}stream {_dist(m)}"]
         pm = _num(r.get("parcel.perennial_m"))
         if pm is not None:
             bits.append(f"nearest perennial water {r.get('parcel.perennial_name') or 'unnamed'} {_dist(pm)}")
@@ -1150,7 +1152,11 @@ def growth_line(r: dict) -> str | None:
     if jobs is not None:
         bits.append(f"{jobs:,.0f} jobs/sq mi in the tract")
     if inc is not None:
-        bits.append(f"median household income ${inc:,.0f}")
+        # growth_bulk: the census tract's ACS 5-year median household income (B19013), where the line said it with no
+        # owner beside the tract's jobs, and would have said the Census's top code, 250,001, as dollars; the housing
+        # line gives the later survey's with its margin (2026-12-19)
+        bits.append("the tract's median household income "
+                    + ("$250,000 or more" if inc >= 250001 else f"${inc:,.0f}") + " (ACS 5-year)")
     if g is not None:
         bits.append(f"growth {g:.0f}/100")
     roll = roll_clause(r)
@@ -1206,33 +1212,22 @@ def habitat_line(r: dict) -> str | None:
             f"(a 404 permit, federal money), Section 9 take rules without one; time and survey cost, not a bar — USFWS")
 
 
-def groundwater_line(r: dict) -> str | None:
-    """The water under the parcel (designations_bulk): the district that
-    permits wells, the major aquifer, the TCEQ Edwards zone, the PGMA. After the
-    district's fee schedule, its enabling law where the Special District Local
-    Laws Code holds one (districtlaws.py over data/water/district_enabling_laws.json):
-    the chapter, then each limit it sets with its section — the most the
-    district may tax per $100 of valuation, or that it may levy no tax; the most
-    a production or export fee may be; that it may appear before the Railroad
-    Commission on an injection well application, or that wells the Commission
-    permits are outside its rules; that it may not sell or supply water; that it
-    has no power of eminent domain — the Legislature's limits, not what the
-    district charges or levies. Silent for a district with no chapter in the
-    code and on anything the chapter does not state."""
-    gcd, aq = r.get("parcel.gcd"), r.get("parcel.major_aquifer")
-    if gcd is None and aq is None:
-        return None
+def _district_part(gcd: str, r: dict) -> list[str]:
+    """One district's part of the groundwater line: that it permits wells, and its clauses. TCEQ's layer stamps a
+    parcel inside two districts "Edwards Aquifer Authority / Medina County GCD", and each clause took the pair for
+    one name: it matched the first district alone, and the other's orders, fees, law, production, permits and
+    replies went unsaid (2026-12-20). Each district now gets its own part."""
     bits = []
     # A DISTRICT AN ENABLING ACT REPLACED (gcdnames: SUCCEEDS on TCEQ's layer). A parcel stamped before the change
     # names the dissolved district, whose rules are not its successor's; the successor's line says what it took over
     # from and that whatever was read under the earlier name is not read as its own.
-    _gone = gcdnames.succeeded_by(gcd) if gcd and str(gcd).upper() != "NONE" else None
+    _gone = gcdnames.succeeded_by(gcd)
     if _gone:
         bits.append(f"{gcd} was dissolved under {_gone.get('successor_act') or 'a later act'} "
                     f"({_gone.get('successor_established') or 'undated'}), and {_gone.get('successor')} succeeded it and "
                     f"permits wells (TCEQ's district layer) — the parcel's district was stamped before the change, and "
                     f"the dissolved district's rules are not read as its successor's")
-    elif gcd and str(gcd).upper() != "NONE":
+    else:
         bits.append(f"{gcd} permits wells")
         _suc = gcdnames.succeeds(gcd)
         if _suc:
@@ -1297,10 +1292,46 @@ def groundwater_line(r: dict) -> str | None:
         _unit = districtunits.unit_clause(gcd, r.get("location.lat"), r.get("location.lon"))
         if _unit:
             bits.append(_unit.lstrip("; "))
-    elif gcd:
+    return bits
+
+
+def _parts(v) -> list[str]:
+    """The names a stamp joins: TCEQ's and TWDB's layers can place two districts or two aquifers at one point, and
+    the stamp joins them with a spaced slash, "Edwards / Trinity", where one name read as one (2026-12-20)."""
+    return [x.strip() for x in str(v or "").split(" / ") if x.strip()]
+
+
+def _names_said(xs: list[str]) -> str:
+    return ", ".join(xs[:-1]) + " and " + xs[-1] if len(xs) > 1 else (xs[0] if xs else "")
+
+
+def groundwater_line(r: dict) -> str | None:
+    """The water under the parcel (designations_bulk): the district that
+    permits wells, the major aquifer, the TCEQ Edwards zone, the PGMA. After the
+    district's fee schedule, its enabling law where the Special District Local
+    Laws Code holds one (districtlaws.py over data/water/district_enabling_laws.json):
+    the chapter, then each limit it sets with its section — the most the
+    district may tax per $100 of valuation, or that it may levy no tax; the most
+    a production or export fee may be; that it may appear before the Railroad
+    Commission on an injection well application, or that wells the Commission
+    permits are outside its rules; that it may not sell or supply water; that it
+    has no power of eminent domain — the Legislature's limits, not what the
+    district charges or levies. Silent for a district with no chapter in the
+    code and on anything the chapter does not state."""
+    gcd, aq = r.get("parcel.gcd"), r.get("parcel.major_aquifer")
+    if gcd is None and aq is None:
+        return None
+    bits = []
+    ds = _parts(gcd) if gcd and str(gcd).upper() != "NONE" else []
+    if len(ds) > 1:
+        bits.append(f"TCEQ's district layer places the parcel inside {({2: 'two', 3: 'three'}).get(len(ds), len(ds))} "
+                    f"districts, {_names_said(ds)}, each with its own rules")
+    for _d in ds:
+        bits += _district_part(_d, r)
+    if gcd and not ds:
         bits.append("no groundwater district at the parcel's centroid — wells under the rule of capture, no permit")
     if aq and str(aq).upper() != "NONE":
-        bits.append(f"{aq} aquifer")
+        bits.append(f"{_names_said(_parts(aq))} aquifer" + ("s" if len(_parts(aq)) > 1 else ""))
     elif aq:
         bits.append("outside every major aquifer")
     if r.get("parcel.edwards_zone"):
@@ -1324,7 +1355,9 @@ def groundwater_line(r: dict) -> str | None:
     minor = r.get("parcel.minor_aquifer")
     if minor and str(minor).upper() != "NONE":
         mz = r.get("parcel.minor_aquifer_zone")
-        bits.append(f"minor aquifer {minor}" + (f" ({mz})" if mz and str(mz).upper() != "NONE" else ""))
+        mzs = "; ".join(_parts(mz)) if mz and str(mz).upper() != "NONE" else ""
+        bits.append(f"minor aquifer{'s' if len(_parts(minor)) > 1 else ''} {_names_said(_parts(minor))}"
+                    + (f" ({mzs})" if mzs else ""))
     gma = r.get("parcel.gma")
     if gma and str(gma).upper() != "NONE":
         bits.append(f"Groundwater Management Area {gma} plans the desired future conditions here")
@@ -1467,7 +1500,9 @@ def groundwater_evidence_line(r: dict) -> str | None:
             bits.append(cc.lstrip("; "))
     if not bits:
         return None
-    return " · ".join(bits) + (f" — nearby wells, not this parcel; TWDB GWDB {vintage}, well locations unverified by TWDB; "
+    # a vintage the record lacks is left out, as the line above does, where it read "TWDB GWDB , well" (2026-12-19)
+    gwdb = f"TWDB GWDB {vintage}" if vintage else "TWDB GWDB"
+    return " · ".join(bits) + (f" — nearby wells, not this parcel; {gwdb}, well locations unverified by TWDB; "
                                "standards are EPA's for public systems, none applies to a private well by law")
 
 
@@ -1585,10 +1620,14 @@ def power_line(r: dict) -> str | None:
     if qmw is not None:
         # energy_bulk (ERCOT GIS report): the county's interconnection queue,
         # by county because ERCOT locates a project by its substation, not a coordinate
-        qia = _num(r.get("parcel.ercot_queue_ia_mw")) or 0
-        qn = _num(r.get("parcel.ercot_queue_n")) or 0
+        qia = _num(r.get("parcel.ercot_queue_ia_mw"))
+        qn = _num(r.get("parcel.ercot_queue_n"))
         if qmw > 0:
-            bits.append(f"ERCOT queue in the county: {qmw:,.0f} MW in {qn:,.0f} projects, {qia:,.0f} MW with a signed agreement"
+            # one project is one, and a count or a figure the record lacks is left out, where they read "1 projects",
+            # "0 projects" and "0 MW with a signed agreement" (2026-12-19)
+            n_said = "" if qn is None else f" in {qn:,.0f} project{'' if qn == 1 else 's'}"
+            ia_said = "" if qia is None else f", {qia:,.0f} MW with a signed agreement"
+            bits.append(f"ERCOT queue in the county: {qmw:,.0f} MW{n_said}{ia_said}"
                         + (f" — largest {r['parcel.ercot_queue_top']}" if r.get("parcel.ercot_queue_top") else "")
                         + f" ({r.get('parcel.ercot_queue_asof') or 'ERCOT'}; a queue is a request, not a build)")
         else:
@@ -1621,7 +1660,10 @@ def upgrade_clause(r: dict) -> str | None:
     if m is None:
         return f"no planned ERCOT transmission project within 15 mi (TPIT {asof})"
     n = _num(r.get("parcel.grid_upgrades_10mi"))
-    return f"planned: {r.get('parcel.grid_upgrade')} {_dist(m)} away" + (f"; {n:,.0f} project terminals within 10 mi" if n and n >= 2 else "") + f" (ERCOT TPIT {asof})"
+    # a project the plan gives no name is said so, where it read "planned: None" (2026-12-19)
+    what = r.get("parcel.grid_upgrade") or "an unnamed project"
+    return (f"planned: {what} {_dist(m)} away" + (f"; {n:,.0f} project terminals within 10 mi" if n and n >= 2 else "")
+            + f" (ERCOT TPIT {asof})")
 
 
 def fiber_line(r: dict) -> str | None:
@@ -1782,8 +1824,8 @@ def enforcement_line(r: dict) -> str | None:
     if pens:
         amount = f" totalling ${usd:,.0f}" if usd else ""
         bits.append(f"{pens:,.0f} penalt{'ies' if pens != 1 else 'y'}{amount}")
-    if qtrs:
-        bits.append(f"{qtrs:,.0f} quarters out of compliance")
+    if qtrs:                        # one quarter is one, where it read "1 quarters" (2026-12-19)
+        bits.append(f"{qtrs:,.0f} quarter{'' if round(qtrs) == 1 else 's'} out of compliance")
     if r.get("parcel.enforce_last"):
         bits.append(f"last action {r['parcel.enforce_last']}")
     n = _num(r.get("parcel.enforce_1km"))
@@ -2260,11 +2302,13 @@ def groundwater_planning_line(r: dict) -> str | None:
     matched = [a for a in s["aquifers"] if a["keys"] & mine]
     others = [a for a in s["aquifers"] if not (a["keys"] & mine)]
 
-    def fmt(a, full=True):
+    def fmt(a):
+        # every figure with its years, the county's other aquifers too, where they were said as the first decade's
+        # figure alone: Bailey County's Ogallala and Edwards-Trinity (High Plains), 65,138 acre-ft/yr in 2030 and
+        # 32,675 in 2080, read "65,138 acre-ft/yr" (2026-12-19)
         first = f"{a['first_af']:,.0f}"
-        if a["constant"] or not full:
-            span = f" ({a['first_year']}–{a['last_year']})" if full else ""
-            return f"{a['group']} {first} acre-ft/yr{span}"
+        if a["constant"]:
+            return f"{a['group']} {first} acre-ft/yr ({a['first_year']}–{a['last_year']})"
         return f"{a['group']} {first} acre-ft/yr in {a['first_year']} → {a['last_af']:,.0f} in {a['last_year']}"
 
     pa = rainfall.planning_area(r.get("location.lat"), r.get("location.lon")) if r.get("location.lat") is not None else None
@@ -2278,7 +2322,7 @@ def groundwater_planning_line(r: dict) -> str | None:
     elif mine:
         bits.append("none of the county's planned aquifers is the one mapped under this parcel")
     if others:
-        shown = ", ".join(fmt(a, full=False) for a in others[:5])
+        shown = ", ".join(fmt(a) for a in others[:5])
         more = f" and {len(others) - 5} more" if len(others) > 5 else ""
         bits.append(("other aquifers planned in the county: " if matched or mine else "planned aquifers in the county: ") + shown + more)
     noted = sorted({g for a in matched for g in a["noted_gmas"]}, key=int)
@@ -2677,7 +2721,9 @@ def reservoir_line(r: dict) -> str | None:
     if pf is not None and cc:
         bits.append(f"{pf:g}% of conservation storage on {day or 'an undated day'} ({cs:,.0f} of {cc:,.0f} acre-ft)")
     elif v.get("flood_control_lake"):
-        bits.append(f"a flood-control lake, normally empty — {v.get('volume', 0) or 0:,.0f} acre-ft held on {day or 'an undated day'}")
+        vol = v.get("volume")                # none read is said so, where it printed 0 acre-ft (2026-12-19)
+        held = f"{vol:,.0f} acre-ft held" if isinstance(vol, (int, float)) else "no volume reading"
+        bits.append(f"a flood-control lake, normally empty — {held} on {day or 'an undated day'}")
     else:
         bits.append(f"no percent-full reading on {day or 'an undated day'}")
     purpose = []
@@ -3155,7 +3201,8 @@ def springs_line(r: dict) -> str | None:
     aq = f", USGS local aquifer {sp['aquifer']} ({sp['aquifer_cd']})" if sp.get("aquifer") else (f", USGS local aquifer code {sp['aquifer_cd']}" if sp.get("aquifer_cd") else "")
     more = f"; {n - 1} other registered spring{'s' if n - 1 != 1 else ''} within {springs.RADIUS_M / 1609.344:,.0f} mi" if n > 1 else ""
     gcd = r.get("parcel.gcd")
-    who = f" — the district here is {gcd}" if _named(gcd) else ""
+    who = ((f" — the district here is {_parts(gcd)[0]}" if len(_parts(gcd)) == 1 else
+            f" — the districts here are {_names_said(_parts(gcd))}") if _named(gcd) else "")
     flow = flowstats.clause(sp.get("no"), "this spring")
     visits = springmeasure.clause(lat, lon, sp.get("no"))   # USGS's field measurements at this spring, else the nearest measured spring within 10 mi (springmeasure.py)
     daily = springflow.clause(lat, lon, sp.get("no"))       # the nearest GAUGED spring's daily record (springflow.py), which may be another spring

@@ -154,6 +154,8 @@ function route() {
 // control has a programmatic name without touching every template; a label that already names one is left alone
 // the passes write "NONE" where a layer found nothing; say it in words
 // a stamped field has three states: never read (null — the pass has not reached this parcel), read and empty (NONE), a value.
+// two of a layer's areas at one point are stamped "Edwards / Trinity", and are shown as both (2026-12-20)
+function bothSaid(v) { return v == null ? v : String(v).split(' / ').map(x => x.trim()).join(' and '); }
 function noneWord(v, word) { return v == null || String(v).trim() === '' ? 'not evaluated' : /^(NONE|NULL)$/i.test(String(v).trim()) ? word : String(v); }
 function labelControls(root) {
   root.querySelectorAll('.kv').forEach(kv => [...kv.children].forEach((el, i) => el.setAttribute('role', i % 2 ? 'definition' : 'term')));   // 1.3.1: label/value pairs read as term and definition
@@ -700,7 +702,7 @@ async function site(county, apn) {
         <div>Electric utility</div><div>${esc(o.electric_utility || '—')}</div>
         <div>Transmission</div><div>${o.grid_hv_kv ? fmt(o.grid_hv_kv) + ' kV at ' + mi(o.grid_hv_m) : '—'} · substation ${mi(o.substation_m)}${o.grid_upgrade ? ` · planned: ${esc(o.grid_upgrade)} (${mi(o.grid_upgrade_m)})` : ''}</div>
         <div>Water / sewer CCN</div><div>${esc(noneWord(o.water_ccn, 'no water CCN'))} / ${esc(noneWord(o.sewer_ccn, 'no sewer CCN'))}</div>
-        <div>Aquifer / district</div><div>${esc(noneWord(o.aquifer, 'outside every major aquifer'))} / ${esc(noneWord(o.gcd, 'no groundwater district at the centroid'))}</div>
+        <div>Aquifer / district</div><div>${esc(noneWord(bothSaid(o.aquifer), 'outside every major aquifer'))} / ${esc(noneWord(bothSaid(o.gcd), 'no groundwater district at the centroid'))}</div>
         <div>Flood</div><div>SFHA ${o.sfha_fraction != null ? Math.round(o.sfha_fraction * 100) + '%' : '—'} · floodway ${o.floodway_fraction != null ? Math.round(o.floodway_fraction * 100) + '%' : o.flood_zones_checked ? 'none mapped' : 'not measured'}</div>
         <div>Terrain</div><div>elev ${fmt(o.elev_m)} m · mean slope ${o.slope_pct != null ? o.slope_pct.toFixed(1) + '%' : '—'}</div>
         <div>Access</div><div>interstate ${mi(o.interstate_m)} · highway ${mi(o.highway_m)} · exit ${o.exit_m != null ? mi(o.exit_m) : o.drive_exit_min != null ? fmt(o.drive_exit_min) + ' min drive' : '—'} · rail ${mi(o.rail_m)} · airport ${mi(o.airport_m)}</div>
@@ -1240,12 +1242,12 @@ async function compare() {
       ...(powerUse ? [['Load zone', s => s.power_economics ? esc(s.power_economics.grid === 'ERCOT' ? (s.power_economics.zone || '—') : 'outside ERCOT (' + s.power_economics.grid + ')') : '—'],
         ['Power, latest year', s => { const b = s.power_economics; const y = b && b.latest_year; const v = y && b.prices_by_year[y]; return v ? `$${fmt(v.mean, 2)}/MWh (${esc(y)})` : '—'; }],
         ['Annual power cost', s => { const b = s.power_economics; const x = b && (b.scenarios || []).find(z => z.kind === 'market' && z.year === b.latest_year); return x ? `${money(x.total[0])}–${money(x.total[1])} ($${fmt(x.per_mwh[0])}–${fmt(x.per_mwh[1])}/MWh)` : '—'; }]] : [])],
-    water: [['Water', s => sc(s.components.water.score)], ['Aquifer', s => esc(noneWord(s.overview.aquifer, 'outside every major aquifer'))], ['Groundwater district', s => esc(noneWord(s.overview.gcd, 'no district at the centroid — rule of capture'))],
+    water: [['Water', s => sc(s.components.water.score)], ['Aquifer', s => esc(noneWord(bothSaid(s.overview.aquifer), 'outside every major aquifer'))], ['Groundwater district', s => esc(noneWord(bothSaid(s.overview.gcd), 'no district at the centroid — rule of capture'))],
       ['Water CCN', s => esc(noneWord(s.overview.water_ccn, 'none'))], ['Sewer CCN', s => esc(noneWord(s.overview.sewer_ccn, 'none'))]],
     development: [['Development', s => sc(s.components.development.score)], ['Jurisdiction', juris], ['SFHA', s => s.overview.sfha_fraction != null ? Math.round(s.overview.sfha_fraction * 100) + '%' : 'not measured'],
       ['Floodway', s => s.overview.floodway_fraction != null ? Math.round(s.overview.floodway_fraction * 100) + '%' : s.overview.flood_zones_checked ? 'none mapped' : 'not measured'], ['Slope', s => s.overview.slope_pct != null ? s.overview.slope_pct.toFixed(1) + '%' : 'not measured'],
       ['FEMA risk index (area)', s => { const n = s.hazards && s.hazards.nri; return n ? esc(`${n.risk || 'not rated'} · EAL ${money(n.eal)}/yr for the ${n.level}${n.top && n.top.length ? ' · ' + n.top.join(', ') : ''}`) : 'not evaluated'; }],
-      ['Severe reports ≤10 mi', s => { const v = s.hazards && s.hazards.severe; return v ? esc(`hail 1"+ ${fmt(v.hail_1in)} · wind ${fmt(v.wind)} (${v.since}–${v.through}) · tornado tracks ${fmt(v.tornado)} since ${v.tornado_from || 1950}, ${fmt(v.tornado_sig)} F2/EF2+`) : 'not evaluated'; }],
+      ['Severe reports ≤10 mi', s => { const v = s.hazards && s.hazards.severe; return v ? esc(`hail 1"+ ${fmt(v.hail_1in)} · wind ${fmt(v.wind)} (${v.through ? v.since + '–' + v.through : 'since ' + v.since}) · tornado tracks ${fmt(v.tornado)} since ${v.tornado_from || 1950}, ${fmt(v.tornado_sig)} F2/EF2+`) : 'not evaluated'; }],
       ['Levee (USACE NLD)', s => { const l = s.flood_protection && s.flood_protection.levee; if (!l) return 'not evaluated'; return esc(l.in_leveed_area ? `in the leveed area of ${l.system}${l.near_edge ? ' (near its edge)' : ''} · ${l.fema || 'no FEMA rating'}` : l.near_edge ? `within 250 m of the leveed area of ${l.system}` : l.nearest_system_m != null ? `outside every leveed area · a levee system ${mi(l.nearest_system_m)}` : 'no NLD levee within 2 mi'); }],
       ['Sea-level rise (NOAA)', s => { const f = s.flood_protection || {}, v = f.sea_level; if (!v) return f.sea_level_outside_mapping ? "outside NOAA's coastal mapping" : 'not evaluated'; return esc((v.connected_ft === 0 ? "under water at today's high tide" : v.connected_ft != null ? `inundated at ${v.connected_ft} ft of rise` : v.low_lying_ft != null ? `low-lying, unconnected, from ${v.low_lying_ft} ft` : 'not inundated through 10 ft') + (v.within_30m ? ' · levels mixed within 30 m' : '')); }],
       ['Radon zone (EPA, county)', s => { const r = s.hazards && s.hazards.radon; return r ? esc(`zone ${r.zone} (${r.county} County; screening map)`) : 'not evaluated'; }],

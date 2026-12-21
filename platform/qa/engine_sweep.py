@@ -265,6 +265,9 @@ def sweep_readiness(records: int = 1200, seed: int = SEED, root: str = ROOT) -> 
                 hits += defects(str(line))
         if re.search(r"\bNone\b|\bnan\b", text):
             hits.append(("a missing value", "the text of a read"))
+        # the text's own line of the target, which no list above holds: it said "0 MW · 0 acre-ft/yr" of a land
+        # investment (2026-12-19)
+        hits += defects(text.split("\n")[1])
     return {"fields": len(keys), "records": records, "lines": said, "hits": hits,
             "districts": len(values.get("parcel.gcd") or [])}
 
@@ -379,12 +382,14 @@ def overview_fields(root: str = ROOT) -> dict[str, str]:
     return dict(re.findall(r'"(\w+)": rec\.get\("([\w.]+)"\)', src[a:src.index("\n    }\n", a)]))
 
 
-def nought_for_missing(root: str = ROOT) -> dict[str, list[tuple[int, str]]]:
+def nought_for_missing(root: str = ROOT, patterns: tuple[str, ...] = SCANNED) -> dict[str, list[tuple[int, str]]]:
     """The f-string fields that print a nought where a value is missing, `{x or 0:,.1f}`, in the modules scanned: by
     module, (the line its string begins on, the field). A field may be right to (a count that can be nought): the
-    scan lists, and the suite holds the list to what was looked at."""
+    scan lists, and the suite holds the list to what was looked at. patterns are the globs scanned:
+    the portal's modules, the engines and the video's context builders unless others are given (the ETL readers,
+    platform/etl/*.py, since 2026-12-19)."""
     out: dict[str, list[tuple[int, str]]] = {}
-    for pattern in SCANNED:
+    for pattern in patterns:
         for path in sorted(glob.glob(os.path.join(root, pattern))):
             name = os.path.relpath(path, root)
             if os.path.basename(path).startswith(("test_", "smoke_")):

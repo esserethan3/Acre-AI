@@ -66,7 +66,7 @@ Supporting files: `Texas_County_Bulk_Records_2026-09-30.xlsx`, the price sheets 
 **We are in the quoting phase.** Read `ref-clerk-email-rules.md` (core) before any email: counties that have quoted get
 no more emails; never re-ask what a clerk answered or resend to anyone who replied; a follow-up to a county that
 acknowledged is a short check-in; use the contact, form, portal or vendor the county named; everything is a draft until
-Ethan says to send; no orders, charges or payments without his say-so; record every draft, send and reply in the
+Ethan says to send; no orders, charges or payments without Ethan's say-so; record every draft, send and reply in the
 tracker; when unsure, ask Ethan.
 
 Where it stands (tracker last changed 2026-10-17): of 254 counties, **157 quoted**, 19 quote pending, 11 acknowledged,

@@ -188,7 +188,7 @@ def _held(rule: dict, fields: tuple) -> bool:
 # the entry denies one (Permian Basin's and Irion County's limit-shaped fields, above). So each is said in words of
 # its own, and counted in a column of its own.
 NONE_WORDS = {"production limit": "no per-acre cap (read)", "management zones": "no management zones drawn (read)",
-              "export": "no export rule (read)"}
+              "export": "no export rule (read)", "adopted / amended": "no date in the rules (read)"}
 NO_ZONES = "none is drawn in the rules"
 # THE OILFIELD BLOCK'S ANSWER ON EXPORT IS A READING TOO (2026-12-15). Fifteen of the eighteen entries whose export
 # field says "not read in this pass" carry an oilfield block, read later, that answers whether moving water out of
@@ -216,7 +216,8 @@ def none_of(rule: dict, status: str) -> list:
     """The topics an entry's rules were read for and have none of, in the table's order: the production limit of a
     NO_CAP entry, management zones where the entry opens its account of them with "none is drawn in the rules", and
     export where the oilfield block found the rules silent and no base field holds a finding, or where the export
-    field itself opens with "the rules have no rule on it"."""
+    field itself opens with "the rules have no rule on it", and the date where the entry says in `undated` that the
+    rules read carry none and holds no `as_of`."""
     none = set()
     if status == "NO_CAP":
         none.add("production limit")
@@ -226,6 +227,10 @@ def none_of(rule: dict, status: str) -> list:
     says_none = str(rule.get("export") or "").lstrip().startswith(NO_EXPORT)
     if (answer == SILENT and not _held(rule, EXPORT_FIELDS)) or (answer in (None, SILENT) and says_none):
         none.add("export")
+    # a rulebook read in full that carries no date anywhere, which its entry says in `undated`: the date is read and
+    # absent, where it showed open for good (Llano Estacado UWCD's, 2026-12-19)
+    if str(rule.get("undated") or "").strip() and not rule.get("as_of"):
+        none.add("adopted / amended")
     return [t for t, _ in TOPICS if t in none]
 
 
@@ -238,12 +243,15 @@ def topics_of(rule: dict, status: str) -> dict:
     return held
 
 
-def next_for(topics: dict, none: list) -> str:
+def next_for(topics: dict, none: list, undated: bool = False) -> str:
     """The next step for an authority whose rules are read: the topics its entry neither holds nor says the rules
     lack, by name, or that none is left. Every such row used to say "read the remaining topics", the rows with
     nothing left among them, and none said which."""
     left = [t for t, held in topics.items() if not held and t not in none]
     if not left:
+        if undated:
+            return ("every topic is read, but the rules carry no date anywhere: ask the District when they were "
+                    "adopted or last amended")
         return "every topic is read — look at the rules page again at the next sweep"
     return f"read the remaining topic{'s' if len(left) > 1 else ''}, or say the rules have none: " + ", ".join(left)
 
@@ -288,7 +296,7 @@ def rows() -> tuple[list[dict], dict]:
                              else (r.get("next_step")
                                    or (NEXT["PARTIAL_NO_SINGLE_FIGURE"]
                                        if x["rules_status"] == "PARTIAL" and r.get("why_no_scalar")
-                                       else next_for(topics, none)
+                                       else next_for(topics, none, "adopted / amended" in none)
                                        if x["rules_status"] in ("VERIFIED", "NO_CAP")
                                        else NEXT.get(x["rules_status"], ""))))})
     out.sort(key=lambda r: (STATUS_ORDER.index(r["status"]) if r["status"] in STATUS_ORDER else 9, r["name"]))

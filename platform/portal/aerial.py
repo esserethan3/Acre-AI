@@ -129,10 +129,12 @@ def outline_pixels(rings, crs, bounds, px: int = PX) -> list:
     return out
 
 
-def render(rgb, side_m: float, radius_m: float, date: str, county: str, apn: str, outline_px=None) -> bytes:
+def render(rgb, side_m: float, radius_m: float, date: str, county: str, apn: str, outline_px=None,
+           area: bool = True) -> bytes:
     """The PNG: the window, the parcel-sized circle, the parcel's outline
     when one is known (pixel rings), a centre mark, the caption strip with
-    the date and the source."""
+    the date and the source. Where the roll gives no acreage (area false)
+    the label calls the circle the centroid, not the parcel's area."""
     import numpy as np
     from PIL import Image, ImageDraw, ImageFont
     try:
@@ -155,7 +157,9 @@ def render(rgb, side_m: float, radius_m: float, date: str, county: str, apn: str
     d.rectangle([0, px - 30, 40 + bpx + d.textlength(f"{bar:,.0f} m", font=font), px], fill=(0, 0, 0, 150))
     d.line([12, px - 15, 12 + bpx, px - 15], fill=(255, 255, 255, 255), width=3)
     d.text((18 + bpx, px - 23), f"{bar:,.0f} m", fill=(255, 255, 255, 255), font=font)
-    label = f"NAIP {date} · USDA · yellow circle: the parcel's area" + (" · cyan: the parcel's outline (TxGIO StratMap)" if outline_px else "")
+    circle = "the parcel's area" if area else "the centroid (no acreage on the roll)"
+    label = (f"NAIP {date} · USDA · yellow circle: {circle}"
+             + (" · cyan: the parcel's outline (TxGIO StratMap)" if outline_px else ""))
     d.rectangle([0, 0, 24 + d.textlength(label, font=font), 30], fill=(0, 0, 0, 150))
     d.text((12, 7), label, fill=(255, 255, 255, 255), font=font)
     out = BytesIO(); img.save(out, "PNG", optimize=True)
@@ -194,7 +198,7 @@ def fetch(county: str, apn: str, lon: float, lat: float, acres, root: str | None
         scene = scenes[0]
         rgb, bounds, crs = read_window(scenes, lon, lat, side)
         opx = outline_pixels(outline.get("rings"), crs, bounds) if outline else None
-        png = render(rgb, side, radius, scene["date"], county, apn, opx)
+        png = render(rgb, side, radius, scene["date"], county, apn, opx, area=_acreage(acres) is not None)
     except Exception:
         return hit
     png_path, meta_path = paths(county, apn, root)
@@ -211,8 +215,32 @@ def fetch(county: str, apn: str, lon: float, lat: float, acres, root: str | None
     return meta
 
 
+def _acreage(v) -> float | None:
+    """A parcel's acres where the roll gives a positive figure, else None."""
+    ok = isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) and v > 0
+    return float(v) if ok else None
+
+
+def _acres(n: float) -> str:
+    """An acreage with its noun: two decimals under one acre, one under ten, whole above, and one acre as one."""
+    return "1 acre" if n == 1 else f"{n:,.2f} acres" if n < 1 else f"{n:,.1f} acres" if n < 10 else f"{n:,.0f} acres"
+
+
 def alt_text(meta: dict, county: str, apn: str, acres) -> str:
-    """What a reader who cannot see the image is told."""
-    return (f"Aerial photograph, NAIP {meta.get('date') or 'undated'} at {meta.get('gsd_m') or 0.6} m, about {meta.get('side_m') or 0:,.0f} m across, "
-            f"centred on {county} parcel {apn} with a circle of the parcel's own area ({acres or 0:,.0f} acres, radius {meta.get('radius_m') or 0:,.0f} m) drawn on it"
-            + (" and the parcel's outline from TxGIO's StratMap layer" if meta.get("outline") else "") + "; what the camera saw on that day, not a survey.")
+    """What a reader who cannot see the image is told. A size the image's record lacks is left out, and a parcel
+    with no acreage on the roll is said to have none: its circle, drawn on the centroid, is not the parcel's area.
+    It said 0 acres, 0 m across and a radius of 0 m of a figure that was missing."""
+    n = _acreage(acres)
+    side, r = meta.get("side_m"), meta.get("radius_m")
+    across = f", about {side:,.0f} m across" if isinstance(side, (int, float)) and side > 0 else ""
+    radius = f"radius {r:,.0f} m" if isinstance(r, (int, float)) and r > 0 else ""
+    if n is not None:
+        circle = f"a circle of the parcel's own area ({_acres(n)}" + (f", {radius})" if radius else ")")
+        circle, note = circle + " drawn on it", ""
+    else:
+        circle = "a circle drawn on its centroid" + (f" ({radius})" if radius else "")
+        note = "; the roll gives no acreage, so the circle is not the parcel's area"
+    return (f"Aerial photograph, NAIP {meta.get('date') or 'undated'} at {meta.get('gsd_m') or 0.6} m{across}, "
+            f"centred on {county} parcel {apn} with {circle}"
+            + (" and the parcel's outline from TxGIO's StratMap layer" if meta.get("outline") else "")
+            + note + "; what the camera saw on that day, not a survey.")

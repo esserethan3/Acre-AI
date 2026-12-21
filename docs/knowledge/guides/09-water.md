@@ -122,8 +122,8 @@ Railroad Commission's lease and operator numbers may be), and nothing of it feed
 
 ## Records requests: what went and what came back
 
-**Sent at Ethan's instruction, from his Gmail** (`records_requests/water/DISPATCH_MANIFEST.md`; the texts as sent are
-in `records_requests/water/sent/`):
+**Sent at Ethan's instruction, from Ethan's Gmail** (`records_requests/water/DISPATCH_MANIFEST.md`; the texts as
+sent are in `records_requests/water/sent/`):
 - **2026-10-31, 34 e-mails**: 33 to groundwater districts, carrying the frac-water question to 32 of them, 21
   permit-register letters and Duval County GCD's question on its rules as adopted, and TCEQ's request for its
   reclaimed-water (Chapter 210) authorisations. The replies were due 2026-11-17.

@@ -113,6 +113,18 @@ def _net_of_gross(lots: dict) -> str:
             else "Net developable acreage not measured")
 
 
+def _both(v):
+    """A stamp that joins two of a layer's areas at one point, "Edwards / Trinity", said as both (2026-12-20); a slash
+    inside one name, "Barton Springs/Edwards Aquifer CD", joins nothing."""
+    return v if v is None else " and ".join(x.strip() for x in str(v).split(" / "))
+
+
+def _aq_gcd(o: dict) -> str:
+    """The memo's aquifer and district cell, each stamp's names said as both."""
+    return (_esc(_stamp(_both(o.get("aquifer")), "outside every major aquifer")) + " / "
+            + _esc(_stamp(_both(o.get("gcd")), "no groundwater district at the centroid")))
+
+
 def _stamp(v, none_text: str) -> str:
     """A stamped field's three states, kept apart: never read (None) is "not evaluated", read and
     empty ("NONE") is the row's own words for none, anything else is the value. A parcel the pass
@@ -289,7 +301,10 @@ def next_actions(site: dict) -> list[str]:
                     f"{load:,.10g} MW, target energisation year, "
                     + (f"the nearest {kv:,.10g} kV line" if kv else "the nearest transmission line"))
     if o.get("gcd") and str(o["gcd"]).upper() not in ("NONE", "NULL"):       # the pass writes "NONE" where there is no district
-        acts.append(f"Ask {o['gcd']} about permitted production"
+        # a two-district stamp: the district that would permit the well, or each by its aquifer (2026-12-20)
+        gs = [x.strip() for x in _rd.stamp_read(o["gcd"], {"parcel.major_aquifer": o.get("aquifer")}).split(" / ")]
+        acts.append(f"Ask {_rd.names_said(gs, 'or')}" + ("" if len(gs) == 1 else ", whichever permits the well,")
+                    + " about permitted production"
                     + (f" for {_rd._afy(need)} acre-feet a year" if need > 0 else "")
                     + " and the spacing and export rules that apply")
     else:
@@ -378,8 +393,12 @@ def _aerial_figure(site: dict) -> str:
     with open(m["png"], "rb") as fh:
         b64 = base64.b64encode(fh.read()).decode("ascii")
     alt = aerial.alt_text(m, site.get("county") or "", site.get("apn") or "", o.get("acres"))
+    ac = _n(o.get("acres"))
+    circle = ("the circle is the parcel's own area on its centroid" if ac is not None and ac > 0
+              else "the circle marks the centroid: the roll gives no acreage")
     return (f"<figure style='margin:10px 0'><img src='data:image/png;base64,{b64}' alt=\"{_esc(alt)}\" style='width:100%;max-width:640px;border:1px solid #ccc'>"
-            f"<figcaption class=mute>NAIP {_esc(m.get('date') or '')} at {m.get('gsd_m') or 0.6} m, about {_rd.figure(m.get('side_m'))} m across; the circle is the parcel's own area on its centroid — "
+            f"<figcaption class=mute>NAIP {_esc(m.get('date') or '')} at {m.get('gsd_m') or 0.6} m, "
+            f"about {_rd.figure(m.get('side_m'))} m across; {circle} — "
             "what the camera saw that day, not a survey. USDA, public domain, via the Planetary Computer.</figcaption></figure>")
 
 
@@ -836,7 +855,7 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
              f"<tr><th>Assessed land value</th><td>{_money(o.get('land_value'))} ({_money(o.get('land_value_per_acre'))}/acre)</td></tr>"
              f"<tr><th>Electric utility</th><td>{_esc(o.get('electric_utility') or '—')}</td></tr>"
              f"<tr><th>Water / sewer CCN</th><td>{_esc(_stamp(o.get('water_ccn'), 'none'))} / {_esc(_stamp(o.get('sewer_ccn'), 'none'))}</td></tr>"
-             f"<tr><th>Aquifer / district</th><td>{_esc(_stamp(o.get('aquifer'), 'outside every major aquifer'))} / {_esc(_stamp(o.get('gcd'), 'no groundwater district at the centroid'))}</td></tr>"
+             f"<tr><th>Aquifer / district</th><td>{_aq_gcd(o)}</td></tr>"
              f"<tr><th>Industrial development score</th><td>{_esc(ds)}</td></tr>"
              f"<tr><th>Develop-and-sell-lots score</th><td>{_esc(_strategy_line(site))}</td></tr></table>",
              _aerial_figure(site) + _outline_lines(site) + _changes_html(site),
@@ -1151,6 +1170,18 @@ def _num(v, d: int = 0) -> str:
     return "—" if v is None else f"{v:,.{d}f}"
 
 
+def _growth_said(g) -> str:
+    """The county's population change as the roll's growth field holds it, the Census's estimates for July 2020 and
+    July 2024 (growth_bulk.py), where the brief said "Population grew 3.4% over five years" of four years, and would
+    have said a fall as growth (2026-12-19). Nothing where the field is empty."""
+    if g is None:
+        return ""
+    if round(g, 1) == 0:
+        return " The county's population was about the same in 2024 as in 2020, by the Census's estimates."
+    return (f" The county's population {'rose' if g > 0 else 'fell'} {abs(g):,.1f}% from 2020 to 2024, by the "
+            "Census's estimates.")
+
+
 def _county_lines(c: dict, ask: dict | None) -> list[str]:
     f = c["facts"]; L = []
     big = sum(b["parcels"] for b in f["bands"] if b["from"] >= 100)
@@ -1169,7 +1200,7 @@ def _county_lines(c: dict, ask: dict | None) -> list[str]:
         L.append(f"The nearest planned transmission work on file: {f['grid_upgrade']}.")
     L.append(f"On the roll, {_pctf(f['special_appraisal_share'])} of parcels carry an open-space or other special appraisal, "
              f"{_pctf(f['homestead_share'])} a homestead, and {_pctf(f['held_7yr_share'])} have been held seven years or more by the same owner on every roll the county has."
-             + (f" Population grew {_num(f['growth_5yr_pct'], 1)}% over five years." if f.get("growth_5yr_pct") is not None else ""))
+             + _growth_said(f.get("growth_5yr_pct")))
     sp = c.get("spills")
     if sp and sp.get("incidents"):
         media = sp.get("media") or {}
@@ -1419,7 +1450,8 @@ def _cmp_rows(cols: list, ask: bool) -> list:
              ("Homestead", lambda c: c["facts"]["homestead_share"], _pctf),
              ("Held 7 years or more", lambda c: c["facts"]["held_7yr_share"], _pctf),
              ("Population 2024", lambda c: c["facts"]["pop_2024"], _num),
-             ("Population growth, 5 years", lambda c: c["facts"]["growth_5yr_pct"], lambda v: "—" if v is None else f"{v:,.1f}%"),
+             ("Population change, 2020 to 2024", lambda c: c["facts"]["growth_5yr_pct"],
+              lambda v: "—" if v is None else f"{v:+,.1f}%"),
              ("Homes permitted per 1,000 people", lambda c: c["facts"]["permits_per_1k"], lambda v: _num(v, 2)),
              ("Rules encoded for the county", lambda c: len(c["gates"]), _num),
              ("Reads at every parcel", lambda c: sum(1 for r in (c["coverage"].get("reads") or []) if (r.get("share") or 0) >= 0.99), _num),

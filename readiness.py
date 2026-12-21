@@ -193,15 +193,38 @@ def export_statement(rule) -> str:
     return export if export and not export.startswith(NO_EXPORT_RULE) and "permit" in export.lower() else ""
 
 
-def district_rule(gcd) -> tuple[str, dict] | None:
+def _eaa(name) -> bool:
+    return " ".join(str(name).lower().split()) == "edwards aquifer authority"
+
+
+def edwards_absent(rec: dict) -> bool:
+    """Whether the record maps aquifers under the parcel and the Edwards (Balcones Fault Zone) is not among them: the
+    Edwards Aquifer Authority's rules apply to "the Edwards Aquifer within the Authority's boundaries" (its entry's
+    applies_to), and those boundaries take in land where TWDB's maps place no Edwards (2026-12-20)."""
+    mapped, _ = aquifers_under([], rec)
+    return bool(mapped) and "edwards" not in mapped
+
+
+def stamp_read(gcd, rec: dict | None = None) -> str:
+    """A district stamp as the rules are read from it: with the parcel's record, a stamp that pairs the Edwards Aquifer
+    Authority with another district drops the Authority where TWDB's maps place no Edwards aquifer under the parcel."""
+    names = [n.strip() for n in str(gcd).split(" / ")]
+    if rec is not None and len(names) > 1 and edwards_absent(rec):
+        names = [n for n in names if not _eaa(n)] or names
+    return " / ".join(names)
+
+
+def district_rule(gcd, rec: dict | None = None) -> tuple[str, dict] | None:
     """The first district on the parcel ("A / B" where boundaries overlap)
     with an entry in the rules file, by its own name or through the
-    directory's crosswalk; the name returned is the rules file's."""
+    directory's crosswalk; the name returned is the rules file's. Given the
+    parcel's record, a stamp that pairs the Edwards Aquifer Authority with
+    another district passes over the Authority where TWDB's maps place no
+    Edwards aquifer under the parcel (2026-12-20)."""
     if not gcd or str(gcd).upper() in ("NONE", "NULL"):
         return None
     rules, keys = district_rules(), rules_keys()
-    for name in str(gcd).split(" / "):
-        name = name.strip()
+    for name in stamp_read(gcd, rec).split(" / "):
         key = name if name in rules else keys.get(name)
         if key and key in rules:
             return key, rules[key]
@@ -325,6 +348,140 @@ def _afy(v: float) -> str:
     if 0 < v < 0.005:
         return "under 0.01"
     return f"{v:,.2f}" if 0 < v < 1 else f"{v:,.0f}"
+
+
+# THE AQUIFERS A RULE LISTS, AND THOSE TWDB'S MAPS PLACE UNDER A PARCEL (2026-12-19). Nine districts give a per-acre
+# figure aquifer by aquifer, and the read asked which of them lie under the tract. The record carries TWDB's major and
+# minor aquifer maps in parcel.major_aquifer and parcel.minor_aquifer, in TWDB's names; a district's rules name an
+# aquifer in their own words, a formation or a subdivision of it. The words each mapped aquifer goes by, the longer
+# first, so that the Edwards-Trinity is not read as the Edwards or the Trinity. A rule's catch-all ("any other
+# aquifer", "any aquifer other than ...") names none, and a formation TWDB does not map (an alluvium, the Reklaw)
+# names none either: the maps neither place it nor rule it out.
+AQUIFER_WORDS = (
+    ("edwards-trinity", ("edwards-trinity", "edwards trinity")),
+    ("carrizo-wilcox", ("carrizo", "wilcox", "simsboro", "calvert bluff", "hooper")),
+    ("gulf coast", ("gulf coast",)), ("edwards", ("edwards",)), ("trinity", ("trinity",)), ("ogallala", ("ogallala",)),
+    ("pecos valley", ("pecos valley",)), ("seymour", ("seymour",)), ("hueco-mesilla bolsons", ("hueco", "mesilla")),
+    ("queen city", ("queen city",)), ("sparta", ("sparta",)), ("yegua-jackson", ("yegua-jackson", "yegua jackson")),
+    ("hickory", ("hickory",)), ("marble falls", ("marble falls",)), ("ellenburger-san saba", ("ellenburger",)),
+    ("igneous", ("igneous",)), ("west texas bolsons", ("west texas bolsons", "redford bolson")),
+    ("rustler", ("rustler",)), ("woodbine", ("woodbine",)), ("nacatoch", ("nacatoch",)), ("blossom", ("blossom",)),
+    ("brazos river alluvium", ("brazos river alluvium",)), ("dockum", ("dockum",)), ("capitan reef", ("capitan reef",)),
+    ("lipan", ("lipan",)), ("blaine", ("blaine",)), ("marathon", ("marathon",)), ("cross timbers", ("cross timbers",)),
+    ("rita blanca", ("rita blanca",)), ("bone spring-victorio peak", ("bone spring", "victorio peak")),
+)
+
+
+def aquifers_named(text) -> list[str]:
+    """The aquifers of TWDB's maps a name or a rule's words name, by AQUIFER_WORDS, in its order; none for a rule's
+    catch-all."""
+    s = " ".join(str(text or "").lower().replace("_", " ").split())
+    if s.startswith("any "):
+        return []
+    out: list[str] = []
+    for aq, words in AQUIFER_WORDS:
+        for w in words:
+            if w in s:
+                if aq not in out:
+                    out.append(aq)
+                s = s.replace(w, " ")
+    return out
+
+
+def aquifers_under(listed, rec: dict) -> tuple[list[str], list[str]]:
+    """(the aquifers TWDB's maps place under the parcel, as named in AQUIFER_WORDS or else as the record has them;
+    the keys of a rule's list that name one of them). Both empty where the record maps none."""
+    mapped: list[str] = []
+    for f in ("parcel.major_aquifer", "parcel.minor_aquifer"):
+        for a in str(rec.get(f) or "").split(" / "):
+            a = " ".join(a.split())
+            if not a or a.upper() == "NONE":
+                continue
+            for x in aquifers_named(a) or [a.lower()]:
+                if x not in mapped:
+                    mapped.append(x)
+    hit = [str(k) for k in listed if set(aquifers_named(k)) & set(mapped)] if mapped else []
+    return mapped, hit
+
+
+def _aquifer_title(a: str) -> str:
+    """An aquifer's name as a sentence gives it: each word capitalised, hyphenated parts too."""
+    return " ".join("-".join(p[:1].upper() + p[1:] for p in w.split("-")) for w in a.split())
+
+
+def _the_list(items: list[str]) -> str:
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+
+def well_in(k) -> str:
+    """"a well in the Trinity", and of a catch-all key "a well in any other aquifer": the read said "in the any
+    aquifer other than ..." of Medina County GCD's catch-all, and the like of two more entries' (2026-12-20)."""
+    k = str(k)
+    return f"a well in {k}" if k.lower().startswith(("any ", "other ", "all ")) else f"a well in the {k}"
+
+
+def other_district_line(name: str, rule: dict) -> str | None:
+    """The production rule of the parcel's other district in one line, where the read follows the first district's
+    rules and both may reach a well there (2026-12-20); None where the entry states no rule the line can say."""
+    dated = f"as of {rule['as_of']}" if rule.get("as_of") else "undated"
+    cite = f"{rule.get('source_title')}, {dated}; {rule.get('status')}"
+    cap = _num(rule.get("production_limit_afy_per_acre"))
+    by = rule.get("production_limit_by_aquifer_afy_per_acre") or rule.get("by_aquifer_afy_per_acre") or {}
+    by = {k: _num(v) for k, v in by.items() if _num(v) is not None} if isinstance(by, dict) else {}
+    if by:
+        brief = ("caps production by aquifer, in acre-ft per contiguous acre a year: "
+                 + ", ".join(f"{v:g} for {well_in(k)}" for k, v in by.items()))
+    elif cap:
+        brief = f"caps production at {cap:g} acre-ft per contiguous acre a year"
+    elif rule.get("production_rule_in_brief"):
+        brief = "states its production rule: " + str(rule["production_rule_in_brief"])
+    elif rule.get("status") == "NO_CAP":
+        brief = "sets no per-acre production cap for a new permit"
+    else:
+        return None
+    return f"{name}, the parcel's other district, {brief} ({cite})"
+
+
+def names_said(items: list[str], conj: str = "and") -> str:
+    """Names as a sentence lists them, "A and B" or, of the districts one of which would permit a well, "A or B"."""
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + f" {conj} " + items[-1] if items else ""
+
+
+def aquifers_under_line(name: str, listed, rec: dict) -> str | None:
+    """The fact of which aquifers a district's rules list TWDB's maps place under the parcel, or None where the record
+    maps none."""
+    mapped, hit = aquifers_under(listed, rec)
+    if not mapped:
+        return None
+    maps = _the_list([_aquifer_title(a) for a in mapped])
+    head = f"TWDB's aquifer maps place the {maps} aquifer{'s' if len(mapped) > 1 else ''} under this parcel"
+    if hit:
+        return (f"{head}; of the aquifers {name}'s rules list, the {_the_list(hit)} "
+                f"{'lies' if len(hit) == 1 else 'lie'} within them")
+    return f"{head}; none of the aquifers {name}'s rules list by name lies within them"
+
+
+def zone_placed(brief: dict, county) -> str | None:
+    """Where the record's county settles which of a district's management zones a tract lies in, the sentence that
+    says so: the zone whose whole counties hold it (by_county, with otherwise for the district's other counties), or
+    that it lies in none where every zone lies in other counties (in_counties). None where the county does not settle
+    it, or the record names no county."""
+    named = " ".join(str(county or "").split())
+    if not named:
+        return None
+    key = named.lower()
+    by_county = brief.get("by_county")
+    by_county = by_county if isinstance(by_county, dict) else {}
+    for zone, counties in by_county.items():
+        if key in {" ".join(str(c).lower().split()) for c in counties or []}:
+            return f"the record's county, {named}, places the tract in {zone}"
+    if by_county and brief.get("otherwise"):
+        return f"the record's county, {named}, places the tract in {brief['otherwise']}"
+    inside = [str(c) for c in brief.get("in_counties") or []]
+    if inside and key not in {" ".join(c.lower().split()) for c in inside}:
+        return (f"the record's county, {named}, is outside every zone the rules draw, all of which lie in "
+                + _the_list(inside) + (" County" if len(inside) == 1 else " Counties"))
+    return None
 
 
 def water_shortfall(penalties) -> str | None:
@@ -496,11 +653,18 @@ def water_readiness(rec: dict, target: dict) -> dict:
         measured += 1
         key = str(aq).lower().strip()
         y = next((v for k, v in AQUIFER_YIELD.items() if k in key), 0.5)
-        note = next((v for k, v in AQUIFER_NOTE.items() if k in key), "")
+        nk = next((k for k in AQUIFER_NOTE if k in key), None)
+        note = AQUIFER_NOTE[nk] if nk else ""
         s += 35.0 * y
-        c["facts"].append((f"{aq} aquifer under the parcel" if str(aq).upper() != "NONE" else "outside every major aquifer") + " (TWDB)")
-        if note:
-            c["estimates"].append(f"{aq if str(aq).upper() != 'NONE' else 'no major aquifer'}: {note} — Acre's reading of TWDB's aquifer descriptions, not a yield")
+        # TWDB's map can place two aquifers at one point, and the stamp joins them, "Edwards / Trinity": they are said
+        # as two, and a description is named by the one aquifer it describes (2026-12-20)
+        aqs = [x.strip() for x in str(aq).split(" / ") if x.strip()]
+        c["facts"].append((f"{_the_list(aqs)} aquifer{'s' if len(aqs) > 1 else ''} under the parcel"
+                           if str(aq).upper() != "NONE" and aqs else "outside every major aquifer") + " (TWDB)")
+        if nk and note:
+            whose = (next((x for x in aqs if nk in x.lower()), str(aq)) if str(aq).upper() != "NONE"
+                     else "no major aquifer")
+            c["estimates"].append(f"{whose}: {note} — Acre's reading of TWDB's aquifer descriptions, not a yield")
         if need > 0:
             big = need >= 1000
             if y >= 0.9:
@@ -518,11 +682,37 @@ def water_readiness(rec: dict, target: dict) -> dict:
         measured += 1
         if _named(gcd):
             s += 10.0
-            c["facts"].append(f"{gcd} permits wells here (TWDB district boundaries)")
-            dr = district_rule(gcd)
+            # a parcel inside two districts is stamped "A / B": both are named, the read says whose rules it follows,
+            # and which district permits a well there is a thing to confirm (2026-12-20)
+            gds = [x.strip() for x in str(gcd).split(" / ") if x.strip()] or [str(gcd)]
+            c["facts"].append(f"{_the_list(gds)} permit{'s' if len(gds) == 1 else ''} wells here (TWDB district "
+                              "boundaries)")
+            # THE AUTHORITY'S RULES REACH THE EDWARDS ALONE (2026-12-20). A parcel stamped with the Edwards Aquifer
+            # Authority and one other district, and no Edwards mapped under it, is read by the other district's rules,
+            # and which of them permits a well is no longer a thing to confirm.
+            eaa_out = len(gds) > 1 and any(_eaa(x) for x in gds) and edwards_absent(rec)
+            if eaa_out:
+                c["facts"].append("the Edwards Aquifer Authority's rules apply to the Edwards Aquifer within its "
+                                  "boundaries, and TWDB's maps place no Edwards aquifer under the parcel")
+            if len(gds) > 1 and not (eaa_out and len([x for x in gds if not _eaa(x)]) == 1):
+                c["confirm"].append(f"which of {_the_list(gds)} permits a well here, for the aquifer it would draw "
+                                    "from")
+            # one argument, the stamp as read, so a lookup stood in for by a caller takes what it always took
+            dr = district_rule(stamp_read(gcd, rec) if eaa_out else gcd)
             acres = _num(rec.get("parcel.gross_acres")) or 0.0
             if dr:
                 name, rule = dr
+                if len(gds) > 1:
+                    c["facts"].append(f"of the {({2: 'two', 3: 'three'}).get(len(gds), len(gds))} districts, this read "
+                                      f"follows {name}'s rules" + ("" if eaa_out else ", the first of them held here"))
+                    # THE OTHER DISTRICT'S RULE, IN ONE LINE (2026-12-20). Where both districts may reach a well, the
+                    # read follows the first held here and said nothing of the other's rule, Medina County GCD's figure
+                    # for a Trinity well beside the Authority's rules among them. It is said beside, and not scored.
+                    for other in gds:
+                        odr = None if eaa_out and _eaa(other) else district_rule(other)
+                        said = other_district_line(*odr) if odr and odr[0] != name else None
+                        if said:
+                            c["facts"].append(said)
                 cap = _num(rule.get("production_limit_afy_per_acre"))
                 # A rulebook that prints no date is cited as undated (2026-12-15): the read said "as of None" of
                 # Llano Estacado UWCD's, whose entry says in `undated` that the document carries no year at all.
@@ -563,11 +753,15 @@ def water_readiness(rec: dict, target: dict) -> dict:
                             if rule.get("limit_as_the_rule_states_it") else "")
                     cases.append(f"{name}'s rules cap {rule.get('capped_permit') or 'an operating permit'} at the "
                                  "lesser of the board's own determination and "
-                                 + ", ".join(f"{v:g} acre-ft per contiguous controlled acre a year for a well in the "
-                                             f"{k}" for k, v in by_aq.items())
+                                 + ", ".join(f"{v:g} acre-ft per contiguous controlled acre a year for {well_in(k)}"
+                                             for k, v in by_aq.items())
                                  + f"{said} — a ceiling on a permit, not a grant ({cite})")
                     if rule.get("where_the_cap_does_not_reach"):
                         cases.append(f"{name}: {rule['where_the_cap_does_not_reach']} ({cite})")
+                # which of the aquifers listed TWDB's maps place under the parcel, said beside the figures (2026-12-19)
+                under_line = aquifers_under_line(name, list(by_aq or rule.get("by_aquifer_afy_per_acre") or {}), rec)
+                if by_aq and under_line:
+                    cases.append(under_line)
                 # A FIGURE COUNTED FOR EACH AQUIFER (2026-12-15). Two districts count their per-acre figure aquifer by
                 # aquifer, and their entries say so in `per_aquifer_layer`. McMullen GCD's half acre-foot is 'per
                 # aquifer layer' (Rule 11(b)), so a tract drawing from two layers may be permitted it twice: a need
@@ -767,6 +961,8 @@ def water_readiness(rec: dict, target: dict) -> dict:
                 elif rule.get("by_aquifer_afy_per_acre") and acres > 0:
                     by = rule["by_aquifer_afy_per_acre"]
                     c["facts"].append(f"{name} caps production by aquifer: " + ", ".join(f"{k} {v:g} af/ac" for k, v in by.items()) + f" ({cite})")
+                    if under_line:
+                        c["facts"].append(under_line)
                     if need > 0:
                         best = max(by.values())
                         if best * acres < need:
@@ -797,6 +993,8 @@ def water_readiness(rec: dict, target: dict) -> dict:
                     else:
                         listed = ", ".join(f"{k} {v:g} af/ac" for k, v in rule["by_aquifer_afy_per_acre"].items())
                         c["facts"].append(f"{name} caps production by aquifer: {listed} ({cite})")
+                        if under_line:
+                            c["facts"].append(under_line)
                     ask(f"{name}: the acres of this tract — the record gives none, and the rules "
                         "count the figure on them")
                 elif rule.get("production_rule_in_brief"):
@@ -979,6 +1177,17 @@ def water_readiness(rec: dict, target: dict) -> dict:
                 # application would meet. With no need to hold one to, each is a fact of the district with its
                 # citation (threshold_rule). A read with a need is as it was: it says the ones the need reaches.
                 for th in rule.get("application_thresholds") or []:
+                    # A RULE THAT REACHES A USE AT ANY VOLUME (2026-12-19). Evergreen UWCD's Rule 7.13 asks a well
+                    # for monitoring of a permit over 4,000 acre-feet a year, and of any permit for power generation
+                    # or a data or computing center. The read held a need to the volume alone, and a data center's
+                    # 1,500 acre-feet was told nothing of it. An item names the target uses it reaches whatever their
+                    # volume in `at_any_volume_for`, and a target of such a use is told so, in place of the line its
+                    # need would bring.
+                    uses = th.get("at_any_volume_for") if isinstance(th, dict) else None
+                    if isinstance(uses, list) and str(target.get("use") or "") in uses and th.get("asks"):
+                        c["confirm"].append(f"{name}: the rules ask {th['asks']} of any permit for {as_a(target)}, "
+                                            f"whatever its volume ({th.get('rule') or cite})")
+                        continue
                     said = threshold_line(name, th, need, acres)
                     if said:
                         c["confirm"].append(said)
@@ -986,6 +1195,58 @@ def water_readiness(rec: dict, target: dict) -> dict:
                         stated = threshold_rule(name, th)
                         if stated:
                             c["facts"].append(stated)
+                # THE MANAGEMENT ZONES A DISTRICT'S RULES DRAW (2026-12-19). Seventeen entries hold, in
+                # `management_zones`, the zones their rules draw: lines on a map, groups of whole counties, aquifers,
+                # kinds of water. What turns on the zone differs from one district to the next (a figure, a spacing,
+                # a cut in drought), and the read said none of it. Such an entry holds `zones_in_brief`: what the
+                # zones are and what turns on them, and where the record's county settles the zone, the counties.
+                # The zones are said as a fact of the district; the tract's zone is named where its county settles
+                # it, and asked of the district where it does not. Nothing is scored: the figures the read
+                # multiplies out are as they were, and two districts whose figure turns on a zone (Middle Trinity's
+                # counties and Colorado County's line) hold no brief, since the read says their zones already.
+                brief = rule.get("zones_in_brief")
+                if isinstance(brief, dict) and brief.get("says"):
+                    c["facts"].append(f"{name}'s management zones: {brief['says']} ({cite})")
+                    placed = zone_placed(brief, rec.get("parcel.county"))
+                    if placed:
+                        c["facts"].append(placed)
+                    elif brief.get("ask"):
+                        c["confirm"].append(f"{name}: {brief['ask']}")
+                # HOW THE RULES CAN CUT PRODUCTION, OR HALT NEW PERMITS (2026-12-19). A permit's volume is the
+                # board's to cut: by threshold levels of drawdown, by proportional adjustment, in a declared
+                # depletion area or drought, or permit by permit after a hearing; and a drought stage can halt new
+                # permits. The entries hold readings of it in `curtailment` and in `moratorium`, and the read said
+                # none of it. Twenty-seven now hold `curtailment_in_brief`, one sentence of how a cut comes (`says`)
+                # and, where one could be in force, what to ask the district (`ask`): the rules cannot say whether
+                # it is. The Edwards Aquifer Authority's critical-period cuts are said with its pools
+                # (zones_in_brief). It is a fact of the district and a question, and it moves no score. The question
+                # is not one a written volume answers, so it is not asked through ask().
+                cut = rule.get("curtailment_in_brief")
+                if isinstance(cut, dict) and cut.get("says"):
+                    c["facts"].append(f"{name}'s rules on curtailment: {cut['says']} ({cite})")
+                    if cut.get("ask"):
+                        c["confirm"].append(f"{name}: {cut['ask']}")
+                # A DISTRICT'S SPACING RULES IN BRIEF (2026-12-19). Eighty entries hold, in `spacing`, a reading of
+                # how far a new well stands from the property lines and from other wells, and the read said none of
+                # it: it asked for the spacing with the rest of the operating permit. Seventy-one now hold
+                # `spacing_in_brief`, one sentence of the rule (`says`) and, where the rules leave the figure to the
+                # district, what to ask it (`ask`). Where the rules ask one distance from every property line of the
+                # well `line_for` names (`line_ft`, the least they set where it grows with a well's size), a tract
+                # smaller than a circle of that radius has no point that far from all its lines, whatever its shape:
+                # were it one circle, its centre would be nearer the edge. The read then asks whether the district
+                # would grant an exception. It is a fact of the district and a question, and it moves no score.
+                spaced = rule.get("spacing_in_brief")
+                if isinstance(spaced, dict) and spaced.get("says"):
+                    c["facts"].append(f"{name}'s rules on spacing: {spaced['says']} ({cite})")
+                    line = _num(spaced.get("line_ft")) or 0.0
+                    if line > 0 and 0 < acres and acres * 43560.0 < math.pi * line * line:
+                        centre = math.floor(math.sqrt(acres * 43560.0 / math.pi))
+                        c["confirm"].append(f"{name}: whether it would grant an exception to its spacing rule for a "
+                                            f"well on this tract — were its {_acres(acres)} one circle, the centre "
+                                            f"would lie {centre:,} feet from the edge, short of the {line:,.0f} feet "
+                                            f"the rules ask of {spaced.get('line_for') or 'a well'}")
+                    if spaced.get("ask"):
+                        c["confirm"].append(f"{name}: {spaced['ask']}")
                 # MOVING WATER OUT OF THE DISTRICT: one short statement and its rule (export_statement, above).
                 export = export_statement(rule)
                 if export:
@@ -1546,9 +1807,12 @@ def readiness(rec: dict, target: dict | str | None = None) -> dict:
 
 def readiness_text(r: dict) -> str:
     t = r["target"]
+    # a target's load and need as it states them, and nothing of one it does not have, as the memo's head says them:
+    # a land investment read "0 MW · 0 acre-ft/yr" (2026-12-19)
+    load, need = float(t.get("load_mw") or 0), float(t.get("water_afy") or 0)
+    figs = (f" · {load:,.10g} MW" if load > 0 else "") + (f" · {_afy(need)} acre-ft/yr" if need > 0 else "")
     out = [f"ACRE SITE READINESS: {r['readiness'] if r['readiness'] is not None else '—'}/100 — {r['verdict']}",
-           f"target: {t.get('label') or t.get('use')} · {t.get('load_mw', 0):,.0f} MW · "
-           f"{_afy(float(t.get('water_afy') or 0))} acre-ft/yr · {t['acres'][0]:,.0f}–{t['acres'][1]:,.0f} acres",
+           f"target: {t.get('label') or t.get('use')}{figs} · {t['acres'][0]:,.0f}–{t['acres'][1]:,.0f} acres",
            "why: " + "; ".join(r["reasons"])]
     for k, c in r["detail"].items():
         sc = c["score"]

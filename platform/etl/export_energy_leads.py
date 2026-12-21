@@ -276,7 +276,7 @@ def feature(apn: str, rec: dict, sc: dict, rank: int, ang: str | None = None) ->
                      if rec.get("parcel.pipeline_checked_m") else None),
         # The engines disagree about what a district MEANS — a wall in product
         # #1, a counterparty in product #2 — so the row says which reading.
-        "district": (f"{gcd} — permit required to pump"
+        "district": (" and ".join(x.strip() for x in str(gcd).split(" / ")) + " — permit required to pump"
                      if gcd and gcd != "NONE"
                      else "outside every groundwater district" if gcd == "NONE" else None),
         "aquifer": (" + ".join(aq) + " — extent only, no yield or water-right claim"

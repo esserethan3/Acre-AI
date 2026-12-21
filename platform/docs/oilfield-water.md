@@ -24,7 +24,7 @@ The calls the round-2 plan (`oilfield-water-next-steps-2`, its section 3) asked 
 
 | Question | Decision | Where it shows |
 |---|---|---|
-| The FracFocus download | **Ethan downloaded it** in a browser, which accepts FracFocus's terms (option A above): `FracFocusCSV.zip`, the SQL Server copy `fracfocusdata.zip`, and the two non-oil-and-gas zips, which hold only their readmes. He put them in his Google Drive and **turns on link sharing for `FracFocusCSV.zip` alone** so this session can fetch it, then sets it back to Restricted. The SQL Server copy is not needed | §6 below |
+| The FracFocus download | **Ethan downloaded it** in a browser, which accepts FracFocus's terms (option A above): `FracFocusCSV.zip`, the SQL Server copy `fracfocusdata.zip`, and the two non-oil-and-gas zips, which hold only their readmes. Ethan put them in Ethan's Google Drive and **turns on link sharing for `FracFocusCSV.zip` alone** so this session can fetch it, then sets it back to Restricted. The SQL Server copy is not needed | §6 below |
 | The 32 frac letters and Duval's | **Reword every letter to ask only for existing records, and ready the oil set**: a send checklist for the eight districts with the most frac-supply reports (Santa Rita, Glasscock, Mesa, Wintergarden, Middle Pecos, Evergreen, Irion County, Pecan Valley) and Duval. The other 24 are held. Nothing is sent until Ethan says so | `records_requests/water/DISPATCH_MANIFEST.md`, the oil set |
 | CI | **Add a payment method and a small Actions budget** (Ethan, in GitHub's billing settings), so jobs run again now. Until a run is green, the full local run (`platform/checks.sh`) is the gate | `.github/workflows/tests.yml` |
 | Stanton's daily-injection row | **Hand-check it** under the Stanton golden-parcel exception | the golden parcels below |
@@ -548,11 +548,13 @@ sentence, and the rest are its absences.
 
 ## FracFocus from the real download (2026-10-30)
 
-**The download.** Ethan downloaded `FracFocusCSV.zip` from FracFocus in a browser on 2026-10-29, which accepts its terms
-(option A), and shared it from his Drive by link, because FracFocus's file host refuses this environment. The copy here is
-443,443,982 bytes, the size Drive reports, with every member's CRC checked and sha256 `ce944d6e733f26be…`. It sits
-unaltered under `data/water/raw/fracfocus/`, which git ignores. Its 18 members hold 3.5 GB of CSV, dated 2026-10-29,
-FracFocus's export. Since round 3 (2026-10-30) the source of record is that zip as Ethan keeps it on his own computer, by its sha256; the copy this session read is temporary, and no Drive copy or link is a source.
+**The download.** Ethan downloaded `FracFocusCSV.zip` from FracFocus in a browser on 2026-10-29, which accepts its
+terms (option A), and shared it from Ethan's Drive by link, because FracFocus's file host refuses this environment.
+The copy here is 443,443,982 bytes, the size Drive reports, with every member's CRC checked and sha256
+`ce944d6e733f26be…`. It sits unaltered under `data/water/raw/fracfocus/`, which git ignores. Its 18 members hold
+3.5 GB of CSV, dated 2026-10-29, FracFocus's export. Since round 3 (2026-10-30) the source of record is that zip as
+Ethan keeps it on their own computer, by its sha256; the copy this session read is temporary, and no Drive copy or
+link is a source.
 
 **The columns against the readme.** The zip's own readme ("FRACFOCUS DATA DICTIONARY - Last updated: November 2023")
 names three tables, and the files match it column for column:
@@ -1084,7 +1086,7 @@ drafts attached runs each store's builder as `platform/RUN.md` lists it. The sto
 | `twdb_recorder_wells.json.gz`, `ghcn_precip.json.gz` and its rows | 30 days | 2026-11-21 | by 2026-11-21, then monthly, with the ETL suite's pins for them re-read at TWDB and NOAA | a cloud session |
 | `nclimdiv_county.json.gz` and its rows | 35 days | 2026-12-01 | by 2026-12-01 (a read after 2026-10-22 holds to 2026-12-31), with the suite's eight pinned checks re-read at NOAA's nClimDiv files | a cloud session |
 | `npdes_permits.json` | 30 days | 2026-11-15 | by 2026-11-15, then monthly | a session with room for EPA's 358 MB national zip, which has no Texas extract: a fresh cloud container, or Ethan's computer |
-| `fracfocus_tx.json.gz` | 30 days | 2026-12-28 | monthly, the first by 2026-11-29 (step 37) | Ethan downloads it in a browser; Claude Code on his computer builds |
+| `fracfocus_tx.json.gz` | 30 days | 2026-12-28 | monthly, the first by 2026-11-29 (step 37) | Ethan downloads it in a browser; Claude Code on Ethan's computer builds |
 | `protection_depths.json.gz` | 35 days | missing (not yet built); read 2026-11-08, due 2026-12-13 | step 36; weekly from a cloud session since 2026-11-08 (`--fetch`) | Claude Code on Ethan's computer; a cloud session since 2026-11-08 |
 | `platform/docs/water-freshness.md` | the ETL suite's 45 days | 2026-12-15 | regenerated and committed by 2026-12-14, and with every refresh | whoever refreshes |
 
@@ -1318,7 +1320,7 @@ Not retried. It goes to Ethan's computer with the other RRC queries (step 36).
 with RSA key exchange (AES256-GCM-SHA384), which Python's default cipher list leaves out; curl reaches it, with the
 certificate verified. A search for a county with no operator answers "(Ewa_1028) Operator(s) required.", so the query
 lists a named operator's inactive wells and no county's or the state's. No list can be drawn from it here or on Ethan's
-computer, and item 7 of his download list (below) says so.
+computer, and item 7 of Ethan's download list (below) says so.
 
 ## Round 4, step 39: close the phase (status on 2026-10-30)
 
@@ -1707,14 +1709,14 @@ supply part gets no recycling row.
 
 ## Round 5, step 45: the oil set's send packet (2026-10-31)
 
-**Nothing has been sent.** Ethan sends the nine letters from his own e-mail: the eight districts with the most frac-supply
-reports, and Duval.
+**Nothing has been sent.** Ethan sends the nine letters from their own e-mail: the eight districts with the most
+frac-supply reports, and Duval.
 
 **The packet,** `records_requests/water/OIL_SET_SEND_PACKET.md`, gives for each letter:
 - the District's office contact, as its own website published it on 2026-10-31, with its TWDB directory entry and
   TCEQ's contact list;
 - a subject line;
-- the letter as ready-to-send text, the requester's name filled in, and the address Ethan sends from left for him.
+- the letter as ready-to-send text, the requester's name filled in, and the sending address left for Ethan.
 
 `make_oil_set_packet.py` writes it from the letter files, so the two cannot differ. It keeps no officer's name or
 personal address, as the manifest requires.
@@ -1742,11 +1744,11 @@ columns are sent, reply_due, reply_received, reply_kind, fee_quoted and notes.
   November 2026 to December 2027, are skipped. A letter sent on 2026-11-02 is due on 2026-11-17, and one sent on 11-16 is
   due on 12-02, after Thanksgiving.
 
-**Next:** Ethan tells Claude Code the dates he sends, and they go in the log and the request queue. On or after
+**Next:** Ethan tells Claude Code the dates they are sent, and they go in the log and the request queue. On or after
 2026-11-20, if the first replies raise no problem, the other 24 frac questions are readied the same way.
 
-*Since then:* at Ethan's instruction, Claude Code sent the oil set, TCEQ's request and the other 24 from his Gmail on
-2026-10-31. The logs are the record of what went, not the queue (round 6, step 55).
+*Since then:* at Ethan's instruction, Claude Code sent the oil set, TCEQ's request and the other 24 from Ethan's
+Gmail on 2026-10-31. The logs are the record of what went, not the queue (round 6, step 55).
 
 ## Round 6, step 51: the refreshes, waiting on the Actions setting (2026-10-31)
 
@@ -1769,7 +1771,7 @@ setting is on. The daily check-in does this on 2026-11-01, and records it here.
 stop billing, so the schedules keep running until the setting is on. Each run still refreshes, checks and pushes its
 branch before GitHub refuses the pull request, so step 53's push times keep coming, and the first run after the setting
 goes on opens its pull request with nothing to restore. Each failing run also adds "Failed again" to issue #5, and
-GitHub e-mails Ethan that it failed. If he wants them paused after all, it is the same workflow-only pull request.
+GitHub e-mails Ethan that it failed. If Ethan wants them paused after all, it is the same workflow-only pull request.
 
 **Waiting on the setting until 2026-11-01, and done that day:** each of the 18 jobs has run once, with its minutes; issue
 #5 is closed; the first batch of refresh pull requests is re-read and merged (under "Weekly refresh merges" at the end
@@ -2218,9 +2220,9 @@ refresh runs already kept the rule: `usgs_waterdata.py`, `build_rrc_api_location
 - *Golden rows:* all eight re-read at source by `desal_check.py`, and every figure agreed. Fort Stockton lies 2.1 mi from an operating 7 MGD groundwater plant. Gardendale's nearest, 16.1 mi off in Midland County, is idle. The farthest is Reagan's, 53.6 mi. The golden check reads all 136 rows as checked.
 
 **4. The oil set: sent on 2026-10-31.** On 2026-10-31 Ethan asked Claude Code to send the requests itself ("gather the
-drafts and send the emails ... I want them to provide everything"). All nine went that afternoon from his Gmail,
+drafts and send the emails ... I want them to provide everything"). All nine went that afternoon from Ethan's Gmail,
 one e-mail each.
-- *Checked first:* his Gmail held no thread with any of the nine, or with TCEQ, since 2026-10-20, and none about a
+- *Checked first:* Ethan's Gmail held no thread with any of the nine, or with TCEQ, since 2026-10-20, and none about a
   public information request but the county clerks'. So none was asked twice.
 - *The addresses:* each district's own published address, cross-checked against TCEQ's GCD contact list. Santa Rita's
   site publishes no e-mail and Pecan Valley's served a verification page (not worked around), so those two went to the
@@ -2230,7 +2232,7 @@ one e-mail each.
   e-mail attachments, even where posted online, so nothing is left to fetch. Each is kept exactly as sent, with its
   recipients and Gmail id, in `records_requests/water/sent/2026-10-31/`.
 - *Replies are due 2026-11-17* (`oil_set_reply_log.csv`; `pia_due.py` now counts a request sent on a weekend from the
-  next business day). An estimate above $40 comes to Ethan, and none is accepted without him.
+  next business day). An estimate above $40 comes to Ethan, and none is accepted without Ethan's word.
 - `data/water/district_request_queue.json` still shows none sent: its tests hold the prepared queue to that, and the
   logs are the record of what went.
 
@@ -2260,7 +2262,7 @@ the same instruction (`records_requests/water/TCEQ_RECLAIMED_WATER_PACKET.md`; t
   county by county. So this request is logged with the other water requests, as the oil set's letters are.
 
 **6. The other 24 letters: sent on 2026-10-31**, that evening (about 19:00 Central), when Ethan said "yes send the
-other 24 now too". They went from his Gmail the same way as the oil set.
+other 24 now too". They went from Ethan's Gmail the same way as the oil set.
 - *The letters:* 16 permit-register letters carrying the frac question as item 3, and 8 short frac-water letters, from
   their files under `records_requests/water/districts/`, with the same changes. Gmail held no thread with any of the
   24, sent or received.
@@ -2276,9 +2278,10 @@ other 24 now too". They went from his Gmail the same way as the oil set.
 - *Logged* in `records_requests/water/frac24_reply_log.csv`, each text as sent in
   `records_requests/water/sent/2026-10-31/`. The replies are due 2026-11-17, as are the oil set's: 33 district requests
   and TCEQ's, all out.
-- *Watching for replies:* the daily check-in (step 51) searches Ethan's Gmail each day for replies and bounces to all 34.
-  It records each reply in its log and here, and brings Ethan anything that needs him. It sends nothing: an acceptance
-  of a quoted charge is drafted for Ethan (below). From 2026-11-18 it lists any request still unanswered.
+- *Watching for replies:* the daily check-in (step 51) searches Ethan's Gmail each day for replies and bounces to
+  all 34. It records each reply in its log and here, and brings Ethan anything that needs Ethan's attention. It
+  sends nothing: an acceptance of a quoted charge is drafted for Ethan (below). From 2026-11-18 it lists any
+  request still unanswered.
 - *The check-in of 2026-11-01:* no office has replied. The 34 threads hold only the requests, and the inbox holds
   nothing from any of the offices. One record was wrong: Llano Estacado's thread holds a second bounce, from one of the
   two Gmail addresses (no such account), so the request reached the District at the other only. Its log row and sent
@@ -2333,12 +2336,12 @@ other 24 now too". They went from his Gmail the same way as the oil set.
   - *How the mail was read:* the search previews showed North Texas GCD's thread with its 11-02 message, not its newest,
     so the first pass missed the newer one. Every one of the 35 threads was then read by its id, which found it, and
     Panhandle GCD's answer, which came at 18:07 UTC during the check-in.
-  - *North Texas GCD* (n=28, `clarification` again, 11-03): Ethan had sent the form's details by e-mail on 11-02; the
-    office wants them on its form. The form, a fillable PDF with no signature line, is filled with the details he sent
-    and kept outside the repository; the reply is drafted with a note to attach it before sending.
+  - *North Texas GCD* (n=28, `clarification` again, 11-03): Ethan had sent the form's details by e-mail on 11-02;
+    the office wants them on its form. The form, a fillable PDF with no signature line, is filled with the details
+    Ethan sent and kept outside the repository; the reply is drafted with a note to attach it before sending.
   - *Panhandle GCD* (n=29, `no_records`, 11-03): "No record outside of the rules exists. Water Code 36.117(b)(2) would
     not apply to the well you're describing, and our rules reflect that."
-  - *Southeast Texas GCD* (`frac24` n=32): Ethan sent the answer to its question himself on 11-02 (23:20 UTC). On 11-03
+  - *Southeast Texas GCD* (`frac24` n=32): Ethan sent the answer to its question on 11-02 (23:20 UTC). On 11-03
     the office wrote that the three documents of 11-02 "are all of the docs we have related to your request", so the
     request is complete (logged `no_records` after the `partial`). Its block does not take the answer yet: the office's
     own words point to its attachments, and the record that speaks to frac-supply wells is its exempt well registration
@@ -2470,10 +2473,10 @@ other 24 now too". They went from his Gmail the same way as the oil set.
   - *Hudspeth County UWCD No. 1* (n=56): no reply, and not yet a bounce. Gmail's delay notice of 11-05, 19:09 UTC,
     says the receiving host for `dellcity.com` refused connections, and it retries until 11-07, 18:20 UTC. The
     District's own contact page (`hcuwcd1.org`, read 2026-11-06) gives a second address, on its own domain, now in
-    the log; it is for Ethan, and nothing goes to it unless the delivery fails for good and he says so. The same site
-    lists the District's permitted wells with a well-location download (`wells.hcuwcd1.org`), naming each well's
-    holder. Only its first page was read, and nothing of it is kept; a plan round decides whether its counts become a
-    store.
+    the log; it is for Ethan, and nothing goes to it unless the delivery fails for good and Ethan says so. The same
+    site lists the District's permitted wells with a well-location download (`wells.hcuwcd1.org`), naming each
+    well's holder. Only its first page was read, and nothing of it is kept; a plan round decides whether its counts
+    become a store.
   - *Real-Edwards C&RD* (n=45): its thread counts a second message that the Gmail tools cannot read (it is not in the
     inbox, sent mail, drafts or trash as they see them). It may be in Spam; that is Ethan's to look at.
   - *Nothing is imported.* No file came. San Patricio County GCD's first sheet (Water_Used.xlsx) is still not saved:
@@ -2532,12 +2535,12 @@ other 24 now too". They went from his Gmail the same way as the oil set.
     draft 2025 water use report and a zip of water use files. It wrote that all its permits are 30-year permits, each
     reviewed every five years. The message is 20.8 MB, more than the Gmail connector carries (its raw fetch failed),
     so, as with a Drive link, the files go to Ethan to save; they are hashed into `reply_attachments.csv` and read by
-    the register importer once he has.
+    the register importer once Ethan has.
   - *Nothing is imported:* no file could be read yet. The request queue is regenerated from the logs: of the 33
     frac-water and oil-set requests 13 are answered, and of the 36 register letters 9 are answered and four
     acknowledged.
 - *The check-in of 2026-11-11:* five offices wrote after the check-in of 11-10, two of them with records, and nothing
-  bounced. Nothing was sent; three replies are drafted for Ethan, and one office's files wait for him to save.
+  bounced. Nothing was sent; three replies are drafted for Ethan, and one office's files wait for Ethan to save.
   - *How the mail was read:* each of the 73 request threads and Plum Creek's new one by its Gmail id, the four with
     new mail in full and the rest as metadata, none of the rest holding a message newer than the check-in of 11-10
     recorded; every inbox thread with mail on 11-10 or 11-11, both pages of it; all mail since 11-10 that Ethan did
@@ -2548,13 +2551,13 @@ other 24 now too". They went from his Gmail the same way as the oil set.
   - *Duval County GCD* (`oil_set` n=9, `clarification`): at 20:59 UTC on 11-10, in a new thread rather than the
     request's own, the District's office wrote that its production permits from prior years "have expired and have
     been renewed by owners", that they are for a five-year period, that a letter went to the landowners with
-    production permits and "no renewals were forward to the Duval GCD office", and that "Most production permits have
-    new land owners with no interest in the production permits, up to November 2026". It asks: "Please give Duval
-    County Groundwater information about yourself and who you represent." It says nothing of reported production or of
-    the rules as adopted, the letter's second and third items, so its block takes nothing. A reply is drafted in that
-    thread: who Ethan is, the organization he gave North Texas GCD on 11-02, and the purpose as the letter stated it.
-    Whether the permits were renewed is not clear from the message; the office gives its telephone number for
-    questions.
+    production permits and "no renewals were forward to the Duval GCD office", and that "Most production permits
+    have new land owners with no interest in the production permits, up to November 2026". It asks: "Please give
+    Duval County Groundwater information about yourself and who you represent." It says nothing of reported
+    production or of the rules as adopted, the letter's second and third items, so its block takes nothing. A reply
+    is drafted in that thread: who Ethan is, the organization they gave North Texas GCD on 11-02, and the purpose
+    as the letter stated it. Whether the permits were renewed is not clear from the message; the office gives its
+    telephone number for questions.
   - *Brewster County GCD* (`frac24` n=12, acknowledged): at 20:39 UTC on 11-10 the District's office wrote that it has
     the request and is processing it, its general manager being new to the role, and that "there are currently no fees
     associated with this request". Its follow-up still comes after 11-17 if nothing more does.
@@ -2563,13 +2566,14 @@ other 24 now too". They went from his Gmail the same way as the oil set.
     production volumes and a search result) and six PDF and image files named for 2025's total production by aquifer
     and its permit production by aquifer. The message is 11.8 MB, more than the Gmail connector carries (its raw fetch
     failed on 11-11), so, as with Plum Creek's, the files go to Ethan to save; they are hashed into
-    `reply_attachments.csv` and read once he has.
-  - *Comal Trinity GCD* (`registers` n=52, `clarification`): at 18:14 UTC on 11-11, "Please use the attached form to
-    submit your request." The form is the Texas Public Information Act request form (rev. 10/1/2019), a fillable PDF
-    with no signature line. It is completed outside the repository with the details Ethan sent North Texas GCD on
-    11-02 and a description of the two records, by e-mail, as electronic copies; its two questions on agreeing to
-    redactions keep the form's own answer, No, and are his to change. A reply is drafted in the thread, with a note to
-    attach the form: the Gmail connector attaches a local file only to a new message, not to a reply in a thread.
+    `reply_attachments.csv` and read once Ethan has.
+  - *Comal Trinity GCD* (`registers` n=52, `clarification`): at 18:14 UTC on 11-11, "Please use the attached form
+    to submit your request." The form is the Texas Public Information Act request form (rev. 10/1/2019), a fillable
+    PDF with no signature line. It is completed outside the repository with the details Ethan sent North Texas GCD
+    on 11-02 and a description of the two records, by e-mail, as electronic copies; its two questions on agreeing
+    to redactions keep the form's own answer, No, and are Ethan's to change. A reply is drafted in the thread, with
+    a note to attach the form: the Gmail connector attaches a local file only to a new message, not to a reply in a
+    thread.
   - *Menard County UWD* (`registers` n=57, `partial`): at 18:03 UTC on 11-11 the District's office sent a report from
     its database, made "to include the fields identified in your public information request": 43 non-exempt wells, all
     in Menard County, each with its use, aquifer, estimated depth, status and how its use is determined (38 by meter,
@@ -2590,7 +2594,7 @@ other 24 now too". They went from his Gmail the same way as the oil set.
     stores yet.
 - *The check-in of 2026-11-12:* no office wrote after the check-in of 11-11, and nothing bounced. Nothing was sent,
   and nothing is imported; the nine drafts made before it wait for Ethan, among them Colorado County's acceptance of
-  its $50.00 estimate (due 11-23), and Central Texas GCD's and Plum Creek CD's files still wait for him to save.
+  its $50.00 estimate (due 11-23), and Central Texas GCD's and Plum Creek CD's files still wait for Ethan to save.
   - *How the mail was read:* each of the 75 request threads by its Gmail id, and the three offices' threads of their
     own (Duval County GCD's, Plum Creek CD's and Colorado County's second), as metadata, none holding a message newer
     than the check-in of 11-11 recorded; 20 searches by sender and by domain from 11-10, four senders at a time, which
@@ -2701,7 +2705,7 @@ other 24 now too". They went from his Gmail the same way as the oil set.
   - *The request queue* is regenerated from the logs: of the 33 frac-water and oil-set requests 16 are answered and
     none is only acknowledged, and of the 36 register letters 14 are answered and four acknowledged.
 - *The mail check of 2026-12-12 (in the session):* no check-in read the mail from 2026-11-18 to 12-11, while Ethan
-  had the work stopped; he lifted the stop on 12-12. Seven offices wrote in that time, the first at 17:57 UTC on
+  had the work stopped; they lifted the stop on 12-12. Seven offices wrote in that time, the first at 17:57 UTC on
   11-17: six sent records and one sent its invoice again. Nothing was sent. For each of the 32 requests that are
   past due, unanswered and delivered, a follow-up is drafted for Ethan.
   - *How the mail was read:* the 71 request threads and the three reply threads the check-in names, each by its
@@ -2780,17 +2784,18 @@ other 24 now too". They went from his Gmail the same way as the oil set.
   - *The request queue* is regenerated from the logs: of the 33 frac-water and oil-set requests 16 are answered and
     none is only acknowledged, and of the 36 register letters 20 are answered and none is only acknowledged.
 
-**Fees, from 2026-11-01.** Asked for a limit under which a quoted charge need not come to him first, Ethan said "i dont
-care what it cost". So for these 34 requests no quote waits on a question to him:
+**Fees, from 2026-11-01.** Asked for a limit under which a quoted charge need not come to them first, Ethan said "i
+dont care what it cost". So for these 34 requests no quote waits on a question to Ethan:
 - *An estimate or a quoted charge* gets an acceptance the same day, as a Gmail draft in that office's own thread: a
-  short reply saying he accepts the estimated charges and asking it to go ahead, repeating nothing of the request. The
+  short reply accepting the estimated charges and asking it to go ahead, repeating nothing of the request. The
   daily check-in drafts it, logs it (`fee_quoted`, `notes`), and tells Ethan the amount and the date it is due: ten
   business days after the estimate, or the request is withdrawn (§ 552.2615(b)).
-- *Sending it stays with Ethan.* Claude Code's permission check would not let an unattended check-in commit his money,
-  so the check-in drafts and does not send. Ethan sends the draft, or tells Claude Code in the session to send it.
-- *Paying is Ethan's.* An invoice, a deposit request or payment instructions go to him with the amount, how to pay and
-  the date due: TCEQ asks a 50% deposit on an estimate of $100 or more, payable within 10 business days or the request
-  is withdrawn. No card or bank details are entered anywhere, and no form or portal is submitted.
+- *Sending it stays with Ethan.* Claude Code's permission check would not let an unattended check-in commit Ethan's
+  money, so the check-in drafts and does not send. Ethan sends the draft, or tells Claude Code in the session to
+  send it.
+- *Paying is Ethan's.* An invoice, a deposit request or payment instructions go to Ethan with the amount, how to
+  pay and the date due: TCEQ asks a 50% deposit on an estimate of $100 or more, payable within 10 business days or
+  the request is withdrawn. No card or bank details are entered anywhere, and no form or portal is submitted.
 - *Anything else a reply needs*, such as a clarification or a narrowing, is drafted in Gmail for Ethan, as before.
 - The county clerks' deed-records campaign is not changed: it stays in its quoting phase (`EMAIL_RULES.md`).
 
@@ -3047,7 +3052,7 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
     re-read at source ("Weekly refresh merges", 2026-12-15). #214 epa and #216 tceq-quality stay open, and the
     entry of 12-14 above is corrected here: it says Tuesday's merge re-reads all three held at the catch-up merge.
     Only #209's reader reads TCEQ's site. The reader of #214's and #216's rows reads TCEQ's map host, which the
-    question put to Ethan about the agencies' data hosts covers (2026-11-12). They wait on his answer, and no
+    question put to Ethan about the agencies' data hosts covers (2026-11-12). They wait on Ethan's answer, and no
     longer on the site.
   - *plan-reviews* was dispatched again on `main` at 17:07 UTC. It ran as run 132 (id 49598178299), its refresh
     step from 17:08 to 17:33 UTC, and failed as run 127 had. Every request it made of TCEQ's Water District
@@ -3062,6 +3067,24 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
     of 12-09. Twenty-two searches from 12-13 found nothing: nineteen by sender, four domains or office mailboxes
     at a time, one for delivery notices and two by words. A control search found Lone Star's thread. Nothing was
     logged, drafted or sent. `water_freshness.py --check --as-of 2026-12-22` finds nothing STALE.
+- *2026-12-19, a Saturday:* two slots fell between 11:47 UTC on 12-18 and 11:47 UTC on 12-19, and both ran by their
+  own schedule and passed. The conditions at 13:07 on 12-18 ran as run 136 (id 50302649289, started 13:14) and
+  opened #304; the earthquakes at 11:17 on 12-19 ran as run 137 (id 50481083591, started 11:21) and updated #301.
+  No slot was dropped, and nothing was dispatched for one. The nightly tests run, 3761, started at 09:26 and
+  passed.
+  - *Freshness:* `water_freshness.py --check --as-of 2026-12-26` finds four stores STALE from 12-26:
+    `drought.json`, `reservoirs.json` and the gauge conditions with their rows, main's copies of 12-11. #304, built
+    on 12-18, carries all four, and Tuesday's merge on 12-22 lands it before then.
+  - *plan-reviews* was dispatched again on `main` at 18:25 UTC, after the check-in. It ran as run 138 (id
+    50523329518), its refresh step from 18:26 to 18:51 UTC, and failed as runs 127 and 132 had: every request to
+    TCEQ's Water District Database host answered HTTP 522, and nothing was read. The run added a comment to issue
+    #258. No store moved. The store is due, and stale from 2027-01-01, a day before its own slot: a later check-in
+    dispatches it again before the merge of 12-29.
+  - *The mail:* the 70 request threads and nine reply threads were read by their Gmail ids, and none holds a
+    message newer than Lone Star GCD's of 12-09. Twenty searches by sender from 12-18, four domains or office
+    mailboxes at a time, one for delivery notices and two by words found nothing from an office; the broader word
+    search found four notices that have nothing to do with the requests. A control search found Lone Star's thread.
+    Nothing was logged, drafted or sent.
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -3371,7 +3394,7 @@ The replies to the 34 requests are due 2026-11-17. The routine for them is ready
 
 ## Round 7, step 66: Part B's second route, tested (2026-11-01)
 
-**Route B works.** Ethan downloads the files in his browser, attaches them to a private draft release, and the cloud
+**Route B works.** Ethan downloads the files in their browser, attaches them to a private draft release, and the cloud
 session builds from them. Tested on 2026-11-01:
 - `.github/workflows/partb-handoff.yml` (PR #7, workflow-only, merged into `main` under round 7's rule) is run by hand.
   Its first run (41325864134, 14 s, `mode=test`):
@@ -6094,6 +6117,531 @@ record cites by hash is on `main`.
   suite 52 against 53, the portal suite 119 against 121, the tenancy suite 38 against 42 and the type check 85
   against 92; the checkout took 55 seconds against 68. The job ended 12.4 minutes inside its 30-minute limit. The
   merge commit went to the working branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-18, #303:* the management zones of sixteen districts, read from their rulebooks, `3f19be53`.
+  `checks.sh` passed in full in 17.6 minutes (08:53 to 09:11 UTC), its ETL suite at 9,502 checks on this machine.
+  Its runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran
+  nothing. Its smoke job, tests run 3730 (id 50263718274), passed every step from 09:11 to 09:17 UTC, in 6.0
+  minutes, on its first attempt: its checkout took 47 seconds. #303 merged with a merge commit, `5327d2ec`, at
+  09:17 UTC. The push that merged it ran the full job, run 3731 (id 50264762035), from 09:17 to 09:38 UTC: every
+  suite and the type check passed, in 20.9 minutes, against run 3729's 17.6. The ETL suite took 9.7 minutes
+  against 8.3, the app smoke 29 seconds against 33, the presentation suite 59 against 52, the portal suite 153
+  against 119, the tenancy suite 45 against 38 and the type check 117 against 85; the checkout took 57 seconds
+  against 55. The job ended 9.1 minutes inside its 30-minute limit. The merge commit went to the working branch
+  with the commit after it, under that commit's `checks.sh`.
+- *2026-12-18, #305:* the management zones of twenty-two more districts, read from their rulebooks, `3aae8cf4`.
+  `checks.sh` passed in full in 19.4 minutes (21:59 to 22:18 UTC), its ETL suite at 9,506 checks on this machine.
+  Its runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran
+  nothing. Its smoke job, tests run 3733 (id 50400387459), passed every step from 22:19 to 22:25 UTC, in 6.2
+  minutes, on its first attempt: its checkout took 76 seconds. #305 merged with a merge commit, `04b84935`, at
+  22:27 UTC. The push that merged it ran the full job, run 3734 (id 50401588821), from 22:27 to 22:35 UTC, and it
+  failed: its ETL suite stopped after 7.0 minutes at the closing `del` of #305's new block, which named
+  `_nzmzb18`, a count the block binds only for a rulebook whose text is held, and the runner holds none. Every
+  later suite and the type check were skipped. This machine holds the texts, so `checks.sh` never met the case.
+  The commit after it binds the count before the loop, and each new block now runs with no rulebook text held
+  before it lands. The merge commit went to the working branch with the commit after it, under that commit's
+  `checks.sh`.
+- *2026-12-18, #306:* curtailment in twenty-one districts, read from their rulebooks, and the fix for main's ETL
+  suite, `85025e9d`. `checks.sh` passed in full in 16.6 minutes (22:56 to 23:13 UTC), its ETL suite at 9,510
+  checks on this machine. Its runner-parity stage found no builder, builder module, refresh driver or requirements
+  change, and ran nothing. Its smoke job, tests run 3735 (id 50408442298), passed every step from 23:13 to 23:19
+  UTC, in 6.0 minutes, on its first attempt: its checkout took 46 seconds. #306 merged with a merge commit,
+  `b296f0b9`, at 23:19 UTC. The push that merged it ran the full job, run 3736 (id 50409339679), from 23:20 to
+  23:39 UTC: every suite and the type check passed, in 19.4 minutes, against run 3731's 20.9, so the fix holds on
+  the runner and main is green again. The ETL suite took 9.1 minutes against 9.7, the app smoke 20 seconds against
+  29, the presentation suite 58 against 59, the portal suite 130 against 153, the tenancy suite 44 against 45 and
+  the type check 105 against 117; the checkout took 61 seconds against 57. The job ended 10.6 minutes inside its
+  30-minute limit. The merge commit went to the working branch with the commit after it, under that commit's
+  `checks.sh`.
+- *2026-12-18, #307:* spacing in eighteen districts, read from their rulebooks, `f35bc909`. Its first run of
+  `checks.sh` was cut off in the ETL suite when the session's machine restarted at about 23:35 UTC; the second
+  passed in full in 21.3 minutes (23:37 to 23:58 UTC), its ETL suite at 9,514 checks on this machine, slower on a
+  machine just started. Its runner-parity stage found no builder, builder module, refresh driver or requirements
+  change, and ran nothing. Its smoke job, tests run 3737 (id 50414575699), passed every step from 23:59 to 00:05
+  UTC, in 5.6 minutes, on its first attempt: its checkout took 62 seconds. #307 merged with a merge commit,
+  `ad349d77`, at 00:05 UTC on 2026-12-19. The push that merged it ran the full job, run 3738 (id 50415395682), from
+  00:05 to 00:23 UTC: every suite and the type check passed, in 17.6 minutes, against run 3736's 19.4. The ETL suite
+  took 8.4 minutes against 9.1, the app smoke 23 seconds against 20, the presentation suite 51 against 58, the
+  portal suite 129 against 130, the tenancy suite 39 against 44 and the type check 82 against 105; the checkout took
+  56 seconds against 61. The job ended 12.4 minutes inside its 30-minute limit. The merge commit went to the working
+  branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-19, #308:* the permit thresholds of the Edwards Aquifer Authority and Uvalde County UWCD, `26758d67`.
+  `checks.sh` passed in full in 20.9 minutes (00:23 to 00:44 UTC), its ETL suite at 9,518 checks on this machine.
+  Its runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing.
+  Its smoke job, tests run 3739 (id 50420364135), passed every step from 00:45 to 00:51 UTC, in 6.1 minutes, on its
+  first attempt: its checkout took 61 seconds. #308 merged with a merge commit, `47d055b6`, at 00:52 UTC. The push
+  that merged it ran the full job, run 3740 (id 50421210901), from 00:52 to 01:06 UTC: every suite and the type
+  check passed, in 14.2 minutes, against run 3738's 17.6. The ETL suite took 6.9 minutes against 8.4, the app smoke
+  14 seconds against 23, the presentation suite 42 against 51, the portal suite 94 against 129, the tenancy suite 33
+  against 39 and the type check 60 against 82; the checkout took 49 seconds against 56. The job ended 15.8 minutes
+  inside its 30-minute limit. The merge commit went to the working branch with the commit after it, under that
+  commit's `checks.sh`.
+- *2026-12-19, #309:* the open topics of five districts whose rulebooks were not held here, `cb614fcf`. `checks.sh`
+  passed in full in 18.4 minutes (01:26 to 01:45 UTC), its ETL suite at 9,527 checks on this machine. Its
+  runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing. Its
+  smoke job, tests run 3741 (id 50427292065), passed every step from 01:45 to 01:50 UTC, in 5.0 minutes, on its
+  first attempt: its checkout took 63 seconds. #309 merged with a merge commit, `4fe9ee51`, at 01:50 UTC. The push
+  that merged it ran the full job, run 3742 (id 50427848941), from 01:50 to 02:10 UTC: every suite and the type
+  check passed, in 20.1 minutes, against run 3740's 14.2. The ETL suite took 9.6 minutes against 6.9, the app smoke
+  23 seconds against 14, the presentation suite 59 against 42, the portal suite 145 against 94, the tenancy suite 44
+  against 33 and the type check 108 against 60; the checkout took 49 seconds against 49. The job ended 9.9 minutes
+  inside its 30-minute limit. The merge commit went to the working branch with the commit after it, under that
+  commit's `checks.sh`.
+- *2026-12-19, #310:* Plum Creek CD's rules, read from the copy the repository archives, `5ae2510d`. `checks.sh`
+  passed in full in 17.9 minutes (02:40 to 02:58 UTC), its ETL suite at 9,533 checks on this machine. Its
+  runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing. Its
+  smoke job, tests run 3743 (id 50434836153), passed every step from 02:59 to 03:05 UTC, in 6.3 minutes, on its
+  first attempt: its checkout took 52 seconds. #310 merged with a merge commit, `21df5dd9`, at 03:05 UTC. The push
+  that merged it ran the full job, run 3744 (id 50435530920), from 03:05 to 03:26 UTC: every suite and the type check
+  passed, in 20.1 minutes, against run 3742's 20.1. The ETL suite took 9.7 minutes against 9.6, the app smoke 15
+  seconds against 23, the presentation suite 57 against 59, the portal suite 145 against 145, the tenancy suite 44
+  against 44 and the type check 109 against 108; the checkout took 45 seconds against 49. The job ended 9.9 minutes
+  inside its 30-minute limit. The merge commit went to the working branch with the commit after it, under that
+  commit's `checks.sh`.
+- *2026-12-19, #311:* Comal Trinity GCD's management zones, and Upper Trinity GCD's date, `96654760`. `checks.sh`
+  passed in full in 17.9 minutes (03:34 to 03:52 UTC), its ETL suite at 9,536 checks on this machine. Its
+  runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing. Its
+  smoke job, tests run 3745 (id 50440101927), passed every step from 03:53 to 03:58 UTC, in 5.5 minutes, on its first
+  attempt: its checkout took 59 seconds. #311 merged with a merge commit, `a7b391b3`, at 03:58 UTC. The push that
+  merged it ran the full job, run 3746 (id 50440612536), from 03:58 to 04:15 UTC: every suite and the type check
+  passed, in 16.2 minutes, against run 3744's 20.1. The ETL suite took 7.3 minutes against 9.7, the app smoke 25
+  seconds against 15, the presentation suite 45 against 57, the portal suite 100 against 145, the tenancy suite 34
+  against 44 and the type check 75 against 109; the checkout took 70 seconds against 45. The job ended 13.8 minutes
+  inside its 30-minute limit. The merge commit went to the working branch with the commit after it, under that
+  commit's `checks.sh`.
+- *2026-12-19, #312:* the fields the nought scan left, each said as missing, `f0f66dda`. `checks.sh` passed in full
+  in 18.6 minutes (04:09 to 04:28 UTC), its ETL suite at 9,543 checks on this machine. Its runner-parity stage found
+  no builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests run 3747
+  (id 50443443393), passed every step from 04:28 to 04:35 UTC, in 6.5 minutes, on its first attempt: its checkout
+  took 65 seconds. #312 merged with a merge commit, `a4e03716`, at 04:35 UTC. The push that merged it ran the full
+  job, run 3748 (id 50444132775), from 04:35 to 04:52 UTC: every suite and the type check passed, in 16.7 minutes,
+  against run 3746's 16.2. The ETL suite took 8.1 minutes against 7.3, the app smoke 7 seconds against 25, the
+  presentation suite 51 against 45, the portal suite 115 against 100, the tenancy suite 38 against 34 and the type
+  check 81 against 75; the checkout took 62 seconds against 70. The job ended 13.3 minutes inside its 30-minute
+  limit. The merge commit went to the working branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-19, #313:* a flood-control lake's missing volume, and the ETL readers scanned for a nought, `38b47e38`.
+  `checks.sh` passed in full in 21.8 minutes (04:47 to 05:09 UTC), its ETL suite at 9,547 checks on this machine. Its
+  runner-parity stage ran the one source the change reaches against its live server: earthquakes, in 151 seconds,
+  passing. Its smoke job, tests run 3749 (id 50447240535), passed every step from 05:09 to 05:14 UTC, in 5.4 minutes,
+  on its first attempt: its checkout took 58 seconds. #313 merged with a merge commit, `d4a8af9d`, at 05:15 UTC. The
+  push that merged it ran the full job, run 3750 (id 50447816658), from 05:15 to 05:35 UTC: every suite and the type
+  check passed, in 19.8 minutes, against run 3748's 16.7. The ETL suite took 9.7 minutes against 8.1, the app smoke 7
+  seconds against 7, the presentation suite 57 against 51, the portal suite 146 against 115, the tenancy suite 44
+  against 38 and the type check 105 against 81; the checkout took 48 seconds against 62. The job ended 10.2 minutes
+  inside its 30-minute limit. The merge commit went to the working branch with the commit after it, under that
+  commit's `checks.sh`.
+- *2026-12-19, #314:* the aquifers a district's rules list, and those TWDB's maps place under the parcel, `4cfc6abf`.
+  `checks.sh` passed in full in 18.1 minutes (05:27 to 05:45 UTC), its ETL suite at 9,550 checks on this machine. Its
+  runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing. Its
+  smoke job, tests run 3751 (id 50450583914), passed every step from 05:45 to 05:51 UTC, in 5.3 minutes, on its first
+  attempt: its checkout took 77 seconds. #314 merged with a merge commit, `6590b716`, at 05:51 UTC. The push that
+  merged it ran the full job, run 3752 (id 50451083663), from 05:51 to 06:08 UTC: every suite and the type check
+  passed, in 17.3 minutes, against run 3750's 19.8. The ETL suite took 8.2 minutes against 9.7, the app smoke 19
+  seconds against 7, the presentation suite 50 against 57, the portal suite 115 against 146, the tenancy suite 38
+  against 44 and the type check 81 against 105; the checkout took 77 seconds against 48. The job ended 12.7 minutes
+  inside its 30-minute limit. The merge commit went to the working branch with the commit after it, under that
+  commit's `checks.sh`.
+- *2026-12-19, #315:* four site lines an exploratory sweep found printing a missing value, `f27531e2`. `checks.sh`
+  passed in full in 21.5 minutes (06:02 to 06:24 UTC), its ETL suite at 9,553 checks on this machine. Its
+  runner-parity stage ran the one source the change reaches against its live server: earthquakes, in 146 seconds,
+  passing. Its smoke job, tests run 3753 (id 50454121664), passed every step from 06:24 to 06:29 UTC, in 5.2
+  minutes, on its first attempt: its checkout took 51 seconds. #315 merged with a merge commit, `4441f238`, at
+  06:30 UTC. The push that merged it ran the full job, run 3754 (id 50454647809), from 06:30 to 06:45 UTC: every
+  suite and the type check passed, in 15.1 minutes, against run 3752's 17.3. The ETL suite took 7.4 minutes against
+  8.2, the app smoke 15 seconds against 19, the presentation suite 43 against 50, the portal suite 97 against 115,
+  the tenancy suite 35 against 38 and the type check 71 against 81; the checkout took 54 seconds against 77. The
+  job ended 14.9 minutes inside its 30-minute limit. The merge commit went to the working branch with the commit
+  after it, under that commit's `checks.sh`.
+- *2026-12-19, #316:* two more site lines a typed sweep found printing a missing value, `a7bcb8d3`. `checks.sh`
+  passed in full in 20.7 minutes (06:41 to 07:02 UTC), its ETL suite at 9,555 checks on this machine. Its
+  runner-parity stage ran the one source the change reaches against its live server: earthquakes, in 141 seconds,
+  passing. Its smoke job, tests run 3755 (id 50457562711), passed every step from 07:02 to 07:08 UTC, in 5.7
+  minutes, on its first attempt: its checkout took 53 seconds. #316 merged with a merge commit, `36e1b946`, at
+  07:08 UTC. The push that merged it ran the full job, run 3756 (id 50458136266), from 07:08 to 07:29 UTC: every
+  suite and the type check passed, in 20.7 minutes, against run 3754's 15.1. The ETL suite took 9.8 minutes against
+  7.4, the app smoke 17 seconds against 15, the presentation suite 58 against 43, the portal suite 144 against 97,
+  the tenancy suite 44 against 35 and the type check 104 against 71; the checkout took 83 seconds against 54. The
+  job ended 9.3 minutes inside its 30-minute limit. The merge commit went to the working branch with the commit
+  after it, under that commit's `checks.sh`.
+- *2026-12-19, #317:* the management zones a district's rules draw, said in the water read, `46f31637`. A first run
+  of `checks.sh`, on an earlier form of that commit, started at 07:40 UTC and stopped at 08:00 in its type check:
+  Pyright found `zone_placed` reading a mapping it had not narrowed to one, and nothing was pushed. Started again
+  on the commit that narrows it, `checks.sh` passed in full in 19.3 minutes (08:03 to 08:22 UTC), its ETL suite at
+  9,559 checks on this machine. Its runner-parity stage found no builder, builder module, refresh driver or
+  requirements change, and ran nothing. Its smoke job, tests run 3757 (id 50464861218), passed every step from
+  08:22 to 08:28 UTC, in 6.0 minutes, on its first attempt: its checkout took 46 seconds. #317 merged with a merge
+  commit, `93c58abe`, at 08:30 UTC. The push that merged it ran the full job, run 3758 (id 50465583979), from 08:30
+  to 08:51 UTC: every suite and the type check passed, in 20.4 minutes, against run 3756's 20.7. The ETL suite took
+  9.9 minutes against 9.8, the app smoke 26 seconds against 17, the presentation suite 58 against 58, the portal
+  suite 147 against 144, the tenancy suite 44 against 44 and the type check 110 against 104; the checkout took 45
+  seconds against 83. The job ended 9.6 minutes inside its 30-minute limit. The merge commit went to the working
+  branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-19, #318:* Headwaters GCD's figure held to its East Kerr zone, `547f0e64`. `checks.sh` passed in full in
+  20.1 minutes (08:57 to 09:17 UTC), its ETL suite at 9,562 checks on this machine. Its runner-parity stage found
+  no builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests run 3759
+  (id 50469902472), passed every step from 09:18 to 09:24 UTC, in 6.5 minutes, on its first attempt: its checkout
+  took 63 seconds. #318 merged with a merge commit, `29b519c4`, at 09:25 UTC. The push that merged it ran the full
+  job, run 3760 (id 50470608091), from 09:25 to 09:46 UTC: every suite and the type check passed, in 20.2 minutes,
+  against run 3758's 20.4. The ETL suite took 9.9 minutes against 9.9, the app smoke 15 seconds against 26, the
+  presentation suite 59 against 58, the portal suite 145 against 147, the tenancy suite 45 against 44 and the type
+  check 103 against 110; the checkout took 55 seconds against 45. The job ended 9.8 minutes inside its 30-minute
+  limit. The merge commit went to the working branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-19, #319:* how a district's rules can cut permitted production, said in the water read, `6a11654c`.
+  `checks.sh` passed in full in 19.3 minutes (10:03 to 10:23 UTC), its ETL suite at 9,565 checks on this machine.
+  Its runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing.
+  Its smoke job, tests run 3762 (id 50475882834), passed every step from 10:23 to 10:27 UTC, in 4.5 minutes, on its
+  first attempt: its checkout took 55 seconds. #319 merged with a merge commit, `747a8c69`, at 10:31 UTC. The push
+  that merged it ran the full job, run 3763 (id 50476591698), from 10:31 to 10:47 UTC: every suite and the type
+  check passed, in 15.8 minutes, against run 3760's 20.2. The ETL suite took 7.2 minutes against 9.9, the app smoke
+  18 seconds against 15, the presentation suite 44 against 59, the portal suite 98 against 145, the tenancy suite
+  34 against 45 and the type check 76 against 103; the checkout took 80 seconds against 55. The job ended 14.2
+  minutes inside its 30-minute limit. The merge commit went to the working branch with the commit after it, under
+  that commit's `checks.sh`.
+- *2026-12-19, #320:* ten more readings of how a district can cut production, said in the water read, `22319ffa`.
+  `checks.sh` passed in full in 20.7 minutes (10:47 to 11:08 UTC), its ETL suite at 9,567 checks on this machine.
+  Its runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing.
+  Its smoke job, tests run 3764 (id 50479976770), passed every step from 11:08 to 11:14 UTC, in 6.2 minutes, on its
+  first attempt: its checkout took 52 seconds. #320 merged with a merge commit, `dacf88f3`, at 11:14 UTC. The push
+  that merged it ran the full job, run 3765 (id 50480570463), from 11:15 to 11:35 UTC: every suite and the type
+  check passed, in 20.8 minutes, against run 3763's 15.8. The ETL suite took 10.3 minutes against 7.2, the app
+  smoke 6 seconds against 18, the presentation suite 63 against 44, the portal suite 137 against 98, the tenancy
+  suite 53 against 34 and the type check 101 against 76; the checkout took 65 seconds against 80. The job ended 9.2
+  minutes inside its 30-minute limit. The merge commit went to the working branch with the commit after it, under
+  that commit's `checks.sh`.
+- *2026-12-19, #321:* the district's own questions in its inquiry letter, `279d1d1c`. `checks.sh` passed in full in
+  19.5 minutes (11:34 to 11:53 UTC), its ETL suite at 9,569 checks on this machine. Its runner-parity stage found
+  no builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests run 3766
+  (id 50484169721), passed every step from 11:54 to 12:00 UTC, in 5.6 minutes, on its first attempt: its checkout
+  took 62 seconds. #321 merged with a merge commit, `9f00c590`, at 12:00 UTC. The push that merged it ran the full
+  job, run 3767 (id 50484714810), from 12:00 to 12:15 UTC: every suite and the type check passed, in 14.8 minutes,
+  against run 3765's 20.8. The ETL suite took 7.3 minutes against 10.3, the app smoke 16 seconds against 6, the
+  presentation suite 43 against 63, the portal suite 96 against 137, the tenancy suite 35 against 53 and the type
+  check 61 against 101; the checkout took 58 seconds against 65. The job ended 15.2 minutes inside its 30-minute
+  limit. The merge commit went to the working branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-19, #322:* a district's zones and curtailment rules in the oilfield lens, `bc1a958d`. `checks.sh` passed
+  in full in 23.7 minutes (12:17 to 12:41 UTC), its ETL suite at 9,571 checks on this machine. Its runner-parity
+  stage ran the source a change to `platform/etl` reaches, the earthquakes, which passed in 150 seconds. Its smoke
+  job, tests run 3768 (id 50488659056), passed every step from 12:41 to 12:47 UTC, in 6.1 minutes, on its first
+  attempt: its checkout took 63 seconds. #322 merged with a merge commit, `67fcff21`, at 12:49 UTC. The push that
+  merged it ran the full job, run 3769 (id 50489405025), from 12:49 to 13:08 UTC: every suite and the type check
+  passed, in 18.4 minutes, against run 3767's 14.8. The ETL suite took 8.6 minutes against 7.3, the app smoke 35
+  seconds against 16, the presentation suite 54 against 43, the portal suite 123 against 96, the tenancy suite 39
+  against 35 and the type check 94 against 61; the checkout took 66 seconds against 58. The job ended 11.6 minutes
+  inside its 30-minute limit. The merge commit went to the working branch with the commit after it, under that
+  commit's `checks.sh`.
+- *2026-12-19, #323:* twenty districts' spacing rules in brief, `009d1e2c`. `checks.sh` passed in full in 24.7
+  minutes (13:07 to 13:32 UTC), its ETL suite at 9,574 checks on this machine. Its runner-parity stage ran the
+  source a change to `platform/etl` reaches, the earthquakes, which passed in 168 seconds. Its smoke job, tests run
+  3770 (id 50493562905), passed every step from 13:32 to 13:39 UTC, in 6.1 minutes, on its first attempt: its
+  checkout took 58 seconds. #323 merged with a merge commit, `29a1dec7`, at 13:39 UTC. The push that merged it ran
+  the full job, run 3771 (id 50494205526), from 13:39 to 13:59 UTC: every suite and the type check passed, in 20.1
+  minutes, against run 3769's 18.4. The ETL suite took 9.9 minutes against 8.6, the app smoke 13 seconds against
+  35, the presentation suite 57 against 54, the portal suite 142 against 123, the tenancy suite 43 against 39 and
+  the type check 105 against 94; the checkout took 51 seconds against 66. The job ended 9.9 minutes inside its
+  30-minute limit. The merge commit went to the working branch with the commit after it, under that commit's
+  `checks.sh`.
+- *2026-12-19, #324:* twenty more districts' spacing rules in brief, `0203f28d`. `checks.sh` passed in full in 23.4
+  minutes (14:01 to 14:24 UTC), its ETL suite at 9,576 checks on this machine. Its runner-parity stage found no
+  builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests run 3772
+  (id 50498643606), passed every step from 14:25 to 14:31 UTC, in 6.2 minutes, on its first attempt: its checkout
+  took 62 seconds. #324 merged with a merge commit, `58684cfd`, at 14:31 UTC. The push that merged it ran the full
+  job, run 3773 (id 50499287131), from 14:31 to 14:47 UTC: every suite and the type check passed, in 16.3 minutes,
+  against run 3771's 20.1. The ETL suite took 7.8 minutes against 9.9, the app smoke 14 seconds against 13, the
+  presentation suite 46 against 57, the portal suite 109 against 142, the tenancy suite 39 against 43 and the type
+  check 81 against 105; the checkout took 61 seconds against 51. The job ended 13.7 minutes inside its 30-minute
+  limit. The merge commit went to the working branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-19, #325:* the narration builder's one well, one acre-foot and volume under one, `aa98265e`. `checks.sh`
+  passed in full in 23.9 minutes (14:48 to 15:12 UTC), its ETL suite at 9,578 checks on this machine. Its
+  runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing. Its
+  smoke job, tests run 3774 (id 50503429180), passed every step from 15:13 to 15:19 UTC, in 6.4 minutes, on its
+  first attempt: its checkout took 53 seconds. #325 merged with a merge commit, `549709bb`, at 15:20 UTC. The push
+  that merged it ran the full job, run 3775 (id 50504140388), from 15:20 to 15:34 UTC: every suite and the type
+  check passed, in 14.5 minutes, against run 3773's 16.3. The ETL suite took 7.3 minutes against 7.8, the app smoke
+  5 seconds against 14, the presentation suite 42 against 46, the portal suite 92 against 109, the tenancy suite 34
+  against 39 and the type check 61 against 81; the checkout took 57 seconds against 61. The job ended 15.5 minutes
+  inside its 30-minute limit. The merge commit went to the working branch with the commit after it, under that
+  commit's `checks.sh`.
+- *2026-12-19, #326:* the rest of the districts' spacing rules in brief, `47ab0dfa`. `checks.sh` passed in full in
+  19.2 minutes (15:40 to 15:59 UTC), its ETL suite at 9,580 checks on this machine. Its runner-parity stage found
+  no builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests run 3776
+  (id 50508174555), passed every step from 16:00 to 16:06 UTC, in 6.2 minutes, on its first attempt: its checkout
+  took 46 seconds. #326 merged with a merge commit, `8b1e7370`, at 16:07 UTC. The push that merged it ran the full
+  job, run 3777 (id 50508979569), from 16:07 to 16:25 UTC: every suite and the type check passed, in 17.9 minutes,
+  against run 3775's 14.5. The ETL suite took 8.8 minutes against 7.3, the app smoke 14 seconds against 5, the
+  presentation suite 50 against 42, the portal suite 119 against 92, the tenancy suite 38 against 34 and the type
+  check 84 against 61; the checkout took 68 seconds against 57. The job ended 12.1 minutes inside its 30-minute
+  limit. The merge commit went to the working branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-19, #327:* a data center told of Evergreen UWCD's monitoring well at any volume, `10415975`. `checks.sh`
+  passed in full in 18.7 minutes (16:34 to 16:53 UTC), its ETL suite at 9,581 checks on this machine. Its
+  runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing. Its
+  smoke job, tests run 3778 (id 50513725722), passed every step from 16:53 to 16:59 UTC, in 6.1 minutes, on its
+  first attempt: its checkout took 52 seconds. #327 merged with a merge commit, `e4beacf9`, at 17:00 UTC. The push
+  that merged it ran the full job, run 3779 (id 50514388205), from 17:00 to 17:16 UTC: every suite and the type
+  check passed, in 16.2 minutes, against run 3777's 17.9. The ETL suite took 7.5 minutes against 8.8, the app smoke
+  21 seconds against 14, the presentation suite 45 against 50, the portal suite 102 against 119, the tenancy suite
+  35 against 38 and the type check 78 against 84; the checkout took 76 seconds against 68. The job ended 13.8
+  minutes inside its 30-minute limit. The merge commit went to the working branch with the commit after it, under
+  that commit's `checks.sh`.
+- *2026-12-19, #328:* Uvalde County UWCD's spacing, read from its Rule 12.1 and said in brief, `f3d943c2`.
+  `checks.sh` passed in full in 19.9 minutes (17:17 to 17:36 UTC), its ETL suite at 9,582 checks on this machine.
+  Its runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing.
+  Its smoke job, tests run 3780 (id 50518331028), passed every step from 17:37 to 17:42 UTC, in 5.0 minutes, on its
+  first attempt: its checkout took 60 seconds. #328 merged with a merge commit, `2f9e0547`, at 17:43 UTC. The push
+  that merged it ran the full job, run 3781 (id 50518927589), from 17:43 to 18:04 UTC: every suite and the type
+  check passed, in 20.9 minutes, against run 3779's 16.2. The ETL suite took 10.0 minutes against 7.5, the app
+  smoke 17 seconds against 21, the presentation suite 57 against 45, the portal suite 145 against 102, the tenancy
+  suite 44 against 35 and the type check 106 against 78; the checkout took 80 seconds against 76. The job ended 9.1
+  minutes inside its 30-minute limit. The merge commit went to the working branch on its own, under its own
+  `checks.sh`, which passed in full in 20.7 minutes (17:44 to 18:04 UTC), its ETL suite at 9,582 checks and its
+  runner-parity stage running nothing.
+- *2026-12-19, #329:* whose Census median it is, said in the film's market line and the presentation's market card,
+  `3c885c82`. `checks.sh` passed in full in 26.9 minutes (18:22 to 18:49 UTC), its ETL suite at 9,586 checks on
+  this machine. Its runner-parity stage ran the source a change to `platform/etl` reaches, the earthquakes, which
+  passed in 173 seconds. Its smoke job, tests run 3782 (id 50525926127), passed every step from 18:50 to 18:56 UTC,
+  in 6.2 minutes, on its first attempt: its checkout took 62 seconds. #329 merged with a merge commit, `cd310b7f`,
+  at 18:56 UTC. The push that merged it ran the full job, run 3783 (id 50526595969), from 18:56 to 19:11 UTC: every
+  suite and the type check passed, in 15.4 minutes, against run 3781's 20.9. The ETL suite took 7.3 minutes against
+  10.0, the app smoke 17 seconds against 17, the presentation suite 45 against 57, the portal suite 100 against
+  145, the tenancy suite 35 against 44 and the type check 77 against 106; the checkout took 61 seconds against 80.
+  The job ended 14.6 minutes inside its 30-minute limit. The merge commit went to the working branch with the
+  commit after it, under that commit's `checks.sh`.
+- *2026-12-19, #330:* whose house-price index it is and its years, and fiber at nought, in the film and the market
+  card, `a1a96264`. `checks.sh` passed in full in 23.1 minutes (18:57 to 19:20 UTC), its ETL suite at 9,589 checks
+  on this machine. Its runner-parity stage found no builder, builder module, refresh driver or requirements change,
+  and ran nothing. Its smoke job, tests run 3784 (id 50529116691), passed every step from 19:21 to 19:26 UTC, in
+  5.5 minutes, on its first attempt: its checkout took 62 seconds. #330 merged with a merge commit, `4e1107e5`, at
+  19:26 UTC. The push that merged it ran the full job, run 3785 (id 50529709013), from 19:26 to 19:45 UTC: every
+  suite and the type check passed, in 18.8 minutes, against run 3783's 15.4. The ETL suite took 8.8 minutes against
+  7.3, the app smoke 26 seconds against 17, the presentation suite 56 against 45, the portal suite 123 against 100,
+  the tenancy suite 42 against 35 and the type check 100 against 77; the checkout took 61 seconds against 61. The
+  job ended 11.2 minutes inside its 30-minute limit. The merge commit went to the working branch with the commit
+  after it, under that commit's `checks.sh`.
+- *2026-12-19, #331:* each water plan named in the film's plan line, and a target said as it states in the
+  readiness text, `f7b514ad`. `checks.sh` passed in full in 19.4 minutes (19:27 to 19:46 UTC), its ETL suite at
+  9,591 checks on this machine. Its runner-parity stage found no builder, builder module, refresh driver or
+  requirements change, and ran nothing. Its smoke job, tests run 3786 (id 50531746435), passed every step from
+  19:47 to 19:52 UTC, in 5.4 minutes, on its first attempt: its checkout took 72 seconds. #331 merged with a merge
+  commit, `9411cd3e`, at 19:52 UTC. The push that merged it ran the full job, run 3787 (id 50532334889), from 19:52
+  to 20:07 UTC: every suite and the type check passed, in 14.7 minutes, against run 3785's 18.8. The ETL suite took
+  7.1 minutes against 8.8, the app smoke 15 seconds against 26, the presentation suite 42 against 56, the portal
+  suite 95 against 123, the tenancy suite 33 against 42 and the type check 68 against 100; the checkout took 56
+  seconds against 61. The job ended 15.3 minutes inside its 30-minute limit. The merge commit went to the working
+  branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-19, #332:* a rulebook with no date counted as read for its date in the districts table, and the open
+  counts refreshed, `549ef89c`. Its first `checks.sh`, on `f429ae30` from 19:54 to 20:05 UTC, stopped in the ETL
+  suite on one check of the districts-table reading of 2026-12-15, which drew a read district's next step without
+  the date. The check was restated, and the batch, not yet pushed, landed again as one commit. `checks.sh` then
+  passed in full in 19.4 minutes (20:07 to 20:26 UTC), its ETL suite at 9,592 checks on this machine. Its
+  runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing. Its
+  smoke job, tests run 3788 (id 50535816519), passed every step from 20:27 to 20:32 UTC, in 5.3 minutes, on its
+  first attempt: its checkout took 56 seconds. #332 merged with a merge commit, `58a63928`, at 20:32 UTC. The push
+  that merged it ran the full job, run 3789 (id 50536407223), from 20:32 to 20:53 UTC: every suite and the type
+  check passed, in 20.5 minutes, against run 3787's 14.7. The ETL suite took 10.1 minutes against 7.1, the app
+  smoke 17 seconds against 15, the presentation suite 58 against 42, the portal suite 146 against 95, the tenancy
+  suite 44 against 33 and the type check 108 against 68; the checkout took 44 seconds against 56. The job ended 9.5
+  minutes inside its 30-minute limit. The merge commit went to the working branch with the commit after it, under
+  that commit's `checks.sh`.
+- *2026-12-19, #333:* the film's net line says whose acreage its second figure is, `b55d48ef`. `checks.sh` passed
+  in full in 20.8 minutes (20:33 to 20:54 UTC), its ETL suite at 9,593 checks on this machine. Its runner-parity
+  stage found no builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job,
+  tests run 3790 (id 50538573126), passed every step from 20:54 to 21:01 UTC, in 6.5 minutes, on its first attempt:
+  its checkout took 71 seconds. #333 merged with a merge commit, `847fef24`, at 21:01 UTC. The push that merged it
+  ran the full job, run 3791 (id 50539263615), from 21:01 to 21:22 UTC: every suite and the type check passed, in
+  20.6 minutes, against run 3789's 20.5. The ETL suite took 10.1 minutes against 10.1, the app smoke 22 seconds
+  against 17, the presentation suite 57 against 58, the portal suite 145 against 146, the tenancy suite 44 against
+  44 and the type check 107 against 108; the checkout took 59 seconds against 44. The job ended 9.4 minutes inside
+  its 30-minute limit. The merge commit went to the working branch with the commit after it, under that commit's
+  `checks.sh`.
+- *2026-12-19, #334:* FEMA's rating said as the census tract's or the county's, and the tornadoes over their own
+  years, `9cd9d1a8`. `checks.sh` passed in full in 19.8 minutes (21:02 to 21:22 UTC), its ETL suite at 9,595 checks
+  on this machine. Its runner-parity stage found no builder, builder module, refresh driver or requirements change,
+  and ran nothing. Its smoke job, tests run 3792 (id 50541362029), passed every step from 21:22 to 21:28 UTC, in
+  6.2 minutes, on its first attempt: its checkout took 68 seconds. #334 merged with a merge commit, `ecccb1dc`, at
+  21:28 UTC. The push that merged it ran the full job, run 3793 (id 50541993260), from 21:28 to 21:50 UTC: every
+  suite and the type check passed, in 21.6 minutes, against run 3791's 20.6. The ETL suite took 10.9 minutes
+  against 10.1, the app smoke 14 seconds against 22, the presentation suite 59 against 57, the portal suite 155
+  against 145, the tenancy suite 47 against 44 and the type check 111 against 107; the checkout took 47 seconds
+  against 59. The job ended 8.4 minutes inside its 30-minute limit. The merge commit went to the working branch
+  with the commit after it, under that commit's `checks.sh`.
+- *2026-12-19, #335:* the film's counts of one and an empty checklist said as they are, and the roll's value by its
+  own name, `e7572e67`. Its first land was refused for three builder lines over 120 bytes, which were wrapped, with
+  the block's checks of them, before it landed. `checks.sh` passed in full in 19.6 minutes (21:30 to 21:49 UTC),
+  its ETL suite at 9,597 checks on this machine. Its runner-parity stage found no builder, builder module, refresh
+  driver or requirements change, and ran nothing. Its smoke job, tests run 3794 (id 50544087756), passed every step
+  from 21:50 to 21:54 UTC, in 4.6 minutes, on its first attempt: its checkout took 57 seconds. #335 merged with a
+  merge commit, `e5c639f3`, at 21:55 UTC. The push that merged it ran the full job, run 3795 (id 50544588209), from
+  21:55 to 22:14 UTC: every suite and the type check passed, in 19.1 minutes, against run 3793's 21.6. The ETL
+  suite took 9.2 minutes against 10.9, the app smoke 20 seconds against 14, the presentation suite 54 against 59,
+  the portal suite 125 against 155, the tenancy suite 42 against 47 and the type check 95 against 111; the checkout
+  took 71 seconds against 47. The job ended 10.9 minutes inside its 30-minute limit. The merge commit went to the
+  working branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-19, #336:* the county's population change said as 2020 to 2024, not five years, in the card and the
+  county brief, `9d12849a`. Its first `checks.sh` stopped when this machine's container restarted at 21:59 UTC,
+  partway through the ETL suite, and was run again from the start. `checks.sh` then passed in full in 19.5 minutes
+  (21:59 to 22:19 UTC), its ETL suite at 9,598 checks on this machine. Its runner-parity stage found no builder,
+  builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests run 3796 (id
+  50547062490), passed every step from 22:19 to 22:24 UTC, in 5.2 minutes, on its first attempt: its checkout took
+  57 seconds. #336 merged with a merge commit, `6a5e2593`, at 22:25 UTC. The push that merged it ran the full job,
+  run 3797 (id 50547646238), from 22:25 to 22:42 UTC: every suite and the type check passed, in 16.6 minutes,
+  against run 3795's 19.1. The ETL suite took 7.9 minutes against 9.2, the app smoke 16 seconds against 20, the
+  presentation suite 48 against 54, the portal suite 111 against 125, the tenancy suite 38 against 42 and the type
+  check 89 against 95; the checkout took 53 seconds against 71. The job ended 13.4 minutes inside its 30-minute
+  limit. The merge commit went to the working branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-19, #337:* the film's water-level trend said as the aquifer's under the land, with the county's beside
+  it, `1074dc91`. `checks.sh` passed in full in 19.5 minutes (22:25 to 22:45 UTC), its ETL suite at 9,599 checks on
+  this machine. Its runner-parity stage found no builder, builder module, refresh driver or requirements change,
+  and ran nothing. Its smoke job, tests run 3798 (id 50549628636), passed every step from 22:45 to 22:50 UTC, in
+  5.0 minutes, on its first attempt: its checkout took 49 seconds. #337 merged with a merge commit, `5ac83bfa`, at
+  22:50 UTC. The push that merged it ran the full job, run 3799 (id 50550144892), from 22:50 to 23:06 UTC: every
+  suite and the type check passed, in 15.8 minutes, against run 3797's 16.6. The ETL suite took 7.4 minutes against
+  7.9, the app smoke 14 seconds against 16, the presentation suite 44 against 48, the portal suite 100 against 111,
+  the tenancy suite 34 against 38 and the type check 75 against 89; the checkout took 66 seconds against 53. The
+  job ended 14.2 minutes inside its 30-minute limit. The merge commit went to the working branch with the commit
+  after it, under that commit's `checks.sh`.
+- *2026-12-19, #338:* the growth line says whose median household income it gives, and the Census's top code in
+  words, `269d56d9`. `checks.sh` passed in full in 22.3 minutes (22:51 to 23:13 UTC), its ETL suite at 9,600 checks
+  on this machine. Its runner-parity stage found the change reaches the earthquake source and ran it on the
+  runner's terms, which passed in 151 seconds. Its smoke job, tests run 3800 (id 50552406329), passed every step
+  from 23:13 to 23:19 UTC, in 6.1 minutes, on its first attempt: its checkout took 46 seconds. #338 merged with a
+  merge commit, `c35d4662`, at 23:20 UTC. The push that merged it ran the full job, run 3801 (id 50553039041), from
+  23:20 to 23:36 UTC: every suite and the type check passed, in 16.0 minutes, against run 3799's 15.8. The ETL
+  suite took 7.5 minutes against 7.4, the app smoke 14 seconds against 14, the presentation suite 45 against 44,
+  the portal suite 99 against 100, the tenancy suite 34 against 34 and the type check 77 against 75; the checkout
+  took 75 seconds against 66. The job ended 14.0 minutes inside its 30-minute limit. The merge commit went to the
+  working branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-19, #339:* a production figure set by management zone said in the film's cap line as the page says it,
+  `b1dfb84b`. Its first `checks.sh`, on `56c0a079` from 23:20 to 23:31 UTC, stopped in the ETL suite on two checks
+  that held the cap line's source to its old form; they were restated, and the batch, not yet pushed, landed again
+  as one commit. `checks.sh` then passed in full in 18.6 minutes (23:32 to 23:50 UTC), its ETL suite at 9,601
+  checks on this machine. Its runner-parity stage found no builder, builder module, refresh driver or requirements
+  change, and ran nothing. Its smoke job, tests run 3802 (id 50555958449), passed every step from 23:51 to 23:56
+  UTC, in 5.1 minutes, on its first attempt: its checkout took 62 seconds. #339 merged with a merge commit,
+  `1548738c`, at 23:56 UTC. The push that merged it ran the full job, run 3803 (id 50556466966), from 23:56 to
+  00:15 UTC: every suite and the type check passed, in 19.4 minutes, against run 3801's 16.0. The ETL suite took
+  9.3 minutes against 7.5, the app smoke 19 seconds against 14, the presentation suite 54 against 45, the portal
+  suite 130 against 99, the tenancy suite 40 against 34 and the type check 105 against 77; the checkout took 64
+  seconds against 75. The job ended 10.6 minutes inside its 30-minute limit. The merge commit went to the working
+  branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-20, #340:* the water desk's closed head says where the wells disagree, `9e150000`. `checks.sh` passed in
+  full in 18.6 minutes (23:56 to 00:15 UTC), its ETL suite at 9,602 checks on this machine. Its runner-parity stage
+  found no builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests
+  run 3804 (id 50558279542), passed every step from 00:15 to 00:21 UTC, in 5.9 minutes, on its first attempt: its
+  checkout took 67 seconds. #340 merged with a merge commit, `d0954c1e`, at 00:22 UTC. The push that merged it ran
+  the full job, run 3805 (id 50558862058), from 00:22 to 00:42 UTC: every suite and the type check passed, in 20.1
+  minutes, against run 3803's 19.4. The ETL suite took 9.3 minutes against 9.3, the app smoke 37 seconds against
+  19, the presentation suite 56 against 54, the portal suite 128 against 130, the tenancy suite 43 against 40 and
+  the type check 98 against 105; the checkout took 62 seconds against 64. The job ended 9.9 minutes inside its
+  30-minute limit. The merge commit went to the working branch with the commit after it, under that commit's
+  `checks.sh`.
+- *2026-12-20, #341:* the groundwater planning line says the county's other planned aquifers with their years,
+  `5619fa18`. `checks.sh` passed in full in 21.4 minutes (00:22 to 00:43 UTC), its ETL suite at 9,603 checks on
+  this machine. Its runner-parity stage found the change reaches the earthquake source and ran it on the runner's
+  terms, which passed in 143 seconds. Its smoke job, tests run 3806 (id 50560941638), passed every step from 00:44
+  to 00:50 UTC, in 6.2 minutes, on its first attempt: its checkout took 49 seconds. #341 merged with a merge
+  commit, `0e65e0e2`, at 00:51 UTC. The push that merged it ran the full job, run 3807 (id 50561645068), from 00:51
+  to 01:11 UTC: every suite and the type check passed, in 20.3 minutes, against run 3805's 20.1. The ETL suite took
+  10.0 minutes against 9.3, the app smoke 26 seconds against 37, the presentation suite 56 against 56, the portal
+  suite 144 against 128, the tenancy suite 43 against 43 and the type check 106 against 98; the checkout took 46
+  seconds against 62. The job ended 9.7 minutes inside its 30-minute limit. The merge commit went to the working
+  branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-20, #342:* the comparison table says a severe-weather record with no end year from its start,
+  `3fc23708`. `checks.sh` passed in full in 18.5 minutes (00:52 to 01:11 UTC), its ETL suite at 9,604 checks on
+  this machine. Its runner-parity stage found no builder, builder module, refresh driver or requirements change,
+  and ran nothing. Its smoke job, tests run 3808 (id 50563520124), passed every step from 01:11 to 01:16 UTC, in
+  5.0 minutes, on its first attempt: its checkout took 62 seconds. #342 merged with a merge commit, `4c0ba056`, at
+  01:17 UTC. The push that merged it ran the full job, run 3809 (id 50564107132), from 01:18 to 01:38 UTC: every
+  suite and the type check passed, in 20.4 minutes, against run 3807's 20.3. The ETL suite took 10.1 minutes
+  against 10.0, the app smoke 20 seconds against 26, the presentation suite 58 against 56, the portal suite 144
+  against 144, the tenancy suite 44 against 43 and the type check 105 against 106; the checkout took 45 seconds
+  against 46. The job ended 9.6 minutes inside its 30-minute limit. The merge commit went to the working branch
+  with the commit after it, under that commit's `checks.sh`.
+- *2026-12-20, #343:* the film builder says two aquifers under a tract as two, `ee311e43`. `checks.sh` passed in
+  full in 19.2 minutes (01:18 to 01:37 UTC), its ETL suite at 9,607 checks on this machine. Its runner-parity stage
+  found no builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests
+  run 3810 (id 50565942382), passed every step from 01:38 to 01:42 UTC, in 4.8 minutes, on its first attempt: its
+  checkout took 60 seconds. #343 merged with a merge commit, `aa7a3e9a`, at 01:44 UTC. The push that merged it ran
+  the full job, run 3811 (id 50566480929), from 01:44 to 02:02 UTC: every suite and the type check passed, in 18.7
+  minutes, against run 3809's 20.4. The ETL suite took 9.5 minutes against 10.1, the app smoke 7 seconds against
+  20, the presentation suite 55 against 58, the portal suite 124 against 144, the tenancy suite 46 against 44 and
+  the type check 85 against 105; the checkout took 52 seconds against 45. The job ended 11.3 minutes inside its
+  30-minute limit. The merge commit went to the working branch with the commit after it, under that commit's
+  `checks.sh`.
+- *2026-12-20, #344:* this file names Ethan rather than a gendered pronoun, `d5f67471`. `checks.sh` passed in full
+  in 18.8 minutes (01:44 to 02:03 UTC), its ETL suite at 9,608 checks on this machine. Its runner-parity stage
+  found no builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job, tests
+  run 3812 (id 50568227689), passed every step from 02:03 to 02:09 UTC, in 5.2 minutes, on its first attempt: its
+  checkout took 70 seconds. #344 merged with a merge commit, `1692d09a`, at 02:09 UTC. The push that merged it ran
+  the full job, run 3813 (id 50568796233), from 02:09 to 02:25 UTC: every suite and the type check passed, in 15.6
+  minutes, against run 3811's 18.7. The ETL suite took 7.5 minutes against 9.5, the app smoke 21 seconds against 7,
+  the presentation suite 45 against 55, the portal suite 99 against 124, the tenancy suite 37 against 46 and the
+  type check 73 against 85; the checkout took 56 seconds against 52. The job ended 14.4 minutes inside its
+  30-minute limit. The merge commit went to the working branch with the commit after it, under that commit's
+  `checks.sh`.
+- *2026-12-20, #345:* the short film says whose acreage it gives, and a lot count of one as one, `e312bb63`.
+  `checks.sh` passed in full in 18.7 minutes (02:10 to 02:28 UTC), its ETL suite at 9,610 checks on this machine.
+  Its runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing.
+  Its smoke job, tests run 3814 (id 50570601111), passed every step from 02:29 to 02:34 UTC, in 5.0 minutes, on its
+  first attempt: its checkout took 54 seconds. #345 merged with a merge commit, `3f66af7d`, at 02:34 UTC. The push
+  that merged it ran the full job, run 3815 (id 50571100510), from 02:35 to 02:50 UTC: every suite and the type
+  check passed, in 15.2 minutes, against run 3813's 15.6. The ETL suite took 7.3 minutes against 7.5, the app smoke
+  11 seconds against 21, the presentation suite 44 against 45, the portal suite 99 against 99, the tenancy suite 33
+  against 37 and the type check 70 against 73; the checkout took 55 seconds against 56. The job ended 14.8 minutes
+  inside its 30-minute limit. The merge commit went to the working branch with the commit after it, under that
+  commit's `checks.sh`.
+- *2026-12-20, #346:* each of two overlapping districts gets its own part of the groundwater line, `1ce7b82d`.
+  `checks.sh` passed in full in 21.4 minutes (02:35 to 02:57 UTC), its ETL suite at 9,615 checks on this machine.
+  Its runner-parity stage found the change reaches the earthquake source and ran it on the runner's terms, which
+  passed in 144 seconds. Its smoke job, tests run 3816 (id 50572998211), passed every step from 02:57 to 03:03 UTC,
+  in 6.2 minutes, on its first attempt: its checkout took 61 seconds. #346 merged with a merge commit, `dbc0fd9d`,
+  at 03:04 UTC. The push that merged it ran the full job, run 3817 (id 50573625032), from 03:04 to 03:19 UTC: every
+  suite and the type check passed, in 15.4 minutes, against run 3815's 15.2. The ETL suite took 7.2 minutes against
+  7.3, the app smoke 16 seconds against 11, the presentation suite 43 against 44, the portal suite 99 against 99,
+  the tenancy suite 33 against 33 and the type check 76 against 70; the checkout took 59 seconds against 55. The
+  job ended 14.6 minutes inside its 30-minute limit. The merge commit went to the working branch with the commit
+  after it, under that commit's `checks.sh`.
+- *2026-12-20, #347:* the Edwards Aquifer Authority's rules are passed over where no Edwards is mapped under the
+  parcel, `805d77cd`. Its first gate, on `04d38916`, stopped in the ETL suite after 9,333 checks: four older checks
+  stand in for the rules lookup with a function of one argument, and the water read had come to pass it two. The
+  read now hands the lookup the stamp as read, one argument, and the commit was made again. `checks.sh` then passed
+  in full in 18.4 minutes (03:15 to 03:33 UTC), its ETL suite at 9,618 checks on this machine. Its runner-parity
+  stage found no builder, builder module, refresh driver or requirements change, and ran nothing. Its smoke job,
+  tests run 3818 (id 50576287405), passed every step from 03:34 to 03:40 UTC, in 6.3 minutes, on its first attempt:
+  its checkout took 65 seconds. #347 merged with a merge commit, `b5e7f757`, at 03:40 UTC. The push that merged it
+  ran the full job, run 3819 (id 50576857696), from 03:41 to 03:56 UTC: every suite and the type check passed, in
+  15.4 minutes, against run 3817's 15.4. The ETL suite took 7.7 minutes against 7.2, the app smoke 4 seconds
+  against 16, the presentation suite 46 against 43, the portal suite 102 against 99, the tenancy suite 37 against
+  33 and the type check 63 against 76; the checkout took 65 seconds against 59. The job ended 14.6 minutes inside
+  its 30-minute limit. The merge commit went to the working branch with the commit after it, under that commit's
+  `checks.sh`.
+- *2026-12-20, #348:* the timeline names the district that would permit a well, and the water-quality clause reads
+  each district of a two-district stamp, `e7a953cd`. `checks.sh` passed in full in 21.1 minutes (03:41 to 04:02
+  UTC), its ETL suite at 9,621 checks on this machine. Its runner-parity stage found the change reaches the
+  earthquake source and ran it on the runner's terms, which passed in 147 seconds. Its smoke job, tests run 3820
+  (id 50578714668), passed every step from 04:03 to 04:08 UTC, in 5.3 minutes, on its first attempt: its checkout
+  took 58 seconds. #348 merged with a merge commit, `a23176ee`, at 04:09 UTC. The push that merged it ran the full
+  job, run 3821 (id 50579234230), from 04:09 to 04:24 UTC: every suite and the type check passed, in 15.3 minutes,
+  against run 3819's 15.4. The ETL suite took 7.4 minutes against 7.7, the app smoke 14 seconds against 4, the
+  presentation suite 44 against 46, the portal suite 101 against 102, the tenancy suite 35 against 37 and the type
+  check 72 against 63; the checkout took 57 seconds against 65. The job ended 14.7 minutes inside its 30-minute
+  limit. The merge commit went to the working branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-20, #349:* a two-district stamp is said as two in the six other places that printed it as one name,
+  `a1cdd69d`. `checks.sh` passed in full in 21.2 minutes (04:09 to 04:30 UTC), its ETL suite at 9,624 checks on
+  this machine. Its runner-parity stage found the change reaches the earthquake source and ran it on the runner's
+  terms, which passed in 147 seconds. Its smoke job, tests run 3822 (id 50581155132), passed every step from 04:31
+  to 04:37 UTC, in 6.1 minutes, on its first attempt: its checkout took 50 seconds. #349 merged with a merge
+  commit, `e252bf41`, at 04:37 UTC. The push that merged it ran the full job, run 3823 (id 50581736434), from 04:38
+  to 04:52 UTC: every suite and the type check passed, in 14.8 minutes, against run 3821's 15.3. The ETL suite took
+  7.2 minutes against 7.4, the app smoke 17 seconds against 14, the presentation suite 43 against 44, the portal
+  suite 97 against 101, the tenancy suite 33 against 35 and the type check 69 against 72; the checkout took 48
+  seconds against 57. The job ended 15.2 minutes inside its 30-minute limit. The merge commit went to the working
+  branch with the commit after it, under that commit's `checks.sh`.
+- *2026-12-20, #350:* the guides and platform docs name Ethan rather than a gendered pronoun, `13a099e8`.
+  `checks.sh` passed in full in 19.1 minutes (04:38 to 04:57 UTC), its ETL suite at 9,625 checks on this machine.
+  Its runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran nothing.
+  Its smoke job, tests run 3824 (id 50583421053), passed every step from 04:58 to 05:03 UTC, in 5.5 minutes, on its
+  first attempt: its checkout took 53 seconds. #350 merged with a merge commit, `1c90f0aa`, at 05:03 UTC. The push
+  that merged it started the full job on main, run 3825 (id 50583949829), which had not ended when this was
+  written: its figures are owed to the next record. The merge commit went to the working branch with the commit
+  after it, under that commit's `checks.sh`.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -6352,7 +6900,7 @@ The round-10 plan (`oilfield-water-next-steps-10`) keeps rounds 5 to 9's approva
   to send, and rebuild before 2027-03-17 (step 86).
 - **Prairielands GCD:** keep the register of 2026-09-22 and write to the District with the other letters (steps 86 and 88).
 - **The remaining permit-register letters:** send them, skipping any district whose register is read from a public source
-  or that has answered. Ethan, or a session he is present in, sends (step 88).
+  or that has answered. Ethan, or a session they are present in, sends (step 88).
 - **The two water drafts (Southeast Texas GCD, North Texas GCD):** send them on the same terms (step 88).
 - **Lost Pines' water levels:** a district store, dated and sourced, with no names (step 88).
 - **Pyright on pull requests into main**, data-only refresh pull requests still skipping (step 87).
@@ -6435,7 +6983,7 @@ now and says so (`read_at`: null). The reader also checks the disposal-well scre
 - *Today's counts:* Wells A 14,287, I 11,331, P 452 and 64 blank (26,134); Surface Intakes A 446 and I 115 (561).
 - *The question:* asks what A, I, P and a blank mean now, and what the old codes meant. It is a Gmail draft to
   PDWS@tceq.texas.gov (`r-538247264614640473`) for Ethan to send; its text and the reasoning are in
-  `records_requests/water/tceq_pws_status_codes_question.txt`. Sent at his word on 2026-11-04, 18:16 UTC (Gmail
+  `records_requests/water/tceq_pws_status_codes_question.txt`. Sent at Ethan's word on 2026-11-04, 18:16 UTC (Gmail
   `1a1a7c6ef0897a3f`), naming the map service in words (step 88, "Sent on 2026-11-04").
 - *Until it is answered:* the stores of 2026-09-18 stand, and `build_pws_sources.py` still refuses unknown codes. The
   rebuild, with the readers' glosses, follows the answer, before 2027-03-17.
@@ -6478,7 +7026,7 @@ production.
 ## Round 10, step 88: letters, replies and Lost Pines (2026-11-04)
 
 **The two water drafts.**
-- *Southeast Texas GCD:* overtaken. Ethan answered the office's question himself on 2026-11-02 (23:20 UTC), and on 11-03
+- *Southeast Texas GCD:* overtaken. Ethan answered the office's question on 2026-11-02 (23:20 UTC), and on 11-03
   it wrote that the three documents of 11-02 "are all of the docs we have related to your request". Nothing is left to
   send.
 - *North Texas GCD:* Ethan sent the details on 11-02. On 11-03 the office asked for them on its own form. The form is
@@ -6538,7 +7086,7 @@ production.
 - *Sending:* nothing is sent. Once Ethan says so, each goes and is logged, and `pia_due.py --log` fills the due dates.
 
 **Sent on 2026-11-04, at Ethan's word.** In the session that afternoon, Ethan wrote "send whatever needs to be sent".
-What went, from his Gmail, by Claude Code:
+What went, from Ethan's Gmail, by Claude Code:
 - *The 36 permit-register letters,* 18:18 to 18:22 UTC. Gmail held no earlier thread with any of the 36, searched by
   each one's address just before sending, and none bounced.
   - Each copy as sent, with its Gmail message id, is in `records_requests/water/sent/2026-11-04/`; the README there has
@@ -6564,7 +7112,7 @@ What went, from his Gmail, by Claude Code:
 - *Not sent:*
   - North Texas GCD's reply of 11-03. It needs the filled form attached, and the Gmail tool takes an attachment only as
     its full contents, about 150,000 characters of encoding that one wrong character would spoil. The draft stays for
-    Ethan, with its note to attach the PDF he has.
+    Ethan, with its note to attach the PDF they have.
   - An older draft of Ethan's to a personal address (2026-10-28) that is not part of this work, left as it was.
   - Kinney County GCD's hand-written request, which round 10 keeps unsent.
   - No deed-records draft was pending. The county clerks' campaign stays in its quoting phase.
@@ -8221,33 +8769,33 @@ line that needs another of the parcel's fields stays silent there, which is not 
 
 ## Still to do
 
-- **Held-data item 4, the next districts**: Duval County, read on 2026-12-14 from the rules as adopted that its site
-  posts since the looks of that day (its office's reply of 2026-11-10 to the letter of 2026-10-31 had not mentioned
-  them); Permian Basin UWCD, Gateway, Texana, Victoria County,
-  Northern Trinity, Guadalupe County, San Patricio County, Refugio, Kenedy County, Prairielands and Garza County, read
-  on 2026-11-13, and Hemphill County, Medina County, Wes-Tex, Sterling County, Clear Fork, Plateau, Coke County,
-  Middle Trinity, Real-Edwards, Red River, Corpus Christi ASRCD, Calhoun County, Menard County, Hickory UWCD No. 1,
-  Mesquite, Presidio County, Southern Trinity, Saratoga, Uvalde County, Clearwater, Kinney County, Barton
-  Springs/Edwards Aquifer, Headwaters, Hudspeth County, Central Texas, Cow Creek, Hill Country, Blanco-Pedernales,
-  Trinity Glen Rose, Southwestern Travis County and Comal Trinity, read on 2026-11-14 (below); then, by wellbores and
-  disposal wells, Brush Country, whose site refused the rules crawler (HTTP 406) on 2026-09-17, Plum Creek CD, whose
-  rules are not held, Lone Star, whose site gave an empty reply on 2026-11-14 and whose rules are not held, Red Sands,
-  whose site showed a suspended-website page on 2026-11-14 and whose rules are not held as text, Kimble County, whose
-  site's robots.txt answered HTTP 403 on 2026-11-15, so that its rules after its board's hearing of 2026-11-30 on its
-  water export fee rule must come another way, Bandera County River Authority and
-  Groundwater District, whose site refused the crawler (HTTP 403) on 2026-09-22 and whose rules are not held, and Hays
-  Trinity, whose entry was read from its drought management page and whose rules are not held. Every other district
-  with an entry has been read. The 32 frac-water letters and Duval's were reworded on 2026-10-30 to ask only for the
-  records that govern a frac-supply well. The oil set (eight districts and Duval) was sent on 2026-10-31 at Ethan's
-  instruction, and the other 24 that evening at his word; all the replies are due 2026-11-17 (`oil_set_reply_log.csv`,
+- **Held-data item 4, the next districts**: Duval County, read on 2026-12-14 from the rules as adopted that its
+  site posts since the looks of that day (its office's reply of 2026-11-10 to the letter of 2026-10-31 had not
+  mentioned them); Permian Basin UWCD, Gateway, Texana, Victoria County, Northern Trinity, Guadalupe County, San
+  Patricio County, Refugio, Kenedy County, Prairielands and Garza County, read on 2026-11-13, and Hemphill County,
+  Medina County, Wes-Tex, Sterling County, Clear Fork, Plateau, Coke County, Middle Trinity, Real-Edwards, Red
+  River, Corpus Christi ASRCD, Calhoun County, Menard County, Hickory UWCD No. 1, Mesquite, Presidio County,
+  Southern Trinity, Saratoga, Uvalde County, Clearwater, Kinney County, Barton Springs/Edwards Aquifer, Headwaters,
+  Hudspeth County, Central Texas, Cow Creek, Hill Country, Blanco-Pedernales, Trinity Glen Rose, Southwestern
+  Travis County and Comal Trinity, read on 2026-11-14 (below); then, by wellbores and disposal wells, Brush
+  Country, whose site refused the rules crawler (HTTP 406) on 2026-09-17, Plum Creek CD, whose rules are not held,
+  Lone Star, whose site gave an empty reply on 2026-11-14 and whose rules are not held, Red Sands, whose site
+  showed a suspended-website page on 2026-11-14 and whose rules are not held as text, Kimble County, whose site's
+  robots.txt answered HTTP 403 on 2026-11-15, so that its rules after its board's hearing of 2026-11-30 on its
+  water export fee rule must come another way, Bandera County River Authority and Groundwater District, whose site
+  refused the crawler (HTTP 403) on 2026-09-22 and whose rules are not held, and Hays Trinity, whose entry was read
+  from its drought management page and whose rules are not held. Every other district with an entry has been read.
+  The 32 frac-water letters and Duval's were reworded on 2026-10-30 to ask only for the records that govern a
+  frac-supply well. The oil set (eight districts and Duval) was sent on 2026-10-31 at Ethan's instruction, and the
+  other 24 that evening at Ethan's word; all the replies are due 2026-11-17 (`oil_set_reply_log.csv`,
   `frac24_reply_log.csv`).
 - **New sources** (`oilfield-water-new-sources.md`): RRC's other bulk files through its GoAnywhere public links,
-  which answered the cloud session on 2026-11-08 — the Full Wellbore file (the protection depth per API number, §9),
-  the Drilling Permit Master (permits and spud dates, §7), the W-10 and G-10 well tests (step 27's test-day water) and
-  the Oil/ICE violations were read that day (above); TCEQ's land-application permits once its SB 1145
-  rules take effect. FracFocus is built (below); its next download is
-  Ethan's, in a browser on his own computer, monthly (round 3, step 28). RRC's bulk files are pulled by Claude Code on
-  Ethan's computer (round 3, step 27), not on a VM: this work uses no Google Cloud (round 3, below).
+  which answered the cloud session on 2026-11-08 — the Full Wellbore file (the protection depth per API number,
+  §9), the Drilling Permit Master (permits and spud dates, §7), the W-10 and G-10 well tests (step 27's test-day
+  water) and the Oil/ICE violations were read that day (above); TCEQ's land-application permits once its SB 1145
+  rules take effect. FracFocus is built (below); its next download is Ethan's, in a browser on their own computer,
+  monthly (round 3, step 28). RRC's bulk files are pulled by Claude Code on Ethan's computer (round 3, step 27),
+  not on a VM: this work uses no Google Cloud (round 3, below).
 - **Round 5 (above):** the refresh workflow is on `main`, and the ETL suite no longer pins the stores it rewrites (step
   41). Its refresh pull requests wait on a repository setting only Ethan can turn on (issue #5). Once it is on, each job
   is dispatched once and its minutes recorded; until then, step 41's by-hand dates stand. RRC's inactive-well list goes
@@ -8419,6 +8967,8 @@ line that needs another of the parcel's fields stays silent there, which is not 
   at any volume. The water read holds a need to volumes and is told no use. It says the requirement where a need
   passes the 4,000 acre-feet a year of the same rule, and not below. When the read is given what a target is for,
   say it at any volume.
+  The read is given the target's use, and says the rule to a data center at any volume since 2026-12-19 ("A rule
+  that reaches a data center at any volume", at the end of this file).
 - **A figure set by well depth (from 2026-12-15):** the water read says Evergreen UWCD's figures by depth and
   cannot apply them: the record does not say how deep a well on a tract would be screened. It names the Gulf Coast
   and the Yegua-Jackson where the record maps them. The Cook Mountain and the rule's other minor aquifers are not
@@ -8447,25 +8997,39 @@ line that needs another of the parcel's fields stays silent there, which is not 
   production per contiguous controlled acre (None)". The memos there are dated artifacts that no builder owns, and
   are not made again here: whether to make that one again is Ethan's to say.
 - **The sweep, for what is not yet swept (from 2026-12-15):** the readiness engine, the land score, the
-  verification letters and the memos as rendered are swept in the suite by `platform/qa/engine_sweep.py`, for
-  lines that print a missing value, a placeholder, a value printed raw or a nought that says nothing, and for the
-  line linter's patterns (the sections from "No line of the readiness engine prints a missing value" to "A number
-  said as it is", "The verification letters say what the record holds", "The memo's own sentences say what the
-  record holds" and "The memos' heads say what the record holds"). The oilfield lens's rows have the linter
-  itself, and a scratch sweep of 300 points on this machine's stores, 6,278 sentences, found no missing value. The
-  memos' html beyond their heads, the portal's other renderers, the project and county memos, the exports and the
-  video's narration builder are not swept. A scan of the source lists 13 f-string fields that still print a nought
-  where a value is missing, looked at on 2026-12-16 and left: the aerial photograph's alternate text (3), four
-  lines of the lot score, two ranked lists of a search's results, a table of the video's deliverables (2), and two
-  counts that may be nought. The offers' lines say "task(s)" and "round(s)", which a check of the suite pins. The
-  narration builder says "1 water wells on record" of a count of one, and its pattern for the cap sentence reads a
-  whole number of acre-feet, so a tract whose volume is under one acre-foot gets no narrated line of the cap
+  verification letters and the memos as rendered are swept in the suite by `platform/qa/engine_sweep.py`, for lines
+  that print a missing value, a placeholder, a value printed raw or a nought that says nothing, and for the line
+  linter's patterns (the sections from "No line of the readiness engine prints a missing value" to "A number said
+  as it is", "The verification letters say what the record holds", "The memo's own sentences say what the record
+  holds" and "The memos' heads say what the record holds"). The oilfield lens's rows have the linter itself, and a
+  scratch sweep of 300 points on this machine's stores, 6,278 sentences, found no missing value. The memos' html
+  beyond their heads, the portal's other renderers, the project and county memos, the exports and the video's
+  narration builder are not swept. A scan of the source lists 13 f-string fields that still print a nought where a
+  value is missing, looked at on 2026-12-16 and left: the aerial photograph's alternate text (3), four lines of the
+  lot score, two ranked lists of a search's results, a table of the video's deliverables (2), and two counts that
+  may be nought. The offers' lines say "task(s)" and "round(s)", which a check of the suite pins. The narration
+  builder says "1 water wells on record" of a count of one, and its pattern for the cap sentence reads a whole
+  number of acre-feet, so a tract whose volume is under one acre-foot gets no narrated line of the cap
   (`platform/video/ctx/build_narration.py`). Two more things are not mended. The engines print a nought they are
   given for a quantity that cannot be nought, other than a voltage: an elevation model at 0 m, a well field of
-  median depth 0 ft. And how many real records hold a count of one, the placeholder for a voltage, or a tract
-  under an acre in a district with a cap, was not measured, since the county rolls are not on this machine. One is
-  known to hold a count of one: a Comal County memo of 2026-09-23 kept under `platform/docs/meeting/fallback/`
-  says "1 supply wells".
+  median depth 0 ft. And how many real records hold a count of one, the placeholder for a voltage, or a tract under
+  an acre in a district with a cap, was not measured, since the county rolls are not on this machine. One is known
+  to hold a count of one: a Comal County memo of 2026-09-23 kept under `platform/docs/meeting/fallback/` says "1
+  supply wells". The narration builder's two were mended on 2026-12-19 ("The narration builder says one well and
+  one acre-foot, and a volume under one", at the end of this file). Its wells line, which stopped the build where
+  the drillers' reports give no depth or depth to water, and its market line, which said a census tract's median as
+  the county's and a coded one as dollars, were mended the same day ("The film's market line and the presentation's
+  market card say whose median it is"). So were its house-price line, which named neither whose index it read nor
+  which years, and its internet line, which would have said a provider in the tract's own census block as 0.0 miles
+  away ("The house-price index says whose it is and which years, and fiber at nought"); its plan line, which said
+  the 2022 plan's figures as the State Water Plan's and left out the 2027 cycle's ("The film names each water plan,
+  and the readiness text says a target as it states it"); and its net line, which gave a short tract's outline
+  acreage after another figure without saying whose it is ("The film says whose acreage the net line's second
+  figure is"). Its hazards line, its checklist, rules-count and value lines, its water-level trend line and its cap
+  line's zones were mended the same night (the sections from "The film and the card say whose risk rating it is,
+  and the tornadoes' own years" to "The film says a figure set by management zone as the page says it"), and so was
+  the water desk's closed head of a trend whose wells disagree ("The water desk's closed head says where the wells
+  disagree"). Its other lines are not swept.
 - **A district's answer and the research plan (from 2026-12-16). For Ethan:** once a written volume is verified,
   the district's or the water utility's, the research plan marks every question of both their kinds verified, the
   district inquiry's and the will-serve request's, as "district confirmed on the record" (`merge` in
@@ -8512,18 +9076,22 @@ line that needs another of the parcel's fields stays silent there, which is not 
   parcel. Nothing is drafted: a letter to an office is Ethan's to ask for, under
   `records_requests/deeds/EMAIL_RULES.md`.
 - **Topics the districts table still shows open (from 2026-12-15):** the table names each read district's open
-  topics (the five sections of 2026-12-15 from "The districts table: a topic read and absent" on). Of the 84
-  districts whose rules are read, 62 have management zones still to read, 37 curtailment or a moratorium, 30
-  spacing, 5 a permit threshold and 3 export. None of those rulebooks is on this machine: every rulebook held here
-  is read for all seven topics, but Calhoun County GCD's, which later rules posted as a scan supersede and which
-  needs OCR or a text copy from the District. Refugio GCD's rules page is to be looked at again by January 31,
-  2027. Clearwater UWCD's spacing, tract size and column pipe figures for a permitted well are in three images of
-  its rules, by management zone: read them from the District's page or ask the District. The table counts a
-  curtailment field as held even where it says the rules set no stage, since each says how a cut comes: a column
-  for curtailment read and absent would need the entries to say so in one form of words. Red River GCD's
+  topics (the five sections of 2026-12-15 from "The districts table: a topic read and absent" on). Since the
+  readings of 2026-12-18 and 12-19, 25 of the 96 authorities whose entries count as rules held leave a topic open
+  (counted 2026-12-19): 25 management zones, 17 curtailment or a moratorium, 9 spacing, 4 a permit threshold, 4
+  export and 2 a production limit. One of their rulebooks is held as text: Calhoun County GCD's, which later rules
+  posted as a scan supersede and which needs OCR or a text copy from the District. Llano Estacado UWCD's text
+  carries no date anywhere (the entry's `undated`): the table counts its date read and absent since 2026-12-19, and
+  its next step asks the District for it. Six are scans held without a text: Garza County UWCD's, Lone Wolf GCD's,
+  Plateau UWC and Supply District's, Coke County UWCD's, Southern Trinity GCD's and Clear Fork GCD's. The other
+  eighteen are not on this machine. Refugio GCD's rules page is to be looked at again by January 31, 2027.
+  Clearwater UWCD's spacing, tract size and column pipe figures for a permitted well are in three images of its
+  rules, by management zone: read them from the District's page or ask the District. The table counts a curtailment
+  field as held even where it says the rules set no stage, since each says how a cut comes: a column for
+  curtailment read and absent would need the entries to say so in one form of words. Red River GCD's
   management-zones field states a power of the Board to create zones and records none as created, and the table
-  counts it as held, where 13 entries say in the table's words that none is drawn. Its rules are a scan that is
-  not on this machine: say it in the table's words when they are read again.
+  counts it as held, where 13 entries say in the table's words that none is drawn. Its rules are a scan that is not
+  on this machine: say it in the table's words when they are read again.
 - **What the water read's export line leaves out (from 2026-12-15):** the line is one statement from the oilfield
   block and its rule (the section "The water read's export line, built from the oilfield block"). The terms are
   not in it: an export fee, the cases a conditional rule excepts, how long a permit runs. They stay in the entry's
@@ -8535,10 +9103,13 @@ line that needs another of the parcel's fields stays silent there, which is not 
   case and multiplies out only the total for a tract.
 - **A figure by aquifer for a Lampasas County tract (from 2026-12-14):** Saratoga UWCD's limits are 0.5 acre-foot
   an acre over the Trinity, Marble Falls or Ellenburger-San Saba subdivision and 0.1 over the Hickory. The water
-  read states both and multiplies out the larger. TWDB's aquifer layers could choose the figure for a parcel.
+  read states both and multiplies out the larger. TWDB's aquifer layers could choose the figure for a parcel. Since
+  2026-12-19 the read says which of the aquifers listed the layers place under the parcel ("The aquifers a
+  district's rules list, and those TWDB's maps place under the parcel", at the end of this file); it does not
+  choose the figure by them.
 - **For Ethan from the readings of 2026-12-14:** the test job's limit of 30 minutes had 8.1 minutes to spare on
   run 3648, on a slow runner, and a checkout like the one #260's smoke job met would have used them. Raising
-  `timeout-minutes` in `.github/workflows/tests.yml` is his to make.
+  `timeout-minutes` in `.github/workflows/tests.yml` is Ethan's to make.
 - **A figure by county (from 2026-12-14):** an entry may give `production_limit_by_county_afy_per_acre`, and
   `readiness.py` then multiplies out the figure of the parcel's county. Middle Trinity GCD's is the only one. When
   a district's rules next set a figure by management zone, use it only where each zone is a whole county: the
@@ -8554,7 +9125,7 @@ line that needs another of the parcel's fields stays silent there, which is not 
   a rulemaking commenter's initial and surname in two links from 2026-09-16 to 2026-12-13, and the fee
   classification named one of the two as a source. The stores are clean and the crawlers no longer keep such a
   link, but every commit between those days still holds the earlier files. Taking them out means rewriting the
-  repository's history, which is his to decide ("A commenter's name in the rules stores since September", below).
+  repository's history, which is Ethan's to decide ("A commenter's name in the rules stores since September", below).
 - **Well-log addresses in TWDB's BRACS store (from 2026-12-13):** an address is kept only where its file's name is
   numbers and codes for the kind of log, and is counted on its well otherwise: 4,541 of the October release's
   66,473. The codes are that release's. A quarterly refresh that counts many more means TWDB files logs under a
@@ -8566,85 +9137,120 @@ line that needs another of the parcel's fields stays silent there, which is not 
   read through `platform/qa/masked.py` before its store lands, as the fee reader's passages are: that reading
   caught a first name and surname at Refugio GCD's page on 2026-12-13, which the test now sees ("The crawlers'
   name test sees a first name and a surname" and "A masker in the repository", below).
-- **For Ethan from the check-in of 2026-11-04:** Jeff Davis County UWCD's invoice, $36.00 by check (step 55, above).
-  The check-in's two reply drafts (Irion County WCD, Neches and Trinity Valleys GCD) went at his word the same day.
+- **For Ethan from the check-in of 2026-11-04:** Jeff Davis County UWCD's invoice, $36.00 by check (step 55,
+  above). The check-in's two reply drafts (Irion County WCD, Neches and Trinity Valleys GCD) went at Ethan's word
+  the same day.
 - **For Ethan from the check-in of 2026-11-05:** Culberson County GCD's question, whether the request is from a person
   and which organization Ethan is with: a reply is drafted in its thread, and the organization is Ethan's to add. Red
   River GCD's open records form, to fill in and return (saved in `replies/registers_66/`). Upper Trinity GCD asks for
   a phone call. (Step 55, above.)
-- **For Ethan from the check-in of 2026-11-06:** Colorado County GCD's question, the last five years or only the years
-  it has sheets for, which it wanted answered before noon Central on 11-06: a reply is drafted in its thread (five
-  years, any charge under its schedule accepted). Mesquite GCD's voluntary question on what the records are for: a
-  reply is drafted. Hudspeth County UWCD No. 1's delivery is delayed, and the District's second address waits for his
-  word. Real-Edwards C&RD's thread holds a message the tools cannot read, perhaps in Spam. (Step 55, above.)
+- **For Ethan from the check-in of 2026-11-06:** Colorado County GCD's question, the last five years or only the
+  years it has sheets for, which it wanted answered before noon Central on 11-06: a reply is drafted in its thread
+  (five years, any charge under its schedule accepted). Mesquite GCD's voluntary question on what the records are
+  for: a reply is drafted. Hudspeth County UWCD No. 1's delivery is delayed, and the District's second address
+  waits for Ethan's word. Real-Edwards C&RD's thread holds a message the tools cannot read, perhaps in Spam. (Step
+  55, above.)
 - **For Ethan from the check-in of 2026-11-07:** Colorado County GCD's invoice, $50.00 by check payable to the
   District, for two hours of document retrieval: an acceptance is drafted in its thread, due by 2026-11-23, and the
-  answer to its question of 11-06 is still a draft in the first thread. Hudspeth County UWCD No. 1's delivery failed
-  for good on 11-07; the District's second address, from its own contact page, waits for his word. (Step 55, above.)
+  answer to its question of 11-06 is still a draft in the first thread. Hudspeth County UWCD No. 1's delivery
+  failed for good on 11-07; the District's second address, from its own contact page, waits for Ethan's word. (Step
+  55, above.)
 - **For Ethan from the check-in of 2026-11-09:** Upper Trinity GCD's question, the annual reports' summary or the raw
   data: an answer is drafted in its thread (the summary for production; the permit list itself for the register).
   Colorado County GCD's $50.00 acceptance and the answer to its question of 11-06 are still drafts; the acceptance is
   due by 2026-11-23. (Step 55, above.)
-- **For Ethan from the check-in of 2026-11-11:** Duval County GCD asks who he is and whom he represents: a reply is
-  drafted in its thread with the organization he gave North Texas GCD, his to confirm. Comal Trinity GCD wants its own
-  request form: the completed form was sent to him in the session, to attach to the draft in its thread, with the
-  form's two redaction answers his to settle. Menard County UWD sent its well list and nothing on reported production:
-  a two-line question is drafted. Central Texas GCD's nine files and Plum Creek's three were saved from Gmail on 11-13
-  with the attachment tool, so they are no longer his to save. The drafts to Culberson County, Colorado County (two,
-  the $50.00 acceptance due by 2026-11-23), Mesquite, Upper Trinity and North Texas GCD still wait. (Step 55, above.)
-- **For Ethan, 2026-11-12: the full test job's 30-minute limit.** The tests workflow's full job (`suites`) reached its
-  limit on #132's merge (run 3408, 19:49 to 20:20 UTC): every suite passed, and the type check, its last step, was
-  cancelled. Its runs earlier that day took 27.6 to 28.4 minutes. Raising its `timeout-minutes` from 30 to 45, one line
-  of `.github/workflows/tests.yml`, is his to make; until then a full run that runs long loses its type check, which
-  the smoke job and `platform/checks.sh` still run on every pull request's head. It was reached again on #134's merge
-  (run 3412). Since #135 (2026-11-13) the job runs in about 21 minutes (run 3414), its ETL suite in 10 in place of 17
-  ("The ETL suite in less time", below), so the change is no longer pressing; it would still leave room for a slow
-  checkout.
+- **For Ethan from the check-in of 2026-11-11:** Duval County GCD asks who Ethan is and whom they represent: a
+  reply is drafted in its thread with the organization they gave North Texas GCD, Ethan's to confirm. Comal Trinity
+  GCD wants its own request form: the completed form was sent to Ethan in the session, to attach to the draft in
+  its thread, with the form's two redaction answers Ethan's to settle. Menard County UWD sent its well list and
+  nothing on reported production: a two-line question is drafted. Central Texas GCD's nine files and Plum Creek's
+  three were saved from Gmail on 11-13 with the attachment tool, so they are no longer Ethan's to save. The drafts
+  to Culberson County, Colorado County (two, the $50.00 acceptance due by 2026-11-23), Mesquite, Upper Trinity and
+  North Texas GCD still wait. (Step 55, above.)
+- **For Ethan, 2026-11-12: the full test job's 30-minute limit.** The tests workflow's full job (`suites`) reached
+  its limit on #132's merge (run 3408, 19:49 to 20:20 UTC): every suite passed, and the type check, its last step,
+  was cancelled. Its runs earlier that day took 27.6 to 28.4 minutes. Raising its `timeout-minutes` from 30 to 45,
+  one line of `.github/workflows/tests.yml`, is Ethan's to make; until then a full run that runs long loses its
+  type check, which the smoke job and `platform/checks.sh` still run on every pull request's head. It was reached
+  again on #134's merge (run 3412). Since #135 (2026-11-13) the job runs in about 21 minutes (run 3414), its ETL
+  suite in 10 in place of 17 ("The ETL suite in less time", below), so the change is no longer pressing; it would
+  still leave room for a slow checkout.
 - **For Ethan from the check-in of 2026-11-13:** TCEQ's estimate for the reclaimed-water request, $72.00 ($86.40 at
   most as invoiced), no deposit: an acceptance is drafted in its thread, due by 2026-12-01 (11-27 if Thanksgiving and
   the day after were counted), best sent by 11-25. Hemphill County UWCD's charge for its records, $15.00, which its
   statement gives no way to pay: a question is drafted in its thread. The drafts to Culberson County, Colorado County
   (two, the $50.00 acceptance due by 2026-11-23), Mesquite, Upper Trinity, North Texas GCD, Duval County, Comal Trinity
-  and Menard County still wait, and Jeff Davis County UWCD's $36.00 is his to pay by check. (Step 55, above.)
+  and Menard County still wait, and Jeff Davis County UWCD's $36.00 is Ethan's to pay by check. (Step 55, above.)
 - **For Ethan from the check-in of 2026-12-14:** issue #221, the tceq refresh failing, can be closed, since run
   126 passed: the session's permission check did not let the check-in close it. Issue #258, plan-reviews, stays
   open until that refresh passes. Duval County GCD's site now posts its rules as adopted, the third item of the
   letter of 2026-10-31, so the reply drafted to the office's question of 2026-11-10 need not ask for them again.
 - **For Ethan from the mail check of 2026-12-12:** Presidio County UWCD's $40.00, by check payable to the District,
-  with its records on a Google Drive link for him to download. Jeff Davis County UWCD's $36.00, by check, which the
-  District asked for again on 11-17. The 32 follow-up drafts to the offices past due, for him to send or to say so.
+  with its records on a Google Drive link for Ethan to download. Jeff Davis County UWCD's $36.00, by check, which the
+  District asked for again on 11-17. The 32 follow-up drafts to the offices past due, for Ethan to send or to say so.
   The acceptances of Colorado County GCD's $50.00, TCEQ's $72.00 and Irion County WCD's $45.00 were not sent by
   their dates, so each request may have to be made again. Hemphill County UWCD's $15.00 and November's other
   drafts still wait, as does Hudspeth County UWCD No. 1's second address. (Step 55, above.)
 - **For Ethan from the catch-up merge of 2026-12-12:** #214 epa and #216 tceq-quality stay open on a question that
-  is his. #209 tceq merged at Tuesday's merge of 2026-12-15, TCEQ's site being back. The other two are read by the
-  same water-quality rows, whose reader re-reads them at TCEQ's map host, and that host is among the agencies'
-  data hosts his question of 2026-11-12 covers. Until he answers, the two wait and their stores age: the EPA
-  industry codes are due, and stale from 2027-01-01. RRC's UIC table now gives 78 wells it typed as brine mining
-  as type 4, miscellaneous, 4 of them active with no plugging date: the storage line reads types 5 to 8 and no
-  longer counts them, and whether it should read type 4, and in what words, is his to say. TWDB's WellReports map
-  service reset this session's connections on 12-12, so the demand rows' count of rig and fracking supply reports
-  was not re-read. (Weekly refresh merges, below.) Northern Trinity GCD's rulebook address, 404 on 11-18, was read
-  the same day: the rules as amended 10-27 sit under a new name (its section at the end of this file).
-- **For Ethan, 2026-12-12: the 30-minute limit again.** The full job on #228's merge (run 3588) took 11.7 minutes to
-  check the repository out, where it takes about one, and ended 23 seconds inside its limit: every suite and the type
-  check passed. Half a minute more and its last step, the type check, would have been cancelled, as on 2026-11-12.
-  The one-line change named then, `timeout-minutes` from 30 to 45 in `.github/workflows/tests.yml`, is still his to
-  make. Since 2026-12-13 the ETL suite takes about a third less time ("The ETL suite's store release", at the end of
-  this file), which leaves a slow checkout some four minutes more; it does not cover one of 11.7 minutes.
+  is Ethan's. #209 tceq merged at Tuesday's merge of 2026-12-15, TCEQ's site being back. The other two are read by
+  the same water-quality rows, whose reader re-reads them at TCEQ's map host, and that host is among the agencies'
+  data hosts the question to Ethan of 2026-11-12 covers. Until Ethan answers, the two wait and their stores age:
+  the EPA industry codes are due, and stale from 2027-01-01. RRC's UIC table now gives 78 wells it typed as brine
+  mining as type 4, miscellaneous, 4 of them active with no plugging date: the storage line reads types 5 to 8 and
+  no longer counts them, and whether it should read type 4, and in what words, is Ethan's to say. TWDB's
+  WellReports map service reset this session's connections on 12-12, so the demand rows' count of rig and fracking
+  supply reports was not re-read. (Weekly refresh merges, below.) Northern Trinity GCD's rulebook address, 404 on
+  11-18, was read the same day: the rules as amended 10-27 sit under a new name (its section at the end of this
+  file).
+- **For Ethan, 2026-12-12: the 30-minute limit again.** The full job on #228's merge (run 3588) took 11.7 minutes
+  to check the repository out, where it takes about one, and ended 23 seconds inside its limit: every suite and the
+  type check passed. Half a minute more and its last step, the type check, would have been cancelled, as on
+  2026-11-12. The one-line change named then, `timeout-minutes` from 30 to 45 in `.github/workflows/tests.yml`, is
+  still Ethan's to make. Since 2026-12-13 the ETL suite takes about a third less time ("The ETL suite's store
+  release", at the end of this file), which leaves a slow checkout some four minutes more; it does not cover one of
+  11.7 minutes.
 - **For Ethan, 2026-12-13: the names in the pumpage-by-entity store.** `entity_pumpage.json` (built 2026-09-16) names
   the 6,292 entities of TWDB's water use survey as TWDB's public report gives them, and the pumpage line names each
   county's largest reporter. Most are cities, districts and companies. 252 names carry no word that marks an
   organization, and 154 of those are two or three plain words, so some may be a person's. Whether a rebuild keeps
-  every name, keeps a name only where it reads as an organization's, or keeps none, is his to say. Until then the
+  every name, keeps a name only where it reads as an organization's, or keeps none, is Ethan's to say. Until then the
   store is not rebuilt: it falls due on 2026-12-15 and is not stale before 2027-03-15. Its builder is under the
   network rule ("The pumpage-by-entity builder asks no refusal again", at the end of this file).
-- **For Ethan, 2026-12-13: FracFocus's monthly download is due.** The store was built from his download of 2026-10-29,
-  passed its 30-day recheck on 11-28 and is stale from 2026-12-28. The download is his to make in a browser, the
-  click accepting FracFocus's terms; the file host refuses this environment (round 3, step 28). With a new
-  `FracFocusCSV.zip` under `data/water/raw/fracfocus/` the store is built and its rows re-read. The wells store's
-  builder reads the same download and refuses to build without it, and the protection depths wait for the wells
-  store (next), so this one download now holds back three refreshes.
+- **For Ethan, 2026-12-13: FracFocus's monthly download is due.** The store was built from Ethan's download of
+  2026-10-29, passed its 30-day recheck on 11-28 and is stale from 2026-12-28. The download is Ethan's to make in a
+  browser, the click accepting FracFocus's terms; the file host refuses this environment (round 3, step 28). With a
+  new `FracFocusCSV.zip` under `data/water/raw/fracfocus/` the store is built and its rows re-read. The wells
+  store's builder reads the same download and refuses to build without it, and the protection depths wait for the
+  wells store (next), so this one download now holds back three refreshes.
+- **For Ethan, 2026-12-19: the film's three market lines.** The Central Texas film recorded on 18 October 2026 says
+  three census tracts' medians as their counties': "the Census puts Lampasas County's median home value at $335,800
+  and median rent at $1,250 a month", where the county's are $250,400 and $1,059, and the same of Bell County and
+  Gillespie County. `narration.json` keeps the script as recorded. The builder and the presentation's card now say
+  whose median it is; the film says it right only once it is built and recorded again, from a running portal with
+  the county rolls, which is Ethan's to decide ("The film's market line and the presentation's market card say whose
+  median it is", at the end of this file).
+- **For Ethan, 2026-12-19: the film's three hazards lines.** The same film says two census tracts' FEMA ratings as
+  their counties': "FEMA's National Risk Index rates the county relatively low" of Lampasas County, whose own rating
+  is very low, and "relatively moderate" of Gillespie County, whose own is relatively low. Each rating said is the
+  census tract's in the store held here. All three lines say the whole tornado record, from 1950, as "since 1996":
+  4 tornadoes at Lampasas, 3 of them since 1996; 18 at Bell, 9 since 1996; and 6 at Gillespie, 1 since 1996, as the
+  memos delivered with the film give them. The builder and the presentation's card now say each as the store holds
+  it; the film says it right only once it is built and recorded again, which is Ethan's to decide ("The film and the
+  card say whose risk rating it is, and the tornadoes' own years", at the end of this file).
+- **For Ethan, 2026-12-19: the film's three water-level trend lines.** The same film says each deep tract's
+  water-level trend "across the county", where the figures are those of the aquifer mapped under the tract: at
+  Lampasas, the Trinity's 4 wells, 2 falling and 2 rising, which the page calls a disagreement rather than a trend,
+  while the county's 7 wells in every aquifer together are rising; at Bell, the Trinity's 48 wells, falling 4.42 feet
+  a year, against the county's 73 at 2.63; and at Gillespie, the Hickory's 20 wells, 12 falling and 8 rising, a
+  disagreement on the page, against the county's 138 at 0.23 feet a year, falling. The builder now says each as the
+  page holds it; the film says it right only once it is built and recorded again, which is Ethan's to decide ("The
+  film says the water-level trend as the aquifer's under the land", at the end of this file).
+- **For Ethan, 2026-12-20: the film's Bell County water line.** The same film says of the Bell County tract "It
+  sits over the Edwards / Trinity aquifer, in the Clearwater UWCD.", and the voice reads it "the Edwards or Trinity
+  aquifer". TWDB's major-aquifer map places both under the tract, one above the other, and the caption reads as one
+  aquifer by a name close to the Edwards-Trinity's, which the film says of the Gillespie County tract. The builder
+  now says "the Edwards and Trinity aquifers"; the film says it right only once it is built and recorded again,
+  which is Ethan's to decide ("The film says two aquifers under a tract as two", at the end of this file).
 - **The protection depths wait for the wells store (2026-12-13).** A rebuild of `protection_depths.json.gz` on the
   Full Wellbore file of 12-12 agrees with its three readers and is not landed. It keeps 906 plugged bores that the
   wells store, built on the file of 11-07, does not mark plugged, 32 of them in Martin County, and the ETL suite
@@ -8793,7 +9399,7 @@ Run early in a month, as the schedule has it (the 3rd), that window ends on the 
 golden parcels has reported yet. So each row now counts 334 days, to 2026-09-30, and the window's statewide total reads
 about a twelfth short: 1,639 million bbl, against 1,772 million for October 2025 to September 2026. The rows say so
 ("reported 334 days to 2026-09-30"). It could close two ways: end the window at the last month TexNet holds, or move
-the monthly run to the 20th. Neither is done without his word, since it changes what the row measures.
+the monthly run to the 20th. Neither is done without Ethan's word, since it changes what the row measures.
 *Decided in round 8: both, with the window's rule measured (step 72, above).*
 
 **Pushed once,** after `checks.sh` passed: the merges, the fixes above and the check-in's records.
@@ -9158,7 +9764,7 @@ nothing.
 **Held back (2), on a question that is Ethan's:** #214 epa and #216 tceq-quality. The same water-quality rows
 read both stores, and their reader, `water_quality_check.py`, re-reads them at TCEQ's contamination and outfalls
 map layers, live. That map host is among the agencies' data hosts the question put to Ethan covers (2026-11-12).
-TCEQ's site is back, so the site is no longer the reason. The two stay open until he answers.
+TCEQ's site is back, so the site is no longer the reason. The two stay open until Ethan answers.
 
 **Golden rows:** 38 stale after the merges, all re-read at source, none different: the 8 seismicity and 6
 SWD-screen rows (above), the 8 seismic-response-area rows, the 8 produced-water-permit rows and the 8 salinity
@@ -12560,8 +13166,9 @@ whose passage carries both kinds of words, is the suite's example of a cap in it
 
 ## Martin County's work resumed: the guides and this page say so (2026-11-14)
 
-Ethan unpaused Martin County for the proof of concept once the statewide layers he set as the bar were on `main` (#112,
-2026-11-11), and Permian Basin UWCD's rules were read on 2026-11-13. Several places still said the work was paused.
+Ethan unpaused Martin County for the proof of concept once the statewide layers they set as the bar were on `main`
+(#112, 2026-11-11), and Permian Basin UWCD's rules were read on 2026-11-13. Several places still said the work was
+paused.
 
 - **The knowledge pack's guides.** `01-start-here.md` said "Martin County work is paused", and the guardrails guide
   "Martin County is paused: no further Martin processing until Ethan says otherwise". Both now say the work resumed for
@@ -15567,7 +16174,7 @@ Calhoun County GCD's line was printed and searched: neither the address nor the 
 **What is not done.**
 - *The repository's history.* The stores' earlier versions, with the two links, are in every commit from
   2026-09-17 to this one. Taking them out means rewriting the history of the repository. That is for Ethan to
-  decide, and is put to him.
+  decide, and is put to them.
 - *The same word elsewhere.* The search of 16,324 tracked files for the surname as a word finds it in no water
   store but one: a well log's file name in TWDB's BRACS store, a lease's name and not the commenter. It is also in
   25 pages of Martin County's deed index, other people's deeds, which are not touched. The log's name raises its
@@ -16053,7 +16660,7 @@ the text files under `data/water/`. It counts 198 pairs:
 | What the pair is | Pairs |
 |---|---:|
 | the requester's own name, on the letters as sent and their packets | 152 |
-| his first name before another word, in a note addressed to him | 9 |
+| the requester's first name before another word, in a note addressed to the requester | 9 |
 | a place the test knows by both words | 9 |
 | a made-up name in the crawler's own comment | 1 |
 | other | 27 |
@@ -20060,3 +20667,1531 @@ are counted as read with none and Culberson County as holding the topic, with no
 sixteen rows; in every held rulebook each quote is the text's own, and the words a field says are absent are
 absent; and the page counts them. The ETL suite passed in full on this machine: 9,502 checks, where it had
 9,498, four more.
+
+## The management zones of twenty-two more districts, read from their rulebooks (2026-12-18)
+
+**Why.** The first reading of management zones took the sixteen districts whose rulebooks, held on this machine,
+left no other topic open. Twenty-three more had management zones open beside curtailment or spacing. Zones come
+first: where a district draws one, its curtailment and spacing rules are read inside it. Twenty-two were read for
+zones through the masked reader, each from the document its oilfield block names. The twenty-third, Calhoun County
+GCD, was read and then left unread: the rulebook held here was superseded on December 9, 2026, and its entry takes
+no reading of superseded rules (the 2026-12-15 reading's rule, which the suite holds).
+
+### What was read
+
+| District | What the rules draw |
+| --- | --- |
+| Edwards Aquifer Authority | two pools, San Antonio and Uvalde, each with stages of its own (Chapter 715) |
+| Headwaters GCD | the East Kerr Management Zone (Rule 1, definition BB; Appendix D) |
+| Central Texas GCD | the Northeast Burnet County Trinity Aquifer Management Zone (§ 4.05) |
+| Goliad County GCD | three zones, north, central and south, that size a well (Rule 12.6(F)) |
+| Kinney County GCD | zones the Board divides the District into (Rule 8.01), none named |
+| Trinity Glen Rose GCD | none: Depletion Management Zones are the District's to designate |
+| Pecan Valley GCD | none: a Production Limitation Management Area only after a hearing |
+| Uvalde County UWCD | none: Rule 17.1(b)'s same management zone is not defined |
+| McMullen, Wintergarden, Sutton County | none: special spacing orders for particular water zones |
+| Menard County, Jeff Davis County | none: the same, by Rules 11.01 and 11.1 |
+| Llano Estacado UWCD, High Plains UWCD No. 1 | none: their rules do not use the word zone |
+| Brewster County, Coastal Bend, Coastal Plains, Kenedy County | none: zone is used of the aquifer and the well |
+| Medina County, Mesquite, Sterling County | none: zone is used of the aquifer and the well |
+
+Every field quotes its rule where a quote says it, and the quote tool holds each quote to the text: 1,326 quotes
+in the 63 rulebooks held here, 9 more than before, and none that is not the text's own.
+
+### What the reading says to someone looking for water
+
+- **Edwards Aquifer Authority.** The pool a well draws from sets its cuts in a critical period. In the San Antonio
+  Pool they follow the flows of Comal and San Marcos Springs and index well J-17, from Stage I at a J-17 level
+  under 660 feet above mean sea level, a 20% cut, to Stage V under 625 feet, 44%. In the Uvalde Pool index well
+  J-27 alone sets them, from Stage II under 850 feet, 5%, to Stage V under 840 feet, 44%. A term permit's
+  interruptions are set pool by pool (§ 711.102(d)). The recharge and contributing zones the rules also map serve
+  water quality (Chapter 713), not production.
+- **Headwaters GCD.** In the East Kerr Management Zone a tract split between June 15, 2022 and August 9, 2023
+  needs seven acres for a well, where five was the minimum elsewhere in the District for a tract split from
+  January 10, 2018 to August 9, 2023; ten acres is the minimum in all of Kerr County for a tract split on or after
+  August 10, 2023. The zone's production cap is 65,000 gallons per acre a year for a new well needing a new
+  Operating Permit and for a tract split after June 15, 2022, against 80,000 for older permits and outside the
+  zone (Rule 7). Rule 7's text dates the zone's cap from June 15, 2002, twenty years before the dates around it.
+- **Central Texas GCD.** The Northeast Burnet County zone's rules reach only wells completed in the Trinity
+  Aquifer. Its spacing is in Appendix A and its production limits in Rule 5.02(c), and after January 23, 2026 a
+  tract of ten acres or less in it may have no more than one Trinity well (§ 4.05(e)(1)).
+- **Goliad County GCD.** For each zone and kind of well a table sets a maximum pumping rate, a maximum yearly
+  volume and a minimum depth to screen. The held text's table does not read in order, so no figure from it is
+  held; the District's own copy is the one to read. Anywhere in the county a well or well system may be drilled
+  and equipped for ten gallons per minute per contiguous acre (Rule 12.6(E)).
+- **Kinney County GCD.** A permit is weighed against the water available in its zone, which the District sets at
+  least every five years, and the Board may cut production proportionally in a zone with less water than is
+  produced (Rules 8.02, 8.03). The rules do not say where the zones are: the District's zone map and each zone's
+  availability are the things to ask for.
+- **The seventeen with none.** One set of rules runs across the district. Where a district keeps the power to draw
+  a zone (Trinity Glen Rose's depletion zones, Pecan Valley's limitation area, the special spacing orders of six
+  more), whether it has used it is not in the rules, and the table says only what they say.
+
+### What moved on the page
+
+|  | Before | After |
+| --- | --- | --- |
+| management zones: held, open, read with none | 13, 59, 29 | 18, 37, 46 |
+| rows with no topic left to read | 37 | 37 |
+
+Each of the 22 rows now names management zones as held or as read with none. No figure, status or date moved in
+the rules store, and no other topic did. The seven golden rows that read the store by hash were stale with no word
+moved, and are stamped again.
+
+### What is not done
+
+- **Curtailment is still open in 21 of the 22 and spacing in 18**, with the permit thresholds of the Edwards
+  Aquifer Authority and Uvalde County UWCD and Llano Estacado UWCD's adopted or amended date. Curtailment is the
+  next reading.
+- **Calhoun County GCD** waits on a text of its rules adopted December 9, 2026: the posted copy is a scan with no
+  text layer, so its open topics stay open.
+- **Six hold a scan without a text layer**, and their open topics stay open until a text of them is held.
+
+### Tests
+
+A new block of four checks: the twenty-two entries say what their rules draw, each from its block's document; the
+seventeen with none are counted as read with none and the five as holding the topic, so no row leaves management
+zones open, and Calhoun County's entry has no reading of its superseded rulebook; in every held rulebook each
+quote is the text's own, and the words a field says are absent, or appear once, are so; and the page counts them.
+The ETL suite passed in full on this machine: 9,506 checks, where it had 9,502, four more.
+
+## Curtailment in twenty-one districts, read from their rulebooks (2026-12-18)
+
+**Why.** The zones reading left twenty-one of the districts whose rulebooks are held here with curtailment open:
+Goliad County GCD holds the topic, and Calhoun County GCD's superseded rulebook stays unread. Curtailment says
+whether the water a permit grants can be cut, when, and by how much, and a buyer counting on a permit's figure
+needs to know. Each was read for it through the masked reader, from the document its oilfield block names.
+
+### What was read
+
+| District | What the rules do |
+| --- | --- |
+| Edwards Aquifer Authority | a critical period plan: stages by pool cut initial regular permits 5% to 44% |
+| Brewster County GCD | permits cut proportionally when they exceed the available volume (§ 5.213) |
+| Central Texas GCD | a zone's withdrawals cut proportionally below zero sustainable yield (§ 4.04) |
+| Kinney County GCD | proportional adjustment by permit class, the lowest cut first (Rule 8.03) |
+| Kenedy County GCD | limits cut pro rata in a declared drought emergency (Rule 11.4) |
+| Trinity Glen Rose GCD | drawdown triggers it may adopt, limited by its Act (Chapter 16) |
+| Menard County UWD | transport wells cut when nearby levels fall to 85% (Rule 12.05(2)) |
+| Mesquite GCD | limits imposed by amending the rules if the DFCs are missed (Rule 6.2) |
+| Coastal Bend GCD | a depletion area may deny new permits and cut use (§6.21(b)) |
+| Coastal Plains GCD | drought stages by the Palmer index; cuts encouraged, not ordered |
+| Sterling County UWCD | the Palmer index watched, public suppliers told (Rule 8.201) |
+| Headwaters GCD, Sutton County UWCD | stages and cuts in a drought contingency plan not held here |
+| Uvalde County UWCD | none of its own; monthly reports while another authority cuts (Rule 15.8) |
+| Medina County, Wintergarden, Jeff Davis County, Pecan Valley | none: a duty to reduce, or a plan on file |
+| Llano Estacado, High Plains, McMullen | none: the rules never say drought, curtail or moratorium |
+
+None of the twenty-one rulebooks uses the word moratorium. Every field quotes its rule where a quote says it, and
+the quote tool holds each quote to the text: 1,356 quotes in the 63 rulebooks held here, 30 more than before, and
+none that is not the text's own.
+
+### What the reading says to someone looking for water
+
+- **Edwards Aquifer Authority.** A permit's figure is a ceiling in a dry year. During a critical period stage the
+  withdrawal amount falls by the stage's interruption coefficient for the days the stage lasts, up to 44% at Stage
+  V in either pool, and a stage lapses on its 30th day unless the aquifer stays below its trigger. The plan
+  reaches initial regular permits and their contract users, not anyone authorized for three acre-feet a year or
+  less.
+- **Cuts by rule.** In Brewster County, Central Texas and Kinney County a permit can shrink when the permits
+  drawing on its aquifer or zone add up to more than the water the District finds available; in Kinney County the
+  lowest class of permit is cut completely before the class above is cut pro rata. In Kenedy County a declared
+  drought emergency cuts production limits pro rata, and in Menard County a transport well may be cut when the
+  water levels within a mile of it fall to 85% of their original static level. In Coastal Bend a Critical
+  Groundwater Depletion Area, declared after a public hearing, may bring a temporary denial of new well permits
+  and reductions in groundwater usage, and every permit is issued subject to future production limits.
+- **Plans not held here.** Headwaters GCD and Sutton County UWCD put their drought stages in a drought contingency
+  plan, and Trinity Glen Rose GCD in a drought and conservation plan: the plan is the next thing to ask the
+  District for.
+- **The rest.** Nothing in their rules cuts a permit in a drought. A district may still amend its rules, and a
+  permit may carry a duty to follow a drought plan.
+
+### What moved on the page
+
+|  | Before | After |
+| --- | --- | --- |
+| curtailment / moratorium: held, open | 54, 47 | 75, 26 |
+| rows with no topic left to read | 37 | 39 |
+
+Menard County UWD and Mesquite GCD now have every topic read. No figure, status or date moved in the rules store,
+and no other topic did. The seven golden rows that read the store by hash were stale with no word moved, and are
+stamped again.
+
+### What is not done
+
+- **Spacing is still open in 17 of the 21**, with the permit thresholds of the Edwards Aquifer Authority and
+  Uvalde County UWCD and Llano Estacado UWCD's adopted or amended date. Spacing is the next reading.
+- **Three drought plans the rules lean on are not held here**: Headwaters GCD's, Sutton County UWCD's and Trinity
+  Glen Rose GCD's.
+- **Calhoun County GCD** still waits on a text of its rules adopted December 9, 2026.
+
+### Tests
+
+A new block of four checks: the twenty-one entries say what their rules do by way of curtailment, each from its
+block's document; all twenty-one hold the topic, nine saying no moratorium, drought stage or curtailment schedule
+appears in their rules, and Calhoun County's superseded rulebook is not read for it; in every held rulebook each
+quote is the text's own, none of the texts uses the word moratorium, four use neither drought nor curtail, and
+Pecan Valley's says drought twice; and the page counts them. #305's block binds its count before its loop, the fix
+for main's run 3734, and the new block and the two zones blocks were run with no rulebook text held, as on CI's
+runner, before this landed. The ETL suite passed in full on this machine: 9,510 checks, where it had 9,506, four
+more.
+
+## Spacing in eighteen districts, read from their rulebooks (2026-12-18)
+
+**Why.** After the zones and curtailment readings, eighteen of the districts whose rulebooks are held here still
+left spacing open: how far a well must stand from the property line and from other wells, and on how much land.
+For a buyer it decides whether a tract can carry a well of the size a plan needs, and where on the tract it can
+go. Each was read for it through the masked reader, from the document its oilfield block names.
+
+### What was read
+
+| District | Property line | Other wells, and more |
+| --- | --- | --- |
+| Edwards Aquifer Authority | 50 ft (§ 713.209) | none: water-quality setbacks only |
+| Llano Estacado UWCD | 300 ft | 300 ft for 125 gpm up to over 1,320 ft for over 1,000 gpm |
+| Brewster County GCD | 50 ft | the smaller of 750 ft or the radius of influence |
+| Central Texas GCD | 50 ft to 1,200 ft by gpm | 100 to 2,400 ft by gpm and aquifer; tracts of 1 to 10 acres |
+| Coastal Bend GCD | state minimum | 750 to 1,500 ft by permitted acre-feet; screen below 175 ft |
+| Coastal Plains GCD | 100 ft (casing of 7 in. or more) | 2,500 ft (the same casing); screen below 200 ft |
+| Headwaters GCD | 75 ft, then 75 to 1,860 ft by gpm | tract minimums by the date of a split |
+| High Plains UWCD No. 1 | 25 to 278 yards by gpm | 100 to 1,760 yards by gpm and aquifer |
+| Kenedy County GCD | 100 ft, then 5 or 10 ft per gpm | none between wells |
+| Kinney County GCD | 50 ft exempt, 300 yards non-exempt | none between wells |
+| McMullen GCD | 100 ft | 1 ft per gpm, 1.5 ft per gpm above 1,000 |
+| Medina County GCD | 50 ft | none between wells |
+| Pecan Valley GCD | 50 ft exempt | 2 ft per permitted gpm |
+| Sterling County UWCD | 330 ft | 660 ft; four non-exempt wells an aquifer a section |
+| Sutton County UWCD | state minimum | 1 ft per gpm of both wells, at most 1,500 ft |
+| Trinity Glen Rose GCD | 25 to 750 ft by gpm | 50 to 1,500 ft by gpm; 1.5-acre lots with septic |
+| Wintergarden GCD | 100 ft | 1 ft per gpm of both wells |
+| Goliad County GCD | 135 ft exempt, half the well spacing | by permitted flow at 10 gpm an acre |
+
+Every field quotes its rule where a quote says it, and the quote tool holds each quote to the text: 1,379 quotes
+in the 63 rulebooks held here, 23 more than before, and none that is not the text's own.
+
+### What the reading says to someone looking for water
+
+- **The size of the well decides the setback.** In most of these districts the distance grows with the rate a well
+  is equipped or permitted for: Headwaters GCD reads a permitted well's largest rate off its distance to the
+  nearest property line, from 18 gpm at 75 feet to 1,500 gpm at 1,860 feet, and Llano Estacado UWCD reads it off
+  the distance to the nearest well. A small tract carries a small well.
+- **A split can cost a well its rate.** In Headwaters, Kenedy County and Sutton County a subdivision that brings a
+  line nearer a well cuts its capacity, holds it to the spacing, or is grounds to cancel its permit or exemption;
+  Goliad County holds every subdivision platted after January 1, 2003 to its spacing.
+- **Neighbors can waive.** Most of the eighteen let a well stand nearer by exception, many on the signed waivers
+  of the adjoining landowners, and some then limit its production; Kenedy County's state minimum cannot be waived.
+- **The Edwards Aquifer Authority** sets no spacing between wells and no tract size: its setbacks serve water
+  quality, 50 feet from the property line among them.
+
+### What moved on the page
+
+|  | Before | After |
+| --- | --- | --- |
+| spacing / tract size: held, open | 66, 35 | 84, 17 |
+| rows with no topic left to read | 39 | 55 |
+
+Sixteen of the eighteen rows now have every topic read. No figure, status or date moved in the rules store, and no
+other topic did. The seven golden rows that read the store by hash were stale with no word moved, and are stamped
+again.
+
+### What is not done
+
+- **Two of the eighteen still leave a topic open**: the Edwards Aquifer Authority's permit threshold and Llano
+  Estacado UWCD's adopted or amended date, with Uvalde County UWCD's permit threshold. They are the next reading.
+- **Calhoun County GCD** still waits on a text of its rules adopted December 9, 2026, and six more on a text layer
+  for their scans.
+
+### Tests
+
+A new block of four checks: the eighteen entries say what their rules set by way of spacing, each from its block's
+document; all eighteen hold the topic, sixteen rows have every topic read and the two others leave the topic
+named, and Calhoun County's superseded rulebook is not read; in every held rulebook each quote is the text's own,
+and the Edwards Aquifer Authority's does not use the word spacing; and the page counts them. The block binds
+nothing only for a held rulebook, and it was run with no rulebook text held, as on CI's runner, before this
+landed. The ETL suite passed in full on this machine: 9,514 checks, where it had 9,510, four more.
+
+## The permit thresholds of the Edwards Aquifer Authority and Uvalde County UWCD (2026-12-19)
+
+**Why.** After the spacing reading two permit thresholds were left open among the districts read on 2026-12-18.
+The Edwards Aquifer Authority's had been held open on purpose: the Authority is not a Water Code Chapter 36
+district, the statute's 25,000 gallons a day is not its rule, and its own exemptions had not been read. Uvalde
+County UWCD's carried the note of a first pass. Both are read now from the rulebooks their oilfield blocks name.
+
+### What was read
+
+- **Edwards Aquifer Authority, § 711.20(a).** A well qualifies for exempt well status if it is capable of
+  producing no more than 25,000 gallons of water a day, used solely for domestic or livestock use, and not serving
+  a subdivision requiring platting, or is a federal facility's well under (a)(4). An exempt well may not be built
+  to meet a use a retail public utility connection already meets (§ 711.20(c)), and it is registered (§ 711.21). A
+  limited production well, one producing no more than 1.4 acre-feet a year, needs no withdrawal permit either.
+- **Uvalde County UWCD, Rule 5.1.** No permit is needed for a domestic or livestock well drilled, completed or
+  equipped so that it cannot produce more than 25,000 gallons a day, nor for a rig supply, mining or test well; an
+  exempt well is still built by a licensed driller, meets the spacing rules and is registered, and loses the
+  exemption if its use changes or it is made able to produce more.
+
+Each entry's `exempt_gpd` is 25,000 and its `exempt_note` quotes the rule; the quote tool holds every quote to the
+text, 1,383 in the 63 rulebooks held here, 4 more. Llano Estacado UWCD's adopted date stays open: its held text
+states no date of adoption or amendment anywhere.
+
+### What moved on the page
+
+|  | Before | After |
+| --- | --- | --- |
+| permit threshold: held, open | 89, 12 | 91, 10 |
+| rows with no topic left to read | 55 | 56 |
+
+The Edwards Aquifer Authority's row now has every topic read; Uvalde County UWCD's, PARTIAL, keeps the next step
+its figure asks. No other topic moved. The seven golden rows that read the store by hash were stale with no word
+moved, and are stamped again.
+
+### Tests
+
+A new block of four checks: the two thresholds and their notes, from their blocks' documents; both rows holding
+the topic and leaving none open, and Llano Estacado UWCD's date open; every quote the text's own; and the page's
+count. Four older checks held the state these readings change, and are restated with their reasons: the 2026-12-13
+table check that held the Authority's threshold open, the 2026-12-15 count of three entries whose threshold was
+not read (two now) and its cap of 90 thresholds held (91), and the 2026-12-18 spacing block's open topics. The new
+block binds nothing only for a held rulebook, and it was run with no rulebook text held, as on CI's runner. The
+ETL suite passed in full on this machine: 9,518 checks, where it had 9,514, four more.
+
+## The open topics of five districts whose rulebooks were not held here (2026-12-19)
+
+**Why.** After the permit thresholds, twenty-one oilfield blocks still named a rulebook this machine did not hold,
+and seventeen of their rows left topics open. Their documents were looked for here before any site was asked again.
+
+**How the rulebooks came.** The machine was searched by sha256 for all twenty-one. Three are archived in the
+repository under `sources/districts/`, the same bytes as their blocks name: North Plains GCD's rules effective
+September 1, 2025, Panhandle GCD's approved July 9, 2026 and Pineywoods GCD's effective March 23, 2026. They are
+held from those copies, each text made by the rules reader's own converter (84, 71 and 47 pages). The reader's
+route, robots.txt first, was tried once for two documents whose hosts had never refused a reader: Rolling Plains
+GCD's rules revised June 25, 2024 came, the bytes of its block's sha256 (67 pages), and Hudspeth County UWCD No. 1's
+robots.txt could not be reached again, so its document was not asked for. No refusal was recorded. Neches and
+Trinity Valleys GCD's PDF is not on this machine, but the repository archives its text layer
+(`sources/districts/ntvgcd-rules-2026-10-15.txt`, the document of the block's sha256), and its one open topic is
+read from that.
+
+**Not asked.** Four documents sit on hosts on the record of refusals (Reeves County, South Plains, Cow Creek and
+Middle Pecos GCDs'). A robots.txt disallows the reader eight (Gateway, Live Oak, San Patricio County, North Texas,
+Gonzales County, Brazoria County, Guadalupe County and Mesa's). Crockett County GCD's address redirects to a host on
+the record, Lipan-Kickapoo WCD's site answered the reader with a challenge, and Comal Trinity GCD files its rules a
+chapter to a file. Twelve of these rows keep topics open, which their districts' own copies would settle.
+
+### What was read
+
+- **North Plains GCD.** Spacing by pumping class (Rule 3.1): from 50 yards to the nearest permitted well and 17 to
+  the property line for 17 gallons a minute or less, to 500 and 100 above 801; 50 yards from an existing domestic or
+  livestock well (Rule 3.2). Two management zones by county, each with its own desired future condition (Rule 8.1).
+  No moratorium or drought stage: the production limit is cut by zone where its production runs above the modeled
+  available groundwater (Rules 8.4 to 8.6).
+- **Panhandle GCD.** Spacing by pump size (Rule 8.1), from 50 yards to the nearest well of the same size and 25 to
+  the line for a 1-inch pump to 1,250 and 750 for a 14-inch or larger. No moratorium, drought stage or curtailment
+  schedule: the 50/50 Standard, a five-year review of the allowable volume, and amendments the District may initiate
+  to enforce the desired future conditions. No management zone. Its export note, which said the definitions were
+  silent, now states Rule 4.7(a)'s transport permit.
+- **Pineywoods GCD.** A curtailment schedule (Rule 17.1(d)): three DFC Threshold Levels at 65, 80 and 90 per cent of
+  the drawdown adopted as a desired future condition, and at Level 3 all production reduced at once by a pro rata
+  formula, wells registered or permitted before March 23, 2026 spared or reduced less, registered exempt wells not
+  reduced. Rule 5.15 suspends or reduces a permit over 1,500 acre-feet a year whose monitor wells fall 50 feet below
+  their baseline for three months. Depletion Management Zones may be drawn at Level 2 or 3, and none is drawn.
+- **Neches and Trinity Valleys GCD.** No management zone: § 5.101(d) lets the board designate aquifer management
+  zones, and the rules designate none.
+- **Rolling Plains GCD.** No management zone: the words appear nowhere in its rules.
+
+**What the texts corrected.** Four passages quoted another document and lose their marks: Pineywoods GCD's
+management plan and a link's label on its rules page, and in Rolling Plains GCD's entry its 2020 copy's fee ceiling
+and its enabling statute. North Plains and Panhandle GCDs' entries name their rulebook now, so the tool holds their
+base fields to it too. It holds 1,440 quotes in 67 rulebooks, where it held 1,383 in 63, and none misses.
+
+### What moved on the page
+
+|  | Before | After |
+| --- | --- | --- |
+| spacing / tract size: held, open | 84, 17 | 86, 15 |
+| curtailment / moratorium: held, open | 75, 26 | 78, 23 |
+| management zones: held, open, read with none | 18, 37, 46 | 19, 32, 50 |
+| rows with no topic left to read | 56 | 61 |
+
+All five rows now have every topic read. No other topic moved. The seven golden rows that read the store by hash
+were stale with no word moved, and are stamped again.
+
+### Tests
+
+A new block of nine checks: the three archived rulebooks are their blocks' documents by sha256; each district's
+readings, from the fields that hold them; Neches and Trinity Valleys GCD's quote held to the archived text layer,
+which CI's runner has too; all five rows leaving no topic open; every quote the held texts' own; and the page's
+counts. The block binds nothing only for a held rulebook, and it was run with no rulebook text held, as on CI's
+runner. The ETL suite passed in full on this machine: 9,527 checks, where it had 9,518, nine more.
+
+## Plum Creek CD's rules, read from the copy the repository archives (2026-12-19)
+
+**Why.** Plum Creek CD's row on the districts page said NOT_RESEARCHED: its site answers the reader HTTP 406. Yet
+the repository has held the District's rules since 2026-09-02, at
+`sources/districts/plum-creek-cd-rules-amended-2018-11-20.pdf` (sha256 `a5397093…`), when one rule of them was read
+for Caldwell County's record and nothing else. The District takes in 14,746 of that county's 24,988 parcels.
+
+**Is it the current rulebook?** Its Rule 34 says the rules were adopted on November 20, 2018 and took effect on
+December 16, 2018. The District's site cannot be asked, but TWDB publishes its management plans. TWDB's copy of the
+amended plan approved on December 8, 2023 (sha256 `0dbfcb58…`), fetched once by the rules reader's route, says the
+District recently revised its rules, the latest revision effective December 16, 2018. The amended plan of January
+2019, fetched the same way, does not carry the rules. So the archived copy is the District's rulebook as of December
+2023, and the entry says that a later revision cannot be seen from here. Neither plan is kept.
+
+### What was read
+
+- **Limits by aquifer (Rule 19).** A Tier I permit, 300 acre-feet a year or less and not for municipal use, and a
+  Tier II permit, more than 300 or any municipal well, are held to half an acre-foot per acre a year in the
+  Alluvium, Leona, Wilcox, Reklaw and Queen City, and one in the Carrizo, where a Tier I Carrizo well of 200 gallons
+  a minute is held to half. The figures are presumptive and a test well can change them; a Tier II permit's limits
+  are set on its test well. Water of 1,000 mg/L or more of dissolved solids may use the Brackish-Saline table
+  instead, set wholly on drawdown tests. A non-exempt agricultural well may hold 100 acre-feet a year on 200 acres
+  or more, or half an acre-foot per acre on a smaller tract (Rule 5).
+- **Spacing.** Setbacks from the property lines and distances between wells by aquifer and tier: in Tier I, 50 feet
+  from the lines everywhere and 100 to 450 feet between wells; in Tier II, 100 to 500 feet from the lines. A water
+  well drilled after 2003 for hydrocarbon production meets the spacing unless no space is available within 300 feet
+  of the production well or the central injection station (Rule 19.L).
+- **Exemptions.** A domestic well held to 25,000 gallons a day, but not one serving a subdivision that needs a plat
+  under Local Government Code chapter 232; a livestock or poultry well on more than ten acres; and a rig supply well
+  on the same lease or in the same field as the rig. Each is registered.
+- **Export.** A transport permit before water leaves the District for customers outside it (Rule 23.A), none for
+  treatment or temporary storage (Rule 23.C).
+- **Curtailment.** No moratorium. Where monitor wells show average drawdown of a quarter of the aquifer thickness,
+  or permitted wells half the column between the aquifer bottom and their first level, the Board may draw a study
+  area and, after a hearing, limit pumping in its permits (Rule 20).
+- **Management zones.** Rule 19.P draws one: the brackish and saline zone, from the Edwards Aquifer's bad water line
+  down gradient to the District's southern boundary.
+
+**No oilfield block.** A block names its document's address and hash, and the refresh workflow's quarterly change
+check asks that address. This copy has none the reader may ask: the District's site is on the record of refusals. So
+the oilfield rules go in a note: the rig supply exemption of Rule 10.D, and Rule 10.D.3's promise that a permit is
+not denied only because its water is for hydrocarbon production. A block can follow when the District's rules can be
+read where it posts them, or it sends them. Its export field is kept short, as the water read prints an entry's own
+export field where no block answers.
+
+### What moved on the page
+
+|  | Before | After |
+| --- | --- | --- |
+| VERIFIED, NOT_RESEARCHED | 45, 6 | 46, 5 |
+| authorities whose rules are held | 95 | 96 |
+| production limit, spacing, permit threshold held | 54, 86, 91 | 55, 87, 92 |
+| curtailment, export, management zones, adopted date held | 78, 85, 19, 94 | 79, 86, 20, 95 |
+| rows with no topic left to read | 61 | 62 |
+
+The directory is restamped from the store, so Plum Creek CD's row carries the entry's key and status. The seven
+golden rows that read the store by hash were stale with no word moved, and are stamped again: none of them reads the
+District.
+
+### Tests
+
+A new block of six checks: the entry against the archived PDF's sha256, its readings, the directory and its row on
+the page, a parcel's water read, every quote held to the PDF's text where pdftotext is on the machine (the text is
+made in memory, and none of it is kept), and the page's counts. Three checks of 2026-12-15 held the state this entry
+changes, and are restated with their reasons: that an entry without a block prints no export line (one prints its
+own export field where the field names a permit, as the read was built to), the cap of 91 permit thresholds held (92
+now), and the two entries holding figures by aquifer in the older form (three now). The hand-kept coverage page,
+`platform/docs/water-coverage.md`, carries the new arithmetic, 96 held + 5 unread + 0 incomplete = 101, and its
+split brought up to the table's. The ETL suite passed in full on this machine: 9,533 checks, where it had 9,527, six
+more.
+
+## Comal Trinity GCD's management zones, and its Chapter 8 of November 2026 (2026-12-19)
+
+**Why.** Comal Trinity GCD files its rules a chapter to a file, and management zones was the one topic its row left
+open. Its rules page was asked once by the rules reader's route, robots.txt first, and the fourteen files it links,
+the eleven chapters among them, were fetched once each with a pause between. No refusal was recorded.
+
+### What was read
+
+- **Management zones: none.** No chapter uses the words management zone. A Management Area is defined, as one the
+  Texas Water Development Board designates under Water Code chapter 35 (Chapter 4, definition (28)), and Chapter 1
+  recounts that the District was created after the state designated the Trinity Aquifer in western Comal County a
+  Priority Groundwater Management Area.
+- **Chapter 8, revised November 9, 2026.** Chapter 8, Procedural Rules, now reads "Revised November 9, 2026 by Board
+  Order; effective November 9, 2026", after the entry was read. It holds hearings, notice, emergency rules and a
+  petition by which a person with a real property interest in groundwater in the District may ask it to adopt or
+  change a rule, answered within 90 days. No other chapter carries a revision after October 19, 2020, and Chapter
+  11, the oilfield block's document, is the same file by sha256, so the entry's readings and its date stand, and a
+  field of the entry says why.
+
+The copies were read outside the repository and none of them is kept in it.
+
+### What moved on the page
+
+|  | Before | After |
+| --- | --- | --- |
+| management zones: held, open, read with none | 20, 31, 50 | 20, 30, 51 |
+| rows with no topic left to read | 62 | 63 |
+
+The seven golden rows that read the store by hash were stale with no word moved, and are stamped again.
+
+### Tests
+
+A new block of two checks: the entry's reading of management zones and its note of Chapter 8, with the block's
+document unchanged by sha256 and the entry's date kept, and its row leaving no topic open. The ETL suite passed in
+full on this machine: 9,535 checks, where it had 9,533, two more.
+
+## Upper Trinity GCD's date: its rules' adoption, not the day they were read (2026-12-19)
+
+A sweep of every entry's date against the dates its source title names found one apart. Upper Trinity GCD's entry
+said 2026-09-17, the day its rules were read, and its title gave only the page count. The rulebook it was read from,
+the same document as its oilfield block's by address and held here, says "As Adopted on August 27, 2026", which the
+block's own reading already gave. The entry now dates itself August 27, 2026 and its title says so. One other
+entry's title and date only looked apart: Coastal Plains GCD's title gives its document's date as 4/8/2025, which is
+its date.
+
+A new block of one check holds Upper Trinity GCD's date to its rulebook, where the text is held, and holds every
+entry to a date that is not the day it was read. The ETL suite passed in full on this machine: 9,536 checks, where
+it had 9,535, one more.
+
+## The fields the nought scan left, each said as missing (2026-12-19)
+
+**Why.** The memo-heads batch of 2026-12-16 scanned the source for an f-string field that prints a nought where a
+value is missing, `{x or 0:,.1f}`, and left 13 it had looked at. Twelve of them said a figure the record lacked as
+nought, and the image they describe said the same in its own label.
+
+| What was said | Of | Now |
+|---|---|---|
+| "0 ac", in a search's two ranked lists | a tract with no acreage on the roll | "no acreage on the roll" |
+| "0 ac", in the same | a tract of 0.4 acres | "0.40 acres" |
+| "readiness None", in the lot score's list | a tract not scored | "readiness not scored" |
+| "about 0 m across", in the aerial's alternate text | an image whose record lacks its size | left out |
+| "(0 acres, radius 0 m)", in the same | a parcel with no acreage on the roll | "a circle drawn on its centroid" |
+| "the parcel's area", in the image and the memo's caption | the same parcel's 15 m circle | "the centroid" |
+| "0.0", in the video's coverage table | an acreage the portal's response does not hold | "—" |
+| "acquisition 0.0 ac; mapped polygon 0.0 ac" | a lot score with neither on the record | each said to be missing |
+| "0.0 legal acres against a 420.1-acre outline" | a discrepancy, one figure missing | that one of them is not held |
+| "over 0 days", of an offer's rounds | a first round with no date | the days left out |
+
+### What moved
+
+- **`criteria.py`.** The two ranked lists give a tract's acres as the land score's `acres_phrase` says them, and the
+  lot score's list says a readiness that was not scored.
+- **`platform/portal/aerial.py`.** `alt_text` leaves out a size the image's record lacks, and says of a parcel the
+  roll gives no acreage that its circle is drawn on the centroid and is not the parcel's area. `render` takes
+  `area`, and the label drawn on a new image calls such a circle the centroid; `fetch` passes it.
+- **`platform/portal/memo.py`.** The memo's caption of the same image says the same.
+- **`platform/video/ctx/deliverables.py`.** The coverage table's three acreage cells go through one helper, which
+  gives a dash where the portal's response holds no figure. Where the roll held none, its own cell would
+  have stopped the script.
+- **`strategyscore.py`.** The memo line says an acquisition acreage and a mapped polygon the record lacks, and the
+  boundary-survey step names the two figures only where both are held.
+- **`platform/portal/offers.py`.** An offer's rounds leave out the days where the first round has no date, and say
+  one day as one.
+
+### What is not done
+
+- **One field was looked at and left:** the count of a county's recorded instruments in the presentation's records
+  paragraph (`present.py`), which belongs to the clerk-records work, paused. The scan pins it, so a new field fails
+  until it is looked at.
+- **An image already drawn keeps its label,** and a document the video's script already wrote keeps its table: the
+  new wording comes when an image is next fetched and the script is next run against the portal.
+
+### Tests
+
+A new block of seven checks: the two ranked lists, the alternate text, the memo's caption, the coverage table's cells
+(read from the script's source, which needs a running portal to run), the lot score's two lines, an offer's rounds,
+and the scan, which finds one field where it found 13. The 2026-12-16 block's check of the scan is restated: it
+pinned 13 fields in six modules, and pins the one left. The ETL suite passed in full on this machine: 9,543 checks,
+where it had 9,536, seven more.
+
+## The ETL readers scanned for a nought printed for a missing value (2026-12-19)
+
+**Why.** The scan of the source for an f-string field that prints a nought where a value is missing read the portal's
+modules, the engines and the video's builders. It now takes its globs, and the suite runs it over the ETL readers
+(`platform/etl/*.py`) too. It found five fields in four readers. Each was looked at with the store it reads.
+
+| Reader | What was said | Of | In the store | Now |
+|---|---|---|---|---|
+| the reservoir line | "0 acre-ft held" | a flood-control lake with no reading | 2 of 37 such | "no volume reading" |
+| a well test's phrase | "0.0 bbl/d of oil" or "of condensate" | a test reporting none | no test of 255,816 | left out |
+| the NFIP clause | "0%" on one side | a discount listed for one side only | no community of 81 | that side named |
+| the W-3 zones | "0–b ft" | a zone with no top | none: the surface is written 0 | left as it is |
+| a deeds layout | a record length of 0 | a layout that gives none | not looked at | left as it is |
+
+### What moved
+
+- **`platform/etl/sitelines.py`.** The reservoir line says a flood-control lake TWDB gave no volume reading for has
+  none. Two of the store's 37 flood-control lakes have none, and parcels near them read "0 acre-ft held".
+- **`platform/etl/oilwells.py`.** A well test's phrase leaves out an oil or condensate figure the test did not
+  report, and says water alone where it reports nothing else. No test in the wells store lacks one, so no line
+  changes; one that does will not read as nought.
+- **`platform/etl/nfip_communities.py`.** A Community Rating System discount listed for one side of the Special
+  Flood Hazard Area only is said with no figure for the other. No community's row lacks one today.
+- **`platform/qa/engine_sweep.py`.** `nought_for_missing` takes the globs it scans, the same three as before
+  unless others are given.
+
+### What is not done
+
+- **Two fields were looked at and left.** A W-3 zone's top: the protection-depths store writes the surface as 0
+  and leaves no top empty, so "0–b ft" is the surface. And a field of the deeds reader, which the deeds work keeps,
+  and which was not opened.
+- **The bulk builders were not scanned.** Their fields print to the console of a run, and a change to a builder
+  sends the gate's runner-parity stage to fetch its source again.
+
+### Tests
+
+A new block of four checks: the reservoir line, on two made-up lakes and on the store's two without a reading; a
+well test's phrase; the NFIP clause; and the scan of the ETL readers, which finds the two left, while the scan of
+the portal's modules still finds its one. The ETL suite passed in full on this machine: 9,547 checks, where it had
+9,543, four more.
+
+## The aquifers a district's rules list, and those TWDB's maps place under the parcel (2026-12-19)
+
+**Why.** Nine districts give a per-acre figure aquifer by aquifer, and the water read asked which of the aquifers
+listed lie under the tract. Part of the answer is on the record: TWDB's major and minor aquifer maps, which the
+record carries in TWDB's names. A district's rules name an aquifer in their own words, a formation or a subdivision
+of it, and a well's depth decides which one it produces from.
+
+### What moved
+
+- **`readiness.py`.** `AQUIFER_WORDS` gives each aquifer of TWDB's maps the words a district's rules use for it, the
+  longer first, so that the Edwards-Trinity is not read as the Edwards or the Trinity: the Carrizo, the Wilcox and
+  its Simsboro, Calvert Bluff and Hooper within the Carrizo-Wilcox, a subdivision of the Hickory within the Hickory.
+  `aquifers_named` reads a name or a rule's words for them; a catch-all ("any other aquifer", "any aquifer other
+  than ...") names none, nor does a formation the maps do not show (an alluvium, the Reklaw). The water read of a
+  district that lists its figures by aquifer now says which aquifers the maps place under the parcel, and which of
+  the aquifers the rules list lie within them, beside the figures, with acres on the record and without, in the
+  rule's newer form and its older.
+
+For a parcel in Lost Pines GCD over the Carrizo-Wilcox, the Queen City and the Sparta, the read says that the
+Calvert Bluff, Simsboro, Hooper, Queen City, Sparta and Carrizo of the District's six units lie within them. For one
+in Saratoga UWCD over the Hickory alone, it says the Hickory subdivision does: the one the rules give 0.1 acre-foot
+an acre, against 0.5 for the others.
+
+### What is not done
+
+- **The figures, the scores and what the read asks are as they were.** The maps place an aquifer under a parcel;
+  they do not say a well there would reach it, and a formation they do not show may still be there. Narrowing the
+  figure a read multiplies out to the aquifers mapped is a step further, and is not taken.
+- **A record that maps no aquifer** says nothing of it, and the read asks, as it did, which aquifers lie under
+  the tract.
+
+### Tests
+
+A new block of three checks: the words read for each aquifer, the line for four districts with acres and without, in
+the rule's two forms, and the rest of the read unchanged beside it, its score among them. The ETL suite passed in full
+on this machine: 9,550 checks, where it had 9,547, three more.
+
+## Four site lines an exploratory sweep found printing a missing value (2026-12-19)
+
+**Why.** The engine, the memos and the letters are swept over drawn records for a line that prints a missing value;
+the site page's 143 lines are not. They were swept once by hand, over 30 drawn records at the middle of 30 counties.
+The draws took a field's kind from the readiness engine's demonstration record, which holds few of the site page's
+fields, so a field the page reads as a name was drawn as a number and most of what the sweep showed was its own
+draws. Four things it showed were the lines' own.
+
+| Line | What was said | Of | Now |
+|---|---|---|---|
+| streams | "unnamed stream stream 14 m" | a stream the record gives no kind | "unnamed stream 14 m" |
+| power | "in 1 projects" | a county with one project queued | "in 1 project" |
+| power | "in 0 projects, 0 MW with a signed agreement" | a count and a figure the record lacks | left out |
+| power | "planned: None 1.2 mi away" | a planned project ERCOT's plan gives no name | "planned: an unnamed project" |
+
+A signed-agreement figure of nought on the record is still said, as it is.
+
+### What moved
+
+- **`platform/etl/sitelines.py`.** `streams_line` says a stream with no kind once, and a named one with no kind
+  without brackets. `power_line`'s ERCOT queue counts one project as one and leaves out a count or a figure the
+  record lacks. `upgrade_clause` says a project with no name is unnamed.
+
+### What is not done
+
+- **The sweep is not in the suite.** To be worth running, its draws need each field's kind as the index holds it,
+  and no record of the index is on this machine. The sweep's script was not put in the repository.
+- **What else it showed was read and left:** a source's own words printed as they are (a measured value written
+  ".062", FEMA's revalidation status "None" quoted as FEMA's), real noughts (a projected demand of nought in 2080, an
+  aquifer's modelled availability of nought), and the draws' own numbers where the page reads a name.
+
+### Tests
+
+A new block of three checks: the stream line, the queue, and the planned project, each with the figure missing and
+with it on the record. The golden rows are unchanged. The ETL suite passed in full on this machine: 9,553 checks, where
+it had 9,550, three more.
+
+## Two more site lines a typed sweep found printing a missing value (2026-12-19)
+
+The sweep of the site page's lines was run again by hand, over 40 drawn records, with each field drawn as the line's
+own code reads it: a number where the code reads one, a name where it reads a name, and a field the code does not
+show drawn by its name's ending. Two more things it showed were the lines' own.
+
+| Line | What was said | Of | Now |
+|---|---|---|---|
+| enforcement | "1 quarters out of compliance" | a facility out of compliance for one quarter | "1 quarter" |
+| groundwater evidence | "TWDB GWDB , well locations" | a record with no GWDB vintage | "TWDB GWDB, well locations" |
+
+The groundwater evidence line's other ending, for a tract with no observation well near it, already left the vintage
+out. What else the sweep showed was its own draws: a count drawn as 1.2, which no record holds, printed "1" beside a
+plural that a count of one would have made singular.
+
+### Tests
+
+A new block of two checks: the enforcement line at one quarter and at three, and the groundwater evidence line with
+a vintage and without. The golden rows are unchanged. The ETL suite passed in full on this machine: 9,555 checks, where
+it had 9,553, two more.
+
+## The management zones a district's rules draw, said in the water read (2026-12-19)
+
+**Why.** Seventy-one entries of the rules store say, in `management_zones`, whether a district's rules draw zones,
+and the districts table showed only that the topic was read. Nineteen districts' rules draw zones, or make them the
+frame of permitting. What turns on the zone differs: a production figure, a well's spacing and tract size, a cut in
+drought, or which rules apply at all. The water read said the zones of two, whose figures turn on them: Middle
+Trinity GCD's two counties and Colorado County GCD's line. Of the other seventeen it said nothing.
+
+### What moved
+
+- **`data/water/district_rules.yaml`.** Seventeen entries hold `zones_in_brief`: one sentence, `says`, of what the
+  zones are and what turns on them, written from the entry's own `management_zones`; where the record's county
+  settles the zone, `by_county` (each zone's whole counties) with `otherwise` (the zone of the district's other
+  counties), or `in_counties` (the only counties a zone lies in); and `ask`, what to ask the district where the
+  county does not settle it. The header lists the field. Red River GCD's rules only let the Board create zones,
+  and its entry records none, so it holds no brief.
+- **`readiness.py`.** The water read says the zones as a fact of the district. `zone_placed` names the tract's zone
+  where its county settles it: North Plains GCD's Management Zone 1 or 2, each a group of whole counties, and the
+  Edwards Aquifer Authority's Uvalde Pool or San Antonio Pool, whose critical-period cuts differ. A tract in Bastrop
+  County is said to lie outside Lost Pines GCD's GMZ 1, which is drawn only in Lee County. Elsewhere the read asks
+  the district which zone the tract lies in, and the research plan sends the question to the district. A zone of
+  kind (Victoria County's and Texana's deep-saline zones) is said and not asked: it turns on what lies beneath the
+  tract, which no layer here holds.
+
+### What is not done
+
+- **No figure moves, and no score.** Headwaters GCD's East Kerr Management Zone caps a new permit at 65,000 gallons
+  an acre a year against 80,000 elsewhere in Kerr County. The read still multiplies out the higher figure, the
+  entry's scalar, and now says the lower one beside it. Giving that entry the form Colorado County's has, with the
+  zone as the thing a need between the two figures turns on, is the next step.
+- **Spacing and curtailment** are still shown only in the districts table, and the read still asks the district
+  about spacing in general words: the fields are long readings, not sentences for a parcel.
+- **No zone is mapped here.** Where a zone is a line on a district's map, the read asks for it.
+
+### Tests
+
+A new block of four checks: the entries that hold a brief against those whose rules draw zones, the zone named from
+the county in two districts and asked for without one, a county outside every zone, a zone the county does not
+settle and a zone of kind, and each of the seventeen entries adding its fact and its zone or question, routed to
+the district, with the score, the penalties and the estimates as they were without it. The ETL suite passed in full
+on this machine: 9,559 checks, where it had 9,555, four more. One older check is restated: Central Texas GCD's read
+had two facts and has three, and the check counts the other two. The seven golden rows that read the store by hash
+were stale with no word moved, and are stamped again.
+
+## Headwaters GCD's figure held to its East Kerr zone (2026-12-19)
+
+**Why.** Headwaters GCD's rules cap a new Operating Permit at up to 65,000 gallons an acre a year in the East Kerr
+Management Zone, mapped in Appendix D of the rules, and at up to 80,000 in the rest of Kerr County (Rules 7.A.1 and
+7.A.3). The entry held the 80,000, 0.245 acre-feet, as its figure, and the water read multiplied it out on every Kerr
+County tract. A need between the two figures was called supported, and scored so, on a tract that may lie in the zone.
+The section above left this as the next step.
+
+### What moved
+
+- **`data/water/district_rules.yaml`.** The entry's figure is the zone's 65,000 gallons, 0.199 acre-feet, the lower
+  of the two, and `figure_by_management_zone` holds the 80,000 of the rest of Kerr County beside it, with the
+  sentence and the rules that set them: the form Colorado County GCD's two zones take. The basis keeps its
+  quotations and adds a sentence saying which figure the scalar is. The entry's `zones_in_brief` went: the figure
+  asks for the zone itself, and would have asked twice.
+- **What the read says.** The tract's figure is multiplied out at the zone's figure, the rest of the county's beside
+  it, and the District is asked which zone the tract lies in. On 200 acres, 40 acre-feet a year in the zone and 49
+  outside it: a need of 30 is supported, as before; one of 45 now turns on the zone, where it was called supported,
+  and scores eight points less; one of 60 is short in either zone.
+
+### What is not done
+
+- **No zone is mapped here.** A Kerr County tract's zone is on the District's map, and the read asks for it.
+- **Stored text keeps the older figure.** The Hill Country video's stored reads (its `properties.json`) say 0.245
+  of one Kerr County tract, until that script is next run against the portal.
+- **The rest of Rule 7** is as it was read: permits issued in the zone before June 15, 2022 keep 80,000 gallons,
+  and the read speaks of a new permit.
+
+### Tests
+
+A new block of three checks: the entry's two figures and its basis, the read's cap sentence and its question, and
+the read at three needs on 200 acres. Three older checks are restated: the conversion check holds both figures, the
+zones block counts sixteen briefs, Headwaters GCD now among the districts whose figure turns on a zone, and
+Colorado County GCD's block allows a second entry with a figure by zone. The ETL suite passed in full on this
+machine: 9,562 checks, where it had 9,559, three more.
+
+## How a district's rules can cut permitted production, said in the water read (2026-12-19)
+
+**Why.** A permit's volume is the board's to cut. Rules do it by threshold levels of drawdown, by proportional
+adjustment within a zone, in a declared depletion area or drought, or permit by permit after a hearing, and a
+drought stage can halt new permits. Fifteen entries hold a reading of how in `curtailment`, and others in their
+`moratorium` reading, where the two topics were read under one field. The districts table showed only that the
+topic was read, and the water read said none of it: a buyer counting on a permit's volume was told the ceiling
+and not how it can come down.
+
+### What moved
+
+- **`data/water/district_rules.yaml`.** Twenty-seven entries hold `curtailment_in_brief`. `says` is one sentence of
+  how a cut comes, written from the entry's own reading: fourteen of the fifteen `curtailment` readings, and
+  thirteen `moratorium` readings that describe a cut (Brazos Valley GCD's and Pineywoods GCD's threshold levels,
+  Rusk County GCD's ladder, Barton Springs/Edwards Aquifer CD's drought-stage cuts of 20 and 30 percent,
+  Southwestern Travis County GCD's halt on new wells and permits in D-4 Exceptional Drought, Duval County's and
+  Kenedy County's drought emergencies, and others). `ask` is what to ask the district: whether a cut is in force,
+  since an order, a resolution or a declared stage is outside the rules. Mid-East Texas GCD's rules cut permit by
+  permit after a hearing, so its entry asks nothing. The Edwards Aquifer Authority's critical-period cuts are said
+  with its two pools (the section before last). The header lists the field.
+- **`readiness.py`.** The water read states the brief as a fact of the district ("…'s rules on curtailment: …")
+  and asks the district its question, which the research plan sends there. The question is not one a written
+  volume answers, so it is not among the sized questions a volume on file closes. No score moves.
+- **A word the presentation leaves out.** Hemphill County UWCD's reading says its depletion orders reach rig supply
+  wells. The developer presentation drops a line with an oilfield word in it, so the brief says "wells that need no
+  production permit", which is what a rig supply well is there, and the line is kept.
+
+### What is not done
+
+- **The rest of the readings.** About fifteen more `moratorium` readings describe something short of a schedule, a
+  drought plan outside the rules, a reserved power or a review: Panhandle GCD's 50/50 standard, Coastal Plains' and
+  Coastal Bend's Palmer stages, Hudspeth County UWCD's allocation that falls with the aquifer, Culberson County
+  GCD's proportional reduction and others. They are left for a batch of their own.
+- **Whether a cut is in force** is not known here for any district: the read asks.
+
+### Tests
+
+A new block of three checks: the entries that hold a brief against the readings they are written from, the read's
+fact and its question in three districts, one of them Southwestern Travis County GCD's drought halt and one that
+asks nothing, and each of the twenty-seven entries adding its one fact and at most one question, routed to the
+district, with the score, the penalties and the estimates as they were without it. The ETL suite passed in full on
+this machine: 9,565 checks, where it had 9,562, three more. One older check is restated again: Central Texas GCD's
+read has four facts now, its zone and its curtailment after the cap, and the check counts the other two.
+
+## Ten more readings of how a district can cut production, said in the water read (2026-12-19)
+
+**Why.** The section above left the `moratorium` readings that describe a cut or a halt short of a schedule. Ten of
+them describe one plainly enough to say: a review against the desired future conditions, a drought plan outside the
+rules, a depletion area, a reserved power to pro-rate, a cut of transport wells at a falling water level, a study
+area, an allocation that falls with the aquifer, a proportional reduction, and a ceiling on new permits.
+
+### What moved
+
+- **`data/water/district_rules.yaml`.** Ten more entries hold `curtailment_in_brief`, each written from its own
+  `moratorium` reading, with what to ask the district: Panhandle GCD (its 50/50 Standard, the five-year review of
+  the maximum allowable production and the power to amend every permit), Sutton County UWCD and Medina County GCD
+  (drought plans outside the rules), Coastal Bend GCD (a Critical Groundwater Depletion Area, where its drought
+  stages only encourage cuts), Corpus Christi ASRCD (a reserved power to pro-rate), Menard County UWD (transport
+  wells cut at 85 percent of their static levels), Plum Creek CD (study areas), Hudspeth County UWCD No. 1 (an
+  allocation that falls as the aquifer falls, to nought for Operating Permits at 3,580.0 feet), Culberson County GCD
+  (a proportional reduction, permits not for historic use first) and Bee GCD (new permits stop at the modeled
+  available groundwater).
+
+The water read says each, as it says the twenty-seven before them, and no score moves.
+
+### What is not done
+
+- **Readings that order nothing** hold no brief: Coastal Plains GCD's drought stages only encourage cuts, Sterling
+  County UWCD's monitoring only notifies, and Mesa UWCD's study areas measure. Nor do Red Sands GCD and Plateau
+  UWCSD, whose rulebooks are scans this machine holds no text of.
+- **The rest** are readings of an absence, a power the rules reserve without a mechanism, or a plan the applicant
+  files, and say nothing a parcel's read needs.
+
+### Tests
+
+A new block of two checks: the read's fact and question for Hudspeth County UWCD No. 1 and Bee GCD, and no brief
+where a reading orders nothing or the rulebook is a scan. The block above is restated to count thirty-seven briefs.
+The ETL suite passed in full on this machine: 9,567 checks, where it had 9,565, two more.
+
+## The district's own questions in its inquiry letter (2026-12-19)
+
+**Why.** The Verification card drafts a letter to the tract's groundwater district. It asked what any district could
+be asked: whether the volume is permittable, the permit class, the spacing rule, any moratorium, management-zone limit
+or desired-future-condition constraint, and the application steps. The water read now asks more of the tract, from
+the district's rules as the store holds them. It asks which management zone the tract lies in, whether a cut is in
+force, which application step a need reaches, and what moving water out takes, and the research plan sends each of
+those to the district. The letter did not carry them, so the district was asked generically about what the read
+could ask specifically.
+
+### What moved
+
+- **`platform/portal/verify.py`.** `district_questions` takes the confirm lines of the site's water read that the
+  research plan sends to the district (`research.classify`, the same routing), in the read's order, each without
+  the district's name the read opens it with. The letter lists them after its general asks, under "From the
+  district's rules as we have read them, we ask you to confirm or answer", lettered a, b, c. The read's general
+  permit question ("the operating permit itself — spacing, tract size and the volume the board grants") is left
+  out: the letter's general asks cover it. For a 200-acre Bell County tract in Clearwater UWCD at a data center's
+  1,500 acre-feet, the letter asks four things in particular. It asks about the Well Completion Report the rules
+  ask from 5 acre-feet a year, which of the District's five management zones the tract lies in, whether
+  proportional adjustment regulations are in force in that zone, and how moving water out is permitted.
+- **What stays.** A letter drafted for a site with no water read beside it, or addressed to another authority, is
+  as it was, and the will-serve letter to a CCN holder is unchanged. Nothing is sent: a letter is a draft on the
+  card until someone sends it.
+
+### Tests
+
+A new block of two checks: the Clearwater UWCD letter's four questions, in order, without the district's name or
+the general permit question, placed between the letter's own asks and its attachments, and none in the will-serve
+letter; and a site with no water read, or a letter to another authority, asked as before. The ETL suite passed in full
+on this machine: 9,569 checks, where it had 9,567, two more.
+
+## A district's zones and curtailment rules in the oilfield lens (2026-12-19)
+
+**Why.** The oilfield lens's supply part is "water an oilfield draws near here, and the rules on drawing it". It said
+a district's own oilfield rules, its enabling law and its records. The rules store now holds, for a great many
+districts, what their management zones decide and how their rules can cut a permit's volume or halt new permits, and
+the water read says both. They are rules on drawing water as much as the oilfield block's, and a frac-water supply
+well is held to them like any other permitted well.
+
+### What moved
+
+- **`platform/etl/districtoilfield.py`.** `briefs` gives a district's management zones and its rules on
+  curtailment, each in the one sentence its entry holds it in, framed as the water read frames them, and nothing for
+  a district the store does not hold or one that was dissolved.
+- **`platform/etl/oilfieldlens.py`.** The supply part says them, one fact each (row `district_rules_in_brief`), for
+  each district the point lies in, dated as the district's other rules are, beside TWDB's district map. They come
+  after the district's oilfield rules and before its enabling law and its records. Unlike the oilfield rules, they
+  are said whether or not the supply row speaks of the district: the row does not carry them. The module's own
+  account of the facts it adds says so.
+
+### Tests
+
+A new block of two checks: Clearwater UWCD's two facts in the supply part, with their reach, their stores and their
+place, whether or not the supply row speaks; and none for a dissolved district or one the store does not hold, and
+one for the Edwards Aquifer Authority, whose entry holds its pools and no curtailment brief. The ETL suite passed in
+full on this machine: 9,571 checks, where it had 9,569, two more.
+
+## A district's spacing rules in brief, in the water read and the oilfield lens (2026-12-19)
+
+Eighty entries of `district_rules.yaml` hold, in `spacing`, a reading of how far a new well stands from the
+property lines and from other wells. The water read said none of it: it asked the district for the spacing with the
+rest of the operating permit. Twenty now hold `spacing_in_brief`: the first twenty in the store's order that hold a
+reading, but Garza County UWCD's and Lone Wolf GCD's, whose rules are scans, and Uvalde County UWCD's, whose
+distances were not extracted. Each says the rule in one sentence written from the entry's own reading (`says`),
+with no word the developer presentation drops. Sixteen give the one distance from every property line the rules ask
+of a well they name (`line_ft`, with `line_for`), the least they set where it grows with a well's size: from 50
+feet, at North Texas, Prairielands, Upper Trinity, Post Oak Savannah and Brazos Valley GCDs and Evergreen UWCD, to
+330, at Sterling County UWCD outside the City of Sterling City. Four give none: Middle Trinity GCD's distance from
+the line turns on the management zone, Trinity Glen Rose GCD lets a pressure-cemented well come nearer, and
+Bluebonnet GCD and Clearwater UWCD state no figure in text. Three ask the district what the rules leave to it:
+Bluebonnet GCD the spacing it would set from an application's report, Clearwater UWCD the figures of its three
+images, and Prairielands GCD the distance its formula gives a larger well.
+
+The water read says the rule as a fact of the district, after its management zones and its rules on curtailment. A
+tract smaller than a circle whose radius is that distance has no point that far from all its lines, whatever its
+shape: were it one circle, its centre would lie nearer the edge. The read then asks whether the district would
+grant an exception to its spacing rule. Of a Sterling County tract of 5 acres it says that, were the tract one
+circle, its centre would lie 263 feet from the edge, short of the 330 feet the rules ask; a circle of 330 feet is
+7.85 acres. The research plan sends the question to the district, and so the inquiry letter asks it. No score,
+penalty or estimate moves.
+
+The oilfield lens's supply part says the same sentence, dated as the district's other rules are
+(`districtoilfield.briefs`). Clearwater UWCD's facts there are now three, its zones, its curtailment and its
+spacing, and the lens block's check is restated for the third. The inquiry letter to Clearwater UWCD asks five of
+the district's own questions where it asked four, the figures of its spacing images the fourth, and the letter
+block's check is restated for it.
+
+Sixty entries still hold their spacing only in the reading, for the next batches in the store's order. A new block
+of three checks holds the twenty briefs, the read of a small Sterling County tract either side of 7.85 acres, and
+each entry's one fact, its one question at most, its unmoved score and the lens's sentence. The ETL suite passed in
+full on this machine: 9,574 checks, where it had 9,571.
+
+## Twenty more districts' spacing rules in brief (2026-12-19)
+
+The next twenty entries in the store's order that hold a spacing reading, Central Texas GCD to Hemphill County
+UWCD, hold it in `spacing_in_brief` as the section before describes, each written from the entry's own reading.
+Fourteen give the one distance from every property line the rules ask of a well they name: 50 feet at most of them,
+100 at Wintergarden, McMullen, Kenedy County and Coastal Plains GCDs (Coastal Plains asks it of a well with a
+casing of 7 inches or more), 300 at Llano Estacado UWCD, of a permitted well, and 300 yards at Kinney County GCD,
+which a non-exempt well keeps from a neighbouring line unless the neighbour files a statement of no objection. Six
+give none. Victoria County, Refugio and Texana GCDs set a well back from the boundary of its tract by its rate, a
+foot for each gallon a minute, and Sutton County UWCD and Coastal Bend GCD space a well from other wells by its
+rate or its permitted volume and leave the line to the state's rules. Colorado County GCD lets a well come within
+five feet of the line, cemented as its rule sets out. None leaves a figure to the district, so none adds a question
+of its own.
+
+A circle of 300 yards is 58.42 acres. The read of a Kinney County tract of 50 acres asks the District whether it
+would grant an exception to its spacing rule, since were the tract one circle its centre would lie 832 feet from
+the edge; of 58.4 acres it asks the same at 899 feet, and of 58.5 acres nothing. Llano Estacado UWCD's 300 feet is
+6.49 acres.
+
+Forty entries hold their spacing in brief now, and forty only in the reading. The first spacing block's check of
+the briefs is held to the first twenty. Central Texas GCD's fact count, restated twice the same day for its zone
+and its curtailment, is restated for its spacing: five facts, the two counted being the others. The oilfield lens
+block's check of the Edwards Aquifer Authority, whose entry held only its pools in brief, is restated for its
+spacing, a second sentence. A new block of two checks holds the twenty briefs and the read of a Kinney County tract
+either side of 58.42 acres; the first block's loop already holds each brief's one fact, its unmoved score and the
+oilfield lens's sentence, for all forty. The ETL suite passed in full on this machine: 9,576 checks, where it had
+9,574.
+
+## The narration builder says one well and one acre-foot, and a volume under one (2026-12-19)
+
+The sweep of 2026-12-15 left two faults in the video's narration builder, `platform/video/ctx/build_narration.py`
+("The sweep, for what is not yet swept", under Still to do). It read the water read's cap sentence by a pattern of
+its own that took the tract's volume as a whole number alone. Since the water read says a volume under one
+acre-foot to two decimals, or as under 0.01 (`readiness._afy`), a tract whose volume is under one acre-foot got no
+narrated line of the cap. It said a count of one well as "1 water wells on record", with a median depth, level and
+yield of the one, and a figure of one as "1 acre-feet".
+
+The builder's pattern is now a constant, `CAP`, the read's own pattern widened at the volume: it reads "0.50" and
+"under 0.01" as the page prints them. The line says the figure and the volume with their noun (`acre_feet`): one
+acre-foot as one, a volume about as before, and one under 0.01 without the about. One well is said as one, with its
+own depth, the level its water was found at and its yield.
+
+The builder runs against a live portal and is not imported by the suite. A new block of two checks reads its
+pattern and its `acre_feet` out of its source and runs them on the read's own sentences of McMullen GCD's cap, of
+200 acres, of 1 acre and of a sliver of 0.002 acres, and holds the wells line's words. Two checks that held the
+builder to the read's own pattern hold it to that pattern widened at the volume (the blocks of Middle Trinity GCD's
+zones and of Lost Pines GCD's aquifer units). The video is not made again here, and the memos and narration already
+delivered stand as dated. The ETL suite passed in full on this machine: 9,578 checks, where it had 9,576.
+
+## The rest of the districts' spacing rules in brief: seventy of eighty (2026-12-19)
+
+Every entry after the second batch in the store's order that holds a spacing reading now holds it in
+`spacing_in_brief`, but the seven whose rules are scans: thirty more, Barton Springs/Edwards Aquifer CD to
+Culberson County GCD, seventy of the eighty in all. Twenty-five give the one distance from every property line the
+rules ask of a well they name: most 50 or 100 feet, 135 at Goliad County GCD, of an exempt domestic well short of a
+variance, 150 at Permian Basin UWCD and Pineywoods GCD, 300 at Wes-Tex GCD and at Mesa UWCD, which asks it of a new
+permitted well short of the neighbour's waiver, and 660 at Glasscock GCD, of a well drilled since April 15, 1986.
+Five give none. Northern Trinity GCD spaces a well from registered wells alone, and Culberson County GCD by a
+quarter mile from any well its permittee does not own, a rule keyed to ownership and not to the property line. Rusk
+County GCD sets a well back by its rate, Crockett County GCD lets a pressure-cemented well come nearer the line,
+and Southeast Texas GCD leaves the distances to the state's rules. Guadalupe County GCD's Carrizo wells are spaced
+by an ellipse along the beds, and its brief says so; the read holds a tract only to its line of at least 100 feet.
+
+A circle of 660 feet is 31.42 acres. The read of a Glasscock County tract of 30 acres asks the District whether it
+would grant an exception to its spacing rule, since were the tract one circle its centre would lie 644 feet from
+the edge; of 31.4 acres it asks the same at 659 feet, and of 31.5 acres nothing.
+
+The ten entries that keep their spacing only in the reading are the nine whose rules are scans, Garza County, Lone
+Wolf, Plateau, Red River, Red Sands, Coke County, Southern Trinity, Clear Fork and Starr County, and Uvalde County
+UWCD's, whose distances were not extracted. A new block of two checks holds the thirty briefs, the ten left, and
+the read of a Glasscock County tract either side of 31.42 acres; the first spacing block's loop holds each brief's
+one fact, its unmoved score and the oilfield lens's sentence, for all seventy. The second block's count of forty is
+held to the first forty-three entries. The ETL suite passed in full on this machine: 9,580 checks, where it had
+9,578.
+
+## A rule that reaches a data center at any volume: Evergreen UWCD's Rule 7.13 (2026-12-19)
+
+"A use the rules single out", under Still to do, said that Evergreen UWCD's Rule 7.13 asks a monitoring well of any
+permit for power generation or a data or computing center, at any volume, and that the water read, told no use,
+said the requirement only where a need passed the rule's 4,000 acre-feet a year. The read is told the target's use:
+the portal's targets carry it, and `as_a` says it. A data center's assumed 1,500 acre-feet a year was told nothing
+of the rule.
+
+The rule's item in `application_thresholds` now names the uses it reaches whatever their volume,
+`at_any_volume_for: [data_center]`, and the store's header documents the field. A target of such a use is told so
+in place of the line its need would bring: "Evergreen UWCD: the rules ask a well provided to the District for
+monitoring of any permit for a data center, whatever its volume (Rule 7.13)". The research plan sends the question
+to the District, and so the inquiry letter asks it. An industrial site of 6,000 acre-feet a year is told of the
+rule by its volume, as before. No target is a power plant, so the rule's other use has no target to reach.
+
+A new block of one check holds the item, the line for a data center of 1,500 and of 6,000 acre-feet a year, said
+once, the industrial site's line by its volume, and the question's route. The check that holds every application
+threshold to its form is restated to admit the field, a list of the portal's target uses. The ETL suite passed in
+full on this machine: 9,581 checks, where it had 9,580.
+
+## Uvalde County UWCD's spacing, read from its Rule 12.1 (2026-12-19)
+
+Uvalde County UWCD's entry said that Rule 12 governs spacing and production together and that its distances were
+not extracted, the one entry short of a brief whose rules are held as text. Its rules as revised November 28, 2023
+are held, and Rule 12.1 was read the same day into the entry's `spacing` and in brief. A new or re-equipped well
+applied for on or after December 10, 2002 stands from the nearest existing well, in any formation, one foot for
+each gallon a minute of the combined production rate of the two wells, never more than 1,500 feet, and the owner
+may lower either rate to meet it. Older wells are exempt unless re-drilled or re-equipped, the Board may enter
+special orders, and a voluntary subdivision gets no exception to prevent confiscation. Rule 12.1 sets no distance
+from a property line, so the brief gives none.
+
+Seventy-one entries hold their spacing in brief. The nine left are the scans: Garza County, Lone Wolf, Plateau, Red
+River, Red Sands, Coke County, Southern Trinity, Clear Fork and Starr County. Three checks of the day's spacing
+blocks are restated for it: the first block's check holds its first twenty, the second block's count is forty-one
+of the first forty-three, and the last block's list of the entries left is the nine. A new block of one check holds
+the reading, the brief and the read's line. The ETL suite passed in full on this machine: 9,582 checks, where it had
+9,581.
+
+## The film's market line and the presentation's market card say whose median it is (2026-12-19)
+
+**What was wrong.** The Central Texas film says of its Lampasas County tract: "Market: the Census puts Lampasas
+County's median home value at $335,800 and median rent at $1,250 a month". Those are the medians of census tract
+48281950302, the only one of the county's six with them; the county's are $250,400 and $1,059. Its Bell County and
+Gillespie County lines are the same: $311,200 and $1,083 are census tract 48027023404's, against Bell County's
+$241,000 and $1,224, and $368,600 and $1,276 are census tract 48171950200's, against Gillespie County's $460,700 and
+$1,340. The housing summary (`market.summary`) holds the census tract's medians wherever the parcel's tract is in the
+Census store, the county's only where it is not, and says which in its `level`. The narration builder
+(`platform/video/ctx/build_narration.py`) and the presentation's market card (`platform/portal/static/present.js`)
+called every one the county's. The card also printed a median the Census codes at the top or bottom of its table as
+dollars: $2,000,001 for "$2,000,000 or more", which 11 of the store's 6,896 tracts hold for the home value, and
+$3,501 a month for "$3,500 or more", which 39 hold for the rent. And the builder's wells line formatted the water
+desk's median depth and depth to water without a check, so a tract whose drillers' reports give neither stopped the
+build.
+
+**The change.**
+- `market.summary` carries the Census's own words for a coded median beside the figure, `value_coded` and
+  `rent_coded`, from the store's table of coded values: "$2,000,000 or more" and "$9,999 or less" for the home value,
+  "$3,500 or more" and "$99 or less" for the rent. `top_coded_value` stays.
+- The presentation's market card names the census tract or the county the medians are of ("Census tract median home
+  value"), prints a coded median in the Census's words, and says a median the Census does not publish (the home value
+  of 380 tracts, the rent of 443) as not published, where it printed a dash.
+- The narration builder says its market line from a helper, `market_line`: "the median home value in this land's
+  census tract" or "in Lampasas County", a coded median in the Census's words, a median not published left out, no
+  line where neither is, and FHFA's five-year change down where it fell, where a fall was said as up by a negative
+  figure. Its wells line is a helper too, `wells_line`: it says the depth, the depth to water and the yield the
+  reports give, and leaves out a median they do not.
+
+**What the suite holds.** A block of four checks (this section's title, at the end of `test_etl.py`) reads both
+helpers out of the builder's source and runs them: Lampasas's census tract and county medians, each said as its own;
+a fall in FHFA's index said down; Dallas County's census tract 48113007604 at "$2,000,000 or more" and Collin
+County's 48085030302 at "$3,500 or more" a month; nothing said where neither median is published; and wells with
+every median, one well with a depth alone, and wells with none. It holds the card's source to its new labels. The
+narration builder's block of the same day holds unchanged.
+
+**What is not changed.** `platform/video/ctx/narration.json` is the film's script as it was recorded on 18 October
+2026, and still holds the three lines. The film says them until it is built and recorded again from a running portal,
+which needs the county rolls and the demonstration login, neither on this machine ("Still to do"). The portal's own
+housing line (`app.js`) already named the level, and said a top-coded value as "$2M+".
+
+## The house-price index says whose it is and which years, and fiber at nought (2026-12-19)
+
+**What was wrong.** The film said FHFA's five-year change as "FHFA's index is up 68% over five years", and the
+presentation's market card as "House prices +67.8% over five years, +28.5% over one (FHFA, 2025)". The figure is
+census tract 48281950302's series, from 2020 to 2025; Lampasas County's own is +63.2%. A census tract's series can
+stop early: Dallas County's census tract 48113007604's ends in 2021, and its "over five years" is 2016 to 2021. And a
+fiber distance of nought, a provider in the census block at the tract's centre, read "0.0 mi away" on the card, and
+the film would have said "0.0 miles away".
+
+**The change.**
+- The narration builder's market line says "FHFA's house price index for this land's census tract rose 68% from 2020
+  to 2025", or "for Lampasas County", and a fall as "fell".
+- The card's house-price row reads "Census tract house prices" or "County house prices": "+67.8% over 2020–2025,
+  +28.5% in 2025 (FHFA)".
+- The card's internet row and the builder's new `internet_line` say a provider at nought as "in the census block at
+  the tract's centre", as the site lines say "fiber to the premises in this census block".
+
+**What the suite holds.** A block of three checks (this section's title, at the end of `test_etl.py`): the builder's
+market line on the store's own FHFA rows for Lampasas's census tract (68%), the county (63%) and the Dallas census
+tract (24%, from 2016 to 2021); the internet line at nought and at two miles, and nothing without a provider; and the
+card's source. The first check of the block of "The film's market line and the presentation's market card say whose
+median it is" is restated for the new wording.
+
+## The film names each water plan, and the readiness text says a target as it states it (2026-12-19)
+
+**What was wrong.** The film's water line says "the State Water Plan projects Lampasas County's demand at 5,427
+acre-feet a year in 2030 and 6,419 in 2070, against 4,442 of existing supply in 2030". Those are the 2022 plan's
+figures. The page's line gives them under that plan's name, and adds the 2027 cycle's from the workbook read on
+2026-11-01, which the regional plans the Board adopted in 2026 make up: 6,230 acre-feet in 2030. The builder reads
+the card's head, which stops at the line's first dash, so it never saw the plan's name or the later figure. The gap
+matters most in the oilfield: Loving County's 2030 demand is 7,542 acre-feet in the 2022 plan and 12,050 in the
+2027 cycle. The film was recorded on 18 October, before the 2027 workbook was held, and said the latest figures
+then held; a film built now would have said the older plan's as "the State Water Plan". Separately, the readiness
+engine's text, the command line's read, said "0 MW · 0 acre-ft/yr" of a land investment, which states no load or
+need. The sweep held every line of the engine's lists but not the text's own line of the target.
+
+**The change.**
+- The narration builder's new `plan_line` reads the line's whole text and says "the 2022 State Water Plan projects
+  Lampasas County's demand at 5,427 acre-feet a year in 2030 ... ; the regional plans adopted in 2026 for the 2027
+  plan put its 2030 demand at 6,230". From the head alone it names no plan, as before.
+- `readiness_text` says a target's load and need only where the target states them, as the memo's head does:
+  "target: land investment · 100–5,000 acres".
+- `engine_sweep.sweep_readiness` holds the text's target line to the same tests as every other line.
+
+**The other defaults looked at.** A scan of the f-string fields that print `.get(key, 0)`, which the nought scan
+does not read, found 94 in 33 modules. Those looked at are written together with the field the line tests, so the
+default is never reached: a well test's rate in the drillers' reports, the water plan's decades, the evaporation
+quads, the memo's and geometry's net acres, a road's frontage, a pad's acres, the slope pass's three figures. Most of
+the rest are counts that are nought when nothing is counted. The scan is not added to the suite.
+
+**What the suite holds.** A block of two checks (this section's title, at the end of `test_etl.py`): the builder's
+plan line on the site line of Lampasas County and of Loving County, the 2027 figures read from the store so the
+workbook's next refresh does not break it, on the card's head alone, and on a line with no figures; and the text's
+target line for a land investment and a data center, which the sweep's tests pass and would have failed as it was.
+
+## A rulebook that carries no date counts its date as read in the districts table (2026-12-19)
+
+**What was wrong.** Llano Estacado UWCD's rules are held as text and read for every topic, but they carry no
+adoption, amendment or effective date anywhere, as the entry says in `undated`. The districts table showed the date
+open for good, with the next step "read the remaining topic, or say the rules have none: adopted / amended", though no
+reading of the held text could close it.
+
+**The change.** `district_table.none_of` counts the date read and absent where an entry says in `undated` that its
+rules carry none and holds no `as_of`, as it counts a rulebook that draws no management zone. The row says it in the
+table's words, "no date in the rules (read)", and its next step asks the District for the date. The table's count for
+the topic is 95 held, 5 open and 1 read with none; the 5 open are the authorities nobody here has read.
+
+**What the suite holds.** A block of one check (this section's title, at the end of `test_etl.py`): Llano Estacado's
+row, the one such entry, its words, its next step and the table's count. Three checks are restated: two, of the
+spacing reading of 2026-12-18 and the threshold reading of 2026-12-19, that held its date open, and one of the
+districts-table reading of 2026-12-15 that drew a read district's next step without the date. The to-do note on the
+topics the table still shows open gives the counts as they stand.
+
+## The film says whose acreage the net line's second figure is (2026-12-19)
+
+**What was wrong.** A short tract's lines in the film say its acreage once, by the roll or by the mapped polygon,
+and then "Net developable: 3,714.9 of 3,737.6 acres". The second figure is the drawn outline's. A line between says
+so only where the two differ by 5% or more, or where the outline alone puts the tract over the ask, as at Mason and
+Blanco. Kimble County's tract was said as 3,723 acres by the mapped polygon and then 3,737.6, and Burnet County's as
+3,882 acres on the roll and then 3,870.9, with nothing to say they are two measures.
+
+**The change.** The narration builder's net line says the outline's acreage from a helper, `outline_of`: "of the
+drawn outline's 3,737.6 acres" where the tract was said by another figure and no line between said whose the second
+is, and the bare figure where a line said it, or where the two are one figure. The recorded film keeps its lines.
+
+**What the suite holds.** A block of one check (this section's title, at the end of `test_etl.py`) runs the helper
+on Kimble's and Burnet's figures, on Mason's, which its own line explains, and on one figure said twice.
+
+## The film and the card say whose risk rating it is, and the tornadoes' own years (2026-12-19)
+
+**What was wrong.** FEMA's National Risk Index rates census tracts and counties. The hazards store gives a parcel its
+census tract's rating where the release holds the tract, and its county's otherwise, with the level beside it. The
+film's hazards line said every rating as the county's: "FEMA's National Risk Index rates the county relatively low"
+of the Lampasas County tract, where that is census tract 48281950302's rating and the county's own is very low, and
+"relatively moderate" of the Gillespie County tract, census tract 48171950200's, where the county's is relatively
+low. The presentation's card read "county level" of every rating. And the store's tornado count is every track since
+1950, the start of NOAA's tornado record, where the film said it under the hail record's start, "within 10 miles
+since 1996", and the card under the hail record's years, "(1996–2025, NOAA)". Bell County's 18 tracks since 1950, 9
+of them since 1996, were said as 18 since 1996, Lampasas County's 4 (3 since 1996) as 4, and Gillespie County's 6 (1
+since 1996) as 6. The memos delivered with the film give both counts. A count of one would have been said "1
+reports" and "1 tornadoes", a rating the release leaves out would have stopped the build, and a record with no end
+year would have printed "1996–null" on the card.
+
+**The change.**
+- The narration builder's new `hazards_line` says "FEMA's National Risk Index rates this land's census tract
+  relatively low", or "rates Lampasas County very low", and "Within 10 miles, NOAA records 37 reports of
+  inch-or-larger hail since 1996, and 4 tornadoes since 1950, 3 of them since 1996". Its helper `tornadoes` says
+  "all since 1996", "none since 1996" or "in 1996 or later" where the counts call for it, and one as one. The line is
+  left out where FEMA gives no rating.
+- The card's FEMA row reads "Relatively Low (census tract level, December 2025)", or "(county level, …)", and its
+  severe-weather row "37 hail reports of 1 in or more (1996–2025), 4 tornadoes since 1950, 3 of them since 1996
+  (NOAA)", one said as one, and a record with no end year said from its start.
+- The portal's comparison table already gives "tornado tracks 4 since 1950", and is not changed. The recorded
+  film's script, `narration.json`, keeps its lines.
+
+**What the suite holds.** A block of two checks (this section's title, at the end of `test_etl.py`): the builder's
+helpers on Lampasas's figures by tract and by county, on counts of one, on each case of the tornado clause and on a
+missing rating, and the card's two rows in `present.js`.
+
+## The film's counts of one, an empty checklist, and the roll's value by its own name (2026-12-19)
+
+**What was wrong.** Three lines said a count as a plural whatever it was: the film's tour would have said "1 items
+need confirmation", its rules line "1 cited items for Lampasas County, each with its status and date", and the
+presentation's rules card "1 cited rule items". A deep tract's checklist read "Needing confirmation: ." where nothing
+needed it. The film's value line took the first assessed figure in the value ledger and called it "the appraisal
+roll's land value": where the roll gives no land value, that figure is the appraiser's market value of the
+open-space land. And it said every value in millions, so a value under $50,000 would have read "$0.0 million". The
+recorded film says none of these where it can be checked: its counts are all above one, each deep tract has items
+needing confirmation, and its three values are in millions. Whether each was the roll's land value cannot be checked
+here, since the county rolls are not on this machine.
+
+**The change.** The narration builder's new `need_line` says "1 item needs confirmation" and "no item needs
+confirmation"; the rules line says "1 cited item for Lampasas County, with its status and date"; a deep tract's
+checklist says "Nothing on this tract needs confirmation." where nothing does; and the new `roll_value` names the
+figure it says, "The appraisal roll's land value" or "The appraisal district's market value of the open-space land",
+in millions from a million up and in dollars below. The card's rules line says one item as one. The recorded film's
+script, `narration.json`, keeps its lines.
+
+**What the suite holds.** A block of two checks (this section's title, at the end of `test_etl.py`): the two helpers
+on counts of none, one and seven and on values above and below a million under each name, with what they hand the
+speech helper, the four places that call them or changed, and the card's line.
+
+## The county's population change is said over its own years, 2020 to 2024 (2026-12-19)
+
+**What was wrong.** The roll's county growth field, `parcel.county_growth_5yr_pct`, is the Census's population
+estimate for July 2024 against its estimate for July 2020, four years, as `growth_bulk.py` says where it writes the
+field: the name keeps the horizon the scoring model expects. The site's growth line says it as "2020–24". The
+presentation's card said "+3.4% over five years", the county brief "Population grew 3.4% over five years", which of a
+county that lost people would have read "grew -1.2%", and the briefs' comparison table headed the row "Population
+growth, 5 years".
+
+**The change.** The card reads "+3.4% from 2020". The county brief's new `_growth_said` says "The county's population
+rose 3.4% from 2020 to 2024, by the Census's estimates", or "fell", or that it was about the same, and the table's row
+is "Population change, 2020 to 2024", signed. The field keeps its name.
+
+**What the suite holds.** A block of one check (this section's title, at the end of `test_etl.py`): the helper on a
+rise, a fall, no change and an empty field; the builder's two estimate columns; the brief's call and the table's
+row; and the card's row, the old wording gone from both files.
+
+## The film says the water-level trend as the aquifer's under the land (2026-12-19)
+
+**What was wrong.** The page's aquifer condition leads with the trend in the aquifer mapped under the land, where
+enough of that aquifer's wells in the county hold a long record, and gives the county's wells in every aquifer
+together beside it; where the middle half of the wells straddle zero, it says the median is "the middle of a
+disagreement rather than a trend". The film's water line took the lead's well count and median and said them "across
+the county", every time, and dropped the disagreement. Of the three deep tracts, as the memos delivered with the film
+give them:
+- Lampasas County: "Across the county, 4 wells with a long record show the depth to water grown by a median 0.03
+  feet a year". Those are the Trinity aquifer's wells under the tract, 2 falling and 2 rising, which the page calls a
+  disagreement; the county's 7 wells in every aquifer together give a median of 0.02 feet a year, rising.
+- Bell County: 48 wells, a median of 4.42 feet a year, said as the county's: the Trinity's wells under the tract, 47
+  of them falling; the county's 73 wells give 2.63 feet a year, falling.
+- Gillespie County: 20 wells, 0.11 feet a year, said as the county's: the Hickory aquifer's wells, 12 falling and 8
+  rising, a disagreement on the page; the county's 138 wells give 0.23 feet a year, falling.
+
+**The change.** The narration builder's new `trend_line` reads the item's whole text, not the head the water desk
+cuts at the first dash, and says "In the Trinity aquifer under this land, 48 wells with a long record show the level
+falling, the depth to water growing by a median 4.42 feet a year; 47 falling and 1 rising", then "Across every
+aquifer in the county, 73 wells give a median change of 2.63 feet a year, falling". A median the page calls a
+disagreement is said as one: "4 wells with a long record put the depth to water growing by a median 0.03 feet a
+year, but they split, 2 falling and 2 rising: a disagreement, not a trend". Where the page leads with the county, the
+line says "Across the county, in every aquifer together". The recorded film's script, `narration.json`, keeps its
+lines.
+
+**What the suite holds.** A block of one check (this section's title, at the end of `test_etl.py`): the helper on
+texts made by the page's own phrase function, `aquifercondition._phrase`, for an aquifer lead that disagrees, an
+aquifer lead that agrees and a county lead, on no text and on a flat median, with the page's county sentence held in
+its source.
+
+## The growth line says whose median household income it gives (2026-12-19)
+
+**What was wrong.** The growth line printed "median household income $64,250" with no owner, beside "jobs/sq mi in
+the tract", and credited "Census PEP and LODES". The figure is the census tract's median household income from the
+American Community Survey's 5-year estimates (table B19013), stamped by the growth pass, and the survey's top code for
+a tract, 250,001, would have printed as "$250,001". The housing line gives the tract's median from the later survey,
+with its margin, and says the top code in words; the two could read as one figure that disagrees with itself.
+
+**The change.** The growth line says "the tract's median household income $64,250 (ACS 5-year)", and the top code as
+"$250,000 or more". It names no vintage, since two passes have stamped the field from two surveys.
+
+**What the suite holds.** A block of one check (this section's title, at the end of `test_etl.py`): the line on an
+income and on the top code.
+
+## The film says a figure set by management zone as the page says it (2026-12-19)
+
+**What was wrong.** Two districts set their production figure by management zone: Colorado County GCD allows 1
+acre-foot a contiguous acre a year in Management Zone 2 and 10.5 as an average over three years in Management Zone 1,
+and Headwaters GCD 0.199 acre-feet in the East Kerr Management Zone and 0.245 in the rest of Kerr County. Where the
+record does not place a tract in a zone, the readiness engine's fact gives the lower figure, names its zone, and
+gives the other zone's figure beside it ("Headwaters GCD's figure held to its East Kerr zone"). The film's cap line
+read only the first figure, and would have said a Colorado County tract's cap as 1 acre-foot an acre, a tenth of what
+Management Zone 1 allows, with nothing to say the tract might lie there. No tract in the recorded film is in either
+district, and its script says no cap line.
+
+**The change.** The narration builder's new `zone_said` reads the zone clause of the fact and the cap line adds it:
+"…: about 3,000 acre-feet on this tract, the figure of Management Zone 2; in Management Zone 1 they allow 10.5
+acre-feet an acre as an average over three years, about 31,500 acre-feet on this tract, and the record does not place
+the tract in a zone." A district with one figure is said as before.
+
+**What the suite holds.** A block of one check (this section's title, at the end of `test_etl.py`): the helper on
+both districts' facts in the engine's form and on a fact with one figure, the engine's own clause held in its source,
+and the call in the cap line. Two checks that held the cap line's source to "on this tract{each}", McMullen GCD's of
+2026-12-15 and the narration builder's of 2026-12-19, are restated to the line with the zone clause; the batch's
+first `checks.sh` stopped on them.
+
+## The water desk's closed head says where the wells disagree (2026-12-19)
+
+**What was wrong.** The water desk shows each water line as a closed card whose head is the line cut to its claim,
+before its first dash or its second sentence, with the whole line on opening it, and the card shows 200 characters of
+the head. The aquifer condition's claim is its median, and where the middle half of the wells straddle zero, the line
+ends by calling that median "the middle of a disagreement rather than a trend". The cut kept the claim and dropped
+the words that take it back: Lampasas County's closed head read "4 wells with a fitted record show that the depth to
+water has GROWN by a median 0.03 ft/yr", of wells 2 falling and 2 rising. Gillespie County's 20 Hickory wells, 12
+falling and 8 rising, read the same way.
+
+**The change.** Where the whole line calls its median the middle of a disagreement, the head says "4 wells with a
+fitted record disagree, and their median, the depth to water GROWN by 0.03 ft/yr, is the middle of a disagreement
+rather than a trend", with "disagree" well inside the 200 characters the card shows. A line whose wells agree keeps
+its head as it was, and the line itself is not changed.
+
+**What the suite holds.** A block of one check (this section's title, at the end of `test_etl.py`): the desk's head
+of a line made by the page's own phrase function for wells that disagree and for wells that agree.
+
+## The county's other planned aquifers are said with their years (2026-12-19)
+
+**What was wrong.** The groundwater planning line gives the modeled available groundwater of TWDB's 2021 joint
+planning. It says the aquifer mapped under the parcel with its years, "Dockum 949 acre-ft/yr (2030–2080)", or a
+changing figure from its first decade to its last, and listed the county's other planned aquifers by their first
+decade's figure alone. Bailey County's Ogallala and Edwards-Trinity (High Plains) are planned at 65,138 acre-feet a
+year in 2030 and 32,675 in 2080, half as much, and the line read "65,138 acre-ft/yr" with no year; a constant figure,
+Bell County's Edwards (Balcones Fault Zone) 6,469, carried no years either. Of the counties in the table, 58 hold at
+least one changing figure beside a constant one.
+
+**The change.** The list says each of the county's other aquifers as the line says the one under the parcel:
+"Ogallala and Edwards-Trinity (High Plains) 65,138 acre-ft/yr in 2030 → 32,675 in 2080", and "Edwards (Balcones
+Fault Zone) 6,469 acre-ft/yr (2030–2080)". It still lists five at most.
+
+**What the suite holds.** A block of one check (this section's title, at the end of `test_etl.py`): the line for a
+Bailey County parcel over the Dockum and a Bell County parcel over the Trinity, read from the planning table held in
+the repository. The older check that a county's planned aquifers are listed where the one under the parcel is not
+planned ("MAG: TWDB's planning quantity, read as a county table and said as one") holds as it was.
+
+## The comparison table says a severe-weather record with no end year from its start (2026-12-20)
+
+**What was wrong.** The portal's comparison table gives the hail and wind record's years from the store's own
+periods, "(1996–2025)". The store's last year is the latest period it holds, and a store whose periods carry none
+would have printed "(1996–null)", as the presentation's card would have until the change of 2026-12-19 ("The film and
+the card say whose risk rating it is, and the tornadoes' own years").
+
+**The change.** The table says the years where the store gives an end year, and "since 1996" where it does not. The
+sweep note in the to-do list now names the narration builder's lines mended on the night of 2026-12-19 and the water
+desk's head.
+
+**What the suite holds.** A block of one check (this section's title, at the end of `test_etl.py`): the table's row
+in `app.js`.
+
+## The film says two aquifers under a tract as two (2026-12-20)
+
+**What was wrong.** The parcel's major-aquifer field joins every aquifer TWDB's major-aquifer map places at its
+point, and at the Bell County tract of the Central Texas film it reads "Edwards / Trinity": the Edwards and the
+Trinity, one above the other. The narration builder said it as one aquifer, "It sits over the Edwards / Trinity
+aquifer", a name close to the Edwards-Trinity's, which the film says of the Gillespie County tract; and the voice,
+which reads " / " as "or", said "the Edwards or Trinity aquifer", one or the other, where the map places both. The
+line of every county and the short film's water line said the field the same way, and the short film's line for a
+tract with no certificated provider would have said a missing aquifer or district as it is stored, "None" or "NONE".
+
+**The change.** The builder says each aquifer the field names: "It sits over the Edwards and Trinity aquifers, in
+the Clearwater UWCD.", and one as before, "the Trinity aquifer". A point inside two districts on TCEQ's layer, the
+Edwards Aquifer Authority's and another's, is in both, and the short film's line leaves out an aquifer or a district
+the record does not hold. The film recorded on 18 October 2026 keeps its line, and a note for Ethan in the to-do list
+says so ("For Ethan, 2026-12-20: the film's Bell County water line").
+
+**What the suite holds.** A block of three checks (this section's title, at the end of `test_etl.py`): the aquifers
+said from the field, two as two and one by its own name; a pair of districts said as both; and the three water lines
+saying them through the builder's helpers.
+
+## This file names Ethan rather than a gendered pronoun (2026-12-20)
+
+**What was wrong.** Ethan's pronouns are not stated, and this file gave Ethan a gendered pronoun in 66 lines, from
+the letters of October to the notes of December: of a decision left to Ethan, of the Gmail the letters went from, of
+a question waiting on Ethan's answer.
+
+**The change.** Each names Ethan, or says they, them or their: "Ethan's to decide", "from Ethan's Gmail", "until
+Ethan answers". Two sentences that stressed that Ethan did a thing in person say only that Ethan did it, and a row of
+the table of names in the repository's history speaks of the requester, as the row above it does. A paragraph that
+a change lengthened past the line limit is wrapped again, and nothing else in it changes. Two table rows, the
+FracFocus download's and the freshness table's row for the FracFocus store, were longer than the limit before and
+stay so.
+
+**What the suite holds.** A block of one check (this section's title, at the end of `test_etl.py`): no line of this
+file holds a masculine pronoun.
+
+## The short film says whose acreage it gives (2026-12-20)
+
+**What was wrong.** The roll records no acreage for the Kimble County tract, and its 3,723 acres are the mapped
+polygon's. The full film says so ("3,723 acres by the mapped polygon; the roll records no acreage"), and the short
+film's tour said it as it said the roll's figures of the other tracts: "Kimble: 3,723 acres, unincorporated." The
+short film's tract line said "on the roll" of whatever figure the page held, the full film's chapter subtitle and
+the short film's tour would have said a missing acreage as 0, and the lot line would have said a count of one as "1
+lots".
+
+**The change.** The short film says "3,723 acres by the mapped polygon" of the Kimble County tract and "on the roll"
+of a figure the roll records, a missing acreage as "no acreage on record", and "1 lot". The film recorded on 18
+October 2026 is not wrong, only silent on whose figure the Kimble County tract's is.
+
+**What the suite holds.** A block of two checks (this section's title, at the end of `test_etl.py`): the helpers'
+sayings, and the four lines saying the acreage and the lots through them.
+
+## Each of two overlapping districts gets its own part of the groundwater line (2026-12-20)
+
+**What was wrong.** TCEQ's district layer stamps a parcel inside two districts with both names, "Edwards Aquifer
+Authority / Medina County GCD". The groundwater site line looked each of its clauses up by the pair, and each found
+the first district alone: the other district's orders, fees, law, production, permits and replies went unsaid. Of
+nine pairs tried on 2026-12-20, eight with the Edwards Aquifer Authority and one of Bee and McMullen GCDs, the local
+district was the one left out in seven: Medina County GCD, Evergreen UWCD, Guadalupe County GCD, Plum Creek CD,
+Trinity Glen Rose GCD and Uvalde County UWCD beside the Authority, and McMullen GCD beside Bee GCD. Where the local
+district's name sorts first, Comal Trinity GCD's and Barton Springs/Edwards Aquifer CD's, the Authority's were left
+out. The line, the water read and the industrial card said the pair as one name, "Edwards Aquifer Authority / Medina
+County GCD permits wells", and two aquifers TWDB's map places at one point as one, "Edwards / Trinity aquifer"; the
+memo's row and the portal's card put both behind the slash that parts the aquifer from the district, "Edwards /
+Trinity / Clearwater UWCD".
+
+**The change.** `sitelines.py` gives each district its own part, `_district_part`, after a lead that names them:
+"TCEQ's district layer places the parcel inside two districts, Edwards Aquifer Authority and Medina County GCD, each
+with its own rules". A parcel in one district reads as it did. The line says two aquifers, major or minor, as two:
+"Edwards and Trinity aquifers", "minor aquifers Hickory and Marble Falls". The water read names both districts,
+"Edwards Aquifer Authority and Medina County GCD permit wells here", says that it follows the first of them whose
+rules are held here, as it did, and lists which of them permits a well there as a thing to confirm. It says two
+aquifers as two, and names an aquifer's description by the aquifer it describes, "Trinity: ...", where it named it
+by both. The industrial card says both as both, and the memo's row, the portal's tract card and comparison table and
+the presentation's water card show "Edwards and Trinity". A slash inside one district's name, "Barton
+Springs/Edwards Aquifer CD", parts nothing, as before.
+
+**Not changed.** The water read still follows one district's rules, the first held here, for its figures and its
+score: which district permits a well turns on the aquifer the well would draw from, which the record does not
+settle.
+
+**What the suite holds.** A block of five checks (this section's title, at the end of `test_etl.py`): the
+two-district line with each district's part and the aquifers said; a one-district line as before; the water read's
+facts and its thing to confirm; the industrial card; and the memo's, the portal's and the presentation's rows.
+
+## The Edwards Aquifer Authority's rules reach the Edwards alone (2026-12-20)
+
+**What was wrong.** The rules store gives the Edwards Aquifer Authority's rules as applying to "the Edwards Aquifer
+within the Authority's boundaries", and those boundaries take in whole counties where TWDB's maps place other
+aquifers under much of the land. A parcel stamped with the Authority and another district, "Edwards Aquifer
+Authority / Medina County GCD", was read by the first of them whose rules are held here, the Authority wherever its
+name sorts first: a parcel over the Trinity alone was held to rules that reach no well it could drill there, and not
+to Medina County GCD's, which do. The presentation's thresholds and the district questions of the verification
+letters picked the district the same way.
+
+**The change.** `readiness.district_rule` takes the parcel's record. Where the stamp pairs the Authority with
+another district, and the record maps aquifers under the parcel with no Edwards among them, it passes over the
+Authority; the Edwards-Trinity, a different aquifer, is not the Edwards. With the Edwards mapped, with nothing
+mapped, or with no record given, the first district held is read as before. The water read then says "the Edwards
+Aquifer Authority's rules apply to the Edwards Aquifer within its boundaries, and TWDB's maps place no Edwards
+aquifer under the parcel", follows the other district's rules, and no longer asks which of the two permits a well.
+The presentation's thresholds and the letters' district questions pick the district as the water read does, from
+the aquifer the site's overview carries.
+
+**What the suite holds.** A block of three checks (this section's title, at the end of `test_etl.py`): the district
+picked with the Trinity, the Edwards-Trinity, the Edwards, nothing and no record mapped; the water read's facts and
+its things to confirm; and the presentation's and the letters' picks.
+
+## The timeline names the district that would permit a well (2026-12-20)
+
+**What was wrong.** The entitlement timeline's permit step named a two-district stamp as one board: "Operating
+permit from Edwards Aquifer Authority / Medina County GCD", from the "Edwards Aquifer Authority / Medina County GCD
+board". And the district water-quality clause, which gives a district's own county-wide sampling where no sample is
+positioned near the parcel, matched the stamp by its first word alone: of a parcel in the Authority's part of
+Atascosa County, stamped "Edwards Aquifer Authority / Evergreen UWCD", it said nothing, where Evergreen UWCD's county
+sampling runs to 512 characters.
+
+**The change.** The step names the district that would permit the well. Where no Edwards is mapped under the parcel
+it passes over the Authority, as the water read does (`timeline.permitting`): "Operating permit from Medina County
+GCD". With the Edwards mapped it names both, "Operating permit from Edwards Aquifer Authority or Medina County GCD,
+by the aquifer the well draws from", before "Edwards Aquifer Authority's or Medina County GCD's board". One district
+reads as before. The water-quality clause reads each district of the stamp.
+
+**What the suite holds.** A block of three checks (this section's title, at the end of `test_etl.py`): the step for
+the Trinity, for the Edwards and the Trinity, and for one district; the timeline passing over the Authority on the
+same aquifers as the water read, seven of them tried; and the clause from a two-district stamp.
+
+## A two-district stamp is said as two in the other places that printed it (2026-12-20)
+
+**What was wrong.** Six more places printed a two-district stamp, "Edwards Aquifer Authority / Medina County GCD",
+as one name: the energy score's penalty ("... regulates production — permit required"), the energy leads export's
+district column, the springs line ("the district here is ..."), the memo's action ("Ask ... about permitted
+production"), the offers card's water path ("a permit path from ...") and the presentation's note on a lot's well
+("each lot's well under ...'s rules").
+
+**The change.** Each says the districts as two: "Edwards Aquifer Authority and Medina County GCD regulate
+production", "the districts here are ...". Where a permit is meant, the memo's action, the offers card and the lot
+note name the district that would permit the well, passing over the Authority where no Edwards is mapped under the
+parcel as the water read does, or both: "Ask Edwards Aquifer Authority or Medina County GCD, whichever permits the
+well, about permitted production". `readiness.names_said` lists names with "and" or "or". One district reads as
+before everywhere.
+
+**What the suite holds.** A block of three checks (this section's title, at the end of `test_etl.py`): the energy
+score's penalty for two districts and for one; the list and the offers card's permit path; and the leads export, the
+springs line, the memo's action and the lot note.
+
+## The guides and platform docs name Ethan rather than a gendered pronoun (2026-12-20)
+
+**What was wrong.** After this file's own sweep ("This file names Ethan rather than a gendered pronoun"), four
+knowledge guides (09, 13, 15 and 18, under `docs/knowledge/guides/`) and four platform docs (`RUN.md`,
+`data-rights.md`, `reclaimed-water-request.md` and `water-coverage.md`) still gave Ethan a gendered pronoun, in nine
+lines.
+
+**The change.** Each names Ethan, or says their: "without Ethan's review", "on their own computer". A paragraph that
+a change lengthened past the line limit is wrapped again, and nothing else in it changes. Two table rows and one
+line of a code block were longer than the limit before and stay so. The coverage doc's paraphrase of a district's
+rule, of an operator who produces above the rate the operator represented, keeps the rule's own word. The records
+of the water requests under `records_requests/water/` are left as they are: their sent copies carry a fixed
+placeholder where the requester's address stood, and the suite reads it as written.
+
+**What the suite holds.** A block of one check (this section's title, at the end of `test_etl.py`): the seven docs
+hold no masculine pronoun, and no line of the coverage doc that names Ethan does.
+
+## The water read says the parcel's other district's rule in one line (2026-12-20)
+
+**What was wrong.** Where a parcel lies in two districts that may each reach a well, the Edwards Aquifer Authority
+and Medina County GCD over the Edwards and the Trinity, the water read follows the first whose rules are held here
+(#346, "Each of two overlapping districts gets its own part of the groundwater line") and said nothing of the
+other's rule: of a Medina County parcel over both aquifers it gave the Authority's rules and not Medina County GCD's
+figures for a well in the Trinity or the Carrizo-Wilcox. And the read's figures by aquifer said a catch-all key after
+"the": "for a well in the any aquifer other than Carrizo-Wilcox, Trinity or Leona Gravel", of Medina County GCD's,
+and the like of Central Texas GCD's and Post Oak Savannah GCD's.
+
+**The change.** The read says the other district's production rule in one line beside its own, unscored: "Medina
+County Groundwater Conservation District, the parcel's other district, caps production by aquifer, in acre-ft per
+contiguous acre a year: 2 for a well in the Carrizo-Wilcox, 1 for a well in the Trinity, 0.5 for a well in any
+aquifer other than Carrizo-Wilcox, Trinity or Leona Gravel", with the entry's source and status. A district whose
+rules set one figure, a rule in brief, or no per-acre cap is said so; one whose entry says none of these is left out.
+Where the read passes over the Authority because no Edwards is mapped (#347), the Authority's rules are not said
+beside. A catch-all key reads "a well in any aquifer other than ...".
+
+**What the suite holds.** A block of three checks (this section's title, at the end of `test_etl.py`): the other
+district's line with the Edwards mapped and none without; the catch-all keys in the main read and the line; and a
+district whose rules set no per-acre cap.

@@ -1,8 +1,8 @@
 {
  "source": "conditions",
  "version": "refresh-inputs-1",
- "built": "2026-12-11",
- "commit": "480421dc6c3242871b59ba499b6f57d6f5e6067f",
+ "built": "2026-12-18",
+ "commit": "5327d2ec3a0da57cda039c25601abf344fcf78ec",
  "where": "GitHub's runner",
  "rule": "each path under the repository that the source's builders read, by builder: tracked (the checkout's own), made (written in the run), untracked (present and never written: on a runner, a restored cache), missing (looked for and never found); each program started, and each module the code lacked. A missing input not declared optional fails the run, and the stores are kept as they were",
  "stores": {
@@ -10,25 +10,25 @@
    "written_by": [
     "platform/bulk/build_drought.py"
    ],
-   "sha256": "704840f231dec1c7"
+   "sha256": "198f71c794ca5d1c"
   },
   "data/water/reservoirs.json": {
    "written_by": [
     "platform/bulk/build_reservoirs.py"
    ],
-   "sha256": "4ee465bcdf43ed63"
+   "sha256": "8284d835e6645f93"
   },
   "data/water/gauge_conditions.json.gz": {
    "written_by": [
     "platform/bulk/build_gauge_conditions.py"
    ],
-   "sha256": "a6168468646c6470"
+   "sha256": "bf54a368c4b22ab4"
   },
   "data/water/gauge_conditions_rows.json.gz": {
    "written_by": [
     "platform/bulk/build_gauge_conditions.py"
    ],
-   "sha256": "4d16ef5129b1c924"
+   "sha256": "5d6912df2ef49542"
   }
  },
  "builders": {
@@ -36,12 +36,12 @@
    "tracked": [],
    "made": [
     {
-     "path": "data/water/raw/usdm/tx_1_2026-09-05_2026-12-11.csv",
-     "sha256": "95899c2a690cadbd"
+     "path": "data/water/raw/usdm/tx_1_2026-09-12_2026-12-18.csv",
+     "sha256": "fb3a0aeb6aeaa83c"
     },
     {
-     "path": "data/water/raw/usdm/tx_2_2026-09-05_2026-12-11.csv",
-     "sha256": "ed0e41e9f20aaf0e"
+     "path": "data/water/raw/usdm/tx_2_2026-09-12_2026-12-18.csv",
+     "sha256": "eb5df24613d65704"
     }
    ],
    "untracked": [],
@@ -51,8 +51,8 @@
    "code_files_read": 2,
    "wrote": [
     "data/water/drought.json",
-    "data/water/raw/usdm/tx_1_2026-09-05_2026-12-11.csv",
-    "data/water/raw/usdm/tx_2_2026-09-05_2026-12-11.csv"
+    "data/water/raw/usdm/tx_1_2026-09-12_2026-12-18.csv",
+    "data/water/raw/usdm/tx_2_2026-09-12_2026-12-18.csv"
    ],
    "removed": []
   },
@@ -66,27 +66,31 @@
    "made": [
     {
      "path": "data/water/raw/gauge_conditions/daily_page_0001.json.gz",
-     "sha256": "7446cc38b533203a"
+     "sha256": "d67d29105b26d9d0"
     },
     {
      "path": "data/water/raw/gauge_conditions/daily_page_0002.json.gz",
-     "sha256": "c80190140a13547f"
+     "sha256": "d7572a7d089f35a1"
     },
     {
      "path": "data/water/raw/gauge_conditions/daily_page_0003.json.gz",
-     "sha256": "52a4dc6da2fa5379"
+     "sha256": "ecf56712ab383f0f"
     },
     {
      "path": "data/water/raw/gauge_conditions/daily_page_0004.json.gz",
-     "sha256": "1c5bed0d1d45b3c7"
+     "sha256": "c601e394e4561978"
+    },
+    {
+     "path": "data/water/raw/gauge_conditions/daily_page_0005.json.gz",
+     "sha256": "062adb339ed2ca2b"
     },
     {
      "path": "data/water/raw/gauge_conditions/latest_daily.json.gz",
-     "sha256": "9ccf3fd01d7ffc65"
+     "sha256": "6bfb45089e34cc6c"
     },
     {
      "path": "data/water/raw/gauge_conditions/manifest.json",
-     "sha256": "8ac2049428ba5f0d"
+     "sha256": "a919d8eae8a27d64"
     }
    ],
    "untracked": [],
@@ -101,6 +105,7 @@
     "data/water/raw/gauge_conditions/daily_page_0002.json.gz",
     "data/water/raw/gauge_conditions/daily_page_0003.json.gz",
     "data/water/raw/gauge_conditions/daily_page_0004.json.gz",
+    "data/water/raw/gauge_conditions/daily_page_0005.json.gz",
     "data/water/raw/gauge_conditions/latest_daily.json.gz",
     "data/water/raw/gauge_conditions/manifest.json"
    ],
@@ -111,7 +116,7 @@
    "made": [
     {
      "path": "data/water/raw/twdb_recent-conditions.json",
-     "sha256": "fb72c519b51c3683"
+     "sha256": "6bd2fd0805c85c25"
     }
    ],
    "untracked": [],
@@ -246,7 +251,7 @@
    "untracked": [
     {
      "path": "data/gwdb/wells.parquet",
-     "sha256": "671d577c1f688f0b"
+     "sha256": "77b0c1c382b81c2e"
     }
    ],
    "missing_optional": [],
@@ -316,21 +321,28 @@
     "data/water/district_oilfield_passages.json",
     "data/water/district_orders.json",
     "data/water/district_permit_registers.json",
+    "data/water/district_permit_registers/blanco_pedernales_groundwater_conservation_district.json",
     "data/water/district_permit_registers/brewster_county_groundwater_conservation_district.json",
     "data/water/district_permit_registers/central_texas_groundwater_conservation_district.json",
     "data/water/district_permit_registers/hemphill_county_underground_water_conservation_district.json",
+    "data/water/district_permit_registers/lone_star_groundwater_conservation_district.json",
     "data/water/district_permit_registers/lost_pines_groundwater_conservation_district.json",
     "data/water/district_permit_registers/medina_county_groundwater_conservation_district.json",
     "data/water/district_permit_registers/menard_county_underground_water_district.json",
     "data/water/district_permit_registers/neches_and_trinity_valleys_groundwater_conservation_district.json",
     "data/water/district_permit_registers/plum_creek_conservation_district.json",
+    "data/water/district_permit_registers/prairielands_groundwater_conservation_district.json",
     "data/water/district_permit_registers/san_patricio_county_groundwater_conservation_district.json",
+    "data/water/district_permit_registers/southwestern_travis_county_groundwater_conservation_district.json",
     "data/water/district_plan_ocr.json",
     "data/water/district_production.json",
     "data/water/district_production_units.json",
     "data/water/district_rainfall.json",
     "data/water/district_registry.json",
     "data/water/district_reply_production/hemphill_county_underground_water_conservation_district_readings.json",
+    "data/water/district_reply_production/lone_star_groundwater_conservation_district_readings.json",
+    "data/water/district_reply_production/prairielands_groundwater_conservation_district_readings.json",
+    "data/water/district_reply_production/southwestern_travis_county_groundwater_conservation_district_readings.json",
     "data/water/district_request_queue.json",
     "data/water/district_rule_docs.json",
     "data/water/district_rule_passages.json",
@@ -476,7 +488,7 @@
    "made": [
     {
      "path": "data/water/raw/gauge_conditions/manifest.json",
-     "sha256": "8ac2049428ba5f0d"
+     "sha256": "a919d8eae8a27d64"
     }
    ],
    "untracked": [],

@@ -3085,6 +3085,60 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
     mailboxes at a time, one for delivery notices and two by words found nothing from an office; the broader word
     search found four notices that have nothing to do with the requests. A control search found Lone Star's thread.
     Nothing was logged, drafted or sent.
+- *2026-12-20, a Sunday:* two slots fell between 11:47 UTC on 12-19 and 11:47 UTC on 12-20, and both ran by their own
+  schedule and passed. The GWDB at 09:37 ran as run 139 (id 50608891244, started 09:41) and opened #351; the
+  earthquakes at 11:17 ran as run 140 (id 50618499762, started 11:20) and updated #301. TexNet's injection, whose
+  slot at 12:41 falls in the next window, had also run by the check-in, as run 141 (id 50626579520, started 12:42),
+  and opened #352. No slot was dropped, and nothing was dispatched for one. The nightly tests run, 3826, started at
+  09:25 and passed.
+  - *Freshness:* `water_freshness.py --check --as-of 2026-12-27` on `1c90f0aa`, of 217 stores, finds the same four
+    STALE as on 12-19, `drought.json`, `reservoirs.json` and the gauge conditions with their rows, and 25 due. #304
+    carries all four, and Tuesday's merge lands it. Nothing was refreshed by hand.
+  - *plan-reviews* was not dispatched: its next try comes before the merge of 12-29.
+  - *The mail:* the 70 request threads and nine reply threads were read by their Gmail ids, and none holds a message
+    newer than Lone Star GCD's of 12-09. Twenty searches by sender from 12-19, sixteen from the addresses the READMEs
+    give and four for the offices whose addresses they do not, one for delivery notices and two by words found
+    nothing from an office; the broader word search found two notices that have nothing to do with the requests. A
+    control search found Lone Star's thread. Nothing was logged, drafted or sent.
+- *2026-12-21, a Monday:* two slots fell in the window, and both ran by their own schedule and passed: TexNet's
+  injection at 12:41 on 12-20 as run 141 (above), and the earthquakes at 11:17 on 12-21 as run 142 (id 50789375970,
+  started 11:21), which updated #301. No slot was dropped, and nothing was dispatched for one. #353 merged into
+  `main` at 00:48 UTC as `6df90e61`, and the push run, 3828, passed (#353's record, above). The nightly tests run,
+  3829, started at 09:29 and passed.
+  - *Freshness:* `water_freshness.py --check --as-of 2026-12-28` on `6df90e61` finds the same four STALE, main's
+    copies of 12-11, and 25 due; #304 still carries all four. Nothing was refreshed by hand, and plan-reviews was not
+    dispatched.
+  - *The mail:* the same 79 threads were read by their Gmail ids, and none holds a message newer than Lone Star GCD's
+    of 12-09. Twenty searches by sender from 12-20, one for delivery notices, one by subject, one by words and one
+    for e-signature notices found nothing from an office. The word search found four notices that have nothing to do
+    with the requests, the e-signature one a reminder about an equipment auction's title form. A control search found
+    Lone Star's thread. Nothing was logged, drafted or sent.
+- *2026-12-22, a Tuesday:* two slots fell in the window, and both ran by their own schedule and passed. The EPA's at
+  17:41 on 12-21 ran as run 143 (id 50860844229, started 17:42) and updated #214; the earthquakes at 11:17 on 12-22
+  ran as run 144 (id 51044427212, started 11:20) and updated #301. TCEQ's pending applications, whose slot at 14:53
+  falls in the next window, had also run by the check-in, as run 145 (id 51088794061, started 14:56), and opened
+  #354. No slot was dropped, and nothing was dispatched for one. The nightly tests run, 3830, started at 09:27 and
+  passed.
+  - *The merge:* four of the six refresh pull requests open on Monday merged at Tuesday's merge, their 30 stale rows
+    re-read at source ("Weekly refresh merges", 2026-12-22). #214 epa and #216 tceq-quality stay open on the question
+    put to Ethan about the agencies' data hosts. #354, opened today, waits for the merge of 12-29.
+  - *Two refreshes were dispatched on `main`* at 18:00 UTC, to read rows the same hour as their stores (the merge's
+    record says why). texnet ran as run 146 (id 51130297122), its refresh step from 18:01 to 18:04 UTC, and passed,
+    updating #352. rrc ran as run 147 (id 51130302564), its refresh step from 18:01 to 18:13 UTC, and failed: it
+    built the UIC wells, the UIC tests and the wellbore store, and then RRC's GIS server did not answer a count of
+    its layer 9, the API locations, before the builder's timeout. The driver kept every store as it was, and the run
+    opened issue #355, which stays open until an rrc run passes. Nothing in the builders is at fault: the server did
+    not answer.
+  - *Freshness:* `water_freshness.py --check --as-of 2026-12-29` on the merged branch, of 217 stores, finds one
+    STALE: `fracfocus_tx.json.gz`, Ethan's download of 2026-10-29, stale from 12-28. Its next download is Ethan's to
+    make in a browser (the note for Ethan of 2026-12-13). 27 stores are due. The four the conditions refresh carries
+    are fresh again.
+  - *plan-reviews* was not dispatched today: its next try comes before the merge of 12-29.
+  - *The mail:* the 70 request threads and nine reply threads were read by their Gmail ids, and none holds a message
+    newer than Lone Star GCD's of 12-09. Twenty searches by sender from 12-21, one for delivery notices, one by
+    subject, one by words and one for e-signature notices found nothing from an office. The word search found four
+    notices that have nothing to do with the requests; its e-signature one is the reminder seen on 12-21. A control
+    search found Lone Star's thread. Nothing was logged, drafted or sent.
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -6642,6 +6696,21 @@ record cites by hash is on `main`.
   that merged it started the full job on main, run 3825 (id 50583949829), which had not ended when this was
   written: its figures are owed to the next record. The merge commit went to the working branch with the commit
   after it, under that commit's `checks.sh`.
+- *2026-12-21, #353:* the parcel's other district's production rule in one line in the water read, `a9ef7601`.
+  `checks.sh` passed in full in 18.4 minutes (05:04 to 05:23 UTC on 12-20), its ETL suite at 9,628 checks on this
+  machine. Its runner-parity stage found no builder, builder module, refresh driver or requirements change, and ran
+  nothing. Its smoke job, tests run 3827 (id 50702050830), passed every step from 00:37 to 00:43 UTC, in 6.3 minutes,
+  on its first attempt: its checkout took 51 seconds. #353 merged with a merge commit, `6df90e61`, at 00:48 UTC. The
+  push that merged it ran the full job, run 3828 (id 50703245507), from 00:48 to 01:03 UTC: every suite and the type
+  check passed, in 15.5 minutes, against run 3825's 17.5. The ETL suite took 7.8 minutes against 8.6, the app smoke
+  13 seconds against 16, the presentation suite 45 against 50, the portal suite 97 against 122, the tenancy suite 35
+  against 39 and the type check 67 against 91; the checkout took 58 seconds against 53. The job ended 14.5 minutes
+  inside its 30-minute limit.
+  - *Run 3825, owed by #350's record:* the push that merged #350 ran the full job from 05:04 to 05:21 UTC on 12-20,
+    and every suite and the type check passed, in 17.5 minutes, against run 3823's 14.8. The ETL suite took 8.6
+    minutes against 7.2, the app smoke 16 seconds against 17, the presentation suite 50 against 43, the portal suite
+    122 against 97, the tenancy suite 39 against 33 and the type check 91 against 69; the checkout took 53 seconds
+    against 48. The job ended 12.5 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -9786,6 +9855,67 @@ and the protection depths. By 12-22, 25 are due.
 
 **Checks:** the ETL suite passed in full once before the land, 9,430 checks on this machine, and `checks.sh`
 passed before the push.
+
+### 2026-12-22: Tuesday's merge
+
+**Merged (4):** #301 earthquakes, #304 conditions, #351 gwdb and #352 texnet, oldest first, each as a merge commit
+(`3fa7a2cf`, `8505ebfc`, `6012a465` and `6ad34a65`), into `main` through the session's branch and one pull request.
+Each pull request's stores were held against `main`'s copy first, and none had been built without its inputs (round
+5, step 41). The four generated files were kept from `main`'s side and regenerated after the last merge: the county
+coverage, the gap inventory (carried from the committed one), then the freshness page. A second pass changed nothing.
+- *#301 earthquakes:* run 144's store, read 11:21:46 to 11:22:18 UTC: 44,102 events (43,924), 42,638 of them TexNet's
+  (42,460), 1,462 of M3 or more (1,461). Re-read at ComCat as of that read, all eight seismicity rows agree, with the
+  six SWD-screen rows the same reader checks (14 of 14). No event within 25 km of a parcel was posted or revised
+  after the read; two beyond it, tx2026xpqmav (M3.3) and tx2026xpqqbu (M3.2), both of 12-01, were revised after it,
+  unchanged, and are counted as held. Within 25 km, Orla now counts 4,029 (4,023), the latest tx2026ywgqdk, M1.5 on
+  12-19; Gardendale 1,206 (1,198), the latest tx2026yqepck, M0.9 on 12-15; Tilden 380 (367), the latest tx2026zbgbon,
+  M1.3 on 12-21; and Stanton 2,466 (2,453), the latest tx2026zbylsq, M1.1 on 12-22.
+- *#304 conditions:* run 136's store of 12-18: the drought map of 12-15 (12-08) over the 254 counties, the 124
+  reservoirs with their conditions of 12-17 and 12-18, and the gauge conditions with their rows. It carries the four
+  stores the freshness checks of 12-19 to 12-21 found going STALE from 12-26. No golden row reads it.
+- *#351 gwdb:* run 139's store of 12-20, on TWDB's zip of 12-19 (83,608,281 bytes, sha256 `98ad3c0f…`). TWDB no
+  longer serves that zip: it serves one of 12-22, 03:02 GMT (83,610,934 bytes, sha256 `c5d5e51e…`). As step 6 of the
+  procedure says, the GWDB tables on this machine were built from that download, and the salinity store was rebuilt
+  from it before its rows were judged: its data the same as #351's, its meta alone moving. `salinity_check.py` read
+  that zip whole and agrees 8 of 8, on 201 wells within 3 mi of the parcels. The rebuild was not committed, and
+  #351's store lands as it was built. The county coverage, counted on the tables, finds 143,381 GWDB wells (143,370).
+- *#352 texnet:* first read on run 141's store, built at 12:41 UTC on 12-20, which `daily_injection_check.py` read
+  differently at six rows, and only in the share of TexNet's wells in for November 2026: the rows said 80%, and the
+  reader, counting the rows TexNet had stamped before 12-21 as the builder does, 79%. Every barrel figure agreed. To
+  tell a source that moved on from a builder at fault, texnet was dispatched on `main` (run 146, above), the first
+  merge was undone, nothing having been pushed, and the pull request's new head, `1a58fb20`, merged in its place. Its
+  store: 1,166 wells (1,139 in `main`'s of 11-20), the window November 2025 to October 2026 (August 2025 to July
+  2026), 1,963,247,685 bbl in it, the rows TexNet stamped before 12-23, its UIC permits read on 12-12. Read again at
+  18:08 UTC, four minutes after the build, all eight rows agree, the share at 79%: TexNet's rows had moved on since
+  the first build.
+
+**Settled at a store no pull request moved: the SWD-screen rows.** `swd_screen_check.py` agrees at five of the eight
+rows. At three it read the 2-mile ring differently: Orla 283 wells, 73 with no plugging or casing record (the row 285
+and 73); Sandy Land 1,273 and 101 (1,273 and 104); and the Midland Basin parcel 188 and 42 (188 and 47). The ring is
+counted on the wellbore store, `main`'s of 12-12 (run 122), read from RRC's tables of 12-01, and no pull request in
+the batch moves it. Run 147 built that store and failed at a later builder (above), so it was built here at 18:18 UTC
+by the same builder from the same three tables: 1,381,973 wellbores (1,381,321), 423,460 with a W-3 (422,912) and
+647,172 with casing (646,799), the counts run 147 printed. Rendered on it, the three rows carry the reader's figures.
+RRC's tables have moved on since the store's read, and the rows as merged are right for their store. The store built
+here was not kept: the rows move when an rrc refresh lands.
+
+**Golden rows:** 30 stale after the merges, all re-read at source: the 8 seismicity and 6 SWD-screen rows, the 8
+daily-injection rows and the 8 salinity rows. None differs once the two cases above were read the same hour as their
+stores. The words of 17 moved: the 8 seismicity rows' read date, counts and latest events, with the 3 SWD-screen rows
+that count them, and 6 daily-injection rows, whose window rolled three months.
+- `golden_coverage.py` over the four readers' results: 28 of the 49 hand-checked facts of the rows read lay inside a
+  phrase a reader found. Of the other 21, 19 were the facts that moved: 15 of the daily-injection rows and the latest
+  earthquake at Orla, Gardendale, Tilden and Stanton. The last two are the SWD-screen facts that carry the 2-mile
+  ring at Sandy Land and the Midland Basin parcel (above).
+- The 19 were rewritten with dated notes of the re-read (`golden_moved.py`), each new wording inside a phrase its
+  reader found.
+- The readers of the kinds no refresh moved were not run: their rows are not stale.
+- `goldenparcels.py --write`, then `--check`: 272 rows as checked by hand, none stale.
+
+**Freshness:** `water_freshness.py --check --as-of 2026-12-29` finds one store STALE: FracFocus, whose download is
+Ethan's to make (2026-12-13, above). 27 are due.
+
+**Checks:** `checks.sh` passed before the push.
 
 ## The easement schedule for fiscal year 2027 (2026-11-10)
 

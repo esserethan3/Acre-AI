@@ -1,7 +1,7 @@
 {
  "meta": {
   "version": "water-gaps-2",
-  "built": "2026-12-15",
+  "built": "2026-12-22",
   "datasets": 183,
   "by_state": {
    "NOT_APPLICABLE": 80,
@@ -62,7 +62,7 @@
    "label": "GWDB observation wells",
    "store": "gwdb/wells.parquet",
    "counties": 254,
-   "records": 143370,
+   "records": 143381,
    "state": "COMPLETE",
    "gap": null,
    "why": "TWDB assigns every inventoried well a county; all 254 carry some",
@@ -295,7 +295,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "FRESH"
+   "freshness": "DUE"
   },
   {
    "key": "usgs_gw_sites",
@@ -314,7 +314,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "FRESH"
+   "freshness": "DUE"
   },
   {
    "key": "wqp_stations",
@@ -422,7 +422,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "FRESH"
+   "freshness": "DUE"
   },
   {
    "key": "subsidence_gnss",
@@ -1346,7 +1346,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "FRESH"
+   "freshness": "DUE"
   },
   {
    "key": "high_water_marks",
@@ -1419,7 +1419,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "FRESH"
+   "freshness": "DUE"
   },
   {
    "key": "flash_flood_risk",
@@ -2030,10 +2030,10 @@
    "label": "earthquakes USGS ComCat locates (TexNet's catalogue among its contributors; dense only since 2017)",
    "store": "seismicity.json.gz",
    "counties": 110,
-   "records": 42765,
+   "records": 42938,
    "state": "MEASURE",
    "gap": null,
-   "why": "42,765 earthquakes located inside Texas counties (more within 25 km of the state; USGS ComCat, TexNet among its contributors), 110 counties with one. Where they fall is the finding \u2014 Culberson 17,163, Reeves 5,662, Martin 5,453, Frio 1,916, Karnes 1,552 and Howard 1,472 lead \u2014 not coverage: a county with none had none located, and the catalogue is dense only since 2017. Rendered on the earthquakes line (seismicity.py)",
+   "why": "42,938 earthquakes located inside Texas counties (more within 25 km of the state; USGS ComCat, TexNet among its contributors), 110 counties with one. Where they fall is the finding \u2014 Culberson 17,210, Reeves 5,674, Martin 5,468, Frio 1,926, Karnes 1,566 and Howard 1,484 lead \u2014 not coverage: a county with none had none located, and the catalogue is dense only since 2017. Rendered on the earthquakes line (seismicity.py)",
    "next": null,
    "rendered_by": [
     "oilfieldlens.py",
@@ -2051,10 +2051,10 @@
    "label": "of those, of magnitude 3 or more",
    "store": "seismicity.json.gz",
    "counties": 69,
-   "records": 1387,
+   "records": 1388,
    "state": "MEASURE",
    "gap": null,
-   "why": "1,387 of them of M3 or more, in 69 counties; a county without one had none that size located. A count, not a hazard rating",
+   "why": "1,388 of them of M3 or more, in 69 counties; a county without one had none that size located. A count, not a hazard rating",
    "next": null,
    "rendered_by": [
     "oilfieldlens.py",
@@ -2139,11 +2139,11 @@
    "key": "texnet_injection_wells",
    "label": "disposal wells listed in TexNet's Injection Volume Reporting Tool, where the Railroad Commission's December 2023 notice has Permian disposal wells report daily volume and pressure",
    "store": "texnet_injection.json.gz",
-   "counties": 37,
-   "records": 1139,
+   "counties": 38,
+   "records": 1166,
    "state": "NOT_APPLICABLE",
    "gap": null,
-   "why": "1,139 disposal wells listed in TexNet's Injection Volume Reporting Tool, in 37 counties. Of the 1,097 listed when this was written, 1,066 were in RRC Districts 7C, 8 and 8A, the Permian wells the Railroad Commission's notice of December 19, 2023 brings in (new and amended disposal permits, and existing wells permitted at 5,000 bbl/day or more), and 31 elsewhere (Fisher 14, Karnes 7, Shelby 4, Gregg 2, Atascosa, Maverick, McMullen and Wilson one each). Martin 220, Midland 126, Howard 124, Reeves 102 and Culberson 78 lead. A county with none has no well under the notice, which is not a county without disposal: uic_disposal_wells counts those. One well's county field holds a field's name, Hobo (Pennsylvanian); its point places it in Borden. Closes the daily injection line (texnetinjection.py)",
+   "why": "1,166 disposal wells listed in TexNet's Injection Volume Reporting Tool, in 38 counties. Of the 1,097 listed when this was written, 1,066 were in RRC Districts 7C, 8 and 8A, the Permian wells the Railroad Commission's notice of December 19, 2023 brings in (new and amended disposal permits, and existing wells permitted at 5,000 bbl/day or more), and 31 elsewhere (Fisher 14, Karnes 7, Shelby 4, Gregg 2, Atascosa, Maverick, McMullen and Wilson one each). Martin 220, Midland 126, Howard 124, Reeves 114 and Culberson 78 lead. A county with none has no well under the notice, which is not a county without disposal: uic_disposal_wells counts those. One well's county field holds a field's name, Hobo (Pennsylvanian); its point places it in Borden. Closes the daily injection line (texnetinjection.py)",
    "next": null,
    "rendered_by": [
     "oilfieldlens.py",
@@ -2159,11 +2159,11 @@
    "key": "texnet_injection_reporting",
    "label": "of those, reporting a day in the store's twelve-month window",
    "store": "texnet_injection.json.gz",
-   "counties": 36,
-   "records": 869,
+   "counties": 37,
+   "records": 909,
    "state": "NOT_APPLICABLE",
    "gap": null,
-   "why": "869 of them reported a day in the store's twelve-month window (the twelve months to the last that holds 95% of the month before's wells; round 8, step 72), in 36 counties, most of them with a volume; a listed well not reporting is plugged, inactive, not yet injecting or late, which the line says of the nearest, and no report is never a zero",
+   "why": "909 of them reported a day in the store's twelve-month window (the twelve months to the last that holds 95% of the month before's wells; round 8, step 72), in 37 counties, most of them with a volume; a listed well not reporting is plugged, inactive, not yet injecting or late, which the line says of the nearest, and no report is never a zero",
    "next": null,
    "rendered_by": [
     "oilfieldlens.py",

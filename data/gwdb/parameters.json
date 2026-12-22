@@ -401,9 +401,9 @@
  "01503": {
   "description": "ALPHA, DISSOLVED (PC/L)",
   "units": {
-   "PC/L": 8912
+   "PC/L": 8915
   },
-  "rows": 8912
+  "rows": 8915
  },
  "22703": {
   "description": "URANIUM, NATURAL, DISSOLVED (UG/L AS U)",
@@ -457,9 +457,9 @@
  "81366": {
   "description": "RADIUM 228, DISSOLVED (PC/L AS RA-228)",
   "units": {
-   "PC/L": 4045
+   "PC/L": 4048
   },
-  "rows": 4045
+  "rows": 4048
  },
  "00425": {
   "description": "ALKALINITY, BICARBONATE DISSOLVED (MG/L), LAB",
@@ -562,9 +562,9 @@
  "09503": {
   "description": "RADIUM 226, DISSOLVED, PC/L",
   "units": {
-   "PC/L": 2025
+   "PC/L": 2028
   },
-  "rows": 2025
+  "rows": 2028
  },
  "01051": {
   "description": "LEAD, TOTAL (UG/L AS PB)",

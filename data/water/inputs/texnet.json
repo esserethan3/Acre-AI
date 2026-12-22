@@ -1,8 +1,8 @@
 {
  "source": "texnet",
  "version": "refresh-inputs-1",
- "built": "2026-11-20",
- "commit": "480421dc6c3242871b59ba499b6f57d6f5e6067f",
+ "built": "2026-12-22",
+ "commit": "6df90e613ee955089dfcfe5f9f9a7b60c347dd35",
  "where": "GitHub's runner",
  "rule": "each path under the repository that the source's builders read, by builder: tracked (the checkout's own), made (written in the run), untracked (present and never written: on a runner, a restored cache), missing (looked for and never found); each program started, and each module the code lacked. A missing input not declared optional fails the run, and the stores are kept as they were",
  "stores": {
@@ -10,7 +10,7 @@
    "written_by": [
     "platform/bulk/build_texnet_injection.py"
    ],
-   "sha256": "f09a432ea07a090c"
+   "sha256": "e99385ad67b380ce"
   }
  },
  "builders": {
@@ -152,7 +152,7 @@
    "untracked": [
     {
      "path": "data/gwdb/wells.parquet",
-     "sha256": "792725b53971c3ce"
+     "sha256": "28efc9050438c896"
     }
    ],
    "missing_optional": [],
@@ -222,21 +222,28 @@
     "data/water/district_oilfield_passages.json",
     "data/water/district_orders.json",
     "data/water/district_permit_registers.json",
+    "data/water/district_permit_registers/blanco_pedernales_groundwater_conservation_district.json",
     "data/water/district_permit_registers/brewster_county_groundwater_conservation_district.json",
     "data/water/district_permit_registers/central_texas_groundwater_conservation_district.json",
     "data/water/district_permit_registers/hemphill_county_underground_water_conservation_district.json",
+    "data/water/district_permit_registers/lone_star_groundwater_conservation_district.json",
     "data/water/district_permit_registers/lost_pines_groundwater_conservation_district.json",
     "data/water/district_permit_registers/medina_county_groundwater_conservation_district.json",
     "data/water/district_permit_registers/menard_county_underground_water_district.json",
     "data/water/district_permit_registers/neches_and_trinity_valleys_groundwater_conservation_district.json",
     "data/water/district_permit_registers/plum_creek_conservation_district.json",
+    "data/water/district_permit_registers/prairielands_groundwater_conservation_district.json",
     "data/water/district_permit_registers/san_patricio_county_groundwater_conservation_district.json",
+    "data/water/district_permit_registers/southwestern_travis_county_groundwater_conservation_district.json",
     "data/water/district_plan_ocr.json",
     "data/water/district_production.json",
     "data/water/district_production_units.json",
     "data/water/district_rainfall.json",
     "data/water/district_registry.json",
     "data/water/district_reply_production/hemphill_county_underground_water_conservation_district_readings.json",
+    "data/water/district_reply_production/lone_star_groundwater_conservation_district_readings.json",
+    "data/water/district_reply_production/prairielands_groundwater_conservation_district_readings.json",
+    "data/water/district_reply_production/southwestern_travis_county_groundwater_conservation_district_readings.json",
     "data/water/district_request_queue.json",
     "data/water/district_rule_docs.json",
     "data/water/district_rule_passages.json",

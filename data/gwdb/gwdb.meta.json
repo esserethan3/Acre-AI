@@ -3,10 +3,10 @@
  "source_url": "https://www.twdb.texas.gov/groundwater/data/GWDBDownload.zip",
  "source_page": "https://www.twdb.texas.gov/groundwater/data/data-well-reports.asp",
  "update_cadence": "nightly (the page's own statement)",
- "retrieved": "2026-12-13T09:43Z",
- "zip_last_modified": "Sat, 12 Dec 2026 03:02:48 GMT",
- "zip_sha256": "74760f1ce582d18c8ea50672ceed1ef8383a801bded4c463720bf96bb197e88b",
- "zip_bytes": 83604948,
+ "retrieved": "2026-12-20T09:42Z",
+ "zip_last_modified": "Sat, 19 Dec 2026 03:02:47 GMT",
+ "zip_sha256": "98ad3c0f76cda76de03e65dddf3746e94d7b26ca16219d3e6df153fb8e1ebd9d",
+ "zip_bytes": 83608281,
  "transformation_version": "gwdb-2",
  "disclaimer": "TWDB: most well locations are not verified by state staff and may be inaccurate; users are responsible for checking accuracy, completeness and currency.",
  "not_kept": [
@@ -19,27 +19,27 @@
  ],
  "tables": {
   "wells": {
-   "rows": 143370,
-   "source_lines": 143370,
+   "rows": 143381,
+   "source_lines": 143381,
    "aquifers": {
-    "Gulf Coast": 25327,
+    "Gulf Coast": 25326,
     "Ogallala": 21109,
-    "Trinity": 14302,
+    "Trinity": 14304,
     "Other": 12925,
     "Edwards-Trinity Plateau": 12587,
-    "Carrizo-Wilcox": 10208,
+    "Carrizo-Wilcox": 10213,
     "Unassigned": 9938,
     "Seymour": 4786,
     "Edwards (Balcones Fault Zone)": 4072,
     "Cross Timbers": 3574,
     "Dockum": 2354,
-    "Yegua-Jackson": 1808,
-    "Queen City": 1644,
+    "Yegua-Jackson": 1809,
+    "Queen City": 1646,
     "Pecos Valley": 1595,
     "Brazos River Alluvium": 1534,
     "Hickory": 1464,
     "Woodbine": 1412,
-    "Carrizo-Wilcox/Queen City": 1116,
+    "Carrizo-Wilcox/Queen City": 1117,
     "Hueco-Mesilla Bolson": 1107,
     "Blaine": 1060,
     "Ellenburger-San Saba": 1050,
@@ -71,7 +71,7 @@
     "Dockum/Other": 74,
     "Seymour/Blaine": 74,
     "Rita Blanca": 59,
-    "Edwards (Balcones Fault Zone)/Trinity": 54,
+    "Edwards (Balcones Fault Zone)/Trinity": 55,
     "Ogallala/Rita Blanca": 51,
     "Ellenburger-San Saba/Marble Falls": 44,
     "Queen City/Sparta": 34,
@@ -102,26 +102,26 @@
    }
   },
   "levels": {
-   "rows": 2412418,
-   "source_lines": 2412418,
+   "rows": 2412559,
+   "source_lines": 2412559,
    "date_min": "1895-01-01",
-   "date_max": "2026-12-04",
+   "date_max": "2026-12-17",
    "status": {
-    "Publishable": 2315065,
-    "No Measurement": 53357,
-    "Questionable": 43996
+    "Publishable": 2315178,
+    "No Measurement": 53369,
+    "Questionable": 44012
    },
    "depth_reference": "DepthFromLSD: feet below land surface; WaterElevation: feet above sea level from LandElevation (method stated per row)",
    "questionable": "true where the source's Remarks column explains a reading that may not be the static level"
   },
   "quality": {
-   "rows": 2911389,
-   "source_lines": 2911389,
+   "rows": 2911398,
+   "source_lines": 2911398,
    "date_min": "1896-03-14",
    "date_max": "2026-11-23",
    "parameters": 688,
    "flags": {
-    "<": 480269,
+    "<": 480276,
     "calculated": 10406,
     ">": 129,
     "present": 12,
@@ -137,5 +137,5 @@
    "yield_units": "gallons per minute as reported; a trailing + in the source becomes yield_at_least"
   }
  },
- "seconds": 70
+ "seconds": 63
 }

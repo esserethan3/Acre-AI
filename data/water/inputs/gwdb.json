@@ -1,8 +1,8 @@
 {
  "source": "gwdb",
  "version": "refresh-inputs-1",
- "built": "2026-12-13",
- "commit": "6dec50b5ea2ce6c4f74270b08ad2611438c89963",
+ "built": "2026-12-20",
+ "commit": "1c90f0aa8737df3ffeb4f2fe2d425b34f04b0d71",
  "where": "GitHub's runner",
  "rule": "each path under the repository that the source's builders read, by builder: tracked (the checkout's own), made (written in the run), untracked (present and never written: on a runner, a restored cache), missing (looked for and never found); each program started, and each module the code lacked. A missing input not declared optional fails the run, and the stores are kept as they were",
  "stores": {
@@ -10,19 +10,19 @@
    "written_by": [
     "platform/bulk/build_gwdb.py"
    ],
-   "sha256": "691402e68ecb11e7"
+   "sha256": "d4ece41846e521cc"
   },
   "data/gwdb/parameters.json": {
    "written_by": [
     "platform/bulk/build_gwdb.py"
    ],
-   "sha256": "11822b5e00c0c3c7"
+   "sha256": "935890d58d92741f"
   },
   "data/water/salinity_trends.json": {
    "written_by": [
     "platform/bulk/build_salinity_trends.py"
    ],
-   "sha256": "c34d2df56387a099"
+   "sha256": "28a3f35fa65a576d"
   }
  },
  "builders": {
@@ -31,7 +31,7 @@
    "made": [
     {
      "path": "data/gwdb/raw/GWDBDownload.zip",
-     "sha256": "74760f1ce582d18c"
+     "sha256": "98ad3c0f76cda76d"
     }
    ],
    "untracked": [],
@@ -57,11 +57,11 @@
    "made": [
     {
      "path": "data/gwdb/quality.parquet",
-     "sha256": "15dd331a18833808"
+     "sha256": "6d37f51dc6d4d330"
     },
     {
      "path": "data/gwdb/wells.parquet",
-     "sha256": "77b0c1c382b81c2e"
+     "sha256": "28efc9050438c896"
     }
    ],
    "untracked": [],
@@ -194,7 +194,7 @@
    "made": [
     {
      "path": "data/gwdb/wells.parquet",
-     "sha256": "77b0c1c382b81c2e"
+     "sha256": "28efc9050438c896"
     }
    ],
    "untracked": [],

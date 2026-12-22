@@ -3,14 +3,14 @@
   "version": "produced-water-permits-1",
   "source": "TCEQ, Pending TPDES Applications (the page's one table), and each confirmed application's notice packages",
   "source_url": "https://www.tceq.texas.gov/permitting/wastewater/pending-permits/tpdes-applications",
-  "retrieved": "2026-12-15",
-  "page_sha256": "fb7c8c91b63a5053d1653d4fe55d9f3074359e88626a342142d5666d9a71361f",
-  "page_modified": "2026-11-16",
-  "applications_listed": 1314,
-  "industrial": 313,
-  "candidates": 91,
+  "retrieved": "2026-12-22",
+  "page_sha256": "ad66bbc34b166c2b4f10dac6ae102150ec39bfccf772a3ff0162fe2f488d1095",
+  "page_modified": "2026-12-21",
+  "applications_listed": 1342,
+  "industrial": 316,
+  "candidates": 93,
   "candidate_rule": "an industrial (WQ000…) application whose county's centre lies west of 98°W, where 40 CFR Part 435 Subpart E allows produced-water discharge, or whose applicant or facility name carries an oilfield word",
-  "packages_read": 92,
+  "packages_read": 97,
   "unreadable": [],
   "confirmed": 7,
   "confirm_rule": "the application's own package says 'produced water' or 'produced wastewater' within 300 characters of an oil and gas word, a disposal word or 40 CFR Part 435, and not of 'seawater'",
@@ -86,54 +86,86 @@
   "WQ0005445000": {
    "county": "Reeves",
    "first_notice": "2023-12-12",
-   "second_notice": null,
+   "second_notice": "2026-11-24",
    "public_meeting": null,
    "documents": [
     {
-     "package": "adminpackage",
-     "bytes": 314553,
-     "sha256": "549893ce2788ee67a9be197fd2d69aa8a0c3d946d66dd2af66cf1612db71aefe"
+     "package": "technicalpackage",
+     "bytes": 2637899,
+     "sha256": "e4e2f81f6cb2c27f3eed48cef936fd96b6b3eda3d9568aa9c57b14cdd7c1a2ea"
+    },
+    {
+     "package": "package",
+     "bytes": 4694979,
+     "sha256": "3b046da968c1da9e9ad52606ae6bad0afcab0e6f646271c38cd8c4b2cac954db"
     }
    ],
-   "confirmed_by": "produced water treatment facility that can generate treated effluent for either beneficial reuse or discharge to surface water. The facility is located approximately 0.84 miles southeast of the intersection of U.S.",
-   "route": "from the plant site via pipe directly to Red Bluff Reservoir",
-   "received": "2023-10-26"
+   "confirmed_by": "produced wastewater from NGL Orla Facility, a produced wastewater treatment facility that exclusively treats third-party produced wastewater from oil and gas extraction operations located in the vicinity of the treatmen",
+   "outfalls": [
+    [
+     "001",
+     31.8764,
+     -103.9487
+    ]
+   ]
   },
   "WQ0005454000": {
    "county": "Reeves",
-   "first_notice": "2024-04-22",
-   "second_notice": null,
+   "first_notice": null,
+   "second_notice": "2026-12-18",
    "public_meeting": null,
    "documents": [
     {
-     "package": "adminpackage",
-     "bytes": 705078,
-     "sha256": "917df016df976eca20568f97ffc2a591332a5ed2d20200b6078f89d16bfad72d"
+     "package": "technicalpackage",
+     "bytes": 98888831,
+     "sha256": "879c5e3664c2d2994c98b615f3d1e5a4978e80dd85bcb1520b8d40694ef32641"
+    },
+    {
+     "package": "package",
+     "bytes": 4194952,
+     "sha256": "08c6edb50855cdbf57101621801478c4afa14d76fbaf790ceec3e905894e6452"
     }
    ],
    "confirmed_by": "produced water treatment facility that can generate treated effluent for discharge to surface water. The facility will be located approximately 2.10 miles north of the intersection of County Road 446 and Farm-to-Ma",
-   "route": "from the plant site via pipe to a tributary of Salt Creek; thence to Salt Creek; thence to Upper Pecos River",
+   "outfalls": [
+    [
+     "001",
+     31.830958,
+     -104.010181
+    ]
+   ],
+   "route": "from the plant site via a pipe to the tributary of Salt Creek; thence to Salt Creek; thence to Upper Pecos River",
    "received": "2024-02-16"
   },
   "WQ0005471000": {
    "county": "Reeves",
    "first_notice": "2024-12-11",
-   "second_notice": null,
+   "second_notice": "2026-11-23",
    "public_meeting": null,
    "documents": [
     {
-     "package": "adminpackage",
-     "bytes": 19865079,
-     "sha256": "52028fca813732f8abf410ed1197b9b856cff8d8e0bc280b2a0144487b32dc7e"
+     "package": "techpckg",
+     "bytes": 21396951,
+     "sha256": "57f3bcf860532f828795a453902da94c728483cbf028c633139cacf58aeaadb2"
+    },
+    {
+     "package": "publicmeeting",
+     "bytes": 73024,
+     "sha256": "ac9103c2a21d54cc767988cbbada37b873c7695e08aee81934ee34a9d4777638"
     }
    ],
-   "confirmed_by": "produced water from multiple oil and gas exploration and production facilities, has applied to the Texas Commission on Environmental Quality (TCEQ) for proposed Texas Pollutant Discharge Elimination System (TPDES)",
+   "confirmed_by": "Produced Water Treatment Facility Application for New Industrial Texas Pollutant Discharge Elimination System (TPDES) Permit To Whom It May Concern: On behalf of [named], Plummer Associates, In",
    "site": [
     31.992286,
     -104.002289
    ],
-   "route": "from the plant site directly to Red Bluff Reservoir",
-   "received": "2024-11-22"
+   "outfalls": [
+    [
+     "001",
+     31.9941,
+     -103.994425
+    ]
+   ]
   },
   "WQ0005474000": {
    "county": "Culberson",

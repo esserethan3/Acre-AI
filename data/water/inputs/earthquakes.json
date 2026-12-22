@@ -1,8 +1,8 @@
 {
  "source": "earthquakes",
  "version": "refresh-inputs-1",
- "built": "2026-12-15",
- "commit": "31b30a56fea1a73679a9eb248b4543affb920ec9",
+ "built": "2026-12-22",
+ "commit": "6df90e613ee955089dfcfe5f9f9a7b60c347dd35",
  "where": "GitHub's runner",
  "rule": "each path under the repository that the source's builders read, by builder: tracked (the checkout's own), made (written in the run), untracked (present and never written: on a runner, a restored cache), missing (looked for and never found); each program started, and each module the code lacked. A missing input not declared optional fails the run, and the stores are kept as they were",
  "stores": {
@@ -10,7 +10,7 @@
    "written_by": [
     "platform/bulk/build_seismicity.py"
    ],
-   "sha256": "6feb4c058b7317b6"
+   "sha256": "b6966ddc32b3061f"
   }
  },
  "builders": {
@@ -150,7 +150,7 @@
    "untracked": [
     {
      "path": "data/gwdb/wells.parquet",
-     "sha256": "77b0c1c382b81c2e"
+     "sha256": "28efc9050438c896"
     }
    ],
    "missing_optional": [],

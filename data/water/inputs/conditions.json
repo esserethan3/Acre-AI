@@ -1,8 +1,8 @@
 {
  "source": "conditions",
  "version": "refresh-inputs-1",
- "built": "2026-12-18",
- "commit": "5327d2ec3a0da57cda039c25601abf344fcf78ec",
+ "built": "2026-12-25",
+ "commit": "b7c2098cb9e0d851dd56a0861ca5746f0d4de0da",
  "where": "GitHub's runner",
  "rule": "each path under the repository that the source's builders read, by builder: tracked (the checkout's own), made (written in the run), untracked (present and never written: on a runner, a restored cache), missing (looked for and never found); each program started, and each module the code lacked. A missing input not declared optional fails the run, and the stores are kept as they were",
  "stores": {
@@ -10,25 +10,25 @@
    "written_by": [
     "platform/bulk/build_drought.py"
    ],
-   "sha256": "198f71c794ca5d1c"
+   "sha256": "16eb297fa08e7491"
   },
   "data/water/reservoirs.json": {
    "written_by": [
     "platform/bulk/build_reservoirs.py"
    ],
-   "sha256": "8284d835e6645f93"
+   "sha256": "63a24e6ef0f71be1"
   },
   "data/water/gauge_conditions.json.gz": {
    "written_by": [
     "platform/bulk/build_gauge_conditions.py"
    ],
-   "sha256": "bf54a368c4b22ab4"
+   "sha256": "4e0fd059c1d86aa1"
   },
   "data/water/gauge_conditions_rows.json.gz": {
    "written_by": [
     "platform/bulk/build_gauge_conditions.py"
    ],
-   "sha256": "5d6912df2ef49542"
+   "sha256": "ff37b15da204da68"
   }
  },
  "builders": {
@@ -36,12 +36,12 @@
    "tracked": [],
    "made": [
     {
-     "path": "data/water/raw/usdm/tx_1_2026-09-12_2026-12-18.csv",
-     "sha256": "fb3a0aeb6aeaa83c"
+     "path": "data/water/raw/usdm/tx_1_2026-09-19_2026-12-25.csv",
+     "sha256": "7a3cae86018e6015"
     },
     {
-     "path": "data/water/raw/usdm/tx_2_2026-09-12_2026-12-18.csv",
-     "sha256": "eb5df24613d65704"
+     "path": "data/water/raw/usdm/tx_2_2026-09-19_2026-12-25.csv",
+     "sha256": "578d2a5973c9aa7e"
     }
    ],
    "untracked": [],
@@ -51,8 +51,8 @@
    "code_files_read": 2,
    "wrote": [
     "data/water/drought.json",
-    "data/water/raw/usdm/tx_1_2026-09-12_2026-12-18.csv",
-    "data/water/raw/usdm/tx_2_2026-09-12_2026-12-18.csv"
+    "data/water/raw/usdm/tx_1_2026-09-19_2026-12-25.csv",
+    "data/water/raw/usdm/tx_2_2026-09-19_2026-12-25.csv"
    ],
    "removed": []
   },
@@ -66,31 +66,31 @@
    "made": [
     {
      "path": "data/water/raw/gauge_conditions/daily_page_0001.json.gz",
-     "sha256": "d67d29105b26d9d0"
+     "sha256": "8f75ba25fae2bacf"
     },
     {
      "path": "data/water/raw/gauge_conditions/daily_page_0002.json.gz",
-     "sha256": "d7572a7d089f35a1"
+     "sha256": "59fb0e806618afc6"
     },
     {
      "path": "data/water/raw/gauge_conditions/daily_page_0003.json.gz",
-     "sha256": "ecf56712ab383f0f"
+     "sha256": "1d7af38e463cff12"
     },
     {
      "path": "data/water/raw/gauge_conditions/daily_page_0004.json.gz",
-     "sha256": "c601e394e4561978"
+     "sha256": "54a6767c8d31c273"
     },
     {
      "path": "data/water/raw/gauge_conditions/daily_page_0005.json.gz",
-     "sha256": "062adb339ed2ca2b"
+     "sha256": "c154f93799f91975"
     },
     {
      "path": "data/water/raw/gauge_conditions/latest_daily.json.gz",
-     "sha256": "6bfb45089e34cc6c"
+     "sha256": "135bbe06b7caa88d"
     },
     {
      "path": "data/water/raw/gauge_conditions/manifest.json",
-     "sha256": "a919d8eae8a27d64"
+     "sha256": "1596f4b041f1d2b0"
     }
    ],
    "untracked": [],
@@ -116,7 +116,7 @@
    "made": [
     {
      "path": "data/water/raw/twdb_recent-conditions.json",
-     "sha256": "6bd2fd0805c85c25"
+     "sha256": "320fdae800102fa8"
     }
    ],
    "untracked": [],
@@ -251,7 +251,7 @@
    "untracked": [
     {
      "path": "data/gwdb/wells.parquet",
-     "sha256": "77b0c1c382b81c2e"
+     "sha256": "28efc9050438c896"
     }
    ],
    "missing_optional": [],
@@ -488,7 +488,7 @@
    "made": [
     {
      "path": "data/water/raw/gauge_conditions/manifest.json",
-     "sha256": "a919d8eae8a27d64"
+     "sha256": "1596f4b041f1d2b0"
     }
    ],
    "untracked": [],

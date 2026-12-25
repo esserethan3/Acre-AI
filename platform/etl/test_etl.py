@@ -18976,8 +18976,40 @@ check(_wsc == ("; in 2024 that water came 67% groundwater, 29% surface water, 4%
                "again after treatment, not a new supply"),
       f"the clause gives the county's split, names which categories lean where, and says reuse is not a new supply: {_wsc}")
 check(_wu.source_clause("Nowhere") == "" and _wu.source_clause(None) == "", "a county with no source record gets no clause")
+# mining's split by source is TWDB's one ratio for a play (its January 2021 summary), so a play's counties read alike
+_wsplay = {"Aa": [1000, 620, 0, 380], "Bb": [50, 31, 0, 19], "Cc": [333, 206, 0, 127], "Dd": [8, 6, 0, 2],
+           "Ee": [900, 540, 0, 360], "Ff": [70, 70, 0, 0], "Gg": [80, 80, 0, 0], "Hh": [90, 90, 0, 0],
+           "Ii": [60, 60, 0, 0], "Jj": [1000, 999, 0, 1]}
+
+
+def _ws_alike(mining: dict) -> None:
+    """A store of made-up counties, each with this mining record in its latest year and another in the year before."""
+    with open(os.path.join(_WSTMP, "alike.json"), "w", encoding="utf-8") as out:
+        _jw.dump({"meta": {}, "counties": {k: {"2023": {"mining": [10, 5, 5, 0]},
+                                               "2024": {"mining": v, "irrigation": [2000, 2000, 0, 0]}}
+                                           for k, v in mining.items()}}, out)
+    _wu.SOURCES_PATH = os.path.join(_WSTMP, "alike.json")
+    _wu.reload_sources()
+
+
+_ws_alike(_wsplay)
+check([_wu.alike(k) for k in _wsplay] == [2, 2, 2, 0, 0, 0, 0, 0, 0, 0] and _wu.alike("Nowhere") == 0,
+      "counties whose mining carries the very same split are counted from the shares as printed; one source, or all "
+      f"but one at 0%, counts for nothing: {[_wu.alike(k) for k in _wsplay]}")
+check("ratio" not in _wu.source_clause("Aa"), "  two others alike are not yet said to be a play's ratio")
+_ws_alike({**_wsplay, "Dd": [800, 496, 0, 304]})
+check("; mining's split is TWDB's one ratio for a play, the same in 3 other counties, not a measurement here"
+      in _wu.source_clause("Aa") and "ratio" not in _wu.source_clause("Ee") and "ratio" not in _wu.source_clause("Ff"),
+      "  three others alike are, and a county off the ratio, or on one source, is told nothing of it")
 _wu.SOURCES_PATH = _wu_src0; _wu.reload_sources()
 if os.path.exists(_wu.SOURCES_PATH):
+    _wskn = _wu.sources("Karnes") or {"0": {}}
+    _wsyr = max(_wskn)
+    _wsef = [k for k, v in _wu._sources()[0]["counties"].items()
+             if _wu.split((v.get(_wsyr) or {}).get("mining")) == _wu.split(_wskn[_wsyr].get("mining"))]
+    check(len(_wsef) == _wu.alike("Karnes") + 1 >= 10 and {"Karnes", "La Salle", "McMullen", "Webb"} <= set(_wsef),
+          f"in the committed store the Eagle Ford's counties carry one split in {_wsyr}: {len(_wsef)} of them, Karnes, "
+          "La Salle, McMullen and Webb among them")
     _wsmm = _wu.sources_meta()
     check(_wsmm.get("version") == "water-use-sources-1" and _wsmm.get("counties") == 254 and _wsmm.get("years", [None])[0] == 2000
           and _wsmm.get("reconciliation", {}).get("years_off") == "none — every year and category reconciles exactly"
@@ -30282,6 +30314,7 @@ import districtorders as _dor                                             # noqa
 import providercosts as _pco                                              # noqa: E402
 import oilfieldsupply as _ofs                                             # noqa: E402
 import oilfielddemand as _ofd                                             # noqa: E402
+import wateruse as _wuo                                                   # noqa: E402
 import oilfieldquality as _ofq                                            # noqa: E402
 import brackishband as _bbd                                               # noqa: E402
 import waterplan as _wpo                                                  # noqa: E402
@@ -30395,6 +30428,11 @@ _odl = _slg.LINES["oilfield_demand"]({"parcel.county": "Reeves"})
 check(bool(_odl) and "TWDB estimates mining pumped" in _odl and "reuse" in _odl and "Mining, Reeves" in _odl
       and "Pecos Valley" in _odl and "frac sand, sand, gravel and quarrying" in _odl and "not an allocation" in _odl,
       "the oilfield demand line: mining pumpage by aquifer, its source split, the plan's mining group and the MAG, with the category caveat")
+_odk = _slg.LINES["oilfield_demand"]({"parcel.county": "McMullen"}) or ""
+check("TWDB splits the oil and gas part by one ratio for each play, not by a measurement in the county" in (_odl or "")
+      and (f"not by a measurement in the county, and {_wuo.alike('McMullen')} other counties carry this same split; "
+           "the 2027 plan") in _odk,
+      "  the split by source is said to be a play's ratio, not measured in the county, with how many others carry it")
 check(_slg.LINES["oilfield_demand"]({"parcel.county": "Blanco"}) is None and _slg.LINES["oilfield_demand"]({"parcel.county": "Nowhere"}) is None
       and _slg.LINES["oilfield_demand"]({}) is None,
       "  silent where no oilfield supply report names the county — Blanco's mining is quarrying — and with no county")
@@ -31772,6 +31810,19 @@ check([r for r in _wtkj if r[0] != 38900012] == [tuple(r) for r in _wtkb] and [r
 check(_wtck.self_test(quiet=True) == 0,
       "  the well-tests reader's self-test: OLA001's and GSA018's positions and dates, the latest test, the window, "
       "the join, and the row's phrases ring by ring, with no request made")
+# The demand line's reader (platform/qa/demand_check.py) counts the counties of one split over TWDB's whole report.
+_odsp = list(sys.path)
+sys.path.insert(0, os.path.join(_REPO, "platform", "qa"))
+import demand_check as _odc                                               # noqa: E402
+sys.path[:] = _odsp
+_odr = [{"CountyName": k.upper(), "Mining": f"{v[0]:,}", "Mining_GW": f"{v[1]:,}", "Mining_SW": str(v[2]),
+         "Mining_RU": str(v[3])}
+        for k, v in {**_wsplay, "Dd": [800, 496, 0, 304], "Gg": [0, 0, 0, 0]}.items()]
+check((_odc.one_ratio(_odr, "Aa") or "").endswith("and 3 other counties carry this same split")
+      and (_odc.one_ratio(_odr, "Ee") or "").endswith("not by a measurement in the county")
+      and [_odc.one_ratio(_odr, c) for c in ("Ff", "Gg", "Jj", "Nowhere")] == [None] * 4,
+      "  the demand line's reader (platform/qa/demand_check.py) counts the counties with the same split over the whole "
+      "report, in the row's own words")
 
 # ---------------------------------------------------------------- inspection violations at wells, RRC's Oil/ICE file
 # build_violations.py reads VIOLATIONS.txt (the Inspections and Violations Data manual: "}"-delimited, the 17 field names

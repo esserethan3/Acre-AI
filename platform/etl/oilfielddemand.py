@@ -5,7 +5,9 @@
                the peak year
     sources    the water use survey's mining total for the latest year and its split into groundwater, surface water
                and reuse (wateruse.sources over data/water/water_use_sources.json), and mining's share of the county's
-               use — reuse in an oil county is largely produced water recycled for fracs
+               use — reuse in an oil county is largely produced water recycled for fracs. The split of the oil and gas
+               part is TWDB's one ratio for each play (wateruse.SPLIT_BY_PLAY), so the line says it was not measured in
+               the county, and in how many others it stands the same
     plan       the 2027 State Water Plan workbook's mining water user groups in the county: demand and identified need,
                2030 and 2080 (waterplan.type_in_county over data/water/swp_2027.json)
     mag        the modeled available groundwater of the aquifers mining drew from that year, as a planning quantity
@@ -129,6 +131,10 @@ def clause(county) -> str | None:
              f"{sw / tot:.0%} surface water, {ru / tot:.0%} reuse")
         if ru:
             b += f" ({_af(ru)}; reuse is water used again after treatment, not a new supply, and the survey does not say whose water it was)"
+        if wateruse.split(s["mining"]):
+            n = wateruse.alike(cty)
+            b += ("; TWDB splits the oil and gas part by one ratio for each play, not by a measurement in the county"
+                  + (f", and {n} other counties carry this same split" if n >= wateruse.ALIKE else ""))
         bits.append(b)
     if pl and any(pl["demand"].values()):
         d, n = pl["demand"], pl["need"]

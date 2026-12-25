@@ -4,7 +4,9 @@ step 54):
     WU_REP/SumFinal_Groundwater_Pumpage       every year the report offers: mining's pumpage by aquifer in 2024, its
                                               total in 2014, and the peak year
     WU_REP/SumFinal_CountyReportWithReuse     2024: mining's use, its share of the county's, and its groundwater,
-                                              surface-water and reuse parts
+                                              surface-water and reuse parts; and how many other counties' mining has
+                                              the very same three shares, counted over the whole report. That they are
+                                              one ratio a play is TWDB's own word (MiningSummary_Final.PDF, step 4)
     2027StateWaterPlanDataSummaryWorkbook_v1  sheets WUGPopulation&Demand and WUGSurplus&Need: the county's mining water
                                               user group's demand in 2030 and 2080, and any need
 
@@ -103,6 +105,23 @@ def aquifer(name: str) -> str | None:
     return None if a in NOT_AN_AQUIFER else NAMED.get(a, a.title())
 
 
+def one_ratio(rows: list[dict], county: str) -> str | None:
+    """The row's clause on where the split comes from, by every county's shares in the report, or None where all but
+    one share print as 0% (water from one source says nothing of a ratio)."""
+    shares = {}
+    for r in rows:
+        m = n(r.get("Mining"))
+        if m:
+            of = (n(r.get(f"Mining_{k}")) / m for k in ("GW", "SW", "RU"))
+            shares[(r.get("CountyName") or "").strip().lower()] = tuple(pc(x) for x in of)
+    mine = shares.get(county.lower())
+    if not mine or sum(s != "0%" for s in mine) < 2:
+        return None
+    same = sum(s == mine for c, s in shares.items() if c != county.lower())
+    return ("TWDB splits the oil and gas part by one ratio for each play, not by a measurement in the county"
+            + (f", and {same} other counties carry this same split" if same >= 3 else ""))
+
+
 def rig_frac_reports(county: str) -> int:
     """TWDB's drillers' reports naming the county with a proposed use of Rig Supply or Fracking Supply (the row is silent
     in a county with none)."""
@@ -152,7 +171,8 @@ def main() -> int:
     pv = Viewer("WU_REP/SumFinal_Groundwater_Pumpage")
     pump = {y: [r for r in pv.export(y) if (r.get("County") or "").strip().lower() in {c.lower() for c in counties}] for y in sorted(pv.years)}
     wv = Viewer("WU_REP/SumFinal_CountyReportWithReuse")
-    wus = [r for r in wv.export(2024) if (r.get("CountyName") or "").strip().lower() in {c.lower() for c in counties}]
+    all_wus = wv.export(2024)
+    wus = [r for r in all_wus if (r.get("CountyName") or "").strip().lower() in {c.lower() for c in counties}]
     wb = workbook()
     results = []
     for name, p in golden.items():
@@ -179,6 +199,9 @@ def main() -> int:
             allu = sum(n(w.get(c)) for c, _ in WUS_CATS)
             out.append(f"the water use survey puts mining's 2024 use at {hu(m)} acre-ft, {pc(m / allu)} of the county's water use that year: "
                        f"{pc(n(w.get('Mining_GW')) / m)} groundwater, {pc(n(w.get('Mining_SW')) / m)} surface water, {pc(n(w.get('Mining_RU')) / m)} reuse ({hu(n(w.get('Mining_RU')))} acre-ft")
+            ratio = one_ratio(all_wus, cty)
+            if ratio:
+                out.append(ratio)
         pl = plan(wb, cty)
         if pl:
             out.append(pl)

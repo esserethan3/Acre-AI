@@ -112,6 +112,37 @@ def sources(name) -> dict | None:
     return (d.get("counties") or {}).get(n) if n else None
 
 
+# WHERE MINING'S WATER CAME FROM IS NOT MEASURED COUNTY BY COUNTY. TWDB totals the volumes FracFocus gives by county,
+# adds 10% for drilling, and splits the sum by source in one ratio for each play. So the counties of a play read alike
+# to the percent: in 2024 fifteen over the Eagle Ford at 62, 0 and 38, nine in the Midland Basin at 21, 0 and 79. The
+# mining the survey does ask about (coal, aggregates) is added after, and moves a county off the ratio by a little.
+SPLIT_BY_PLAY = {
+    "source": "TWDB, Summary: Non-surveyed Oil and Gas Water Use Estimates, Including Fracking (January 2021)",
+    "source_url": "https://www.twdb.texas.gov/waterplanning/data/dashboard/Sources/MiningSummary_Final.PDF",
+    "read": "2026-12-24",
+}
+ALIKE = 3      # as many other counties with the very same split, and it is said to be a play's ratio rather than chance
+
+
+def split(rec) -> tuple[str, ...] | None:
+    """[total, groundwater, surface water, reuse] as the shares a line prints, or None where all but one print as 0%:
+    water from one source says nothing of a ratio."""
+    s = tuple(f"{v / rec[0]:.0%}" for v in rec[1:4]) if rec and rec[0] else ()
+    return s if sum(x != "0%" for x in s) > 1 else None
+
+
+def alike(name) -> int:
+    """How many other counties' mining water carries this county's very split in its latest survey year."""
+    c = sources(name)
+    if not c:
+        return 0
+    year = max(c)
+    mine = split(c[year].get("mining"))
+    if not mine:
+        return 0
+    return sum(split((o.get(year) or {}).get("mining")) == mine for o in _sources()[0]["counties"].values()) - 1
+
+
 def source_clause(name) -> str:
     """'; in 2024 that water came 62% from groundwater, 38% from surface water …' or ''."""
     c = sources(name)
@@ -131,7 +162,10 @@ def source_clause(name) -> str:
     lead = [f"{k} {'mostly groundwater' if v[1] > v[2] and v[1] > v[3] else 'mostly surface water' if v[2] > v[1] and v[2] > v[3] else 'mostly reuse' if v[3] > v[1] and v[3] > v[2] else 'split evenly'}"
             for k, v in sorted(((k, v) for k, v in rec.items() if k != "population" and sum(v[1:]) > 0), key=lambda kv: -kv[1][0])[:2]]
     pop = rec.get("population")
+    same = alike(name) if any(x.startswith("mining ") for x in lead) else 0
     return (f"; in {year} that water came {', '.join(bits)}" + (f" — {'; '.join(lead)}" if lead else "")
+            + (f"; mining's split is TWDB's one ratio for a play, the same in {same} other counties, "
+               "not a measurement here" if same >= ALIKE else "")
             + (f"; the survey counted {pop:,} people in the county" if pop else "")
             + " (TWDB water use survey county report with reuse) — where the water came from, not a permit, and reuse is water used again after treatment, not a new supply")
 

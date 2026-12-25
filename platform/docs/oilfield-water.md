@@ -3163,6 +3163,19 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
     request and reply threads. The same 24 searches from 12-23 found nothing from an office; the word search found
     three notices that have nothing to do with the requests. A control search found Lone Star's thread. Nothing was
     logged, drafted or sent.
+- *2026-12-25:* one slot had fallen since the last check-in, and it ran by its own schedule and passed: the earthquakes
+  at 11:17, run 153, which updated #357. Friday's conditions slot at 13:07 ran too, as run 154, and opened #361. No
+  slot was dropped, and nothing was dispatched. The nightly tests run, 3837, started at 09:27 and passed. The merge of
+  12-29 has #354, #357, #358, #359 and #361 to take; #214 and #216 stay open on the question put to Ethan.
+  - *Freshness:* `water_freshness.py --check --as-of 2027-01-01` finds two stores STALE: `fracfocus_tx.json.gz`, from
+    12-28, which waits on Ethan's download in a browser, and `npdes_sics.json`, from 01-01, which #359 brings in on
+    12-29. 28 are due and one is missing.
+  - *The mail:* every thread with mail since 12-24 was listed by its Gmail id, 53 of them, and none is among the 79
+    request and reply threads. The same 24 searches from 12-24 found nothing from an office; the word search found
+    four notices that have nothing to do with the requests. A control search found Lone Star's thread. Nothing was
+    logged, drafted or sent.
+  - *The machine this runs on was replaced* at 17:49 UTC. What git leaves out went with it: the offices' attachments
+    under `records_requests/water/replies/` are still in the mailbox, and are to be saved again when next needed.
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -6745,6 +6758,14 @@ record cites by hash is on `main`.
   smoke 15 seconds against 13, the presentation suite 46 against 45, the portal suite 103 against 97, the tenancy
   suite 35 against 35 and the type check 57 against 67; the checkout took 43 seconds against 58. The job ended 14.9
   minutes inside its 30-minute limit.
+- *2026-12-25, #360:* the split of mining's water by source said to be a play's ratio, and the check-ins of 12-23 and
+  12-24, `57d5b7cc`. `checks.sh` passed in full in 22.6 minutes (07:30 to 07:53 UTC). Its smoke job, tests run 3835
+  (id 51750750160), passed every step from 07:53 to 07:57 UTC, in 4.0 minutes, on its first attempt: its checkout took
+  46 seconds. #360 merged with a merge commit, `b7c2098c`, at 07:57 UTC. The push that merged it ran the full job, run
+  3836 (id 51751311129), from 07:57 to 08:12 UTC: every suite and the type check passed, in 14.8 minutes, against run
+  3832's 15.1. The ETL suite took 7.3 minutes against 7.5, the app smoke 13 seconds against 15, the presentation suite
+  44 against 46, the portal suite 98 against 103, the tenancy suite 33 against 35 and the type check 50 against 57; the
+  checkout took 44 seconds against 43. The job ended 15.2 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

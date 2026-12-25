@@ -31,6 +31,7 @@ from datetime import date
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 APP = os.path.join(ROOT, "platform", "app")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ccnprovider                                                       # noqa: E402
 from sitelines import LINES                                              # noqa: E402
 import leadfile                                                          # noqa: E402
 from pricecard import price_card, price_line, load_market                # noqa: E402
@@ -102,7 +103,8 @@ def _public_water_note(t: dict) -> str | None:
     # sentence has to say which way round it is.
     if t.get("water_strategy") == "public_water_ccn":
         util = t.get("water_utility") or "a certificated water utility"
-        head = f"scored on a public supply — inside the {util} CCN"
+        two = len(ccnprovider.parts(util)) > 1            # two certificates that overlap there (2026-12-25)
+        head = f"scored on a public supply — inside the {ccnprovider.said(util) or util} CCN{'s' if two else ''}"
         if alt is None or ac is None:
             return head + " (certificated to serve; a main at the fence is not established)"
         if modeled is not None and alt == modeled:

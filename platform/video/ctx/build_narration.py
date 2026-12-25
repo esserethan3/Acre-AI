@@ -273,7 +273,13 @@ def title(v):                                            # "KEMPNER WSC" as a na
         if not first and w.lower() in ("of", "the", "and"):
             return w.lower()
         return "-".join(p.capitalize() for p in w.split("-"))
-    return " ".join(word(w, i == 0) for i, w in enumerate(str(v).split()))
+    # two utilities whose certificated areas overlap are joined by a bar in the stamp (2026-12-25)
+    return " ".join(word(w, i == 0) for i, w in enumerate(str(v).replace("|", "and").split()))
+
+
+def area(v, kind=""):
+    """A utility's service area as a sentence names it, or the areas of two that overlap there."""
+    return f"the overlapping {kind}service areas of {title(v)}" if "|" in str(v) else f"{title(v)}'s {kind}service area"
 
 
 # The water read's cap sentence, its figure an acre and the tract's volume as the page prints them: whole from one
@@ -467,7 +473,8 @@ def walkthrough(n, c, a, label, sub, deep=True):
     wccn, gcd, aq = named(o.get("water_ccn")), named(o.get("gcd")), named(o.get("aquifer"))
     wl = []
     if wccn:
-        wl.append(f"The tract lies inside {title(wccn)}'s certificated water service area. A service area is an obligation to serve the area, not a main at the fence or a commitment to this tract.")
+        wl.append(f"The tract lies inside {area(wccn, 'certificated water ')}. A service area is an obligation to "
+                  "serve the area, not a main at the fence or a commitment to this tract.")
     elif o.get("water_ccn") == "NONE":
         wl.append("No certificated water provider serves this ground: wells under the groundwater district's rules, or an extension a provider agrees to build.")
     if gcd or aq:
@@ -591,7 +598,9 @@ def econ(c, a, k, first=True):
 
 def desk(c, a, k):
     o = tract(c, a)["o"]; wccn = named(o.get("water_ccn"))
-    LETTER = (f"We draft the will-serve request to {title(wccn)} and save it.", "/will-serve/i") if wccn else ("We draft the letter to the groundwater district and save it.", "/groundwater|district/i")
+    first = title(str(wccn or "").split("|")[0])          # of two holders the page lists the first one's letter first
+    LETTER = ((f"We draft the will-serve request to {first} and save it.", "/will-serve/i") if wccn else
+              ("We draft the letter to the groundwater district and save it.", "/groundwater|district/i"))
     lines = [
         L("The land records desk opens the same tract by its original survey and abstract.", do=[{"unhl": 1}, {"go": f"#/records/tract/{c.replace(' ', '%20')}/{a}", "wait": "#ovAbs", "t": 300}, {"zz": 1.2}],
           then=[{"hl": "#ovAbs"}]),
@@ -667,7 +676,8 @@ for j, t in enumerate(tour):
                    + (f", after {join(t_)}." if t_ else ", with nothing mapped against it."),
                    do=[{"unhl": 1}, {"waitjs": "document.querySelector('#geomBody table')", "t": 240}, {"scroll": "#geomCard", "off": 70}], then=[{"hl": "#geomBody table"}]))
     wccn, gcd, aq = named(o.get("water_ccn")), named(o.get("gcd")), named(o.get("aquifer"))
-    w = (f"Water: inside {title(wccn)}'s service area" if wccn else "Water: no certificated provider" if o.get("water_ccn") == "NONE" else "Water: the service area was not read")
+    w = (f"Water: inside {area(wccn)}" if wccn else "Water: no certificated provider"
+         if o.get("water_ccn") == "NONE" else "Water: the service area was not read")
     w += (f"; {join(parts(gcd))}" if gcd else "") + (f", over {aquifers_said(aq)}." if aq else ".")
     fr = frontage(f["gf"])
     lines.append(L(w + (f" Frontage: {fr[0][0]} feet on {fr[0][1].strip()}." if fr else " No mapped road beside the boundary."),
@@ -743,7 +753,7 @@ k_aq, k_gcd = aquifers_said(ko.get("aquifer")), districts_said(ko.get("gcd"))
 def one_liner(c, a):
     o = tract(c, a)["o"]; w = named(o.get("water_ccn"))
     j = jur(o).split(",")[0]
-    return f"{c}: {acres_on(o)}, {j}" + (f", inside {title(w)}'s water service area." if w else ".")
+    return f"{c}: {acres_on(o)}, {j}" + (f", inside {area(w, 'water ')}." if w else ".")
 
 
 TOUR_S = [(t["county"], t["apn"]) for t in SEL["tracts"] if [t["county"], t["apn"]] != [c0, a0]]
@@ -776,7 +786,7 @@ short = [
           if frontage(kf["gf"]) else "No mapped public road runs beside the boundary: legal access is the title company's question.",
           then=[{"hl": "#geomBody li|road frontage"} if frontage(kf["gf"]) else {"hl": "#geomBody .t"}]),
         L("The evidence checklist says what is documented, what needs confirmation and from whom, and what is missing.", do=[{"unhl": 1}, {"scroll": "#checkCard", "off": 70}], then=[{"hl": "#checkCard"}]),
-        L(((f"Water: inside {title(k_ccn)}'s service area, which is an obligation to serve the area, not a "
+        L(((f"Water: inside {area(k_ccn)}, which is an obligation to serve the area, not a "
             "commitment to this tract" + (f"; {k_aq} underneath." if k_aq else ".")) if k_ccn else
            ("Water: no certificated provider here" + (f"; {k_aq}" if k_aq else "")
             + (f", in {k_gcd}, whose rules and drillers' reports are on the page." if k_gcd

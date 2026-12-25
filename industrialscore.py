@@ -54,7 +54,7 @@ WHAT IS NOT HERE, and must not be inferred from a high score:
 
 from __future__ import annotations
 
-from landscore import SubScore, clamp, attenuate, acres_phrase, figure, metres, num, volts
+from landscore import SubScore, clamp, attenuate, acres_phrase, figure, holders, holders_said, metres, num, volts
 
 MIN_ACRES = 10.0            # below this it is a lot, not a site
 SITE_AC = 25.0              # single-user plant, mid-box
@@ -112,6 +112,12 @@ _num = num
 def _named(v) -> bool:
     """A CCN field that names a utility. None = unchecked; 'NONE' = checked, absent."""
     return bool(v) and str(v).upper() != "NONE"
+
+
+def _ccns(v, kind: str) -> str:
+    """Whose certificate covers the tract, or whose, where two areas overlap there (2026-12-25)."""
+    two = len(holders(v)) > 1
+    return f"the {holders_said(v)} {kind} CCNs, whose areas overlap here" if two else f"{holders_said(v)} {kind} CCN"
 
 
 def wetland_row(rec: dict) -> str:
@@ -309,7 +315,7 @@ def score_utilities(rec: dict) -> SubScore:
     s, conf = 15.0, 1.0
     if _named(water):
         s += 35.0
-        drivers.append(f"inside {water} water CCN — certificated to serve, "
+        drivers.append(f"inside {_ccns(water, 'water')} — certificated to serve, "
                        f"capacity unverified")
     elif water is not None:
         pens.append("no certificated water provider — a well, or an extension "
@@ -318,7 +324,7 @@ def score_utilities(rec: dict) -> SubScore:
         conf = attenuate(conf, 0.7)
     if _named(sewer):
         s += 30.0
-        drivers.append(f"inside {sewer} sewer CCN")
+        drivers.append(f"inside {_ccns(sewer, 'sewer')}")
     elif sewer is not None:
         s -= 5.0
         pens.append("no certificated sewer — on-site treatment, or an extension")
@@ -833,7 +839,7 @@ def card(rec: dict, sc: dict | None = None) -> dict:
         "band": sc.get("band"),
         "suitability": f"Industrial — {cls}: {CLASS_NOTE[cls]}",
         "acres": round(ac, 1),
-        "water": (f"inside {water} water CCN — certificated to serve, capacity unverified"
+        "water": (f"inside {_ccns(water, 'water')} — certificated to serve, capacity unverified"
                   if _named(water) else
                   "no certificated water provider — well or extension agreement" + well_context(rec)
                   if water is not None else "unmeasured — CCN pass not run"),

@@ -18,6 +18,7 @@ public layer holds.
 """
 from __future__ import annotations
 import time
+import ccnprovider
 import readiness as _rd
 import research as _rs                                  # a portal module that imports nothing of this one
 
@@ -90,16 +91,16 @@ def plan(site: dict) -> list[dict]:
             out.append(_req("water", site, authority=o.get("gcd"),
                             question=f"whether {_about(need)} acre-feet a year is permittable {_on(o)}{_over(o)}: "
                                      "permit class, spacing, tract-size rules, export"))
-        if _named(o.get("water_ccn")):
-            out.append(_req("water_ccn", site, authority=o.get("water_ccn"),
+        for holder in ccnprovider.parts(o.get("water_ccn")):      # where two certificates overlap, a letter to each
+            out.append(_req("water_ccn", site, authority=holder,
                             question=f"a will-serve for {_rd._afy(need)} acre-feet a year ({need * 892.7:,.0f} "
                                      "gallons a day average) and the connection cost"))
-        elif not _named(o.get("gcd")):
+        if not _named(o.get("water_ccn")) and not _named(o.get("gcd")):
             out.append(_req("water", site, authority="the county (no groundwater district) and a hydrogeologist",
                             question=f"rule-of-capture supply for {_rd._afy(need)} acre-feet a year: a yield estimate "
                                      "and a test well"))
-    if _named(o.get("sewer_ccn")):
-        out.append(_req("sewer", site, authority=o.get("sewer_ccn"), question="a sewer will-serve and the connection point"))
+    for holder in ccnprovider.parts(o.get("sewer_ccn")):
+        out.append(_req("sewer", site, authority=holder, question="a sewer will-serve and the connection point"))
     if _named(o.get("in_city")):
         out.append(_req("zoning", site, authority=f"City of {str(o.get('in_city')).title()}",
                         question=f"the zoning district and what {_rd.as_a(t)} needs — a rezoning, a specific use "
@@ -111,6 +112,36 @@ def plan(site: dict) -> list[dict]:
         out.append(_req("access", site, authority="TxDOT district office", question="an access permit for the state-highway frontage: driveway spacing, turn lanes, sight distance"))
     out.append(_req("title", site, authority="a title company", question="a title commitment with Schedule B exceptions and a survey showing every easement"))
     return out
+
+
+def still_to_ask(planned: list[dict], made: list[dict]) -> list[dict]:
+    """The planned requests a site has not made: none of a kind it has made, but where a kind goes to two holders, the
+    one not yet written to."""
+    out = []
+    for kind in dict.fromkeys(p["kind"] for p in planned):
+        to = [p for p in planned if p["kind"] == kind]
+        on = [m for m in made if m["kind"] == kind]
+        if len(to) > 1:
+            whose = [_rs.to_whom(m, [p["authority"] for p in to]) for m in on]
+            left = [p for p in to if not any(p["authority"] in w for w in whose)]
+            # a letter that names none of them is one of theirs, readdressed: the first drafted is the first counted
+            out += left[sum(not w for w in whose):]
+        elif not on:
+            out += to
+    return out
+
+
+def letters_for(question: dict, planned: list[dict], made: list[dict]) -> list[dict]:
+    """The letters one open question still needs: each the plan has of its kind and the site has not made, or, where the
+    plan has none of its kind (a use with no water need), one from the question itself to each of its holders."""
+    kind = question.get("request_kind")
+    if any(p["kind"] == kind for p in planned):
+        return [p for p in still_to_ask(planned, made) if p["kind"] == kind]
+    holders = question.get("holders") or []
+    if holders:
+        both, asked = ccnprovider.said(" | ".join(holders), "or"), str(question.get("question") or "")
+        return still_to_ask([{"kind": kind, "authority": h, "question": asked.replace(both, h)} for h in holders], made)
+    return [] if question.get("request_id") else [question]
 
 
 # THE DISTRICT'S OWN QUESTIONS (2026-12-19). The inquiry letter to a groundwater district asked what any district
@@ -213,27 +244,46 @@ def structured(kind: str, result: dict | None) -> dict | None:
     return {k: v for k, v in result.items() if v not in (None, "")} or None
 
 
-def confirmations(rows: list[dict]) -> dict:
-    """rec overlays from the verified requests: confirmed.power, confirmed.water."""
+def _to(r: dict) -> str | None:
+    """Who a letter on file is to, as a sentence names them: one kept from before 2026-12-25 can join two by a bar."""
+    return ccnprovider.said(r.get("authority")) or r.get("authority")
+
+
+def confirmations(rows: list[dict], water_ccn=None) -> dict:
+    """rec overlays from the verified requests: confirmed.power, confirmed.water. Where two utilities' certificates
+    overlap (`water_ccn` is the tract's stamp) and both have answered, the larger commitment is the one counted, with
+    the other beside it ("also"); a holder that has not answered is named ("waiting"). Else the first on file counts."""
     out: dict = {}
+    first, holders = None, ccnprovider.parts(water_ccn)
+    will: dict[tuple, dict] = {}                          # each utility's answer, the first of it on file
     for r in rows:
         if r.get("status") != "verified":
             continue
         res = structured(r["kind"], r.get("result") or {})
         if not res:
             continue
-        stamp = {"authority": r.get("authority"), "date": (time.strftime("%Y-%m-%d", time.gmtime(r["response_at"])) if r.get("response_at") else None)}
+        # an old letter to two holders was answered by one of them, and the file does not say which: "A or B"
+        stamp = {"authority": ccnprovider.said(r.get("authority"), "or") or r.get("authority"),
+                 "date": (time.strftime("%Y-%m-%d", time.gmtime(r["response_at"])) if r.get("response_at") else None)}
         if r["kind"] == "power" and "confirmed.power" not in out:
             out["confirmed.power"] = {**res, **stamp}
-        elif r["kind"] in ("water", "water_ccn") and "confirmed.water" not in out:
-            out["confirmed.water"] = {**res, **stamp}
+        elif r["kind"] in ("water", "water_ccn"):
+            first = first or r["kind"]
+            out.setdefault("confirmed.water", {**res, **stamp})
+            if r["kind"] == "water_ccn" and len(holders) > 1:
+                will.setdefault(tuple(_rs.to_whom(r, holders)) or (str(r.get("authority") or ""),), {**res, **stamp})
+    if will and first == "water_ccn":
+        best = max(will.values(), key=lambda a: a["afy"])
+        left = [h for h in holders if not any(h in k for k in will)][sum(k[0] not in holders for k in will):]
+        out["confirmed.water"] = {**best, "also": [a for a in will.values() if a is not best], "waiting": left}
     return out
 
 
 def summary(r: dict) -> str:
     """One line for a request, for the card and the memo."""
     res = structured(r["kind"], r.get("result") or {}) if r.get("status") == "verified" else None
-    head = f"{KINDS.get(r['kind'], {}).get('label', r['kind'])} — {r.get('authority') or 'authority not named'}: {r.get('status')}"
+    head = (f"{KINDS.get(r['kind'], {}).get('label', r['kind'])} — {_to(r) or 'authority not named'}: "
+            f"{r.get('status')}")
     if res:
         if r["kind"] == "power":
             head += (f" — {res['mw']:,.10g} MW" + (f" at {res['station']}" if res.get("station") else "")

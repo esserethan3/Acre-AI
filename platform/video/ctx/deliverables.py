@@ -21,7 +21,8 @@ import requests
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
-sys.path.insert(0, os.path.join(ROOT, "platform", "portal"))
+for _part in ("etl", "portal"):
+    sys.path.insert(0, os.path.join(ROOT, "platform", _part))
 import present                                                            # noqa: E402
 
 OUT = os.path.abspath(sys.argv[1])
@@ -140,7 +141,10 @@ for t in SEL["tracts"]:
         "transmission_easement_ac": cons.get("Transmission easements", 0),
         "layers_not_measured": "; ".join(g.get("unmeasured") or []) or "none",
         "jurisdiction": (f"City of {o['in_city']}" if o.get("in_city") not in (None, "NONE") else f"ETJ of {o['etj_of']}" if o.get("etj_of") not in (None, "NONE") else "unincorporated"),
-        "water_ccn": named(o.get("water_ccn")), "sewer_ccn": named(o.get("sewer_ccn")), "groundwater_district": named(o.get("gcd")),
+        # two holders of areas that overlap are said as both: a bar would also break the table's row (2026-12-25)
+        "water_ccn": (named(o.get("water_ccn")) or "").replace(" | ", " and ") or None,
+        "sewer_ccn": (named(o.get("sewer_ccn")) or "").replace(" | ", " and ") or None,
+        "groundwater_district": named(o.get("gcd")),
         "aquifer": named(o.get("aquifer")), "electric_provider": named(o.get("electric_utility")), "road_frontage": front or "none measured",
         "county_boundary_holds_point": (placed.get((c, a)) or {}).get("found_in"), "miles_from_county_line": round(((placed.get((c, a)) or {}).get("edge_m") or 0) / 1609.344, 1),
         "checklist_documented": ", ".join(k for k, v in ck.items() if v == present.DOCUMENTED),

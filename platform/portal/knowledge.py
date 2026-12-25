@@ -20,7 +20,12 @@ reads an owner: the entries are the platform's own records of what was
 asked, answered, offered and decided.
 """
 from __future__ import annotations
-import json, statistics, time
+import json, os, statistics, sys, time
+
+_ETL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "etl")
+if _ETL not in sys.path:                                  # this module is loaded by itself too, without app.py's path
+    sys.path.append(_ETL)
+import ccnprovider                                        # noqa: E402
 
 KINDS = {"utility_response": "Utility capacity response", "district_response": "Groundwater district response", "will_serve": "Water will-serve", "sewer_will_serve": "Sewer will-serve",
          "zoning": "Zoning and entitlement answer", "access": "TxDOT access answer", "title": "Title commitment read", "research": "Verified lookup", "offer": "Offer decided",
@@ -68,7 +73,9 @@ def entries(q, ws_id: int) -> list[dict]:
     for r in q("select * from requests where workspace_id=? and status='verified'", (ws_id,)):
         res = verify.structured(r["kind"], _loads(r.get("result_json"))) or {}
         days = round((r["response_at"] - r["sent_at"]) / 86400, 1) if r.get("response_at") and r.get("sent_at") else None
-        out.append({"kind": REQUEST_KIND.get(r["kind"], r["kind"]), "county": r["county"], "apn": r["apn"], "authority": r.get("authority") or "", "when": _day(r.get("response_at") or r.get("updated")),
+        out.append({"kind": REQUEST_KIND.get(r["kind"], r["kind"]), "county": r["county"], "apn": r["apn"],
+                    "authority": ccnprovider.said(r.get("authority"), "or"),      # one of two holders answered
+                    "when": _day(r.get("response_at") or r.get("updated")),
                     "days": days, "fields": {k: v for k, v in res.items() if v not in (None, "")}, "source": "verification request"})
     for r in q("select * from research where workspace_id=? and status='verified'", (ws_id,)):
         out.append({"kind": "research", "county": r["county"], "apn": r["apn"], "authority": r.get("authority") or "", "when": _day(r.get("verified_at") or r.get("updated")), "days": None,

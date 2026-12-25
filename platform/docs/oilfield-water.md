@@ -3163,6 +3163,19 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
     request and reply threads. The same 24 searches from 12-23 found nothing from an office; the word search found
     three notices that have nothing to do with the requests. A control search found Lone Star's thread. Nothing was
     logged, drafted or sent.
+- *2026-12-25:* one slot had fallen since the last check-in, and it ran by its own schedule and passed: the earthquakes
+  at 11:17, run 153, which updated #357. Friday's conditions slot at 13:07 ran too, as run 154, and opened #361. No
+  slot was dropped, and nothing was dispatched. The nightly tests run, 3837, started at 09:27 and passed. The merge of
+  12-29 has #354, #357, #358, #359 and #361 to take; #214 and #216 stay open on the question put to Ethan.
+  - *Freshness:* `water_freshness.py --check --as-of 2027-01-01` finds two stores STALE: `fracfocus_tx.json.gz`, from
+    12-28, which waits on Ethan's download in a browser, and `npdes_sics.json`, from 01-01, which #359 brings in on
+    12-29. 28 are due and one is missing.
+  - *The mail:* every thread with mail since 12-24 was listed by its Gmail id, 53 of them, and none is among the 79
+    request and reply threads. The same 24 searches from 12-24 found nothing from an office; the word search found
+    four notices that have nothing to do with the requests. A control search found Lone Star's thread. Nothing was
+    logged, drafted or sent.
+  - *The machine this runs on was replaced* at 17:49 UTC. What git leaves out went with it: the offices' attachments
+    under `records_requests/water/replies/` are still in the mailbox, and are to be saved again when next needed.
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -6745,6 +6758,14 @@ record cites by hash is on `main`.
   smoke 15 seconds against 13, the presentation suite 46 against 45, the portal suite 103 against 97, the tenancy
   suite 35 against 35 and the type check 57 against 67; the checkout took 43 seconds against 58. The job ended 14.9
   minutes inside its 30-minute limit.
+- *2026-12-25, #360:* the split of mining's water by source said to be a play's ratio, and the check-ins of 12-23 and
+  12-24, `57d5b7cc`. `checks.sh` passed in full in 22.6 minutes (07:30 to 07:53 UTC). Its smoke job, tests run 3835
+  (id 51750750160), passed every step from 07:53 to 07:57 UTC, in 4.0 minutes, on its first attempt: its checkout took
+  46 seconds. #360 merged with a merge commit, `b7c2098c`, at 07:57 UTC. The push that merged it ran the full job, run
+  3836 (id 51751311129), from 07:57 to 08:12 UTC: every suite and the type check passed, in 14.8 minutes, against run
+  3832's 15.1. The ETL suite took 7.3 minutes against 7.5, the app smoke 13 seconds against 15, the presentation suite
+  44 against 46, the portal suite 98 against 103, the tenancy suite 33 against 35 and the type check 50 against 57; the
+  checkout took 44 seconds against 43. The job ended 15.2 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -22382,3 +22403,74 @@ Eagle Ford's counties; both lines; and `platform/qa/demand_check.py`, which coun
 it next reads the row at its source. Seven golden rows carry the new clause and are otherwise as they were. Their
 counts were made apart from the row, over the store's 2024 records, which its build reconciles to the report's own
 state totals.
+
+## Two certificates over one tract are said as two (2026-12-25)
+
+**What was wrong.** The certificated service areas of two utilities can cover the same ground: 586 pairs of water
+certificates do by an acre or more, over 563,592 acres of the 38.0 million certificated, and 62 pairs of sewer
+certificates over 82,877 of 8.6 million. In 135 and 10 of them at least one holder is investor-owned, with its rates
+set by the Commission. The overlay stamps such a tract with both holders and both numbers, joined by a bar, and every
+reader took the joined numbers for one. No register holds it, so the utilities line said that both holders set their
+own rates where the Commission sets them for one or both, that no water system's area overlaps "this CCN", and nothing
+of a provider's documented charges or of the district that holds the certificate. The names reached the page, the
+scores' reasons, the readiness read, the costs, the exports, the letters and the entitlement steps as one name with a
+bar in it, and a will-serve letter was addressed to both at once.
+
+**The change.** Each certificate is read on its own number (`ccnprovider.parts`, `reads`). The names are stamped in
+one order and the numbers in another, so a number is given a holder only where the PUC's register or the relationship
+table names one of the two under it, or where one of each is left; else it is said to be held by one or the other. The
+utility's own name is tried before the organisation answerable for it, which can itself hold the other certificate. A
+holder that the layer spells two ways under one number is one. The line says "A and B CCNs, whose areas overlap here",
+then each number's regulator, water systems, district and charges. The checklist, the costs, the entitlement steps,
+the lot paths, the readiness read, the lot and industrial scores, the value-lead notes and the downloads name two
+holders as two. The stamp's share is of every certificate's ground together, and the lot score says so where there are
+two. No score moves. One certificate is read and said as before. Nothing need be stamped again: the parcel field, the
+API's `overview`, the lot score's `inputs` and the prescore CSV hold the stamp as it is.
+
+**The letters.** Each holder is written to in its own letter (`verify.plan`, `still_to_ask`), and "Investigate site"
+drafts both (`letters_for`), also for a use that has no water need. A letter counts for its holder however the
+addressee is spelled, or by its own "To:" line where the addressee was changed (`research.to_whom`); one that names
+neither counts for one of them. The question they answer stands where the further of the two letters does, and its
+line gives each one's state (`research._letters`). A letter kept from before, addressed to both, is not written again,
+and its answer is said to be one or the other's. Of two withdrawn letters the page says which each button reopens.
+
+**Their answers.** The first verified answer of a kind is the one a tract counts. With two utilities the first could
+be "none to give" while the second commits, and the second did not reach the water read or the score. The larger
+commitment is counted now, and the readiness read says both (`verify.confirmations`). While one of them has not
+answered and the other's falls short, the question stays open to it. Of two equal answers neither is called the
+larger. One certificate's answers are read as before.
+
+**The release of a certificate.** §13.254(a-2) bars an expedited release in a big city's limits or ETJ where the city
+or its utility holds the certificate. Over an overlap the bar is said of that certificate alone, and the other's paths
+are given: a tract in San Antonio's ETJ under Atascosa Rural WSC and SAWS has a bar on one petition, not on both. The
+same holds where one utility has the water certificate and the city's has the sewer certificate. That line changed for
+tracts with one certificate of each kind.
+
+**The published maps.** 34 tracts in five of the scored maps (Travis 17, Williamson 9, Guadalupe 5, Comal 2, Medina 1)
+carried the bar in their utilities line. The county files they were exported from are not held here, so the lines were
+said again in place from the two names they give, and nothing else in the files changed.
+
+**What the suite holds.** Twenty-one checks at the end of `test_etl.py`, and one where the county-file connector is
+tested: two pairs that do overlap, stamped in opposite orders; numbers no record places, one of each left, one holder
+of both; an organisation answerable for the other's utility; a holder spelled two ways, told as one; the clause, the
+line and the release screening, against each number's own clauses; the big city's bar on one certificate of two, or on
+its own two; a provider's charges where its certificate is one of two; a letter to each holder, whose letter each one
+on file is, and the question they answer; two answers, one of them none, or the same; the question left open to one
+still to answer; the checklist, the steps, the costs, the lot paths and the memo; the readiness read, the two scores,
+the lead note and the downloads; and that four of the portal's modules still load by themselves. No golden row carries
+two certificates, so none moved.
+
+**Tried on every certificate.** Each of the state's 1,874 water and 839 sewer certificates was told by itself, and
+each of the 648 pairs that overlap, by the code before and after: the utilities line, the release screening, the
+letters, the checklist, the lot paths, the entitlement steps, the readiness read, the scores, the costs, the lead note
+and the downloads. For one certificate one thing changed: 117 whose area no water system's area overlaps had "no
+system's area's area overlaps this CCN area's area", and now say it once; the same sentence stood on the lines of
+1,403 water systems and 478 planning groups. Of all 586 water pairs the line had said that no system's area overlaps;
+it says so now of one number in one pair, where it is so. For 145 pairs it now says that the Commission sets one
+holder's rates, or in 12 of them both holders'. Every number of the 586 water pairs is given the holder the layer
+gives it. Of the 124 in the sewer pairs 26 are, and 98 are said to be one or the other's. Beyond the real pairs, each
+investor-owned certificate was stamped with each other certificate of its layer, 554,519 water and 88,356 sewer pairs:
+no number was given the wrong holder.
+
+**City limits were tried the same way.** Eight pairs of cities overlap in the layer, by 54 acres in all, so the city
+stamp was left as it is.

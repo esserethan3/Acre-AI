@@ -17,6 +17,7 @@ Three principles carried from the spec:
 from __future__ import annotations
 import json
 import os
+import re
 from dataclasses import dataclass, field
 
 from landlocation import score_location_full
@@ -81,6 +82,13 @@ def ev(item: str, value, status: str, source: str = "", treatment: str = "") -> 
     return {"item": item, "value": value, "status": status, "source": source, "treatment": treatment}
 
 
+def _ccn_ev(kind: str, stamp, source: str, treatment: str) -> dict:
+    """The evidence row of a certificate, its holders said; where two overlap, how many there are."""
+    n = len(holders(stamp))
+    return {**ev(f"{kind} service area (CCN)", holders_said(stamp) or stamp, "measured", source, treatment),
+            **({"holders": n} if n > 1 else {})}
+
+
 def clamp(x: float, lo: float = 0.0, hi: float = 100.0) -> float:
     return max(lo, min(hi, x))
 
@@ -109,6 +117,22 @@ def metres(v) -> str:
     closest thing on the row, so it is the one that most needed saying."""
     n = num(v)
     return "an unrecorded distance" if n is None else "under a metre" if n < 1 else f"{n:,.0f} m"
+
+
+def holders(v) -> list[str]:
+    """The utilities whose certificate (CCN) covers a tract: one, or each of those whose areas overlap there, which the
+    overlay joins by " | " (platform/bulk/ccn_bulk.py). ccnprovider.parts reads the same stamp for the site lines."""
+    out: dict[str, str] = {}                              # a holder spelled two ways under one number is one
+    for x in [] if str(v or "NONE").strip().upper() in ("NONE", "NULL", "N/A", "NA") else str(v).split("|"):
+        if x.strip():
+            out.setdefault(re.sub(r"[^A-Z0-9]+", " ", x.upper()).strip() or x.strip(), x.strip())
+    return list(out.values())
+
+
+def holders_said(v, conj: str = "and") -> str:
+    """Those utilities as a sentence lists them: "A", or "A and B"."""
+    xs = holders(v)
+    return f"{', '.join(xs[:-1])} {conj} {xs[-1]}" if len(xs) > 1 else "".join(xs)
 
 
 def acres_phrase(v) -> str:
@@ -477,20 +501,29 @@ def score_water(county: dict, parcel: Parcel) -> SubScore:
         s = 85.0
         share = parcel.water_ccn_share
         where = (f"{share:.0%} of the parcel's polygon" if share is not None else "the parcel's centroid")
-        drivers.append(f"inside {parcel.water_ccn_name or 'a'} water CCN ({where}) — duty to serve on request, "
-                       "outside the GCD drought regime")
+        two = len(holders(parcel.water_ccn_name)) > 1
+        if two and share is not None:                     # the share is of every certificate's ground together
+            where = f"certificated areas cover {share:.0%} of the parcel's polygon"
+        drivers.append((f"inside the {holders_said(parcel.water_ccn_name)} water CCNs, whose areas overlap here "
+                        f"({where}) — each with a duty to serve on request, " if two else
+                        f"inside {holders_said(parcel.water_ccn_name) or 'a'} water CCN ({where}) — duty to serve on "
+                        "request, ") + "outside the GCD drought regime")
         pens.append("service-area overlap only: no will-serve letter, capacity or line-extension cost on record")
         conf = 0.6
-        evid += [ev("water service area (CCN)", parcel.water_ccn_name, "measured", "PUC CCN service-area map",
-                    f"{where} inside"),
+        evid += [_ccn_ev("water", parcel.water_ccn_name, "PUC CCN service-area map",
+                         where if two and share is not None else f"{where} inside"),
                  ev("confirmed service (will-serve letter)", None, "unknown", "", "no deduction; confidence 0.6"),
                  ev("utility capacity for new connections", None, "unknown", "", "no deduction; confidence 0.6"),
                  ev("line-extension distance and cost", None, "unknown", "", "not in the score")]
         return SubScore("water", s, drivers, pens, conf, evid)
     if parcel.water_ccn_name and parcel.water_ccn_share is not None:
-        evid.append(ev("water service area (CCN)", parcel.water_ccn_name, "measured", "PUC CCN service-area map",
-                       f"covers {parcel.water_ccn_share:.0%} of the polygon — under half, so the tract is scored on wells"))
-        pens.append(f"{parcel.water_ccn_name} CCN covers only {parcel.water_ccn_share:.0%} of the parcel — scored as well water")
+        two = len(holders(parcel.water_ccn_name)) > 1
+        evid.append(_ccn_ev("water", parcel.water_ccn_name, "PUC CCN service-area map",
+                            f"{'certificated areas cover' if two else 'covers'} {parcel.water_ccn_share:.0%} of the "
+                            "polygon — under half, so the tract is scored on wells"))
+        pens.append(f"{holders_said(parcel.water_ccn_name)} CCN{'s, which overlap here, cover' if two else ' covers'} "
+                    f"only {parcel.water_ccn_share:.0%} of the parcel{' together' if two else ''} — scored as well "
+                    "water")
 
     if unnamed:
         pens.append(f"{', '.join(unnamed)}: at the parcel on TCEQ's district layer, not named in the county record — "
@@ -703,8 +736,8 @@ def score_physical(county: dict, parcel: Parcel) -> SubScore:
     else:
         evid.append(ev("septic absorption-field rating", None, "unknown", "", "not scored"))
     if parcel.sewer_ccn_name:
-        evid.append(ev("sewer service area (CCN)", parcel.sewer_ccn_name, "measured", "PUC CCN map",
-                       "not scored: no capacity or connection on record"))
+        evid.append(_ccn_ev("sewer", parcel.sewer_ccn_name, "PUC CCN map",
+                            "not scored: no capacity or connection on record"))
 
     return SubScore("physical", clamp(s), drivers, pens, conf, evid)
 

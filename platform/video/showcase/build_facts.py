@@ -60,10 +60,11 @@ def road_label(n):
 
 
 def title_case_provider(s):
-    """'CITY OF FORT WORTH' -> 'City of Fort Worth'; keeps WSC, SUD, MUD, Inc."""
+    """'CITY OF FORT WORTH' -> 'City of Fort Worth'; keeps WSC, SUD, MUD, Inc. Two holders whose areas overlap, which
+    the overlay joins by a bar, are said as both (2026-12-25)."""
     keep = {"WSC", "SUD", "MUD", "LLC", "ISD", "PUD", "FWSD", "WCID", "SAWS", "SJWTX"}
     out = []
-    for w in s.split():
+    for w in s.replace("|", "and").split():
         out.append("Inc." if w == "INC" else w if w in keep else (w.lower() if w.lower() in ("of", "and", "the") else w.capitalize()))
     return " ".join(out)
 
@@ -124,8 +125,13 @@ def present(p):
         return "?" if x is None else ("1 acre" if round(x) == 1 else f"{x:,.0f} acres")
     p["h1"] = f"{p['acres']:,.0f} acres · {p['county']} County"
     wp = p["water_pct"].replace(" of the parcel's polygon inside", " of the outline") if p["water_pct"] else ""
-    water = f"{title_case_provider(p['water_ccn'])} certificated service area" + (f" ({wp})" if wp else "") if p["water_ccn"] != "NONE" else "no certificated provider"
-    sewer = f"{title_case_provider(p['sewer_ccn'])} certificated service area" if p["sewer_ccn"] != "NONE" else ("no certificated provider; the city serves its limits on its own terms" if p["in_city"] else "no certificated provider")
+
+    def area(v):
+        return f"{title_case_provider(v)} certificated service area" + ("s, which overlap there" if "|" in v else "")
+    none = "no certificated provider"
+    water = area(p["water_ccn"]) + (f" ({wp})" if wp else "") if p["water_ccn"] != "NONE" else none
+    sewer = (area(p["sewer_ccn"]) if p["sewer_ccn"] != "NONE" else
+             f"{none}; the city serves its limits on its own terms" if p["in_city"] else none)
     flood = ("outside the 1% floodplain" if (sfha.get("acres") or 0) < 0.5 else f"{acres_(sfha.get('acres'))} in the 1% floodplain ({(sfha.get('share') or 0) * 100:.0f}% of the outline)")
     flood += "; no regulatory floodway" if (fw.get("acres") or 0) < 0.5 else f"; {fw['acres']:.0f} acres of regulatory floodway"
     ground = f"mean grade {g['slope']['mean_pct']:.1f}%; " + ("none over 15%" if (steep.get("acres") or 0) < 0.5 else f"{acres_(steep.get('acres'))} over 15%")

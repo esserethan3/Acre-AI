@@ -64,6 +64,13 @@ def links_for(kind: str, ident) -> list[dict]:
     return [rows[i] for i in idx if i < len(rows)]
 
 
+def name_of(kind: str, ident) -> str | None:
+    """The name a held record gives under one identifier: a CCN's holder as the PUC's layer spells it."""
+    k = str(ident or "").strip()
+    return next((s["name"] for r in links_for(kind, k) for s in (r["a"], r["b"])
+                 if s["type"] == kind and s["id"] == k and s.get("name")), None)
+
+
 def _other(row: dict, kind: str, ident: str | None) -> dict:
     return row["b"] if row["a"]["type"] == kind and row["a"]["id"] == ident else row["a"]
 
@@ -126,7 +133,8 @@ def _clause(kind: str, ident, other_type: str, this_word: str, other_word: str, 
     m = meta()
     vint = (m.get("sources") or {}).get("pws_areas", {}).get("retrieved") or m.get("built") or "undated"
     if not cs:
-        return (f"; no {other_word}'s area overlaps this {this_word}'s area in the held layers (provider links built {m.get('built') or 'undated'}, "
+        return (f"; no {other_word} overlaps this {this_word} in the held layers (provider links built "
+                f"{m.get('built') or 'undated'}, "
                 f"TWDB service areas read {vint}) — no candidate, and no published crosswalk")
     ver = [c for c in cs if c["status"] == "VERIFIED"]
     cand = [c for c in cs if c["status"] != "VERIFIED"]

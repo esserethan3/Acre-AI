@@ -37,6 +37,12 @@ from __future__ import annotations
 import math
 import os
 import re
+import sys
+
+_ETL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "etl")
+if _ETL not in sys.path:                                  # this module is loaded by itself too, without app.py's path
+    sys.path.append(_ETL)
+import ccnprovider                                        # noqa: E402
 
 _ASKED = (os.environ.get("ACRE_PRESENTATION") or "").strip().lower()
 # Which presentation: the developer one ("developer"; "1", "on" and "true" still mean it) or its oilfield counterpart
@@ -431,6 +437,13 @@ def _named(v) -> str | None:
     return None if not s or s.upper() in ("NONE", "NULL", "FALSE", "0") else s
 
 
+def _areas(v, kind: str) -> str:
+    """Whose certificated area the tract is in, or whose, where two overlap (2026-12-25)."""
+    xs = ccnprovider.parts(v)
+    return (f"{xs[0]}'s certificated {kind} service area" if len(xs) == 1 else
+            f"the certificated {kind} service areas of {ccnprovider.said(v)}, which overlap here")
+
+
 def checklist(site: dict) -> list[dict]:
     """[{item, status, evidence, authority, next}] for one tract, from the site payload's own facts (unscrubbed is
     fine: nothing here reads a score)."""
@@ -460,18 +473,18 @@ def checklist(site: dict) -> list[dict]:
         (front + "; a mapped road beside the boundary is not proof of legal access") if front else "no mapped public road measured at the boundary",
         "a title company and surveyor; TxDOT or the county road department for a driveway permit",
         "Title commitment and survey to confirm legal access; driveway and sight-distance review")
-    w = _named(o.get("water_ccn"))
+    w = ccnprovider.said(_named(o.get("water_ccn")), "or")
     add("Water pathway", CONFIRM,
-        (f"inside {w}'s certificated water service area (PUC CCN) — a service area is not a commitment to serve" if w
+        (f"inside {_areas(o.get('water_ccn'), 'water')} (PUC CCN) — a service area is not a commitment to serve" if w
          else "the water service area layer was not read for this tract (PUC CCN)" if o.get("water_ccn") is None
          else "no certificated water service area at the tract (PUC CCN); groundwater wells under the district's rules are the likely path")
         + (f"; groundwater district: {_named(o.get('gcd'))}" if _named(o.get("gcd")) else "") + (f"; aquifer: {_named(o.get('aquifer'))}" if _named(o.get("aquifer")) else ""),
         w or (_named(o.get("gcd")) or "the groundwater conservation district"),
         "Will-serve or capacity request (supply, main size, pressure, fire flow, fees, timing)" if w
         else "Groundwater district inquiry (spacing, permits, production limits) and a hydrogeologist's supply opinion")
-    sw = _named(o.get("sewer_ccn"))
+    sw = ccnprovider.said(_named(o.get("sewer_ccn")), "or")
     add("Wastewater pathway", CONFIRM,
-        (f"inside {sw}'s certificated sewer service area (PUC CCN) — capacity and collection route not confirmed" if sw
+        (f"inside {_areas(o.get('sewer_ccn'), 'sewer')} (PUC CCN) — capacity and collection route not confirmed" if sw
          else "no certificated sewer service area at the tract; on-site septic or a permitted package plant would be the path"),
         sw or "the county (on-site sewage facilities) and TCEQ",
         "Capacity and extension request" if sw else "Soils and lot-size check under the county's on-site sewage rules; a TCEQ permit question if a plant is needed")
@@ -805,6 +818,11 @@ def rule_rows(gates: dict | None, lots: list | None) -> list[dict]:
     return rows
 
 
+def _holds(v, kind: str) -> str:
+    return (f"{ccnprovider.said(v)} each hold a {kind} service area here" if len(ccnprovider.parts(v)) > 1
+            else f"{ccnprovider.said(v)} holds the {kind} service area")
+
+
 def _path_open(rule: dict, o: dict) -> tuple[bool, str]:
     """(computed?, why): a path that needs a provider is computed only where the record names one, and then as a
     candidate, never a commitment."""
@@ -814,12 +832,12 @@ def _path_open(rule: dict, o: dict) -> tuple[bool, str]:
         cc = _named(o.get("water_ccn"))
         if not cc:
             return False, "needs a public water system: none is certificated at the tract (PUC CCN), and none is assumed"
-        notes.append(f"{cc} holds the water service area — a candidate, not a commitment to serve")
+        notes.append(f"{_holds(cc, 'water')} — a candidate, not a commitment to serve")
     if sw == "public_sewer":
         sc = _named(o.get("sewer_ccn"))
         if not sc:
             return False, "needs public sewer: none is certificated at the tract, and none is assumed"
-        notes.append(f"{sc} holds the sewer service area — capacity and the route to it unconfirmed")
+        notes.append(f"{_holds(sc, 'sewer')} — capacity and the route to it unconfirmed")
     if w == "individual_well":
         gcd = _named(o.get("gcd"))
         if gcd:

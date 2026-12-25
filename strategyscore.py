@@ -289,12 +289,16 @@ def next_steps(p: dict) -> list:
     out = []
     w = _ev(p, "water service area (CCN)")
     if w and w.get("value"):
-        out.append(f"Request a will-serve letter and capacity confirmation from {w['value']}: the tract is in its certificated area, but service is not confirmed.")
+        out.append("Request a will-serve letter and capacity confirmation from "
+                   f"{'each of ' if w.get('holders', 1) > 1 else ''}{w['value']}: the tract is in "
+                   + ("their certificated areas, which overlap there" if w.get("holders", 1) > 1 else
+                      "its certificated area") + ", but service is not confirmed.")
     else:
         out.append("Water: no certificated provider covers half the tract. Scope groundwater with a test well and the district's permitting rules.")
     sw, sp = _ev(p, "sewer service area (CCN)"), _ev(p, "septic absorption-field rating")
     if sw and sw.get("value"):
-        out.append(f"Ask {sw['value']} whether it will provide wastewater service, and at what capacity and connection cost.")
+        out.append(f"Ask {sw['value']} whether {'either' if sw.get('holders', 1) > 1 else 'it'} will provide "
+                   "wastewater service, and at what capacity and connection cost.")
     else:
         rating = sp.get("value") if sp and sp.get("value") else "not rated"
         out.append(f"Wastewater: no sewer certificate, and the soil survey rates septic fields '{rating}'. Have an engineer scope on-site treatment or a package plant.")

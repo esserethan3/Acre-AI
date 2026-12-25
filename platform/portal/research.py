@@ -22,7 +22,12 @@ authorities are the ones the designations pass stamped, and the plan is
 the workspace's — the memo carries the questions and their status.
 """
 from __future__ import annotations
-import hashlib, re
+import hashlib, os, re, sys
+
+_ETL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "etl")
+if _ETL not in sys.path:                                  # this module is loaded by itself too, without app.py's path
+    sys.path.append(_ETL)
+import ccnprovider                                        # noqa: E402
 
 STATES = ("unknown", "requested", "received", "verified")
 TRANSITIONS = {"unknown": ("requested", "received"), "requested": ("received", "unknown"), "received": ("verified", "requested"), "verified": ("received",)}
@@ -98,9 +103,11 @@ def _authority(spec: str, o: dict) -> str:
     if k == "utility":
         return str(o.get("electric_utility") or "the transmission service provider")
     if k == "water_ccn":
-        return str(o.get("water_ccn")) if _named(o.get("water_ccn")) else "the water CCN holder or the district"
+        return (ccnprovider.said(o.get("water_ccn"), "or") if _named(o.get("water_ccn")) else
+                "the water CCN holder or the district")
     if k == "sewer_ccn":
-        return str(o.get("sewer_ccn")) if _named(o.get("sewer_ccn")) else "the sewer CCN holder or TCEQ (a TPDES permit)"
+        return (ccnprovider.said(o.get("sewer_ccn"), "or") if _named(o.get("sewer_ccn")) else
+                "the sewer CCN holder or TCEQ (a TPDES permit)")
     if k == "gcd":
         if o.get("gcd") is None:                  # the district pass never reached this parcel: find out first
             return "the groundwater district, if any (not evaluated for this parcel), and a hydrogeologist"
@@ -139,6 +146,12 @@ def unknowns(site: dict) -> list[dict]:
             return
         seen.add(k)
         c = classify(text, o, component)
+        each = _holders(c["request_kind"], o)
+        if len(each) > 1:                                 # to both, or to the one its words name
+            c["holders"] = [h for h in each if h in text.split(": ", 1)[0]] or each
+            c["beside"] = [h for h in each if h not in c["holders"]]
+            if c["beside"]:
+                c["authority"] = ccnprovider.said(" | ".join(c["holders"]), "or")
         c.update(extra)
         out.append({"key": k, "component": component, "question": text, **c,
                     "priority": COMPONENT_RANK.get(component, 5) * 10 + METHOD_RANK.get(c["method"], 2)})
@@ -173,14 +186,47 @@ def unknowns(site: dict) -> list[dict]:
     return out
 
 
+def _holders(kind: str | None, o: dict) -> list[str]:
+    """The holders a will-serve question goes to, one letter each: two or more where certificates overlap."""
+    return ccnprovider.parts(o.get({"water_ccn": "water_ccn", "sewer": "sewer_ccn"}.get(str(kind)) or ""))
+
+
+def to_whom(letter: dict, holders: list[str]) -> list[str]:
+    """Which of these holders a letter is to: the one its addressee names, however it is spelled, or the one on the
+    letter's own "To:" line, which stays when the addressee is edited. A letter kept from before 2026-12-25 can be to
+    both."""
+    norm = ccnprovider._norm
+    first = str(letter.get("body") or "").split("\n", 1)[0]
+    for to in (letter.get("authority"), first[3:] if first.startswith("To:") else ""):
+        hit = ([h for h in holders if norm(h) == norm(to)]
+               or [h for h in holders if f" {norm(h)} " in f" {norm(to)} "])
+        if hit:
+            return hit
+    return []
+
+
+def _letters(made: list[dict], q: dict) -> list[dict]:
+    """The letters a question stands on: the last of its kind, or, where it goes to the holders of overlapping
+    certificates, the last to each, and none to a holder it does not go to. It stands where the furthest of them is."""
+    holders, beside = q.get("holders") or [], q.get("beside") or []
+    if not holders:
+        return made[-1:]
+    last: dict[tuple, dict] = {}
+    for m in made:
+        who = tuple(to_whom(m, holders))
+        if who or not to_whom(m, beside):
+            last[who or (str(m.get("authority") or ""),)] = m
+    return list(last.values())
+
+
 def merge(questions: list[dict], requests: list[dict], rows: list[dict], docs: list[dict], rec: dict | None = None) -> list[dict]:
     """The status of each question: a letter's from the verification request
     of its kind, a document's from the data room, the rest from the plan's
     own rows; a verified fact on the record settles its component."""
-    by_kind: dict[str, dict] = {}
+    by_kind: dict[str, list[dict]] = {}
     for r in sorted(requests, key=lambda r: r.get("updated") or r.get("created") or 0):
         if r.get("status") != "withdrawn":
-            by_kind[r["kind"]] = r
+            by_kind.setdefault(r["kind"], []).append(r)
     by_key = {r["key"]: r for r in rows}
     doc_kinds = {d.get("kind") for d in docs or []}
     rec = rec or {}
@@ -193,16 +239,18 @@ def merge(questions: list[dict], requests: list[dict], rows: list[dict], docs: l
         if row:
             q.update({"status": row.get("status") or "unknown", "answer": row.get("answer"), "source": row.get("source"), "answered_at": row.get("answered_at"), "task_id": row.get("task_id"), "request_id": row.get("request_id")})
         kind = q.get("request_kind")
-        if kind and kind in by_kind:
-            r = by_kind[kind]
+        each = _letters(by_kind.get(str(kind), []), q)
+        if each:
+            r = max(each, key=lambda r: STATES.index(REQUEST_STATES.get(r["status"], "unknown")))
             q["request_id"] = r["id"]; q["request_status"] = r["status"]
             q["status"] = REQUEST_STATES.get(r["status"], "unknown")
-            q["basis"] = f"{'letter drafted' if r['status'] == 'draft' else r['status']} — {r.get('authority') or ''}".strip(" —")
+            q["basis"] = "; ".join(f"{'letter drafted' if m['status'] == 'draft' else m['status']} — "
+                                   f"{ccnprovider.said(m.get('authority'))}".strip(" —") for m in each)
             if r["status"] == "verified" and ": verified — " in str(r.get("summary") or ""):
                 q["answer"] = str(r["summary"]).split(": verified — ", 1)[1]
         if kind == "power" and rec.get("confirmed.power"):
             q["status"] = "verified"; q["basis"] = "utility confirmed on the record"
-        if kind in ("water", "water_ccn") and rec.get("confirmed.water"):
+        if kind in ("water", "water_ccn") and rec.get("confirmed.water") and not q.get("beside"):
             q["status"] = "verified"; q["basis"] = "district confirmed on the record"
         for dk, words in DOC_FOR.items():
             if dk in doc_kinds and any(w in q["question"].lower() for w in {"title": ("title commitment", "survey"), "phase1": ("phase i", "environmental site assessment"), "geotech": ("geotechnical", "borings"), "wetland": ("delineation",)}[dk]) and q["status"] in ("unknown", "requested"):

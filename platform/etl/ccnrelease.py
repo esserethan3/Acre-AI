@@ -17,6 +17,8 @@ import json
 import os
 import re
 
+import ccnprovider
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "ccn_release.json")
 # The retail utilities the six 500,000+ cities own, as their CCNs are named.
@@ -71,18 +73,15 @@ def _city_holds(city: str, holders: list[str]) -> bool:
 
 def screen(rec: dict) -> dict | None:
     """{"ccns": [...], "acres": float|None, "county": str, "paths": [...], "bars": [...], "unread": [...],
-    "county_streamlined": bool|None, "county_why": str, "status": "no_ccn" | "screened" | "no_table"} or None
-    when the CCN pass has not run on the parcel."""
+    "county_streamlined": bool|None, "county_why": str, "status": "no_ccn" | "screened" | "no_table",
+    "open": [the holders no bar reaches]} or None when the CCN pass has not run on the parcel."""
     w, s = rec.get("parcel.water_ccn"), rec.get("parcel.sewer_ccn")
     if w is None and s is None:
         return None
     t = table()
     if not t:
         return {"status": "no_table"}
-    holders = []
-    for v in (w, s):
-        if _named(v):
-            holders.extend(x.strip() for x in str(v).split("|") if x.strip())
+    holders = [*ccnprovider.parts(w), *ccnprovider.parts(s)]             # one for each certificate
     out = {"ccns": holders, "water": w if _named(w) else None, "sewer": s if _named(s) else None,
            "acres": _num(rec.get("parcel.gross_acres")), "county": _norm_county(rec.get("parcel.county")),
            "paths": [], "bars": [], "unread": [], "county_streamlined": None, "county_why": "", "status": "screened"}
@@ -100,12 +99,25 @@ def screen(rec: dict) -> dict | None:
     city = rec.get("parcel.in_city")
     etj = rec.get("parcel.etj_of")
     big = t.get("big_cities") or {}
+    barred: set[str] = set()
     for where, name in (("inside", city), ("in the ETJ of", etj)):
         if _named(name):
             for part in str(name).split("|"):
                 part = part.strip()
-                if part in big and _city_holds(part, holders):
-                    out["bars"].append(f"{where} {part} (population {big[part]:,}) with the certificate held by the city or its utility — §13.254(a-2) bars a petition under (a-1) or §13.2541; the remedy is contesting involuntary certification at the PUC")
+                mine = [h for h in dict.fromkeys(holders) if part in big and _city_holds(part, [h])]
+                if mine:
+                    barred.update(mine)
+                    # the statute's bar is on the certificate the city holds: another utility's over the same tract is
+                    # another petition (2026-12-25)
+                    several = sum(h in mine for h in holders) > 1
+                    whose = ("the certificate" if set(mine) == set(holders) else
+                             f"{' and '.join(mine)}'s certificate{'s' if several else ''}")
+                    one = "a petition" + ("" if set(mine) == set(holders) else " for them" if several else " for it")
+                    out["bars"].append(
+                        f"{where} {part} (population {big[part]:,}) with {whose} held by the city or its utility — "
+                        f"§13.254(a-2) bars {one} under (a-1) or §13.2541; the remedy is contesting involuntary "
+                        "certification at the PUC")
+    out["open"] = [h for h in dict.fromkeys(holders) if h not in barred]
     acres = out["acres"]
     if acres is None:
         out["unread"].append("the roll carries no acreage, so the 25- and 50-acre tests are unread")

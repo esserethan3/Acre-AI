@@ -1,8 +1,8 @@
 {
  "source": "rrc",
  "version": "refresh-inputs-1",
- "built": "2026-12-12",
- "commit": "c1391f6efc010d62b8ad054c1a0d24fc6c76fcad",
+ "built": "2026-12-23",
+ "commit": "16d7ec14bc9201844f478e1fbd204fb424b01caa",
  "where": "GitHub's runner",
  "rule": "each path under the repository that the source's builders read, by builder: tracked (the checkout's own), made (written in the run), untracked (present and never written: on a runner, a restored cache), missing (looked for and never found); each program started, and each module the code lacked. A missing input not declared optional fails the run, and the stores are kept as they were",
  "stores": {
@@ -10,50 +10,50 @@
    "written_by": [
     "platform/bulk/build_uic.py"
    ],
-   "sha256": "7913dc069a4ff27e"
+   "sha256": "1830cde05d2b5026"
   },
   "data/water/uic_tests.json": {
    "written_by": [
     "platform/bulk/build_uic_tests.py"
    ],
-   "sha256": "debc59490ea71a01"
+   "sha256": "2db0045d1c04943d"
   },
   "data/water/rrc_wellbores.json.gz": {
    "written_by": [
     "platform/bulk/build_rrc_wellbores.py"
    ],
-   "sha256": "a5a80c6c3a875903"
+   "sha256": "7e7d7de18b45c085"
   },
   "data/water/surface_casing.json.gz": {
    "written_by": [
     "platform/bulk/build_surface_casing.py"
    ],
-   "sha256": "cc220e7d00152a6d"
+   "sha256": "822274a4f75c1c7d"
   },
   "data/water/disposal_wells.json": {
    "written_by": [
     "platform/bulk/build_disposal.py"
    ],
-   "sha256": "4742bb09e7e876be"
+   "sha256": "64052fb0f49a11b7"
   },
   "data/water/rrc_waste_sites.json": {
    "written_by": [
     "platform/bulk/build_rrc_waste_sites.py"
    ],
-   "sha256": "61f9fe0545e32fec"
+   "sha256": "3cacc93b4a61996b"
   },
   "data/water/orphan_wells.json.gz": {
    "written_by": [
     "platform/bulk/build_orphan_wells.py",
     "platform/bulk/build_orphan_wells.py --no-download"
    ],
-   "sha256": "526264b152240568"
+   "sha256": "c3b1afb19e62aa86"
   },
   "data/water/rrc_api_locations.json": {
    "written_by": [
     "platform/bulk/build_rrc_api_locations.py"
    ],
-   "sha256": "31fcfdd596846079"
+   "sha256": "39080866fb601ca1"
   }
  },
  "builders": {
@@ -62,8 +62,8 @@
    "made": [
     {
      "folder": "data/water/raw/rrc_disposal",
-     "files": 49,
-     "sha256": "e9250a71bea60429"
+     "files": 50,
+     "sha256": "7585ce6ac97e0758"
     }
    ],
    "untracked": [],
@@ -75,8 +75,8 @@
     "data/water/disposal_wells.json",
     {
      "folder": "data/water/raw/rrc_disposal",
-     "files": 49,
-     "sha256": "e9250a71bea60429"
+     "files": 50,
+     "sha256": "7585ce6ac97e0758"
     }
    ],
    "removed": []
@@ -90,8 +90,8 @@
    ],
    "made": [
     {
-     "path": "data/water/raw/rrc_orphan/orphanwells-11-26.zip",
-     "sha256": "288e8c4d35a5670e"
+     "path": "data/water/raw/rrc_orphan/orphanwells-12-26.zip",
+     "sha256": "6b6c426adc8faec8"
     }
    ],
    "untracked": [],
@@ -101,7 +101,7 @@
    "code_files_read": 4,
    "wrote": [
     "data/water/orphan_wells.json.gz",
-    "data/water/raw/rrc_orphan/orphanwells-11-26.zip",
+    "data/water/raw/rrc_orphan/orphanwells-12-26.zip",
     "data/water/raw/rrc_orphan/source.json"
    ],
    "removed": []
@@ -115,12 +115,12 @@
    ],
    "made": [
     {
-     "path": "data/water/raw/rrc_orphan/orphanwells-11-26.zip",
-     "sha256": "288e8c4d35a5670e"
+     "path": "data/water/raw/rrc_orphan/orphanwells-12-26.zip",
+     "sha256": "6b6c426adc8faec8"
     },
     {
      "path": "data/water/raw/rrc_orphan/source.json",
-     "sha256": "b3aed000927b0ff8"
+     "sha256": "062a14a0e679eb9b"
     }
    ],
    "untracked": [],
@@ -141,12 +141,12 @@
    ],
    "made": [
     {
-     "path": "data/water/raw/rrc_orphan/orphanwells-11-26.zip",
-     "sha256": "288e8c4d35a5670e"
+     "path": "data/water/raw/rrc_orphan/orphanwells-12-26.zip",
+     "sha256": "6b6c426adc8faec8"
     },
     {
      "path": "data/water/raw/rrc_orphan/source.json",
-     "sha256": "b3aed000927b0ff8"
+     "sha256": "062a14a0e679eb9b"
     }
    ],
    "untracked": [],
@@ -349,7 +349,7 @@
    "untracked": [
     {
      "path": "data/gwdb/wells.parquet",
-     "sha256": "671d577c1f688f0b"
+     "sha256": "28efc9050438c896"
     }
    ],
    "missing_optional": [],

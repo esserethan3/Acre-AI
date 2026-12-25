@@ -3139,6 +3139,30 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
     subject, one by words and one for e-signature notices found nothing from an office. The word search found four
     notices that have nothing to do with the requests; its e-signature one is the reminder seen on 12-21. A control
     search found Lone Star's thread. Nothing was logged, drafted or sent.
+- *2026-12-23:* two slots fell in the window, and both ran by their own schedule and passed: TCEQ's pending
+  applications at 14:53 on 12-22, run 145, which opened #354, and the earthquakes at 11:17 on 12-23, run 148, which
+  opened #357. No slot was dropped. The nightly tests run, 3833, started at 09:26 and passed.
+  - *Two refreshes were dispatched on `main`* at 17:53 UTC. rrc ran as run 149, after run 147's timeout at RRC's map
+    server (#355), and passed in 38 minutes, opening #358. plan-reviews ran as run 150 and failed at 18:06: a read
+    timed out at TCEQ's host for the pending report, where runs 127, 132 and 138 had had HTTP 522 (#258). Nothing in
+    the code is at fault, and its next slot is 2027-01-02.
+  - *Freshness:* `water_freshness.py --check --as-of 2026-12-30` finds one store STALE, `fracfocus_tx.json.gz`, from
+    12-28, which waits on Ethan's download in a browser; 29 are due and one is missing.
+  - *The mail:* the 70 request threads and nine reply threads were read by their Gmail ids, and none holds a message
+    newer than Lone Star GCD's of 12-09. Twenty searches by sender from 12-22, one for delivery notices, one by
+    subject, one by words and one for e-signature notices found nothing from an office. The word search found two
+    notices that have nothing to do with the requests. A control search found Lone Star's thread. Nothing was logged,
+    drafted or sent.
+- *2026-12-24:* two slots fell in the window, and both ran by their own schedule and passed: the earthquakes at 11:17
+  on 12-24, run 151, which updated #357, and the NPDES files at 15:53, run 152, which opened #359. No slot was
+  dropped, and nothing was dispatched. The nightly tests run, 3834, started at 09:26 and passed. The merge of 12-29
+  has #354, #357, #358 and #359 to take; #214 and #216 stay open on the question put to Ethan.
+  - *Freshness:* `water_freshness.py --check --as-of 2026-12-31` finds the same one store STALE; 29 are due and one is
+    missing.
+  - *The mail:* every thread with mail since 12-23 was listed by its Gmail id, 66 of them, and none is among the 79
+    request and reply threads. The same 24 searches from 12-23 found nothing from an office; the word search found
+    three notices that have nothing to do with the requests. A control search found Lone Star's thread. Nothing was
+    logged, drafted or sent.
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -6711,6 +6735,16 @@ record cites by hash is on `main`.
     minutes against 7.2, the app smoke 16 seconds against 17, the presentation suite 50 against 43, the portal suite
     122 against 97, the tenancy suite 39 against 33 and the type check 91 against 69; the checkout took 53 seconds
     against 48. The job ended 12.5 minutes inside its 30-minute limit.
+- *2026-12-22, #356:* Tuesday's merge of four refreshes with their rows read again, and the check-ins of 12-20 to
+  12-22, `a49d8f98`. `checks.sh` passed in full in 18.6 minutes (18:34 to 18:53 UTC), its ETL suite at 9,628 checks on
+  this machine. Its runner-parity stage found no builder, builder module, refresh driver or requirements change, and
+  ran nothing. Its smoke job, tests run 3831 (id 51141606278), passed every step from 18:53 to 18:57 UTC, in 4.2
+  minutes, on its first attempt: its checkout took 53 seconds. #356 merged with a merge commit, `16d7ec14`, at 18:57
+  UTC. The push that merged it ran the full job, run 3832 (id 51142602938), from 18:57 to 19:13 UTC: every suite and
+  the type check passed, in 15.1 minutes, against run 3828's 15.5. The ETL suite took 7.5 minutes against 7.8, the app
+  smoke 15 seconds against 13, the presentation suite 46 against 45, the portal suite 103 against 97, the tenancy
+  suite 35 against 35 and the type check 57 against 67; the checkout took 43 seconds against 58. The job ended 14.9
+  minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -22325,3 +22359,26 @@ beside. A catch-all key reads "a well in any aquifer other than ...".
 **What the suite holds.** A block of three checks (this section's title, at the end of `test_etl.py`): the other
 district's line with the Edwards mapped and none without; the catch-all keys in the main read and the line; and a
 district whose rules set no per-acre cap.
+
+## The split of mining's water by source is said to be a play's ratio (2026-12-25)
+
+**What was wrong.** The oilfield demand line gave a county's mining water by source, "62% groundwater, 0% surface
+water, 38% reuse", as if the survey had found it there. TWDB does not measure it there. Its *Summary: Non-surveyed Oil
+and Gas Water Use Estimates, Including Fracking* (January 2021, read 2026-12-24) totals the volumes FracFocus gives by
+county, adds 10% for drilling, and applies a split by source to each play. So the counties of a play read alike to the
+percent: in the 2024 survey fifteen over the Eagle Ford carry 62, 0 and 38, nine in the Midland Basin 21, 0 and 79,
+and seven in East Texas 65, 30 and 5. A reader comparing two of them would have taken one figure for two. (The
+summary's own table of ratios is of 2011; the survey's later years carry newer ones.)
+
+**The change.** The line says that TWDB splits the oil and gas part by one ratio for each play, not by a measurement
+in the county, and in how many other counties the very same split stands where three or more carry it
+(`wateruse.split`, `wateruse.alike`). The county's general water line says so too where mining is one of its two
+largest uses and three others carry its split. Where all of a county's mining water is from one source, nothing is
+said of a ratio: one source tells nothing of one.
+
+**What the suite holds.** On made-up counties, that a split is counted by its shares as printed, that one source, or a
+second that prints as 0%, counts for nothing, and that two others alike are not enough; on the committed store, the
+Eagle Ford's counties; both lines; and `platform/qa/demand_check.py`, which counts them over TWDB's whole report when
+it next reads the row at its source. Seven golden rows carry the new clause and are otherwise as they were. Their
+counts were made apart from the row, over the store's 2024 records, which its build reconciles to the report's own
+state totals.

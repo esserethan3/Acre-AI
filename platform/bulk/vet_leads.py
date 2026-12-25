@@ -39,7 +39,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, ROOT)
 
 from landspec import load, run_gates, Parcel, Ownership, GateResult   # noqa: E402
-from landscore import _terrain_class                             # noqa: E402
+from landscore import _terrain_class, holders, holders_said     # noqa: E402
 from landfeeds import apply_overlay, load_state                  # noqa: E402
 from landoverlay import Overlays                                 # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
@@ -243,7 +243,8 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
             "blocked_by": [{"gate": g.gate_id, "why": g.reason} for g in failed] or None,
             "unknown_gates": unknown,
             "stale_reads": stale_reads or None,
-            "assumed_water": ((f"public supply — inside the {ccn} CCN, certificated "
+            "assumed_water": ((f"public supply — inside the {holders_said(ccn)} CCN"
+                               f"{'s' if len(holders(ccn)) > 1 else ''}, certificated "
                                f"to serve; a main at the fence is not established"
                                if on_ccn else
                                "individual well + septic — a parcel on a water "

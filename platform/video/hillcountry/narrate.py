@@ -156,6 +156,10 @@ def water_bits(p):
         prov = p["water_short"].replace(" Inc.", ""); prov = ("The " + prov) if prov.startswith("City of") else prov
         m = re.search(r"(\d+)%", p.get("water_pct") or ""); share = m.group(1) if m else None
         water = f"{prov} holds the water certificate" + (f" over {share}% of the outline" if share and share != "100" else " over the whole tract") + ", a certificate, not a main; what it can serve is the provider's to say"
+        if "|" in p["water_ccn"]:                         # two utilities whose certificated areas overlap (2026-12-25)
+            water = (f"{prov} hold water certificates that overlap here and between them cover "
+                     + (f"{share}% of the outline" if share and share != "100" else "the whole tract")
+                     + "; a certificate is not a main, and what each can serve is its own to say")
         wells = "The drillers' reports show " + wells
     else:
         water = "no certificated water provider, the usual Hill Country answer"

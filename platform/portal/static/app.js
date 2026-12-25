@@ -154,8 +154,13 @@ function route() {
 // control has a programmatic name without touching every template; a label that already names one is left alone
 // the passes write "NONE" where a layer found nothing; say it in words
 // a stamped field has three states: never read (null — the pass has not reached this parcel), read and empty (NONE), a value.
-// two of a layer's areas at one point are stamped "Edwards / Trinity", and are shown as both (2026-12-20)
-function bothSaid(v) { return v == null ? v : String(v).split(' / ').map(x => x.trim()).join(' and '); }
+// two of a layer's areas at one point are stamped "Edwards / Trinity", or "A WSC | CITY OF B" where two utilities'
+// certificates overlap, and are shown as both (2026-12-20, 2026-12-25)
+function bothSaid(v, by = ' / ') { return v == null ? v : eachOf(v, by).join(' and '); }
+function eachOf(v, by = '|') {                              // the names in one stamp, one that is spelled two ways once
+  const key = x => x.toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim();
+  return String(v ?? '').split(by).map(x => x.trim()).filter((x, i, all) => all.findIndex(y => key(y) === key(x)) === i);
+}
 function noneWord(v, word) { return v == null || String(v).trim() === '' ? 'not evaluated' : /^(NONE|NULL)$/i.test(String(v).trim()) ? word : String(v); }
 function labelControls(root) {
   root.querySelectorAll('.kv').forEach(kv => [...kv.children].forEach((el, i) => el.setAttribute('role', i % 2 ? 'definition' : 'term')));   // 1.3.1: label/value pairs read as term and definition
@@ -701,7 +706,7 @@ async function site(county, apn) {
         <div>Zoning</div><div>${esc(o.zoning || 'none mapped')}${o.zoning_desc ? ' — ' + esc(o.zoning_desc) : ''}</div>
         <div>Electric utility</div><div>${esc(o.electric_utility || '—')}</div>
         <div>Transmission</div><div>${o.grid_hv_kv ? fmt(o.grid_hv_kv) + ' kV at ' + mi(o.grid_hv_m) : '—'} · substation ${mi(o.substation_m)}${o.grid_upgrade ? ` · planned: ${esc(o.grid_upgrade)} (${mi(o.grid_upgrade_m)})` : ''}</div>
-        <div>Water / sewer CCN</div><div>${esc(noneWord(o.water_ccn, 'no water CCN'))} / ${esc(noneWord(o.sewer_ccn, 'no sewer CCN'))}</div>
+        <div>Water / sewer CCN</div><div>${esc(noneWord(bothSaid(o.water_ccn, '|'), 'no water CCN'))} / ${esc(noneWord(bothSaid(o.sewer_ccn, '|'), 'no sewer CCN'))}</div>
         <div>Aquifer / district</div><div>${esc(noneWord(bothSaid(o.aquifer), 'outside every major aquifer'))} / ${esc(noneWord(bothSaid(o.gcd), 'no groundwater district at the centroid'))}</div>
         <div>Flood</div><div>SFHA ${o.sfha_fraction != null ? Math.round(o.sfha_fraction * 100) + '%' : '—'} · floodway ${o.floodway_fraction != null ? Math.round(o.floodway_fraction * 100) + '%' : o.flood_zones_checked ? 'none mapped' : 'not measured'}</div>
         <div>Terrain</div><div>elev ${fmt(o.elev_m)} m · mean slope ${o.slope_pct != null ? o.slope_pct.toFixed(1) + '%' : '—'}</div>
@@ -1181,7 +1186,7 @@ async function loadVerify(s, t) {
   let v; try { v = await api(vpath(s)); } catch (e) { card.innerHTML = `<h2 id="verifyH" style="margin:0 0 6px">Verification</h2><p class="small mute">${esc(e.message)}</p>`; return; }
   const canEdit = ['admin', 'analyst'].includes(ME.user.role);
   const kinds = v.kinds; const open = v.requests.filter(r => r.status !== 'withdrawn'); const gone = v.requests.filter(r => r.status === 'withdrawn');
-  const row = r => `<li data-id="${r.id}"><div class="row">${vpill(r.status)}<b>${esc(kinds[r.kind]?.label || r.kind)}</b><span class="small mute">${esc(r.authority || 'authority not named')}${r.sent_at ? ' · sent ' + when(r.sent_at) : ''}${r.response_at ? ' · answered ' + when(r.response_at) : ''}</span></div>
+  const row = r => `<li data-id="${r.id}"><div class="row">${vpill(r.status)}<b>${esc(kinds[r.kind]?.label || r.kind)}</b><span class="small mute">${esc(bothSaid(r.authority, '|') || 'authority not named')}${r.sent_at ? ' · sent ' + when(r.sent_at) : ''}${r.response_at ? ' · answered ' + when(r.response_at) : ''}</span></div>
     <p class="small" style="margin:4px 0">${esc(r.question)}</p>
     ${r.status === 'verified' && r.summary ? `<p class="small" style="margin:4px 0"><span class="tier fact">Verified fact<span class="sr">: </span></span>${esc(r.summary.split(': verified — ').slice(1).join('') || r.summary)}</p>` : r.response ? `<p class="small mute" style="margin:4px 0">Response: ${esc(String(r.response).slice(0, 240))}</p>` : ''}
     ${r.files?.length ? `<p class="small" style="margin:4px 0">Files: ${r.files.map(f => `<a href="/api/requests/${r.id}/files/${f.id}">${esc(f.name)}</a> <span class="mute">(${f.size < 1024 ? '<1' : fmt(f.size / 1024)} KB)</span>`).join(' · ')}</p>` : ''}
@@ -1195,7 +1200,7 @@ async function loadVerify(s, t) {
     <p class="small mute">Requests to the people who can answer: the utility, the district, the CCN holder, the city, TxDOT. A verified answer becomes a fact on this page and in the memo, with who said it and when.</p>
     ${open.length ? `<ul class="t" id="vList">${open.map(row).join('')}</ul>` : '<p class="small mute">No request on file for this parcel yet.</p>'}
     ${v.suggested.length ? `<h3 style="margin:10px 0 4px">Suggested by the facts</h3><ul class="t" id="vSugg">${v.suggested.map((p, i) => `<li><div class="row"><b>${esc(p.label)}</b><span class="small mute">${esc(p.authority)}</span>${canEdit ? `<button class="sm right vdraft" data-i="${i}">Draft the letter</button>` : ''}</div><p class="small mute" style="margin:4px 0">${esc(p.question)}</p></li>`).join('')}</ul>` : ''}
-    ${gone.length ? `<p class="small mute">${gone.length} withdrawn${canEdit ? ' — ' + gone.map(r => `<button class="sm vgo" data-id="${r.id}" data-st="draft">reopen ${esc(kinds[r.kind]?.label.toLowerCase() || r.kind)}</button>`).join(' ') : ''}</p>` : ''}`;
+    ${gone.length ? `<p class="small mute">${gone.length} withdrawn${canEdit ? ' — ' + gone.map(r => `<button class="sm vgo" data-id="${r.id}" data-st="draft">reopen ${esc(kinds[r.kind]?.label.toLowerCase() || r.kind)}${r.authority && gone.some(x => x.kind === r.kind && x.authority !== r.authority) ? ' to ' + esc(bothSaid(r.authority, '|')) : ''}</button>`).join(' ') : ''}</p>` : ''}`;
   labelControls(card);
   if (!canEdit) return;
   const reload = () => loadVerify(s, t);
@@ -1212,7 +1217,7 @@ async function loadVerify(s, t) {
     $('#vsave').onclick = () => save(null); $('#vsend').onclick = () => save('requested'); });
   card.querySelectorAll('.vresp').forEach(b => b.onclick = () => {
     const r = v.requests.find(x => x.id === +b.dataset.id);
-    openDrawer(`<h2 style="margin-top:0">${esc(kinds[r.kind]?.label || r.kind)} — the response</h2><p class="small mute">${esc(r.authority || '')}</p><label class="small mute">What they said (paste the letter or the email)</label><textarea id="vt" style="width:100%;min-height:140px">${esc(r.response || '')}</textarea><label class="small mute" style="display:block;margin-top:8px">Who answered (name and title; kept in the workspace, not in the memo)</label><input id="vw" value="${esc(r.responded_by || '')}" style="width:100%"><h3 style="margin:14px 0 2px">The answer, structured</h3><p class="small mute">The engine reads these as a confirmed fact with provenance.</p>${verifyFields(r.kind, kinds, r)}<div class="row" style="margin-top:12px"><button id="vrec">Save as received</button><button class="pri" id="vver">Save and verify</button></div>`);
+    openDrawer(`<h2 style="margin-top:0">${esc(kinds[r.kind]?.label || r.kind)} — the response</h2><p class="small mute">${esc(bothSaid(r.authority, '|') || '')}</p><label class="small mute">What they said (paste the letter or the email)</label><textarea id="vt" style="width:100%;min-height:140px">${esc(r.response || '')}</textarea><label class="small mute" style="display:block;margin-top:8px">Who answered (name and title; kept in the workspace, not in the memo)</label><input id="vw" value="${esc(r.responded_by || '')}" style="width:100%"><h3 style="margin:14px 0 2px">The answer, structured</h3><p class="small mute">The engine reads these as a confirmed fact with provenance.</p>${verifyFields(r.kind, kinds, r)}<div class="row" style="margin-top:12px"><button id="vrec">Save as received</button><button class="pri" id="vver">Save and verify</button></div>`);
     const result = () => { const o = {}; document.querySelectorAll('#drawer .vres').forEach(i => { if (i.value !== '') o[i.dataset.k] = i.type === 'number' ? +i.value : i.value; }); return o; };
     const base = () => ({response: $('#vt').value, responded_by: $('#vw').value, result: result()});
     $('#vrec').onclick = () => move(r.id, 'received', base());
@@ -1243,7 +1248,7 @@ async function compare() {
         ['Power, latest year', s => { const b = s.power_economics; const y = b && b.latest_year; const v = y && b.prices_by_year[y]; return v ? `$${fmt(v.mean, 2)}/MWh (${esc(y)})` : '—'; }],
         ['Annual power cost', s => { const b = s.power_economics; const x = b && (b.scenarios || []).find(z => z.kind === 'market' && z.year === b.latest_year); return x ? `${money(x.total[0])}–${money(x.total[1])} ($${fmt(x.per_mwh[0])}–${fmt(x.per_mwh[1])}/MWh)` : '—'; }]] : [])],
     water: [['Water', s => sc(s.components.water.score)], ['Aquifer', s => esc(noneWord(bothSaid(s.overview.aquifer), 'outside every major aquifer'))], ['Groundwater district', s => esc(noneWord(bothSaid(s.overview.gcd), 'no district at the centroid — rule of capture'))],
-      ['Water CCN', s => esc(noneWord(s.overview.water_ccn, 'none'))], ['Sewer CCN', s => esc(noneWord(s.overview.sewer_ccn, 'none'))]],
+      ['Water CCN', s => esc(noneWord(bothSaid(s.overview.water_ccn, '|'), 'none'))], ['Sewer CCN', s => esc(noneWord(bothSaid(s.overview.sewer_ccn, '|'), 'none'))]],
     development: [['Development', s => sc(s.components.development.score)], ['Jurisdiction', juris], ['SFHA', s => s.overview.sfha_fraction != null ? Math.round(s.overview.sfha_fraction * 100) + '%' : 'not measured'],
       ['Floodway', s => s.overview.floodway_fraction != null ? Math.round(s.overview.floodway_fraction * 100) + '%' : s.overview.flood_zones_checked ? 'none mapped' : 'not measured'], ['Slope', s => s.overview.slope_pct != null ? s.overview.slope_pct.toFixed(1) + '%' : 'not measured'],
       ['FEMA risk index (area)', s => { const n = s.hazards && s.hazards.nri; return n ? esc(`${n.risk || 'not rated'} · EAL ${money(n.eal)}/yr for the ${n.level}${n.top && n.top.length ? ' · ' + n.top.join(', ') : ''}`) : 'not evaluated'; }],
@@ -1290,8 +1295,8 @@ async function compare() {
     ['Acquisition acreage', s => { const a = (D(s) || {}).acreage; return a ? `${fmt(a.acquisition_acres, 1)} <span class="small mute">${a.legal_acres != null ? 'district legal' : 'mapped'}</span>` : fmt(s.acres); }],
     ['Mapped polygon', s => { const a = (D(s) || {}).acreage; return a ? `${fmt(a.polygon_acres, 1)}${a.material_discrepancy ? ` <span class="warn small">${fmt(a.discrepancy_pct)}% apart — survey</span>` : ''}` : '—'; }],
     ['Net developable (est.)', s => { const a = (D(s) || {}).acreage; return a && a.net_developable_acres != null ? `${fmt(a.net_developable_acres)} <span class="tier est">estimated</span>` : '—'; }],
-    ['Water', s => { const e = evOf(s, 'water service area (CCN)'); return e && e.value ? `${esc(e.value)} CCN <span class="small mute">${esc(e.treatment || '')} — overlap, not confirmed service</span>` : 'wells (no CCN covering half the tract)'; }],
-    ['Wastewater', s => { const sw = evOf(s, 'sewer service area (CCN)'); const sp = evOf(s, 'septic absorption-field rating'); return `${sw && sw.value ? esc(sw.value) + ' sewer CCN' : 'no sewer CCN'} · septic ${sp && sp.value ? esc(sp.value) : 'not rated'} <span class="small mute">(soil survey)</span>`; }],
+    ['Water', s => { const e = evOf(s, 'water service area (CCN)'); return e && e.value ? `${esc(e.value)} CCN${e.holders > 1 ? 's' : ''} <span class="small mute">${esc(e.treatment || '')} — overlap, not confirmed service</span>` : 'wells (no CCN covering half the tract)'; }],
+    ['Wastewater', s => { const sw = evOf(s, 'sewer service area (CCN)'); const sp = evOf(s, 'septic absorption-field rating'); return `${sw && sw.value ? esc(sw.value) + ' sewer CCN' + (sw.holders > 1 ? 's' : '') : 'no sewer CCN'} · septic ${sp && sp.value ? esc(sp.value) : 'not rated'} <span class="small mute">(soil survey)</span>`; }],
     ['1% floodplain', s => evv(s, '1% floodplain share', v => `${fmt(100 * v, 1)}% of the tract`)],
     ['Slope', s => { const m = evOf(s, 'mean slope inside the parcel, %'); const o = evOf(s, 'share of the parcel steeper than 15%'); return m && m.value != null ? `mean ${fmt(m.value, 1)}% · ${fmt(100 * ((o && o.value) || 0), 1)}% over 15%` : '<span class="tier pen">unknown</span>'; }],
     ['Road frontage', s => evv(s, 'road frontage, ft', v => `${fmt(v)} ft on a mapped road <span class="small mute">(not legal access)</span>`) + ` <span class="small mute">· highway ${mi(s.overview.highway_m)}</span>`],

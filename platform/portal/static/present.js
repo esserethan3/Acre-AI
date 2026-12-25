@@ -21,6 +21,9 @@
   // a layer read with nothing found (NONE) is a fact; a layer never read (null) is not, and says so
   // two of a layer's areas at one point are stamped "Edwards / Trinity", and are shown as both (2026-12-20)
   const bothSaid = v => v == null ? v : String(v).split(' / ').map(x => x.trim()).join(' and ');
+  const spelled = x => x.toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim();
+  const both = v => v == null ? v : String(v).split('|').map(x => x.trim())   // two utilities' areas that overlap
+    .filter((x, i, all) => all.findIndex(y => spelled(y) === spelled(x)) === i).join(' and ');
   const none = (v, w, unread = 'not read for this tract') => (v == null || String(v).trim() === '') ? unread : v === 'NONE' ? w : v;
   // a distance measured as the crow flies, said so beside the figure (the drive-time pass has not routed these counties)
   const sl = v => v === '—' ? v : v + ' straight-line';
@@ -106,7 +109,7 @@
   // the drawn outline where it is larger than the roll's acreage and counts (no more than half again the roll's: a larger one is more often a merged or a neighbour's polygon)
   const outlineAc = r => (r.polygon_acres && r.acres && r.polygon_acres > r.acres * 1.05 && r.polygon_acres <= r.acres * 1.5) ? r.polygon_acres : null;
   const factRow = r => `<tr class="click" data-c="${esc(r.county)}" data-a="${esc(r.apn)}" tabindex="0"><td>${esc(r.county)}</td><td class="mono">${esc(r.apn)}</td><td class="n">${fmt(r.acres, 1)}${outlineAc(r) ? `<div class="small mute">outline ${fmt(outlineAc(r), 1)}</div>` : ''}</td>
-    <td class="small">${esc(none(r.water_ccn, 'none certificated', '—'))}</td><td class="small">${esc(none(r.sewer_ccn, 'none certificated', '—'))}</td><td class="small">${esc(juris(r))}</td>
+    <td class="small">${esc(none(both(r.water_ccn), 'none certificated', '—'))}</td><td class="small">${esc(none(both(r.sewer_ccn), 'none certificated', '—'))}</td><td class="small">${esc(juris(r))}</td>
     <td class="small">${esc(none(r.gcd, 'none', '—'))}</td><td class="n small">${r.sfha_fraction != null ? Math.round(r.sfha_fraction * 100) + '%' : '—'}</td>
     <td class="small">${r.nearest_road ? esc(r.nearest_road) + (r.nearest_road_m != null ? ` · ${fmt(r.nearest_road_m)} m` : '') : '—'}</td><td class="small">${r.town_5k ? esc(r.town_5k) + ' · ' + mi(r.town_5k_m) : '—'}</td></tr>`;
   const factTable = rows => `<div class="tbl"><table><caption class="sr">Tracts that meet the stated requirements, by county then acreage</caption><thead><tr><th>County</th><th>Account</th><th class="n">Acres</th><th>Water CCN</th><th>Sewer CCN</th><th>Jurisdiction</th><th>Groundwater district</th><th class="n">In 1% floodplain</th><th>Nearest mapped road</th><th>Nearest town (5k+)</th></tr></thead><tbody>${rows.map(factRow).join('')}</tbody></table></div>`;
@@ -256,12 +259,12 @@
           <div>Owner of record</div><div>${o.owner_is_entity == null ? 'not read' : o.owner_is_entity ? 'an entity' : 'an individual or family'}${o.owner_out_of_state ? ', out-of-state address' : ''}</div>
           <div>Terrain</div><div>${(s.geometry_facts || []).find(f => /^grade on the tract/.test(f)) || (o.slope_pct != null ? `mean slope ${o.slope_pct.toFixed(1)}%` + (o.elev_m != null ? ` · elevation ${fmt(o.elev_m)} m` : '') : 'measured on the outline below')}</div></div></section>
         <section class="card" id="waterCard"><h2 style="margin:0 0 6px">Water: public supply, groundwater and the region</h2><div class="kv">
-          <div>Water service area</div><div>${esc(none(o.water_ccn, 'no certificated water provider (PUC CCN)'))}</div>
+          <div>Water service area</div><div>${esc(none(both(o.water_ccn), 'no certificated water provider (PUC CCN)'))}</div>
           <div>Aquifer</div><div>${esc(none(bothSaid(o.aquifer), 'outside every major aquifer'))}</div>
           <div>Groundwater district</div><div>${esc(none(bothSaid(o.gcd), 'no groundwater conservation district at the tract'))}</div></div>${tiers(sec.water)}${lines(sec.water && sec.water.lines)}
           <p class="small"><a class="ul" href="#/records/tract/${enc(s.county)}/${enc(s.apn)}/water">Water desk: wells on record, district rules, the regional plan →</a></p></section>
         <section class="card" id="wwCard"><h2 style="margin:0 0 6px">Wastewater, flooding, soils and hazards</h2><div class="kv">
-          <div>Sewer service area</div><div>${esc(none(o.sewer_ccn, 'no certificated sewer provider — on-site septic or a permitted plant'))}</div>
+          <div>Sewer service area</div><div>${esc(none(both(o.sewer_ccn), 'no certificated sewer provider — on-site septic or a permitted plant'))}</div>
           <div>Flood</div><div>${o.sfha_fraction != null ? Math.round(o.sfha_fraction * 100) + '% in the 1% annual-chance floodplain' : 'not measured'} · floodway ${o.floodway_fraction != null ? Math.round(o.floodway_fraction * 100) + '%' : o.flood_zones_checked ? 'none mapped' : 'not measured'} (FEMA NFHL)</div>
           ${hz.nri ? `<div>FEMA National Risk Index</div><div>${esc(hz.nri.risk || 'not rated')} (${nriWhere(hz.nri)})</div>` : ''}
           ${hz.severe ? `<div>Severe weather within ${hz.severe.radius_mi} mi</div><div>${severeText(hz.severe)}</div>` : ''}
@@ -363,10 +366,10 @@
       ['Screened acreage (measured)', (s, g) => g && g.geometry ? `${fmt(g.geometry.net_developable_acres, 1)} (${Math.round((g.geometry.net_share || 0) * 100)}%)` : 'not measured'],
       ['Largest connected piece', (s, g) => g && g.geometry ? `${fmt(g.geometry.net_largest_piece_acres, 1)} of ${fmt(g.geometry.net_pieces)} pieces` : 'not measured'],
       ['Jurisdiction', s => juris(s.overview || {})],
-      ['Water service area', s => none((s.overview || {}).water_ccn, 'none certificated')],
+      ['Water service area', s => none(both((s.overview || {}).water_ccn), 'none certificated')],
       ['Groundwater district', s => none((s.overview || {}).gcd, 'none')],
       ['Aquifer', s => none((s.overview || {}).aquifer, 'outside every major aquifer')],
-      ['Sewer service area', s => none((s.overview || {}).sewer_ccn, 'none certificated')],
+      ['Sewer service area', s => none(both((s.overview || {}).sewer_ccn), 'none certificated')],
       ['In the 1% floodplain', s => (s.overview || {}).sfha_fraction != null ? Math.round(s.overview.sfha_fraction * 100) + '%' : '—'],
       ['Electric territory (mapped)', s => { const u = none((s.overview || {}).electric_utility, ''); if (!u) return 'none read';
         // a mapped territory is not a confirmation: nothing on file says any utility has answered a service request

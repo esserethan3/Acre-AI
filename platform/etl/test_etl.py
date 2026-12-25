@@ -2926,7 +2926,11 @@ with _tf3.TemporaryDirectory() as _d:
     json.dump({"A-1": {"parcel.gross_acres": 12.0, "parcel.water_ccn": "AQUA TEXAS INC",
                        "parcel.water_ccn_no": "13203"},
                "A-2": {"parcel.gross_acres": 12.0, "parcel.water_ccn": "NONE"},
-               "A-3": {"parcel.gross_acres": 12.0}},
+               "A-3": {"parcel.gross_acres": 12.0},
+               "A-4": {"parcel.water_ccn": "A WSC | CITY OF B", "parcel.water_ccn_no": "11 | 22"},
+               "A-5": {"parcel.water_ccn": "A WSC", "parcel.water_ccn_no": "11 | 22"},
+               "A-6": {"parcel.water_ccn": "A CO | A COMPANY", "parcel.water_ccn_no": "11"},
+               "A-7": {"parcel.water_ccn": "AQUA TEXAS INC | AQUA TEXAS, INC", "parcel.water_ccn_no": "13201"}},
               open(os.path.join(_d, "Testland.json"), "w"))
     _lc = LocalCadConnector(); _lc.DIR = _d
     _hit = _lc.fetch(ParcelRef(county="Testland", apn="A-1"))
@@ -2939,6 +2943,14 @@ with _tf3.TemporaryDirectory() as _d:
     check("parcel.water_strategy" not in _lc.fetch(ParcelRef(county="Testland", apn="A-3")),
           "an unstamped record fills nothing")
     check("parcel.water_ccn" not in _hit, "the raw stamp itself is not an ingest target")
+    check([_lc.fetch(ParcelRef(county="Testland", apn=f"A-{i}"))["parcel.water_strategy"].source.split("[")[1]
+           for i in (1, 7, 4, 5, 6)]
+          == ["PUC water CCN #13203 AQUA TEXAS INC, stamped by ccn_bulk]",
+              "PUC water CCN #13201 AQUA TEXAS INC, stamped by ccn_bulk]",
+              "PUC water CCNs #11 and 22, held between them by A WSC and CITY OF B, stamped by ccn_bulk]",
+              "PUC water CCNs #11 and 22, held by A WSC, stamped by ccn_bulk]",
+              "PUC water CCN #11, held by A CO and A COMPANY, stamped by ccn_bulk]"],
+          "two certificates' numbers and holders are named as two, no number put to a name the stamp does not pair")
 
 # The Geologic Atlas pass: the sheet's own words -> a lithology class a pad
 # budget can use, the first clause that names a rock, one sentence in the
@@ -16905,7 +16917,9 @@ _ce = _pl.pws_ccn_clause("TX1")
 check("11 Tiny POA (the CCN area lies almost wholly inside the system's area, which is far larger: under 0.1% of the system's area inside the CCN area, 100% the other way; names differ)" in _ce
       and _ce.index("10 Riverton") < _ce.index("11 Tiny POA"),
       f"from the system's side an enveloped certificate is called enveloped and ranks after the coincident one: {_ce}")
-check(_pl.ccn_pws_clause("99").startswith("; no system's area overlaps this CCN area's area") is False and "no candidate, and no published crosswalk" in _pl.ccn_pws_clause("99")
+_cn99 = _pl.ccn_pws_clause("99")
+check(_cn99.startswith("; no system's area overlaps this CCN area in the held layers (")
+      and "no candidate, and no published crosswalk" in _cn99
       and _pl.ccn_pws_clause(None) == "" and _pl.ccn_pws_clause("") == "",
       "a CCN with no overlapping system says so — no candidate — and no CCN says nothing")
 _pl.PATH = _plp; _pl.reload()
@@ -57358,7 +57372,9 @@ check(_nsdp20["_both"]("Edwards / Trinity") == "Edwards and Trinity" and _nsdp20
       and _nsdp20["_both"]("NONE") == "NONE"
       and _nsdp20["_both"]("Barton Springs/Edwards Aquifer CD") == "Barton Springs/Edwards Aquifer CD"
       and "<td>{_aq_gcd(o)}</td>" in _mmdp20 and '_stamp(_both(o.get("aquifer"))' in _mmdp20
-      and _ajdp20.count("noneWord(bothSaid(") == 4 and _pjdp20.count("none(bothSaid(") == 2,
+      and all(_ajdp20.count(f"noneWord(bothSaid({x})") == 1
+              for x in ("o.aquifer", "o.gcd", "s.overview.aquifer", "s.overview.gcd"))
+      and all(_pjdp20.count(f"none(bothSaid({x})") == 1 for x in ("o.aquifer", "o.gcd")),
       "the memo's row, the portal's tract card and comparison table, and the presentation's water card show two "
       "districts or two aquifers as both")
 del _rdp20, _lndp20, _pAdp20, _pBdp20, _ln1dp20, _wdp20, _mmdp20, _nsdp20, _ajdp20, _pjdp20
@@ -57518,6 +57534,310 @@ check(bool(_ctod20) and (_rdod20.other_district_line(*_ctod20) or "").startswith
           "cap for a new permit ("),
       "a district whose rules set no per-acre cap is said so")
 del _rdod20, _stod20, _w1od20, _w2od20, _w3od20, _otod20, _ctod20
+
+# -------------------- two certificates over one tract are said as two, each read on its own number (2026-12-25)
+# Certificated service areas overlap, and the overlay joins what covers a tract by " | ". Every reader took the joined
+# numbers for one: no register holds "10762 | 10772", so both holders were said to set their own rates where the
+# Commission sets one's, no water system was said to overlap either, and a provider's documented charges were left
+# out. The names went to the page, the letters and the entitlement steps as one name with a bar in it.
+print("\ntwo certificates over one tract are said as two, each read on its own number")
+import ccnprovider as _cpt25                                          # noqa: E402
+import costs as _cst25                                                # noqa: E402
+import providercosts as _pct25                                        # noqa: E402
+import providerlinks as _plt25                                        # noqa: E402
+import timeline as _tlt25                                             # noqa: E402
+import present as _prt25                                              # noqa: E402
+import research as _rst25                                             # noqa: E402
+import sitelines as _slt25                                            # noqa: E402
+import verify as _vft25                                               # noqa: E402
+_wt25 = json.load(open(os.path.join(_REPO, "data", "overlays", "ccn_water.geojson"), encoding="utf-8"))["features"]
+_lay25 = {str(f["properties"]["CCN_NO"]).strip(): str(f["properties"]["UTILITY"]).strip() for f in _wt25}
+# two pairs that do overlap; in each the stamp puts the names in one order and the numbers in the other
+_two25 = {"parcel.water_ccn": "CITY OF TYLER | SOUTHERN UTILITIES COMPANY", "parcel.water_ccn_no": "10762 | 10772",
+          "parcel.sewer_ccn": "NONE", "parcel.county": "Smith"}
+_r25 = {r["ccn_no"]: r for r in _cpt25.parcel_reads(_two25)["water"]}
+_d25 = {r["ccn_no"]: r for r in _cpt25.reads("water", "AIRPARK HOMEOWNERS ASSOCIATION INC | CITY OF PLANO",
+                                             "10191 | 12860")}
+check(list(_r25) == ["10762", "10772"] and all(r["holder"] == _lay25[no] for no, r in {**_r25, **_d25}.items())
+      and _r25["10762"]["holder"] == "SOUTHERN UTILITIES COMPANY" and _r25["10772"]["holder"] == "CITY OF TYLER"
+      and _r25["10762"]["read"] == "CERTIFICATED_IOU" and _r25["10772"]["read"] == "CERTIFICATED_NOT_IOU"
+      and _d25["10191"]["name_disagreement"] is None and str(_d25["12860"]["name_disagreement"]).startswith(
+          "the CCN service-area layer names the holder AIRPARK HOMEOWNERS ASSOCIATION INC and the PUC register names ")
+      and _cpt25.read(_two25["parcel.water_ccn"], "10762 | 10772")["read"] == "CERTIFICATED_NOT_IOU",
+      "each of two overlapping certificates is read on its own number, and has the layer's holder though the names are "
+      "stamped in the other order; the joined numbers are in no register")
+_u25 = _cpt25.reads("water", "A WSC | B WSC", "99998 | 99999")
+_l25 = _cpt25.reads("water", "A WSC | SOUTHERN UTILITIES COMPANY", "10762 | 99999")
+check([(r["holder"], r["held_by_one_of"]) for r in _u25] == [(None, "A WSC or B WSC")] * 2
+      and [r["holder"] for r in _l25] == ["SOUTHERN UTILITIES COMPANY", "A WSC"]
+      and not any("held_by_one_of" in r for r in _l25)
+      and [r["holder"] for r in _cpt25.reads("sewer", "A WSC", "99998 | 99999")] == ["A WSC"] * 2
+      and _cpt25.reads("water", "A WSC", "99999") == [_cpt25.read("A WSC", "99999")]
+      and [r["read"] for r in _cpt25.reads("water", None, None) + _cpt25.reads("water", "NONE", None)]
+      == ["UNKNOWN", "NOT_CERTIFICATED"],
+      "a number no record names a holder under is said to be one or the other's, unless one of each is left; one "
+      "holder of both is said of both, and one certificate is read as before")
+check([r["holder"] for r in _cpt25.reads("sewer", "MEADOW CREEK SEWER COMPANY | UTILITIES INVESTMENT COMPANY INC",
+                                         "20874 | 21045")]
+      == ["UTILITIES INVESTMENT COMPANY INC", "MEADOW CREEK SEWER COMPANY"]
+      and _cpt25.parts("AQUA TEXAS INC | AQUA TEXAS, INC") == ["AQUA TEXAS INC"]
+      and [_cpt25.parts(v) for v in ("NULL", "none", None, " | ")] == [[]] * 4,
+      "the utility's own name places a number before the organisation answerable for it, which can hold the other")
+_twice25 = {"parcel.water_ccn": "AQUA TEXAS INC | AQUA TEXAS, INC", "parcel.water_ccn_no": "13201",
+            "parcel.county": "Parker", "parcel.gross_acres": 120.0, "location.lat": 32.7576, "location.lon": -97.8782}
+_once25 = {**_twice25, "parcel.water_ccn": "AQUA TEXAS INC"}
+_as25 = lambda r: [_slt25.utilities_line(r), _slt25.ccn_release_line(r), _slt25.LINES["water_system"](r),  # noqa: E731
+                   _cst25._holds(r["parcel.water_ccn"], "CCN"), _prt25._holds(r["parcel.water_ccn"], "water"),
+                   [(s["label"], s["authority"]) for s in _tlt25.steps_for(r, {"water_afy": 500})],
+                   [p["body"] for p in _vft25.plan({"overview": {"water_ccn": r["parcel.water_ccn"], "gcd": "NONE"},
+                                                    "target": {"water_afy": 500}})]]
+check(_cpt25.said(_twice25["parcel.water_ccn"]) == "AQUA TEXAS INC" and _as25(_twice25) == _as25(_once25)
+      and "AQUA TEXAS INC" in str(_as25(_once25)[2])
+      and [_slt25.utilities_line({**_once25, "parcel.water_ccn": v, "parcel.water_ccn_no": None}).split(" — ")[0]
+           for v in ("NONE", "NULL", "N/A")] == ["water: no certificated provider"] * 3,
+      "a holder the layer spells two ways under one number is told as the one it is, in every line; a stamp that names "
+      "nobody is no certificated provider")
+_c25 = _cpt25.clause({"parcel.water_ccn": "A WSC | B WSC", "parcel.water_ccn_no": "99998 | 99999"}, terse=True)
+_n25 = _cpt25.clause({"parcel.water_ccn": "A WSC | B WSC"}, terse=True)
+check("water CCN 99998 (held by A WSC or B WSC) — not in the PUC's" in _c25 and "water CCN 99999 (held by" in _c25
+      and "A WSC and B WSC are named as the CCN holders and no CCN number is stamped" in _n25
+      and "read for them" in _n25 and _cpt25.said("A | B | C") == "A, B and C"
+      and _cpt25.said("A | B", "or") == "A or B" and _cpt25.said("NONE") == "" and _cpt25.parts(None) == [],
+      "the clause names each number with its holder, or with the two it is one of")
+_ln25 = _slt25.utilities_line(_two25)
+check(_ln25.startswith("water: CITY OF TYLER and SOUTHERN UTILITIES COMPANY CCNs, whose areas overlap here · ")
+      and " | " not in _ln25 and all(
+          _plt25.ccn_pws_clause(no) and f". Water CCN {no}{_plt25.ccn_pws_clause(no)}" in _ln25 for no in _r25)
+      and "water CCN 10762 (SOUTHERN UTILITIES COMPANY) — rates set by the Public Utility Commission" in _ln25
+      and "water CCN 10772 (CITY OF TYLER) — not in the PUC's investor-owned register" in _ln25
+      and _slt25.utilities_line({**_two25, "parcel.water_ccn": "CITY OF TYLER", "parcel.water_ccn_no": "10772"})
+      .startswith("water: CITY OF TYLER CCN · "),
+      "the utilities line says two holders whose areas overlap, and each number's water systems and regulator; one "
+      "certificate is said as before")
+_rl25 = {k: _slt25.ccn_release_line({**_two25, "parcel.gross_acres": a, "parcel.water_ccn": v}) for k, v, a in (
+    ("two", _two25["parcel.water_ccn"], 120.0), ("one", "CITY OF TYLER", 120.0), ("no acres", "CITY OF TYLER", None))}
+_rs25 = _slt25.ccn_release_line({**_two25, "parcel.gross_acres": 120.0, "parcel.sewer_ccn": "C MUD | D CITY"})
+_ov25 = "(their areas overlap here, and each would take a petition of its own)"
+check(f"): water CCNs CITY OF TYLER and SOUTHERN UTILITIES COMPANY {_ov25} · " in _rl25["two"]
+      and f"SOUTHERN UTILITIES COMPANY {_ov25} and sewer CCNs C MUD and D CITY (the same) · " in _rs25
+      and " | " not in _rl25["two"] + _rs25 and "): water CCN CITY OF TYLER · " in _rl25["one"]
+      and "): water CCN CITY OF TYLER — unread here: the roll carries no acreage" in _rl25["no acres"],
+      "the release screening names two certificates as two, each with a petition of its own")
+_fee25 = next(no for k, no in _pct25._index() if k == "ccn" and _pct25.ccn_clause(no))
+check(_pct25.ccn_clause(_fee25) in _slt25.utilities_line({**_two25, "parcel.water_ccn_no": f"10772 | {_fee25}"})
+      and not _pct25.ccn_clause(f"10772 | {_fee25}"),
+      f"a provider's documented charges are said where its certificate ({_fee25}) is one of two")
+_o25 = {"water_ccn": _two25["parcel.water_ccn"], "sewer_ccn": "C MUD | D CITY", "gcd": "NONE", "acres": 100.0}
+_pl25 = _vft25.plan({"county": "Smith", "apn": "1", "overview": _o25, "target": {"water_afy": 500}})
+_kind25 = lambda ps: [(p["kind"], p["authority"]) for p in ps]                                          # noqa: E731
+check(_kind25(_pl25) == [("water_ccn", "CITY OF TYLER"), ("water_ccn", "SOUTHERN UTILITIES COMPANY"),
+                         ("sewer", "C MUD"), ("sewer", "D CITY"), ("title", "a title company")]
+      and all(p["body"].startswith(f"To: {p['authority']}\n") for p in _pl25)
+      and _kind25(_vft25.still_to_ask(_pl25, [{"kind": "water_ccn", "authority": "SOUTHERN UTILITIES COMPANY"},
+                                              {"kind": "title", "authority": "another office"}]))
+      == [("water_ccn", "CITY OF TYLER"), ("sewer", "C MUD"), ("sewer", "D CITY")]
+      and _kind25(_vft25.plan({"overview": {**_o25, "water_ccn": "NULL", "sewer_ccn": "NULL"}, "target": {}}))
+      == [("title", "a title company")]
+      and _rst25.classify("a will-serve letter", _o25, "water")["authority"]
+      == "CITY OF TYLER or SOUTHERN UTILITIES COMPANY",
+      "each holder is written to in its own letter, and the one not yet written to is still suggested")
+_wat25 = [p for p in _pl25 if p["kind"] == "water_ccn"]
+_left25 = lambda *made: [a for k, a in _kind25(_vft25.still_to_ask(_wat25, [                           # noqa: E731
+    {"kind": "water_ccn", **m} for m in made]))]
+check(_left25({"authority": "City of Tyler, Water Utilities"}) == ["SOUTHERN UTILITIES COMPANY"]
+      and _left25({"authority": "the water desk", "body": _wat25[1]["body"]}) == ["CITY OF TYLER"]
+      and _left25({"authority": "the water desk"}) == ["SOUTHERN UTILITIES COMPANY"]
+      and _left25({"authority": "the water desk"}, {"authority": "another office"}) == []
+      and _left25({"authority": "City of Tyler, Water Utilities"}, {"authority": "Southern Utilities Company"}) == []
+      and _left25({"authority": _two25["parcel.water_ccn"]}) == [] and len(_left25()) == 2,
+      "a letter counts for its holder however the addressee is spelled, by its own To line where the addressee was "
+      "changed, and a letter that names neither for one of them; none is suggested again")
+_ck25 = {c["item"]: c for c in _prt25.checklist({"county": "Smith", "apn": "1", "overview": _o25})}
+_st25 = {s["key"]: s for s in _tlt25.steps_for({**_two25, "parcel.sewer_ccn": "C MUD | D CITY"}, {"water_afy": 500})}
+check(_ck25["Water pathway"]["evidence"].startswith("inside the certificated water service areas of CITY OF TYLER and "
+                                                    "SOUTHERN UTILITIES COMPANY, which overlap here (PUC CCN)")
+      and _ck25["Water pathway"]["authority"] == "CITY OF TYLER or SOUTHERN UTILITIES COMPANY"
+      and _st25["water_serve"]["label"].endswith("from CITY OF TYLER or SOUTHERN UTILITIES COMPANY")
+      and _st25["sewer_serve"]["authority"] == "C MUD or D CITY (each holds a sewer CCN here)"
+      and _cst25._holds("A WSC | B WSC", "CCN") == "A WSC and B WSC each hold a CCN here"
+      and _cst25._holds("A WSC", "CCN") == "A WSC holds the CCN"
+      and [next(x["basis"] for x in _cst25.budget({"parcel.water_ccn": v, "parcel.gross_acres": 100.0}, {
+          "use": "industrial", "water_afy": 500})["lines"] if x["key"] == "water").split("; ")[1]
+           for v in ("A WSC | B WSC", "A WSC")]
+      == ["the providers' will-serves set it", "the provider's will-serve sets it"]
+      and _st25["water_serve"]["basis"].endswith("a decertification petition at the PUC if neither holder can serve")
+      and [s["basis"].split(" at the PUC ")[1] for s in _tlt25.steps_for({"parcel.water_ccn": "A WSC"}, {
+          "water_afy": 500}) if s["key"] == "water_serve"] == ["if the holder cannot serve"]
+      and not any(" | " in str(x) for x in (_ck25, _st25, _prt25._path_open(
+          {"water": "public_water_ccn", "sewer": "public_sewer"}, _o25))),
+      "the checklist, the entitlement steps, the costs and the lot paths name two holders as two")
+import memo as _mmt25                                                 # noqa: E402
+_smt25 = open(_mmt25.__file__, encoding="utf-8").read()
+_at25, _pt25 = (open(os.path.join(_REPO, "platform", "portal", "static", f), encoding="utf-8").read()
+                for f in ("app.js", "present.js"))
+check([_mmt25._ccn(v) for v in ("A WSC | CITY OF B", "AQUA TEXAS INC | AQUA TEXAS, INC", "A WSC", "NONE", None)]
+      == ["A WSC and CITY OF B", "AQUA TEXAS INC", "A WSC", "NONE", None]
+      and [_mmt25._ccn(v, each=True) for v in ("A WSC | CITY OF B", "A WSC")]
+      == ["each of A WSC and CITY OF B", "A WSC"]
+      and all(x in _smt25 for x in ("_stamp(_ccn(o.get('water_ccn')), 'none')",
+                                    "_stamp(_ccn(o.get('sewer_ccn')), 'none')", "{_esc(_ccn(sewer))}",
+                                    "{_esc(_ccn(sw))}", "{_ccn(o['water_ccn'], each=True)}",
+                                    "{_ccn(o['sewer_ccn'], each=True)}"))
+      and not any(f"{{o['{k}']}}" in _smt25 for k in ("water_ccn", "sewer_ccn"))
+      and all(_at25.count(f"noneWord(bothSaid({x}.{k}, '|')") == 1 for x in ("o", "s.overview")
+              for k in ("water_ccn", "sewer_ccn")) and _at25.count("bothSaid(r.authority, '|')") == 3
+      and not re.search(r"none(?:Word)?\((?:o|r|s\.overview)\.(?:water|sewer)_ccn", _at25 + _pt25),
+      "the memo's cells and its actions, the tract card, the comparison and the letters' list say two holders as both")
+import export_leads as _xlt25                                         # noqa: E402
+import industrialscore as _ist25                                      # noqa: E402
+import landscore as _lst25                                            # noqa: E402
+import readiness as _rdt25                                            # noqa: E402
+import strategyscore as _sst25                                        # noqa: E402
+_base25 = {k: v for k, v in _rdt25.DEMO.items() if "ccn" not in k}
+_pair25 = {**_base25, "parcel.water_ccn": "A WSC | CITY OF B", "parcel.water_ccn_share": 1.0,
+           "parcel.sewer_ccn": "C MUD | CITY OF D"}
+_lone25 = {**_base25, "parcel.water_ccn": "A WSC", "parcel.water_ccn_share": 1.0, "parcel.sewer_ccn": "C MUD"}
+_wr25 = {k: _rdt25.readiness(r, {"use": "industrial", "water_afy": 500, "load_mw": 0})
+         for k, r in (("two", _pair25), ("one", _lone25))}
+check("inside the water CCNs of A WSC and CITY OF B, whose areas overlap here — each certificated and obliged to "
+      "serve (PUC)" in _wr25["two"]["facts"]
+      and "A WSC or CITY OF B: capacity for 500 acre-ft/yr and the connection cost — a will-serve letter"
+      in _wr25["two"]["confirm"]
+      and "inside A WSC's water CCN — certificated and obliged to serve (PUC)" in _wr25["one"]["facts"]
+      and "A WSC: capacity for 500 acre-ft/yr and the connection cost — a will-serve letter"
+      in _wr25["one"]["confirm"]
+      and _wr25["two"]["readiness"] == _wr25["one"]["readiness"],
+      "the readiness read names two holders as two, asks one question of them, and scores the tract as with one")
+_sp25 = {k: _sst25.develop_lots("Bexar", "1", r) for k, r in (
+    ("two", _pair25), ("one", _lone25), ("less", {**_pair25, "parcel.water_ccn_share": 0.2}))}
+_nx25 = {k: _sst25.next_steps(p) for k, p in _sp25.items()}
+_wd25 = {k: json.dumps([p["components"], p["deductions"]], ensure_ascii=False) for k, p in _sp25.items()}
+check("inside the A WSC and CITY OF B water CCNs, whose areas overlap here (certificated areas cover 100% of the "
+      "parcel's polygon) — each with a duty to serve on request" in _wd25["two"]
+      and "inside A WSC water CCN (100% of the parcel's polygon) — duty to serve on request" in _wd25["one"]
+      and "A WSC and CITY OF B CCNs, which overlap here, cover only 20% of the parcel together" in _wd25["less"]
+      and _nx25["two"][0].startswith("Request a will-serve letter and capacity confirmation from each of A WSC and "
+                                     "CITY OF B: the tract is in their certificated areas, which overlap there")
+      and _nx25["one"][0].startswith("Request a will-serve letter and capacity confirmation from A WSC: the tract is "
+                                     "in its certificated area, but")
+      and _nx25["two"][1].startswith("Ask C MUD and CITY OF D whether either will provide wastewater service")
+      and _sp25["two"]["score"] == _sp25["one"]["score"],
+      "the lot score's reasons and next steps name two holders as two, say what share their areas cover together, and "
+      "its figure does not move")
+_xn25 = lambda u: _xlt25._public_water_note({                                                               # noqa: E731
+    "water_strategy": "public_water_ccn", "water_utility": u, "by_right_lots": 10, "public_water_lots": 5,
+    "public_water_min_ac": 1.0})
+check(_ist25.card(_pair25)["water"] == "inside the A WSC and CITY OF B water CCNs, whose areas overlap here — "
+      "certificated to serve, capacity unverified"
+      and _ist25.card(_lone25)["water"] == "inside A WSC water CCN — certificated to serve, capacity unverified"
+      and "inside the A WSC and CITY OF B CCNs; 5 lots" in _xn25("A WSC | CITY OF B")
+      and "inside the A WSC CCN; 5 lots" in _xn25("A WSC")
+      and _mmt25._flat_facts({"county": "Bexar", "water_ccn": "A WSC | CITY OF B", "sewer_ccn": "NONE"})
+      == {"county": "Bexar", "water_ccn": "A WSC and CITY OF B", "sewer_ccn": "NONE"}
+      and all(_lst25.holders(v) == _cpt25.parts(v) and _lst25.holders_said(v, "or") == _cpt25.said(v, "or")
+              for v in ("A WSC", "A WSC | CITY OF B", "A | B | C", " A |  B ", "A INC | A, INC", "N/A", "NONE", "none",
+                        "NULL", "", None)),
+      "the industrial card, the lead note and the exports say two holders as two, and both readers of a stamp agree")
+_rv25 = {"parcel.water_ccn": "ATASCOSA RURAL WSC | SAN ANTONIO WATER SYSTEM", "parcel.sewer_ccn": "NONE",
+         "parcel.gross_acres": 120.0, "parcel.county": "Bexar", "parcel.etj_of": "San Antonio"}
+_rb25 = {k: _slt25.ccn_release_line({**_rv25, "parcel.water_ccn": v, "parcel.gross_acres": a}) for k, v, a in (
+    ("both", _rv25["parcel.water_ccn"], 120.0), ("wsc", "ATASCOSA RURAL WSC", 120.0),
+    ("city", "SAN ANTONIO WATER SYSTEM", 120.0), ("no acres", _rv25["parcel.water_ccn"], None))}
+_rb25["sewer too"] = _slt25.ccn_release_line({**_rv25, "parcel.sewer_ccn": "SAN ANTONIO WATER SYSTEM"})
+check("with SAN ANTONIO WATER SYSTEM's certificate held by the city or its utility — §13.254(a-2) bars a petition "
+      "for it" in _rb25["both"] and "for the certificate of ATASCOSA RURAL WSC: §13.2541 streamlined expedited release"
+      in _rb25["both"] and "tests are not reached" not in _rb25["both"]
+      and "with the certificate held by the city or its utility — §13.254(a-2) bars a petition under"
+      in _rb25["city"]
+      and "with SAN ANTONIO WATER SYSTEM's certificates held by the city or its utility — §13.254(a-2) bars a "
+      "petition for them" in _rb25["sewer too"]
+      and "tests are not reached while that bar stands" in _rb25["city"] and "§13.254(a-2) bars" not in _rb25["wsc"]
+      and "at the PUC — unread here: the roll carries no acreage" in _rb25["no acres"],
+      "the big-city bar on a release reaches the certificate the city's utility holds, not another's over the tract")
+_ask25 = next(q for q in _rst25.unknowns({"county": "Smith", "apn": "1", "overview": _o25, "sections": {"water": {
+    "confirm": ["CITY OF TYLER or SOUTHERN UTILITIES COMPANY: capacity for 500 acre-ft/yr and the connection cost — "
+                "a will-serve letter"]}}}) if q["request_kind"] == "water_ccn")
+_req25 = lambda who, st, i, afy=None: {"id": i, "kind": "water_ccn", "authority": who, "status": st,     # noqa: E731
+                                       "updated": i, "result": {"afy": afy}, "response_at": 1764633600,
+                                       "summary": f"will-serve: {st} — {who} commits"}
+_ty25, _su25 = "City of Tyler, Water Utilities", "SOUTHERN UTILITIES COMPANY"
+_two_letters25 = [_req25(_ty25, "verified", 1), _req25(_su25, "draft", 2)]
+_mg25 = lambda made, q=_ask25: _rst25.merge([q], made, [], [])[0]                                       # noqa: E731
+_old25 = [_req25(_two25["parcel.water_ccn"], "requested", 3)]
+_one25 = {k: v for k, v in _ask25.items() if k != "holders"}
+check(_ask25["holders"] == ["CITY OF TYLER", _su25]
+      and [p["authority"] for p in _vft25.letters_for(_ask25, _pl25, [])] == ["CITY OF TYLER", _su25]
+      and [p["authority"] for p in _vft25.letters_for(_ask25, _pl25, _two_letters25[:1])] == [_su25]
+      and _vft25.letters_for(_ask25, _pl25, _two_letters25) == [] == _vft25.letters_for(_ask25, _pl25, _old25)
+      and _vft25.letters_for({"request_kind": "zoning", "request_id": None}, _pl25, []) == [
+          {"request_kind": "zoning", "request_id": None}]
+      and [(p["authority"], p["question"]) for p in _vft25.letters_for(_ask25, [], [])]
+      == [(h, _ask25["question"].replace(f"CITY OF TYLER or {_su25}", h)) for h in ("CITY OF TYLER", _su25)]
+      and [p["authority"] for p in _vft25.letters_for(_ask25, [], _two_letters25[:1])] == [_su25]
+      and _vft25.letters_for({**_ask25, "request_id": 1}, [], _two_letters25) == []
+      and _vft25.letters_for({"request_kind": "zoning", "request_id": 4}, _pl25, []) == []
+      and (_mg25(_two_letters25)["status"], _mg25(_two_letters25)["request_id"]) == ("verified", 1)
+      and _mg25(_two_letters25)["basis"] == f"verified — {_ty25}; letter drafted — {_su25}"
+      and _mg25(_old25)["basis"] == f"requested — CITY OF TYLER and {_su25}"
+      and _mg25([_req25(_ty25, "draft", 1), _req25(_su25, "draft", 2), _req25("City of Tyler", "requested", 3)])[
+          "basis"] == f"requested — City of Tyler; letter drafted — {_su25}"
+      and _mg25(_two_letters25, _one25)["basis"] == f"letter drafted — {_su25}"
+      and "verify.letters_for(qn, planned, made)" in open(os.path.join(_REPO, "platform", "portal", "app.py"),
+                                                          encoding="utf-8").read(),
+      "a question both holders can answer has a letter drafted to each and stands where the further one does; a letter "
+      "kept from before, addressed to both, is not written again")
+_st2 = _two25["parcel.water_ccn"]
+_cf25 = _vft25.confirmations([_req25(_ty25, "verified", 1, 0), _req25(_su25, "verified", 2, 5000)], _st2)
+_cw25 = _rdt25.readiness({**_pair25, **_cf25}, {"use": "industrial", "water_afy": 1500, "load_mw": 0})["facts"]
+_cl25 = _vft25.confirmations([_req25(_su25, "verified", 1, 40),
+                              _req25("Southern Utilities, the engineer", "verified", 2, 5000)], _su25)
+check((_cf25["confirmed.water"]["authority"], _cf25["confirmed.water"]["afy"]) == (_su25, 5000.0)
+      and [(a["authority"], a["afy"]) for a in _cf25["confirmed.water"]["also"]] == [(_ty25, 0.0)]
+      and any(f.startswith(f"{_su25} confirmed: about 5,000 AF/yr") for f in _cw25)
+      and any(f.startswith(f"{_ty25} answered: 0 AF/yr") for f in _cw25)
+      and _cl25 == {"confirmed.water": {"afy": 40.0, "kind": "committed by will-serve", "note": None,
+                                        "authority": _su25, "date": "2025-12-02"}}
+      and _cf25["confirmed.water"]["waiting"] == []
+      and _vft25.confirmations([_req25(_st2, "verified", 1, 40)], _st2)["confirmed.water"]["authority"]
+      == f"CITY OF TYLER or {_su25}",
+      "where one holder has no water to give and the other commits, the commitment is counted and both answers are "
+      "said; one utility's two answers are read as before")
+_eq25 = {n: [f.split("on file", 1)[1] for f in _rdt25.readiness({**_pair25, **_vft25.confirmations(
+    [_req25(_ty25, "verified", 1, n), _req25(_su25, "verified", 2, m)], _st2)}, {
+        "use": "industrial", "water_afy": 1500, "load_mw": 0})["facts"] if " answered: " in f]
+         for n, m in ((0, 0), (300, 300), (40, 300))}
+check(_eq25 == {0: [""], 300: ["; only one of the answers is counted"], 40: ["; the larger commitment is the one counted"]},
+      f"of two equal answers neither is said to be the larger, and of two of none nothing is counted ({_eq25})")
+import subprocess as _spt25                                          # noqa: E402
+import sys as _syt25                                                  # noqa: E402
+_al25 = {m: _spt25.run([_syt25.executable, "-c", f"import {m}"], capture_output=True, text=True, timeout=300,
+                       cwd=os.path.join(_REPO, "platform", "portal"),
+                       env={k: v for k, v in os.environ.items() if k != "PYTHONPATH"}).stderr[-120:]
+         for m in ("present", "digest", "knowledge", "research")}
+check(not any(_al25.values()), f"the portal's modules that load by themselves still do ({_al25})")
+_cn25 = _vft25.confirmations([_req25(_ty25, "verified", 1, 0)], _st2)
+_cq25 = {k: [q for q in _rst25.unknowns({"county": "Smith", "apn": "1", "overview": _o25, "sections": {"water": {
+    "confirm": _rdt25.readiness({**_two25, "parcel.water_ccn_share": 1.0, **c}, {
+        "use": "industrial", "water_afy": 1500, "load_mw": 0})["confirm"]}}}) if q["request_kind"] == "water_ccn"]
+         for k, c in (("one none", _cn25), ("both", _cf25), ("neither", {}))}
+_cm25 = lambda made: {k: v for k, v in _rst25.merge(_cq25["one none"], made, [], [], _cn25)[0].items()      # noqa: E731
+                      if k in ("status", "basis")}
+check(_cn25["confirmed.water"]["waiting"] == [_su25] and _cn25["confirmed.water"]["afy"] == 0.0
+      and [(q["question"], q["authority"]) for q in _cq25["one none"]] == [
+          (f"{_su25}: capacity for 1,500 acre-ft/yr and the connection cost — a will-serve letter", _su25)]
+      and [q["authority"] for q in _cq25["neither"]] == [f"CITY OF TYLER or {_su25}"] and _cq25["both"] == []
+      and _cm25([_req25(_ty25, "verified", 1, 0)]) == {"status": "unknown", "basis": None}
+      and _cm25([_req25(_ty25, "verified", 1, 0), _req25(_su25, "requested", 2)])
+      == {"status": "requested", "basis": f"requested — {_su25}"}
+      and [p["authority"] for p in _vft25.letters_for(_cq25["one none"][0], _pl25, [_req25(_ty25, "verified", 1, 0)])]
+      == [_su25],
+      "where one holder has no water to give and the other has not answered, the question stays open to the other")
+del _xlt25, _ist25, _lst25, _rdt25, _sst25, _base25, _pair25, _lone25, _wr25, _sp25, _nx25, _wd25, _xn25
+del _rv25, _rb25, _ask25, _req25, _two_letters25, _mg25, _old25, _one25, _ty25, _su25, _cf25, _cw25, _cl25
+del _st2, _cn25, _cq25, _cm25, _twice25, _once25, _as25, _eq25, _al25, _spt25, _syt25, _rs25, _ov25
+del _cpt25, _cst25, _pct25, _plt25, _tlt25, _prt25, _rst25, _vft25, _two25, _r25, _u25, _l25, _c25, _n25, _ln25
+del _rl25, _mmt25, _smt25, _at25, _pt25, _slt25, _wt25, _lay25, _d25, _wat25, _left25
+del _fee25, _o25, _pl25, _kind25, _ck25, _st25
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

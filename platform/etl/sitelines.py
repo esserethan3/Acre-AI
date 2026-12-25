@@ -222,11 +222,14 @@ def utilities_line(r: dict) -> str | None:
     checked = _num(r.get("parcel.pipeline_checked_m"))
     if w is None and s is None and gas is None and checked is None:
         return None
+    # two certificated areas that overlap are two holders, each with a number of its own (2026-12-25)
+    held = lambda v: f"{ccnprovider.said(v)} CCN" + ("s, whose areas overlap here" if len(ccnprovider.parts(v)) > 1
+                                                     else "")
     bits = []
     if w is not None:
-        bits.append(f"water: {w} CCN" if _named(w) else "water: no certificated provider")
+        bits.append(f"water: {held(w)}" if ccnprovider.parts(w) else "water: no certificated provider")
     if s is not None:
-        bits.append(f"sewer: {s} CCN" if _named(s) else "sewer: none certificated")
+        bits.append(f"sewer: {held(s)}" if ccnprovider.parts(s) else "sewer: none certificated")
     if gas is not None:
         what = r.get("parcel.gas_pipeline_commodity") or "gas"
         bits.append(f"{str(what).lower()} pipeline {gas / 1000:,.1f} km" if gas >= 1000
@@ -250,18 +253,21 @@ def utilities_line(r: dict) -> str | None:
     # The systems whose reported service area overlaps the certificated area,
     # as candidates in those words (providerlinks.py): the CCN reaches no PWS
     # id, so this is the evidence there is, said as evidence.
-    links = providerlinks.ccn_pws_clause(r.get("parcel.water_ccn_no")) if _named(w) and r.get("parcel.water_ccn_no") else ""
+    w_nos = ccnprovider.parts(r.get("parcel.water_ccn_no")) if _named(w) else []
+    s_nos = ccnprovider.parts(r.get("parcel.sewer_ccn_no")) if _named(s) else []
     line = " · ".join(bits) + tail + (f". {who}" if who else "")
-    if links:
-        line = line.rstrip(".") + f". Water CCN {r.get('parcel.water_ccn_no')}{links}"
+    for no in w_nos:
+        links = providerlinks.ccn_pws_clause(no)
+        if links:
+            line = line.rstrip(".") + f". Water CCN {no}{links}"
     # The district TCEQ's registry names as holding each certificate — a
     # registry record of who holds what, said as that.
-    line += providerlinks.district_clause("ccn_water", r.get("parcel.water_ccn_no")) if _named(w) and r.get("parcel.water_ccn_no") else ""
-    line += providerlinks.district_clause("ccn_sewer", r.get("parcel.sewer_ccn_no")) if _named(s) and r.get("parcel.sewer_ccn_no") else ""
-    costs = providercosts.ccn_clause(r.get("parcel.water_ccn_no")) if _named(w) and r.get("parcel.water_ccn_no") else ""
+    line += "".join(providerlinks.district_clause("ccn_water", no) for no in w_nos)
+    line += "".join(providerlinks.district_clause("ccn_sewer", no) for no in s_nos)
+    costs = "".join(providercosts.ccn_clause(no) for no in w_nos)
     # Wastewater charges that belong to a provider's sewer certificate, not to
     # its water identity (a plant-specific CIAC is not a water charge).
-    costs += providercosts.sewer_ccn_clause(r.get("parcel.sewer_ccn_no")) if _named(s) and r.get("parcel.sewer_ccn_no") else ""
+    costs += "".join(providercosts.sewer_ccn_clause(no) for no in s_nos)
     return line + costs
 
 
@@ -2628,13 +2634,25 @@ def ccn_release_line(r: dict) -> str | None:
     if sc["status"] == "no_ccn":
         return ("CCN release: no bounded water or sewer certificate covers the centroid (PUC CCN layers), so there is nothing to petition release from — "
                 "a provider would be found, not released; a facilities-only certificate would not show here")
-    head = "CCN release screening (Water Code §13.254, §13.2541, as amended through 2023): " + " and ".join(
-        f"{k} CCN {v}" for k, v in (("water", sc["water"]), ("sewer", sc["sewer"])) if v)
+    named = []
+    for k in ("water", "sewer"):
+        two = len(ccnprovider.parts(sc[k])) > 1           # two areas that overlap: a petition for each (2026-12-25)
+        if sc[k]:
+            named.append(f"{k} CCN{'s' if two else ''} {ccnprovider.said(sc[k])}"
+                         + ("" if not two else " (the same)" if any("overlap" in x for x in named) else
+                            " (their areas overlap here, and each would take a petition of its own)"))
+    head = "CCN release screening (Water Code §13.254, §13.2541, as amended through 2023): " + " and ".join(named)
     # a standing bar controls: the acreage tests are not reached while it does
-    bits = list(sc["bars"]) + (["the acreage tests are not reached while that bar stands"] if sc["bars"] else list(sc["paths"]))
+    paths = list(sc["paths"])                       # none where the roll carries no acreage, which "unread" says
+    if sc["bars"] and not sc["open"]:
+        paths = ["the acreage tests are not reached while that bar stands"]
+    elif sc["bars"] and paths:
+        several = sum(h in sc["open"] for h in sc["ccns"]) > 1
+        paths = [f"for the certificate{'s' if several else ''} of {' and of '.join(sc['open'])}: " + "; ".join(paths)]
+    bits = [*sc["bars"], *paths]
     tail = (" — unread here: " + "; ".join(sc["unread"]) +
             " — a screening of the statute's tests against the roll and the maps, not an entitlement; the petition, its clock and any compensation are the PUC's")
-    return head + " · " + " · ".join(bits) + tail
+    return " · ".join([head, *bits]) + tail
 
 
 def gauge_line(r: dict) -> str | None:
@@ -3288,7 +3306,11 @@ def water_system_line(r: dict) -> str | None:
     m = pwsarea.meta()
     vint = m.get("retrieved") or "undated"
     ccn = r.get("parcel.water_ccn")
-    ccn_note = (f"; the utilities line's water CCN ({ccn}) is the right to serve, which this map does not settle" if _named(ccn)
+    ccn_note = ((f"; the utilities line's water CCN ({ccnprovider.said(ccn)}) is the right to serve, which this map "
+                 "does not settle"
+                 if len(ccnprovider.parts(ccn)) == 1 else
+                 f"; the utilities line's water CCNs ({ccnprovider.said(ccn)}) are each a right to serve, which this "
+                 "map does not settle") if _named(ccn)
                 else "; the utilities line says whether any water CCN covers the centroid, which this map does not settle")
     # WHO ELSE COULD BUILD OR PRICE A SUPPLY HERE. Districts, rate-regulated
     # utilities and desalination plants are COUNTY facts, so they belong on this

@@ -39,7 +39,7 @@ import argparse, json, math, os, re, sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, "platform", "bulk")); sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
 from industrialscore import _num, clamp, _named                    # noqa: E402
-from landscore import acres_phrase, figure, searched, volts        # noqa: E402
+from landscore import acres_phrase, figure, holders, holders_said, searched, volts        # noqa: E402
 try:                                                              # noqa: E402
     from facilities_bulk import FAR_M as RAIL_FAR_M, AIRPORT_FAR_M  # noqa: E402
 except Exception:                                                 # pragma: no cover
@@ -1282,9 +1282,13 @@ def water_readiness(rec: dict, target: dict) -> dict:
         measured += 1
         if _named(water):
             s += 22.0
-            c["facts"].append(f"inside {water}'s water CCN — certificated and obliged to serve (PUC)")
-            ask(f"{water}: capacity for {_afy(need)} acre-ft/yr and the connection cost — a "
-                "will-serve letter" if need else f"{water}: a will-serve letter")
+            two = len(holders(water)) > 1                 # certificated areas that overlap (2026-12-25)
+            c["facts"].append(f"inside the water CCNs of {holders_said(water)}, whose areas overlap here — each "
+                              "certificated and obliged to serve (PUC)" if two else
+                              f"inside {holders_said(water)}'s water CCN — certificated and obliged to serve (PUC)")
+            who = holders_said(water, "or")
+            ask(f"{who}: capacity for {_afy(need)} acre-ft/yr and the connection cost — a "
+                "will-serve letter" if need else f"{who}: a will-serve letter")
         else:
             c["facts"].append("no certificated water provider here (PUC CCN)")
             c["penalties"].append("no utility water — a well field or an extension agreement")
@@ -1311,6 +1315,15 @@ def water_readiness(rec: dict, target: dict) -> dict:
         kind = wconf.get("kind") or "permittable"
         c["facts"].append(f"{wconf.get('authority') or 'the district'} confirmed: about {_afy(afy)} AF/yr {kind}"
                           f"{' — ' + str(wconf['note']) if wconf.get('note') else ''} ({wconf.get('date') or 'undated'}) — a written response on file")
+        # the other utility's answer, where two certificates overlap and each was written to (2026-12-25)
+        for a in wconf.get("also") or []:
+            v = _num(a.get("afy")) or 0.0
+            c["facts"].append(f"{a.get('authority') or 'the other utility'} answered: "
+                              f"{'about ' if v else ''}{_afy(v)} AF/yr {a.get('kind') or kind}"
+                              f"{' — ' + str(a['note']) if a.get('note') else ''} ({a.get('date') or 'undated'}) — "
+                              "a written response on file"
+                              + ("; the larger commitment is the one counted" if afy > v else
+                                 "; only one of the answers is counted" if v else ""))
         if need_afy <= 0 or afy >= need_afy:
             s += 30.0
         else:
@@ -1319,6 +1332,9 @@ def water_readiness(rec: dict, target: dict) -> dict:
         # the questions that only size the volume, and no other: a halt on new permits, a closed aquifer, what an
         # application of this size is asked for and what leaving the district takes are still to be confirmed
         c["confirm"] = [x for x in c["confirm"] if x not in sized]
+        if afy < need_afy and wconf.get("waiting"):       # another utility holds a certificate here: still to be asked
+            c["confirm"].append(f"{holders_said(' | '.join(wconf['waiting']), 'or')}: capacity for {_afy(need_afy)} "
+                                "acre-ft/yr and the connection cost — a will-serve letter")
         c["confirm"].append("the operating permit or the service agreement itself — the confirmation is the authority's read, not its board's act")
     c["confirm"].append("a hydrogeologist's yield estimate and a test well before any volume is relied on")
     c["confirm"].append("projected regional shortage and the planned strategies for this county in the 2027 State Water Plan — a check by name")

@@ -13,8 +13,13 @@ projects and the alerts about them. Nothing here is licensed roll data or
 about an owner — counties, accounts, scores, stages, prices and counts.
 """
 from __future__ import annotations
-import json, time
+import json, os, sys, time
 from typing import Callable
+
+_ETL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "etl")
+if _ETL not in sys.path:                                  # this module is loaded by itself too, without app.py's path
+    sys.path.append(_ETL)
+import ccnprovider                                        # noqa: E402
 
 DAYS_MAX = 90
 LIST = 12                       # rows kept per section
@@ -172,7 +177,8 @@ def markdown(d: dict, workspace: str = "") -> str:
     a = d["answers"]
     if a["answered"] or a["verified"] or a["requests_sent"] or a["requests_answered"]:
         L += ["## Questions and requests", "", f"- {a['answered']} question{'s' if a['answered'] != 1 else ''} answered, {a['verified']} verified; {a['requests_sent']} request{'s' if a['requests_sent'] != 1 else ''} sent, {a['requests_answered']} answered"]
-        L += [f"- {r['day']} — {r['county']} {r['apn']}: {r['kind']} to {r['authority'] or 'the authority'}, {r['status']}" for r in a["list"]] + [""]
+        L += [f"- {r['day']} — {r['county']} {r['apn']}: {r['kind']} to "
+              f"{ccnprovider.said(r['authority']) or 'the authority'}, {r['status']}" for r in a["list"]] + [""]
     t = d["tasks"]
     L += ["## Deadlines", "", f"- {t['done']} done this window, {t['overdue']} overdue, {t['due_week']} due in the next seven days"]
     L += [f"- {x['day']} — {x['county']} {x['apn']}: {x['title']} ({x['state']})" for x in t["list"]] + [""]

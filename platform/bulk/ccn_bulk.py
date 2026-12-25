@@ -27,7 +27,9 @@ CCNs are lines, not polygons, and are not in the layer (see the meta file), so
 NONE is "no bounded CCN", never "no utility could serve this".
 
 Overlapping CCNs (a WSC and a city, or a pending transfer) are joined with
-" | " so nothing is silently dropped.
+" | " so nothing is silently dropped, the names in one order and the numbers in
+another. ccnprovider.parts takes a stamp apart, and its reads say which holder a
+number is of where a record does.
 """
 from __future__ import annotations
 import argparse, os, sys, time

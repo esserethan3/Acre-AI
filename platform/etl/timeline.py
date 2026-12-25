@@ -18,6 +18,7 @@ because the county's rules are not yet encoded.
 """
 from __future__ import annotations
 import math
+import ccnprovider
 
 USES = {"data_center": "data center", "industrial": "industrial", "residential": "residential", "land_hold": "land hold"}
 LARGE_LOAD_MW = 75.0          # ERCOT's large-load interconnection process applies at 75 MW and above
@@ -33,6 +34,10 @@ def _num(v):
 
 def _named(v) -> bool:
     return bool(v) and str(v).strip().upper() not in ("NONE", "NULL", "")
+
+
+def _holder(v, kind: str = "") -> str:
+    return f"each holds a {kind}CCN here" if len(ccnprovider.parts(v)) > 1 else f"the {kind}CCN holder"
 
 
 def permitting(gcd, rec: dict) -> list[str]:
@@ -95,7 +100,13 @@ def steps_for(rec: dict, target: dict, county_rules: dict | None = None) -> list
     gcd = o.get("parcel.gcd"); wccn = o.get("parcel.water_ccn"); sccn = o.get("parcel.sewer_ccn")
     if water > 0:
         if _named(wccn):
-            S.append(_step("water_serve", f"Water will-serve and service agreement from {wccn}", f"{wccn} (the CCN holder; PUC ch. 24 on a refusal)", 1, 3, 6, "a will-serve letter in weeks; a capacity reservation and an extension agreement in months; a decertification petition at the PUC if the holder cannot serve"))
+            one = ccnprovider.said(wccn, "or")
+            S.append(_step("water_serve", f"Water will-serve and service agreement from {one}",
+                           f"{one} ({_holder(wccn)}; PUC ch. 24 on a refusal)", 1, 3, 6,
+                           "a will-serve letter in weeks; a capacity reservation and an extension agreement in months; "
+                           "a decertification petition at the PUC if "
+                           + {1: "the holder cannot", 2: "neither holder can"}.get(len(ccnprovider.parts(wccn)),
+                                                                                   "no holder can") + " serve"))
         elif _named(gcd):
             # a two-district stamp named the pair as one board (2026-12-20): the step names the district that would
             # permit the well, or both, by the aquifer it draws from
@@ -114,7 +125,9 @@ def steps_for(rec: dict, target: dict, county_rules: dict | None = None) -> list
             S.append(_step("water_rights", "Surface or reuse water contract (a large program)", "a river authority or a city (TCEQ ch. 297 for a new right)", 6, 12, 24, "a contract for raw or reclaimed water runs months; a new surface-water right at TCEQ runs years", deps=()))
     # --- wastewater
     if _named(sccn):
-        S.append(_step("sewer_serve", f"Sewer will-serve from {sccn}", f"{sccn} (the sewer CCN holder)", 1, 3, 6, "a will-serve and a connection agreement; a plant expansion pushes the date"))
+        one = ccnprovider.said(sccn, "or")
+        S.append(_step("sewer_serve", f"Sewer will-serve from {one}", f"{one} ({_holder(sccn, 'sewer ')})", 1, 3, 6,
+                       "a will-serve and a connection agreement; a plant expansion pushes the date"))
     elif use in ("data_center", "industrial"):
         S.append(_step("tpdes", "TPDES permit for an on-site wastewater plant", "TCEQ Water Quality Division (30 TAC ch. 305; notice, comment, a possible contested case)", 9, 15, 30, "a new domestic TPDES permit: administrative and technical review, two notices, the executive director's decision; a contested-case hearing adds a year"))
     else:

@@ -1675,7 +1675,7 @@ def overlay(rec: dict, ws_id: int | None, county: str, apn: str) -> dict:
     found: dict = {"verifications": [], "geo": None, "pads": None, "docs": []}
     if ws_id:
         found["verifications"] = _request_rows(ws_id, county, apn)
-        rec.update(verify.confirmations(found["verifications"]))
+        rec.update(verify.confirmations(found["verifications"], rec.get("parcel.water_ccn")))
         found["docs"] = _doc_rows(ws_id, county, apn)
         rec.update(diligence.overlay(found["docs"]))
     geo = geometry.cached(county, apn)
@@ -1712,6 +1712,11 @@ def _request_rows(ws_id: int, county: str, apn: str) -> list:
     return rows
 
 
+def _live_requests(ws_id: int, county: str, apn: str) -> list:
+    """The site's requests that stand: every one not withdrawn."""
+    return [r for r in _request_rows(ws_id, county, apn) if r["status"] != "withdrawn"]
+
+
 def _request(rid: int, u: dict) -> dict:
     r = q1("select * from requests where id=? and workspace_id=?", (rid, u["workspace_id"]))
     if not r:
@@ -1729,8 +1734,9 @@ def site_requests(request: Request, county: str, apn: str, use: str | None = Non
         raise HTTPException(404, "no such parcel")
     site = site_payload(county, apn, target_from(u["workspace"], target_params(request, use)), u["workspace_id"])
     rows = _request_rows(u["workspace_id"], rec["parcel.county"], apn)
-    have = {r["kind"] for r in rows if r["status"] != "withdrawn"}
-    return {"requests": rows, "suggested": [p for p in verify.plan(site) if p["kind"] not in have], "kinds": verify.KINDS, "states": verify.STATES}
+    have = [r for r in rows if r["status"] != "withdrawn"]
+    return {"requests": rows, "suggested": verify.still_to_ask(verify.plan(site), have), "kinds": verify.KINDS,
+            "states": verify.STATES}
 
 
 @app.post("/api/site/{county}/{apn}/requests")
@@ -1743,7 +1749,8 @@ async def request_create(request: Request, county: str, apn: str):
     if rec is None:
         raise HTTPException(404, "no such parcel")
     site = site_payload(county, apn, target_from(u["workspace"], {"use": d.get("use")}), u["workspace_id"])
-    sugg = next((p for p in verify.plan(site) if p["kind"] == kind), None)
+    planned, made = verify.plan(site), _live_requests(u["workspace_id"], rec["parcel.county"], apn)
+    sugg = next((p for p in [*verify.still_to_ask(planned, made), *planned] if p["kind"] == kind), None)
     authority = str(d.get("authority") or (sugg or {}).get("authority") or "")
     question = str(d.get("question") or (sugg or {}).get("question") or verify.KINDS[kind]["label"])
     return _draft_request(u, rec, site, kind, authority, question, d.get("recipient"), d.get("body"))
@@ -1950,17 +1957,20 @@ async def investigate(request: Request, county: str, apn: str):
     u = current(request); require(u, "admin", "analyst"); d = await body(request)
     rec, site, plan = _plan(u, county, apn, d.get("use"))
     site_id = q1("select id from sites where workspace_id=? and lower(county)=lower(?) and apn=? order by updated desc", (u["workspace_id"], rec["parcel.county"], apn))
-    sugg = {p["kind"]: p for p in verify.plan(site)}
+    planned, made = verify.plan(site), _live_requests(u["workspace_id"], rec["parcel.county"], apn)
     drafted: list = []; tasks_set = 0; rows_set = 0; already = 0
     due = now() + research.DUE_DAYS * 86400
     for qn in plan:
         kind = qn.get("request_kind")
         if kind and kind in verify.KINDS:
-            if qn.get("request_id") or kind in drafted:
+            todo = [] if kind in drafted else verify.letters_for(qn, planned, made)
+            if not todo:
                 already += 1; continue
-            sg = sugg.get(kind) or {}
-            _draft_request(u, rec, site, kind, str(sg.get("authority") or qn["authority"]), str(sg.get("question") or qn["question"]))
-            drafted.append(kind); continue
+            for p in todo:                                # two where two utilities' certificates overlap, a letter each
+                _draft_request(u, rec, site, kind, str(p.get("authority") or qn["authority"]),
+                               str(p.get("question") or qn["question"]))
+                drafted.append(kind)
+            continue
         if qn.get("research_id"):
             already += 1; continue
         task_id = None
@@ -2964,7 +2974,7 @@ def site_timeline(request: Request, county: str, apn: str, use: str | None = Non
         raise HTTPException(404, "no such parcel")
     target = target_from(u["workspace"], {"use": use, "load_mw": load_mw, "water_afy": water_afy})
     rows = _request_rows(u["workspace_id"], rec["parcel.county"], apn)
-    rec2 = dict(rec); rec2.update(verify.confirmations(rows))
+    rec2 = dict(rec); rec2.update(verify.confirmations(rows, rec.get("parcel.water_ccn")))
     t = timeline.build(rec2, target, _county_rules(rec["parcel.county"]))
     t["text"] = timeline.text(t)
     return {"timeline": t}

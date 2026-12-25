@@ -20,6 +20,7 @@ the figures.
 """
 from __future__ import annotations
 import math, os
+import ccnprovider
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ASSUMPTIONS = os.path.join(ROOT, "data", "costs", "assumptions.yaml")
 MI, FT_PER_M = 1609.344, 3.28084
@@ -41,6 +42,12 @@ def _num(v):
 
 def _named(v) -> bool:
     return bool(v) and str(v).strip().upper() not in ("NONE", "NULL", "")
+
+
+def _holds(v, what: str) -> str:
+    """Who holds the certificate, or each of those that overlap there."""
+    xs = ccnprovider.parts(v)
+    return f"{ccnprovider.said(v)} {f'each hold a {what} here' if len(xs) > 1 else f'holds the {what}'}"
 
 
 def _line(key: str, label: str, lo: float, hi: float, basis: str, kind: str = "hard") -> dict:
@@ -151,7 +158,12 @@ def budget(rec: dict, target: dict, price: dict | None = None, A: dict | None = 
     W = A["water"]
     if water_afy > 0:
         if _named(rec.get("parcel.water_ccn")):
-            lines.append(_line("water", "Water main extension", W["ccn_extension_allowance"][0], W["ccn_extension_allowance"][1], f"{rec.get('parcel.water_ccn')} holds the CCN — an extension and capacity allowance; the provider's will-serve sets it"))
+            low, high = W["ccn_extension_allowance"]
+            lines.append(_line("water", "Water main extension", low, high,
+                               f"{_holds(rec.get('parcel.water_ccn'), 'CCN')} — an extension and capacity allowance; "
+                               + ("the providers' will-serves set it"
+                                  if len(ccnprovider.parts(rec.get("parcel.water_ccn"))) > 1 else
+                                  "the provider's will-serve sets it")))
         else:
             wells = max(1, math.ceil(water_afy / 300.0))
             lines.append(_line("water", "Well field, pumps and storage", wells * W["well_per_300_afy"][0], wells * W["well_per_300_afy"][1], f"no water CCN at the parcel — {wells} well{'s' if wells != 1 else ''} for {water_afy:,.0f} AF/yr, subject to the district"))
@@ -161,7 +173,9 @@ def budget(rec: dict, target: dict, price: dict | None = None, A: dict | None = 
     WW = A["wastewater"]
     if use != "land":
         if _named(rec.get("parcel.sewer_ccn")):
-            lines.append(_line("sewer", "Sewer extension", WW["ccn_extension_allowance"][0], WW["ccn_extension_allowance"][1], f"{rec.get('parcel.sewer_ccn')} holds the sewer CCN — an extension allowance"))
+            low, high = WW["ccn_extension_allowance"]
+            lines.append(_line("sewer", "Sewer extension", low, high,
+                               f"{_holds(rec.get('parcel.sewer_ccn'), 'sewer CCN')} — an extension allowance"))
         else:
             o_lo, o_hi = WW["onsite_treatment"][use]
             lines.append(_line("sewer", "On-site wastewater treatment", o_lo, o_hi, "no sewer CCN at the parcel — a TPDES-permitted plant or a TLAP"))

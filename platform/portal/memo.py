@@ -22,6 +22,7 @@ import itertools, math
 import csv, io, json, re, time
 import html as _html
 import aerial
+import ccnprovider
 import changes
 import readiness as _rd
 import offers
@@ -117,6 +118,12 @@ def _both(v):
     """A stamp that joins two of a layer's areas at one point, "Edwards / Trinity", said as both (2026-12-20); a slash
     inside one name, "Barton Springs/Edwards Aquifer CD", joins nothing."""
     return v if v is None else " and ".join(x.strip() for x in str(v).split(" / "))
+
+
+def _ccn(v, each: bool = False):
+    """The holder of a certificate, or both where two overlap, "A WSC | CITY OF B" (2026-12-25), for a letter "each of"
+    them; a stamp that names none as it stands."""
+    return ("each of " if each and len(ccnprovider.parts(v)) > 1 else "") + ccnprovider.said(v) or v
 
 
 def _aq_gcd(o: dict) -> str:
@@ -310,9 +317,9 @@ def next_actions(site: dict) -> list[str]:
     else:
         acts.append("No groundwater district: confirm the county's rule-of-capture position and the aquifer's yield with a test well before relying on it")
     if o.get("water_ccn") and str(o["water_ccn"]).upper() not in ("NONE", "NULL"):
-        acts.append(f"Request a capacity and will-serve letter from {o['water_ccn']}")
+        acts.append(f"Request a capacity and will-serve letter from {_ccn(o['water_ccn'], each=True)}")
     if o.get("sewer_ccn") and str(o["sewer_ccn"]).upper() not in ("NONE", "NULL"):
-        acts.append(f"Request a wastewater will-serve letter from {o['sewer_ccn']}")
+        acts.append(f"Request a wastewater will-serve letter from {_ccn(o['sewer_ccn'], each=True)}")
     else:
         acts.append("No sewer CCN at the parcel: price an on-site wastewater plant or a TPDES permit into the pro forma")
     a = site.get("acquisition") or {}
@@ -854,7 +861,8 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
              f"<tr><th>Jurisdiction</th><td>city limits: {_esc(_stamp(o.get('in_city'), 'none'))} · ETJ: {_esc(_stamp(o.get('etj_of'), 'none'))} · zoning: {_esc(o.get('zoning') or 'none mapped')}{(' — ' + _esc(o.get('zoning_desc'))) if o.get('zoning_desc') else ''}</td></tr>"
              f"<tr><th>Assessed land value</th><td>{_money(o.get('land_value'))} ({_money(o.get('land_value_per_acre'))}/acre)</td></tr>"
              f"<tr><th>Electric utility</th><td>{_esc(o.get('electric_utility') or '—')}</td></tr>"
-             f"<tr><th>Water / sewer CCN</th><td>{_esc(_stamp(o.get('water_ccn'), 'none'))} / {_esc(_stamp(o.get('sewer_ccn'), 'none'))}</td></tr>"
+             f"<tr><th>Water / sewer CCN</th><td>{_esc(_stamp(_ccn(o.get('water_ccn')), 'none'))} / "
+             f"{_esc(_stamp(_ccn(o.get('sewer_ccn')), 'none'))}</td></tr>"
              f"<tr><th>Aquifer / district</th><td>{_aq_gcd(o)}</td></tr>"
              f"<tr><th>Industrial development score</th><td>{_esc(ds)}</td></tr>"
              f"<tr><th>Develop-and-sell-lots score</th><td>{_esc(_strategy_line(site))}</td></tr></table>",
@@ -882,7 +890,8 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
     blocks = {
         "power": [(_scored("power"), _tiered(s["power"]) + _lines(s["power"]) + _power_html(site))],
         "water": [(_scored("water"), _tiered(s["water"]) + _lines(s["water"])),
-                  ("Sewer", "<p>" + (f"Sewer CCN: {_esc(sewer)}." if sewer and str(sewer).upper() not in ("NONE", "NULL") else
+                  ("Sewer", "<p>" + (f"Sewer CCN: {_esc(_ccn(sewer))}."
+                                     if sewer and str(sewer).upper() not in ("NONE", "NULL") else
                                      "No sewer CCN at the parcel — wastewater is on-site treatment or a TPDES permit, and belongs in the pro forma.") + "</p>")],
         "transportation": [(_scored("transportation"), _tiered(s["transportation"]) + _lines(s["transportation"]))],
         "development": [(_scored("development"), _tiered(d) + _lines({"lines": {k: dl[k] for k in ("zoning", "structures") if k in dl}})),
@@ -1637,7 +1646,7 @@ def _flat_facts(r: dict) -> dict:
     for k, v in r.items():
         if k in d or isinstance(v, dict):
             continue
-        d[k] = "; ".join(map(str, v)) if isinstance(v, list) else v
+        d[k] = "; ".join(map(str, v)) if isinstance(v, list) else _ccn(v) if k in ("water_ccn", "sewer_ccn") else v
     return d
 
 
@@ -1836,7 +1845,8 @@ def facts_html(site: dict, ws: dict, author: str | None = None, project: dict | 
         body = (_fact_tiered(sec) if keys == FACT_SECTIONS[0][2] or comp in ("transportation", "power") else "") + _fact_lines(site, comp, keys)
         if title == "Wastewater":
             sw = present._named(o.get("sewer_ccn"))
-            body = (f"<p>Sewer service area (PUC CCN): {_esc(sw)} — a service area is not a commitment to serve.</p>" if sw else
+            body = (f"<p>Sewer service area (PUC CCN): {_esc(_ccn(sw))} — a service area is not a commitment to "
+                    "serve.</p>" if sw else
                     "<p>No certificated sewer service area at the tract — on-site systems or a permitted plant would be the path.</p>") + body
         if title == "Power":
             body = (f"<p>Electric service territory: {_esc(o.get('electric_utility') or '—')}. Nearest transmission line {_mi(o.get('grid_hv_m'))}"

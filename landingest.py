@@ -1321,8 +1321,15 @@ class LocalCadConnector(Connector):
         #     without a CCN and absence of a certificate is not absence of water.
         ccn = rec.get("parcel.water_ccn")
         if ccn and ccn != "NONE":
+            no = str(rec.get("parcel.water_ccn_no") or "?")
+            nos, names = [x.strip() for x in no.split("|")], {}
+            for x in str(ccn).split("|"):                 # a holder the layer spells two ways is one
+                names.setdefault(re.sub(r"[^A-Z0-9]+", " ", x.upper()).strip(), x.strip())
+            who, many = list(names.values()), len(nos) > 1    # areas that overlap: no number is paired with a name
             put("parcel.water_strategy", "public_water_ccn", 0.85,
-                f" [PUC water CCN #{rec.get('parcel.water_ccn_no') or '?'} {ccn}, stamped by ccn_bulk]")
+                f" [PUC water CCN #{nos[0]} {who[0]}, stamped by ccn_bulk]" if len(nos) == len(who) == 1 else
+                f" [PUC water CCN{'s' if many else ''} #{' and '.join(nos)}, held "
+                f"{'between them ' if many and len(who) > 1 else ''}by {' and '.join(who)}, stamped by ccn_bulk]")
 
         # 2) raw CAD / TxGIO StratMap common-schema columns -> derived, so a free
         #    county download works without reformatting.

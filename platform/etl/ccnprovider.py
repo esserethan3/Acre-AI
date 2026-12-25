@@ -21,6 +21,18 @@ WHAT IT ANSWERS
   which layers carry them whether the CCN appears in the water service-area
                           layer, the sewer one, or both
 
+  how many hold it        where two certificated areas overlap, both, each read on
+                          its own number
+
+TWO OVER ONE TRACT. Certificated areas overlap: on 2026-12-25, 586 pairs of water
+certificates by an acre or more, over 563,592 acres. The overlay joins what it finds
+by " | " (ccn_bulk.py), the holders in one order and the numbers in another, so the
+first name need not go with the first number. parts() takes a stamp apart, reads()
+answers for each number, and a number is given a holder only where the register or the
+relationship table names that holder under it, or where one of each is left. Until
+then the joined numbers were looked up as one: no register held it, so two holders
+were said to set their own rates where the Commission sets them for one or both.
+
 WHAT IT REFUSES
 
   A HOLDER WITH NO CCN NUMBER IS NOT RESOLVED. Roughly a quarter of stamped
@@ -53,6 +65,8 @@ import functools
 import json
 import os
 import re
+
+import providerlinks
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "puc_water_utilities.json")
@@ -109,11 +123,37 @@ def _no(v) -> str:
 
 
 def _named(v) -> bool:
-    return bool(v) and str(v).strip().upper() not in ("NONE", "N/A", "NA")
+    return bool(v) and str(v).strip().upper() not in ("NONE", "NULL", "N/A", "NA")
+
+
+def parts(v) -> list[str]:
+    """The holders, or the numbers, in one stamp: one, or each of those that overlap there. A holder the layer spells
+    two ways under one number ("AQUA TEXAS INC", "AQUA TEXAS, INC") is one."""
+    out: dict[str, str] = {}
+    for x in (str(v).split("|") if _named(v) else []):
+        if x.strip():
+            out.setdefault(_norm(x) or x.strip(), x.strip())
+    return list(out.values())
+
+
+def said(v, conj: str = "and") -> str:
+    """A stamp's holders, or its numbers, as a sentence lists them: "A", or "A and B"."""
+    xs = parts(v)
+    return f"{', '.join(xs[:-1])} {conj} {xs[-1]}" if len(xs) > 1 else "".join(xs)
 
 
 def _norm(v) -> str:
     return re.sub(r"[^A-Z0-9]+", " ", str(v or "").upper()).strip()
+
+
+def _own_names(p: dict) -> set[str]:
+    """The names the register gives the utility itself, normalised: its own, and those it trades under."""
+    return {_norm(n) for n in (p.get("utility_name"), *(p.get("dba_names") or []))} - {""}
+
+
+def _names_of(p: dict) -> set[str]:
+    """Every name the register gives one utility, normalised, the organisation answerable for it among them."""
+    return _own_names(p) | ({_norm(p.get("responsible_organization"))} - {""})
 
 
 def _disagrees(holder, p: dict) -> str | None:
@@ -124,15 +164,10 @@ def _disagrees(holder, p: dict) -> str | None:
     layer carries, because neither source is automatically the later one."""
     if not p:
         return None
-    h = _norm(holder)
-    if not h:
+    hs = {_norm(x) for x in parts(holder)} - {""}
+    if not hs or hs & _names_of(p):
         return None
-    known = {_norm(p.get("utility_name")), _norm(p.get("responsible_organization"))}
-    known |= {_norm(n) for n in (p.get("dba_names") or [])}
-    known.discard("")
-    if h in known:
-        return None
-    return (f"the CCN service-area layer names the holder {holder} and the PUC register names "
+    return (f"the CCN service-area layer names the holder {said(holder)} and the PUC register names "
             f"{p.get('utility_name') or 'a different utility'} under the same CCN number"
             + (f" (trading as {', '.join(p['dba_names'])})" if p.get("dba_names") else "")
             + " — two sources disagreeing about one identifier, kept as a conflict rather than resolved here")
@@ -160,7 +195,8 @@ def read(holder, ccn_no) -> dict:
     return {
         "read": state,
         "why": READS[state],
-        "holder": str(holder) if named else None,
+        "holder": (said(holder) or str(holder)) if named else None,
+        "holders": len(parts(holder)),
         "ccn_no": num or None,
         "rate_regulated_by": (p or {}).get("rate_regulated_by") if p else (
             "its own governing body — a city council, a water supply corporation's board or a district's "
@@ -178,13 +214,38 @@ def read(holder, ccn_no) -> dict:
     }
 
 
-def parcel_read(rec: dict) -> dict:
-    return {"water": read(rec.get("parcel.water_ccn"), rec.get("parcel.water_ccn_no")),
-            "sewer": read(rec.get("parcel.sewer_ccn"), rec.get("parcel.sewer_ccn_no"))}
+def reads(kind: str, holder, ccn_no) -> list[dict]:
+    """One side (water or sewer), a read for each certificate over the ground. Of two or more, each has the holder a
+    record names under its number, or the one left when the others are placed; one that stays unplaced has "holder"
+    None and says between whom in "held_by_one_of"."""
+    names, nos = parts(holder), parts(ccn_no)
+    if len(nos) < 2:
+        return [read(holder, ccn_no)]
+    of: dict[str, str] = {}
+    for no in nos:
+        p = provider(no) or {}
+        # the utility's own name first, whole or as the stamped one begins ("SOUTHERN UTILITIES" of "SOUTHERN UTILITIES
+        # COMPANY"): the organisation answerable for it can itself hold the other certificate (sewer 20874 and 21045)
+        own = _own_names(p) | ({_norm(providerlinks.name_of(f"ccn_{kind}", no))} - {""})
+        hit = ([n for n in names if any(f"{_norm(n)} ".startswith(f"{x} ") for x in own)]
+               or [n for n in names if _norm(n) in _names_of(p)])
+        if len(hit) == 1 or len(names) == 1:
+            of[no] = (hit or names)[0]
+    lone, free = [no for no in nos if no not in of], [n for n in names if n not in of.values()]
+    if len(lone) == len(free) == 1:
+        of[lone[0]] = free[0]
+    one_of = said(holder, "or")
+    return [{**read(of.get(no) or one_of or holder, no), **({} if no in of else {
+        "holder": None, "held_by_one_of": one_of})} for no in nos]
 
 
-def _side(label: str, r: dict, terse: bool = False) -> str | None:
-    """terse omits the holder's name, for a caller that has just printed it."""
+def parcel_reads(rec: dict) -> dict:
+    return {k: reads(k, rec.get(f"parcel.{k}_ccn"), rec.get(f"parcel.{k}_ccn_no")) for k in ("water", "sewer")}
+
+
+def _side(label: str, r: dict, terse: bool = False, several: bool = False) -> str | None:
+    """terse omits the holder's name, for a caller that has just printed it; of several certificates each still has its
+    own, since the caller printed them together."""
     st = r["read"]
     if st == "UNKNOWN":
         return None
@@ -193,9 +254,12 @@ def _side(label: str, r: dict, terse: bool = False) -> str | None:
                 f"is a well or a plant of its own, an extension a provider agrees to build, or annexation "
                 f"into a certificated area")
     if st == "CERTIFICATED_NO_NUMBER":
-        return (f"{label}: {r['holder']} is named as the CCN holder and no CCN number is stamped, so the "
-                f"register cannot be read for it on an identifier — and it is not looked up by name")
-    who = (f"{label} CCN {r['ccn_no']}" if terse else f"{label}: {r['holder']} (CCN {r['ccn_no']})")
+        named = "are named as the CCN holders" if r["holders"] > 1 else "is named as the CCN holder"
+        return (f"{label}: {r['holder']} {named} and no CCN number is stamped, so the register cannot be read for "
+                f"{'them' if r['holders'] > 1 else 'it'} on an identifier — and it is not looked up by name")
+    held = r["holder"] or f"held by {r['held_by_one_of']}"
+    who = (f"{label} CCN {r['ccn_no']}" + (f" ({held})" if several else "") if terse
+           else f"{label}: {held} (CCN {r['ccn_no']})")
     if st == "CERTIFICATED_NOT_IOU":
         return (f"{who} — not in the PUC's investor-owned register, so its rates are set by "
                 f"{r['rate_regulated_by']}")
@@ -218,12 +282,12 @@ def _side(label: str, r: dict, terse: bool = False) -> str | None:
 
 def clause(rec: dict, terse: bool = False) -> str:
     """The provider sentence for the utilities line, or '' when nothing is stamped."""
-    r = parcel_read(rec)
-    parts = [x for x in (_side("water", r["water"], terse), _side("sewer", r["sewer"], terse)) if x]
-    if not parts:
+    sides = parcel_reads(rec)
+    told = [x for k, rs in sides.items() for r in rs for x in [_side(k, r, terse, len(rs) > 1)] if x]
+    if not told:
         return ""
-    resolved = [s for s in (r["water"], r["sewer"]) if s["read"] == "CERTIFICATED_IOU"]
+    resolved = [r for rs in sides.values() for r in rs if r["read"] == "CERTIFICATED_IOU"]
     tail = f" The register carries {NOT_IN_THIS_STORE}."
     if resolved:
         tail += f" What is still unresolved: {UNRESOLVED_PWS}"
-    return " · ".join(parts) + "." + tail
+    return " · ".join(told) + "." + tail

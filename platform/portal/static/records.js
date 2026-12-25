@@ -246,13 +246,14 @@ async function recWater(h, county, apn, body) {
   body.innerHTML = '<p class="mute">Reading the drillers’ reports and the water records…</p>';
   const z = await api(`${recPath(county, apn)}/water?radius=2`);
   const s = z.summary || {}, a = z.availability || {groups: []}, pv = {...(a.provider || {})};
-  ['water_ccn', 'sewer_ccn'].forEach(k => { if (/^(NONE|NULL)?$/i.test(String(pv[k] || '').trim())) pv[k] = null; });
-  const pct = v => v == null ? '' : ` · ${Math.round(v * 100)}% of the tract`;
+  ['water_ccn', 'sewer_ccn'].forEach(k => { if (/^(NONE|NULL)?$/i.test(String(pv[k] || '').trim())) pv[k] = null; else { pv[k + '_n'] = eachOf(pv[k]).length; pv[k] = bothSaid(pv[k], '|'); } });
+  // where two certificated areas overlap the share is of both together
+  const pct = (v, n) => v == null ? '' : ` · ${Math.round(v * 100)}% of the tract${n > 1 ? ' between them' : ''}`;
   const ft = v => v == null ? '—' : `${fmt(v)} ft`;
   const uses = Object.entries(s.by_use || {}).sort((x, y) => y[1] - x[1]);
   body.innerHTML = `<div class="tiles" id="wtTiles" style="grid-template-columns:repeat(6,1fr)">
-      <div class="tile"><span class="small mute">Water provider ${src('cad', 'PUC CCN')}</span><b style="font-size:16px;line-height:1.3">${esc(pv.water_ccn ? nameCase(pv.water_ccn) : 'No water CCN')}</b><span class="small mute">${pv.water_ccn ? pct(pv.water_ccn_share).slice(3) : 'a well, or a provider to ask'}</span></div>
-      <div class="tile"><span class="small mute">Sewer provider ${src('cad', 'PUC CCN')}</span><b style="font-size:16px;line-height:1.3">${esc(pv.sewer_ccn ? nameCase(pv.sewer_ccn) : 'No sewer CCN')}</b><span class="small mute">${pv.sewer_ccn ? pct(pv.sewer_ccn_share).slice(3) : 'septic or a package plant'}</span></div>
+      <div class="tile"><span class="small mute">Water provider ${src('cad', 'PUC CCN')}</span><b style="font-size:16px;line-height:1.3">${esc(pv.water_ccn ? nameCase(pv.water_ccn) : 'No water CCN')}</b><span class="small mute">${pv.water_ccn ? pct(pv.water_ccn_share, pv.water_ccn_n).slice(3) : 'a well, or a provider to ask'}</span></div>
+      <div class="tile"><span class="small mute">Sewer provider ${src('cad', 'PUC CCN')}</span><b style="font-size:16px;line-height:1.3">${esc(pv.sewer_ccn ? nameCase(pv.sewer_ccn) : 'No sewer CCN')}</b><span class="small mute">${pv.sewer_ccn ? pct(pv.sewer_ccn_share, pv.sewer_ccn_n).slice(3) : 'septic or a package plant'}</span></div>
       <div class="tile"><span class="small mute">Supply wells within ${z.radius_mi} mi ${src('glo', 'TWDB')}</span><b>${fmt(s.supply_wells)}</b><span class="small mute">${fmt(s.on_tract)} on the tract</span></div>
       <div class="tile"><span class="small mute">Water found at (median)</span><b>${ft(s.median_level_ft)}</b><span class="small mute">below surface, while drilling · ${fmt(s.with_level)} reports</span></div>
       <div class="tile"><span class="small mute">Well depth (median)</span><b>${ft(s.median_depth_ft)}</b><span class="small mute">${s.first_year ? `drilled ${s.first_year}–${s.last_year}` : ''}</span></div>

@@ -55,6 +55,27 @@ count as agreement.
 On real Llano data no CCN disagreed, so this path is exercised by the suite and
 did not fire on the county.
 
+## Two certificates over one tract
+
+Certificated areas overlap. In the PUC's layers held here, 586 pairs of water certificates overlap by an acre or more,
+over 563,592 acres of the 38.0 million certificated, and 62 pairs of sewer certificates over 82,877 of 8.6 million
+(measured 2026-12-25, each acre once). 135 and 10 of those pairs have an investor-owned holder, whose rates the
+Commission sets. The overlay joins what covers a tract's middle by `" | "` (`ccn_bulk.py`), the holders in one order
+and the numbers in another, so the first name need not go with the first number.
+
+`parts()` takes a stamp apart and `reads()` answers for each number by itself. A number is given a holder where the
+register, or the relationship table below, names one of the two under it, or where one of each is left. The utility's
+own name is tried first: the organisation answerable for it can hold the other certificate. Where nothing places a
+number, the line says that it is held by one or the other. The lines, the scores' reasons, the letters, the costs and
+the entitlement steps name two holders as two, and each gets its own will-serve letter: each holds a certificate over
+the tract's middle, and the other's answer is not its own. Where both have answered, the larger commitment is counted
+and both are told. A big city's bar on an expedited release is said of the certificate that the city or its utility
+holds, and not of the other.
+
+Until 2026-12-25 the joined numbers were looked up as one. No register holds "10762 | 10772", so both holders were
+said to set their own rates where the Commission sets them for one or both; no water system was said to overlap
+either; and a provider's documented charges and its district were left out.
+
 ## The unresolved relationship, recorded rather than invented
 
 This repo already holds SDWIS records for public water systems — connections,

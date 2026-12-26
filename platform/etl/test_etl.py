@@ -48279,7 +48279,7 @@ _allcv13 = _gccv13.coverage(_gcv13, _rowscv13)
 _nonecv13 = _gccv13.coverage(_gcv13, {k: [] for k in _rowscv13})
 _ncv13 = sum(len(f) for p in _gcv13["parcels"].values() for f in p["checked"].values())
 check(_ncv13 > 900 and sum(v["read"] for v in _allcv13["kinds"].values()) == _ncv13 and not _allcv13["not_read"]
-      and len(_nonecv13["not_read"]) == _ncv13 and len(_allcv13["kinds"]) == 34,
+      and len(_nonecv13["not_read"]) == _ncv13 and len(_allcv13["kinds"]) == 36,
       f"  on the golden file as committed: each of its {_ncv13:,} checked facts lies whole inside its own row, so a "
       "reader that wrote every row whole would read them all, and one that found nothing reads none")
 # The casing reader writes its clause as the line renders it from a store of the same wells: twelve wells, three, one.
@@ -58470,6 +58470,1058 @@ check(_t26 == [(True, True, "warm"), (False, True, "off"), (False, True, "off")]
       f"not where they are not to be read at start-up ({_t26})")
 _dir26.cleanup()
 del _dir26, _R26, _s26, _h26, _a26, _b26, _ls26, _ds26, _rows26, _p26, _l26, _g1, _g2, _fs26, _ov26, _bad26, _t26
+
+# ---------------------------------------------------------------- the State's own oil and gas leases (2026-12-26)
+print("\nstate_minerals and state_lease_terms: the General Land Office's map of the State's oil and gas leases")
+import datetime as _dt27                                                 # noqa: E402
+import json as _js27                                                     # noqa: E402
+import os as _os27                                                       # noqa: E402
+import sys as _sy27                                                      # noqa: E402
+import tempfile as _tf27                                                 # noqa: E402
+import types as _ty27                                                    # noqa: E402
+import build_glo_state_leases as _bg27                                   # noqa: E402
+import evidence as _ev27                                                 # noqa: E402
+import netrule as _nr27                                                  # noqa: E402
+import offers as _of27                                                   # noqa: E402
+import oilgas as _og27                                                   # noqa: E402
+import present as _ps27                                                  # noqa: E402
+import restpull as _rp27                                                 # noqa: E402
+import stateleases as _sl27                                              # noqa: E402
+import verify as _ve27                                                   # noqa: E402
+_glsp27 = list(_sy27.path)
+_sy27.path.insert(0, _os27.path.join(_REPO, "platform", "qa"))
+import glo_leases_check as _gc27                                         # noqa: E402
+_sy27.path[:] = _glsp27
+
+_read27 = "2026-12-26"                                                   # the day the made-up map was read
+_usual27 = {**dict.fromkeys(_bg27.FIELDS), "LEASE_STATUS": "Producing", "EFFECTIVE_DATE": "6/3/2024",
+            "PRIMARY_TERM_YEAR": "3 years, 0 months, 0 days", "BONUS_AMOUNT": "104240", "BONUS_AMOUNT_PER_ACRE": "0",
+            "ORIGINAL_NET_ACRES": "1042.4", "ORIGINAL_GROSS_ACRES": "1042.4", "LEASE_ROYALTY_OIL": "0.12500000",
+            "LEASE_ROYALTY_GAS": "0.12500000", "LEASE_TYPE": "RAL", "LAND_TYPE": "07", "COUNTY": "Reeves ; Ward",
+            "ALL_DEPTHS": "Allow All Depths", "UNDIVIDED_INTEREST": "No"}
+
+
+def _ring27(x, y, half):
+    w, s, e, n = x - half, y - half, x + half, y + half
+    return [[w, s], [w, n], [e, n], [e, s], [w, s]]
+
+
+def _lay27(now, past=()):
+    """The two layers' drawings of the leases given, each by what it has other than the usual lease: a square of 1,042
+    acres about x, y, or of another half width, or the rings given."""
+    out: dict = {1: [], 11: []}
+    for i, (layer, q) in enumerate([*((1, q) for q in now), *((11, q) for q in past)], 1):
+        x, y, half, rings = q.get("x", -103.5), q.get("y", 31.4), q.get("half", .01), q.get("rings")
+        a = {**_usual27, "OBJECTID": i, "LEASE_NUMBER": f"MF{i:06d}", **{k: v for k, v in q.items() if k.isupper()}}
+        out[layer].append({"attributes": a, "geometry": {"rings": [_ring27(x, y, half)] if rings is None else rings}})
+    return out
+
+
+def _why27(f):
+    try:
+        f()
+    except SystemExit as e:
+        return str(e)
+    except _nr27.Refused:
+        return "refused by the server"
+    return None
+
+
+def _wrong27(rows, given):
+    """The cases that did not come out as expected, the first few: (what was given, what came, what was expected)."""
+    return [(k, g, w) for k, g, w in zip(given, *rows) if g != w][:3]
+
+
+# What one figure as filed is read as.
+_v27 = [_bg27.day(x) for x in ("5/3/2026", "2/30/2020", "13/5/2020", "1/1/1901", "1/1/2099", "2026-05-03", None)]
+_n27 = [_bg27.number(x) for x in ("0.12500000", "0", "-3", "", "n/a", None)]
+_m27 = [_bg27.months(x) for x in ("3 years, 6 months, 0 days", "1 years, 0 months, 0 days", "0 years, 0 months, 0 days",
+                                  "0 years, 0 months, 45 days", None)]
+_d27 = [_bg27.depths({"ALL_DEPTHS": t, "DEPTH_FROM": x, "DEPTH_TO": y}) for t, x, y in (
+    ("Allow All Depths", None, None), (None, None, None), ("Specified Depths", "0.000000", "9000.000000"),
+    ("Specified Depths", "8000", "9000"), ("Specified Depths", "8000 ; 1", "9000 ; 2"), ("Specified Depths", "9", None),
+    ("Specified Depths", "9000", "100"), ("Specified Depths", "0", "680000"), ("Specified Depths", "0", "100"),
+    ("All Depths Save and Except", "0", "9000"), ("Allow All Depths ; Specified Depths", "0", "9000"))]
+check(_v27 == ["2026-05-03", *[None] * 6] and _n27 == [.125, *[None] * 5] and _m27 == [42, 12, None, None, None]
+      and _d27 == [("all", None, None), (None, None, None), ("some", 0, 9000), ("some", 8000, 9000)]
+      + [("some", None, None)] * 6 + [(None, None, None)],
+      f"  a date no calendar or no lease has, a nought and a term in days are each nothing; the depths a lease covers "
+      f"are kept where one pair no well is out of reach of is filed, and the pair of a lease of all depths but some, "
+      f"which gives those left out, never is; one filed for all depths and for some is told of neither ({_v27}, "
+      f"{_n27}, {_m27}, {_d27})")
+_kinds27 = (("HROW  56 [State]", "56", "road"), ("HROW  65 [County]", "65", "road"), ("RAL HROW [on it]", "07", "road"),
+            ("32.207 \xa056 [State Unleased HROW]", "56", "unleased"), ("52.076 [Unleased riverbed]", "01", "unleased"),
+            ("32.206 56 (State Unleased HROW PSA)", "56", "unleased"),
+            ("52.154 (Unleased Riverbed PSA)", "01", "unleased"),
+            ("RAL", "07", "relinquishment act"), ("RAL Unleased Undivided Interest", "07", "unleased share"),
+            ("Upland Fee", "07", "state land"), ("Upland Part Minerals", "18", "state land"),
+            ("52.190 [the State leases directly]", "07", "state land"), ("Free Royalty", "08", "free royalty"),
+            ("River Fee", "01", "river"), ("Bay Fee", "05", "bay"), ("Gulf Fee", "03", "gulf"),
+            ("CRA  [Compensatory]", "01", "agreement"), ("MPAA [Allocation]", "07", "agreement"),
+            ("Court Judgment", "13", "judgment"), ("Unit", "07", "agreement"), ("TDCJ [an agency's]", "50", "agency"),
+            ("TXDot  [a road's]", "56", "agency"), ("A form of tomorrow's", "07", "other"),
+            ("Communtized Lease", "08", "free royalty"), ("", "07", "relinquishment act"), ("", "08", "free royalty"),
+            ("", "56", "road"), ("", "65", "road"), ("", "01", "river"), ("", "13", "judgment"), ("", "", "other"),
+            *(("", c, "agency") for c in (*_bg27.AGENCIES, "50 ; 15")),
+            *(("", c, "state land") for c in ("04", "12", "14", "15", "16", "18", "19")))
+_got27 = [_bg27.kind(t, [x.strip() for x in c.split(";") if x.strip()]) for t, c, _k in _kinds27]
+_sea27 = {"bay": "sea", "gulf": "sea"}
+_two27 = [_gc27.sort({"LEASE_TYPE": t, "LAND_TYPE": c}) for t, c, _k in _kinds27]
+_bad27 = [(t, c, g, s) for (t, c, k), g, s in zip(_kinds27, _got27, _two27) if g != k or s != _sea27.get(k, k)]
+check(not _bad27, f"  a lease's kind is read from its type, or from its land where it gives none; an unleased road, "
+      f"riverbed or share, and an agreement to share a unit's production, is no lease; a State agency's land and land "
+      f"won by a court's judgment are each their own ({_bad27[:3]})")
+
+# Whole leases: (what is filed other than the usual) and (the royalty as told, its half added where it is one; whether
+# what is filed is the State's half, None where nothing says; the whole bonus an acre; an undivided share or not).
+_net27 = {"ORIGINAL_NET_ACRES": "0", "ORIGINAL_GROSS_ACRES": "320", "CURRENT_NET_ACRES": "320", "BONUS_AMOUNT": "32000"}
+_own27 = {"LEASE_TYPE": "Upland Fee", "LAND_TYPE": "15", "LEASE_ROYALTY_OIL": "0.25", "LEASE_ROYALTY_GAS": "0.25"}
+_road27 = {"LEASE_TYPE": "HROW  56 [State]", "LAND_TYPE": "56", "LEASE_ROYALTY_OIL": "0.225"}
+_terms27 = [
+    ({}, .25, True, 200, False), ({"LEASE_TYPE": ""}, .25, True, 200, False),         # the State's half made whole
+    ({"LEASE_TYPE": "", "LAND_TYPE": "07 ; 08"}, .125, False, 100, False),            # not an agent's for certain
+    ({"BONUS_AMOUNT_PER_ACRE": "100"}, .25, True, 200, False),                        # the half filed as the figure too
+    ({"BONUS_AMOUNT_PER_ACRE": "101"}, .25, True, 200, False),
+    ({"BONUS_AMOUNT_PER_ACRE": "200"}, .25, True, 200, False),                        # or the whole
+    ({"BONUS_AMOUNT_PER_ACRE": "185"}, .25, True, 185, False),
+    ({"BONUS_AMOUNT_PER_ACRE": "150"}, .25, True, None, False),                       # and neither tells nothing
+    ({"BONUS_AMOUNT_PER_ACRE": "790"}, .25, True, None, False),
+    ({"BONUS_AMOUNT": "0", "BONUS_AMOUNT_PER_ACRE": "500"}, .25, True, 500, False),
+    ({"BONUS_AMOUNT": "10"}, .25, True, None, False), ({"BONUS_AMOUNT": "0"}, .25, True, None, False),
+    ({"BONUS_AMOUNT": "400"}, .25, True, None, False), ({"BONUS_AMOUNT": "30000000"}, .25, True, None, False),
+    ({"LEASE_ROYALTY_OIL": "0.25"}, .25, None, None, False),                          # the half or the whole: not said
+    ({"LEASE_ROYALTY_OIL": "0.1501"}, .1501, None, None, False),
+    ({"LEASE_ROYALTY_OIL": "0.25", "BONUS_AMOUNT": "0", "BONUS_AMOUNT_PER_ACRE": "500"}, .25, None, 500, False),
+    ({"LEASE_ROYALTY_OIL": "0.15"}, .3, True, 200, False),
+    ({"EFFECTIVE_DATE": "12/31/1978"}, .125, None, None, False),                      # an eighth of before 1979
+    ({"EFFECTIVE_DATE": "1/1/1979"}, .25, True, 200, False),
+    ({"LEASE_TYPE": "Free Royalty"}, .25, True, 200, False),                          # on land 07 alone: the agent's
+    ({"LEASE_TYPE": "Free Royalty", "LAND_TYPE": "07 ; 08"}, .125, False, 100, False),
+    ({"LEASE_TYPE": "Free Royalty", "LAND_TYPE": "08"}, .125, False, 100, False),
+    ({"EFFECTIVE_DATE": "6/3/1935", "LEASE_ROYALTY_OIL": "0.0625"}, .125, True, 200, False),
+    ({"LEASE_ROYALTY_OIL": "0.5"}, .5, None, None, False),
+    ({"LEASE_ROYALTY_OIL": "0.9375"}, None, True, 200, False), ({"LEASE_ROYALTY_OIL": "0.03"}, None, True, 200, False),
+    ({"LEASE_ROYALTY_OIL": "0.03125"}, .0625, True, 200, False),
+    (_own27, .25, False, 100, False), ({**_own27, "LAND_TYPE": "07"}, .25, False, 100, False),    # the State's making
+    ({**_own27, "LEASE_ROYALTY_OIL": "0.125"}, .125, False, 100, False),
+    ({**_own27, "LEASE_ROYALTY_OIL": "0.6"}, .6, False, 100, False),
+    ({**_own27, "LEASE_ROYALTY_OIL": "1.0"}, None, False, 100, False),
+    ({**_own27, "BONUS_AMOUNT_PER_ACRE": "101"}, .25, False, 100, False),              # sold at a sale: the total holds
+    ({**_own27, "BONUS_AMOUNT_PER_ACRE": "900"}, .25, False, 100, False),
+    ({**_own27, "BONUS_AMOUNT": "10424", "BONUS_AMOUNT_PER_ACRE": "900"}, .25, False, 10, False),
+    ({**_own27, "BONUS_AMOUNT": "6000", "BONUS_AMOUNT_PER_ACRE": "900"}, .25, False, None, False),   # but for no $5.76
+    ({**_own27, "LEASE_TYPE": "TPWD  [an agency's]", "LAND_TYPE": "59", "BONUS_AMOUNT_PER_ACRE": "900"}, .25, False,
+     100, False),
+    ({**_road27, "BONUS_AMOUNT_PER_ACRE": "105"}, .225, False, 100, False),
+    ({**_road27, "BONUS_AMOUNT_PER_ACRE": "115"}, .225, False, None, False),           # a road's is not sold at one
+    ({**_road27, "LEASE_ROYALTY_OIL": "0.0625"}, None, False, 100, False),             # nor let under an eighth
+    ({**_road27, "LEASE_ROYALTY_OIL": "0.11"}, None, False, 100, False),
+    ({**_road27, "LEASE_ROYALTY_OIL": "0.0625", "EFFECTIVE_DATE": "9/1/1985"}, None, False, 100, False),
+    ({**_road27, "LEASE_ROYALTY_OIL": "0.125"}, .125, False, 100, False),
+    ({**_road27, "LEASE_ROYALTY_OIL": "0.0625", "EFFECTIVE_DATE": "8/31/1985"}, .0625, False, 100, False),
+    ({"LEASE_TYPE": "RAL Unleased Undivided Interest"}, .125, False, 100, False),
+    ({"ORIGINAL_NET_ACRES": "521.2"}, .25, True, 400, True), ({"ORIGINAL_NET_ACRES": "1000"}, .25, True, 208.48, False),
+    ({"ORIGINAL_NET_ACRES": "2084.8"}, .25, True, 200, False), ({"UNDIVIDED_INTEREST": "Yes"}, .25, True, 200, False),
+    ({"ORIGINAL_NET_ACRES": "700"}, .25, True, None, True),                            # $100 for each gross acre
+    ({"ORIGINAL_NET_ACRES": "700", "BONUS_AMOUNT": "104761.2"}, .25, True, None, True),              # and $100.50
+    ({"ORIGINAL_NET_ACRES": "700", "BONUS_AMOUNT": "104240.1"}, .25, True, None, True),              # and no other sum
+    ({"ORIGINAL_NET_ACRES": "700", "BONUS_AMOUNT": "104240.12"}, .25, True, 297.83, True),
+    ({"ORIGINAL_NET_ACRES": "700", "BONUS_AMOUNT": "105543"}, .25, True, 301.55, True),              # and $101.25
+    ({"ORIGINAL_NET_ACRES": "700", "BONUS_AMOUNT_PER_ACRE": "297.8"}, .25, True, 297.8, True),       # or a price filed
+    ({"ORIGINAL_NET_ACRES": "700", "ORIGINAL_GROSS_ACRES": "1042", "BONUS_AMOUNT": "104200"}, .25, True, 297.71,
+     True),                                                                            # a round hundred tells nothing
+    ({"ORIGINAL_NET_ACRES": "4", "ORIGINAL_GROSS_ACRES": "1042.4", "BONUS_AMOUNT": "250"}, .25, True, 125, True),
+    (_net27, .25, True, 200, False),
+    ({**_net27, "CURRENT_NET_ACRES": "314"}, .25, True, 203.82, False),                          # the acres of now
+    ({**_net27, "CURRENT_NET_ACRES": "160"}, .25, True, None, False),
+    ({**_net27, "CURRENT_NET_ACRES": "160", "BONUS_AMOUNT_PER_ACRE": "200"}, .25, True, None, False),
+    ({**_net27, "CURRENT_NET_ACRES": "160", "UNDIVIDED_INTEREST": "YES"}, .25, True, None, True),
+    ({**_net27, "CURRENT_NET_ACRES": "160", "UNDIVIDED_INTEREST": "Yes"}, .25, True, None, True),
+    ({**_net27, "CURRENT_NET_ACRES": None}, .25, True, 200, False),
+    ({**_net27, "CURRENT_NET_ACRES": None, "UNDIVIDED_INTEREST": "YES"}, .25, True, None, False),
+    ({**_net27, "ORIGINAL_GROSS_ACRES": None, "CURRENT_NET_ACRES": "160"}, .25, True, 400, False)]
+_out27: list = [[], []]
+for _q27, *_w27 in _terms27:
+    _a27 = {**_usual27, "LEASE_NUMBER": "MF000001", **_q27}
+    (_r27,), _left27 = _bg27.parse(_lay27([_q27]), _read27)
+    _whole27 = _sl27._whole(_r27)
+    _out27[0].append([_whole27 if _whole27 and _whole27 >= _sl27.LEAST else None, _r27["half"], _r27["bonus"],
+                      bool(_r27["share"])])
+    _out27[1].append([_gc27.royalty(_a27), _gc27.halved(_a27), _gc27.an_acre(_a27),
+                      bool(_gc27.hold(_a27, _r27["drawn_acres"])["SHARE"])])
+_slip27 = [r[k] for r in _bg27.parse(_lay27([{**_road27, "LEASE_ROYALTY_OIL": "0.0625"}]), _read27)[0]
+           for k in ("oil", "gas")]
+_free27k = [[_bg27.parse(_lay27([q]), _read27)[0][0]["kind"], _gc27.sort(q)] for q in (
+    {"LEASE_TYPE": "Free Royalty", "LAND_TYPE": c} for c in ("07", "07 ; 08", "08"))]
+_wants27 = [w for _q, *w in _terms27]
+_bad27 = [_wrong27((g, _wants27), [q for q, *_w in _terms27]) for g in _out27]
+check(_bad27 == [[], []] and _slip27 == [None, None]
+      and _free27k == [["relinquishment act"] * 2, ["free royalty"] * 2, ["free royalty"] * 2],
+      f"  the State's half of a royalty and of a bonus is made whole, unless the State made the lease or nothing says "
+      f"whether the half is filed or the whole; a bonus is held to the acres it was paid on, and of two figures that "
+      f"disagree the total holds for a lease sold at a sale and none for another; under a road no royalty is less than "
+      f"an eighth, on oil or gas; one typed as of free royalty is the owner's on land of the Act alone: "
+      f"{len(_terms27)} leases, by the builder and by the separate reader ({_bad27}, {_slip27}, {_free27k})")
+
+# What a lease holds now, 1,000 acres being drawn for it: the gross and the net acres it was made for, those of now and
+# whether it is marked as one of an undivided share; and the share it holds, and the acres where they are others now.
+_holds27 = [
+    ((1000, 1000, None, None, 0), None, None), ((1000, 500, None, None, 0), [500, 1000], None),
+    ((1000, 949, None, None, 0), [949, 1000], None), ((1000, 951, None, None, 1), None, None),
+    ((1000, 1000, 500, 250, 1), [250, 500], 500), ((1000, 1000, 500, 250, 0), None, 250),       # both as they are now
+    ((1000, 400, 800, None, 0), [320, 800], 800), ((1000, None, 500, None, 1), None, 500),
+    ((1000, 1000, 981, 981, 0), None, None), ((1000, 1000, 979, 979, 0), None, 979),
+    ((1000, 1000, 1019, 1019, 0), None, None), ((1000, 1000, 1021, None, 0), None, 1021),
+    ((1000, 1000, None, 400, 0), None, 400), ((1000, 1000, None, 400, 1), [400, 1000], None),   # a part, or a share
+    ((1000, 951, None, 400, 0), None, 400), ((1000, 949, None, 400, 0), [400, 1000], None),
+    ((1000, 1000, None, 1200, 1), None, 1200),                                                  # it has grown
+    ((1112, 1112, None, 500, 1), [500, 1000], 1000), ((1110, 1110, None, 500, 1), [500, 1110], None),   # or shrunk
+    ((1251, 1000, None, None, 1), None, 1000), ((1249, 1000, None, None, 1), [1000, 1249], None),
+    ((2000, 910, None, None, 1), None, 910), ((2000, 890, None, None, 1), [890, 2000], None),   # its net is drawn
+    ((2000, 1090, None, None, 1), None, 1090), ((2000, 1110, None, None, 1), [1110, 2000], None),
+    ((2000, 2000, None, 910, 1), None, 910), ((2000, 2000, None, 890, 1), [890, 1000], 1000),
+    ((4000, 4000, 2000, 1000, 1), [1000, 2000], 2000), ((None, None, 800, 400, 1), [400, 800], None)]
+_held27a = [{"LAND_TYPE": "07", "UNDIVIDED_INTEREST": ("No", "YES")[m], **{
+    k: None if x is None else str(x) for k, x in zip(("ORIGINAL_GROSS_ACRES", "ORIGINAL_NET_ACRES",
+                                                      "CURRENT_GROSS_ACRES", "CURRENT_NET_ACRES"), (g, n, cg, cn))}}
+            for (g, n, cg, cn, m), *_w in _holds27]
+_got27a = [[list(_bg27.holds(a, 1000.0, False)) for a in _held27a],
+           [[s and list(s), left or None] for s, left in (_gc27.hold(a, 1000.0).values() for a in _held27a)]]
+_bad27 = [_wrong27((g, [w for _q, *w in _holds27]), [q for q, *_w in _holds27]) for g in _got27a]
+_kept27a = [[list(_bg27.holds(_held27a[i], 1000.0, True)),
+             list(_gc27.hold({**_held27a[i], "LAND_TYPE": c}, 1000.0).values())]
+            for i, c in ((12, "16"), (5, "07 ; 59"))]
+check(_bad27 == [[], []] and _kept27a == [[[None, None], [None, 0]], [[None, 500.0], [None, 500.0]]],
+      f"  a lease in force is of an undivided share where its net acres of now are under 95 percent of its gross acres "
+      f"of now, but holds all that is drawn where that is its net acres, and a part of the land where nothing says it "
+      f"was made for a share; not told where the State may own but a part: {len(_holds27)} leases, by the builder and "
+      f"by the separate reader ({_bad27}, {_kept27a})")
+
+# What is kept of a drawing, and what is left out.
+_all27 = {"LAND_TYPE": "15 ; 04", "LEASE_TYPE": "Upland Fee", "LEASE_STATUS": "Active", "LEASE_STATUS_DATE": "7/4/2025",
+          "PRIMARY_TERM_END_DATE": "12/3/2027", "PRIMARY_TERM_YEAR": "3 years, 6 months, 0 days",
+          "ORIGINAL_NET_ACRES": "521.2", "CURRENT_GROSS_ACRES": "900", "CURRENT_NET_ACRES": "450",
+          "LEASE_ROYALTY_OIL": "0.1875", "LEASE_ROYALTY_GAS": "0.2", "ALL_DEPTHS": "Specified Depths",
+          "DEPTH_FROM": "8000", "DEPTH_TO": "9000", "COUNTY": "Pecos ; Reeves"}
+_r27 = _bg27.parse(_lay27([_all27]), _read27)[0][0]
+_at27 = [abs(_r27.pop("lat") - 31.4) < .011, abs(_r27.pop("lon") + 103.5) < .011,
+         abs(_r27.pop("drawn_acres") - 1042.4) < 1]
+_kept27 = _r27 == {
+    "number": "MF000001", "active": True, "land": ["15", "04"], "kind": "state land", "status": "Active",
+    "status_date": "2025-07-04", "dated": "2024-06-03", "term_end": "2027-12-03", "term_months": 42,
+    "gross_acres": 1042.4, "net_acres": 521.2, "acres_now": 900.0, "share": [450.0, 900.0], "oil": .1875, "gas": .2,
+    "half": False, "bonus": 200.0,
+    "depths": "some", "depth_from": 8000.0, "depth_to": 9000.0, "counties": ["Pecos", "Reeves"],
+    "rings": [[[round(x, 5), round(y, 5)] for x, y in _ring27(-103.5, 31.4, .01)]]} and all(_at27)
+_dent27 = [[-103.51, 31.39], [-103.51, 31.41], [-103.5, 31.410004], [-103.49, 31.41], [-103.489, 31.4],
+           [-103.48961, 31.39512], [-103.49, 31.39], [-103.51, 31.39]]    # one corner half a metre out, one 95, one 10
+_holed27 = [_ring27(-103.5, 31.4, .02), _ring27(-103.5, 31.4, .01)[::-1]]
+_drawn27 = [_bg27.parse(_lay27([{"rings": r}]), _read27)[0][0] for r in ([_dent27], _holed27)]
+_shape27 = [_drawn27[0]["rings"][0], [round(_drawn27[1]["drawn_acres"]), len(_drawn27[1]["rings"]),
+                                      _sl27._in(_drawn27[1]["lon"], _drawn27[1]["lat"], _drawn27[1]["rings"][1:])]]
+check(_kept27 and _shape27 == [[p for p in _dent27 if p[1] != 31.410004], [3127, 2, False]],
+      f"  every figure of a lease is kept under its own name, its outline to about a metre, and a point inside it and "
+      f"in none of its holes ({_r27}, {_shape27})")
+_lands27 = ("07", "08", "04", "12", "13", "14", "15", "16", "18", "19", *_bg27.AGENCIES, "07 ; 56")
+_old27 = {"EFFECTIVE_DATE": "6/3/1990"}
+_drawn27 = _bg27.parse(_lay27(
+    [{"LEASE_TYPE": "", "LAND_TYPE": c, **_old27} for c in _lands27]
+    + [{"LEASE_TYPE": t, "LAND_TYPE": c, "EFFECTIVE_DATE": d} for t, c in (("HROW", "56"), ("River Fee", "01"))
+       for d in ("12/25/2016", "12/26/2016")] + [{"LEASE_TYPE": "", "LAND_TYPE": "28"}],
+    [{"LEASE_TYPE": "Upland Fee", "LAND_TYPE": "17", "CURRENT_GROSS_ACRES": "900"}]), _read27)[0]
+_rings27 = {(" ; ".join(r["land"]), r["dated"]): bool(r["rings"]) for r in _drawn27}
+_now27 = [r["acres_now"] for r in _bg27.parse(_lay27(
+    [{"CURRENT_GROSS_ACRES": x} for x in ("900", "1042.4", "1100", None)], [{"CURRENT_GROSS_ACRES": "900"}]),
+    _read27)[0]]
+_parsed27, _left27 = _bg27.parse(_lay27(
+    [{}, {"LEASE_TYPE": "Bay Fee", "LAND_TYPE": "07"}, {"LEASE_TYPE": "", "LAND_TYPE": "02 ; 05"},
+     {"LEASE_TYPE": "", "LAND_TYPE": "01 ; 02"}, {"LEASE_NUMBER": None}, {"rings": []}, {"rings": [_dent27[:3]]},
+     {"COUNTY": "Loving"}, {"COUNTY": "Webb ; Reeves"}, {"COUNTY": None}, {"x": -103.2, "EFFECTIVE_DATE": "1/2/2020"},
+     {"COUNTY": "Ward"}],                                                # Loving County lies 28 km off, Ward 4.9
+    [{"EFFECTIVE_DATE": "6/3/2030"}, {"EFFECTIVE_DATE": None}]), _read27)
+_order27 = [r["number"] for r in _parsed27]
+_stop27 = [_why27(lambda: _bg27.parse(_lay27([{"COUNTY": "Nowhere"}]), _read27)) or "",
+           _why27(lambda: _bg27._checked({"features": [{"attributes": {"OBJECTID": 1, "LESSEE": "x"}}]})) or ""]
+check(_rings27 == {**{(c, "1990-06-03"): True for c in _lands27}, ("56", "2016-12-25"): False,
+                   ("01", "2016-12-25"): False,
+                   ("56", "2016-12-26"): True, ("01", "2016-12-26"): True, ("28", "2024-06-03"): False,
+                   ("17", "2024-06-03"): True}
+      and _now27 == [900.0, None, 1100.0, None, None]
+      and _order27 == [f"MF0000{n:02d}" for n in (11, 1, 4, 9, 10, 12, 14, 13)]
+      and _left27 == {"under a bay, a lake or the Gulf": 2, "no lease number": 1, "no outline": 2,
+                      "drawn outside its counties": 1}
+      and "roster does not know" in _stop27[0] and "not asked for" in _stop27[1],
+      f"  the outline is kept on every land type whose minerals the State or its agencies own or share in, and of any "
+      f"other lease of the last ten years; none is kept under a bay, without a number or an outline, or drawn far from "
+      f"its counties, and a county the roster does not know stops the build; the acres a lease holds are kept where it "
+      f"holds land now and others than it was made for ({_rings27}, {_now27}, {_order27}, {_left27}, {_stop27})")
+_never27 = ("LESSEE", "LESSOR", "GRANTEE", "FIELD_NAME", "COMMENT", "USER", "TEXT", "FORMATION", "NAME", "OPERATOR")
+check(not [f for f in _bg27.FIELDS if any(w in f.upper() for w in _never27)],
+      "  no field that can hold a name is asked for: lessee, lessor, field, comment, user or a depth clause as written")
+_sold27 = {**_own27, "EFFECTIVE_DATE": "10/20/2026", "BONUS_AMOUNT": "1042400"}
+_like27 = {k: [(r["net_acres"], r["bonus"]) for r in _bg27.parse(_lay27(ls), _read27)[0]]
+           + sorted(_gc27.copies([(1, f) for f in _lay27(ls)[1]])) for k, ls in {
+    "one of a part of an acre is drawn elsewhere": [_sold27, {**_sold27, "x": -103.3, "half": .005}],
+    "of whole acres": [{**_sold27, "ORIGINAL_NET_ACRES": "1042", "x": x, "half": h}
+                       for x, h in ((-103.5, .01), (-103.3, .005))],
+    "of two days": [_sold27, {**_sold27, "x": -103.3, "half": .005, "EFFECTIVE_DATE": "10/21/2026"}],
+    "of two roads": [{**_road27, "x": x, "half": h} for x, h in ((-103.5, .01), (-103.3, .005))],
+    "drawn over neither's acres": [{**_sold27, "x": x, "half": h} for x, h in ((-103.5, .02), (-103.3, .005))]}.items()}
+check(_like27 == {"one of a part of an acre is drawn elsewhere": [(1042.4, 1000.0), (None, None), "MF000002"],
+                  "of whole acres": [(1042.0, 1000.38)] * 2, "of two days": [(1042.4, 1000.0)] * 2,
+                  "of two roads": [(1042.4, 100.0)] * 2, "drawn over neither's acres": [(1042.4, 1000.0)] * 2},
+      f"  of two leases of one sale with one bonus and one acreage, to a part of an acre, the one drawn over other "
+      f"land carries the other's figures and tells none; like bids on like tracts do ({_like27})")
+
+
+def _both27(now, *want):
+    """(the kind, the half and the bonus of each lease given, by the builder; the same by the separate reader)."""
+    lay = _lay27(now)
+    got = {r["number"]: (r["kind"], r["half"], r["bonus"]) for r in _bg27.parse(lay, _read27)[0]}
+    two = {f["attributes"]["LEASE_NUMBER"]: tuple(g(f["attributes"]) for g in (_gc27.sort, _gc27.halved, _gc27.an_acre))
+           for _n, f in _gc27.cleaned([(1, f) for f in lay[1]])}
+    return [got[k] for k in sorted(got)][:len(want)] == [*want] == [two[k] for k in sorted(two)][:len(want)]
+
+
+_quarter27, _elsewhere27 = {"LEASE_ROYALTY_OIL": "0.25"}, {**_road27, "x": -103.4}
+_ral27a, _state27a = "relinquishment act", "state land"
+_made27 = {
+    "with two of the State's own that day": _both27([_quarter27, *[_elsewhere27] * 2], (_ral27a, None, None)),
+    "with three": _both27([_quarter27, *[_elsewhere27] * 3], (_state27a, False, 100.0)),
+    "with three drawings of two": _both27([_quarter27, *[_elsewhere27] * 2,
+      {**_elsewhere27, "LEASE_NUMBER": "MF000003"}],
+                                          (_ral27a, None, None)),
+    "with a road's, a bay's and the Gulf's": _both27(
+        [_quarter27, _elsewhere27, {"LEASE_TYPE": "Bay Fee"}, {"LEASE_TYPE": "Gulf Fee"}], (_state27a, False, 100.0)),
+    "under a river, with three": _both27([{**_quarter27, "LAND_TYPE": "01"}, *[_elsewhere27] * 3],
+                                         ("river", False, 100.0)),
+    "with three of another day": _both27([_quarter27, *[{**_elsewhere27, "EFFECTIVE_DATE": "6/4/2024"}] * 3],
+                                         (_ral27a, None, None)),
+    "with three owners'": _both27([_quarter27, *[{"x": -103.4}] * 3], (_ral27a, None, None)),
+    "of an eighth, with three": _both27([{}, *[_elsewhere27] * 3], (_ral27a, True, 200.0)),
+    "of no type, with three": _both27([{**_quarter27, "LEASE_TYPE": ""}, *[_elsewhere27] * 3],
+     (_state27a, False, 100.0))}
+check(all(_made27.values()),
+      f"  an owner's lease filed at a quarter is read as the State's own where the State made three of its own that "
+      f"day, by both readers ({[k for k, ok in _made27.items() if not ok]})")
+
+# The pull: a page that does not come is asked for in halves; a reading takes the last one's place once it is whole.
+_ask27, _lim27, _slept27, _qwas27, _twas27, _mwas27 = [], [99], [], _bg27.query, _bg27.time, dict(_bg27.MIN)
+_full27 = {"LEASE_STATUS_DATE": "7/4/2025", "PRIMARY_TERM_END_DATE": "6/3/2027", "CURRENT_GROSS_ACRES": "1042.4",
+           "CURRENT_NET_ACRES": "1042.4", "DEPTH_FROM": "0.000000", "DEPTH_TO": "9000.000000"}
+_served27 = {1: _lay27([_full27] * 230)[1], 11: _lay27([], [_full27] * 90)[11]}
+_say27 = {1: 230, 11: 90}                                                # what each layer counts
+_ids27 = {k: [f["attributes"]["OBJECTID"] for f in v] for k, v in _served27.items()}
+
+
+def _odd27(field, value, rows=230, layer=1):
+    """What stops the build where so many drawings of a layer, whole in all else, give a field that value."""
+    lay = {n: [{**f, "attributes": {**f["attributes"], **({field: value} if n == layer and i < rows else {})}}
+               for i, f in enumerate(v)] for n, v in _served27.items()}
+    return _why27(lambda: _bg27.usable(lay, _read27))
+
+
+_forms27 = [_odd27("LEASE_STATUS_DATE", x) for x in ("2025-07-04", None, "1751587200000")]
+_forms27 += [_odd27("LEASE_ROYALTY_OIL", "12.5"), _odd27("LEASE_STATUS", "PRODUCING"), _odd27("COUNTY", "Loving", 230),
+             _odd27("LEASE_TYPE", "Form 12 [new]"), _odd27("EFFECTIVE_DATE", "June 3, 2024", 90, 11)]
+_pass27 = [_odd27("LEASE_STATUS_DATE", "7/5/2025"), _odd27("LEASE_STATUS_DATE", None, 23),
+           _odd27("LEASE_STATUS_DATE", "soon", 2), _odd27("COUNTY", "Loving", 3),
+           _odd27("BONUS_AMOUNT_PER_ACRE", None, 220)]
+_fail27 = [_odd27("LEASE_STATUS_DATE", None, 24), _odd27("LEASE_STATUS_DATE", "soon", 3), _odd27("COUNTY", "Loving", 4)]
+check(all("nothing is written" in (x or "") for x in _forms27 + _fail27) and _pass27 == [None] * 5
+      and "LEASE_STATUS_DATE is given on 206 of 230" in _fail27[0] and "on 3 of them in no form" in _fail27[1]
+      and "4 of 320 drawings" in _fail27[2] and set(_bg27.FORMS) <= set(_bg27.FIELDS),
+      f"  an answer that has taken another form is refused, not read as leases without a date or a royalty: a field "
+      f"few drawings give any longer, values of a form it never had, outlines outside their counties; a few odd ones "
+      f"are not ({_forms27}, {_pass27}, {_fail27})")
+
+
+def _query27(url, params, **_kw):
+    n = int(url.rsplit("/", 1)[1])
+    if "returnCountOnly" in params:
+        return {"count": _say27[n]}
+    if "returnIdsOnly" in params:
+        return {"objectIds": _ids27[n]}
+    _ask27.append((n, params["resultOffset"], params["resultRecordCount"]))
+    _params27.append(params)
+    if params["resultRecordCount"] > 125:
+        raise RuntimeError("the server closed the connection")
+    if not _lim27[0]:
+        raise _nr27.Refused("no")
+    _lim27[0] -= 1
+    return {"features": _served27[n][params["resultOffset"]:][:params["resultRecordCount"]]}
+
+
+def _pull27(raw, pages=99):
+    """One reading that is given so many pages: (why it stopped, the pages asked for)."""
+    _ask27.clear()
+    _lim27[0] = pages
+    return _why27(lambda: _bg27.fetch(raw)), list(_ask27)
+
+
+def _begun27(folder, day):
+    _os27.makedirs(folder, exist_ok=True)
+    with open(_os27.path.join(folder, "begun.json"), "w", encoding="utf-8") as fh:
+        _js27.dump({"begun": day}, fh)
+
+
+_params27: list = []
+_today27, _yday27 = (( _dt27.date.today() - _dt27.timedelta(days=n)).isoformat() for n in (0, 1))
+try:
+    _bg27.query, _bg27.time = _query27, _ty27.SimpleNamespace(sleep=_slept27.append)
+    with _tf27.TemporaryDirectory() as _td27:
+        _raw27 = _os27.path.join(_td27, "raw")
+        _few27 = [_pull27(_raw27)[0], _os27.listdir(_td27)]                      # fewer than a whole layer holds
+        _bg27.MIN.update({1: 200, 11: 50})
+        _once27 = _pull27(_raw27)
+        _held27, _note27 = _bg27.held(_raw27)
+        _shut27 = _pull27(_raw27, 1)
+        _stood27 = [_bg27.held(_raw27)[1]["sha256"] == _note27["sha256"], _os27.path.isdir(_raw27 + ".part")]
+        _begun27(_raw27 + ".part", _yday27)
+        _served27[1][200]["attributes"]["LEASE_STATUS"] = "Released"
+        _on27 = _pull27(_raw27)
+        _note27b, _sep27 = _bg27.held(_raw27)[1], _gc27.held(_raw27)
+        _stood27 += [_note27b["sha256"] == _note27["sha256"], _os27.path.isdir(_raw27 + ".part")]
+        _os27.replace(_raw27, _raw27 + ".part")
+        _begun27(_raw27 + ".part", "2026-01-01")
+        _anew27 = _pull27(_raw27)
+        _store27 = _os27.path.join(_td27, "store.json.gz")
+        with open(_os27.path.join(_raw27, "note.json"), encoding="utf-8") as fh:
+            _n27 = _js27.load(fh)
+        with open(_os27.path.join(_raw27, "note.json"), "w", encoding="utf-8") as fh:
+            _js27.dump({**_n27, "retrieved": "2026-12-25"}, fh)
+        _meta27 = _bg27.build(raw=_raw27, do_download=False, out=_store27)
+        _ids27[11] = _ids27[11][:-1] + [777]
+        _moved27 = [_pull27(_raw27)[0] or "", sorted(_os27.listdir(_td27)), _bg27.held(_raw27)[1]["retrieved"]]
+        _ids27[11][-1] = 90
+        for _f27 in _served27[1]:
+            _f27["attributes"]["LEASE_STATUS_DATE"] = "2025-07-04"
+        _odd27b = [_pull27(_raw27)[0] or "", sorted(_os27.listdir(_td27)), _bg27.held(_raw27)[1]["retrieved"]]
+        for _f27 in _served27[1]:
+            _f27["attributes"]["LEASE_STATUS_DATE"] = "7/4/2025"
+        _begun27(_raw27 + ".part", "2026-01-01")
+        _say27[1] = 300
+        _short27 = _pull27(_raw27)[0] or ""
+        _say27[1] = 230
+        with open(_os27.path.join(_raw27, "l11_00000.json"), "w", encoding="utf-8") as fh:
+            _js27.dump({"features": [_served27[11][0]] * 90}, fh)
+        _twice27 = _why27(lambda: _bg27.held(_raw27)) or ""
+        with open(_os27.path.join(_raw27, "l11_00000.json"), "w", encoding="utf-8") as fh:
+            _js27.dump({"features": []}, fh)
+        _twice27 = [_twice27, *(_why27(lambda: f(_raw27)) or "" for f in (_bg27.held, _gc27.held)),
+                    _why27(lambda: _bg27.held(_raw27 + "x")) or ""]
+finally:
+    _bg27.query, _bg27.time = _qwas27, _twas27
+    _bg27.MIN.update(_mwas27)
+_halves27 = [(1, 0, 500), (1, 0, 250), (1, 0, 125), (1, 125, 125), (11, 0, 500), (11, 0, 250), (11, 0, 125)]
+check(_once27 == _anew27 == (None, _halves27) and {k: len(v) for k, v in _held27.items()} == {1: 230, 11: 90}
+      and _note27["retrieved"] == _today27 and "at least" in (_few27[0] or "") and _few27[1] == []
+      and "stopped at 230 of the 300" in _short27 and "1 of them distinct" in _twice27[0]
+      and "0 drawings on disk" in _twice27[1] and "0 drawings held" in _twice27[2] and "no whole reading" in _twice27[3]
+      and "changed while it was read" in _moved27[0] and _moved27[1:] == [["raw", "store.json.gz"], "2026-12-25"]
+      and "LEASE_STATUS_DATE is given on" in _odd27b[0]
+      and _odd27b[1:] == [["raw", "raw.part", "store.json.gz"], "2026-12-25"]
+      and all(p["outSR"] == "4326" and p["orderByFields"] == "OBJECTID" and p["returnGeometry"] == "true"
+              and p["outFields"] == ",".join(_bg27.FIELDS) for p in _params27),
+      f"  a page the server drops is asked for in halves; a layer of too few drawings, short of its count, with one "
+      f"twice, or changed between two pages writes nothing, and one of another form does not take the last one's "
+      f"place; pages left by a reading of days ago are not taken for today's ({_once27}, {_few27}, {_short27}, "
+      f"{_twice27}, {_moved27}, {_odd27b})")
+check(_shut27 == ("refused by the server", [(1, 0, 500), (1, 0, 250), (1, 0, 125), (1, 125, 125)])
+      and _stood27 == [True, True, False, False] and _note27b["retrieved"] == _yday27
+      and (len(_sep27[0]), *_sep27[1:]) == (320, _yday27, _note27b["sha256"])
+      and _slept27 == [_bg27.PAUSE] * len(_params27) and _bg27.PAUSE >= 3
+      and _on27 == (None, [(1, 125, 500), (1, 125, 250), (1, 125, 125), *_halves27[4:]]),
+      f"  a refusal is not asked again and leaves the last reading as it was; the next goes on from the pages it got, "
+      f"under the day it was begun, and a page that differs has another sha256; seconds pass before each page is asked "
+      f"for ({_shut27}, {_stood27}, {_on27}, {len(_slept27)}, {len(_params27)})")
+check(_meta27["retrieved"] == "2026-12-25" and _meta27["built"] == _today27
+      and _meta27["counts"] == {"1": 230, "11": 90}
+      and [_meta27[k] for k in ("leases", "drawings", "outlined")] == [230, 320, 320]
+      and _meta27["by_kind"] == {"relinquishment act, leased now": 230, "relinquishment act, past": 90}
+      and _meta27["sha256"] == _note27b["sha256"] and _meta27["fields"] == list(_bg27.PLACES)
+      and _meta27["legend"].startswith(_bg27.SERVICE.split("/arcgis")[0]),
+      f"  the store says when its map was read, not when it was built, and what it holds ({_meta27})")
+
+# The two lines, each over made-up leases of its own and by both readers: word for word the same, and as expected.
+_t27, _m27 = "; ", ""
+_lead27 = ("By the General Land Office's map of the State's oil and gas leases, read December 26, 2026, the parcel's "
+           "center ")
+_ral27 = "lies on Relinquishment Act land, whose oil and gas are the State's"
+_agent27 = ("the surface owner leases them as the State's agent for half of the bonus, rental and royalty, and shares "
+            "equally with it what a lessee pays beyond the lease form's own terms, as for surface damages or a "
+            "pipeline easement; an agreement for pay over the minerals' development, made apart from the lease, could "
+            "void it and forfeit that agency")
+_sole27, _part27 = ("lies on land whose oil and gas the State leases itself",
+                    "lies on land of whose oil and gas the State owns a part, which it leases itself")
+_free27 = "lies on land the State sold keeping a royalty in the oil and gas (free royalty land)"
+_mix27 = "lies on land whose oil and gas the State owns or keeps a royalty in"
+_theirs27 = "lies on land filed as {}, whose oil and gas, or a part of them, the State leases"
+_court27 = "lies on land where a court's judgment gave the State the oil and gas, or a part of them"
+_wells27 = "filed as producing or in a unit"
+_deal27 = "an agreement that gives the State a share of production is in force there"
+_made27a = f"{_deal27} (producing)"
+_by27 = "made by the State itself and filed with no part for the surface owner"
+_half27 = "12.5 percent royalty to the State and as much to the surface owner"
+_was27 = f"dated June 3, 2024, producing, {_half27}, a bonus of $200 an acre in all"
+_its27 = "dated June 3, 2024, producing, 25 percent royalty to the State, a bonus of $100 an acre in all"
+_fee27 = "the land is filed as {}, whose surface is the State's too by that office's legend, unless sold since"
+_end27, _gone27 = {"LEASE_STATUS": "Expired", **_old27}, {"LEASE_STATUS": "Terminated", "EFFECTIVE_DATE": "6/3/2000"}
+_act27, _st27 = {"LEASE_STATUS": "Active"}, {**_own27, "LAND_TYPE": "07"}
+_big27 = {"rings": _holed27, "ORIGINAL_GROSS_ACRES": "3127", "ORIGINAL_NET_ACRES": "3127", "BONUS_AMOUNT": "312700"}
+_un27 = {"LEASE_TYPE": "RAL Unleased Undivided Interest", "LEASE_ROYALTY_OIL": "0.25"}
+_fr27 = {"LEASE_TYPE": "Free Royalty", "LAND_TYPE": "08", "LEASE_ROYALTY_OIL": "0.0625", "LEASE_ROYALTY_GAS": "0.0625",
+         "BONUS_AMOUNT": "0"}
+_low27 = {"ORIGINAL_GROSS_ACRES": "0.3", "ORIGINAL_NET_ACRES": "0.3", "BONUS_AMOUNT": "0"}
+
+
+def _is27(*said):
+    return _lead27 + "; ".join(said) + " — " + _sl27.MAP_NOT
+
+
+def _with27(told, **more):
+    """A lease of the usual kind over the parcel, with what is given, and what is told of it."""
+    return [more], [], _is27(_ral27, f"leased now ({told})", _agent27)
+
+
+def _own_type27(code, words, *fee, **more):
+    """A lease the State made on land of the type given, and what is told of it."""
+    return [{**_own27, "LAND_TYPE": code, **more}], [], _is27(words, f"leased now ({_its27})", *map(_fee27.format, fee))
+
+
+_some27 = {"ORIGINAL_NET_ACRES": "521.2"}                                 # an undivided half of what is drawn
+_grown27 = {"ORIGINAL_GROSS_ACRES": "640", "ORIGINAL_NET_ACRES": "640", "CURRENT_GROSS_ACRES": "1200"}
+_part27b = "an undivided 521 of 1,042 acres, "
+_firsts27 = [
+    # which leases hold it, which do not
+    ([{}], [{"LEASE_NUMBER": "MF000001"}, _end27],
+     _is27(_ral27, f"leased now ({_was27}), and 1 more that no longer holds it", _agent27)),
+    ([{}], [_end27, _gone27], _is27(_ral27, f"leased now ({_was27}), and 2 more that no longer hold it", _agent27)),
+    ([{"x": -103.0}], [{"LEASE_NUMBER": "MF000001"}],
+     _is27(_ral27, "not leased now: the one lease drawn there, of June 3, 2024, no longer covers it", _agent27)),
+    ([{"EFFECTIVE_DATE": "6/3/2010"}], [{"EFFECTIVE_DATE": "6/3/2020", "LEASE_STATUS": "Released"}],
+     _is27(_ral27, f"leased now ({_was27.replace('2024', '2010')}), and 1 more that no longer holds it", _agent27)),
+    ([{"LEASE_STATUS": "Released", "EFFECTIVE_DATE": "6/3/2010"}, {"LEASE_NUMBER": "MF000001"}], [],
+     _is27(_ral27, f"leased now ({_was27})", _agent27)),
+    ([_big27], [], ""), ([{"y": 31.45}], [], ""), ([_road27], [], ""), ([{"LEASE_TYPE": "Bay Fee"}], [], ""),
+    ([{"COUNTY": "Loving"}], [], ""), ([{"LAND_TYPE": "17", "LEASE_TYPE": "Upland Fee"}], [], ""),
+    # of those that ended the last to end: by the day filed, or of one that runs on elsewhere by the end of its primary
+    # term, before which the State's lease form takes no land back, or by the day the map was read if that came first
+    ([], [_end27, _gone27],
+     _is27(_ral27, "not leased now: the last of the 2 leases drawn there, the one of June 3, 2000, is filed as "
+           "terminated", _agent27)),
+    ([], [{**_end27, "LEASE_STATUS_DATE": "7/4/2016"}, {**_gone27, "LEASE_STATUS_DATE": "3/1/2009"}],
+     _is27(_ral27, "not leased now: the last of the 2 leases drawn there, the one of June 3, 1990, is filed as expired "
+           "on July 4, 2016", _agent27)),
+    ([], [{**_end27, "LEASE_STATUS_DATE": "7/4/2016"}, {"EFFECTIVE_DATE": "6/3/2018", "LEASE_STATUS_DATE": "7/4/2025"},
+          {"EFFECTIVE_DATE": "6/3/2017"}],
+     _is27(_ral27, "not leased now: the last of the 3 leases drawn there, the one of June 3, 2018, no longer covers it",
+           _agent27)),
+    ([], [{**_end27, "LEASE_STATUS_DATE": "7/4/2016"}, {"EFFECTIVE_DATE": "6/3/2010", "LEASE_STATUS_DATE": "7/4/2025"}],
+     _is27(_ral27, "not leased now: the last of the 2 leases drawn there, the one of June 3, 1990, is filed as expired "
+           "on July 4, 2016", _agent27)),                               # the other's day is of producing, not an end
+    *(([], [{**_end27, "LEASE_STATUS_DATE": ended}, {"EFFECTIVE_DATE": "6/3/2015", "PRIMARY_TERM_END_DATE": term}],
+       _is27(_ral27, f"not leased now: the last of the 2 leases drawn there, the one of {said}", _agent27))
+      for ended, term, said in (
+          ("7/4/2016", "7/3/2016", "June 3, 1990, is filed as expired on July 4, 2016"),
+          ("7/4/2016", "7/5/2016", "June 3, 2015, no longer covers it"),
+          ("12/25/2026", "6/3/2028", "June 3, 2015, no longer covers it"),
+          ("12/27/2026", "6/3/2028", "June 3, 1990, is filed as expired on December 27, 2026"))),
+    ([], [{**_gone27, "LEASE_STATUS_DATE": "3/1/1999"}],                          # a day before it was made is none
+     _is27(_ral27, "not leased now: the one lease drawn there, of June 3, 2000, is filed as terminated", _agent27)),
+    ([], [{**_end27, "EFFECTIVE_DATE": None}],
+     _is27(_ral27, "not leased now: the one lease drawn there is filed as expired", _agent27)),
+    ([], [{**_end27, "EFFECTIVE_DATE": None, "LEASE_STATUS_DATE": "7/4/2016"}],
+     _is27(_ral27, "not leased now: the one lease drawn there is filed as expired on July 4, 2016", _agent27)),
+    # shares, and more than one lease now: the one that holds the most, of those that hold as much the newest, and of
+    # one day's the one of the most net acres
+    ([_some27, {"ORIGINAL_NET_ACRES": "104.24", "BONUS_AMOUNT": "10424"}], [],
+     _is27(_ral27, f"under 2 leases of undivided shares now, both {_wells27}",
+           f"the one that holds the most "
+           f"({_was27.replace('producing', _part27b + 'producing').replace('$200', '$400')})",
+           _agent27)),
+    ([{"ORIGINAL_NET_ACRES": "900", "ORIGINAL_GROSS_ACRES": "900", "BONUS_AMOUNT": "90000"},
+      {**_some27, "EFFECTIVE_DATE": "6/3/2020"}, {"EFFECTIVE_DATE": "6/3/2021", **_act27}], [_end27],
+     _is27(_ral27, f"under 3 leases now, 2 of them {_wells27}, and 1 more that no longer holds it",
+           f"the newest of the 2 that hold the most ({_was27})", _agent27)),
+    ([{**_some27, **_act27}, {**_act27, "EFFECTIVE_DATE": "6/3/2020"}], [],
+     _is27(_ral27, f"under 2 leases now, neither {_wells27}", "the one that holds the most ("
+           f"{_was27.replace('2024, producing', '2020')})", _agent27)),
+    ([{**_act27, "EFFECTIVE_DATE": f"6/3/202{n}"} for n in (1, 2, 4)], [],
+     _is27(_ral27, f"under 3 leases now, none {_wells27}", f"the newest ({_was27.replace(' producing,', '')})",
+           _agent27)),
+    ([{"LEASE_STATUS": "Held by Production"}, {"LEASE_STATUS": "Unitized", **_old27}], [],
+     _is27(_ral27, f"under 2 leases now, both {_wells27}",
+           f"the newest ({_was27.replace('producing', 'held by production')})", _agent27)),
+    ([{**_some27, "CURRENT_GROSS_ACRES": "200", "CURRENT_NET_ACRES": "100"},
+      {"ORIGINAL_NET_ACRES": "312.72", "BONUS_AMOUNT": "31272", **_old27}], [],
+     _is27(_ral27, f"under 2 leases of undivided shares now, both {_wells27}",                    # a half of a fifth
+           "the one that holds the most (dated June 3, 1990, an undivided 313 of 1,042 acres, producing, "
+           f"{_half27}, a bonus of $200 an acre in all)", _agent27)),
+    ([{}, {"ORIGINAL_NET_ACRES": "900", "ORIGINAL_GROSS_ACRES": "900", "BONUS_AMOUNT": "90000", **_act27}], [],
+     _is27(_ral27, f"under 2 leases now, 1 of them {_wells27}", f"the newest ({_was27})", _agent27)),
+    ([{"LEASE_STATUS": "Shut-in"}, {"LEASE_STATUS": "Unitized", **_old27}], [],
+     _is27(_ral27, f"under 2 leases now, 1 of them {_wells27}",
+           f"the newest ({_was27.replace('producing', 'shut in')})", _agent27)),
+    ([{"ORIGINAL_NET_ACRES": "886.04", "BONUS_AMOUNT": "88604"}, {"EFFECTIVE_DATE": "6/3/2020"}], [],     # 85 in 100
+     _is27(_ral27, f"under 2 leases now, both {_wells27}",
+           f"the one that holds the most ({_was27.replace('2024', '2020')})", _agent27)),
+    ([{"ORIGINAL_NET_ACRES": "511", "BONUS_AMOUNT": "51100"}, {**_some27, "EFFECTIVE_DATE": "6/3/2020"}], [],
+     _is27(_ral27, f"under 2 leases of undivided shares now, both {_wells27}",                   # 49 in 100 and 50
+           f"the newest ({_was27.replace('producing', 'an undivided 511 of 1,042 acres, producing')})", _agent27)),
+    ([_some27], [], _is27(_ral27, "an undivided share leased now ("
+                          f"{_was27.replace('producing', _part27b + 'producing').replace('$200', '$400')})", _agent27)),
+    # what it holds now, by the net and the gross acres of now: a share of those, a part of the land, all that is drawn
+    ([{"CURRENT_GROSS_ACRES": "720", "CURRENT_NET_ACRES": "180", "UNDIVIDED_INTEREST": "Yes"}], [],
+     _is27(_ral27, "an undivided share leased now ("
+                   f"{_was27.replace('producing', 'an undivided 180 of 720 acres, producing')})", _agent27)),
+    ([{"CURRENT_GROSS_ACRES": "160", "CURRENT_NET_ACRES": "80", "UNDIVIDED_INTEREST": "Yes"}], [],
+     _is27(_ral27, "an undivided share leased now (" + _was27.replace(
+         "producing", "an undivided 80 of 160 acres, now holding 160 of the 1,042 acres drawn, producing") + ")",
+           _agent27)),
+    ([{"CURRENT_NET_ACRES": "160", "UNDIVIDED_INTEREST": "Yes"}], [],
+     _is27(_ral27, "an undivided share leased now ("
+                   f"{_was27.replace('producing', 'an undivided 160 of 1,042 acres, producing')})", _agent27)),
+    *(_with27(_was27.replace("producing", f"{said}producing"), **given) for given, said in (
+        ({"CURRENT_NET_ACRES": "160"}, "now holding 160 of the 1,042 acres drawn, "),
+        ({"ORIGINAL_GROSS_ACRES": "4169.6", "UNDIVIDED_INTEREST": "Yes"}, ""),
+        ({"ORIGINAL_GROSS_ACRES": "1400", "ORIGINAL_NET_ACRES": "1400", "BONUS_AMOUNT": "140000",
+          "CURRENT_NET_ACRES": "1000", "UNDIVIDED_INTEREST": "Yes"}, ""),
+        ({"ORIGINAL_GROSS_ACRES": "521.2", "ORIGINAL_NET_ACRES": "521.2", "BONUS_AMOUNT": "52120",
+          "CURRENT_NET_ACRES": "1042.4"}, ""))),
+    ([{"ORIGINAL_GROSS_ACRES": "1295", "UNDIVIDED_INTEREST": "Yes"}], [],
+     _is27(_ral27, "an undivided share leased now ("
+                   f"{_was27.replace('producing', 'an undivided 1,042 of 1,295 acres, producing')})", _agent27)),
+    # by all that is drawn for it now, in how many parts it may be, and by nothing it gave up
+    ([{"ORIGINAL_GROSS_ACRES": "4169.6", "ORIGINAL_NET_ACRES": "2084.8", "BONUS_AMOUNT": "208480"},
+      {"LEASE_NUMBER": "MF000001", "x": -103.4}], [], _is27(_ral27, f"leased now ({_was27})", _agent27)),
+    ([{"ORIGINAL_GROSS_ACRES": "4169.6"}], [{"LEASE_NUMBER": "MF000001", "x": -103.4}],
+     _is27(_ral27, f"leased now ({_was27})", _agent27)),
+    ([{"CURRENT_NET_ACRES": "100"}, {"EFFECTIVE_DATE": "6/3/2010"}], [],
+     _is27(_ral27, f"under 2 leases now, both {_wells27}",
+           f"the one that holds the most ({_was27.replace('2024', '2010')})", _agent27)),
+    ([_un27], [], _is27(_ral27, "no lease drawn there", "an undivided share there is filed as unleased", _agent27)),
+    ([{}, _un27], [_un27],
+     _is27(_ral27, f"leased now ({_was27})", "an undivided share there is filed as unleased", _agent27)),
+    ([{}], [_un27], _is27(_ral27, f"leased now ({_was27})", _agent27)),
+    # an agreement in force beside a lease, or where none is drawn or none holds it any longer
+    ([{"LEASE_TYPE": "MPAA [Allocation]"}, {"LEASE_TYPE": "32.207 56 [State Unleased HROW]"}], [],
+     _is27(_ral27, "no lease drawn there", f"but {_made27a}", _agent27)),
+    ([{"LEASE_TYPE": "CRA  [Compensatory]"}, {}], [], _is27(_ral27, f"leased now ({_was27})", _made27a, _agent27)),
+    *(([{"LEASE_TYPE": "Unit", **_act27, "PRIMARY_TERM_END_DATE": day}], [],
+       _is27(_ral27, "no lease drawn there", f"but {_deal27}{how}", _agent27)) for day, how in (
+           ("6/3/2028", " (its primary term to June 3, 2028)"), (None, ""),
+           ("6/3/2025", " (its primary term over since June 3, 2025 and not filed as producing)"))),
+    ([{"LEASE_TYPE": "Unit"}], [{**_gone27, "LEASE_STATUS_DATE": "7/4/2016"}],
+     _is27(_ral27, "no lease drawn there now: the one lease drawn there, of June 3, 2000, is filed as terminated on "
+           "July 4, 2016", f"but {_made27a}", _agent27)),
+    ([{"LEASE_TYPE": "Unit", "LEASE_STATUS": "Terminated"}, {}], [{"LEASE_TYPE": "MPAA [Allocation]"}],
+     _is27(_ral27, f"leased now ({_was27})", _agent27)),
+    # a road's strip, leased or not, and a riverbed's filed as unleased tell nothing of the land they run through,
+    # though they be filed with its type; a river's lease so filed does
+    *(([{"LEASE_TYPE": t}], [{"LEASE_TYPE": t, **_end27}], "") for t in (
+        "HROW  56 [State]", "RAL HROW [on it]", "32.207 56 [State Unleased HROW]", "52.076 [Unleased riverbed]")),
+    ([{**_road27, "LAND_TYPE": "04"}, _un27], [_end27],
+     _is27(_ral27, "not leased now: the one lease drawn there, of June 3, 1990, is filed as expired",
+           "an undivided share there is filed as unleased", _agent27)),
+    ([{"LEASE_TYPE": "River Fee"}], [],
+     _is27(_ral27, "leased now (dated June 3, 2024, producing, 12.5 percent royalty to the State, a bonus of $100 an "
+                   "acre in all)", _agent27)),
+    # leases of Relinquishment Act land that the State made itself
+    ([_st27], [], _is27(_ral27, f"leased now, {_by27} ({_its27})", "otherwise " + _agent27)),
+    ([_st27, {**_st27, "LEASE_TYPE": "52.190 [directly]"}], [],
+     _is27(_ral27, f"under 2 leases now, both {_wells27} and both {_by27}", f"the newest ({_its27})",
+           "otherwise " + _agent27)),
+    ([_st27] * 3, [], _is27(_ral27, f"under 3 leases now, all {_wells27} and all {_by27}", f"the newest ({_its27})",
+                            "otherwise " + _agent27)),
+    ([_st27, _old27], [], _is27(_ral27, f"under 2 leases now, both {_wells27} and 1 of them {_by27}",
+                                f"the newest, which the State made ({_its27})", _agent27)),
+    ([{**_st27, **_old27}, {}], [],
+     _is27(_ral27, f"under 2 leases now, both {_wells27} and 1 of them {_by27}", f"the newest ({_was27})", _agent27)),
+    ([{"LEASE_ROYALTY_OIL": "0.25", "LEASE_ROYALTY_GAS": "0.25"}, *[{**_road27, "x": -103.4}] * 3], [],
+     _is27(_ral27, f"leased now, {_by27} ({_its27})", "otherwise " + _agent27)),
+    # a lease's terms
+    _with27(_was27.split(", 12.5")[0] + ", 25 percent royalty, the State's half or the whole",
+            LEASE_ROYALTY_OIL="0.25", LEASE_ROYALTY_GAS="0.25"),
+    _with27("dated December 31, 1978, producing, 12.5 percent royalty, the State's half or the whole",
+            EFFECTIVE_DATE="12/31/1978"),
+    _with27(_was27, LEASE_TYPE="Free Royalty"),
+    _with27(_was27.replace(f"{_half27}, ", ""), LEASE_ROYALTY_OIL="0.9375"),
+    _with27(_was27.replace(" royalty", " royalty on oil"), LEASE_ROYALTY_GAS="0.1"),
+    _with27(_was27.replace(f"{_half27}, ", ""), LEASE_ROYALTY_OIL="0.062"),
+    _with27(_was27.split(", a bonus")[0], BONUS_AMOUNT="10"),
+    _with27(_was27.replace("dated June 3, 2024, ", ""), EFFECTIVE_DATE="1/1/1901"),
+    _with27(_was27 + ", only the depths down to 9,000 ft", ALL_DEPTHS="Specified Depths", DEPTH_FROM="0",
+            DEPTH_TO="9000"),
+    _with27(_was27 + ", only the depths from 8,000 to 9,000 ft", ALL_DEPTHS="Specified Depths", DEPTH_FROM="8000",
+            DEPTH_TO="9000"),
+    _with27(_was27 + ", only some depths", ALL_DEPTHS="All Depths Save and Except", DEPTH_FROM="0", DEPTH_TO="9000"),
+    _with27(_was27, ALL_DEPTHS=None), _with27(_was27, ALL_DEPTHS="Allow All Depths ; Specified Depths"),
+    _with27(_was27, PRIMARY_TERM_END_DATE="6/3/2027"),
+    # how it is held: an active one by its primary term, which runs, has run out or is not told
+    *(_with27(_was27.replace("producing", how), **_act27, PRIMARY_TERM_END_DATE=day) for day, how in (
+        ("6/3/2027", "its primary term to June 3, 2027"), ("12/27/2026", "its primary term to December 27, 2026"),
+        ("12/26/2026", "its primary term over since December 26, 2026 and not filed as producing"))),
+    *(_with27(_was27.replace("producing, ", ""), **_act27, PRIMARY_TERM_END_DATE=day) for day in (None, "6/3/2024")),
+    *(_with27(_was27.replace("producing", how), LEASE_STATUS=status) for status, how in (
+        ("Unitized", "in a unit"), ("Shut-in", "shut in"), ("Suspended", "suspended"),
+        ("Extended", "its term extended"), ("Held by Production", "held by production"),
+        ("Expiration Pending", "its end pending"), ("Termination Pending", "its end pending"))),
+    _with27(_was27.replace("producing, ", ""), LEASE_STATUS="Status Not Available", PRIMARY_TERM_END_DATE="6/3/2027"),
+    *(([{"LEASE_STATUS": status}], [],
+       _is27(_ral27, f"not leased now: the one lease drawn there, of June 3, 2024, is filed as {status.lower()}",
+             _agent27))
+      for status in ("Expired", "Terminated", "Released", "Cancelled", "Forfeited", "Withdrawn", "Inactive")),
+    ([{"EFFECTIVE_DATE": "2/1/2027"}], [],
+     _is27(_ral27, f"leased (to begin February 1, 2027{_was27[len('dated June 3, 2024'):]})", _agent27)),
+    # whose the minerals are, and whether the surface was the State's too, by the land type
+    _own_type27("15", _sole27), _own_type27("04", _sole27, "School Land Fee"),
+    _own_type27("12", _sole27, "Escheat Lands"), _own_type27("19", _sole27, "Surface and All Minerals Acquired"),
+    _own_type27("04 ; 15", _sole27),
+    ([{**_own27, "LAND_TYPE": "16", "CURRENT_NET_ACRES": "160"}], [],              # its part of the minerals, or less
+     _is27(_part27, f"leased now ({_its27})")),
+    # by the lease that holds it now, and of those by the newest
+    ([{**_own27, "LAND_TYPE": "15", "EFFECTIVE_DATE": "6/3/2010"}],
+     [{**_own27, "LAND_TYPE": "04", "EFFECTIVE_DATE": "6/3/2020", "LEASE_STATUS": "Released"}],
+     _is27(_sole27, f"leased now ({_its27.replace('2024', '2010')}), and 1 more that no longer holds it")),
+    ([{**_own27, "LAND_TYPE": "04", "EFFECTIVE_DATE": "6/3/2010"}, {**_own27, "LAND_TYPE": "15"}], [],
+     _is27(_sole27, f"under 2 leases now, both {_wells27}", f"the newest ({_its27})")),
+    _own_type27("04 ; 19", _sole27, "School Land Fee and Surface and All Minerals Acquired"),
+    # where the State owns a part its lease holds all of that part, whatever its net acres; and a small royalty is told
+    *(([{**_own27, **_some27, "LAND_TYPE": code, "BONUS_AMOUNT": "52120"}], [],
+       _is27(_part27, f"leased now ({_its27.replace('producing', _part27b + 'producing')})",
+             *map(_fee27.format, fee)))
+      for code, fee in (("14", ()), ("16", ()), ("18", ("Surface and Part Minerals Acquired",)))),
+    ([{**_own27, **_some27, "LAND_TYPE": "16", "BONUS_AMOUNT": "52120"}, {**_own27, "LAND_TYPE": "16", **_old27}], [],
+     _is27(_part27, f"under 2 leases now, both {_wells27}",
+           f"the newest ({_its27.replace('producing', _part27b + 'producing')})")),
+    *(([{**_own27, "LAND_TYPE": code, "LEASE_ROYALTY_OIL": "0.03", "LEASE_ROYALTY_GAS": "0.03"}], [],
+       _is27(words, f"leased now ({_its27.replace('25 percent royalty to the State, ', small)})"))
+      for code, words, small in (("15", _sole27, ""), ("16", _part27, "3 percent royalty to the State, "))),
+    # a State agency's land, by its name; land won by a judgment
+    *(([{**_own27, "LEASE_TYPE": kind, "LAND_TYPE": code}], [],
+       _is27(_theirs27.format(name), f"leased now ({_its27})")) for kind, code, name in (
+        ("TDCJ", "50", "Texas Department of Criminal Justice Lands"), ("TPWD", "59", "Texas Parks and Wildlife Lands"),
+        ("", "60", "Texas Parks and Wildlife Lands"), ("DADS", "61", "Other State Agency Lands"),
+        ("", "59 ; 60", "Texas Parks and Wildlife Lands"), ("", "50 ; 28", "a State agency's"),
+        ("", "50 ; 61", "Texas Department of Criminal Justice Lands and Other State Agency Lands"))),
+    ([], [{"LEASE_TYPE": "TDCJ", "LAND_TYPE": "50", **_end27}],
+     _is27(_theirs27.format("Texas Department of Criminal Justice Lands"),
+           "not leased now: the one lease drawn there, of June 3, 1990, is filed as expired")),
+    ([{"LEASE_TYPE": "Court Judgment", "LAND_TYPE": "13", "LEASE_ROYALTY_OIL": "0.0012", "LEASE_ROYALTY_GAS": "0.0012",
+       "BONUS_AMOUNT": "0"}], [],
+     _is27(_court27, "leased now (dated June 3, 2024, producing, 0.12 percent royalty to the State)")),
+    ([{"LEASE_TYPE": "Court Judgment", "LEASE_ROYALTY_OIL": "0.0012", "LEASE_ROYALTY_GAS": "0.0012",
+       "BONUS_AMOUNT": "0"}], [],
+     _is27(_ral27, "leased now (dated June 3, 2024, producing, 0.12 percent royalty to the State)", _agent27)),
+    ([], [{"LEASE_TYPE": "", "LAND_TYPE": "13", **_end27}],
+     _is27(_court27, "no lease drawn there now: the one lease drawn there, of June 3, 1990, is filed as expired")),
+    ([{**_fr27, **_act27, "PRIMARY_TERM_END_DATE": "6/3/2027"}], [],
+     _is27(_free27, "leased now (dated June 3, 2024, its primary term to June 3, 2027, 6.25 percent royalty to the "
+           "State)")),
+    ([], [{**_fr27, "LEASE_STATUS": "Released"}],
+     _is27(_free27, "no lease drawn there now: the one lease drawn there, of June 3, 2024, is filed as released")),
+    *(([{**_own27, "LAND_TYPE": c}], [], _is27(_mix27, f"leased now{said} ({_its27})")) for c, said in (
+        ("04 ; 08", ""), ("07 ; 08", f", {_by27}"), ("07 ; 15", f", {_by27}"), ("50 ; 15", ""), ("08 ; 13", ""))),
+    ([{"LAND_TYPE": "07 ; 08"}], [], _is27(_mix27, f"leased now ({_was27})")),
+    ([], [{"LAND_TYPE": "07 ; 08"}],
+     _is27(_mix27, "no lease drawn there now: the one lease drawn there, of June 3, 2024, no longer covers it")),
+    ([{"LAND_TYPE": "07 ; 08"}], [{**_fr27, "LEASE_STATUS": "Released"}],              # which of them is not said
+     _is27(_free27, f"leased now ({_was27.replace(' and as much to the surface owner', '')}), and 1 more that no "
+                    "longer holds it")),
+    # a lease of far fewer acres than are drawn: it may not hold the parcel, nor tell whose its minerals are
+    ([_low27], [],
+     _is27(_ral27.replace("lies", "may lie"),
+           f"leased now (dated June 3, 2024, for 0.3 of the 1,042 acres drawn, producing, {_half27})", _agent27)),
+    ([], [{**_low27, "LEASE_STATUS": "Released", "LEASE_STATUS_DATE": "7/4/2025"}],
+     _is27(_ral27.replace("lies", "may lie"),
+           "not leased now: the one lease drawn there, of June 3, 2024, for 0.3 of the 1,042 acres drawn, is filed as "
+           "released on July 4, 2025", _agent27)),
+    ([{**_fr27, **_low27}], [_end27],
+     _is27(_ral27, "leased now (dated June 3, 2024, for 0.3 of the 1,042 acres drawn, producing, 6.25 percent "
+                   "royalty to the State), and 1 more that no longer holds it", _agent27)),
+    ([{**_low27, "EFFECTIVE_DATE": "6/3/2025"}, {}], [],
+     _is27(_ral27, f"under 2 leases now, both {_wells27}", f"the one that holds the most ({_was27})", _agent27)),
+    *(([{"ORIGINAL_GROSS_ACRES": g, "ORIGINAL_NET_ACRES": g, "BONUS_AMOUNT": "0"}], [],
+       _is27(_ral27.replace("lies", w), f"leased now (dated June 3, 2024, {t}producing, {_half27})", _agent27))
+      for g, w, t in (("720", "lies", ""), ("670", "may lie", "for 670 of the 1,042 acres drawn, "))),
+    ([{"ORIGINAL_GROSS_ACRES": None, "CURRENT_GROSS_ACRES": "670", "ORIGINAL_NET_ACRES": "670", "BONUS_AMOUNT": "0"}],
+     [], _is27(_ral27.replace("lies", "may lie"),
+               f"leased now (dated June 3, 2024, for 670 of the 1,042 acres drawn, producing, {_half27})", _agent27)),
+    # one that has given up its land but for a part, and is drawn whole still: what it holds, not what it was made for
+    *(_with27(_was27.replace("producing", f"{said}producing"), CURRENT_GROSS_ACRES=left) for left, said in (
+        ("160", "now holding 160 of the 1,042 acres drawn, "), ("720", ""), ("1100", ""))),
+    ([], [{"CURRENT_GROSS_ACRES": "160"}],
+     _is27(_ral27, "not leased now: the one lease drawn there, of June 3, 2024, no longer covers it", _agent27)),
+    ([{**_grown27, "x": -103.0}], [{**_grown27, "LEASE_NUMBER": "MF000001"}],                  # and grown elsewhere
+     _is27(_ral27.replace("lies", "may lie"),
+           "not leased now: the one lease drawn there, of June 3, 2024, for 640 of the 1,042 acres drawn, no longer "
+           "covers it", _agent27)),
+]
+
+_lead27b = ("Oil and gas leases the State made within 10 mi in the 5 years to December 26, 2026, on the General Land "
+            "Office's map: ")
+_law27 = "by law on terms no less than the best lease's on the land beside {}, where that is leased"
+_ral27b = "on Relinquishment Act land, the State's half and the surface owner's together"
+_four27 = {"ORIGINAL_NET_ACRES": "4", "ORIGINAL_GROSS_ACRES": "4"}
+_roads27 = [{**_road27, **_four27, "LEASE_ROYALTY_OIL": r, "BONUS_AMOUNT": b, "EFFECTIVE_DATE": "6/3/2023", "x": x}
+            for r, b, x in zip(("0.25", "0.1875", "0.2", "0.25", "0.225", "0.2", "0.1875", "0.25", "0.225"),
+                               ("4000", "0", "40000", "2000", "0", "10", "8000", "0", None),
+                               (-103.5 + .001 * i for i in range(9)))]
+_none27 = [{"LEASE_TYPE": t, "LAND_TYPE": c} for t, c in (
+    ("Free Royalty", "08"), ("RAL Unleased Undivided Interest", "07"), ("32.207 56 [State Unleased HROW]", "56"),
+    ("CRA  [Compensatory]", "01"), ("Court Judgment", "13"))]
+
+
+def _are27(*said, last):
+    return _lead27b + "; ".join(said) + f"; the {last} — {_sl27.TERMS_NOT}"
+
+
+def _one27(told, terms="", **more):
+    """One lease on Relinquishment Act land near the parcel, and how it is told."""
+    return [more], [], _are27(f"1 {_ral27b} (royalty 25 percent; bonus $200 an acre)",
+                              last=f"lease of June 3, 2024, {told}{terms or ', for 3 years'}")
+
+
+_seconds27 = [
+    # each kind counted, its royalties by how many leases, its bonuses with their median; no other kind
+    ([*_roads27, {"x": -103.45}, {**_own27, "BONUS_AMOUNT": "52325"},
+      {**_own27, "LEASE_ROYALTY_OIL": "0.16666667", "BONUS_AMOUNT": "51925"},
+      {**_own27, "LEASE_TYPE": "River Fee", "LAND_TYPE": "01", "LEASE_ROYALTY_OIL": "0.2", "BONUS_AMOUNT": None},
+      *_none27],
+     [], _are27(
+         f"9 under roads, {_law27.format('each')} (royalty 25 percent on 3, 22.5 percent on 2, 20 percent on 2, "
+         "others on 2; bonus $500 to $10,000 an acre on 4, a median of $1,500)",
+         f"1 {_ral27b} (royalty 25 percent; bonus $200 an acre)",
+         "2 on land whose minerals the State leases itself (royalty 25 percent on 1, 16.67 percent on 1; bonus $50 "
+         "an acre)",
+         "1 under a river (royalty 20 percent)",
+         last="newest of June 3, 2024, over the parcel's center, royalty 20 percent, for 3 years")),
+    # the newest told, not the nearest; of one day's the nearest; one of two royalties, two of two bonuses
+    ([{"EFFECTIVE_DATE": "6/3/2022"},
+      {**_road27, "x": -103.4, "EFFECTIVE_DATE": "12/26/2026", "LEASE_ROYALTY_OIL": None},
+      {**_road27, "x": -103.55, "EFFECTIVE_DATE": "12/26/2026", "BONUS_AMOUNT": "521200",
+       "PRIMARY_TERM_YEAR": "1 years, 6 months, 0 days"}], [],
+     _are27(f"2 under roads, {_law27.format('each')} (royalty 22.5 percent on 1; bonus $100 to $500 an acre)",
+            f"1 {_ral27b} (royalty 25 percent; bonus $200 an acre)",
+            last="newest of December 26, 2026, 2.4 mi off, royalty 22.5 percent, bonus $500 an acre, for 18 months")),
+    ([{**_road27, "x": -103.42}], [], _are27(
+        f"1 under a road, {_law27.format('it')} (royalty 22.5 percent; bonus $100 an acre)",
+        last="lease of June 3, 2024, 4.1 mi off, for 3 years")),
+    # one the State made of an owner's land and those of its agencies are of kinds of their own; a royalty no road's
+    # lease can have is not told, nor one that may be the half or the whole made whole
+    ([{**_st27, "x": -103.45}, {**_st27, "LEASE_ROYALTY_OIL": "0.2", "BONUS_AMOUNT": "0"}, {"x": -103.4},
+      *({**_own27, "LEASE_TYPE": t, "LAND_TYPE": c, "x": -103.4} for t, c in (("TDCJ", "50"), ("TPWD", "59")))], [],
+     _are27(f"1 {_ral27b} (royalty 25 percent; bonus $200 an acre)",
+            "2 on Relinquishment Act land, made by the State itself (royalty 25 percent on 1, 20 percent on 1; bonus "
+            "$100 an acre on 1)",
+            "2 on State agencies' land (royalty 25 percent; bonus $100 an acre)",
+            last="newest of June 3, 2024, over the parcel's center, royalty 20 percent, for 3 years")),
+    ([{**_own27, "LEASE_TYPE": "TDCJ", "LAND_TYPE": "50", "x": -103.42}], [], _are27(
+        "1 on a State agency's land (royalty 25 percent; bonus $100 an acre)",
+        last="lease of June 3, 2024, 4.1 mi off, for 3 years")),
+    ([{**_road27, "LEASE_ROYALTY_OIL": "0.0625", "x": -103.42}], [], _are27(
+        f"1 under a road, {_law27.format('it')} (bonus $100 an acre)",
+        last="lease of June 3, 2024, 4.1 mi off, for 3 years")),
+    ([{"LEASE_ROYALTY_OIL": "0.2"}, {"LEASE_ROYALTY_OIL": "0.03", "x": -103.45}], [], _are27(
+        f"2 {_ral27b} (royalty 20 percent on 1; bonus $200 an acre on 1)",
+        last="newest of June 3, 2024, over the parcel's center, royalty 20 percent, for 3 years")),
+    # ten miles and five years, to the day the map was read
+    _one27("9.9 mi off", x=-103.3226), ([{"x": -103.3190}], [], ""),
+    _one27("9.9 mi off", y=31.5537), ([{"y": 31.5568}], [], ""), ([{"x": -103.36, "y": 31.52}], [], ""),
+    ([{"EFFECTIVE_DATE": "12/25/2021"}, {"EFFECTIVE_DATE": "12/27/2026"}, {"EFFECTIVE_DATE": None}, *_none27], [], ""),
+    ([{"EFFECTIVE_DATE": "12/26/2021"}], [],
+     _one27("over the parcel's center")[2].replace("June 3, 2024", "December 26, 2021")),
+    # a lease drawn in parts is told once, by the nearest of the land drawn for it
+    ([{"x": -103.42}], [{"LEASE_NUMBER": "MF000001", "x": -103.46}], _one27("1.8 mi off")[2]),
+    ([{"x": -103.46}], [{"LEASE_NUMBER": "MF000001", "x": -103.42}], _one27("1.8 mi off")[2]),
+    _one27("1.2 mi off", rings=[_ring27(-103.5, 31.4, .04), _ring27(-103.5, 31.4, .02)[::-1]],
+           ORIGINAL_NET_ACRES="12508.8", ORIGINAL_GROSS_ACRES="12508.8", BONUS_AMOUNT="1250880"),
+    _one27("3.9 mi off", rings=[[[-103.467, 31.45], [-103.407, 31.41], [-103.407, 31.45], [-103.467, 31.45]]]),
+    _one27("under 0.1 mi off", x=-103.4895), _one27("0.1 mi off", x=-103.489),
+    # the length of its term
+    *(_one27("over the parcel's center", said, PRIMARY_TERM_YEAR=term) for term, said in (
+        ("1 years, 0 months, 0 days", ", for 1 year"), ("2 years, 0 months, 0 days", ", for 2 years"),
+        ("0 years, 1 months, 0 days", ", for 1 month"), ("0 years, 0 months, 0 days", " "))),
+]
+
+
+def _tell27(which, now, past, at=(31.4, -103.5)):
+    """The line over the leases given; both readings where the store's reader and the separate one differ."""
+    lay = _lay27(now, past)
+    got, _left = _bg27.parse(lay, _read27)
+    _rp27.write(_sl27.PATH, {"meta": {"fields": list(_bg27.PLACES), "retrieved": _read27},
+                             "leases": [[r[k] for k in _bg27.PLACES] for r in got]})
+    _sl27.reload()
+    drawn = _gc27.cleaned([(n, f) for n, fs in lay.items() for f in fs])
+    mine, theirs = getattr(_sl27, which)(*at) or "", "".join(getattr(_gc27, which)(*at, drawn, _read27))
+    return mine if mine == theirs else f"TWO READINGS: {mine!r} AND {theirs!r}"
+
+
+def _parts27(said, want):
+    """Where a line parts from the one expected, a little of each."""
+    i = next((i for i, (a, b) in enumerate(zip(said, want)) if a != b), min(len(said), len(want)))
+    return said[max(0, i - 40):i + 90], want[max(0, i - 40):i + 90]
+
+
+_pwas27 = _sl27.PATH
+_site27 = {"county": "Reeves", "apn": "27", "overview": {"lat": 31.4, "lon": -103.5}, "target": {}}
+_owns27, _cons27, _asks27 = {}, {}, {}
+try:
+    with _tf27.TemporaryDirectory() as _td27:
+        _sl27.PATH = _os27.path.join(_td27, "leases.json.gz")
+        _sl27.reload()
+        _silent27 = [_sl27.minerals(31.4, -103.5), _sl27.terms(31.4, -103.5), _sl27.meta(),
+                     _sl27.owner(31.4, -103.5)]
+        _bad27 = []
+        for _which27, _rows27 in (("minerals", _firsts27), ("terms", _seconds27)):
+            for _i27, (_now27, _past27, _want27) in enumerate(_rows27):
+                _said27 = _tell27(_which27, _now27, _past27)
+                _want27 = _want27.replace("center ,", "center,").replace("center  —", "center —")
+                if _said27 != _want27:
+                    _bad27.append((_which27, _i27, _said27[:60] if _said27[:3] == "TWO" else "",
+                         *_parts27(_said27, _want27)))
+        _ring27b = _tell27("minerals", [_big27], [], (31.415, -103.5))
+        _far27 = [_sl27.minerals(33.0, -100.0), _sl27.terms(33.0, -100.0), _sl27.minerals(None, None),
+                  _sl27.terms("x", -103.5), _sl27.minerals(float("nan"), -103.5)]
+        for _name27, _now27 in (("ral", [_some27]), ("sole", [_own27]),
+                                ("school land", [{**_own27, "LAND_TYPE": "04"}]),
+                                ("agency", [{**_own27, "LEASE_TYPE": "TDCJ", "LAND_TYPE": "50"}]),
+                                ("court", [{"LEASE_TYPE": "Court Judgment", "LAND_TYPE": "13"}]),
+                                ("part", [{**_own27, "LAND_TYPE": "18"}]), ("free", [_fr27]),
+                                ("mixed", [{"LAND_TYPE": "07 ; 08"}]),
+                                ("unsure", [{**_own27, **_low27, "LAND_TYPE": "04"}]),
+                                ("none", [_road27])):
+            _line27 = _tell27("minerals", _now27, [])
+            _owns27[_name27] = _sl27.owner(31.4, -103.5)
+            _with = {**_site27, "lines": {"state_minerals": _line27 or None}}
+            _cons27[_name27] = {c["key"]: (c["label"], c["why"]) for c in _of27.contingencies(_with)}
+            _asks27[_name27] = [_ve27.letter(k, _with, "an office", k) for k in ("title", "access")]
+            if _name27 == "ral":
+                _fnd27 = [f for f in _ev27.findings(_with) if f["key"] == "state_minerals"]
+finally:
+    _sl27.PATH = _pwas27
+    _sl27.reload()
+check(_silent27 == [None, None, {}, (None, None)] and _far27 == [None] * 5 and not _bad27
+      and _ring27b == _is27(_ral27, f"leased now ({_was27})", _agent27),
+      f"  the two lines over {len(_firsts27) + len(_seconds27)} sets of made-up leases: whose the minerals are and "
+      f"whose the surface was, which lease holds the parcel, its terms, how the last one ended, a hole in an outline; "
+      f"and what the State's leases of five years within ten miles paid; the separate reader "
+      f"(platform/qa/glo_leases_check.py) says each word for word the same ({len(_bad27)} do not come out: "
+      f"{_bad27[:3]})")
+_acre27 = {"gross_acres": .3, "acres_now": None, "drawn_acres": 1.0}
+check(_gc27.self_test(quiet=True) == 0 and [_sl27._part(_acre27), *map(_sl27._began, ("2026-12-31", "2028-02-29"))]
+      == ["for 0.3 of the 1 acre drawn", "2021-12-31", "2023-02-28"],
+      "  the separate reader's self-test holds; one acre is no acres; the window begins five years before, on the 28th "
+      "for a February 29")
+
+# What the pages make of it: the offer's conditions, the letter to a title company, the evidence list.
+_center27, _says27 = "the land at the tract's center", "the General Land Office"
+_kind27 = {k: tuple(x or "not told" for x in v) for k, v in _owns27.items()}
+_label27 = {k: c["minerals"][0] for k, c in _cons27.items()}
+_why27b = {k: c["minerals"][1] for k, c in _cons27.items()}
+_theirs27b = ("ral", "sole", "school land", "agency")                    # where the leases are the State's to give
+_deed27 = {k: c["title"][1].split("maps files ")[-1].split("map files ")[-1] for k, c in _cons27.items()
+           if "how the State parted with it" in c["title"][1]}
+_dead27 = "Texas Department of Criminal Justice Lands"
+check(_kind27 == {"ral": ("relinquishment act", "not told"), "sole": ("state land", "not told"),
+                  "school land": ("state land", "School Land Fee"), "agency": ("agency", _dead27),
+                  "court": ("judgment", "not told"),
+                  "part": ("state part", "Surface and Part Minerals Acquired"), "free": ("free royalty", "not told"),
+                  "mixed": ("mixed", "not told"), "unsure": ("unsure", "not told"), "none": ("not told", "not told")}
+      and _label27 == {k: "The State's oil and gas" if k in _theirs27b else _of27.WAIVER[0] for k in _owns27}
+      and all((_says27 in x) == (k != "none") and "the buyer may terminate" in x for k, x in _why27b.items())
+      and all("tract's center" in x for k, x in _why27b.items() if k != "none")
+      and "leases them as its agent for half" in _why27b["ral"] and "made for no money" in _why27b["ral"]
+      and not [k for k in _theirs27b if not all(w in _why27b[k] for w in (
+          "each lessee's written agreement, on terms the buyer accepts", "for any part of the tract whose oil and gas "
+          "are not the State's", "where these leave the surface open to drilling"))]
+      and "designated drilling sites the State set when it sold" in _why27b["sole"]
+      and "a State agency's" in _why27b["agency"] and "a court's judgment" in _why27b["court"]
+      and "keeping a royalty" in _why27b["free"] and "owns a part" in _why27b["part"]
+      and "leaves it unsure" in _why27b["unsure"]
+      and all(_why27b[k].startswith(_of27.WAIVER[1] + "; ") for k in ("court", "part", "free", "mixed", "unsure"))
+      and _deed27 == {
+          **dict.fromkeys(("school land", "part"), f"{_center27} as land whose surface is the State's unless sold "
+                                                   "since, so the seller to show how the State parted with it"),
+          "agency": f"{_center27} as {_dead27}, so the seller to show how the State parted with it"}
+      and not [x for x in _deed27.values() if _ps27.OILGAS.search(x)]
+      and _cons27["none"]["minerals"] == _of27.WAIVER,
+      f"  where the State owns the oil and gas at a tract's center an offer's mineral condition asks for its leases "
+      f"and each lessee's agreement on the surface, keeps the waiver for the rest of the tract, and lets the buyer go "
+      f"where the surface stays open to drilling; and it asks for the State's deed where the surface was the State's "
+      f"too, in words the presentation without oil and gas does not blank ({_kind27}, {_label27}, {_deed27})")
+_titles27 = {k: t.split("ask for the following in writing:")[1] for k, (t, _a) in _asks27.items()}
+_asked27 = {"ral": "Relinquishment Act (mineral classified)", "sole": "whether the oil and gas are the State's",
+            "school land": "whether the State has parted with the surface",
+            "agency": "what part of the oil and gas is a State agency's",
+            "court": "what part of the oil and gas a court's judgment gave the State, and whether any of the surface",
+            "part": "what part of the oil and gas is the State's", "free": "whether the State kept a royalty",
+            "mixed": "whether the State owns the oil and gas or keeps a royalty in them, as",
+            "unsure": "leaves unsure at the tract's center"}
+_bids27 = _ev27.findings({**_site27, "lines": {"state_lease_bids": "4 tracts drew bids, one of 640 acres 5 mi off"}})
+check({k: t.count("tract's center") + t.count("land at its center") + t.count("those at its center")
+       for k, t in _titles27.items()} == {k: 0 if k == "none" else 2 if k in _deed27 else 1 for k in _owns27}
+      and not [k for k, (_t, a) in _asks27.items() if "Land Office" in a]
+      and not [k for k, t in _asked27.items() if t not in _titles27[k]]
+      and "4. whether the tract, or what part of it, is Relinquishment Act" in _titles27["ral"]
+      and "by its surface owners or by the State" in _titles27["ral"]
+      and "waiver of surface rights or designated drilling site" in _titles27["sole"]
+      and f"as {_dead27}" in _titles27["agency"]
+      and len(_fnd27) == 1 and _fnd27[0]["registered"] and _fnd27[0]["domain"] == "title"
+      and (_fnd27[0].get("value"), _fnd27[0].get("unit")) == (None, None)
+      and [(f["registered"], f["claim"][:8], f["value"]) for f in _bids27 if f["key"] == "state_lease_bids"]
+      == [(True, "4 tracts", None)]
+      and [_ev27._value(x) for x in ("a plant 1.2 mi off", "8 wells within 5 mi, one of 900 ft", "none on file")]
+      == [(1.2, "mi"), (None, None), (None, None)],
+      f"  the letter to a title company asks for the classification, the State's leases and its deed, of the land at "
+      f"the tract's center, and a letter to another office does not; the evidence list names the record and takes "
+      f"neither a lease's figures nor a search radius for a value "
+      f"({[k for k, t in _asked27.items() if t not in _titles27[k]]}, {[f.get('value') for f in _fnd27]})")
+import goldenparcels as _gp27                                            # noqa: E402
+import sitelines as _st27                                                # noqa: E402
+_two27 = {"state_minerals", "state_lease_terms"}
+_fy27 = __import__("yaml").safe_load(open(_os27.path.join(_REPO, "data", "water", "freshness.yaml"), encoding="utf-8"))
+_page27 = open(_os27.path.join(_REPO, "platform", "app", "index.html"), encoding="utf-8").read()
+check(_two27 <= set(_st27.LINES) and _two27 <= set(_gp27.KEYS) and _two27 <= _ps27.OILGAS_KEYS
+      and _two27 <= set(_ev27.SOURCES) and "oil/glo_state_leases.json.gz" in (_fy27.get("stores") or {})
+      and all(f"p.{k})" in _page27 for k in _two27)
+      and "whether a private owner severed" in _og27.NOT_A_MINERALS_ANSWER,
+      "  both lines are registered, on the map's page, in the evidence register and in the golden file, left out of a "
+      "buyer's pages with the other oil and gas rows, and the freshness page declares their store; the wells line "
+      "leaves to the deed records what a private owner severed, not what is the State's")
+
+# The store as committed.
+if _os27.path.exists(_sl27.PATH):
+    _d27, _p27, _g27 = _sl27._load()
+    _rs27, _me27 = _d27["leases"], _d27["meta"]
+    _count27, _odd27, _own27 = {}, [], 0
+    for _r27 in _rs27:
+        _key27 = f"{_r27['kind']}, {'leased now' if _r27['active'] else 'past'}"
+        _count27[_key27] = _count27.get(_key27, 0) + 1
+        _own27 += bool(_r27["rings"])
+        if not (25.8 < _r27["lat"] < 36.6 and -106.7 < _r27["lon"] < -93.4 and _r27["counties"] is not None
+                and (_r27["oil"] is None or 0 < _r27["oil"] < 1)
+                and (_r27["bonus"] is None or 1 <= _r27["bonus"] <= 50000)
+                and (bool(_r27["rings"]) or not set(_r27["land"]) & set(_bg27.OUTLINED))
+                and (_r27["half"] is not None or _r27["kind"] == "relinquishment act" and _r27["oil"])
+                and not (_r27["kind"] == "road" and (_r27["dated"] or "") >= "1985-09-01"
+                 and 0 < (_r27["oil"] or 1) < .12)
+                and (_r27["acres_now"] is None or _r27["active"] and _r27["acres_now"] > 0)
+                and (_r27["share"] is None or _r27["active"] and 0 < _r27["share"][0] < .95 * _r27["share"][1])
+                and (_r27["dated"] is None or _dt27.date.fromisoformat(_r27["dated"]))):
+            _odd27.append(_r27["number"])
+    _paid27 = len({r["number"] for r in _rs27 if r["bonus"] is not None})
+    _all27 = len({r["number"] for r in _rs27})
+    check(not _odd27 and _me27["drawings"] == len(_rs27) > 15_000 and _me27["by_kind"] == _count27
+          and _me27["leases"] == _all27 > 14_000 and _me27["version"] == _bg27.VERSION
+          and _me27["outlined"] == _own27 > 9_000 and _me27["fields"] == list(_bg27.PLACES) and _paid27 > 12_000
+          and sum(_me27["counts"].values()) == len(_rs27) + sum(_me27["left_out"].values()) and len(_p27) > 700,
+          f"  the store's {len(_rs27):,} drawings are the {sum(_me27['counts'].values()):,} the two layers count less "
+          f"the {sum(_me27['left_out'].values()):,} left out, {_own27:,} outlined, each in Texas; {_paid27:,} of the "
+          f"{_all27:,} leases give a bonus and {len(_p27):,} drawings lie in the window ({_odd27[:3]})")
+    _sl27.reload()
+del _got27, _served27, _drawn27, _page27, _fy27, _firsts27, _seconds27
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

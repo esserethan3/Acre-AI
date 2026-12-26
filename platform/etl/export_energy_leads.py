@@ -24,8 +24,8 @@ unexamined parcels to the top on the strength of what nobody has checked. The
 low end is the part we can defend: "this is at least this good". A parcel that
 might be 90 and might be 40 does not outrank one that is solidly 70.
 
-WHAT THIS IS NOT. Not a minerals claim. Whether the estate under a parcel was
-severed, and to whom, is a deed-records question — measured on 23,501 Reeves CAD
+WHAT THIS IS NOT. Not a minerals claim. Whether an owner severed the estate under
+a parcel, and to whom, is a deed-records question — measured on 23,501 Reeves CAD
 records, the free layers carry zero mineral accounts. Every popup says so. A
 high score means the rock is good, someone has drilled nearby, and nothing
 visible encumbers the surface; it never means the minerals are for sale.
@@ -297,7 +297,7 @@ def feature(apn: str, rec: dict, sc: dict, rank: int, ang: str | None = None) ->
                        f"of {len(subs)}: "
                        + ", ".join(measured)),
         # Stated on EVERY feature, not once in a legend somebody scrolls past.
-        "flags": "mineral severance UNKNOWN — no free layer carries it",
+        "flags": "private mineral severance UNKNOWN — no free layer carries it",
     }
     # Prefixed so they cannot be mistaken for landscore's sub-scores. `water`
     # exists in both engines and means opposite things: a constraint there, an
@@ -346,7 +346,7 @@ def manifest_entry(county: str, count: int, scored: int, lo: float, hi: float,
                  "water (frac supply and who regulates it), liability (orphan wells). "
                  f"Ranked by the LOW end of each parcel's band across {scored:,} scored "
                  "parcels, so a wide band from thin data cannot float a parcel to the "
-                 "top. MINERAL SEVERANCE IS UNKNOWN — whether the estate was severed, "
+                 "top. PRIVATE MINERAL SEVERANCE IS UNKNOWN — whether an owner severed the estate, "
                  "and to whom, is a deed-records question and no free layer answers it. "
                  "A high score means good rock with drilling nearby and no visible "
                  "surface encumbrance; it never means the minerals are for sale. "

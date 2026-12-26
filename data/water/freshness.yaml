@@ -1093,6 +1093,25 @@ stores:
       descriptions are not kept. A tract placed in no county, with no
       bid, or a tabulation with two sale dates writes nothing; the PDFs
       are kept under data/water/raw/glo_lease_bids/.
+  oil/glo_state_leases.json.gz:
+    source: "Texas General Land Office, Energy Resources map service: the land under the State's oil and gas leases now (layer 1) and the land no longer under one (layer 11)"
+    source_cadence: weekly
+    basis: source states
+    basis_note: "the office's page of maps and data (www.glo.texas.gov/land/gis-maps-and-data, read 2026-12-26) says of its Land and Lease Viewer, which draws these layers: 'Data is updated weekly, by end of day Sunday.' (The older viewer it lists is 'Scheduled to be deprecated 1/1/2027'.) The layers read 2026-12-26 hold 4 to 27 leases made in each month from January to November 2026, the latest dated 2026-12-15 but for three to begin in 2027"
+    recheck_days: 90
+    builder: "python3 platform/bulk/build_glo_state_leases.py"
+    note: >-
+      Read by the state_minerals and state_lease_terms lines, and by the
+      offer's mineral and title conditions and the title letter: whose the
+      oil and gas under a tract are, and what the leases near it drew. The
+      land types are read by the office's legend to its map; a change in it
+      would change what the first line says. The fields that
+      can hold a name (lessee, lessor, field, comment, the depth clauses as
+      written) are never asked for, and a page that answers with a field not
+      asked for stops the build. Both layers are held to their own
+      counts and to the numbers of the drawings they hold.
+      The five years the second line looks back end on the day of the
+      reading. The pages are kept under data/water/raw/glo_state_leases/.
   class_vi.json:
     source: "Railroad Commission of Texas: the Class VI Application Tracker, and the Notices for CO2 Geologic Storage with each noticed project's fact sheet"
     source_cadence: "as RRC updates it: the trackers its CO2 storage page links are dated 2026-03-11, 2026-05-12, 2026-10-16 and 2026-11-05, and a project is noticed when its draft permit is ready"

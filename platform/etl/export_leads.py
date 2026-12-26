@@ -475,7 +475,8 @@ def feature(t: dict, rank: int, vet: dict | None = None,
                                "access unverified")
         # Wells: what is ON the land outranks what is near it, and a plugged
         # well is not a producing one. Never phrased as a minerals claim — the
-        # mineral estate may or may not be severed and no map layer knows.
+        # mineral estate may or may not be severed and no map layer knows of a private severance (what the State keeps
+        # the state_minerals line tells).
         if vet.get("wells_on_site"):
             live = vet.get("wells_live_on_site")
             props["wells"] = (f"{vet['wells_on_site']} well(s) on the parcel"
@@ -607,6 +608,8 @@ def feature(t: dict, rank: int, vet: dict | None = None,
         props["offset_design"] = LINES["offset_design"](site)
         props["ul_surface"] = LINES["ul_surface"](site)
         props["state_lease_bids"] = LINES["state_lease_bids"](site)
+        props["state_minerals"] = LINES["state_minerals"](site)
+        props["state_lease_terms"] = LINES["state_lease_terms"](site)
         props["state_easement_rates"] = LINES["state_easement_rates"](site)
         props["oilfield_water_quality"] = LINES["oilfield_water_quality"](site)
         props["brackish_band"] = LINES["brackish_band"](site)

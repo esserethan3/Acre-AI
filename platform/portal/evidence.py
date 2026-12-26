@@ -127,6 +127,38 @@ SOURCES: dict[str, dict] = {
                       "url": "https://mrdata.usgs.gov/mrds/", "store": "data/heritage/mrds_tx.json.gz", "scope": "records within 3 mi of the roll centroid",
                       "transform": "straight line to each record's reported position",
                       "limitation": "a historical inventory (systematic updates ceased 2011): reports of a commodity at a place, not active mines, permits, mineral rights or reserves"},
+    "state_minerals": {
+        "domain": "title", "publisher": "Texas General Land Office",
+        "title": "Energy Resources map service: the land under the State's oil and gas leases, and the land no longer "
+                 "under one",
+        "url": "https://www.glo.texas.gov/land/gis-maps-and-data", "store": "data/oil/glo_state_leases.json.gz",
+        "scope": "the land drawn at the roll centroid; a tract may reach past it", "value": None,
+        "transform": "each lease's outline as the office draws it, to about a metre; a lease drawn in parts told once; "
+                     "whose the minerals and the surface were, by the land type filed with it and the office's "
+                     "legend; on Relinquishment Act land a bonus is twice the State's half where no figure an acre is "
+                     "filed, the most it can have been",
+        "limitation": "the office's drawing, which it says does not establish boundaries between private and public "
+                      "land; only land under a lease it keeps is drawn, few that ended before 2000 and none of "
+                      "University Lands, and a lease under a river, a lake, a bay or a road is not told, so silence is "
+                      "no sign that the State owns nothing there; not a title opinion"},
+    "state_lease_terms": {
+        "domain": "market", "publisher": "Texas General Land Office",
+        "title": "Energy Resources map service: the terms of the State's oil and gas leases",
+        "url": "https://www.glo.texas.gov/land/gis-maps-and-data", "store": "data/oil/glo_state_leases.json.gz",
+        "scope": "leases made within 10 mi in the five years to the day the map was read", "value": None,
+        "transform": "each lease once, by the way to the nearest of the land drawn for it; on Relinquishment Act land "
+                     "the State's half and the surface owner's together, the owner's part of a bonus taken to be as "
+                     "much as the State's where no figure an acre is filed, the most it can have been",
+        "limitation": "what those leases drew, not what this parcel's minerals would; a figure the office does not "
+                      "give is left out, not read as nothing"},
+    "state_lease_bids": {
+        "domain": "market", "publisher": "Texas General Land Office",
+        "title": "Past Bid Sales: the Tabulations of Bids of the sealed-bid lease sales of state minerals",
+        "url": "https://www.glo.texas.gov/energy/resources/past-bid-sales", "store": "data/oil/glo_lease_bids.json",
+        "scope": "the sales' tracts in the parcel's county", "value": None,
+        "transform": "the tracts that drew a bid, by county; the high bid over the acres the tabulation prints",
+        "limitation": "preliminary high bids for state-owned minerals: not awards, not a royalty, and not what this "
+                      "parcel's minerals would lease for"},
     "tax": {"domain": "valuation", "publisher": "Texas Comptroller of Public Accounts", "title": "Property tax rates by taxing unit", "url": "https://comptroller.texas.gov/taxes/property-tax/rates/",
             "store": None, "scope": "the county and school district over the parcel", "transform": "rates summed; × assessed land value",
             "limitation": "special districts (MUD, ESD, hospital, college, water) are not counted"},
@@ -186,8 +218,10 @@ _NUM = re.compile(r"(-?[\d,]+(?:\.\d+)?)\s*(ft|m|mi|MW|kV|mg/L|acres?|ac|%|gpm|a
 
 
 def _value(text: str) -> tuple:
+    """The first figure with a unit; none where that is how far the line looks ("within 5 mi"), which is no value of the
+    site's."""
     m = _NUM.search(text or "")
-    if not m:
+    if not m or text[:m.start()].endswith("within "):
         return None, None
     try:
         return float(m.group(1).replace(",", "")), m.group(2)
@@ -218,8 +252,8 @@ def _slr_scope(site: dict) -> bool:
 def _finding(site: dict, key: str, claim: str, *, status: str = "reported", src: dict | None = None, value=None, unit=None,
              excerpt: str | None = None, locator: str | None = None, conflicts: list | None = None, extra_limit: str | None = None) -> dict:
     src = src if src is not None else SOURCES.get(key) or {}
-    if value is None and unit is None:
-        value, unit = _value(claim)
+    if value is None and unit is None and "value" not in src:              # a source may say that its line gives none:
+        value, unit = _value(claim)                                       # a lease's acres or depths are not the site's
     dates = _store_dates(src.get("store"))
     lim = "; ".join(x for x in (src.get("limitation"), extra_limit) if x) or None
     return {"id": fid(site.get("county"), site.get("apn"), key), "key": key, "domain": src.get("domain") or "other",

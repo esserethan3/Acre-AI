@@ -228,7 +228,7 @@ _ENERGY_LEAD = {
     "district": "Reeves County Groundwater Conservation District — permit required to pump",
     "land_val": 89920, "legal": "SEC: 10, BLK: 37-T5S",
     "confidence": "72% — scored on 4 of 5: resource, proven, availability, liability",
-    "flags": "mineral severance UNKNOWN — no free layer carries it",
+    "flags": "private mineral severance UNKNOWN — no free layer carries it",
     "takeaway": "natural gas line 333 m away, 36\" nearest — proximity, not "
                 "contracted capacity",
     "disposal": "disposal well 210 m — distance only, no capacity or headroom "

@@ -186,6 +186,7 @@ import ulwater                                                             # noq
 import ulsurface                                                           # noqa: E402
 import glolease                                                            # noqa: E402
 import gloeasement                                                         # noqa: E402
+import stateleases                                                         # noqa: E402
 import shaking                                                             # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
 try:
@@ -4348,6 +4349,50 @@ def state_lease_bids_line(r: dict) -> str | None:
     return glolease.clause(r.get("parcel.county"))
 
 
+def state_minerals_line(r: dict) -> str | None:
+    """Whether the State owns the oil and gas under the parcel's center, or a
+    part of them, or keeps a royalty in them, by the General Land Office's map
+    of its leases and its legend to the land types (stateleases.py over
+    data/oil/glo_state_leases.json.gz, read at render time from location.lat,
+    location.lon): Relinquishment Act land, which the surface owner leases as
+    the State's agent for half of the bonus, rental and royalty, sharing with
+    it what a lessee pays beyond the lease form's own terms; land the State
+    sold keeping a royalty (free royalty land); land the State leases itself,
+    and whether the surface is its too, unless sold since; a State agency's
+    land; or land where a court's judgment gave the State the oil and gas or a
+    part. Then how many leases hold it now, how many of them are filed as
+    producing or in a unit, and the date, acres, status, royalty, bonus an
+    acre and depths of the one that holds the most, or that none does and how
+    and when the last one ended; a lease of Relinquishment Act land that the
+    State made itself, with no part for the surface owner; an agreement in
+    force that gives the State a share of production, and how it is held; and
+    an undivided share filed as unleased. "May lie" where each lease drawn
+    there is filed for far fewer acres than are drawn. The strips under roads
+    are passed over. The office's own drawing, which it says does not establish
+    boundaries between private and public land: not a title opinion. Silent
+    where no lease the office keeps is drawn, or where the one drawn is under
+    a river, a lake, a bay or a road or on a land type not read here; neither
+    is a sign that the State owns nothing there: few that ended before 2000
+    are kept, and none of University Lands."""
+    return stateleases.minerals(r.get("location.lat"), r.get("location.lon"))
+
+
+def state_lease_terms_line(r: dict) -> str | None:
+    """What the State's oil and gas leases within 10 mi of the centroid drew
+    in the five years to the day the General Land Office's map was read
+    (stateleases.py over data/oil/glo_state_leases.json.gz, read at render
+    time from location.lat, location.lon): how many, by kind (under roads,
+    by law on terms no less than the best lease's on the land beside each,
+    where that is leased; on Relinquishment Act land, the State's half and the
+    surface owner's together, or made by the State itself; on land the State
+    leases itself; on its agencies' land; under rivers), with the royalties
+    and the range and median of the bonuses an acre, and the newest lease's
+    date, its distance to the nearest of the land drawn for it, its terms and
+    length. What these leases drew, not what this parcel's minerals would.
+    Silent where the State made none there in that time."""
+    return stateleases.terms(r.get("location.lat"), r.get("location.lon"))
+
+
 def state_easement_rates_line(r: dict) -> str | None:
     """The General Land Office's fee schedule for a right-of-way across state
     land in the parcel's region (gloeasement.py over
@@ -5096,6 +5141,8 @@ LINES = {
     "offset_design": offset_design_line,
     "ul_surface": ul_surface_line,
     "state_lease_bids": state_lease_bids_line,
+    "state_minerals": state_minerals_line,
+    "state_lease_terms": state_lease_terms_line,
     "state_easement_rates": state_easement_rates_line,
     "shaking": shaking_line,
     "orphan_wells": orphan_wells_line,

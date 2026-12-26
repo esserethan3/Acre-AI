@@ -10,6 +10,8 @@ import json
 import os
 import re
 
+import packedrows
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "drought.json")
 COUNTIES = os.path.join(ROOT, "data", "boundaries", "tx_counties.geojson")
@@ -29,11 +31,9 @@ def _fips() -> dict:
     drought file's own county names are the fallback."""
     out = {}
     if os.path.exists(COUNTIES):
-        with open(COUNTIES, encoding="utf-8") as fh:
-            for f in json.load(fh).get("features", []):
-                p = f.get("properties") or {}
-                if p.get("name") and p.get("fips"):
-                    out[str(p["name"]).strip().lower()] = str(p["fips"])
+        for p in packedrows.properties(COUNTIES):
+            if p.get("name") and p.get("fips"):
+                out[str(p["name"]).strip().lower()] = str(p["fips"])
     for fips, e in (_load().get("counties") or {}).items():
         out.setdefault(str(e.get("county", "")).strip().lower(), fips)
     return out

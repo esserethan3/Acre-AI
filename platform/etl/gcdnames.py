@@ -27,9 +27,10 @@ District's. succeeds() returns that record for the line to say.
 from __future__ import annotations
 
 import functools
-import json
 import os
 import re
+
+import packedrows
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "overlays", "gcd.geojson")
@@ -56,10 +57,7 @@ def canon(s) -> str:
 
 @functools.lru_cache(maxsize=1)
 def _rows() -> list[dict]:
-    if not os.path.exists(PATH):
-        return []
-    with open(PATH, encoding="utf-8") as fh:
-        return [f.get("properties") or {} for f in (json.load(fh) or {}).get("features") or []]
+    return packedrows.properties(PATH) if os.path.exists(PATH) else []
 
 
 @functools.lru_cache(maxsize=1)

@@ -92,8 +92,8 @@ def _load() -> dict:
     if not os.path.exists(PATH):
         return {}
     import yaml
-    with open(PATH, encoding="utf-8") as fh:
-        return (yaml.safe_load(fh) or {}).get("districts") or {}
+    with open(PATH, encoding="utf-8") as fh:              # as safe_load reads it, by libyaml in a tenth of the time
+        return (yaml.load(fh, getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}).get("districts") or {}
 
 
 def reload() -> None:

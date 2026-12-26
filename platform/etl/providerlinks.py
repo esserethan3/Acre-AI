@@ -18,6 +18,8 @@ import functools
 import json
 import os
 
+import packedrows
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "provider_links.json")
 REGISTRY = os.path.join(ROOT, "data", "water", "district_registry.json")
@@ -29,8 +31,7 @@ SHAPE_WORDS = {"COINCIDENT": "the two areas are coincident", "A_INSIDE_B": "the 
 def _load() -> dict:
     if not os.path.exists(PATH):
         return {"meta": {}, "links": [], "by": {}}
-    with open(PATH, encoding="utf-8") as fh:
-        return json.load(fh)
+    return packedrows.load(PATH, "links")
 
 
 def reload() -> None:

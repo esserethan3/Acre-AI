@@ -12,8 +12,9 @@ parcel's water. The clause says so.
 from __future__ import annotations
 
 import functools
-import json
 import os
+
+import packedrows
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "wqp_results.json")
@@ -26,8 +27,7 @@ SHOWN = 4
 def _load() -> dict:
     if not os.path.exists(PATH):
         return {"meta": {}, "stations": {}}
-    with open(PATH, encoding="utf-8") as fh:
-        return json.load(fh)
+    return packedrows.load(PATH, "stations")
 
 
 def reload() -> None:

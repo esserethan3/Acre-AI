@@ -17,13 +17,12 @@ permit.
 from __future__ import annotations
 
 import functools
-import json
 import re
-import math
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import packedrows                                                          # noqa: E402
 import pointgrid                                                           # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -35,12 +34,19 @@ RADIUS_KM = 10.0
 def _load() -> dict:
     if not os.path.exists(PATH):
         return {}
-    with open(PATH, encoding="utf-8") as fh:
-        return json.load(fh) or {}
+    return packedrows.load(PATH, "wells", at=("lat", "lon"))
+
+
+@functools.lru_cache(maxsize=1)
+def _placed() -> frozenset:
+    """The districts with a well the nearest-well path can render: a position, and two year rows."""
+    return frozenset(w["district"] for w in _load().get("wells") or [] if w.get("lat") is not None
+                     and sum(1 for x in w.get("series") or [] if x.get("depth_to_water_ft") is not None) >= 2)
 
 
 def reload() -> None:
     _load.cache_clear()
+    _placed.cache_clear()
 
 
 def meta() -> dict:
@@ -61,9 +67,8 @@ def nearest(lat, lon, radius_km: float = RADIUS_KM) -> dict | None:
     except (TypeError, ValueError):
         return None
     best = None
-    for w in d.get("wells") or []:
-        if w.get("lat") is None or w.get("lon") is None or abs(w["lat"] - lat) > 0.12 or abs(w["lon"] - lon) > 0.12:
-            continue
+    wells = d.get("wells") or []
+    for w in (wells[i] for i in packedrows.close(wells, lat, lon, 0.12, 0.12)):
         s = [x for x in w.get("series") or [] if x.get("depth_to_water_ft") is not None]
         if len(s) < 2:
             continue
@@ -88,9 +93,8 @@ def nearest_single(lat, lon, radius_km: float = RADIUS_KM) -> dict | None:
     except (TypeError, ValueError):
         return None
     best = None
-    for w in d.get("wells") or []:
-        if w.get("lat") is None or w.get("lon") is None or abs(w["lat"] - lat) > 0.12 or abs(w["lon"] - lon) > 0.12:
-            continue
+    wells = d.get("wells") or []
+    for w in (wells[i] for i in packedrows.close(wells, lat, lon, 0.12, 0.12)):
         s = [x for x in w.get("series") or [] if x.get("depth_to_water_ft") is not None]
         if len(s) != 1:
             continue
@@ -131,8 +135,7 @@ def county_rollups(gcd, county) -> list[dict]:
     for r in d.get("rollup") or []:
         if _norm_district(r["district"]) != key or (r.get("county") or "").lower() != cty:
             continue
-        if any(w.get("lat") is not None and sum(1 for x in w.get("series") or [] if x.get("depth_to_water_ft") is not None) >= 2
-               for w in d.get("wells", []) if w["district"] == r["district"]):
+        if r["district"] in _placed():
             continue  # a district with a located well the nearest-well path can render (two year rows) is rendered there, not here
         out.append(r)
     return out

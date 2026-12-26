@@ -23,13 +23,12 @@ them. No operator or lease is read.
 from __future__ import annotations
 
 import functools
-import gzip
-import json
 import math
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import packedrows                                                          # noqa: E402
 import pointgrid                                                           # noqa: E402
 from pointgrid import MILE_M                                               # noqa: E402
 
@@ -45,11 +44,10 @@ def _load():
     if not os.path.exists(PATH):
         return {}, {}
     import numpy as np
-    with gzip.open(PATH, "rt", encoding="utf-8") as fh:
-        d = json.load(fh) or {}
     # lat and lon are degrees x position_scale: 10^8 since round 9, step 80 (beyond int32), 10^5 before
     width = {"api": np.int32, "lat": np.int64, "lon": np.int64, "shoe": np.int32, "year": np.int16, "surface_point": np.int8}
-    cols = {k: np.asarray(d.get(k) or [], dtype=t) for k, t in width.items()}
+    d = packedrows.load(PATH, *width, numbers=True)
+    cols = {k: packedrows.whole(d.get(k, []), t) for k, t in width.items()}
     s = float((d.get("meta") or {}).get("position_scale") or 1e5)
     cols["lat_deg"] = cols["lat"] / s                                     # float64: float32 would lose the eighth decimal
     cols["lon_deg"] = cols["lon"] / s

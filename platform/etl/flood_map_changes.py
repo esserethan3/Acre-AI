@@ -25,11 +25,11 @@ from __future__ import annotations
 
 import collections
 import functools
-import json
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import packedrows                                                          # noqa: E402
 import pointgrid                                                           # noqa: E402
 from coastalbarrier import reach_m                                         # noqa: E402  (the same parcel reach)
 
@@ -48,34 +48,25 @@ SUPERSEDED = ("FEMA's account: a superseded letter “is no longer valid and the
 
 @functools.lru_cache(maxsize=1)
 def _load():
-    """(meta, letters as dicts, their grid, revision areas with a bounding box); empty without the file."""
+    """(meta, letters as Points, their grid, the revision areas, the names of their fields); empty without the file."""
     if not os.path.exists(PATH):
-        return {}, [], {}, []
-    with open(PATH, encoding="utf-8") as fh:
-        d = json.load(fh)
+        return {}, [], {}, [], []
+    d = packedrows.load(PATH, {"lomas": {"at": ("lat", "lon"), "fields": "loma_columns"},
+                               "lomrs": {"corners": packedrows.ringed}})
     meta = d.get("meta") or {}
     codes = meta.get("codes") or {}
     oc, lc, rc = codes.get("outcomes") or [], codes.get("lots") or [], codes.get("reval") or []
-    cols = d.get("loma_columns") or []
-    pts = []
-    for row in d.get("lomas") or []:
-        p = dict(zip(cols, row))
+    rows = pointgrid.Points.of(d.get("lomas") or [])
+
+    def letter_at(i: int) -> dict:
+        p = dict(rows[i])
         p["outcome"] = oc[p["outcome"]] if isinstance(p.get("outcome"), int) and p["outcome"] < len(oc) else None
         p["lot"] = lc[p["lot"]] if isinstance(p.get("lot"), int) and p["lot"] < len(lc) else None
         p["reval"] = rc[p["reval"]] if isinstance(p.get("reval"), int) and p["reval"] < len(rc) else None
-        if p.get("lat") is not None and p.get("lon") is not None:
-            pts.append(p)
-    rcols = d.get("lomr_columns") or []
-    areas = []
-    for a in d.get("lomrs") or []:
-        r = dict(zip(rcols, a.get("p") or []))
-        r["rings"] = a.get("rings") or []
-        xs = [q[0] for ring in r["rings"] for q in ring]
-        ys = [q[1] for ring in r["rings"] for q in ring]
-        if xs:
-            r["bbox"] = (min(xs), min(ys), max(xs), max(ys))
-            areas.append(r)
-    return meta, pts, pointgrid.grid(pts), areas
+        return p
+
+    pts = pointgrid.Points(rows.lats, rows.lons, letter_at)
+    return meta, pts, pointgrid.grid(pts), d.get("lomrs") or [], d.get("lomr_columns") or []
 
 
 def reload() -> None:
@@ -88,8 +79,8 @@ def meta() -> dict:
 
 def near(lat, lon, radius_m: float) -> list[dict]:
     """The letters inside the radius, nearest first, each with its distance as m."""
-    _, pts, g, _ = _load()
-    return [dict(pts[i], m=d) for i, d in pointgrid.within(pts, g, lat, lon, radius_m)]
+    pts, g = _load()[1:3]
+    return [dict(r, m=d) for r, d in pointgrid.rows_within(pts, g, lat, lon, radius_m)]
 
 
 def _inside(lon: float, lat: float, rings) -> bool:
@@ -105,9 +96,9 @@ def _inside(lon: float, lat: float, rings) -> bool:
 def revisions_at(lat, lon) -> list[dict]:
     """The LOMR areas that hold the point, the latest effective first."""
     lat, lon = float(lat), float(lon)
-    hits = [{k: v for k, v in a.items() if k not in ("rings", "bbox")} for a in _load()[3]
-            if a["bbox"][0] <= lon <= a["bbox"][2] and a["bbox"][1] <= lat <= a["bbox"][3]
-            and _inside(lon, lat, a["rings"])]
+    areas, cols = _load()[3:]
+    near = [areas[i] for i in packedrows.touching(areas, lon, lat, lon, lat)]
+    hits = [dict(zip(cols, a.get("p") or [])) for a in near if _inside(lon, lat, a["rings"])]
     return sorted(hits, key=lambda a: str(a.get("effective") or ""), reverse=True)
 
 

@@ -24,40 +24,45 @@ that. Nothing is stamped.
 from __future__ import annotations
 
 import functools
-import json
 import os
 import re
 from datetime import date
+
+import packedrows
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "flood_map_status.json")
 OUTSIDE = re.compile(r"outside", re.I)      # FEMA's reasons for not printing a panel that lies outside its county or study
 
 
-def _rows(d: dict, key: str, cols_key: str) -> list[dict]:
-    cols = d.get(cols_key) or []
-    out = []
-    for a in d.get(key) or []:
-        rs = a.get("rings") or []
-        xs = [q[0] for ring in rs for q in ring]
-        ys = [q[1] for ring in rs for q in ring]
-        if xs:
-            r = dict(zip(cols, a.get("p") or []))
-            r["_rings"] = rs
-            r["_bbox"] = (min(xs), min(ys), max(xs), max(ys))
-            out.append(r)
-    return out
+class _Areas:
+    """The areas of one kind that FEMA draws, kept packed: their fields by name, and which of them hold a point."""
+
+    def __init__(self, rows, columns):
+        self.rows, self.columns = rows or [], columns or []
+
+    def __iter__(self):
+        return (self._named(a) for a in self.rows if any(a.get("rings") or []))
+
+    def _named(self, a: dict) -> dict:
+        return dict(zip(self.columns, a.get("p") or []))
+
+    def at(self, lat: float, lon: float) -> list[dict]:
+        near = [self.rows[i] for i in packedrows.touching(self.rows, lon, lat, lon, lat)]
+        return [self._named(a) for a in near if _inside(lon, lat, a["rings"])]
 
 
 @functools.lru_cache(maxsize=1)
-def _load():
+def _load() -> tuple[dict, _Areas, _Areas, _Areas, _Areas]:
     """(meta, effective panels, preliminary areas, pending areas, new panels); empty without the file."""
     if not os.path.exists(PATH):
-        return {}, [], [], [], []
-    with open(PATH, encoding="utf-8") as fh:
-        d = json.load(fh)
-    return (d.get("meta") or {}, _rows(d, "panels", "panel_columns"), _rows(d, "preliminary", "preliminary_columns"),
-            _rows(d, "pending", "pending_columns"), _rows(d, "new_panels", "new_panel_columns"))
+        none = _Areas([], [])
+        return {}, none, none, none, none
+    d = packedrows.load(PATH, "panels", "preliminary", "pending", "new_panels", corners=packedrows.ringed)
+    return (d.get("meta") or {}, _Areas(d.get("panels"), d.get("panel_columns")),
+            _Areas(d.get("preliminary"), d.get("preliminary_columns")),
+            _Areas(d.get("pending"), d.get("pending_columns")),
+            _Areas(d.get("new_panels"), d.get("new_panel_columns")))
 
 
 def reload() -> None:
@@ -78,27 +83,21 @@ def _inside(lon: float, lat: float, rings) -> bool:
     return inside
 
 
-def _at(rows: list[dict], lat: float, lon: float) -> list[dict]:
-    return [{k: v for k, v in r.items() if not k.startswith("_")} for r in rows
-            if r["_bbox"][0] <= lon <= r["_bbox"][2] and r["_bbox"][1] <= lat <= r["_bbox"][3]
-            and _inside(lon, lat, r["_rings"])]
-
-
 def panels_at(lat, lon) -> list[dict]:
     """Every effective panel holding the point, of any map, the latest first."""
-    return sorted(_at(_load()[1], float(lat), float(lon)), key=lambda p: str(p.get("effective") or ""), reverse=True)
+    return sorted(_load()[1].at(float(lat), float(lon)), key=lambda p: str(p.get("effective") or ""), reverse=True)
 
 
 def preliminary_at(lat, lon) -> list[dict]:
-    return sorted(_at(_load()[2], float(lat), float(lon)), key=lambda p: str(p.get("issued") or ""), reverse=True)
+    return sorted(_load()[2].at(float(lat), float(lon)), key=lambda p: str(p.get("issued") or ""), reverse=True)
 
 
 def pending_at(lat, lon) -> list[dict]:
-    return sorted(_at(_load()[3], float(lat), float(lon)), key=lambda p: str(p.get("effective") or ""), reverse=True)
+    return sorted(_load()[3].at(float(lat), float(lon)), key=lambda p: str(p.get("effective") or ""), reverse=True)
 
 
 def new_panels_at(lat, lon) -> list[dict]:
-    return _at(_load()[4], float(lat), float(lon))
+    return _load()[4].at(float(lat), float(lon))
 
 
 def county_key(name) -> str:
@@ -176,7 +175,7 @@ def coming_at(stage: str, lat: float, lon: float, county=None) -> list[tuple[dic
             row = next((r for r in every if r.get("dfirm") == d and r.get("state") in states), None)
             if row is None:
                 continue
-            found[d] = [{k: v for k, v in row.items() if not k.startswith("_")}, False, None]
+            found[d] = [row, False, None]
         found[d][2] = n
     key = "effective" if stage == "pending" else "issued"
     return [(a, inside, n) for a, inside, n in sorted(found.values(), key=lambda f: str(f[0].get(key) or ""), reverse=True)]

@@ -13,9 +13,9 @@ could be; nothing here decides which.
 from __future__ import annotations
 
 import functools
-import json
 import os
 
+import packedrows
 import pwsconnections
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -30,8 +30,7 @@ TAIL = (" — REPORTED USE IS THE HOLDER'S OWN ANNUAL RETURN, NOT A MEASUREMENT 
 def _load() -> dict:
     if not os.path.exists(PATH):
         return {}
-    with open(PATH, encoding="utf-8") as fh:
-        return json.load(fh)
+    return packedrows.load(PATH, "rights")
 
 
 def reload() -> None:

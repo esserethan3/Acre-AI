@@ -33,6 +33,8 @@ import json
 import os
 import re
 
+import packedrows
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "entity_pumpage.json")
 XW_PATH = os.path.join(ROOT, "data", "water", "pws_connections.json")
@@ -51,8 +53,7 @@ def _k(s) -> str:
 def _load() -> dict:
     if not os.path.exists(PATH):
         return {}
-    with open(PATH, encoding="utf-8") as fh:
-        return json.load(fh) or {}
+    return packedrows.load(PATH, "entities", "counties")
 
 
 @functools.lru_cache(maxsize=1)
@@ -78,9 +79,9 @@ def _county(name):
     if name in c:
         return c[name]
     want = _k(name)
-    for k, v in c.items():
+    for k in c:
         if _k(k) == want:
-            return v
+            return c[k]
     return None
 
 

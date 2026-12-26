@@ -13,12 +13,12 @@ record. And it is the wells TWDB sampled, which are not the parcel's.
 from __future__ import annotations
 
 import functools
-import json
 import math
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import packedrows                                                          # noqa: E402
 import pointgrid                                                           # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -29,12 +29,13 @@ LABEL = {"chloride": "chloride", "tds": "dissolved solids"}
 
 
 @functools.lru_cache(maxsize=1)
-def _load() -> tuple[dict, list]:
+def _load() -> tuple:
+    """(meta, {well: record}, the wells in the order filed)."""
     if not os.path.exists(PATH):
-        return {}, []
-    with open(PATH, encoding="utf-8") as fh:
-        d = json.load(fh) or {}
-    return d.get("meta") or {}, sorted((k, v) for k, v in (d.get("wells") or {}).items())
+        return {}, {}, []
+    d = packedrows.load(PATH, "wells", at=("lat", "lon"))
+    wells = d.get("wells") or {}
+    return d.get("meta") or {}, wells, list(wells)
 
 
 def reload() -> None:
@@ -47,7 +48,7 @@ def meta() -> dict:
 
 def near(lat, lon, radius_m: float = RADIUS_MI * MILE_M):
     """[(metres, well number, record), ...] nearest first; None without the store or a point."""
-    m, wells = _load()
+    m, wells, names = _load()
     if not m:
         return None
     try:
@@ -58,13 +59,12 @@ def near(lat, lon, radius_m: float = RADIUS_MI * MILE_M):
         return None
     dlat = radius_m / pointgrid.M_PER_DEG_LAT_MIN
     dlon = radius_m / (111_320.0 * max(0.2, math.cos(math.radians(la))))
-    box = [(k, v) for k, v in wells if abs(v["lat"] - la) <= dlat and abs(v["lon"] - lo) <= dlon]
+    box = packedrows.close(wells, la, lo, dlat, dlon)
     if not box:
         return []
-    d = pointgrid.distances_m(la, lo, [v["lat"] for _k, v in box], [v["lon"] for _k, v in box])
-    out = [(float(di), k, v) for di, (k, v) in zip(d, box) if di < radius_m]
-    out.sort(key=lambda t: (t[0], t[1]))
-    return out
+    d = pointgrid.distances_m(la, lo, wells.at["lat"][box], wells.at["lon"][box])
+    out = sorted((di, names[i]) for di, i in zip(d.tolist(), box) if di < radius_m)
+    return [(di, k, wells[k]) for di, k in out]
 
 
 def _rising(v: dict) -> list:

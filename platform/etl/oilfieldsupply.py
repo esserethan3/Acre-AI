@@ -34,7 +34,6 @@ digitised record effectively begins in 2000, so no report is not no well. Nothin
 from __future__ import annotations
 
 import functools
-import gzip
 import json
 import os
 import re
@@ -45,8 +44,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import districtfees                                                        # noqa: E402
 import districtoilfield                                                    # noqa: E402
 import gcdnames                                                            # noqa: E402
+import packedrows                                                          # noqa: E402
 import sdrwell                                                             # noqa: E402
-from pointgrid import MILE_M, grid, within                                 # noqa: E402
+from pointgrid import MILE_M, Points, grid, rows_within                    # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "oilfield_supply_wells.json.gz")
@@ -66,13 +66,13 @@ _VERB = {"ADOPTED_IN_RULES": "charge", "DISCRETIONARY_RATE_IN_RULES": "print", "
 
 @functools.lru_cache(maxsize=1)
 def _load():
-    """(meta, located reports as dicts, grid); ({}, [], {}) without the store."""
+    """(meta, the located reports as Points, their grid); ({}, [], {}) without the store."""
     if not os.path.exists(PATH):
         return {}, [], {}
-    with gzip.open(PATH, "rt", encoding="utf-8") as fh:
-        d = json.load(fh) or {}
-    rows = [{"tn": x[0], "use": x[1], "lat": x[2], "lon": x[3], "county": x[4], "completed": x[5], "depth_ft": x[6],
-             "plugged": bool(x[7])} for x in d.get("wells") or [] if x[2] is not None and x[3] is not None]
+    d = packedrows.load(PATH, "wells", at=("lat", "lon"), plain=True,
+                        fields=("tn", "use", "lat", "lon", "county", "completed", "depth_ft", "plugged"))
+    wells = Points.of(d.get("wells") or [])
+    rows = Points(wells.lats, wells.lons, lambda i: dict(wells[i], plugged=bool(wells[i]["plugged"])))
     return d.get("meta") or {}, rows, grid(rows)
 
 
@@ -117,7 +117,7 @@ def nearby(lat, lon, radius_m: float = RADIUS_M) -> dict | None:
         float(lat), float(lon)
     except (TypeError, ValueError):
         return None
-    near = [(rows[i], d) for i, d in within(rows, g, lat, lon, radius_m)]
+    near = rows_within(rows, g, lat, lon, radius_m)
     by_use: dict = {}
     years: dict = {}
     for w, _d in near:
@@ -131,8 +131,7 @@ def nearby(lat, lon, radius_m: float = RADIUS_M) -> dict | None:
         read = None
     depths = [w["depth_ft"] for w, _d in near if w.get("depth_ft")]
     levels, gpm, kinds, joined, ranges = [], [], {}, 0, 0
-    for w, _d in near[:JOIN_CAP]:
-        rec = sdrwell.record(w.get("county"), w["tn"]) if w.get("county") else None
+    for rec in sdrwell.records((w.get("county"), w["tn"]) for w, _d in near[:JOIN_CAP]):
         if not rec:
             continue
         joined += 1

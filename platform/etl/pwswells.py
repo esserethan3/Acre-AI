@@ -30,9 +30,10 @@ Nothing is stamped from here.
 from __future__ import annotations
 
 import functools
-import json
 import os
 import statistics
+
+import packedrows
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "pws_source_wells.json")
@@ -48,8 +49,7 @@ IS_NOT = ("where the system draws water, not a yield, not a capacity to serve an
 def _load() -> tuple[dict, dict]:
     if not os.path.exists(PATH):
         return {}, {}
-    with open(PATH, encoding="utf-8") as fh:
-        d = json.load(fh)
+    d = packedrows.load(PATH, "systems")
     return d.get("meta") or {}, d.get("systems") or {}
 
 

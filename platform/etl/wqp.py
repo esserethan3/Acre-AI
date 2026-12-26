@@ -11,9 +11,9 @@ the portal, where the results themselves stay by station id.
 from __future__ import annotations
 
 import functools
-import json
 import os
 
+import packedrows
 import pointgrid
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -27,12 +27,14 @@ ORG_WORDS = {"TCEQMAIN": "TCEQ SWQM", "USGS-TX": "USGS Texas Water Science Cente
 
 
 @functools.lru_cache(maxsize=1)
-def _load() -> tuple[dict, dict]:
+def _load() -> tuple:
+    """(the store, its stations with a place and a result, their grid)."""
     if not os.path.exists(PATH):
-        return {"meta": {}, "stations": []}, {}
-    with open(PATH, encoding="utf-8") as fh:
-        d = json.load(fh)
-    return d, pointgrid.grid(d.get("stations") or [])
+        return {"meta": {}, "stations": []}, [], {}
+    d = packedrows.load(PATH, "stations", at=("lat", "lon", "results"))
+    st = d.get("stations")
+    pts = pointgrid.Points.of(st, keep=st.at["results"] > 0 if st else None)
+    return d, pts, pointgrid.grid(pts)
 
 
 def reload() -> None:
@@ -45,19 +47,17 @@ def meta() -> dict:
 
 def nearest(lat, lon, radius_m: float = RADIUS_M) -> dict | None:
     """{"station": {...}, "m": metres, "within": stations within the radius} or None; None without a store."""
-    d, g = _load()
-    st = d.get("stations") or []
-    if not st:
+    d, pts, g = _load()
+    if not d.get("stations"):
         return None
     try:
-        hits = pointgrid.within(st, g, float(lat), float(lon), radius_m)
+        hits = pointgrid.within(pts, g, float(lat), float(lon), radius_m)
     except (TypeError, ValueError):
         return None
-    hits = [(i, m) for i, m in hits if (st[i].get("results") or 0) > 0]
     if not hits:
         return {"station": None, "m": None, "within": 0}
-    i, m = min(hits, key=lambda h: h[1])
-    return {"station": st[i], "m": m, "within": len(hits)}
+    i, m = hits[0]
+    return {"station": pts[i], "m": m, "within": len(hits)}
 
 
 def _dist(m: float) -> str:

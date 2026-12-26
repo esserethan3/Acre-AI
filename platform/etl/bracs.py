@@ -10,12 +10,12 @@ Salinity changes with depth and place. The site line says so.
 from __future__ import annotations
 
 import functools
-import json
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from pointgrid import MILE_M, grid, within  # noqa: E402
+import packedrows                           # noqa: E402
+from pointgrid import MILE_M, Points, grid, rows_within  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "bracs.json")
@@ -26,9 +26,9 @@ RADIUS_M = 5 * MILE_M
 def _load():
     if not os.path.exists(PATH):
         return {"meta": {}, "wells": []}, None
-    with open(PATH, encoding="utf-8") as fh:
-        d = json.load(fh)
-    return d, grid(d.get("wells") or [])
+    d = packedrows.load(PATH, "wells", at=("lat", "lon"))
+    d["wells"] = Points.of(d.get("wells") or [])
+    return d, grid(d["wells"])
 
 
 def reload() -> None:
@@ -55,7 +55,7 @@ def nearby(lat, lon, radius_m: float = RADIUS_M) -> list[dict] | None:
     if g is None:                               # no store; available() said so already
         return None
     pts = d.get("wells") or []
-    return [{"well": pts[i], "m": round(m, 1)} for i, m in within(pts, g, la, lo, radius_m)]
+    return [{"well": w, "m": round(m, 1)} for w, m in rows_within(pts, g, la, lo, radius_m)]
 
 
 def class_bounds(term: str) -> str:

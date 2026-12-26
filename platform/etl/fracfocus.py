@@ -27,15 +27,16 @@ credited to FracFocus; nothing is stamped and nothing feeds a score.
 from __future__ import annotations
 
 import functools
-import gzip
-import json
 import os
 import re
 import statistics
 import sys
+from array import array
+from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from pointgrid import MILE_M, grid, within                                 # noqa: E402
+import packedrows                                                          # noqa: E402
+from pointgrid import MILE_M, Points, grid, rows_within                    # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "fracfocus_tx.json.gz")
@@ -47,17 +48,46 @@ CREDIT = "FracFocus Chemical Disclosure Registry, run by GWPC and IOGCC"
 
 
 @functools.lru_cache(maxsize=1)
+def _read():
+    """(meta, every job as a dict, the measurable jobs, their grid, columns(), how many jobs of each county are not
+    measured from)."""
+    if not os.path.exists(PATH):
+        return {}, [], [], {}, {}, Counter()
+    import numpy as np
+    apis, ends = array("q"), array("i")
+    measured: list[bool] = []
+    clear: list[bool] = []
+    unplaced: Counter = Counter()
+
+    def each(block: list) -> None:
+        for j in block:
+            a, e = str(j.get("api10") or ""), str(j.get("job_end") or "")
+            apis.append(int(a) if len(a) == 10 and a.isdigit() else 0)
+            ends.append(int(e[:10].replace("-", "")) if e else 0)
+            clear.append(not j.get("volume_conflict"))
+            measured.append(_measured(j))
+            if not measured[-1]:
+                unplaced[_ckey(j.get("county"))] += 1
+
+    d = packedrows.load(PATH, "jobs", at=("lat", "lon", "water_gal"), each=each, plain=True, fields="meta/fields")
+    rows = d.get("jobs") or packedrows.Rows()
+    placed = Points.of(rows, keep=measured)
+    cols = {"api": np.array(apis, dtype=np.int64), "end": np.array(ends, dtype=np.int32),
+            "clear": np.array(clear, dtype=bool), "measured": np.array(measured, dtype=bool),
+            **{f: rows.at.get(f, np.zeros(0)) for f in ("lat", "lon", "water_gal")}}
+    return d.get("meta") or {}, rows, placed, grid(placed), cols, unplaced
+
+
 def _load():
     """(meta, every job as a dict, the measurable jobs, their grid); ({}, [], [], {}) without the store."""
-    if not os.path.exists(PATH):
-        return {}, [], [], {}
-    with gzip.open(PATH, "rt", encoding="utf-8") as fh:
-        d = json.load(fh) or {}
-    m = d.get("meta") or {}
-    fields = m.get("fields") or []
-    rows = [dict(zip(fields, j)) for j in d.get("jobs") or []]
-    placed = [j for j in rows if j.get("lat") is not None and j.get("lon") is not None and _measured(j)]
-    return m, rows, placed, grid(placed)
+    return _read()[:4]
+
+
+def columns() -> dict:
+    """Every job's API number (ten digits, 0 where it gives none), the day it ended (yyyymmdd, 0 without one), whether
+    its disclosures agree on its volume (clear), whether it is measured from, its place and its base water, as arrays;
+    {} without the store."""
+    return _read()[4]
 
 
 def _measured(j: dict) -> bool:
@@ -67,7 +97,7 @@ def _measured(j: dict) -> bool:
 
 
 def reload() -> None:
-    _load.cache_clear()
+    _read.cache_clear()
 
 
 def meta() -> dict:
@@ -97,13 +127,12 @@ def nearby(lat, lon) -> dict | None:
     m, _rows, placed, g = _load()
     if not m:
         return None
-    hits = within(placed, g, lat, lon, RADIUS_M)
-    out = {"n_5": sum(1 for _i, d in hits if d < NEAR_M), "n_10": len(hits), "by_year": {}, "first_year": None,
+    jobs = rows_within(placed, g, lat, lon, RADIUS_M)
+    out = {"n_5": sum(1 for _j, d in jobs if d < NEAR_M), "n_10": len(jobs), "by_year": {}, "first_year": None,
            "last_year": None, "with_water": 0, "water_gal": 0.0, "median_gal": None, "latest": None, "conflicts": 0,
            "form4": 0, "sourced": 0, "sources": {}, "by_rrc": 0}
-    if not hits:
+    if not jobs:
         return out
-    jobs = [(placed[i], d) for i, d in hits]
     for j, _d in jobs:
         y = int(j["job_end"][:4])
         out["by_year"][y] = out["by_year"].get(y, 0) + 1
@@ -133,7 +162,7 @@ def county_unplaced(county) -> int:
     k = _ckey(county)
     if not k:
         return 0
-    return sum(1 for j in _load()[1] if _ckey(j.get("county")) == k and not _measured(j))
+    return _read()[5][k]
 
 
 def _af(gal: float) -> str:

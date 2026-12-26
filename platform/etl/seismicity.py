@@ -18,13 +18,13 @@ finding about the ground under a parcel, and the plans' operating limits are not
 from __future__ import annotations
 
 import functools
-import gzip
 import json
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from pointgrid import grid, within                                         # noqa: E402
+import packedrows                                                                  # noqa: E402
+from pointgrid import Points, grid, within                                         # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 EVENTS = os.path.join(ROOT, "data", "water", "seismicity.json.gz")
@@ -33,18 +33,22 @@ SRA_META = os.path.join(ROOT, "data", "overlays", "sra.meta.json")
 NEAR_M = 25_000
 M3_SEARCH_M = 100_000
 DENSE_FROM = "2017"
+FIELDS = ("id", "time", "lat", "lon", "depth_km", "mag", "mag_type", "net", "status")
 
 
 @functools.lru_cache(maxsize=1)
 def _events():
-    """(meta, events as dicts, grid); ({}, [], {}) without the store."""
+    """(meta, the events as Points, their grid, when each was as filed, its magnitude, nan where none is stated);
+    ({}, [], {}, [], []) without the store."""
     if not os.path.exists(EVENTS):
-        return {}, [], {}
-    with gzip.open(EVENTS, "rt", encoding="utf-8") as fh:
-        d = json.load(fh) or {}
-    ev = [{"id": e[0], "time": e[1], "lat": e[2], "lon": e[3], "depth_km": e[4], "mag": e[5], "mag_type": e[6],
-           "net": e[7], "status": e[8]} for e in d.get("events") or []]
-    return d.get("meta") or {}, ev, grid(ev)
+        return {}, [], {}, [], []
+    import numpy as np
+    when: list = []
+    d = packedrows.load(EVENTS, "events", at=("lat", "lon", "mag"), fields=FIELDS,
+                        each=lambda block: when.extend(e["time"] for e in block))
+    rows = d.get("events") or packedrows.Rows()
+    ev = Points(rows.at["lat"], rows.at["lon"], rows.__getitem__) if rows else []
+    return d.get("meta") or {}, ev, grid(ev), np.array(when, dtype="S"), rows.at["mag"] if rows else []
 
 
 @functools.lru_cache(maxsize=1)
@@ -89,23 +93,28 @@ def _mag(e: dict) -> str:
 
 def nearby(lat, lon, radius_m: float = NEAR_M) -> dict | None:
     """What the catalogue holds near the point; None without the store or a usable point."""
-    m, ev, g = _events()
+    _m, ev, g, when, mag = _events()
     if not ev:
         return None
     try:
         float(lat), float(lon)
     except (TypeError, ValueError):
         return None
-    wide = [(ev[i], d) for i, d in within(ev, g, lat, lon, M3_SEARCH_M)]
-    near = [(e, d) for e, d in wide if d < radius_m]
-    sized = [(e, d) for e, d in near if e.get("mag") is not None]
-    m3 = [(e, d) for e, d in wide if (e.get("mag") or 0) >= 3.0]
-    return {"n": len(near), "dense": sum(1 for e, _d in near if e["time"][:4] >= DENSE_FROM),
-            "first": min((e["time"] for e, _d in near), default=None),
-            "largest": max(sized, key=lambda t: (t[0]["mag"], t[0]["time"])) if sized else None,
-            "latest": max(near, key=lambda t: t[0]["time"]) if near else None,
-            "m3_near": sum(1 for _e, d in m3 if d < radius_m),
-            "nearest_m3": m3[0] if m3 else None, "searched_m": radius_m}
+    wide = within(ev, g, lat, lon, M3_SEARCH_M)                             # hundreds round some places: by the arrays
+    near = [(i, d) for i, d in wide if d < radius_m]
+    sized = [(i, d) for i, d in near if mag[i] == mag[i]]
+    m3 = [(i, d) for i, d in wide if mag[i] >= 3.0]
+    largest = max(sized, key=lambda t: (mag[t[0]], when[t[0]])) if sized else None
+    latest = max(near, key=lambda t: when[t[0]]) if near else None
+    said = {t[0]: ev[t[0]] for t in (largest, latest, m3[0] if m3 else None) if t}      # one event told twice is one
+
+    def told(t):
+        return (said[t[0]], t[1]) if t else None
+
+    return {"n": len(near), "dense": sum(1 for i, _d in near if when[i][:4] >= DENSE_FROM.encode()),
+            "first": bytes(min(when[i] for i, _d in near)).decode() if near else None,
+            "largest": told(largest), "latest": told(latest), "m3_near": sum(1 for _i, d in m3 if d < radius_m),
+            "nearest_m3": told(m3[0] if m3 else None), "searched_m": radius_m}
 
 
 def clause(lat, lon, county=None) -> str | None:

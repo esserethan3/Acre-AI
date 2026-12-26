@@ -602,16 +602,18 @@ time goes, `suite_profile.py` (2026-12-13) runs it as itself with a mark after e
     python3 platform/qa/suite_profile.py OUT.json
     python3 platform/qa/suite_profile.py --self-test
 
-It records each block's seconds and the process's resident memory as the block begins, each `release_stores()` call
-with the memory before and after it, and `json.load`'s calls and seconds by file. `OUT.json` holds them, and the
-slowest blocks and the files read most are printed as the suite ends. A header is marked only where a statement can
-follow it: a comment at the left margin, outside every bracket and block, found with the tokenizer, so a line of a
-fixture string that looks like a header is left alone. It runs the whole suite, so never beside `checks.sh` or
-another run of the suite; a run takes the suite's own time.
+It records each block's seconds and the process's resident memory as the block begins, each `release_stores()`
+call with the memory before and after it, and the calls and seconds of `json.load` and `packedrows.load` by file.
+`OUT.json` holds them, and the slowest blocks and the files read most are printed as the suite ends. A header is
+marked only where a statement can follow it: a comment at the left margin, outside every bracket and block, found
+with the tokenizer, so a line of a fixture string that looks like a header is left alone. It runs the whole suite,
+so never beside `checks.sh` or another run of the suite; a run takes the suite's own time.
 
 What it found that day, and what was changed, is in `platform/docs/oilfield-water.md` ("The ETL suite's store
-release" and the section after it). Two figures to hold a later run against: 419 seconds for the suite alone on the
-session's machine, and a peak of 5.21 GB, under the 8 GB of the runner. A reader kept through the releases
+release" and the section after it). Two figures to hold a later run against: 419 seconds for the suite alone on
+the session's machine, and a peak of 5.21 GB, under the 8 GB of the runner. A reader kept through the releases
 (`KEPT_READERS` in the suite) can cost memory at that peak. Before adding one, run the profiler with it kept and
-compare three points with a run without it: the peak, the highest point after the peak, and the end. The production
-index was added that way, 434 MB that raised none of the three; a county's wells were tried and left out.
+compare three points with a run without it: the peak, the highest point after the peak, and the end. The
+production index was added that way, 434 MB that raised none of the three; a county's wells were tried and left
+out. Since the stores are held packed (2026-12-25) the peak is 3.3 GB. The protection depths' tables, kept since
+2026-11-15, hold 85 MB in place of 450, and the one reading they now share is kept with them.

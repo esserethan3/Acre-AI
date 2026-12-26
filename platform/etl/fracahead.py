@@ -24,20 +24,22 @@ counted as not reached. No operator, lease or well name is read.
 from __future__ import annotations
 
 import functools
-import gzip
-import json
 import os
 import statistics
 import sys
+from array import array
+from bisect import bisect_right
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import drillingpermits                                                     # noqa: E402
 import fracfocus                                                           # noqa: E402
 import oilwells                                                            # noqa: E402
+import packedrows                                                          # noqa: E402
 from oildesign import play_of                                              # noqa: E402
 
 MILE_M = drillingpermits.MILE_M
 RADII_MI = (5.0, 10.0)
+TEXAS = 42_00_000000                # the state's code before a county's three digits and a well's five
 MONTHS = 24                        # the permits issued, and the play's jobs ended, in the 24 months to each file's date
 MIN_PLAY_JOBS = 50                 # a play's median job is said from this many disclosed horizontal jobs
 GAL_PER_ACRE_FOOT = fracfocus.GAL_PER_ACRE_FOOT
@@ -51,79 +53,102 @@ def _iso(v: int) -> str:
 
 
 @functools.lru_cache(maxsize=1)
-def _jobs_by_api() -> dict:
-    """{api10: the latest job end disclosed for it}, every job of the store, placed or not."""
-    _m, rows, _placed, _g = fracfocus._load()
-    out: dict = {}
-    for j in rows:
-        a, e = j.get("api10"), j.get("job_end")
-        if a and e and e > out.get(a, ""):
-            out[a] = e
-    return out
+def _jobs_by_api() -> tuple:
+    """(API numbers in order, the latest day a job ended that is disclosed for each: yyyymmdd), every job of the store,
+    placed or not."""
+    import numpy as np
+    c = fracfocus.columns()
+    if not c:
+        return np.zeros(0, dtype=np.int64), np.zeros(0, dtype=np.int32)
+    order = np.lexsort((c["end"], c["api"]))
+    a, e = c["api"][order], c["end"][order]
+    last = (a > 0) & (e > 0) & np.append(a[1:] != a[:-1], True)
+    return a[last], e[last]
+
+
+def _last_job(api: int) -> int:
+    """The latest day a job ended that is disclosed for an API number (ten digits), 0 where none is."""
+    apis, ends = _jobs_by_api()
+    i = int(apis.searchsorted(api))
+    return int(ends[i]) if i < len(apis) and apis[i] == api else 0
 
 
 @functools.lru_cache(maxsize=1)
-def _horizontal_apis() -> frozenset:
-    """The API numbers (api10) a horizontal new-hole permit of the permit file's ten years was issued for, placed or
-    not: the store keeps the permits it found no position for in its meta (`unplaced`, drilling-permits-2), so a
-    well the GIS viewer does not map still has its jobs counted in its play."""
+def _horizontal_apis():
+    """The API numbers (ten digits, an array in order) a horizontal new-hole permit of the permit file's ten years was
+    issued for, placed or not: the store keeps the permits it found no position for in its meta (`unplaced`,
+    drilling-permits-2), so a well the GIS viewer does not map still has its jobs counted in its play."""
+    import numpy as np
     m, c = drillingpermits._load()
     if not m:
-        return frozenset()
-    import numpy as np
+        return np.zeros(0, dtype=np.int64)
     keep = np.isin(c["type"], drillingpermits.NEW_HOLE) & ((c["hd"] & drillingpermits.HORIZONTAL) > 0)
     u = m.get("unplaced") or {}
     rest = {int(a) for a, t, h in zip(u.get("api") or [], u.get("type") or [], u.get("hd") or [])
             if str(t).isdigit() and int(t) in drillingpermits.NEW_HOLE and int(h) & drillingpermits.HORIZONTAL}
-    return frozenset(f"42{int(a):08d}" for a in set(np.unique(c["api"][keep]).tolist()) | rest)
+    return np.array(sorted({TEXAS + int(a) for a in set(np.unique(c["api"][keep]).tolist()) | rest}), dtype=np.int64)
 
 
-@functools.lru_cache(maxsize=8)
+@functools.lru_cache(maxsize=1)
+def _by_play() -> tuple:
+    """({play: the base water (gallons) of each of its horizontal jobs disclosed with a volume that ended in the MONTHS
+    to FracFocus's file, each job in the play where it lies}, the first day (yyyymmdd) of those months, the file's own
+    date); ({}, 0, "") without the stores."""
+    asof = str(fracfocus.meta().get("as_of") or "")
+    c = fracfocus.columns()
+    if len(asof) < 10 or not c:
+        return {}, 0, ""
+    import numpy as np
+    t0, end = drillingpermits.months_before(asof, MONTHS), int(asof[:10].replace("-", ""))
+    water = c["water_gal"]
+    of = np.nonzero(c["measured"] & c["clear"] & (np.nan_to_num(water) != 0) & (c["end"] > t0) & (c["end"] <= end)
+                    & np.isin(c["api"], _horizontal_apis()) & ~np.isnan(c["lat"]) & ~np.isnan(c["lon"]))[0]
+    out: dict = {}
+    for g, la, lo in zip(water[of].tolist(), c["lat"][of].tolist(), c["lon"][of].tolist()):
+        out.setdefault(play_of(None, la, lo), []).append(g)
+    return out, t0, asof
+
+
 def play_jobs(play: str) -> dict | None:
-    """{n, p25, median, p75, from, to} of the base water (gallons) of the play's horizontal jobs disclosed with a volume
-    that ended in the MONTHS to FracFocus's file, each job in the play where it lies; None under MIN_PLAY_JOBS jobs, for a
-    place outside the named plays, or without the stores."""
+    """{n, p25, median, p75, from, to} of the base water (gallons) of the play's jobs (_by_play); None under
+    MIN_PLAY_JOBS jobs, for a place outside the named plays, or without the stores."""
     if play not in NAMED_PLAYS:
         return None
-    m, _rows, placed, _g = fracfocus._load()
-    asof = str(m.get("as_of") or "")
-    if len(asof) < 10:
-        return None
-    t0 = _iso(drillingpermits.months_before(asof, MONTHS))
-    hz = _horizontal_apis()
-    gal = [float(j["water_gal"]) for j in placed
-           if j.get("water_gal") and not j.get("volume_conflict") and t0 < (j.get("job_end") or "") <= asof
-           and j.get("api10") in hz and play_of(None, j["lat"], j["lon"]) == play]
+    by, t0, asof = _by_play()
+    gal = by.get(play) or []
     if len(gal) < MIN_PLAY_JOBS:
         return None
     q = statistics.quantiles(gal, n=4)
-    return {"n": len(gal), "p25": q[0], "median": statistics.median(gal), "p75": q[2], "from": t0, "to": asof}
+    return {"n": len(gal), "p25": q[0], "median": statistics.median(gal), "p75": q[2], "from": _iso(t0), "to": asof}
+
+
+def _day(filed: str | None) -> int:
+    """A filed date as a number that sorts as its text does: 2025-11-15 as 20251115, a month alone as 20251100."""
+    return int((filed or "0").replace("-", "").ljust(8, "0"))
 
 
 @functools.lru_cache(maxsize=32)
-def _compl(cc: str) -> dict:
-    """{api: the latest completion date the Full Wellbore file gives} for a county code's well bores, read from its
-    file in the oil wells store and only that kept: a big county's records hold about 100 MB once read, its dates a few."""
+def _compl(cc: str) -> tuple:
+    """(the API numbers of a county code's well bores in order, the completion date the Full Wellbore file gives each,
+    _day), read from its file in the oil wells store and only that kept."""
+    got: list = []
     p = os.path.join(oilwells.DIR, f"{cc}.json.gz")
-    if not os.path.exists(p):
-        return {}
-    with gzip.open(p, "rt", encoding="utf-8") as fh:
-        wells = (json.load(fh) or {}).get("wells") or []
-    out: dict = {}
-    for w in wells:
-        a, c = w.get("api"), w.get("compl") or ""
-        if a and c > out.get(a, ""):
-            out[a] = c
-    return out
+    if os.path.exists(p):
+        packedrows.load(p, "wells", kept=False, each=lambda ws: got.extend(
+            (int(w["api"]), _day(w.get("compl"))) for w in ws if w.get("api")))
+    got.sort()
+    return array("I", (a for a, _d in got)), array("I", (d for _a, d in got))
 
 
 def _completed(api8: str, since: str) -> bool:
     """The Full Wellbore file shows the well bore completed on or after `since` (YYYY-MM-DD)."""
-    return _compl(api8[:3]).get(api8, "") >= since
+    apis, days = _compl(api8[:3])
+    i = bisect_right(apis, int(api8)) - 1                      # a number filed twice: the later of its dates
+    return i >= 0 and apis[i] == int(api8) and days[i] >= _day(since)
 
 
 def reload() -> None:
-    for f in (_jobs_by_api, _horizontal_apis, play_jobs, _compl):
+    for f in (_jobs_by_api, _horizontal_apis, _by_play, _compl):
         f.cache_clear()
 
 
@@ -150,11 +175,10 @@ def ahead(lat, lon) -> dict | None:
             latest[a] = (iss, int(c["spud"][j]), d)
     if not latest:
         return None
-    jobs = _jobs_by_api()
     rings = {r: {"permitted": 0, "fracked": 0, "completed": 0, "ahead": 0, "spudded": 0} for r in RADII_MI}
     for a, (iss, spud, d) in latest.items():
         since, a8 = _iso(iss), f"{a:08d}"
-        fr = jobs.get(f"42{a8}", "") >= since
+        fr = _last_job(TEXAS + a) >= iss
         co = not fr and _completed(a8, since)
         for r in RADII_MI:
             if d < r * MILE_M:

@@ -48,8 +48,9 @@ in its aquifer. It is never a test of the parcel being looked at.
 from __future__ import annotations
 
 import functools
-import json
 import os
+
+import packedrows
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "gwdb_chemistry.json")
@@ -89,8 +90,7 @@ PRETTY_UNIT = {"ug/L": "µg/L", "uS/cm": "µS/cm", "ratio": "", "standard units"
 def _load() -> dict:
     if not os.path.exists(PATH):
         return {"meta": {}, "wells": {}}
-    with open(PATH, encoding="utf-8") as fh:
-        return json.load(fh)
+    return packedrows.load(PATH, "wells")
 
 
 def reload() -> None:

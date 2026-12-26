@@ -19,13 +19,12 @@ capacity or a yield.
 from __future__ import annotations
 
 import functools
-import json
-import math
 import os
 from collections import Counter
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import packedrows                                                          # noqa: E402
 import pointgrid                                                           # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -37,8 +36,7 @@ MILE_KM = 1.609344
 def _load() -> dict:
     if not os.path.exists(PATH):
         return {}
-    with open(PATH, encoding="utf-8") as fh:
-        return json.load(fh) or {}
+    return packedrows.load(PATH, "wells", at=("lat", "lon"))
 
 
 def reload() -> None:
@@ -64,9 +62,8 @@ def within(lat, lon, radius_km: float = MILE_KM) -> list[tuple[float, dict]]:
         return []
     box = radius_km / 100.0
     out = []
-    for w in d.get("wells") or []:
-        if w.get("lat") is None or abs(w["lat"] - lat) > box or abs(w["lon"] - lon) > box:
-            continue
+    wells = d.get("wells") or []
+    for w in (wells[i] for i in packedrows.close(wells, lat, lon, box, box)):
         km = _km(lat, lon, w["lat"], w["lon"])
         if km <= radius_km:
             out.append((km, w))

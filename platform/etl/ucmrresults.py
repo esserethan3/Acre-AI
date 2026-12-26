@@ -22,8 +22,9 @@ They are not raw groundwater and never a finding about a parcel.
 from __future__ import annotations
 
 import functools
-import json
 import os
+
+import packedrows
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "ucmr.json")
@@ -36,8 +37,7 @@ MAX_NAMED = 3
 def _load():
     if not os.path.exists(PATH):
         return {}, {}
-    with open(PATH, encoding="utf-8") as fh:
-        d = json.load(fh)
+    d = packedrows.load(PATH, "cycles/*")
     return d.get("meta") or {}, d.get("cycles") or {}
 
 

@@ -36,14 +36,15 @@ def _load() -> tuple[dict, list[dict], list[tuple], dict]:
         return {}, [], [], {}
     with gzip.open(PATH, "rt", encoding="utf-8") as fh:
         d = json.load(fh)
+    import numpy as np
     cols = d.get("columns") or []
-    rows = [dict(zip(cols, r["p"]), paths=r["paths"]) for r in d.get("lines") or []]
+    rows = [dict(zip(cols, r["p"]), paths=[np.array(p, dtype=float) for p in r["paths"]]) for r in d.get("lines") or []]
     pieces: list[tuple] = []
     grid: dict = {}
     for i, r in enumerate(rows):
         for pi, path in enumerate(r["paths"]):
             for s in range(0, len(path) - 1, CHUNK):
-                part = path[s:s + CHUNK + 1]
+                part = path[s:s + CHUNK + 1].tolist()
                 xs, ys = [q[0] for q in part], [q[1] for q in part]
                 k = len(pieces)
                 pieces.append((i, pi, s, len(part)))
@@ -101,9 +102,8 @@ def nearest(lat, lon, radius_m: float = NEAREST_M) -> dict | None:
                     continue
                 seen.add(k)
                 i, pi, s, n = pieces[k]
-                path = rows[i]["paths"][pi]
-                for j in range(s, s + n - 1):
-                    a, b = path[j], path[j + 1]
+                part = rows[i]["paths"][pi][s:s + n].tolist()
+                for j, (a, b) in enumerate(zip(part, part[1:]), s):
                     ax, ay = (a[0] - lon) * kx, (a[1] - lat) * ky
                     dx, dy = (b[0] - a[0]) * kx, (b[1] - a[1]) * ky
                     ll = dx * dx + dy * dy
@@ -118,7 +118,7 @@ def nearest(lat, lon, radius_m: float = NEAREST_M) -> dict | None:
     if dist < ON_M:
         where: str | None = "on"
     else:
-        sd = side(row["paths"][pi], j, t, lat, lon, kx, ky)
+        sd = side(row["paths"][pi].tolist(), j, t, lat, lon, kx, ky)
         if sd == "end":
             where = "end"
         elif row.get("seaward") in ("L", "R"):

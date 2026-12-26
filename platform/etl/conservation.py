@@ -20,8 +20,9 @@ Nothing is stamped.
 from __future__ import annotations
 
 import functools
-import json
 import os
+
+import packedrows
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "water_conservation.json")
@@ -32,8 +33,8 @@ def _load() -> dict:
     if not os.path.exists(PATH):
         return {}
     try:
-        with open(PATH, encoding="utf-8") as fh:
-            return json.load(fh)
+        return packedrows.load(PATH, "requirements", "total_gpcd_reported", "current_goals", "planning_gpcd",
+                               "bmps_implemented", "regional_goals", "recommended_projects")
     except (OSError, ValueError):
         return {}
 

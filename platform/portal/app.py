@@ -78,6 +78,7 @@ import programgeo                                                          # noq
 import market as housingmarket                                            # noqa: E402
 import levees                                                             # noqa: E402
 import heritage                                                           # noqa: E402
+import packedrows                                                          # noqa: E402
 import sdrwell                                                             # noqa: E402
 from personas import fits, fit_line                                       # noqa: E402
 import industrialscore as isc                                             # noqa: E402
@@ -293,13 +294,15 @@ def warm_index() -> dict:
 
 # The evidence stores behind the site lines (the drillers' reports, the USGS and GWDB
 # well sets, the BRACS geology, the water-system areas, the water-quality stations …)
-# are statewide files each module loads on first use and keeps. Measured on this
-# hardware: the first site page of a fresh process spent 24–48 s loading them and
-# 0.14 s on every later parcel. Whoever opened the first parcel paid it. They are
-# loaded here instead, on the start-up thread after the index, by rendering every
-# line once for one real parcel the index holds (the first with a position — not a
-# demo parcel, not a fixture). A site request that arrives mid-warm waits for it
-# rather than loading the same stores a second time on another thread.
+# are statewide files each module loads on first use and keeps. Measured on 2026-12-26:
+# read whole, the 143 site lines of a fresh process took 33 s and 4.3 GB, most of it for
+# the first parcel. The long tables are now held packed (platform/etl/packedrows.py) and
+# Python's cycle collector is held off while they are read (packedrows.steady): 20 s and
+# 1.1 GB. Whoever opened the first parcel paid it. They are loaded here instead, on the
+# start-up thread after the index, by rendering every line once for one real parcel the
+# index holds (the first with a position — not a demo parcel, not a fixture). A site
+# request that arrives before that is done waits for it rather than loading the same
+# stores a second time on another thread.
 _stores_warm: dict = {"state": "cold", "seconds": None, "at": None, "error": None, "lines": None}
 _stores_ready = threading.Event()
 STORES_WAIT = 180.0                              # longest a site request waits on the warm before loading for itself
@@ -320,16 +323,17 @@ def warm_stores() -> dict:
         rec = index_row(row[0], row[1]) if row else None
         if rec is None:
             raise RuntimeError("no parcel with a position in the index")
-        for k, fn in LINES.items():
-            try:
-                fn(rec)
-            except Exception:                    # noqa: BLE001 — one store failing must not stop the others warming
-                failed.append(k)
-        for name, fn in (("county_rules", _rules_spec), ("district_rules", rd.district_rules)):
-            try:
-                fn()                             # the rule files: seconds of YAML parsing, paid here rather than by the first report
-            except Exception:                    # noqa: BLE001
-                failed.append(name)
+        with packedrows.steady():
+            for k, fn in LINES.items():
+                try:
+                    fn(rec)
+                except Exception:                # noqa: BLE001 — one store failing must not stop the others warming
+                    failed.append(k)
+            for name, fn in (("county_rules", _rules_spec), ("district_rules", rd.district_rules)):
+                try:
+                    fn()                         # the rule files: YAML, parsed here rather than by the first report
+                except Exception:                # noqa: BLE001
+                    failed.append(name)
         try:
             prewarm_counties([r["county"] for r in q("select county, max(updated) as u from sites group by county order by u desc limit ?", (COUNTY_WARM_MAX,))])
         except Exception:                        # noqa: BLE001
@@ -375,8 +379,9 @@ def prewarm_counties(counties) -> None:
 
 
 def await_stores() -> None:
-    """A site request that lands while the stores warm waits for them (bounded) instead of loading them twice."""
-    if _stores_warm["state"] == "warming":
+    """A site request that lands while the stores warm, or while the index opens before them, waits for them (bounded)
+    instead of loading them twice: until the index is open it would wait for that all the same."""
+    if _stores_warm["state"] in ("queued", "warming"):
         _stores_ready.wait(timeout=STORES_WAIT)
 
 
@@ -416,6 +421,9 @@ def start_warm() -> None:
         else:
             _stores_warm.update({"state": "off"}); _stores_ready.set()
 
+    if _stores_warm["state"] == "cold" and "0" not in (os.environ.get("ACRE_INDEX_WARM"),
+                                                       os.environ.get("ACRE_STORES_WARM")):
+        _stores_warm["state"] = "queued"
     threading.Thread(target=run, name="acre-index-warm", daemon=True).start()
 
 

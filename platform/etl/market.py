@@ -21,6 +21,8 @@ import json
 import math
 import os
 
+import packedrows
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 ACS_PATH = os.path.join(ROOT, "data", "market", "acs5_2024_tx.json.gz")
 HPI_PATH = os.path.join(ROOT, "data", "market", "fhfa_hpi_tx.json.gz")
@@ -35,34 +37,29 @@ LOW_RELIABILITY_CV = 0.30
 def _acs() -> dict | None:
     if not os.path.exists(ACS_PATH):
         return None
-    with gzip.open(ACS_PATH, "rt", encoding="utf-8") as fh:
-        return json.load(fh)
+    return packedrows.load(ACS_PATH, "tracts")
 
 
 @functools.lru_cache(maxsize=1)
 def _hpi() -> dict | None:
     if not os.path.exists(HPI_PATH):
         return None
-    with gzip.open(HPI_PATH, "rt", encoding="utf-8") as fh:
-        d = json.load(fh)
-    return d
-
-
-def _gz(path: str) -> dict | None:
-    if not os.path.exists(path):
-        return None
-    with gzip.open(path, "rt", encoding="utf-8") as fh:
-        return json.load(fh)
+    return packedrows.load(HPI_PATH, "tracts")
 
 
 @functools.lru_cache(maxsize=1)
 def _fmr() -> dict | None:
-    return _gz(FMR_PATH)
+    if not os.path.exists(FMR_PATH):
+        return None
+    return packedrows.load(FMR_PATH, "safmr", {"zcta": {"corners": packedrows.boxed}})
 
 
 @functools.lru_cache(maxsize=1)
 def _ag() -> dict | None:
-    return _gz(AG_PATH)
+    if not os.path.exists(AG_PATH):
+        return None
+    with gzip.open(AG_PATH, "rt", encoding="utf-8") as fh:
+        return json.load(fh)
 
 
 def reload() -> None:
@@ -80,8 +77,7 @@ COUNTIES_PATH = os.path.join(ROOT, "data", "boundaries", "tx_counties.geojson")
 def _county_names() -> dict:
     """county name (lower case) -> 5-digit FIPS, from the tracked county boundaries; {} without them."""
     try:
-        with open(COUNTIES_PATH, encoding="utf-8") as fh:
-            return {str(f["properties"]["name"]).lower(): str(f["properties"]["fips"]).zfill(5) for f in json.load(fh)["features"]}
+        return {str(p["name"]).lower(): str(p["fips"]).zfill(5) for p in packedrows.properties(COUNTIES_PATH)}
     except (OSError, ValueError, KeyError):
         return {}
 
@@ -283,10 +279,8 @@ def _zcta_at(lat, lon) -> dict | None:
         return None
     pad = ZCTA_EDGE_M / 111_000.0 * 2
     hit, near = None, False
-    for z in d.get("zcta") or []:
-        b = z["bbox"]
-        if lo < b[0] - pad or lo > b[2] + pad or la < b[1] - pad or la > b[3] + pad:
-            continue
+    zs = d.get("zcta") or []
+    for z in (zs[i] for i in packedrows.touching(zs, lo - pad, la - pad, lo + pad, la + pad)):
         if hit is None and _inside(lo, la, z["rings"]):
             hit = z
         if not near and _edge_m(lo, la, z["rings"]) <= ZCTA_EDGE_M:

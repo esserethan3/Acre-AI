@@ -185,12 +185,16 @@ def _d(*paths: str) -> dict[str, str | None]:
 
 
 @functools.lru_cache(maxsize=16)
-def _county_wells(cc: str) -> dict[str, dict]:
-    return {w["api"]: w for w in (oilwells.county(cc) or [])}
+def _county_wells(cc: str) -> tuple:
+    """A county's well bores, and where each stands among them by its API number: kept together, so that a place is
+    never read out of a list made from another copy of the file."""
+    ws = oilwells.county(cc)
+    return ws, {w["api"]: i for i, w in enumerate(ws)}
 
 
 def _well(api: str) -> dict | None:
-    return _county_wells(api[:3]).get(api)
+    ws, at = _county_wells(api[:3])
+    return ws[at[api]] if api in at else None
 
 
 def reload() -> None:
@@ -656,7 +660,7 @@ def _similar(key: str, wells: list[dict]) -> dict:
     year = oildesign.own_first_year(w["api"], first) if own and first else None
     whole = oildesign.first_year_on_file(year)
     need = oildesign.FIRST_YEAR_MIN_PRODUCING
-    mine = oilwells.landing(w["lat"], w["lon"], w)
+    mine = oilwells.landing(w)
     near = oilwells.within(w["lat"], w["lon"], oildesign.RADIUS_MI * oilwells.MILE_M) or []
     hz = [(d, x) for d, x in near if x.get("horizontal") and x["api"] != w["api"]]
     alone = [(d, x, b) for d, x in hz for b in [oildesign.first_year_boe_per_kft(x)] if b and _sole(x["api"])]
@@ -717,7 +721,7 @@ def _geology(wells: list[dict]) -> dict:
         bits = [f"total depth {_n(w['td'])} ft" + (" (true vertical)" if hz else "") if w.get("td") else None,
                 f"completed {w.get('compl') or w.get('orig_compl')}" if (w.get("compl") or w.get("orig_compl")) else None]
         if hz:
-            land = oilwells.landing(w["lat"], w["lon"], w)
+            land = oilwells.landing(w)
             bits += [f"a horizontal with {_n(w['lateral_ft'])} ft of lateral" if w.get("lateral_ft") else "a horizontal",
                      ("landed " + (land if land.startswith(("below ", "above ")) else "in the " + land)
                       + " by the formation tops filed for it and around it") if land else None]

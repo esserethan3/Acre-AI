@@ -90,10 +90,10 @@ def community_coverage() -> dict:
     if not has_layer():
         return {}
     systems = _systems().get("systems") or {}
-    layer = _ov()._layer(LAYER)
+    layer = _ov()._features(LAYER)
     key = (id(systems), id(layer))
     if key not in _COVERAGE:
-        ids = {str((f.get("properties") or {}).get("PWSID") or "").strip().upper() for f in layer.get("features") or []}
+        ids = {str(p.get("PWSID") or "").strip().upper() for p in _ov().properties(LAYER)}
         act = [k for k, v in systems.items() if isinstance(v, dict) and v.get("type") == "CWS" and v.get("activity") == "A"]
         mapped = sum(1 for k in act if str(k).strip().upper() in ids)
         _COVERAGE.clear()

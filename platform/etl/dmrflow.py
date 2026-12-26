@@ -16,12 +16,12 @@ measurement. The clause says so.
 from __future__ import annotations
 
 import functools
-import json
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from npdes import npdes_id  # noqa: E402
+import packedrows           # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "dmr_flows.json")
@@ -31,12 +31,29 @@ PATH = os.path.join(ROOT, "data", "water", "dmr_flows.json")
 def _load() -> dict:
     if not os.path.exists(PATH):
         return {"meta": {}, "outfalls": {}}
-    with open(PATH, encoding="utf-8") as fh:
-        return json.load(fh)
+    return packedrows.load(PATH, "outfalls")
+
+
+@functools.lru_cache(maxsize=1)
+def _keys() -> dict:
+    """{permit: the keys of its outfalls, in the store's order}."""
+    out: dict = {}
+    for k in _load().get("outfalls") or {}:
+        permit, slash, _outfall = k.partition("/")
+        if slash:
+            out.setdefault(permit, []).append(k)
+    return out
+
+
+def of_permit(permit) -> list[dict]:
+    """The records of a permit's outfalls, in the store's order."""
+    outs = _load().get("outfalls") or {}
+    return [outs[k] for k in _keys().get(str(permit), ())]
 
 
 def reload() -> None:
     _load.cache_clear()
+    _keys.cache_clear()
 
 
 def meta() -> dict:

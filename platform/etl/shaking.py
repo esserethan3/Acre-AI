@@ -18,8 +18,6 @@ no ShakeMap estimates MMI IV at the centroid, or before the store is built.
 from __future__ import annotations
 
 import functools
-import gzip
-import json
 import math
 import os
 import re
@@ -27,6 +25,7 @@ import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import packedrows                                                          # noqa: E402
 import pointgrid                                                           # noqa: E402
 
 PATH = os.path.join(ROOT, "data", "water", "shakemaps.json.gz")
@@ -40,11 +39,13 @@ IS_NOT = ("a model's estimate of the shaking at the centroid, not a measurement 
 
 @functools.lru_cache(maxsize=1)
 def _load() -> dict:
-    """The store, or {} without it."""
+    """The store, its events kept packed and beside them the facts of each, without its grid's cells; {} without it."""
     if not os.path.exists(PATH):
         return {}
-    with gzip.open(PATH, "rt", encoding="utf-8") as fh:
-        return json.load(fh) or {}
+    facts: list = []
+    d = packedrows.load(PATH, "events", each=lambda block: facts.extend(
+        dict(e, grid={k: v for k, v in e["grid"].items() if k != "mmi10"}) for e in block))
+    return {**d, "facts": facts} if d else d
 
 
 @functools.lru_cache(maxsize=512)
@@ -86,7 +87,7 @@ def at(lat, lon) -> list[tuple[float, dict]]:
     except (TypeError, ValueError):
         return []
     out = []
-    for i, e in enumerate(d.get("events") or []):
+    for i, e in enumerate(d.get("facts") or []):
         g = e["grid"]
         if not (g["x0"] - 1e-6 <= lo <= g["x0"] + g["dx"] * (g["nx"] - 1) + 1e-6
                 and g["y0"] - 1e-6 <= la <= g["y0"] + g["dy"] * (g["ny"] - 1) + 1e-6):

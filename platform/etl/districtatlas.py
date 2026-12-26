@@ -21,12 +21,14 @@ sample's TDS. None of it is a supply.
 from __future__ import annotations
 
 import functools
-import json
 import math
 import os
 import sys
 
+import numpy as np
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import packedrows                                                          # noqa: E402
 import pointgrid                                                           # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -38,10 +40,19 @@ ORDER = ("saturated thickness", "water table", "base of aquifer")
 
 @functools.lru_cache(maxsize=1)
 def _load() -> dict:
+    """The store; beside its contours, as "drawn", the kind, the level and the paths of each, the x and the y of a path
+    as arrays: they are long, and a place near one asks for its every corner."""
     if not os.path.exists(PATH):
         return {}
-    with open(PATH, encoding="utf-8") as fh:
-        return json.load(fh) or {}
+    drawn: list = []
+
+    def keep(block: list) -> None:
+        for c in block:
+            drawn.append((c["kind"], c["level"], [(np.array([q[0] for q in p], dtype=np.float64),
+                                                   np.array([q[1] for q in p], dtype=np.float64)) for p in c["paths"]]))
+
+    d = packedrows.load(PATH, "contours", corners=packedrows.boxed, each=keep)
+    return {**d, "drawn": drawn} if d else d
 
 
 def reload() -> None:
@@ -65,18 +76,12 @@ def _coords(lat, lon):
         return None
 
 
-def _seg_km(y, x, a, b) -> float:
-    """Distance from a point to a segment, in km, on a local flat frame scaled by GRS80's radii of curvature at the
-    point (within a fraction of a metre of the geodesic at the few-mile scale used here; round 7, step 62)."""
+def _path_km(y, x, xs, ys) -> float:
+    """Distance from a point to a path, in km, on a local flat frame scaled by GRS80's radii of curvature at the point
+    (within a fraction of a metre of the geodesic at the few-mile scale used here; round 7, step 62)."""
     ex, ny = pointgrid.local_m_per_deg(y)
-    kx, ky = ex / 1000.0, ny / 1000.0
-    ax, ay = (a[0] - x) * kx, (a[1] - y) * ky
-    bx, by = (b[0] - x) * kx, (b[1] - y) * ky
-    dx, dy = bx - ax, by - ay
-    if dx == 0 and dy == 0:
-        return math.hypot(ax, ay)
-    t = max(0.0, min(1.0, -(ax * dx + ay * dy) / (dx * dx + dy * dy)))
-    return math.hypot(ax + t * dx, ay + t * dy)
+    px, py = (xs - x) * (ex / 1000.0), (ys - y) * (ny / 1000.0)
+    return pointgrid.nearest_side(px[:-1], py[:-1], px[1:] - px[:-1], py[1:] - py[:-1])
 
 
 def nearest_contours(lat, lon, radius_km: float = CONTOUR_KM) -> dict[str, list[tuple[float, float]]]:
@@ -88,16 +93,14 @@ def nearest_contours(lat, lon, radius_km: float = CONTOUR_KM) -> dict[str, list[
     y, x = c
     box = radius_km / 100.0
     best: dict[str, dict[float, float]] = {}
-    for line in d.get("contours") or []:
-        b = line.get("bbox")
-        if not b or x < b[0] - box or x > b[2] + box or y < b[1] - box or y > b[3] + box:
+    for i in packedrows.touching(d.get("contours"), x - box, y - box, x + box, y + box):
+        kind, level, paths = d["drawn"][i]
+        km = min((_path_km(y, x, xs, ys) for xs, ys in paths), default=math.inf)
+        if km > radius_km:
             continue
-        km = min((_seg_km(y, x, p[i], p[i + 1]) for p in line["paths"] for i in range(len(p) - 1)), default=None)
-        if km is None or km > radius_km:
-            continue
-        k = best.setdefault(line["kind"], {})
-        if line["level"] not in k or km < k[line["level"]]:
-            k[line["level"]] = km
+        k = best.setdefault(kind, {})
+        if level not in k or km < k[level]:
+            k[level] = km
     return {kind: sorted((km, lv) for lv, km in levels.items()) for kind, levels in best.items()}
 
 

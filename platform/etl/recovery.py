@@ -22,7 +22,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import uic                                                                 # noqa: E402
-from pointgrid import MILE_M, within                                       # noqa: E402
+from pointgrid import MILE_M, rows_within                                  # noqa: E402
 
 RECOVERY = 3                            # UIC-TYPE-INJ 3, secondary or tertiary recovery
 RINGS_MI = (5, 10)
@@ -66,7 +66,7 @@ def near(lat, lon) -> dict | None:
         float(lat), float(lon)
     except (TypeError, ValueError):
         return None
-    close = [(rows[i], d) for i, d in within(rows, g, lat, lon, RINGS_MI[-1] * MILE_M)]
+    close = rows_within(rows, g, lat, lon, RINGS_MI[-1] * MILE_M)
     rec = [(w, d) for w, d in close if w["type"] == RECOVERY]
     if not rec:
         return None

@@ -59,7 +59,7 @@ def at(lat, lon) -> dict | None:
     except (TypeError, ValueError):
         return None
     out: dict[str, list] = {"project": [], "au": [], "iplan": []}
-    for f in _ov().near(lat, lon, LAYER, 50 / M_PER_DEG, 50 / M_PER_DEG):
+    for f in _ov().near(lat, lon, LAYER, 50 / M_PER_DEG, 50 / M_PER_DEG, whole=False):
         if landoverlay._in_geom(lon, lat, f["geometry"]):
             p = dict(f.get("properties") or {})
             if p.get("KIND") in out:

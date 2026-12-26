@@ -18,15 +18,15 @@ disposal design. Nothing is stamped and nothing feeds a score.
 from __future__ import annotations
 
 import functools
-import gzip
-import json
 import os
 import re
 import statistics
 import sys
+from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from pointgrid import MILE_M, grid, within                                 # noqa: E402
+import packedrows                                                          # noqa: E402
+from pointgrid import MILE_M, Points, grid, rows_within                    # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "produced_water_chem.json.gz")
@@ -43,18 +43,27 @@ def _load():
     """(meta, every sample as a dict, the measurable samples, their grid); ({}, [], [], {}) without the store."""
     if not os.path.exists(PATH):
         return {}, [], [], {}
-    with gzip.open(PATH, "rt", encoding="utf-8") as fh:
-        d = json.load(fh) or {}
-    m = d.get("meta") or {}
-    fields = m.get("fields") or []
-    rows = [dict(zip(fields, s)) for s in d.get("samples") or []]
-    placed = [s for s in rows if s.get("located") in ("exact", "approx") and s.get("lat") is not None
-              and s.get("off_county_mi") is not None and s["off_county_mi"] <= CONFLICT_MI]
-    return m, rows, placed, grid(placed)
+    own: list[bool] = []                              # whether a sample has a place of its own, in its own county
+
+    def each(block: list) -> None:
+        own.extend(s.get("located") in ("exact", "approx") and s.get("off_county_mi") is not None
+                   and s["off_county_mi"] <= CONFLICT_MI for s in block)
+
+    d = packedrows.load(PATH, "samples", at=("lat", "lon"), each=each, plain=True, fields="meta/fields")
+    rows = d.get("samples") or []
+    placed = Points.of(rows, keep=own)
+    return d.get("meta") or {}, rows, placed, grid(placed)
+
+
+@functools.lru_cache(maxsize=1)
+def _at_centroid() -> Counter:
+    """How many samples USGS placed only at their county's centroid, by county."""
+    return Counter(_ckey(s.get("county")) for s in _load()[1] if s.get("located") == "county")
 
 
 def reload() -> None:
     _load.cache_clear()
+    _at_centroid.cache_clear()
 
 
 def meta() -> dict:
@@ -83,14 +92,14 @@ def nearby(lat, lon, radius_m: float = RADIUS_M) -> dict | None:
     m, _rows, placed, g = _load()
     if not m:
         return None
-    hits = within(placed, g, lat, lon, radius_m)
+    hits = rows_within(placed, g, lat, lon, radius_m)
     out = {"n": len(hits), "formations": [], "nearest": None, "first_year": None, "last_year": None,
            "since_2010": 0, "in_band": 0}
     if not hits:
         return out
+    near = [s for s, _d in hits]
     by = {}
-    for i, _d in hits:
-        s = placed[i]
+    for s in near:
         by.setdefault(_form(s.get("formation")), []).append(s)
     for name, ss in sorted(by.items(), key=lambda kv: (-len(kv[1]), kv[0])):
         tds = [s["tds"] for s in ss if s.get("tds") is not None]
@@ -105,13 +114,12 @@ def nearby(lat, lon, radius_m: float = RADIUS_M) -> dict | None:
                                   "median_cl": statistics.median(cl) if cl else None,
                                   "top_ft": min(t for t, _b in spans) if spans else None,
                                   "base_ft": max(b for _t, b in spans) if spans else None})
-    years = [y for y in (_year(placed[i]) for i, _d in hits) if y]
+    years = [y for y in map(_year, near) if y]
     if years:
         out["first_year"], out["last_year"] = min(years), max(years)
         out["since_2010"] = sum(1 for y in years if y >= 2010)
-    out["in_band"] = sum(1 for i, _d in hits if placed[i].get("tds") is not None and BAND[0] <= placed[i]["tds"] < BAND[1])
-    i0, d0 = hits[0]
-    out["nearest"] = {**placed[i0], "m": d0}
+    out["in_band"] = sum(1 for s in near if s.get("tds") is not None and BAND[0] <= s["tds"] < BAND[1])
+    out["nearest"] = {**near[0], "m": hits[0][1]}
     return out
 
 
@@ -120,7 +128,7 @@ def county_unplaced(county) -> int:
     k = _ckey(county)
     if not k:
         return 0
-    return sum(1 for s in _load()[1] if s.get("located") == "county" and _ckey(s.get("county")) == k)
+    return _at_centroid()[k]
 
 
 def _n(v) -> str:

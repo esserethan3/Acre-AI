@@ -15,7 +15,8 @@ WHAT IT RECORDS, each as it happens, since the suite ends in `os._exit`:
   - each block's seconds, and the process's resident memory as it begins (/proc/self/statm);
   - each `release_stores()` call: the memory before and after, and its seconds (the name is wrapped at the first
     header after the suite defines it);
-  - `json.load`'s calls and seconds by file, which is where the stores are parsed.
+  - `json.load`'s and `packedrows.load`'s calls and seconds by file, which is where the stores are parsed (the second's
+    from the first header after the suite has imported it).
 OUT.json holds them: `total_s`, `exit`, `blocks` ([{line, title, seconds, rss_mb}]), `releases` ([{line, before_mb,
 after_mb, seconds}]) and `loads` ([[file, calls, seconds]], the slowest first). The slowest blocks, the releases'
 total and the files read most are printed to stderr as the suite ends. A run under it takes the suite's own time: the
@@ -107,7 +108,7 @@ def say(d: dict, top: int = 30) -> str:
     if rss:
         out.append(f"resident memory at a block's start: {max(rss):,.0f} MB at the most")
     calls = sum(r[1] for r in d["loads"])
-    out.append(f"json.load: {calls:,} calls, {sum(r[2] for r in d['loads']):,.1f} s")
+    out.append(f"json.load and packedrows.load: {calls:,} calls, {sum(r[2] for r in d['loads']):,.1f} s")
     for b in sorted(d["blocks"], key=lambda b: -b["seconds"])[:top]:
         out.append(f"{b['seconds']:8.1f} s  line {b['line']:>6}  {b['title'][:100]}")
     for f, n, s in d["loads"][:12]:
@@ -144,27 +145,38 @@ def run(out_path: str, suite: str) -> None:
                 return got
             release._profiled = True                                       # type: ignore[attr-defined]
             g["release_stores"] = release
+        packed = sys.modules.get("packedrows")
+        if packed is not None and not packers:
+            packers.append((packed, packed.load))
+            setattr(packed, "load", timed(packed.load, str))
 
     real_load, real_exit = json.load, os._exit
+    packers: list = []                                                     # (packedrows, its own load), once wrapped
 
-    def load(fh, *a, **k):
+    def name_of(fh) -> str:
         name = getattr(fh, "name", None)
         if not isinstance(name, str):
             inner = getattr(fh, "buffer", None) or getattr(fh, "fileobj", None)
             name = getattr(inner, "name", None) or getattr(getattr(inner, "fileobj", None), "name", None)
-        t = time.perf_counter()
-        try:
-            return real_load(fh, *a, **k)
-        finally:
-            e = loads.setdefault(str(name), [0, 0.0])
-            e[0] += 1
-            e[1] += time.perf_counter() - t
+        return str(name)
+
+    def timed(real, called):
+        """A reader that keeps its calls and their seconds under the name of the file it is given."""
+        def load(first, *a, **k):
+            t = time.perf_counter()
+            try:
+                return real(first, *a, **k)
+            finally:
+                e = loads.setdefault(called(first), [0, 0.0])
+                e[0] += 1
+                e[1] += time.perf_counter() - t
+        return load
 
     def leave(code_=0):
         write(code_)
         real_exit(code_)
 
-    json.load, os._exit = load, leave
+    json.load, os._exit = timed(real_load, name_of), leave
     g[MARK] = mark
     sys.argv = [suite]
     sys.path.insert(0, os.path.dirname(os.path.abspath(suite)))
@@ -176,6 +188,8 @@ def run(out_path: str, suite: str) -> None:
         left = e.code
     finally:
         json.load, os._exit = real_load, real_exit
+        for module, load in packers:
+            setattr(module, "load", load)
     write(left)
     if left:
         raise SystemExit(left)
@@ -183,7 +197,12 @@ def run(out_path: str, suite: str) -> None:
 
 # ---------------------------------------------------------------- the self-test, on a suite written here
 
-_SUITE = '''import json, os, sys, time
+_PACKED = '''import json
+def load(path, *tables):
+    with open(path, encoding="utf-8") as fh:
+        return json.loads(fh.read())
+'''
+_SUITE = '''import json, os, packedrows, sys, time
 calls = []
 # -------------------- the first block
 def release_stores(*names):
@@ -196,6 +215,7 @@ fixture = """
 # -------------------- a line of a string, not a header
 """
 release_stores("a")
+packedrows.load(os.path.join(os.path.dirname(__file__), "tiny2.json"), "n")
 rows = [1,
 # -------------------- inside a bracket
         2]
@@ -241,8 +261,11 @@ def self_test(quiet: bool = False) -> int:
         suite, out = os.path.join(d, "made_up_suite.py"), os.path.join(d, "out.json")
         with open(suite, "w", encoding="utf-8") as fh:
             fh.write(_SUITE)
-        with open(os.path.join(d, "tiny.json"), "w", encoding="utf-8") as fh:
-            json.dump({"n": 1}, fh)
+        with open(os.path.join(d, "packedrows.py"), "w", encoding="utf-8") as fh:
+            fh.write(_PACKED)
+        for name in ("tiny.json", "tiny2.json"):
+            with open(os.path.join(d, name), "w", encoding="utf-8") as fh:
+                json.dump({"n": 1}, fh)
         alone = subprocess.run([sys.executable, "-B", suite], capture_output=True, text=True, timeout=120)
         r = subprocess.run([sys.executable, "-B", os.path.abspath(__file__), out, suite], capture_output=True,
                            text=True, timeout=120)
@@ -259,10 +282,11 @@ def self_test(quiet: bool = False) -> int:
            and abs(sum(b["seconds"] for b in blocks) - got["total_s"]) < 0.2,
            "each block's seconds are its own, and they sum to the run's", blocks)
         ok(len(got.get("releases") or []) == 1 and got["releases"][0]["line"] == 9
-           and len(got.get("loads") or []) == 1 and got["loads"][0][0].endswith("tiny.json")
-           and got["loads"][0][1] == 1,
-           "the one release and the one store read are recorded, the release under its block", got.get("releases"))
-        ok("release_stores(): 1 calls" in r.stderr and "json.load: 1 calls" in r.stderr,
+           and sorted((os.path.basename(f), n) for f, n, _s in got.get("loads") or []) == [
+               ("tiny.json", 1), ("tiny2.json", 1)],
+           "the one release and the two stores read, one of them by packedrows, are recorded, the release under its "
+           "block", [got.get("releases"), got.get("loads")])
+        ok("release_stores(): 1 calls" in r.stderr and "json.load and packedrows.load: 2 calls" in r.stderr,
            "the summary is printed as the suite ends, though it ends in os._exit")
         r2 = subprocess.run([sys.executable, "-B", os.path.abspath(__file__), out, suite], capture_output=True,
                             text=True, timeout=120, env={**os.environ, "MADE_UP": "--fail"})

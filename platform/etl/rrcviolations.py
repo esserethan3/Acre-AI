@@ -19,13 +19,12 @@ is not placed. No operator, lease or well name is read.
 from __future__ import annotations
 
 import functools
-import gzip
-import json
 import math
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import packedrows                                                          # noqa: E402
 import pointgrid                                                           # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -43,18 +42,18 @@ def _load():
     if not os.path.exists(PATH):
         return {}, {}
     import numpy as np
-    with gzip.open(PATH, "rt", encoding="utf-8") as fh:
-        d = json.load(fh) or {}
+    d = packedrows.load(PATH, "api", "lat", "lon", "placed", "group", "rule", "found", "backcheck", "major", "action",
+                        "action_date", numbers=True)
     meta = d.get("meta") or {}
     s = float(meta.get("position_scale") or 1e8)
-    cols = {"api": np.asarray(d.get("api") or [], dtype=np.int64),
-            "lat_deg": np.asarray(d.get("lat") or [], dtype=np.float64) / s,
-            "lon_deg": np.asarray(d.get("lon") or [], dtype=np.float64) / s,
-            "group": np.asarray(d.get("group") or [], dtype=np.int8),
-            "found": np.asarray(d.get("found") or [], dtype=np.int32),
-            "backcheck": np.asarray(d.get("backcheck") or [], dtype=np.int8),
-            "major": np.asarray(d.get("major") or [], dtype=np.int8),
-            "action": np.asarray(d.get("action") or [], dtype=np.int16)}
+    cols = {"api": packedrows.whole(d.get("api", []), np.int64),
+            "lat_deg": np.asarray(d.get("lat", []), dtype=np.float64) / s,
+            "lon_deg": np.asarray(d.get("lon", []), dtype=np.float64) / s,
+            "group": packedrows.whole(d.get("group", []), np.int8),
+            "found": packedrows.whole(d.get("found", []), np.int32),
+            "backcheck": packedrows.whole(d.get("backcheck", []), np.int8),
+            "major": packedrows.whole(d.get("major", []), np.int8),
+            "action": packedrows.whole(d.get("action", []), np.int16)}
     return meta, cols
 
 

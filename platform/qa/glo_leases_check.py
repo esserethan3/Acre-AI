@@ -128,13 +128,13 @@ NOT_TITLE = ("the General Land Office's drawing, which it says does not establis
 NOT_YOURS = "what these leases drew, not what this parcel's minerals would"
 
 
-def held(raw: str) -> tuple[list[tuple[int, dict]], str, str]:
+def held(raw: str, layers: tuple[int, ...] = (1, 11)) -> tuple[list[tuple[int, dict]], str, str]:
     """Every drawing with its layer, the day the pages were read and the sha256 of them all, in the builder's order."""
     with open(os.path.join(raw, "note.json"), encoding="utf-8") as fh:
         note = json.load(fh)
     out: list[tuple[int, dict]] = []
     sha = hashlib.sha256()
-    for layer in (1, 11):
+    for layer in layers:
         paths = sorted(p for p in os.listdir(raw) if re.fullmatch(rf"l{layer}_\d{{5}}\.json", p))
         n = 0
         for p in paths:

@@ -30,6 +30,7 @@ letter says the LOI is non-binding, and the offer says a contract governs.
 """
 from __future__ import annotations
 import time
+import pooledunits                                                       # platform/etl, on the portal's path
 import stateleases                                                       # platform/etl, on the portal's path
 
 KINDS = {"loi": "Letter of intent", "offer": "Offer to purchase", "counter": "Counter"}
@@ -94,6 +95,10 @@ STATE_MINERALS = {
     "unsure": (WAIVER[0], WAIVER[1] + "; the General Land Office's map leaves it unsure whether the State owns the oil "
                                       "and gas at the tract's center or keeps a royalty in them"),
 }
+# A lease is held by a well anywhere in the unit it is pooled in, and which tracts are in it the unit's recorded
+# designation says, not the map (pooledunits.py; 2026-12-26).
+POOLED = ("; the General Land Office maps {} at the tract's center ({}), so the seller to deliver {}, which name{} the "
+          "tracts committed to {}, and any division order it holds")
 # no word of leases or minerals here: the developer presentation blanks a text that holds one
 STATE_SURFACE = ("; the General Land Office's map files the land at the tract's center as {}, so the seller to show "
                  "how the State parted with it")
@@ -189,6 +194,13 @@ def contingencies(site: dict) -> list[dict]:
     o = site.get("overview") or {}; t = site.get("target") or {}
     theirs, fee = stateleases.owner(o.get("lat"), o.get("lon"))
     minerals = STATE_MINERALS.get(theirs or "", WAIVER)
+    units = pooledunits.over(o.get("lat"), o.get("lon"))
+    if units:
+        one = len(units) == 1
+        minerals = (minerals[0], minerals[1] + POOLED.format(
+            "a pooled oil and gas unit" if one else f"{len(units)} pooled oil and gas units", pooledunits.named(units),
+            "its recorded designation" if one else "their recorded designations", "s" if one else "",
+            "it" if one else "each"))
     ver = {v.get("kind"): v for v in site.get("verifications") or [] if v.get("status") == "verified"}
     title = ("a title commitment with Schedule B and a survey showing every easement, at the seller's cost for the "
              "commitment; the buyer may object to any exception") + (

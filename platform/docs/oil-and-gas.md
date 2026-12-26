@@ -115,6 +115,12 @@ on every parcel it renders. What the State itself owns or keeps under a tract,
 where a lease of it is on the General Land Office's map, the state_minerals line
 tells (`platform/etl/stateleases.py`).
 
+**A tract with no well on it may still be held.** Its lease can be pooled with
+others into a unit, and a well anywhere in the unit then counts as one on each
+tract committed to it, for the land and the depths inside the unit. Where the
+State has a part in the unit, the pooled_units line tells whether the parcel's
+center lies in it (`platform/etl/pooledunits.py`).
+
 ## What renders
 
 A searched parcel with nothing found:

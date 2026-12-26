@@ -22,7 +22,7 @@ The card's "Suggested by the facts" list comes from the site's own record:
 | `sewer` — sewer will-serve | the sewer CCN holder | a sewer CCN covers the parcel | will-serve and connection point; treatment capacity and expansions; impact fees |
 | `zoning` — zoning and entitlement | the city, or the ETJ city and the county | inside a city, or in an ETJ | the district and permitted uses; the process the program needs and its timeline; overlays, development agreements, annexation |
 | `access` — TxDOT access and driveway | the TxDOT district office | a state highway within 400 m | an access permit; spacing, turn-lane and sight-distance rules; planned projects on the frontage |
-| `title` — title commitment and survey | a title company | always | Schedule B exceptions; a survey with every easement; deed restrictions and mineral severance; where the General Land Office's lease map has the oil and gas at the tract's center, or its surface, as the State's, whether they are, in the whole tract or a part, and any lease of them |
+| `title` — title commitment and survey | a title company | always | Schedule B exceptions; a survey with every easement; deed restrictions and mineral severance; where the General Land Office's lease map has the oil and gas at the tract's center, or its surface, as the State's, whether they are, in the whole tract or a part, and any lease of them; where that office maps a pooled oil and gas unit there, whether the tract or a part of it is committed to it, and its recorded designation |
 
 `verify.plan(site)` builds the list; `verify.letter(kind, site, …)` writes
 the request from the site's facts (county, account, acreage, coordinates, the

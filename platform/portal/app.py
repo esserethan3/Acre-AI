@@ -782,8 +782,8 @@ SECTION_LINES = {
                     "soil", "geology", "landcover", "wildfire", "severe_weather", "hazard_index", "seismicity",
                     "shaking", "levees", "sea_level", "tide_station", "storm_surge", "radon", "protected", "historic",
                     "mineral_sites", "aggregate_sites", "oil_wells", "offset_design", "ul_surface", "state_lease_bids",
-                    "state_minerals", "state_lease_terms", "state_easement_rates", "habitat", "environment",
-                    "leaking_tanks", "cleanup_programs", "superfund_site", "air", "zoning"),
+                    "state_minerals", "state_lease_terms", "pooled_units", "state_easement_rates", "habitat",
+                    "environment", "leaking_tanks", "cleanup_programs", "superfund_site", "air", "zoning"),
     "transportation": ("road", "highway", "evacuation", "traffic", "rail", "airport"),
     "commercial": ("growth", "project", "incentives", "incentive_geography", "housing_market", "agriculture", "cropland", "tax", "deeds", "city", "schools", "services"),
 }
@@ -2303,7 +2303,8 @@ def _contingencies(d: dict, suggested: list) -> list:
         if isinstance(c, str) and c in by_key:
             out.append(by_key[c])
         elif isinstance(c, dict) and c.get("label"):
-            out.append({"key": _cut(c.get("key"), 40) or "custom", "label": _cut(c.get("label"), 120), "why": _cut(c.get("why"), 600) or ""})
+            out.append({"key": _cut(c.get("key"), 40) or "custom", "label": _cut(c.get("label"), 120),
+                        "why": _cut(c.get("why"), 1200) or ""})
     return out
 
 

@@ -148,6 +148,7 @@ step 81).
 | `ul_surface`, `ul_water` | `ul_check.py` | University Lands' rate schedule and its sections, as held (below) | below |
 | `state_lease_bids` | `glo_bids_check.py` | the GLO's Tabulations of Bids, as held, by word boxes (below) | below |
 | `state_minerals`, `state_lease_terms` | `glo_leases_check.py` | the GLO's lease layers, as held, by their outlines as served (below) | below |
+| `pooled_units` | `glo_units_check.py` | the GLO's layers of pooled units, as held, by their outlines as served (below) | below |
 | `unit_water` | `unit_water_check.py` | USGS's two fact sheets and its units' shapefiles, as held (below) | below |
 | `oil_wells` | `oil_wells_check.py` | RRC's Full Wellbore file and DAF318 as held, bottom spots live (below) | below |
 | `offset_design` | `offset_design_check.py` | RRC's wellbore, dump and tests, FracFocus, as held (below) | below |
@@ -362,6 +363,16 @@ the high bid of a tract of that sale, county and acreage (`data/oil/glo_lease_bi
 their caveats with them, and prints no name, for none is in the pages. Its self-test runs in the ETL suite, which also
 holds it to the two lines over the same made-up drawings. Run:
 `python3 platform/qa/glo_leases_check.py platform/etl/golden/oilfield_parcels.json OUT.json [RAW_DIR]`.
+
+**The pooled-units reader** (`glo_units_check.py`, 2026-12-26). It reads the pages of the two layers of units as the
+state-leases reader reads those of the leases, by that reader's outline test, distances and areas, and says first
+whether they are the ones the store was built from. Which drawings are units, which of them stand, how large each is,
+land under two of its drawings counted once, how a former one ended and which ones lie near it reads by rules written
+again. What it takes over from the builder,
+its header lists: the three miles and five years, the share at which a drawing is far more or far less than the acres
+filed, the acre under which a drawing is a sliver. It writes the row whole, its caveat with it, and prints no name, for
+none is in the pages. Its self-test runs in the ETL suite, which also holds it to the line over the same made-up units.
+Run: `python3 platform/qa/glo_units_check.py platform/etl/golden/oilfield_parcels.json OUT.json [RAW_DIR]`.
 
 **The unit-water reader** (`unit_water_check.py`, 2026-11-17). It reads USGS's two water and proppant fact sheets as
 the builder downloaded them (the Eagle Ford Group's, Fact Sheet 2020-3037 in its version 1.1, and the Haynesville

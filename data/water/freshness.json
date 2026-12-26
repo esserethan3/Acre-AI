@@ -4,16 +4,16 @@
   "by_status":{
    "DERIVED":8,
    "DUE":28,
-   "FRESH":153,
+   "FRESH":154,
    "MISSING":1,
    "ONE_OFF":14,
    "UNDECLARED":14
   },
   "declarations":"data/water/freshness.yaml",
   "failures_read_from":"the fetchers' own manifests under data/water/raw/, which are not in git; where they are absent the failures recorded in this file at the last build are carried forward, so a checkout that never ran the fetchers reports the known gaps rather than none",
-  "files_the_declarations_name":241,
+  "files_the_declarations_name":242,
   "note":"published, retrieved and refreshed are three different dates and are never merged. A recheck interval is this platform's decision, not the source's promise.",
-  "stores":218,
+  "stores":219,
   "why_the_two_counts_differ":"a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not."
  },
  "stores":[
@@ -2592,7 +2592,7 @@
    "basis":"source states",
    "basis_note":"the office's page of maps and data (www.glo.texas.gov/land/gis-maps-and-data, read 2026-12-26) says of its Land and Lease Viewer, which draws these layers: 'Data is updated weekly, by end of day Sunday.' (The older viewer it lists is 'Scheduled to be deprecated 1/1/2027'.) The layers read 2026-12-26 hold 4 to 27 leases made in each month from January to November 2026, the latest dated 2026-12-15 but for three to begin in 2027",
    "builder":"python3 platform/bulk/build_glo_state_leases.py",
-   "bytes":1349511,
+   "bytes":1350717,
    "derived":false,
    "failures":{},
    "note":"Read by the state_minerals and state_lease_terms lines, and by the offer's mineral and title conditions and the title letter: whose the oil and gas under a tract are, and what the leases near it drew. The land types are read by the office's legend to its map; a change in it would change what the first line says. The fields that can hold a name (lessee, lessor, field, comment, the depth clauses as written) are never asked for, and a page that answers with a field not asked for stops the build. Both layers are held to their own counts and to the numbers of the drawings they hold. The five years the second line looks back end on the day of the reading. The pages are kept under data/water/raw/glo_state_leases/.",
@@ -2608,6 +2608,29 @@
    "store":"oil/glo_state_leases.json.gz",
    "superseded_by":"",
    "version":"glo-state-leases-3"
+  },
+  {
+   "age_days":0,
+   "also_files":[],
+   "basis":"source states",
+   "basis_note":"the office's page of maps and data (www.glo.texas.gov/land/gis-maps-and-data, read 2026-12-26) says of its Land and Lease Viewer, which draws these layers: 'Data is updated weekly, by end of day Sunday.' The layers read 2026-12-26 hold 3 to 21 units that took effect in each month of 2026, the latest on 2026-12-01 but for one to take effect on 2027-01-01",
+   "builder":"python3 platform/bulk/build_glo_units.py",
+   "bytes":1459893,
+   "derived":false,
+   "failures":{},
+   "note":"Read by the pooled_units line, and by the offer's mineral condition, the title letter and the energy leads: whether a pooled unit holds the parcel and which ones lie near it. No field that can hold a name (the unit's, a lessee, a lessor, a field, a comment) is asked for, and a page that answers with a field not asked for stops the build. Strips along one well and whole tracts pooled with no other are on the same layers and are left out. The five years the line looks back end on the day of the reading. The pages are kept under data/water/raw/glo_units/.",
+   "one_off":false,
+   "present":true,
+   "published":"",
+   "recheck_days":90,
+   "refreshed":"2026-12-26",
+   "retrieved":"2026-12-26",
+   "source":"Texas General Land Office, Energy Resources map service: the pooled oil and gas units the State has a part in, now (layer 3) and before (layer 13)",
+   "source_cadence":"weekly",
+   "status":"FRESH",
+   "store":"oil/glo_units.json.gz",
+   "superseded_by":"",
+   "version":"glo-units-1"
   },
   {
    "age_days":46,

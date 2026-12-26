@@ -151,6 +151,16 @@ SOURCES: dict[str, dict] = {
                      "much as the State's where no figure an acre is filed, the most it can have been",
         "limitation": "what those leases drew, not what this parcel's minerals would; a figure the office does not "
                       "give is left out, not read as nothing"},
+    "pooled_units": {
+        "domain": "title", "publisher": "Texas General Land Office",
+        "title": "Energy Resources map service: the pooled oil and gas units the State has a part in, now and before",
+        "url": "https://www.glo.texas.gov/land/gis-maps-and-data", "store": "data/oil/glo_units.json.gz",
+        "scope": "the units drawn at the roll centroid and within 3 mi of it; a tract may reach past it", "value": None,
+        "transform": "each unit's outline as the office draws it, to about a metre, and once by its number; strips "
+                     "along one well and whole tracts pooled with no other are left out",
+        "limitation": "the office's drawing: which tracts are committed to a unit its recorded designation says; a "
+                      "unit with no State land, river or road in it is not on the map, so silence is no sign that the "
+                      "tract is in none; not a title opinion"},
     "state_lease_bids": {
         "domain": "market", "publisher": "Texas General Land Office",
         "title": "Past Bid Sales: the Tabulations of Bids of the sealed-bid lease sales of state minerals",

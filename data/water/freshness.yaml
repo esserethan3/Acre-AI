@@ -1112,6 +1112,22 @@ stores:
       counts and to the numbers of the drawings they hold.
       The five years the second line looks back end on the day of the
       reading. The pages are kept under data/water/raw/glo_state_leases/.
+  oil/glo_units.json.gz:
+    source: "Texas General Land Office, Energy Resources map service: the pooled oil and gas units the State has a part in, now (layer 3) and before (layer 13)"
+    source_cadence: weekly
+    basis: source states
+    basis_note: "the office's page of maps and data (www.glo.texas.gov/land/gis-maps-and-data, read 2026-12-26) says of its Land and Lease Viewer, which draws these layers: 'Data is updated weekly, by end of day Sunday.' The layers read 2026-12-26 hold 3 to 21 units that took effect in each month of 2026, the latest on 2026-12-01 but for one to take effect on 2027-01-01"
+    recheck_days: 90
+    builder: "python3 platform/bulk/build_glo_units.py"
+    note: >-
+      Read by the pooled_units line, and by the offer's mineral condition,
+      the title letter and the energy leads: whether a pooled unit holds the
+      parcel and which ones lie near it. No field that can hold a name
+      (the unit's, a lessee, a lessor, a field, a comment) is asked for, and
+      a page that answers with a field not asked for stops the build. Strips
+      along one well and whole tracts pooled with no other are on the same
+      layers and are left out. The five years the line looks back end on the
+      day of the reading. The pages are kept under data/water/raw/glo_units/.
   class_vi.json:
     source: "Railroad Commission of Texas: the Class VI Application Tracker, and the Notices for CO2 Geologic Storage with each noticed project's fact sheet"
     source_cadence: "as RRC updates it: the trackers its CO2 storage page links are dated 2026-03-11, 2026-05-12, 2026-10-16 and 2026-11-05, and a project is noticed when its draft permit is ready"

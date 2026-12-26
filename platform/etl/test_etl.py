@@ -48279,7 +48279,7 @@ _allcv13 = _gccv13.coverage(_gcv13, _rowscv13)
 _nonecv13 = _gccv13.coverage(_gcv13, {k: [] for k in _rowscv13})
 _ncv13 = sum(len(f) for p in _gcv13["parcels"].values() for f in p["checked"].values())
 check(_ncv13 > 900 and sum(v["read"] for v in _allcv13["kinds"].values()) == _ncv13 and not _allcv13["not_read"]
-      and len(_nonecv13["not_read"]) == _ncv13 and len(_allcv13["kinds"]) == 36,
+      and len(_nonecv13["not_read"]) == _ncv13 and len(_allcv13["kinds"]) == 37,
       f"  on the golden file as committed: each of its {_ncv13:,} checked facts lies whole inside its own row, so a "
       "reader that wrote every row whole would read them all, and one that found nothing reads none")
 # The casing reader writes its clause as the line renders it from a store of the same wells: twelve wells, three, one.
@@ -58484,6 +58484,7 @@ import evidence as _ev27                                                 # noqa:
 import netrule as _nr27                                                  # noqa: E402
 import offers as _of27                                                   # noqa: E402
 import oilgas as _og27                                                   # noqa: E402
+import pooledunits as _pu27                                              # noqa: E402
 import present as _ps27                                                  # noqa: E402
 import restpull as _rp27                                                 # noqa: E402
 import stateleases as _sl27                                              # noqa: E402
@@ -59364,13 +59365,13 @@ def _parts27(said, want):
     return said[max(0, i - 40):i + 90], want[max(0, i - 40):i + 90]
 
 
-_pwas27 = _sl27.PATH
+_pwas27, _uwas27 = _sl27.PATH, _pu27.PATH
 _site27 = {"county": "Reeves", "apn": "27", "overview": {"lat": 31.4, "lon": -103.5}, "target": {}}
 _owns27, _cons27, _asks27 = {}, {}, {}
 try:
     with _tf27.TemporaryDirectory() as _td27:
-        _sl27.PATH = _os27.path.join(_td27, "leases.json.gz")
-        _sl27.reload()
+        _sl27.PATH, _pu27.PATH = (_os27.path.join(_td27, x) for x in ("leases.json.gz", "units.json.gz"))
+        _sl27.reload(), _pu27.reload()
         _silent27 = [_sl27.minerals(31.4, -103.5), _sl27.terms(31.4, -103.5), _sl27.meta(),
                      _sl27.owner(31.4, -103.5)]
         _bad27 = []
@@ -59400,8 +59401,8 @@ try:
             if _name27 == "ral":
                 _fnd27 = [f for f in _ev27.findings(_with) if f["key"] == "state_minerals"]
 finally:
-    _sl27.PATH = _pwas27
-    _sl27.reload()
+    _sl27.PATH, _pu27.PATH = _pwas27, _uwas27
+    _sl27.reload(), _pu27.reload()
 check(_silent27 == [None, None, {}, (None, None)] and _far27 == [None] * 5 and not _bad27
       and _ring27b == _is27(_ral27, f"leased now ({_was27})", _agent27),
       f"  the two lines over {len(_firsts27) + len(_seconds27)} sets of made-up leases: whose the minerals are and "
@@ -59522,6 +59523,574 @@ if _os27.path.exists(_sl27.PATH):
           f"{_all27:,} leases give a bonus and {len(_p27):,} drawings lie in the window ({_odd27[:3]})")
     _sl27.reload()
 del _got27, _served27, _drawn27, _page27, _fy27, _firsts27, _seconds27
+
+# ---------------------------------------------------------------- the pooled oil and gas units (2026-12-26)
+print("\npooled_units: the General Land Office's map of the oil and gas units the State has a part in")
+import datetime as _dt29                                                 # noqa: E402
+import gzip as _gz29                                                     # noqa: E402
+import json as _js29                                                     # noqa: E402
+import os as _os29                                                       # noqa: E402
+import sys as _sy29                                                      # noqa: E402
+import tempfile as _tf29                                                 # noqa: E402
+import types as _ty29                                                    # noqa: E402
+import build_glo_state_leases as _bl29                                   # noqa: E402
+import build_glo_units as _bu29                                          # noqa: E402
+import evidence as _ev29                                                 # noqa: E402
+import goldenparcels as _gp29                                            # noqa: E402
+import export_energy_leads as _ee29                                      # noqa: E402
+import offers as _of29                                                   # noqa: E402
+import pooledunits as _pu29                                              # noqa: E402
+import present as _ps29                                                  # noqa: E402
+import restpull as _rp29                                                 # noqa: E402
+import sitelines as _st29                                                # noqa: E402
+import stateleases as _sl29                                              # noqa: E402
+import verify as _ve29                                                   # noqa: E402
+_sp29 = list(_sy29.path)
+_sy29.path.insert(0, _os29.path.join(_REPO, "platform", "qa"))
+import glo_leases_check as _gl29                                         # noqa: E402
+import glo_units_check as _gu29                                          # noqa: E402
+_sy29.path[:] = _sp29
+
+_read29 = "2026-12-26"                                                   # the day the made-up map was read
+_usual29 = {**dict.fromkeys(_bu29.FIELDS), "LEASE_STATUS": "Producing", "LEASE_STATUS_DATE": "7/4/2025",
+            "EFFECTIVE_DATE": "6/3/2010", "UNIT_TOTAL_ACRES": 1040.0, "UNIT_STATE_ACRES": 26.0,
+            "UNIT_MINERAL_POOLED": "Oil And Gas", "UNIT_TYPE": "Standard", "ALL_DEPTHS": "Allow All Depths",
+            "LAND_TYPE": "07", "COUNTY": "Reeves ; Ward"}
+_deep29 = {"ALL_DEPTHS": "Specified Depths", "DEPTH_FROM": "8000.000000", "DEPTH_TO": "9000.000000"}
+
+
+def _ring29(x, y, half):
+    w, s, e, n = x - half, y - half, x + half, y + half
+    return [[w, s], [w, n], [e, n], [e, s], [w, s]]
+
+
+def _lay29(now, past=()):
+    """The two layers' drawings of the units given, each by what it has other than the usual unit: a square of 1,042
+    acres about x, y, or of another half width, or the rings given."""
+    out: dict = {3: [], 13: []}
+    for i, (layer, q) in enumerate([*((3, q) for q in now), *((13, q) for q in past)], 1):
+        x, y, half, rings = q.get("x", -103.5), q.get("y", 31.4), q.get("half", .01), q.get("rings")
+        a = {**_usual29, "OBJECTID": i, "LEASE_NUMBER": str(i), **{k: v for k, v in q.items() if k.isupper()}}
+        out[layer].append({"attributes": a, "geometry": {"rings": [_ring29(x, y, half)] if rings is None else rings}})
+    return out
+
+
+def _tilt29(x):
+    """A square stood on its corner about x, 31.4: half as large as the usual unit."""
+    return [[x, 31.41], [x + .01, 31.4], [x, 31.39], [x - .01, 31.4], [x, 31.41]]
+
+
+def _why29(f):
+    try:
+        f()
+    except SystemExit as e:
+        return str(e)
+    return None
+
+
+# What a unit is, and what each of them is read as: by the builder, and by the separate reader's own rules.
+_sorts29 = [({}, True), ({"UNIT_TYPE": "Temporary"}, True), ({"UNIT_TYPE": "Unknown"}, True),
+            ({"UNIT_TYPE": " Standard "}, True), ({"LAND_TYPE": None}, True), ({"LAND_TYPE": "03 ; 07"}, True),
+            ({"LAND_TYPE": "01"}, True), ({"LAND_TYPE": "56 ; "}, True), ({"COUNTY": "Webb ; Reeves"}, True),
+            ({"COUNTY": None}, True), ({"LEASE_NUMBER": None}, "no unit number"),
+            ({"LEASE_NUMBER": None, "UNIT_TYPE": "iNut"}, "no unit number"),
+            # none typed as a strip is one, though it be drawn over as many acres as it files
+            *(({"UNIT_TYPE": t, "UNIT_TOTAL_ACRES": x}, "a strip along one well, or a whole tract")
+              for t in ("iNut", "NUML") for x in (1040.0, None)),
+            ({"UNIT_TYPE": "PSA"}, "of no type known here"), ({"UNIT_TYPE": None}, "of no type known here"),
+            # its State land all under the sea, it is one where the State's is under nine tenths of it
+            *(({"LAND_TYPE": t, "UNIT_STATE_ACRES": n, "UNIT_TOTAL_ACRES": x}, w) for t, n, x, w in (
+                ("02", 26.0, 1040.0, True), ("03 ; 05", 935.0, 1040.0, True), ("03 ; 07", 1040.0, 1040.0, True),
+                (None, 1040.0, 1040.0, True), (" ; ", 1040.0, 1040.0, True),
+                *((*q, "under a bay, a lake or the Gulf") for q in (
+                    ("02", 1040.0, 1040.0), ("03 ; 05", 936.0, 1040.0), ("02 ; ; 03", None, 1040.0),
+                    ("05", 26.0, None))))),
+            ({"rings": []}, "no outline"),
+            *(({"rings": [[[x, 31.4] for x in xs]]}, "a sliver of under an acre") for xs in (
+                (-103.5, -103.49, -103.48, -103.5), (-103.5, -103.49, -103.5, -103.49, -103.5))),
+            ({"COUNTY": "Webb"}, "drawn outside its counties"), ({"half": .0003}, "a sliver of under an acre"),
+            ({"half": .00032}, True)]
+_got29 = []
+for _q29, _w29 in _sorts29:
+    _lay29a = _lay29([_q29])
+    _rows29, _left29 = _bu29.parse(_lay29a, _read29)
+    _f29 = _lay29a[3][0]
+    _got29.append((bool(_rows29) or next((k for k, n in _left29.items() if n), None),
+                   _gu29.unit(_f29["attributes"], _f29["geometry"]["rings"])))
+_bad29 = [(q, g, w) for (q, w), g in zip(_sorts29, _got29) if g != (w, w is True)]
+check(not _bad29 and sum(_bu29.parse(_lay29([{}, {"UNIT_TYPE": "NUML"}, {"rings": []}]), _read29)[1].values()) == 2,
+      f"  a pooled unit is a drawing typed as one: a strip along a well, a whole tract, one without a number, a type "
+      f"or an outline, one all the State's under the sea, one far outside of its counties and one of under an acre are "
+      f"left out, each counted, by the builder and by the separate reader ({_bad29[:3]})")
+_two29 = _bu29.parse(_lay29([{"half": .001, "LEASE_NUMBER": "9"}, {"rings": [_ring29(-103.5, 31.4, .01),
+                     _ring29(-103.5, 31.4, .005)[::-1]], "LEASE_NUMBER": "10", "EFFECTIVE_DATE": "6/3/2009"}],
+                     [{"LEASE_NUMBER": "8", "EFFECTIVE_DATE": "6/3/2020", "UNIT_TYPE": "Temporary"},
+                      {"LEASE_NUMBER": "7", "EFFECTIVE_DATE": None, "UNIT_TYPE": "Unknown", "half": .02},
+                      {"LEASE_NUMBER": "9", "EFFECTIVE_DATE": "6/3/2021"}]), _read29)[0]
+check([(r["number"], r["active"], r["kind"], r["dated"], round(r["drawn_acres"])) for r in _two29]
+      == [("10", True, "standard", "2009-06-03", 782), ("9", True, "standard", "2010-06-03", 10),
+          ("7", False, None, None, 4169), ("8", False, "temporary", "2020-06-03", 1042),
+          ("9", False, "standard", "2021-06-03", 1042)]
+      and all(set(r) == set(_bu29.PLACES) and abs(r["lat"] - 31.4) < .02 and abs(r["lon"] + 103.5) < .02
+              for r in _two29),
+      f"  the units that stand come first, each by the day it took effect; the acres drawn are its layer's, less a "
+      f"hole's "
+      f"({[(r['number'], r['active'], r['kind'], round(r['drawn_acres'])) for r in _two29]})")
+
+# Its terms: (what the layer gives, the field of the store, what it is).
+_mins29 = [("Oil And Gas", "oil and gas"), ("Gas", "gas"), ("Oil", "oil"), ("Unknown", None), ("", None), (None, None)]
+_acres29 = [(1040.0, 1040.0), ("315.5", 315.5), (0.0, None), (None, None), ("", None)]
+_over29 = {"LEASE_STATUS": "Terminated", "LEASE_STATUS_DATE": "7/4/2016"}
+_ends29 = [(_over29, "2016-07-04"), ({**_over29, "UNIT_EXPIRATION_DATE": "7/1/2016"}, "2016-07-01"),
+           ({**_over29, "LEASE_STATUS_DATE": "6/3/2010"}, None), ({**_over29, "LEASE_STATUS_DATE": "6/2/2010"}, None),
+           ({**_over29, "EFFECTIVE_DATE": None}, "2016-07-04"),
+           # a day filed as its end that can be none gives way to its status's
+           *(({**_over29, "UNIT_EXPIRATION_DATE": x}, "2016-07-04") for x in ("6/3/2010", "6/1/2010", "12/27/2026")),
+           ({**_over29, "UNIT_EXPIRATION_DATE": "6/3/2010", "LEASE_STATUS_DATE": "6/2/2010"}, None),
+           ({**_over29, "LEASE_STATUS_DATE": "12/26/2026"}, "2026-12-26"),
+           ({**_over29, "LEASE_STATUS_DATE": "12/27/2026"}, None),
+           ({**_over29, "LEASE_STATUS_DATE": None}, None), ({"UNIT_EXPIRATION_DATE": "7/1/2016"}, None),
+           *(({**_over29, "LEASE_STATUS": s}, "2016-07-04") for s in (
+               "Expired", "Released", "Cancelled", "Forfeited", "Withdrawn", "Inactive"))]
+_depths29 = [
+    (("Allow All Depths", None, None), ("all", None, None), " at all depths"),
+    (("Allow All Depths", "0.000000", "0.000000"), ("all", None, None), " at all depths"),
+    # one that is of all depths and gives one all the same: the one or the other is wrong
+    *((("Allow All Depths", a, b), (None, None, None), "") for a, b in (
+        ("0.000000", "9000.000000"), ("8000.000000", None), ("0.000000 ; 7110.000000", None))),
+    (("Specified Depths", "8000.000000", "9000.400000"), ("some", 8000, 9000.4), " from 8,000 to 9,000 ft only"),
+    (("Specified Depths", "0.000000", "9000.000000"), ("some", None, 9000), " down to 9,000 ft only"),
+    (("Specified Depths", None, "9000.000000"), ("some", None, 9000), " down to 9,000 ft only"),
+    (("Specified Depths", "8000.000000", None), ("some", 8000, None), " below 8,000 ft only"),
+    (("Specified Depths", "8000.000000", "0.000000"), ("some", 8000, None), " below 8,000 ft only"),
+    *((("Specified Depths", a, b), ("some", None, None), " at some depths only") for a, b in (
+        (None, None), ("0.000000", "0.000000"), ("9000.000000", "8000.000000"), ("8000.000000", "8000.000000"),
+        ("0.000000", "100.000000"), ("100.000000", None), ("0.000000", "40000.000000"), ("40000.000000", None),
+        ("0.000000 ; 6932.000000", "6768.000000"), ("8000.000000", "9000.000000 ; 9500.000000"),
+        ("8000.000000 ; 9500.000000", None))),
+    (("All Depths Save and Except", "0.000000", "9000.000000"), ("some", None, None), " at some depths only"),
+    (("Allow All Depths ; Specified Depths", "0.000000", "9000.000000"), (None, None, None), ""),
+    ((None, "8000.000000", "9000.000000"), (None, None, None), "")]
+
+
+def _one29(**q):
+    """The unit given, as the builder keeps it."""
+    return _bu29.parse(_lay29([q]), _read29)[0][0]
+
+
+def _some29(a, b, c):
+    return {**_usual29, "ALL_DEPTHS": a, "DEPTH_FROM": b, "DEPTH_TO": c}
+
+
+_terms29 = {
+    "minerals": [(m, _one29(UNIT_MINERAL_POOLED=m)["minerals"], w) for m, w in _mins29],
+    "acres": [(m, _one29(UNIT_TOTAL_ACRES=m)["acres"], w) for m, w in _acres29],
+    "the State's": [(m, _one29(UNIT_STATE_ACRES=m)["state_acres"], w) for m, w in _acres29],
+    "ended": [(q, _one29(**q)["ended"], w) for q, w in _ends29],
+    "ended, the separate reader": [(q, str(_gu29.ended({**_usual29, **q}, _read29) or "") or None, w)
+                                   for q, w in _ends29],
+    "depths": [(q, _bu29.depths(_some29(*q)), w) for q, w, _t in _depths29],
+    "depths told": [(q, _pu29._depths(dict(zip(("depths", "depth_from", "depth_to"), _bu29.depths(_some29(*q))))), t)
+                    for q, _w, t in _depths29],
+    "depths told by the separate reader": [(q, _gu29.deep(_some29(*q)), t) for q, _w, t in _depths29]}
+_bad29 = [(k, *x) for k, xs in _terms29.items() for x in xs if x[1] != x[2]]
+check(not _bad29 and [_one29(EFFECTIVE_DATE=x)["dated"] for x in ("6/3/2010", "", "13/3/2010", "1/1/1850")]
+      == ["2010-06-03", None, None, None] and [_one29(LEASE_STATUS=x)["status"] for x in (
+          "Suspended", "Litigation Hold", "Paused", None)] == ["Suspended", "Litigation Hold", None, None],
+      f"  its minerals, its acres, the State's of them, the day a former one ended, which is after the day it took "
+      f"effect and not after the map was read, and its depths, one pair or one end, are read alike by both readers; a "
+      f"nought is none, and a status not known here ({_bad29[:3]})")
+
+# An answer of another form is refused; the shared pull asks for these layers' own fields, and no other.
+_full29 = {"LEASE_STATUS_DATE": "7/4/2025", "UNIT_EXPIRATION_DATE": "7/4/2025", **_deep29}
+_served29 = _lay29([_full29] * 230, [_full29] * 90)
+
+
+def _odd29(field, value, rows=230, layer=3):
+    """What stops the build where so many drawings of a layer, whole in all else, give a field that value."""
+    lay = {n: [{**f, "attributes": {**f["attributes"], **({field: value} if n == layer and i < rows else {})}}
+               for i, f in enumerate(v)] for n, v in _served29.items()}
+    return _why29(lambda: _bu29.usable(lay, _read29))
+
+
+_forms29 = [_odd29("LEASE_STATUS", "PRODUCING"), _odd29("EFFECTIVE_DATE", "2010-06-03"), _odd29("UNIT_TYPE", "Pooled"),
+            _odd29("UNIT_TOTAL_ACRES", "1,040"), _odd29("UNIT_STATE_ACRES", None), _odd29("LEASE_NUMBER", "MF1"),
+            _odd29("UNIT_MINERAL_POOLED", None, 24), _odd29("DEPTH_TO", "9000 ft", 90, 13), _odd29("COUNTY", "Loving"),
+            _odd29("LAND_TYPE", "RAL"), _odd29("ALL_DEPTHS", "Some", 230), _odd29("UNIT_EXPIRATION_DATE", "soon"),
+            _odd29("COUNTY", "Reeve", 1), _odd29("DEPTH_FROM", "8,000 ft"),
+            _odd29("LEASE_STATUS_DATE", "2025-07-04", 90, 13)]
+_pass29 = [_odd29("UNIT_TYPE", None, 23), _odd29("UNIT_TOTAL_ACRES", None, 160), _odd29("COUNTY", "Loving", 3),
+           _odd29("LEASE_STATUS", "PRODUCING", 2), _odd29("UNIT_EXPIRATION_DATE", None, 228)]
+_asked29, _qwas29, _twas29 = [], _bl29.query, _bl29.time
+
+
+def _query29(url, params, **_kw):
+    n = int(url.rsplit("/", 1)[1])
+    if "returnCountOnly" in params:
+        return {"count": len(_served29[n])}
+    if "returnIdsOnly" in params:
+        return {"objectIds": [f["attributes"]["OBJECTID"] for f in _served29[n]]}
+    _asked29.append((n, params["outFields"]))
+    return {"features": _served29[n][params["resultOffset"]:][:params["resultRecordCount"]]}
+
+
+_least29 = dict(_bu29.MIN)
+try:
+    _bl29.query, _bl29.time = _query29, _ty29.SimpleNamespace(sleep=lambda _s: None)
+    with _tf29.TemporaryDirectory() as _td29:
+        _raw29, _store29 = _os29.path.join(_td29, "raw"), _os29.path.join(_td29, "store.json.gz")
+        _few29 = []                                        # too few of either layer, and too few of the former alone
+        for _min29 in (_least29, {3: 200}):
+            _bu29.MIN.update(_min29)
+            _few29 += [_why29(lambda: _bu29.build(raw=_raw29, out=_store29)), _os29.path.exists(_store29)]
+        _bu29.MIN.update({13: 50})
+        _served29[13][0]["attributes"].update(UNIT_TYPE="iNut")
+        _served29[3][0]["attributes"]["LEASE_STATUS"] = "Expired"
+        _meta29 = _bu29.build(raw=_raw29, out=_store29)
+        with _gz29.open(_store29, "rt", encoding="utf-8") as _fh29:
+            _kept29 = _js29.load(_fh29)
+        _apart29 = _gl29.held(_raw29, (3, 13))
+        for _f29 in _served29[3]:
+            _f29["attributes"]["UNIT_TYPE"] = "Pooled"
+        _late29 = _why29(lambda: _bu29.build(raw=_raw29, out=_store29)), _bl29.held(
+            _raw29, _bu29.LAYERS, _bu29.FIELDS, _bu29.MIN)[1]["sha256"] == _meta29["sha256"]
+finally:
+    _bl29.query, _bl29.time = _qwas29, _twas29
+    _bu29.MIN.update(_least29)
+_named29 = {"UNIT_NAME", "ORIGINAL_LESSEE", "LESSOR", "FIELD_NAME", "COMMENT", "DEPTH_FROM_TEXT", "DEPTH_TO_TEXT",
+            "DEP_FROM_FORMATION", "DEP_TO_FORMATION", "OPERATOR"}
+check(all("nothing is written" in (x or "") for x in _forms29) and _pass29 == [None] * 5
+      and set(_bu29.FORMS) <= set(_bu29.FIELDS) and not _named29 & set(_bu29.FIELDS)
+      and {n for n, _f in _asked29} == {3, 13} and {f for _n, f in _asked29} == {",".join(_bu29.FIELDS)}
+      and ["at least" in (x or "") for x in _few29[::2]] == [True] * 2 and not any(_few29[1::2])
+      and "UNIT_TYPE" in (_late29[0] or "") and _late29[1],
+      f"  the shared pull asks both layers for these fields and no other, none that can hold a name; an answer in "
+      f"another form, or short of a whole layer, writes nothing and leaves the last reading "
+      f"({[i for i, x in enumerate(_forms29) if 'nothing is written' not in (x or '')]}, {_pass29}, {_few29}, "
+      f"{_late29})")
+check([_meta29[k] for k in ("units", "standing", "drawings")] == [319, 229, 319]
+      and _meta29["left_out"]["a strip along one well, or a whole tract"] == 1
+      and sum(_meta29["left_out"].values()) == 1 and _meta29["counts"] == {"3": 230, "13": 90}
+      and _meta29["fields"] == list(_bu29.PLACES) and _meta29["retrieved"] == _dt29.date.today().isoformat()
+      and len(_kept29["units"]) == 319 and all(len(r) == len(_bu29.PLACES) for r in _kept29["units"])
+      and (len(_apart29[0]), _apart29[2]) == (320, _meta29["sha256"]),
+      f"  the store says what it holds, what was left out and why, and the pages it was built from "
+      f"({[_meta29[k] for k in ('units', 'standing', 'drawings')]}, {_meta29['counts']})")
+
+# The line, over made-up units and by both readers: word for word the same, and as expected.
+_lead29 = ("By the General Land Office's map of the pooled oil and gas units the State has a part in, read December "
+           "26, 2026, the parcel's center ")
+_rule29 = ("; by that office's sample agreement a well anywhere in a unit counts as one on each tract committed to it, "
+           "so it can hold the tract's lease on the land and at the depths inside the unit, outside of them as the "
+           "lease says, and what it makes is shared, by the tracts' acres in the unit, among those who own the "
+           "minerals; the unit's recorded designation gives its own terms")
+_not29 = (" — the General Land Office's drawing, not a title opinion; a unit with no State land, river or road in it "
+          "is not on the map")
+_part29 = "the State has a part in 26 acres of it"
+_all29 = f"its oil and gas at all depths; {_part29}"
+_was29 = f"of 1,040 acres (GLO unit 1, effective June 3, 2010, producing; {_all29})"
+
+
+def _in29(said, rest=""):
+    """The line of a parcel in a unit that stands."""
+    return f"{_lead29}{said}{rest}{_rule29}{_not29}"
+
+
+def _out29(said):
+    return f"{_lead29}{said}{_not29}"
+
+
+_far29 = "lies in none of them; one lies "
+_new29 = {"EFFECTIVE_DATE": "6/3/2024"}
+_gone29 = "lies in none that stands now; the one drawn there before, "
+_old29 = f"of 1,040 acres (GLO unit 1, effective June 3, 2010; {_all29}), is filed as terminated on July 4, 2016"
+_lines29 = [
+    # one unit over the parcel: its size, day, how it is held, minerals, depths, the State's part
+    ([{}], [], _in29(f"lies in a unit {_was29}")),
+    ([{"UNIT_TYPE": "Temporary"}], [], _in29(f"lies in a temporary unit {_was29}")),
+    ([{"UNIT_TYPE": "iNut"}], [], ""),
+    ([{"UNIT_TYPE": "Unknown", "LEASE_STATUS": "Held by Production", "UNIT_MINERAL_POOLED": "Gas", **_deep29}], [],
+     _in29("lies in a unit of 1,040 acres (GLO unit 1, effective June 3, 2010, held by production; its gas from 8,000 "
+           f"to 9,000 ft only; {_part29})")),
+    ([{"LEASE_STATUS": "Active", "EFFECTIVE_DATE": None, "UNIT_MINERAL_POOLED": "Oil", "ALL_DEPTHS": None,
+       "UNIT_STATE_ACRES": 0.54}], [],
+     _in29("lies in a unit of 1,040 acres (GLO unit 1, filed as active, not as producing; its oil; the State has a "
+           "part in 0.54 acres of it)")),
+    ([{"LEASE_STATUS": "Pending", "UNIT_MINERAL_POOLED": None, "UNIT_STATE_ACRES": 1035.0}], [],
+     _in29("lies in a unit of 1,040 acres (GLO unit 1, effective June 3, 2010, pending; at all depths; the State has "
+           "a part in all of it)")),
+    ([{"LEASE_STATUS": "Termination Pending", "UNIT_MINERAL_POOLED": "Unknown", "ALL_DEPTHS": None,
+       "UNIT_STATE_ACRES": 1034.0}], [],
+     _in29("lies in a unit of 1,040 acres (GLO unit 1, effective June 3, 2010, its end pending; the State has a part "
+           "in 1,034 acres of it)")),
+    *(([{"LEASE_STATUS": s, "UNIT_TOTAL_ACRES": None}], [], _in29(
+        f"lies in a unit of 1,042 acres as drawn (GLO unit 1, effective June 3, 2010{w}; its oil and gas at all "
+        "depths)")) for s, w in (("Suspended", ", suspended"), ("Litigation Hold", ", on litigation hold"),
+                                 ("Paused", ""))),
+    # the State's part of an acre, and one that is more than the unit has
+    ([{"UNIT_STATE_ACRES": 1.0}], [], _in29(f"lies in a unit {_was29.replace('26 acres', '1 acre')}")),
+    ([{"UNIT_STATE_ACRES": 1045.0}], [], _in29(f"lies in a unit {_was29.replace('in 26 acres', 'in all')}")),
+    ([{"UNIT_STATE_ACRES": 1046.0}], [], _in29(f"lies in a unit {_was29.replace('; ' + _part29, '')}")),
+    # one of which a part alone is drawn; the acres drawn are those of all of its drawings on its layer
+    ([{"UNIT_TOTAL_ACRES": 1565.0}], [], _in29("lies in a unit " + _was29.replace(
+        "1,040 acres", "1,565 acres, 1,042 of them drawn"))),
+    ([{"UNIT_TOTAL_ACRES": 1563.0}], [], _in29(f"lies in a unit {_was29.replace('1,040', '1,563')}")),
+    ([{"UNIT_TOTAL_ACRES": 2080.0}, {"LEASE_NUMBER": "1", "x": -103.45}], [{"LEASE_NUMBER": "1", "x": -103.4}],
+     _in29(f"lies in a unit {_was29.replace('1,040', '2,080')}")),
+    ([{"UNIT_TOTAL_ACRES": 2080.0}], [{"LEASE_NUMBER": "1", "x": -103.45}],
+     _in29(f"lies in a unit {_was29.replace('1,040 acres', '2,080 acres, 1,042 of them drawn')}")),
+    # one drawn far larger than its acres may not hold the parcel, unless another over it does
+    ([{"UNIT_TOTAL_ACRES": 694.0}], [],
+     _in29(f"may lie in a unit of 694 acres, drawn over 1,042 (GLO unit 1, effective June 3, 2010, producing; "
+           f"{_all29})")),
+    ([{"UNIT_TOTAL_ACRES": 696.0}], [], _in29(f"lies in a unit {_was29.replace('1,040', '696')}")),
+    ([{"UNIT_TOTAL_ACRES": 80.0}, {"EFFECTIVE_DATE": "6/3/2009"}], [],
+     _in29("lies in 2 units, both filed as producing; the newest, of 80 acres, drawn over 1,042 (GLO unit 1, "
+           f"effective June 3, 2010, producing; {_all29})")),
+    ([{"UNIT_TOTAL_ACRES": 80.0}, {"UNIT_TOTAL_ACRES": 80.0, "EFFECTIVE_DATE": "6/3/2009", "LEASE_STATUS": "Active"}],
+     [], _in29("may lie in 2 units, 1 of them filed as producing; the newest, of 80 acres, drawn over 1,042 (GLO unit "
+               f"1, effective June 3, 2010, producing; {_all29})")),
+    # of several the newest is told, of one day's the last by number; a former one over the same land is passed over
+    ([{}, {"UNIT_TYPE": "Temporary", "EFFECTIVE_DATE": "6/3/2012", "LEASE_STATUS": "Active"}, {"LEASE_STATUS": None}],
+     [_new29], _in29("lies in 3 units, 1 of them filed as producing; the newest, a temporary one of 1,040 acres (GLO "
+                     f"unit 2, effective June 3, 2012, filed as active, not as producing; {_all29})")),
+    ([{"LEASE_NUMBER": "10"}, {"LEASE_NUMBER": "9"}], [],
+     _in29("lies in 2 units, both filed as producing; the newest, " + _was29.replace("unit 1,", "unit 10,"))),
+    ([{"LEASE_STATUS": "Active"}, {"LEASE_STATUS": "Active", "EFFECTIVE_DATE": None}], [],
+     _in29("lies in 2 units, neither filed as producing; the newest, "
+           + _was29.replace("producing", "filed as active, not as producing"))),
+    # a unit drawn in two parts, or on both layers, is one; drawn twice over, it may not hold the parcel
+    ([{"UNIT_TOTAL_ACRES": 2085.0}, {"LEASE_NUMBER": "1", "x": -103.45, "UNIT_TOTAL_ACRES": 2085.0}],
+     [{"LEASE_NUMBER": "1"}], _in29(f"lies in a unit {_was29.replace('1,040', '2,085')}")),
+    ([{}, {"LEASE_NUMBER": "1", "x": -103.45}], [{"LEASE_NUMBER": "1"}],
+     _in29(f"may lie in a unit {_was29.replace('1,040 acres', '1,040 acres, drawn over 2,085')}")),
+    # land under two of its drawings is counted once: the same drawn twice, a part of it, and two that cross
+    ([{}, {"LEASE_NUMBER": "1"}, {"LEASE_NUMBER": "1", "half": .004}], [], _in29(f"lies in a unit {_was29}")),
+    ([{"UNIT_TOTAL_ACRES": 1000.0}, {"LEASE_NUMBER": "1", "UNIT_TOTAL_ACRES": 1000.0, "x": -103.49}], [],
+     _in29(f"may lie in a unit {_was29.replace('1,040 acres', '1,000 acres, drawn over 1,563')}")),
+    ([{"UNIT_TOTAL_ACRES": 500.0, "rings": [_tilt29(-103.5)]},
+      {"UNIT_TOTAL_ACRES": 500.0, "rings": [_tilt29(-103.49)], "LEASE_NUMBER": "1"}], [],
+     _in29(f"may lie in a unit {_was29.replace('1,040 acres', '500 acres, drawn over 912')}")),
+    ([{}], [{"LEASE_NUMBER": "1", "EFFECTIVE_DATE": "6/3/2012"}], _in29(f"lies in a unit {_was29}")),
+    # none that stands: how the last one ended
+    ([], [_over29], _out29(_gone29 + _old29)),
+    ([_over29], [], _out29(_gone29 + _old29)),
+    ([], [{**_over29, "LEASE_STATUS_DATE": "6/3/2010"}], _out29(_gone29 + _old29.replace(" on July 4, 2016", ""))),
+    # on the map of the former ones, and filed all the same as one that is held; of a status not known here nothing
+    *(([], [{"LEASE_STATUS": x}], _out29(_gone29 + _old29.replace(
+        "is filed as terminated on July 4, 2016", f"is on that office's map of former units{w}"))) for x, w in (
+            ("Producing", ", though still filed as producing"), ("Paused", ""), (None, ""),
+            ("Held by Production", ", though still filed as held by production"),
+            ("Suspended", ", though still filed as suspended"))),
+    ([], [{**_over29, "UNIT_TOTAL_ACRES": 80.0, "UNIT_TYPE": "Temporary"}], _out29(
+        _gone29 + "a temporary one " + _old29.replace("1,040 acres", "80 acres, drawn over 1,042"))),
+    ([], [{**_over29, "EFFECTIVE_DATE": "6/3/2001", "LEASE_STATUS_DATE": "7/5/2016", "LEASE_STATUS": "Expired"},
+          _over29, {**_over29, "EFFECTIVE_DATE": "6/3/2015", "LEASE_STATUS_DATE": "6/3/2015"}],
+     _out29("lies in none that stands now; the last of the 3 drawn there before, of 1,040 acres (GLO unit 1, effective "
+            f"June 3, 2001; {_all29}), is filed as expired on July 5, 2016")),
+    ([], [_over29, {**_over29, "EFFECTIVE_DATE": "8/1/2016", "LEASE_STATUS_DATE": "8/1/2016"}],
+     _out29("lies in none that stands now; the last of the 2 drawn there before, of 1,040 acres (GLO unit 2, effective "
+            f"August 1, 2016; {_all29}), is filed as terminated")),
+    # those about it: one within a mile, a new one within three, and no other
+    ([{"x": -103.4731}], [], _out29(f"{_far29}1.0 mi off, effective June 3, 2010")),
+    ([{"x": -103.4729}], [], ""), ([{"y": 31.4244}], [], _out29(f"{_far29}1.0 mi off, effective June 3, 2010")),
+    ([{"y": 31.4246}], [], ""), ([{**_new29, "x": -103.4395}], [], _out29(
+        f"{_far29}3.0 mi off, effective June 3, 2024")), ([{**_new29, "x": -103.4385}], [], ""),
+    ([{**_new29, "y": 31.4533}], [], _out29(f"{_far29}3.0 mi off, effective June 3, 2024")),
+    ([{**_new29, "y": 31.4537}], [], ""),
+    ([{"x": -103.48, "EFFECTIVE_DATE": None}], [], _out29(f"{_far29}0.6 mi off")),
+    ([{"x": -103.4895}], [], _out29(f"{_far29}under 0.1 mi off, effective June 3, 2010")),
+    ([{"x": -103.45, "EFFECTIVE_DATE": "12/26/2021"}], [], _out29(f"{_far29}2.4 mi off, effective December 26, 2021")),
+    ([{"x": -103.45, "EFFECTIVE_DATE": "12/26/2026"}], [], _out29(f"{_far29}2.4 mi off, effective December 26, 2026")),
+    *(([{"x": -103.45, "EFFECTIVE_DATE": x}], [], "") for x in ("12/25/2021", "12/27/2026", None)),
+    ([{"x": -103.48, **_over29}, {"x": -103.48, "UNIT_TYPE": "NUML"}], [{"x": -103.48, **_new29}], ""),
+    ([{"x": -103.45}, {"x": -103.46}, {"x": -103.44, **_new29}, {"LEASE_NUMBER": "3", "x": -103.445, **_new29}], [],
+     _out29("lies in none of them; 3 lie within 3 mi, the nearest 1.8 mi off, 1 of them effective in the 5 years to "
+            "December 26, 2026")),
+    ([{"x": -103.48}, {"x": -103.45}], [], _out29("lies in none of them; 2 lie within 3 mi, the nearest 0.6 mi off")),
+    ([{"x": -103.45, **_new29}, {"x": -103.46, **_new29}], [], _out29(
+        "lies in none of them; 2 lie within 3 mi, the nearest 1.8 mi off, both effective in the 5 years to December "
+        "26, 2026")),
+    ([{}, {"x": -103.45}], [], _in29(f"lies in a unit {_was29}", "; another lies 2.4 mi off, effective June 3, 2010")),
+    ([{}, {"x": -103.45, **_new29}, {"x": -103.46}], [],
+     _in29(f"lies in a unit {_was29}", "; 2 others lie within 3 mi, the nearest 1.8 mi off, 1 of them effective in the "
+                                       "5 years to December 26, 2026")),
+    ([_new29, {"x": -103.45, **_new29}, {"x": -103.46}], [],
+     _in29(f"lies in a unit {_was29}".replace("June 3, 2010", "June 3, 2024"),
+           "; 2 others lie within 3 mi, the nearest 1.8 mi off, 1 of them effective in the 5 years to December 26, "
+           "2026")),
+    ([{"x": -103.45}], [_over29], _out29(f"{_gone29}{_old29.replace('unit 1,', 'unit 2,')}; one lies 2.4 mi off, "
+                                         "effective June 3, 2010")),
+    # one redrawn without the parcel stands all the same, near it or far off; unless what is drawn now is no unit
+    *(([{"LEASE_NUMBER": "5", "x": x, **more}], [{"LEASE_NUMBER": "5"}], _out29(
+        _gone29 + _old29.replace("unit 1,", "unit 5,").replace("is filed as terminated on July 4, 2016", said)))
+      for x, more, said in (
+          (-103.48, {}, "still stands, but is no longer drawn there; one lies 0.6 mi off, effective June 3, 2010"),
+          (-103.3, {}, "still stands, but is no longer drawn there"),
+          (-103.48, _over29, "is on that office's map of former units, though still filed as producing"),
+          (-103.48, {"UNIT_TYPE": "NUML"},
+           "is on that office's map of former units, though still filed as producing"))),
+    # by the nearest of the land drawn for it, a hole's edge with it; and one whose hole the parcel lies in
+    ([{"x": -103.45}, {"LEASE_NUMBER": "1", "x": -103.48}], [], _out29(f"{_far29}0.6 mi off, effective June 3, 2010")),
+    ([{"rings": [_ring29(-103.5, 31.4, .02), _ring29(-103.5, 31.4, .01)[::-1]], "UNIT_TOTAL_ACRES": 3127.0}], [],
+     _out29(f"{_far29}0.6 mi off, effective June 3, 2010")),
+    ([{"x": -103.40}], [_over29 | {"x": -103.48}], "")]
+
+
+def _tell29(now, past, alone=False, at=(31.4, -103.5)):
+    """The line over the units given, or how the store's reader and the separate one differ; or the store's alone."""
+    lay = _lay29(now, past)
+    got, _left = _bu29.parse(lay, _read29)
+    _rp29.write(_pu29.PATH, {"meta": {"fields": list(_bu29.PLACES), "retrieved": _read29},
+                             "units": [[r[k] for k in _bu29.PLACES] for r in got]})
+    _pu29.reload()
+    drawn = [(n, f) for n, fs in lay.items() for f in fs]
+    mine, theirs = _pu29.line(*at) or "", "".join(_gu29.units(*at, drawn, _read29))
+    return mine if alone or mine == theirs else f"TWO READINGS: {mine!r} AND {theirs!r}"
+
+
+def _parts29(said, want):
+    """Where a line parts from the one expected, a little of each."""
+    i = next((i for i, (a, b) in enumerate(zip(said, want)) if a != b), min(len(said), len(want)))
+    return said[max(0, i - 40):i + 90], want[max(0, i - 40):i + 90]
+
+
+_pwas29, _lwas29 = _pu29.PATH, _sl29.PATH
+_app29 = open(_os29.path.join(_REPO, "platform", "portal", "app.py"), encoding="utf-8").read()
+_site29 = {"county": "Reeves", "apn": "29", "overview": {"lat": 31.4, "lon": -103.5}, "target": {}}
+_dead29 = {"parcel.wells_on_site": 2, "parcel.wells_live_on_site": 0, "parcel.live_well_checked_m": 1600.0,
+           "location.lat": 31.4, "location.lon": -103.5}
+_cons29, _asks29, _angle29, _bad29 = {}, {}, {}, []
+try:
+    with _tf29.TemporaryDirectory() as _td29:
+        _pu29.PATH, _sl29.PATH = (_os29.path.join(_td29, x) for x in ("units.json.gz", "leases.json.gz"))
+        _pu29.reload(), _sl29.reload()
+        _silent29 = [_pu29.line(31.4, -103.5), _pu29.at(31.4, -103.5), _pu29.near(31.4, -103.5), _pu29.meta(),
+                     _pu29.over(31.4, -103.5)]
+        for _i29, (_now29, _past29, _want29) in enumerate(_lines29):
+            _said29 = _tell29(_now29, _past29)
+            if _said29 != _want29:
+                _bad29.append((_i29, _said29[:60] if _said29[:3] == "TWO" else "", *_parts29(_said29, _want29)))
+        # A center on the very side of a unit lies in the one to its east or its north, and beside any other: so in one
+        # alone of two that share the side, and never in one that is told among the others.
+        _edge29 = [_tell29([{"rings": [_ring29(-103.5 + x, 31.4 + y, .01)]}], [], True) for x, y in (
+            (.01, 0), (0, .01), (-.01, 0), (0, -.01))]
+        _none29 = [_pu29.line(33.0, -100.0), _pu29.line(None, None), _pu29.line("x", -103.5),
+                   _pu29.line(float("nan"), -103.5)]
+        for _name29, _now29 in (("one", [{"LEASE_NUMBER": "1856"}]), ("none", [{"x": -103.48}]), ("was", []),
+                                ("three", [{"LEASE_NUMBER": "7"}, {"LEASE_NUMBER": "8", "LEASE_STATUS": "Active"},
+                                           {"LEASE_NUMBER": "9", "LEASE_STATUS": "Active", "EFFECTIVE_DATE": None}]),
+                                ("idle", [{"LEASE_STATUS": "Active"}]), ("gone", [_over29]),
+                                ("held", [{"LEASE_STATUS": "Held by Production"}])):
+            _with29 = {**_site29, "lines": {"pooled_units": _tell29(_now29, [{}] * (_name29 == "was")) or None}}
+            _cons29[_name29] = {c["key"]: (c["label"], c["why"]) for c in _of29.contingencies(_with29)}["minerals"]
+            _asks29[_name29] = [_ve29.letter(k, _with29, "an office", k) for k in ("title", "access")]
+            _angle29[_name29] = [_ee29.angle({**_dead29, **q}) for q in (
+                {}, {"parcel.wells_live_on_site": 1}, {"parcel.orphan_well_near": True}, {"location.lat": None},
+                *({"parcel.wells_on_site": 0, "parcel.nearest_well_m": x, "parcel.nearest_well_status": s,
+                   "parcel.wells_checked_m": y} for x, s, y in (
+                       (300.0, "PLUGGED OIL", 400.0), (300.0, "OIL", 400.0), (None, None, 400.0), (None, None, None))))]
+            if _name29 == "one":
+                _fnd29 = [f for f in _ev29.findings(_with29) if f["key"] == "pooled_units"]
+                _row29 = _st29.LINES["pooled_units"]({"location.lat": 31.4, "location.lon": -103.5})
+                _owner29 = _sl29.owner
+                try:                                       # where the State owns the minerals the unit is asked for too
+                    _sl29.owner = lambda _lat, _lon: ("relinquishment act", None)
+                    _ral29 = ({c["key"]: (c["label"], c["why"]) for c in _of29.contingencies(_with29)}["minerals"],
+                              _ve29.letter("title", _with29, "an office", "title"))
+                finally:
+                    _sl29.owner = _owner29
+finally:
+    _pu29.PATH, _sl29.PATH = _pwas29, _lwas29
+    _pu29.reload(), _sl29.reload()
+check(_silent29 == [None, [], [], {}, []] and _none29 == [None] * 4 and not _bad29 and _edge29 == [
+          _in29(f"lies in a unit {_was29}")] * 2 + [_out29(f"{_far29}under 0.1 mi off, effective June 3, 2010")] * 2,
+      f"  the line over {len(_lines29)} sets of made-up units: the one the parcel lies in or how the last one ended, "
+      f"and those about it, by number and by the nearest of their land; the separate reader "
+      f"(platform/qa/glo_units_check.py) says each word for word the same ({len(_bad29)} do not come out: "
+      f"{_bad29[:3]})")
+check(_gu29.self_test(quiet=True) == 0 and [(_pu29._size({"acres": a, "drawn_acres": d}), _gu29.size(
+    {"UNIT_TOTAL_ACRES": a}, d)[0]) for a, d in ((1.0, 1.0), (None, 1.0), (1.0, 40.0), (40.0, 1.0))]
+      == [(x, x) for x in ("of 1 acre", "of 1 acre as drawn", "of 1 acre, drawn over 40",
+                           "of 40 acres, 1 of them drawn")],
+      "  the separate reader's self-test holds; one acre is no acres")
+
+# What the pages make of it: the offer's mineral condition, the title letter, the evidence list, the energy leads.
+_ask29 = {k: t.split("ask for the following in writing:")[1] for k, (t, _a) in _asks29.items()}
+_clause29 = ("; the General Land Office maps {} at the tract's center ({}), so the seller to deliver {} the tracts "
+             "committed to {}, and any division order it holds")
+_clause29 = {
+    **{k: _clause29.format("a pooled oil and gas unit", f"its unit {n}", "its recorded designation, which names", "it")
+       for k, n in (("one", 1856), ("idle", 1), ("held", 1))}, **dict.fromkeys(("none", "was", "gone"), ""),
+    "three": _clause29.format("3 pooled oil and gas units", "its units 8, 7 and 9",
+                              "their recorded designations, which name", "each")}
+check(_cons29 == {k: (_of29.WAIVER[0], _of29.WAIVER[1] + x) for k, x in _clause29.items()}
+      and _ral29[0] == (_of29.STATE_MINERALS["relinquishment act"][0],
+                        _of29.STATE_MINERALS["relinquishment act"][1] + _clause29["one"])
+      # the portal takes an offer's conditions back as they were given, and cuts none of these short
+      and max(len(m[1]) for m in (_of29.WAIVER, *_of29.STATE_MINERALS.values())) + len(_of29.POOLED) + 200 < int(
+          re.findall(r'_cut\(c\.get\("why"\), (\d+)\)', _app29)[0]),
+      f"  where a unit stands over the tract's center an offer's mineral condition asks for its recorded designation, "
+      f"by the General Land Office's number, beside the waiver, or beside what the State's minerals ask for "
+      f"({[w[len(_of29.WAIVER[1]):] for _l, w in _cons29.values()]})")
+_free29 = ["NEAR-DEAD", "OFFSET", "UNDRILLED"]                           # what the wells near a tract without one say
+_asked29b = ("whether the tract, or what part of it, is committed to a pooled oil and gas unit, as the General Land "
+             "Office maps {} at its center ({}), and {}")
+_asked29b = {
+    **{k: _asked29b.format("one", f"its unit {n}", "its recorded designation")
+       for k, n in (("one", 1856), ("idle", 1), ("held", 1))},
+    "three": _asked29b.format(3, "its units 8, 7 and 9", "the recorded designation of each")}
+check([k for k, t in _ask29.items() if "pooled" in t] == ["one", "three", "idle", "held"]
+      and all(x in " ".join(_ask29[k].split()) for k, x in _asked29b.items())
+      and "Relinquishment Act (mineral classified)" in _ral29[1] and "(its unit 1856)" in _ral29[1]
+      and not [k for k, (_t, a) in _asks29.items() if "pooled" in a]
+      and len(_fnd29) == 1 and _fnd29[0]["registered"] and _fnd29[0]["domain"] == "title"
+      and _os29.path.join(_REPO, _fnd29[0]["locator"]) == _pwas29 and _fnd29[0]["claim"] == _row29
+      and (_fnd29[0].get("value"), _fnd29[0].get("unit")) == (None, None)
+      and _angle29 == {k: [a, "HELD", "ORPHAN", "LAPSED?", *(_free29 if a == "LAPSED?" else [a] * 3), None]
+                       for k, a in (("one", "POOLED?"), ("none", "LAPSED?"), ("was", "LAPSED?"), ("three", "POOLED?"),
+                                    ("idle", "LAPSED?"), ("gone", "LAPSED?"), ("held", "POOLED?"))}
+      and "Land Office files as producing or held by production" in _ee29.ANGLE_NOTE["POOLED?"]
+      and any("General Land Office" in x for x in _ee29.manifest_entry("Reeves", 1, 1, 0.0, 1.0)["attribution"]),
+      f"  the title letter asks whether the tract is committed to it, a letter to another office does not; the "
+      f"evidence list names the record and takes none of its figures for the site's; and a tract under a unit filed as "
+      f"producing, or as held by production, is no lapsed lease with dead wells alone and no undrilled ground with "
+      f"none, whose map the leads' credits name ({_angle29})")
+_fy29 = __import__("yaml").safe_load(open(_os29.path.join(_REPO, "data", "water", "freshness.yaml"), encoding="utf-8"))
+_page29 = open(_os29.path.join(_REPO, "platform", "app", "index.html"), encoding="utf-8").read()
+check(all("pooled_units" in x for x in (_st29.LINES, _gp29.KEYS, _ps29.OILGAS_KEYS, _ev29.SOURCES))
+      and "oil/glo_units.json.gz" in (_fy29.get("stores") or {}) and "p.pooled_units)" in _page29
+      and '"pooled_units"' in _app29.split("SECTION_LINES = {")[1].split("\n}\n")[0]
+      and 'props["pooled_units"] = LINES["pooled_units"](site)' in open(
+          _os29.path.join(_REPO, "platform", "etl", "export_leads.py"), encoding="utf-8").read(),
+      "  the line is registered, on the map's page, in a section of the site page and on the leads' maps, in the "
+      "evidence register and in the golden file, left out of a buyer's pages with the other oil and gas rows, and the "
+      "freshness page declares its store")
+
+# The store as committed.
+if _os29.path.exists(_pu29.PATH):
+    _d29, _n29, _g29 = _pu29._load()
+    _rs29, _me29 = _d29["units"], _d29["meta"]
+    _odd29a = [r["number"] for r in _rs29 if not (
+        25.8 < r["lat"] < 36.6 and -106.7 < r["lon"] < -93.4 and r["rings"] and r["drawn_acres"] > 0
+        and (r["dated"] is None or "1917" <= r["dated"] <= "2100")
+        and (r["ended"] is None or (r["dated"] or "") < r["ended"] <= _me29["retrieved"])
+        and (r["acres"] is None or r["acres"] > 0) and r["minerals"] in ("oil and gas", "oil", "gas", None)
+        and r["kind"] in ("standard", "temporary", None) and r["depths"] in ("all", "some", None)
+        and r["status"] in (*_bu29._STATUSES, None)
+        and (r["depths"] == "some" or not (r["depth_from"] or r["depth_to"]))
+        and not (r["depth_from"] and r["depth_to"] and r["depth_from"] >= r["depth_to"]))]
+    _names29 = {r["number"] for r in _rs29}
+    _all29b = {r["number"] for r in _rs29 if _pu29._now(r)}
+    check(not _odd29a and _me29["drawings"] == len(_rs29) > 6_000 and _me29["units"] == len(_names29) > 6_000
+          and _me29["standing"] == len(_all29b) > 4_000 and len(_n29) > 4_000 and _me29["version"] == _bu29.VERSION
+          and _me29["fields"] == list(_bu29.PLACES)
+          and sum(_me29["counts"].values()) == len(_rs29) + sum(_me29["left_out"].values()),
+          f"  the store's {len(_rs29):,} drawings are the {sum(_me29['counts'].values()):,} the two layers count less "
+          f"the {sum(_me29['left_out'].values()):,} left out, each in Texas, of {_me29['units']:,} units, "
+          f"{_me29['standing']:,} of them standing ({_odd29a[:3]})")
+    _pu29.reload()
+del _served29, _page29, _fy29, _lines29, _apart29, _kept29, _app29
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

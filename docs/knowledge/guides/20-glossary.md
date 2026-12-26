@@ -54,7 +54,7 @@
   usable-quality (BUQW) under 3,000 mg/L, underground source of drinking water (USDW) under 10,000 mg/L.
 - **GCD / UWCD** — groundwater conservation district / underground water conservation district (Water Code ch. 36);
 - **GMA** — groundwater management area; **PGMA** — priority groundwater management area (TCEQ).
-- **Golden parcels** — eight parcel records whose 36 oilfield rows each were read by hand against their sources
+- **Golden parcels** — eight parcel records whose 37 oilfield rows each were read by hand against their sources
   (`goldenparcels.py`): while a row's stores are unchanged it must be the text checked, and once a store is refreshed
   a person re-reads it.
 - **GWDB** — TWDB's Groundwater Database (observation wells, levels, quality, tests). **SDR** — Submitted Drillers'

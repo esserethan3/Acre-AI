@@ -69,8 +69,11 @@ asked for, and the buyer may terminate where these leave the surface open to
 drilling. Where the State has a part of the oil and gas, or a royalty, the
 waiver stands and the condition says so. Where the map files the land as one
 whose surface the State owned too, the title condition asks how the State
-parted with it (`stateleases.owner`, 2026-12-26). The rest are read from the
-site:
+parted with it (`stateleases.owner`, 2026-12-26). Where that office maps a
+pooled oil and gas unit over the tract's center, the mineral condition also
+asks the seller for its recorded designation, which names the tracts committed
+to it, and for any division order the seller holds (`pooledunits.over`,
+2026-12-26). The rest are read from the site:
 the utility's written confirmation where the load is 5 MW or more and no
 capacity request is verified; the district's permit path (or a test well)
 where water is asked and no water request is verified; the city's zoning

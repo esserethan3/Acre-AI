@@ -43,6 +43,7 @@ sys.path.insert(0, ROOT)
 APP = os.path.join(ROOT, "platform", "app")
 
 import energyscore as es                                          # noqa: E402
+import pooledunits                                                # noqa: E402
 from export_leads import write_manifest, slug                           # noqa: E402
 from enrich_legal import subdivision_of                                 # noqa: E402
 
@@ -93,9 +94,11 @@ ANGLE_NOTE = {
     # 800 m and 89% within 1,600 m. Calling those lapsed would be wrong nine
     # times in ten.
     "POOLED?":   "well(s) ON the parcel and none active, BUT a live well "
-                 "within 1,600 m — Texas horizontals are drilled on 640-1,280 "
-                 "acre units and one producer holds the whole unit, so the "
-                 "lease here is most likely alive despite the dead wellbore",
+                 "within 1,600 m; or its center lies in a unit the General "
+                 "Land Office files as producing or held by production — Texas "
+                 "horizontals are drilled on 640-1,280 acre units and one "
+                 "producer holds the whole unit, so the lease here is most "
+                 "likely alive whatever the wells on it show",
     # HELD is not a bad parcel, it is a DIFFERENT purchase, and the score must
     # not be read as ranking one buyer's target above the other's. An active
     # well means an existing royalty stream, which is the most valuable thing a
@@ -125,9 +128,16 @@ def angle(rec: dict) -> str | None:
     # liability and outranks the rest because it changes who you negotiate with.
     if rec.get("parcel.orphan_well_near"):
         return "ORPHAN"
-    if on:                                     # needs a boundary; see above
-        if live:
-            return "HELD"
+    if on and live:                            # needs a boundary; see above
+        return "HELD"
+    # The units the State has a part in are on the General Land Office's map,
+    # and one filed as producing, or as held by production, holds the leases in
+    # it wherever its well is: with dead wells alone on the parcel, with
+    # another's well near, and with none, which is no undrilled ground then.
+    looked = on or near is not None or rec.get("parcel.wells_checked_m")
+    if looked and pooledunits.produces(rec.get("location.lat"), rec.get("location.lon")):
+        return "POOLED?"
+    if on:
         # A dead wellbore is only a lapse if nothing nearby is holding the
         # unit. Absent the live-well pass this cannot be told apart, so the
         # weaker of the two claims is the one made.
@@ -354,7 +364,9 @@ def manifest_entry(county: str, count: int, scored: int, lo: float, hi: float,
                  "because within one county the score spans only about eight "
                  "points: the rock is the county's, the angle is the parcel's. "
                  "THE ANGLES ARE NOT A RANKING OF BUYERS. LAPSED? is a lease "
-                 "candidate only where NO live well sits within 1,600 m, because "
+                 "candidate only where NO live well sits within 1,600 m, and no "
+                 "unit the General Land Office files as producing or held by "
+                 "production lies over the CENTROID, because "
                  "Texas horizontals are drilled on 640-1,280 acre pooled units "
                  "and one producer holds every tract in one — measured on "
                  "Karnes, 89% of parcels whose own wells are all plugged have a "
@@ -371,6 +383,7 @@ def manifest_entry(county: str, count: int, scored: int, lo: float, hi: float,
         "attribution": [
             "Parcels: TxGIO StratMap attributes — local use only, not redistributed",
             "Wells: Railroad Commission of Texas public map service",
+            "Pooled units: Texas General Land Office, Energy Resources map service",
             "Plays and isopachs: U.S. Energy Information Administration",
             "Aquifers and groundwater districts: Texas Water Development Board",
         ],

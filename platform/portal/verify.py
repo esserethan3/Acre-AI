@@ -19,6 +19,7 @@ public layer holds.
 from __future__ import annotations
 import time
 import ccnprovider
+import pooledunits
 import stateleases
 import readiness as _rd
 import research as _rs                                  # a portal module that imports nothing of this one
@@ -241,6 +242,12 @@ def letter(kind: str, site: dict, authority: str, question: str, sender: str = "
                       "Office's map leaves unsure at the tract's center",
         }.get(theirs, "whether the State owns the oil and gas or keeps a royalty in them, as the General Land Office "
                       "maps the land at the tract's center"))
+    units = pooledunits.over(lat, lon) if kind == "title" else []
+    if units:                                              # which tracts are in it is of record, not on the map
+        n, its = ("one", "its recorded designation") if len(units) == 1 else (
+            len(units), "the recorded designation of each")
+        asks.append("whether the tract, or what part of it, is committed to a pooled oil and gas unit, as the General "
+                    f"Land Office maps {n} at its center ({pooledunits.named(units)}), and {its}")
     lines = [f"To: {authority}", f"Re: {KINDS[kind]['label']} — {where}", "",
              f"We are evaluating this tract for {prog}. We ask for the following in writing:", ""]
     lines += [f"  {i}. {a}." for i, a in enumerate(asks, 1)]

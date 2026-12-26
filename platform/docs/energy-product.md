@@ -292,9 +292,9 @@ a mineral buyer sorts on is the acquisition thesis, and those are categorical.
 | `OFFSET` | 669,006 | live well within 400 m — proven, and very likely already held |
 | `NEAR-DEAD` | 489,356 | plugged or dry well within 400 m of the **centroid** — the neighbourhood's well until a boundary says whose it is |
 | `HELD` | 88,143 | active well **on** the parcel — a ROYALTY purchase, not a worse parcel |
-| `POOLED?` | 70,508 | dead wells on it, but a live well within 1,600 m holding the unit |
+| `POOLED?` | 70,508 | dead wells on it, but a live well within 1,600 m holding the unit; or, since 2026-12-26, a unit mapped over its center as producing or held by production |
 | `ORPHAN` | 16,196 | operator gone; interest often stranded, plugging liability attached |
-| `LAPSED?` | **15,571** | dead wells on it and **no** live well within 1,600 m |
+| `LAPSED?` | **15,571** | dead wells on it and **no** live well within 1,600 m, nor such a unit over its center |
 
 `LAPSED?` and `HELD` were both zero when this was written, because both need a
 parcel boundary and boundaries existed for two parcels statewide. `rings_bulk`
@@ -317,6 +317,17 @@ the Permian — it is 99%: 440 of 443. So the wells pass records the distance to
 the nearest *live* well at **unit scale** rather than parcel scale, and the two
 cases are separate angles. Where that pass has not run, the weaker claim
 (`POOLED?`) is the one made: absent evidence is not evidence of a lapse.
+
+A radius is a stand-in for the unit itself, and some units are drawn. The
+General Land Office maps those the State has a part in, for a road or a river
+as for a tract. Since 2026-12-26 a parcel whose center lies in one filed as
+producing, or as held by production, is `POOLED?` (`pooledunits.produces`)
+unless it carries a live well of its own (`HELD`) or has an orphan near
+(`ORPHAN`): with dead wells alone, with another's well within 400 m, and with
+none, for `UNDRILLED` would tell a buyer that the ground is open where a well
+farther off may hold it. The counts in the table are of the export before that.
+A parcel in no such unit is told by the radius, as before: a unit with no State
+land in it is not on that map.
 
 The export is **round-robin across angles**, not top-N by score: `UNDRILLED` is
 58.8% of the inventory *and* scores highest, so a straight sort would bury all

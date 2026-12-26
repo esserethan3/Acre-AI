@@ -217,6 +217,7 @@ ITS_OWN = (*SOLD, "road", "bay", "gulf")                            # what the S
 _BY_LAND = {"07": "relinquishment act", "08": "free royalty", "01": "river", "56": "road", "65": "road",
             "13": "judgment", **dict.fromkeys(("04", "12", "14", "15", "16", "18", "19"), "state land"),
             **dict.fromkeys(AGENCIES, "agency")}
+ENDED = ("Expired", "Terminated", "Released", "Cancelled", "Forfeited", "Withdrawn", "Inactive")
 STATUSES = ("Producing", "Active", "Unitized", "Held by Production", "Shut-in", "Suspended", "Extended", "Pending",
             "Expiration Pending", "Termination Pending", "Litigation Hold", "Expired", "Terminated", "Released",
             "Cancelled", "Forfeited", "Withdrawn", "Inactive", "Status Not Available")
@@ -237,10 +238,10 @@ def _page_path(raw: str, layer: int, offset: int) -> str:
     return os.path.join(raw, f"l{layer}_{offset:05d}.json")
 
 
-def _checked(d: dict) -> list[dict]:
+def _checked(d: dict, fields: tuple = FIELDS) -> list[dict]:
     """A page's drawings, refused where it holds a field that was not asked for: a name could be in it."""
     got = d.get("features") or []
-    more = {k for f in got for k in (f.get("attributes") or {})} - set(FIELDS)
+    more = {k for f in got for k in (f.get("attributes") or {})} - set(fields)
     if more:
         raise SystemExit(f"the layer answered with {len(more)} field(s) that were not asked for; nothing is kept")
     return got
@@ -263,11 +264,13 @@ def _begun(part: str) -> str:
     return day0.isoformat()
 
 
-def fetch(raw: str = RAW) -> dict:
-    """Both layers, page by page, and the note beside them: into a folder of their own, and into raw once whole."""
+def fetch(raw: str = RAW, layers=LAYERS, fields: tuple = FIELDS, least=MIN, check=None) -> dict:
+    """Both layers, page by page, and the note beside them: into a folder of their own, and into raw once whole. For
+    other layers than the leases' (build_glo_units.py) give theirs, their fields, the fewest drawings that are the
+    whole of each, and in check what refuses an answer of another form, as usable() does."""
     part = raw + ".part"
-    note: dict = {"service": SERVICE, "fields": list(FIELDS), "retrieved": _begun(part), "counts": {}}
-    for layer in LAYERS:
+    note: dict = {"service": SERVICE, "fields": list(fields), "retrieved": _begun(part), "counts": {}}
+    for layer in layers:
         url = f"{SERVICE}/{layer}"
         n = int(query(url, {"where": "1=1", "returnCountOnly": "true", "f": "json"})["count"])
         note["counts"][str(layer)] = n
@@ -277,7 +280,7 @@ def fetch(raw: str = RAW) -> dict:
             if not os.path.exists(path):
                 time.sleep(PAUSE)
                 try:
-                    d = query(url, {"where": "1=1", "outFields": ",".join(FIELDS), "returnGeometry": "true",
+                    d = query(url, {"where": "1=1", "outFields": ",".join(fields), "returnGeometry": "true",
                                     "outSR": "4326", "geometryPrecision": "6", "orderByFields": "OBJECTID",
                                     "resultOffset": offset, "resultRecordCount": size, "f": "json"}, timeout=120)
                 except Refused:
@@ -287,17 +290,17 @@ def fetch(raw: str = RAW) -> dict:
                         raise
                     size //= 2                                     # the server could not send so many: ask for half
                     continue
-                if not _checked(d):
+                if not _checked(d, fields):
                     raise SystemExit(f"layer {layer} stopped at {offset:,} of the {n:,} it counts; run again to go on")
                 with open(path + ".part", "w", encoding="utf-8") as fh:
                     json.dump(d, fh)
                 os.replace(path + ".part", path)
             with open(path, encoding="utf-8") as fh:
-                offset += len(_checked(json.load(fh)))
+                offset += len(_checked(json.load(fh), fields))
     with open(os.path.join(part, "note.json"), "w", encoding="utf-8") as fh:
         json.dump(note, fh, indent=1)
     try:
-        got, _note = held(part)                                    # refused here, the last reading still stands
+        got, _note = held(part, layers, fields, least)             # refused here, the last reading still stands
         for layer, feats in got.items():                           # a lease that came or went between two pages
             ids = query(f"{SERVICE}/{layer}", {"where": "1=1", "returnIdsOnly": "true", "f": "json"})["objectIds"]
             if set(ids or ()) != {f["attributes"]["OBJECTID"] for f in feats}:
@@ -305,7 +308,7 @@ def fetch(raw: str = RAW) -> dict:
     except SystemExit:
         shutil.rmtree(part, ignore_errors=True)                    # and the next run begins a new one
         raise
-    usable(got, note["retrieved"])                                 # refused here, both stand: the new one in its folder
+    (check or usable)(got, note["retrieved"])                      # refused here, both stand: the new one in its folder
     last = raw + ".last"
     shutil.rmtree(last, ignore_errors=True)
     if os.path.isdir(raw):
@@ -315,7 +318,8 @@ def fetch(raw: str = RAW) -> dict:
     return note
 
 
-def held(raw: str = RAW) -> tuple[dict[int, list[dict]], dict]:
+def held(raw: str = RAW, layers=LAYERS, fields: tuple = FIELDS,
+         least=MIN) -> tuple[dict[int, list[dict]], dict]:
     """({layer: its drawings}, the note), from the pages on disk, each layer held to its own count, none twice."""
     try:
         with open(os.path.join(raw, "note.json"), encoding="utf-8") as fh:
@@ -324,21 +328,21 @@ def held(raw: str = RAW) -> tuple[dict[int, list[dict]], dict]:
         raise SystemExit("no whole reading is on disk: run without --no-download") from None
     out: dict[int, list[dict]] = {}
     sha = hashlib.sha256()
-    for layer in LAYERS:
+    for layer in layers:
         n, got, offset = int(note["counts"][str(layer)]), [], 0
         while offset < n:
             with open(_page_path(raw, layer, offset), "rb") as fh:
                 body = fh.read()
             sha.update(body)
-            page = _checked(json.loads(body))
+            page = _checked(json.loads(body), fields)
             if not page:
                 break
             got += page
             offset += len(page)
         ids = {f["attributes"]["OBJECTID"] for f in got}
-        if n < MIN[layer] or len(got) != n or len(ids) != n:
+        if n < least[layer] or len(got) != n or len(ids) != n:
             raise SystemExit(f"layer {layer}: {len(got):,} drawings on disk, {len(ids):,} of them distinct, against "
-                             f"the {n:,} it counts (at least {MIN[layer]:,} expected); nothing is written")
+                             f"the {n:,} it counts (at least {least[layer]:,} expected); nothing is written")
         out[layer] = got
     note["sha256"] = sha.hexdigest()
     return out, note
@@ -492,9 +496,8 @@ def depths(a: dict) -> tuple:
     return (said, top, bottom) if top < bottom and SHALLOWEST_FT <= bottom <= DEEPEST_FT else (said, None, None)
 
 
-def _outline(rings: list) -> tuple:
-    """((lat, lon) of a point inside, the rings drawn to TOLERANCE_M, the acres drawn) of a lease's shape; None without
-    one."""
+def _shape(rings: list) -> tuple:
+    """(a lease's shape, in the metres its acres are taken in, None without one; its rings drawn to TOLERANCE_M)."""
     import numpy as np
     import shapely
     ps, kept = [], []
@@ -509,11 +512,18 @@ def _outline(rings: list) -> tuple:
         lon, lat = _BACK().transform(q[:, 0], q[:, 1])
         kept.append([[round(float(i), 5), round(float(j), 5)] for i, j in zip(lon, lat)])
     if not ps:
-        return None, [], None
+        return None, []
     g = ps[0]
     for p in ps[1:]:
         g = g.symmetric_difference(p)                              # Esri's rings: one inside another is a hole in it
-    if g.is_empty:
+    return None if g.is_empty else g, kept
+
+
+def _outline(rings: list) -> tuple:
+    """((lat, lon) of a point inside, the rings drawn to TOLERANCE_M, the acres drawn) of a lease's shape; None without
+    one."""
+    g, kept = _shape(rings)
+    if g is None:
         return None, [], None
     c = g.representative_point()
     lon, lat = _BACK().transform(c.x, c.y)
@@ -540,6 +550,16 @@ def _TO():
 def _BACK():
     _TO()
     return _PROJ["back"]
+
+
+def counties(a: dict) -> list[str]:
+    """The counties a drawing is filed in; a name the roster does not know stops the build."""
+    named = [c.strip() for c in _text(a["COUNTY"]).split(";") if c.strip()]
+    unknown = [c for c in named if c not in ROSTER]
+    if unknown:
+        raise SystemExit(f"{len(unknown)} county name(s) the roster does not know, {unknown[0]!r} first; nothing is "
+                         "written")
+    return named
 
 
 def state_days(layers: dict[int, list[dict]]) -> set[str]:
@@ -582,12 +602,8 @@ def parse(layers: dict[int, list[dict]], read: str) -> tuple[list[dict], dict]:
             if at is None:
                 left["no outline"] += 1
                 continue
-            counties = [c.strip() for c in _text(a["COUNTY"]).split(";") if c.strip()]
-            unknown = [c for c in counties if c not in ROSTER]
-            if unknown:
-                raise SystemExit(f"{len(unknown)} county name(s) the roster does not know, {unknown[0]!r} first; "
-                                 "nothing is written")
-            if _astray(at, counties):
+            named = counties(a)
+            if _astray(at, named):
                 left["drawn outside its counties"] += 1
                 continue
             gross = number(a["ORIGINAL_GROSS_ACRES"]) or number(a["CURRENT_GROSS_ACRES"])
@@ -617,7 +633,7 @@ def parse(layers: dict[int, list[dict]], read: str) -> tuple[list[dict], dict]:
                 "bonus": bonus(number(a["BONUS_AMOUNT"]), number(a["BONUS_AMOUNT_PER_ACRE"]), paid_on(a), half,
                                k in SOLD),
                 "depths": said, "depth_from": top, "depth_to": bottom,
-                "counties": counties, "lat": at[0], "lon": at[1],
+                "counties": named, "lat": at[0], "lon": at[1],
                 "rings": rings if drawn_too or any(x in OUTLINED for x in land) else None})
     others = copied(out)
     for r, a in zip(out, filed):
@@ -633,19 +649,29 @@ def usable(layers: dict[int, list[dict]], read: str) -> tuple[list[dict], dict]:
     """What parse() makes of the layers, refused where the answer has taken another form than FORMS: a field that few
     drawings give any longer, or values of it that are none it had; and where many a drawing has no outline or lies
     outside of its counties. An answer so changed would else be read as leases without a date, a royalty or a bonus."""
+    formed(layers, FORMS)
+    leases, left = parse(layers, read)
+    placed(left, layers)
+    return leases, left
+
+
+def placed(left: dict, layers: dict[int, list[dict]]) -> None:
+    """Refused where many a drawing has no outline, or lies outside of its counties."""
+    lost, drawn = left["no outline"] + left["drawn outside its counties"], sum(map(len, layers.values()))
+    if lost > ODD * drawn:
+        raise SystemExit(f"{lost:,} of {drawn:,} drawings have no outline or lie outside of their counties; nothing is "
+                         "written")
+
+
+def formed(layers: dict[int, list[dict]], forms: dict) -> None:
+    """Refused where a field that few drawings give any longer, or values of it are none it had."""
     for layer, feats in layers.items():
-        for field, (form, least) in FORMS.items():
+        for field, (form, least) in forms.items():
             given = [x for x in (_text(f["attributes"].get(field)) for f in feats) if x]
             odd = sum(1 for x in given if not re.fullmatch(form, x))
             if len(given) < least * len(feats) or odd > ODD * len(given):
                 raise SystemExit(f"layer {layer}: {field} is given on {len(given):,} of {len(feats):,} drawings, on "
                                  f"{odd:,} of them in no form known here; nothing is written")
-    leases, left = parse(layers, read)
-    lost, drawn = left["no outline"] + left["drawn outside its counties"], sum(map(len, layers.values()))
-    if lost > ODD * drawn:
-        raise SystemExit(f"{lost:,} of {drawn:,} drawings have no outline or lie outside of their counties; nothing is "
-                         "written")
-    return leases, left
 
 
 def build(raw: str = RAW, do_download: bool = True, out: str = OUT) -> dict:

@@ -187,6 +187,7 @@ import ulsurface                                                           # noq
 import glolease                                                            # noqa: E402
 import gloeasement                                                         # noqa: E402
 import stateleases                                                         # noqa: E402
+import pooledunits                                                         # noqa: E402
 import shaking                                                             # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
 try:
@@ -4393,6 +4394,26 @@ def state_lease_terms_line(r: dict) -> str | None:
     return stateleases.terms(r.get("location.lat"), r.get("location.lon"))
 
 
+def pooled_units_line(r: dict) -> str | None:
+    """The pooled oil and gas unit the parcel's center lies in, and those about
+    it, by the General Land Office's map of the units the State has a part in
+    (pooledunits.py over data/oil/glo_units.json.gz, read at render time from
+    location.lat, location.lon): how large the unit is, its number, the day it
+    took effect, whether it is filed as producing, its minerals and depths and
+    in how many of its acres the State has a part; of several, how many are
+    filed as producing, and the newest. Where none stands there now, how the
+    last one ended. Then how many others lie within 3 mi, how far the nearest
+    is, and how many took effect in the five years to the day the map was read.
+    A well anywhere in a unit counts as one on each tract committed to it, so
+    it can hold the lease of a tract with no well of its own; which tracts are
+    committed the unit's recorded designation says, not the map. The office's
+    own drawing: not a title opinion. Silent where none lies over the center,
+    none within a mile and no new one within three, which is no sign that the
+    tract is in none: a unit with no State land, river or road in it is not on
+    the map."""
+    return pooledunits.line(r.get("location.lat"), r.get("location.lon"))
+
+
 def state_easement_rates_line(r: dict) -> str | None:
     """The General Land Office's fee schedule for a right-of-way across state
     land in the parcel's region (gloeasement.py over
@@ -5143,6 +5164,7 @@ LINES = {
     "state_lease_bids": state_lease_bids_line,
     "state_minerals": state_minerals_line,
     "state_lease_terms": state_lease_terms_line,
+    "pooled_units": pooled_units_line,
     "state_easement_rates": state_easement_rates_line,
     "shaking": shaking_line,
     "orphan_wells": orphan_wells_line,

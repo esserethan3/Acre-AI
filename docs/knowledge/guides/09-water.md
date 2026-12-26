@@ -104,8 +104,8 @@ Railroad Commission's lease and operator numbers may be), and nothing of it feed
   `responses:` (counted 2026-11-16).
 - **The oilfield lens** (`platform/etl/oilfieldlens.py`) puts a parcel's rows in three parts, supply, demand and
   disposal, and the oilfield presentation (`ACRE_PRESENTATION=oilfield`) opens on it.
-- **Golden parcels** (`platform/etl/golden/oilfield_parcels.json`): eight parcel records whose 36 oilfield rows each
-  (288 in all) were read by hand against their sources. While a row's stores are unchanged the row must be the text
+- **Golden parcels** (`platform/etl/golden/oilfield_parcels.json`): eight parcel records whose 37 oilfield rows each
+  (296 in all) were read by hand against their sources. While a row's stores are unchanged the row must be the text
   checked; once a store is refreshed the row is reported for a person to re-read. CI's smoke job and the ETL suite
   both run the check.
 

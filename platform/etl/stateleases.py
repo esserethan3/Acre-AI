@@ -79,10 +79,10 @@ MAP_NOT = ("the General Land Office's drawing, which it says does not establish 
            "land: not a title opinion")
 
 
-def _began(end: str) -> str:
-    """The day YEARS before: the 28th for a 29 February that year does not have."""
+def _began(end: str, years: int = YEARS) -> str:
+    """The day so many years before: the 28th for a 29 February that year does not have."""
     d = _dt.date.fromisoformat(end)
-    return d.replace(year=d.year - YEARS, day=28 if (d.month, d.day) == (2, 29) else d.day).isoformat()
+    return d.replace(year=d.year - years, day=28 if (d.month, d.day) == (2, 29) else d.day).isoformat()
 
 
 @functools.lru_cache(maxsize=1)
@@ -183,9 +183,14 @@ def near(lat, lon) -> list[tuple[dict, float]]:
     _d, recent, (ax, ay, bx, by, first) = _load()
     if p is None or not recent:
         return []
+    return nearest(*p, recent, (ax, ay, bx, by, first), MILES * pointgrid.MILE_M)
+
+
+def nearest(la: float, lo: float, rows: list[dict], sides: tuple, reach: float) -> list[tuple[dict, float]]:
+    """[(drawing, metres)] of the drawings with land within so many metres of the point, nearest first: each number
+    once, by the nearest of the land drawn for it, 0 where that holds the point. sides: as _sides(their outlines)."""
     import numpy as np
-    la, lo = p
-    reach = MILES * pointgrid.MILE_M
+    ax, ay, bx, by, first = sides
     kx, ky = pointgrid.local_m_per_deg(la)                          # a flat frame finds the nearest point of each
     x, y, dx, dy = (ax - lo) * kx, (ay - la) * ky, (bx - ax) * kx, (by - ay) * ky
     ll = dx * dx + dy * dy
@@ -200,9 +205,9 @@ def near(lat, lon) -> list[tuple[dict, float]]:
     for i in np.nonzero(holds | (np.minimum.reduceat(far, first) < (1.01 * reach) ** 2))[0].tolist():
         j = int(first[i]) + int(np.argmin(far[first[i]:ends[i]]))    # and the ellipsoid says how far that point is
         d = 0.0 if holds[i] else pointgrid.distance_m(la, lo, la + float(y[j]) / ky, lo + float(x[j]) / kx)
-        k = recent[i]["number"]
+        k = rows[i]["number"]
         if d <= reach and (k not in out or d < out[k][1]):
-            out[k] = recent[i], d
+            out[k] = rows[i], d
     return sorted(out.values(), key=lambda t: (t[1], t[0]["number"]))
 
 

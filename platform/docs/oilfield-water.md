@@ -6784,6 +6784,15 @@ record cites by hash is on `main`.
   against 41 and the type check 41 against 68; the checkout took 51 seconds against 55. The type check, which the
   change does not touch, fell by two fifths, so much of the gain is the runner's; the portal suite, which loads every
   store, fell by more than half. The job ended 18.2 minutes inside its 30-minute limit.
+- *2026-12-26, #364:* whose a tract's oil and gas are, and what State leases near it drew, `41ba8f0f`. `checks.sh`
+  passed in full, ending at 07:51 UTC. Its smoke job, tests run 3842 (id 51918012564), passed every step from 07:52 to
+  07:56 UTC, in 4.8 minutes, on its first attempt: its checkout took 87 seconds. #364 merged with a merge commit,
+  `71b84df5`, at 07:57 UTC. The push that merged it ran the full job, run 3843 (id 51918543933), from 07:57 to 08:12
+  UTC: every suite and the type check passed, in 15.1 minutes, against run 3841's 11.8. The ETL suite took 8.1 minutes
+  against 6.4, the presentation suite 35 seconds against 28, the portal suite 73 against 55, the tenancy suite 26
+  against 22 and the type check 62 against 41; the app smoke took 15 seconds in both, and the checkout 60 against 51.
+  The nineteen checks the change brought take 8 seconds here, so most of the difference is the runner's. The job ended
+  14.9 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -22767,3 +22776,86 @@ within ten miles in the last five years.
   leases, each with its line written out by hand; of 405 small faults put one at a time into the builder, the two
   readers and the pages, its nineteen checks notice every one. The golden file holds both rows at all eight
   parcels.
+
+## Pooled units: a tract with no well on it may still be held (2026-12-26)
+
+A lease on one tract is seldom drilled alone. Its operator pools it with the leases about it into a unit, and a
+well anywhere in the unit then counts as one on each tract committed to it. So a tract with no well of its own can
+be held under lease, for the land and the depths inside the unit, and what the unit makes is shared by the tracts'
+acres in it among those who own the minerals. No row here could say so: the wells' own rows tell what stands on
+the tract and near it, and the energy leads took a live well within 1,600 m for the unit. The General Land Office
+(GLO) maps the units it is asked to join, those with a State tract, river or road in them, however small a part.
+One line reads its map: `pooled_units`.
+
+- **The store.** `build_glo_units.py` reads two layers of the GLO's Energy Resources map service into
+  `data/oil/glo_units.json.gz` (1.5 MB): the pooling agreements now (9,548 drawings) and the former ones (3,208).
+  It asks page by page as the leases' builder does, by the same code (`build_glo_state_leases.fetch`, which now
+  takes the layers, the fields and what refuses an answer of another form). Never asked for: the unit's name,
+  which is its lease's or its well's, the lessee, the lessor, the field and the comment, which can hold a name; a
+  page that answers with a field not asked for stops the build.
+- **What is a unit.** Of the drawings 5,095 are typed `iNut`: 5,021 strips, most of them 150 feet wide, each along
+  one horizontal well that pays the State a share with no unit formed, and 74 blocks of 134 to 2,084 acres. 17 of
+  the blocks file as many acres as they are drawn over, but the layer does not say what they are: five strips file
+  the acres of the block they lie in, one outline stands under two numbers, one block files the acres of a unit
+  that is kept. None of the type is. 62 drawings are whole tracts of Relinquishment Act land, pooled with nothing:
+  left out. So are 434 whose State land is all under the Gulf, its bays and lakes, unless over a tenth of the
+  acres are another's; 34 with no number; 11 drawn over five kilometres outside of every county they are filed in;
+  and 8 slivers of under an acre, all but one of them beside the unit drawn whole. 7,030 units are left, in 7,112
+  drawings, and 4,639 of them stand: on the layer of those now, and not filed as ended.
+- **The whole unit is drawn**, not the State's part of it: of the 4,630 that stand and file their acres, 4,153 are
+  drawn over as many, to a tenth. The middle one has 516 acres, and the State has a part in 2.5 percent of them;
+  in 291 it has a part in all. Which part is not said: it can be the surface, the minerals or a royalty alone.
+  Where far more is drawn than the acres filed (23 units) the line says that the parcel "may lie" in it, and gives
+  both figures; where far less is (28), how many acres are drawn. Land that a unit's several drawings cover twice
+  is counted once.
+- **Whether it holds the land.** The line gives the GLO's own status, and it was held to the Railroad Commission's
+  wells: a unit holds one where a vertical well ends in it, or a lateral runs a thousand feet or more through it
+  by the straight line between its ends. Of the 4,277 units filed as producing 96 percent hold a well that made
+  oil or gas in 2026, against 71 percent of the same outlines moved four and six miles aside; of the 253 filed as
+  held by production 89 percent, against 75. Of the 102 filed as active 61 percent do, against 64: that word says
+  nothing of a well, and the line tells it as filed as active, not as producing. A unit's depths are told where
+  one pair or one end is given: of 288 units with a pair and a live vertical well in them, 58 percent hold one
+  perforated wholly within it, against 19 percent for another unit's wells.
+- **The line** tells the unit the parcel's center lies in: its acres, its number, the day it took effect, its
+  status, minerals and depths, and in how many of its acres the State has a part. Units of other depths lie one
+  over the other: of several it tells how many there are, how many of them are filed as producing, and the newest.
+  Where none stands there now it tells how the last one ended; or that it stands and was redrawn without that
+  land, as at five large tracts; or that the office files it as producing or as held by production though it maps
+  it with the former ones, as at 34 others. Then how many others have land within three miles, how far the nearest
+  is, and how many took effect in the five years to the day the map was read. New units are where wells are
+  drilled: of the 634 of those years 74 percent are crossed by a lateral completed in them, against 38 percent of
+  the same outlines moved aside and 22 percent of the older units. It closes with what a unit does, after the
+  State's sample agreement (its paragraphs 3, 4(b), 4(c), 4(f) and 5), and with what the map is not. At Orla:
+
+> the parcel's center lies in a unit of 3,280 acres (GLO unit 1856, effective April 1, 1986, producing; its oil and
+> gas at some depths only; the State has a part in 1,280 acres of it); 27 others lie within 3 mi, the nearest 0.3 mi
+> off, 14 of them effective in the 5 years to December 26, 2026
+
+- **How much land it speaks for.** Of the 92,183 large tracts held here 1,666 have their center in a unit that
+  stands, 1,608 of them in one filed as producing, and 422 in a former one alone; 5,833 more have a unit within a
+  mile, or a new one within three, and are told of it. At 7,031 with only an older one, one to three miles off, it
+  is silent, as at the rest. 258 of the 1,666 are larger than every unit over their center, so that a unit there
+  covers a part of the tract at most, and at 1,411 the unit told is one of some depths only. The 634 units that
+  took effect in the five years lie in 77 counties; Reeves (699), Karnes (347), DeWitt (271) and Tarrant (204)
+  have the most in all.
+- **What else reads it.** An offer's mineral condition, where a unit stands over the tract's center, asks the
+  seller for its recorded designation, which names the tracts committed to it, and for any division order
+  (`offers.contingencies`); the letter that asks for title asks whether the tract or a part of it is committed to
+  it (`verify.letter`). The energy leads call a tract `POOLED?` where a unit filed as producing, or as held by
+  production, stands over its center, unless it has a live well of its own (`HELD`) or an orphan near (`ORPHAN`):
+  not `LAPSED?`, `NEAR-DEAD`, `OFFSET` or `UNDRILLED`, however far off the live well is
+  (`export_energy_leads.angle`). The evidence list names the record, and takes none of the unit's figures for the
+  site's.
+- **What it is not.** The GLO's own drawing, not a title opinion: a unit drawn over a tract need not have every
+  tract under it committed, and its recorded designation gives its own terms, which can differ from the sample's.
+  A unit with no State land, river or road in it is not on the map, so the count is the least there are, and
+  silence is no sign that a tract is in none. The day a former unit ended is told only where the layer gives one
+  after the day it took effect: 2,083 of the 2,409 drawings filed as ended do.
+- **Checked.** `platform/qa/glo_units_check.py`, which shares no function with the builder or the line, reads the
+  same pages apart from them. At 8,000 places the two say the same but at 26, each of them on a side of a drawing
+  or at the edge of a tenth of a mile or of three miles. The office's own server was asked at 28 places, the eight
+  golden parcels among them, and names the same units at all 28; its two layers, read twice three hours apart,
+  were the same. Eleven checks run over 71 made-up sets of drawings, and each of 218 faults planted one at a time
+  in the code was noticed. The leases' builder, which shares the reading of the pages, makes its store byte for
+  byte as before, and its nineteen checks and their 405 faults hold. Of the golden parcels two are told a unit
+  (Orla and Tilden) and six are silent.

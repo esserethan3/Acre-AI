@@ -1,10 +1,10 @@
 {
  "meta": {
-  "what": "the thirty-six oilfield rows rendered at eight parcel records: five in the places the oilfield-water next-steps plan named for its spot check (step 8) — Reeves County inside the Northern Culberson-Reeves area, Ector County inside the Gardendale area, Pecos County under Middle Pecos GCD, McMullen County for the export fee, and Martin County at Stanton — and three controls its second round named (step 19): Kendall County in the Hill Country, where the oilfield rows should say absences; Yoakum County under Sandy Land UWCD, one of the districts whose rules require a permit for a frac-supply well; and Reagan County in the Midland Basin outside Martin County",
-  "how": "each row was read against its source records by hand on 2026-10-29 — API, UIC and permit numbers, distances and dates re-queried from the Railroad Commission's tables on the Texas Open Data Portal, TWDB's well-report service, TCEQ's pending-applications page and the applications' own packages, USGS ComCat, RRC's ring shapefiles closed by a separate reader, the districts' rulebooks and the USGS workbook; 'checked' lists those facts with the source each was checked against; the daily-injection row, added with TexNet's store, was checked the same day against TexNet's own export of the daily rows, recomputed apart from the summary TexNet's server returns; on 2026-10-30 (round-2 steps 16 and 18) the rows read only against the store before were read against their sources — the brackish band against TWDB's BRACS Access tables and its October 2026 GIS layers, oilfield demand against TWDB's pumpage report for every year, its 2024 water use survey and the 2027 State Water Plan workbook, oilfield water quality against TCEQ's contamination viewer and outfall layer and EPA ECHO's facility reports — Stanton's daily-injection row against TexNet's export under the Stanton exception, and the new permit clause against the Railroad Commission's UIC records on the Texas Open Data Portal; on 2026-10-30 (round-2 step 19) the three controls' rows were read the same way — every count and nearest record re-queried from the Railroad Commission's tables and GIS viewer, TWDB's well reports, BRACS tables and layers, pumpage report, water use survey, plan workbook and GMA reports, USGS ComCat and NPWGD, TCEQ's layers and pending page, EPA ECHO, TexNet's export, the District's register and the districts' rulebooks — and every distance measured apart from the services' own buffers; the five parcels' rows that the round's fixes changed were re-read against the same sources; 'silent_checked' says what each control's silent rows were checked against; on 2026-10-30 the frac jobs row joined the set with FracFocus's download of 2026-10-29: every count, volume and water-source share read from DisclosureList_1.csv and WaterSource_1.csv by a reader written apart from the builder, and each parcel's nearest and latest job, and the jobs whose copies disagree, against FracFocus's own well registry; on 2026-10-30 (round 4) the orphan wells row, added with RRC's orphan list, was read against the list itself by a separate sheet reader that never touches its name columns, with distances on the ellipsoid and the W-3 records and bottom spots queried apart on the Texas Open Data Portal, and the supply rows' SDR figures were recounted against TWDB's export of 2026-10-29 after the technical tables were rebuilt from it; on 2026-11-08 the usable-water rows were re-read when RRC's Full Wellbore file was first read: every count, median, range, letter span and field-rule count from the file's WBFRESH records by a reader written apart from the builder, each well placed from the RRC GIS viewer queried that day and measured by pyproj, the nearest well's record against its Form W-2 where RRC's completions query holds one, and the casing bound's well-by-well test from the casing store as checked on 2026-10-30; on 2026-11-08 the drilling permits row joined the set with RRC's Drilling Permit Master of 2026-11-07: every ring's permits, horizontal permits, spuds and recompletions, the open permits and the busiest year recounted from the file's records by a reader written apart from the builder, each permit placed from the RRC GIS viewer queried that day and measured by pyproj, and each parcel's nearest permit read against RRC's online Drilling Permit Query: its status number, approval date, wellbore profile and filing purpose; on 2026-11-08 the produced water row joined the set with RRC's W-10 and G-10 files of 2026-10-24: every ring's producing, oil and gas completions, water and its split, median, largest, share of the liquids and shut-in count recounted from the files' records by a reader written apart from the builder, with its own key map from the Full Wellbore file, each well placed from the RRC GIS viewer read that day and measured by pyproj; and at five parcels the nearest initial test or W-2 potential read against its Form W-2 on RRC's Completions query, at Orla a gas well's Form G-1; on 2026-11-08 the violations row joined the set with RRC's Oil/ICE violations file of 2026-11-07: every ring's violations, wells, recent count, groups, backchecks, major flags and state-program referrals recounted from the file's records by a reader written apart from the builder, each well placed from the RRC GIS viewer read that day and measured by pyproj, and each parcel's most recent violation within 2 mi read on RRC's Online Inspection Lookup; on 2026-12-26 the state-minerals and state-lease-terms rows joined the set with the General Land Office's map of the State's oil and gas leases: whose the minerals are at each parcel's center by the turn of the outlines' edges as served, by the office's legend to its land types, and by its own server asked at all eight; the leases with land drawn within 10 mi of the last five years counted, and their royalties and bonuses worked, from the pages by a reader written apart from the builder, with distances to the nearest side of each outline along the ellipsoid; and the sales' leases read against its Tabulations of Bids",
+  "what": "the thirty-seven oilfield rows rendered at eight parcel records: five in the places the oilfield-water next-steps plan named for its spot check (step 8) — Reeves County inside the Northern Culberson-Reeves area, Ector County inside the Gardendale area, Pecos County under Middle Pecos GCD, McMullen County for the export fee, and Martin County at Stanton — and three controls its second round named (step 19): Kendall County in the Hill Country, where the oilfield rows should say absences; Yoakum County under Sandy Land UWCD, one of the districts whose rules require a permit for a frac-supply well; and Reagan County in the Midland Basin outside Martin County",
+  "how": "each row was read against its source records by hand on 2026-10-29 — API, UIC and permit numbers, distances and dates re-queried from the Railroad Commission's tables on the Texas Open Data Portal, TWDB's well-report service, TCEQ's pending-applications page and the applications' own packages, USGS ComCat, RRC's ring shapefiles closed by a separate reader, the districts' rulebooks and the USGS workbook; 'checked' lists those facts with the source each was checked against; the daily-injection row, added with TexNet's store, was checked the same day against TexNet's own export of the daily rows, recomputed apart from the summary TexNet's server returns; on 2026-10-30 (round-2 steps 16 and 18) the rows read only against the store before were read against their sources — the brackish band against TWDB's BRACS Access tables and its October 2026 GIS layers, oilfield demand against TWDB's pumpage report for every year, its 2024 water use survey and the 2027 State Water Plan workbook, oilfield water quality against TCEQ's contamination viewer and outfall layer and EPA ECHO's facility reports — Stanton's daily-injection row against TexNet's export under the Stanton exception, and the new permit clause against the Railroad Commission's UIC records on the Texas Open Data Portal; on 2026-10-30 (round-2 step 19) the three controls' rows were read the same way — every count and nearest record re-queried from the Railroad Commission's tables and GIS viewer, TWDB's well reports, BRACS tables and layers, pumpage report, water use survey, plan workbook and GMA reports, USGS ComCat and NPWGD, TCEQ's layers and pending page, EPA ECHO, TexNet's export, the District's register and the districts' rulebooks — and every distance measured apart from the services' own buffers; the five parcels' rows that the round's fixes changed were re-read against the same sources; 'silent_checked' says what each control's silent rows were checked against; on 2026-10-30 the frac jobs row joined the set with FracFocus's download of 2026-10-29: every count, volume and water-source share read from DisclosureList_1.csv and WaterSource_1.csv by a reader written apart from the builder, and each parcel's nearest and latest job, and the jobs whose copies disagree, against FracFocus's own well registry; on 2026-10-30 (round 4) the orphan wells row, added with RRC's orphan list, was read against the list itself by a separate sheet reader that never touches its name columns, with distances on the ellipsoid and the W-3 records and bottom spots queried apart on the Texas Open Data Portal, and the supply rows' SDR figures were recounted against TWDB's export of 2026-10-29 after the technical tables were rebuilt from it; on 2026-11-08 the usable-water rows were re-read when RRC's Full Wellbore file was first read: every count, median, range, letter span and field-rule count from the file's WBFRESH records by a reader written apart from the builder, each well placed from the RRC GIS viewer queried that day and measured by pyproj, the nearest well's record against its Form W-2 where RRC's completions query holds one, and the casing bound's well-by-well test from the casing store as checked on 2026-10-30; on 2026-11-08 the drilling permits row joined the set with RRC's Drilling Permit Master of 2026-11-07: every ring's permits, horizontal permits, spuds and recompletions, the open permits and the busiest year recounted from the file's records by a reader written apart from the builder, each permit placed from the RRC GIS viewer queried that day and measured by pyproj, and each parcel's nearest permit read against RRC's online Drilling Permit Query: its status number, approval date, wellbore profile and filing purpose; on 2026-11-08 the produced water row joined the set with RRC's W-10 and G-10 files of 2026-10-24: every ring's producing, oil and gas completions, water and its split, median, largest, share of the liquids and shut-in count recounted from the files' records by a reader written apart from the builder, with its own key map from the Full Wellbore file, each well placed from the RRC GIS viewer read that day and measured by pyproj; and at five parcels the nearest initial test or W-2 potential read against its Form W-2 on RRC's Completions query, at Orla a gas well's Form G-1; on 2026-11-08 the violations row joined the set with RRC's Oil/ICE violations file of 2026-11-07: every ring's violations, wells, recent count, groups, backchecks, major flags and state-program referrals recounted from the file's records by a reader written apart from the builder, each well placed from the RRC GIS viewer read that day and measured by pyproj, and each parcel's most recent violation within 2 mi read on RRC's Online Inspection Lookup; on 2026-12-26 the state-minerals and state-lease-terms rows joined the set with the General Land Office's map of the State's oil and gas leases: whose the minerals are at each parcel's center by the turn of the outlines' edges as served, by the office's legend to its land types, and by its own server asked at all eight; the leases with land drawn within 10 mi of the last five years counted, and their royalties and bonuses worked, from the pages by a reader written apart from the builder, with distances to the nearest side of each outline along the ellipsoid; and the sales' leases read against its Tabulations of Bids; on 2026-12-26 the pooled-units row joined the set with the General Land Office's map of the pooled units the State has a part in: which units cover each parcel's center by the turn of the outlines' edges as served, and by that office's own server asked at all eight; the units about it counted, and the nearest measured to the nearest side of each outline along the ellipsoid, by a reader written apart from the builder; and what a unit does by the State's sample agreement",
   "records": "a parcel record here is a point with the county and groundwater district a parcel there carries: no owner, account or address",
   "stores": "each row lists the data files it read and their sha256 (first 16 hex); while they are unchanged the row must be this text exactly, and once a store is refreshed the row is re-checked by hand and this file regenerated",
-  "checked_on": "2026-10-29; extended 2026-10-30 (round 2, steps 16, 18 and 19; round 3, step 24); 2026-11-08 (the usable-water rows with RRC's Full Wellbore file, the drilling permits row with its Drilling Permit Master, the produced water row with its W-10 and G-10 files, the violations row with its Oil/ICE file); 2026-11-09 (the oil and gas wells and offset designs against RRC's raw files and Form W-2s, the H-8 losses against RRC's workbooks and the salinity trends against TWDB's tables and well reports, each by a reader written apart; the unit_water row against USGS Fact Sheet 2020-3037's tables and the Eagle Ford release's shapefile, the same way; the ul_water row against University Lands' Rate and Damage Schedule, read with pdftotext -layout, and its section layer, each distance by shapely and pyproj, apart from the builder and the reader; the ul_surface row against the same schedule's surface sections, read with pdftotext -layout line by line apart from the builder, its distances as the ul_water row's; the state_lease_bids row against the GLO's ten Tabulations of Bids, read with pdftotext -raw apart from the builder; the state_easement_rates row against the GLO's easement application, read with pdftotext -layout apart from the builder, and its regions map, fitted to the county outlines; the shaking row against each event's other ShakeMap grid, read at the nearest node apart from the builder and the line, and its distances by pyproj); 2026-12-26 (the state_minerals and state_lease_terms rows against the General Land Office's map of the State's oil and gas leases as served that day, by a reader apart from the builder and the line, and its Tabulations of Bids)",
+  "checked_on": "2026-10-29; extended 2026-10-30 (round 2, steps 16, 18 and 19; round 3, step 24); 2026-11-08 (the usable-water rows with RRC's Full Wellbore file, the drilling permits row with its Drilling Permit Master, the produced water row with its W-10 and G-10 files, the violations row with its Oil/ICE file); 2026-11-09 (the oil and gas wells and offset designs against RRC's raw files and Form W-2s, the H-8 losses against RRC's workbooks and the salinity trends against TWDB's tables and well reports, each by a reader written apart; the unit_water row against USGS Fact Sheet 2020-3037's tables and the Eagle Ford release's shapefile, the same way; the ul_water row against University Lands' Rate and Damage Schedule, read with pdftotext -layout, and its section layer, each distance by shapely and pyproj, apart from the builder and the reader; the ul_surface row against the same schedule's surface sections, read with pdftotext -layout line by line apart from the builder, its distances as the ul_water row's; the state_lease_bids row against the GLO's ten Tabulations of Bids, read with pdftotext -raw apart from the builder; the state_easement_rates row against the GLO's easement application, read with pdftotext -layout apart from the builder, and its regions map, fitted to the county outlines; the shaking row against each event's other ShakeMap grid, read at the nearest node apart from the builder and the line, and its distances by pyproj); 2026-12-26 (the state_minerals and state_lease_terms rows against the General Land Office's map of the State's oil and gas leases as served that day, by a reader apart from the builder and the line, and its Tabulations of Bids); 2026-12-26 (the pooled_units row against the General Land Office's map of pooled units as served that day, by a reader apart from the builder and the line)",
   "not_checked": "none of the rows, and since round 3's step 24 (2026-10-30) none of the figures within them: the RRC viewer's injection points within 2 mi were refreshed and re-read at all eight parcels (which found the count of points double-counting wells, now counted by API number); the usable-water bound's counts and percentiles were recomputed at all eight from RRC's casing table with each well at its own surface hole; and the SDR technical tables' depths to water and yields were recomputed from TWDB's export of 2026-10-28, which matches every figure for the reports the tables of 2026-09-16 hold and holds four newer reports (one at Stanton, three at Reagan) and one newer test (Stanton) that the row will take at the tables' next read. The BRACS Access database's release date is the one in its file name (01272025), as TWDB's database page says; the file, its zip member and the server all carry 2026-01-27",
   "silent": "a row listed under silent must render nothing at that parcel"
  },
@@ -53,7 +53,8 @@
     "carbon_storage": null,
     "storage_brine": "storage and brine mining wells: the Commission's UIC records hold 6 brine mining wells (Statewide Rule 81: fresh water injected to dissolve salt and the brine produced; 5 with an active permit) within 5 mi of the centroid; none within 1 mi; the nearest active is a brine mining well, UIC 000127406 (API not given) 4.5 mi away, permitted up to 770 psi into 2,300–3,000 ft (RRC-UIC well location, Texas Open Data Portal, read 2026-12-12; type 8 read as brine mining from RRC's own query list and well map) — a permit, not a cavern: the store holds no cavern's size, product or pressure history, this line reads no injection report, and nearness is not a finding about subsidence, a sinkhole or the parcel's groundwater",
     "state_minerals": "By the General Land Office's map of the State's oil and gas leases, read December 26, 2026, the parcel's center lies on Relinquishment Act land, whose oil and gas are the State's; leased now (dated February 3, 1950, producing, 6.25 percent royalty to the State and as much to the surface owner, a bonus of $5 an acre in all); the surface owner leases them as the State's agent for half of the bonus, rental and royalty, and shares equally with it what a lessee pays beyond the lease form's own terms, as for surface damages or a pipeline easement; an agreement for pay over the minerals' development, made apart from the lease, could void it and forfeit that agency — the General Land Office's drawing, which it says does not establish boundaries between private and public land: not a title opinion",
-    "state_lease_terms": "Oil and gas leases the State made within 10 mi in the 5 years to December 26, 2026, on the General Land Office's map: 26 on Relinquishment Act land, the State's half and the surface owner's together (royalty 25 percent; bonus $2,000 to $25,004 an acre on 15, a median of $5,000); 2 on Relinquishment Act land, made by the State itself (royalty 25 percent; bonus $3,500 to $5,108 an acre); 3 on land whose minerals the State leases itself (royalty 25 percent; bonus $1,350 to $3,156 an acre on 2); the newest of October 20, 2026, 6.7 mi off, royalty 25 percent, bonus $5,108 an acre, for 3 years — what these leases drew, not what this parcel's minerals would"
+    "state_lease_terms": "Oil and gas leases the State made within 10 mi in the 5 years to December 26, 2026, on the General Land Office's map: 26 on Relinquishment Act land, the State's half and the surface owner's together (royalty 25 percent; bonus $2,000 to $25,004 an acre on 15, a median of $5,000); 2 on Relinquishment Act land, made by the State itself (royalty 25 percent; bonus $3,500 to $5,108 an acre); 3 on land whose minerals the State leases itself (royalty 25 percent; bonus $1,350 to $3,156 an acre on 2); the newest of October 20, 2026, 6.7 mi off, royalty 25 percent, bonus $5,108 an acre, for 3 years — what these leases drew, not what this parcel's minerals would",
+    "pooled_units": "By the General Land Office's map of the pooled oil and gas units the State has a part in, read December 26, 2026, the parcel's center lies in a unit of 3,280 acres (GLO unit 1856, effective April 1, 1986, producing; its oil and gas at some depths only; the State has a part in 1,280 acres of it); 27 others lie within 3 mi, the nearest 0.3 mi off, 14 of them effective in the 5 years to December 26, 2026; by that office's sample agreement a well anywhere in a unit counts as one on each tract committed to it, so it can hold the tract's lease on the land and at the depths inside the unit, outside of them as the lease says, and what it makes is shared, by the tracts' acres in the unit, among those who own the minerals; the unit's recorded designation gives its own terms — the General Land Office's drawing, not a title opinion; a unit with no State land, river or road in it is not on the map"
    },
    "stores": {
     "oilfield_supply_wells": {
@@ -206,6 +207,9 @@
     },
     "state_lease_terms": {
      "data/oil/glo_state_leases.json.gz": "97a58e22b5d61801"
+    },
+    "pooled_units": {
+     "data/oil/glo_units.json.gz": "7f77e05d13903a08"
     }
    },
    "checked": {
@@ -886,6 +890,20 @@
       "text": "the newest of October 20, 2026, 6.7 mi off, royalty 25 percent, bonus $5,108 an acre, for 3 years",
       "source": "the GLO's Energy Resources map service, layers 1 and 11 as served 2026-12-26 (19,651 drawings), read by glo_leases_check.py apart from the builder and the line: lease MF122684, typed Upland Fee, effective 10/20/2026, royalty 0.25, $3,269,120 for 640 net acres, 3 years, the nearest side of its outline 6.7454 mi off along the ellipsoid"
      }
+    ],
+    "pooled_units": [
+     {
+      "text": "the parcel's center lies in a unit of 3,280 acres (GLO unit 1856, effective April 1, 1986, producing; its oil and gas at some depths only; the State has a part in 1,280 acres of it)",
+      "source": "the GLO's map server, asked on 2026-12-26 which units of either layer cover the point: 1856 on layer 3, and none on layer 13; the edges of its outline as served turn once about the point; the GLO's Energy Resources map service, layers 3 and 13 as served 2026-12-26 (12,756 drawings), read by glo_units_check.py apart from the builder and the line: unit 1856, typed Unknown, Producing, effective 04/01/1986, Oil And Gas, Specified Depths with neither end given, 3,280 acres, 1,280 of them filed as the State's; drawn over 3,309"
+     },
+     {
+      "text": "27 others lie within 3 mi, the nearest 0.3 mi off, 14 of them effective in the 5 years to December 26, 2026",
+      "source": "the GLO's Energy Resources map service, layers 3 and 13 as served 2026-12-26 (12,756 drawings), read by glo_units_check.py apart from the builder and the line: the nearest side of unit 14250 lies 0.2707 mi off along the ellipsoid, of 11930, the last counted, 2.9734, of 11928, the first not counted, 3.1156; the new ones run from 2022-06-01 (11878) to 2025-07-01 (14469)"
+     },
+     {
+      "text": "by that office's sample agreement a well anywhere in a unit counts as one on each tract committed to it, so it can hold the tract's lease on the land and at the depths inside the unit, outside of them as the lease says, and what it makes is shared, by the tracts' acres in the unit, among those who own the minerals; the unit's recorded designation gives its own terms",
+      "source": "the GLO's sample Designation of Unit & Pooling Agreement, read 2026-12-26: 4(b), operations on land within the unit 'shall be considered as though the same were on each separate tract in the unit, regardless of the actual location of the well'; 4(c), what is allocated to a tract 'shall be deemed to have been produced from each such separate tract in the unit'; 4(f), neither production from the unit nor operations on it 'shall serve to hold any State lease in force as to any area outside the unitized area'; 3, on a day it sets the State's leases end at the depths of the unit outside of its interval, unless otherwise held; 5, each tract committed to the unit is allocated the part of its production that its surface acres bear to the unit's"
+     }
     ]
    },
    "always": {
@@ -900,6 +918,9 @@
     ],
     "state_minerals": [
      "on Relinquishment Act land, whose oil and gas are the State's"
+    ],
+    "pooled_units": [
+     "GLO unit 1856, effective April 1, 1986"
     ]
    },
    "silent": [
@@ -952,7 +973,8 @@
     "carbon_storage": "carbon storage (UIC Class VI): the nearest injection well of a storage project the Railroad Commission has noticed or approved lies 26.6 mi from the centroid, in Ector County — approved 2026-08-20, an amendment of the permit approved 2025-10-16: 3 injection wells into the Lower San Andres at 4,402–5,177 ft true vertical depth, 9.11 million metric tons of CO2 planned over 12 years, an area of review of 4.8 sq mi; 1 more within 50 mi: Upton County, 35.7 mi (approved 2026-11-12: 1 injection well into the Devonian at 12,200–13,849 ft true vertical depth, 11.9 million metric tons of CO2 planned over 12 years, an area of review of 5 sq mi); the tracker lists no other application in Ector County; none in a neighbouring county but those already said (RRC Class VI Application Tracker, last updated 2026-12-07, and the notices' fact sheets, read 2026-12-13) — an application is not a permit and a permit is not injection: the tonnage is the operator's plan, and an area of review is the operator's modelled reach for finding and fixing old wells, re-evaluated every five years, not a plume boundary, an easement or a finding about this parcel; RRC has held the Class VI program since 2025-12-15",
     "storage_brine": "storage and brine mining wells: the Commission's UIC records hold 2 brine mining wells (Statewide Rule 81: fresh water injected to dissolve salt and the brine produced; 1 with an active permit) within 5 mi of the centroid; none within 1 mi; the nearest active is a brine mining well, UIC 000112521 (API 42-135-43321) 3.4 mi away, permitted up to 599 psi into 1,800–2,600 ft (RRC-UIC well location, Texas Open Data Portal, read 2026-12-12; type 8 read as brine mining from RRC's own query list and well map) — a permit, not a cavern: the store holds no cavern's size, product or pressure history, this line reads no injection report, and nearness is not a finding about subsidence, a sinkhole or the parcel's groundwater",
     "state_minerals": null,
-    "state_lease_terms": null
+    "state_lease_terms": null,
+    "pooled_units": null
    },
    "stores": {
     "oilfield_supply_wells": {
@@ -1102,6 +1124,9 @@
     },
     "state_lease_terms": {
      "data/oil/glo_state_leases.json.gz": "97a58e22b5d61801"
+    },
+    "pooled_units": {
+     "data/oil/glo_units.json.gz": "7f77e05d13903a08"
     }
    },
    "checked": {
@@ -1781,11 +1806,13 @@
     "unit_water",
     "state_lease_bids",
     "state_minerals",
-    "state_lease_terms"
+    "state_lease_terms",
+    "pooled_units"
    ],
    "silent_checked": {
     "state_minerals": "the GLO's map server, asked on 2026-12-26 which leases of either layer cover the point: none",
-    "state_lease_terms": "the GLO's Energy Resources map service, layers 1 and 11 as served 2026-12-26 (19,651 drawings), read by glo_leases_check.py apart from the builder and the line: no lease of the last five years has land drawn within 10 mi"
+    "state_lease_terms": "the GLO's Energy Resources map service, layers 1 and 11 as served 2026-12-26 (19,651 drawings), read by glo_leases_check.py apart from the builder and the line: no lease of the last five years has land drawn within 10 mi",
+    "pooled_units": "the GLO's map server, asked on 2026-12-26 which units of either layer cover the point: none; the GLO's Energy Resources map service, layers 3 and 13 as served 2026-12-26 (12,756 drawings), read by glo_units_check.py apart from the builder and the line: no unit that stands has land drawn within 3 mi"
    }
   },
   "pecos_fort_stockton": {
@@ -1832,7 +1859,8 @@
     "carbon_storage": null,
     "storage_brine": "storage and brine mining wells: the Commission's UIC records hold 2 brine mining wells (Statewide Rule 81: fresh water injected to dissolve salt and the brine produced; 1 with an active permit) within 5 mi of the centroid; none within 1 mi; the nearest active is a brine mining well, UIC 000079308 (API 42-371-03326) 2.6 mi away, permitted up to 250 psi into 2,251–2,644 ft (RRC-UIC well location, Texas Open Data Portal, read 2026-12-12; type 8 read as brine mining from RRC's own query list and well map) — a permit, not a cavern: the store holds no cavern's size, product or pressure history, this line reads no injection report, and nearness is not a finding about subsidence, a sinkhole or the parcel's groundwater",
     "state_minerals": null,
-    "state_lease_terms": "Oil and gas leases the State made within 10 mi in the 5 years to December 26, 2026, on the General Land Office's map: 1 under a road, by law on terms no less than the best lease's on the land beside it, where that is leased (royalty 25 percent; bonus $506 an acre); the lease of January 20, 2026, 8.6 mi off, for 2 years — what these leases drew, not what this parcel's minerals would"
+    "state_lease_terms": "Oil and gas leases the State made within 10 mi in the 5 years to December 26, 2026, on the General Land Office's map: 1 under a road, by law on terms no less than the best lease's on the land beside it, where that is leased (royalty 25 percent; bonus $506 an acre); the lease of January 20, 2026, 8.6 mi off, for 2 years — what these leases drew, not what this parcel's minerals would",
+    "pooled_units": null
    },
    "stores": {
     "oilfield_supply_wells": {
@@ -1982,6 +2010,9 @@
     },
     "state_lease_terms": {
      "data/oil/glo_state_leases.json.gz": "97a58e22b5d61801"
+    },
+    "pooled_units": {
+     "data/oil/glo_units.json.gz": "7f77e05d13903a08"
     }
    },
    "checked": {
@@ -2537,10 +2568,12 @@
     "produced_water_permits",
     "daily_injection",
     "unit_water",
-    "state_minerals"
+    "state_minerals",
+    "pooled_units"
    ],
    "silent_checked": {
-    "state_minerals": "the GLO's map server, asked on 2026-12-26 which leases of either layer cover the point: none"
+    "state_minerals": "the GLO's map server, asked on 2026-12-26 which leases of either layer cover the point: none",
+    "pooled_units": "the GLO's map server, asked on 2026-12-26 which units of either layer cover the point: none; the GLO's Energy Resources map service, layers 3 and 13 as served 2026-12-26 (12,756 drawings), read by glo_units_check.py apart from the builder and the line: unit 3559, effective 2004-01-04, lies 2.57 mi off, none within a mile and none of the last five years within 3"
    }
   },
   "mcmullen_tilden": {
@@ -2587,7 +2620,8 @@
     "carbon_storage": null,
     "storage_brine": null,
     "state_minerals": null,
-    "state_lease_terms": "Oil and gas leases the State made within 10 mi in the 5 years to December 26, 2026, on the General Land Office's map: 3 under roads, by law on terms no less than the best lease's on the land beside each, where that is leased (royalty 25 percent; bonus $1,500 to $2,000 an acre, a median of $2,000); the newest of December 16, 2025, 8.0 mi off, royalty 25 percent, bonus $2,000 an acre, for 2 years — what these leases drew, not what this parcel's minerals would"
+    "state_lease_terms": "Oil and gas leases the State made within 10 mi in the 5 years to December 26, 2026, on the General Land Office's map: 3 under roads, by law on terms no less than the best lease's on the land beside each, where that is leased (royalty 25 percent; bonus $1,500 to $2,000 an acre, a median of $2,000); the newest of December 16, 2025, 8.0 mi off, royalty 25 percent, bonus $2,000 an acre, for 2 years — what these leases drew, not what this parcel's minerals would",
+    "pooled_units": "By the General Land Office's map of the pooled oil and gas units the State has a part in, read December 26, 2026, the parcel's center lies in a unit of 319 acres (GLO unit 14042, effective February 1, 2025, filed as active, not as producing; its oil and gas at some depths only; the State has a part in 47.7 acres of it); 13 others lie within 3 mi, the nearest 0.1 mi off, 2 of them effective in the 5 years to December 26, 2026; by that office's sample agreement a well anywhere in a unit counts as one on each tract committed to it, so it can hold the tract's lease on the land and at the depths inside the unit, outside of them as the lease says, and what it makes is shared, by the tracts' acres in the unit, among those who own the minerals; the unit's recorded designation gives its own terms — the General Land Office's drawing, not a title opinion; a unit with no State land, river or road in it is not on the map"
    },
    "stores": {
     "oilfield_supply_wells": {
@@ -2730,6 +2764,9 @@
     },
     "state_lease_terms": {
      "data/oil/glo_state_leases.json.gz": "97a58e22b5d61801"
+    },
+    "pooled_units": {
+     "data/oil/glo_units.json.gz": "7f77e05d13903a08"
     }
    },
    "checked": {
@@ -3270,6 +3307,20 @@
       "text": "the newest of December 16, 2025, 8.0 mi off, royalty 25 percent, bonus $2,000 an acre, for 2 years",
       "source": "the GLO's Energy Resources map service, layers 1 and 11 as served 2026-12-26 (19,651 drawings), read by glo_leases_check.py apart from the builder and the line: MF122242 and MF122243, both effective 12/16/2025, the nearest side of each 8.0004 and 8.5805 mi off along the ellipsoid, 2 years"
      }
+    ],
+    "pooled_units": [
+     {
+      "text": "the parcel's center lies in a unit of 319 acres (GLO unit 14042, effective February 1, 2025, filed as active, not as producing; its oil and gas at some depths only; the State has a part in 47.7 acres of it)",
+      "source": "the GLO's map server, asked on 2026-12-26 which units of either layer cover the point: 14042 on layer 3, and none on layer 13; the edges of its outline as served turn once about the point; the GLO's Energy Resources map service, layers 3 and 13 as served 2026-12-26 (12,756 drawings), read by glo_units_check.py apart from the builder and the line: unit 14042, typed Standard, Active, effective 02/01/2025, Oil And Gas, Specified Depths with neither end given, 318.9 acres, 47.66 of them filed as the State's; drawn over 324"
+     },
+     {
+      "text": "13 others lie within 3 mi, the nearest 0.1 mi off, 2 of them effective in the 5 years to December 26, 2026",
+      "source": "the GLO's Energy Resources map service, layers 3 and 13 as served 2026-12-26 (12,756 drawings), read by glo_units_check.py apart from the builder and the line: the nearest side of unit 6006 lies 0.1321 mi off along the ellipsoid, of 5258, the last counted, 2.9979, of 7596, the first not counted, 3.1885; the new ones run from 2026-09-01 (15365) to 2026-11-17 (15605)"
+     },
+     {
+      "text": "by that office's sample agreement a well anywhere in a unit counts as one on each tract committed to it, so it can hold the tract's lease on the land and at the depths inside the unit, outside of them as the lease says, and what it makes is shared, by the tracts' acres in the unit, among those who own the minerals; the unit's recorded designation gives its own terms",
+      "source": "the GLO's sample Designation of Unit & Pooling Agreement, read 2026-12-26: 4(b), operations on land within the unit 'shall be considered as though the same were on each separate tract in the unit, regardless of the actual location of the well'; 4(c), what is allocated to a tract 'shall be deemed to have been produced from each such separate tract in the unit'; 4(f), neither production from the unit nor operations on it 'shall serve to hold any State lease in force as to any area outside the unitized area'; 3, on a day it sets the State's leases end at the depths of the unit outside of its interval, unless otherwise held; 5, each tract committed to the unit is allocated the part of its production that its surface acres bear to the unit's"
+     }
     ]
    },
    "always": {
@@ -3336,7 +3387,8 @@
     "carbon_storage": "carbon storage (UIC Class VI): the nearest injection well of a storage project the Railroad Commission has noticed or approved lies 37.3 mi from the centroid, in Upton County — approved 2026-11-12: 1 injection well into the Devonian at 12,200–13,849 ft true vertical depth, 11.9 million metric tons of CO2 planned over 12 years, an area of review of 5 sq mi; the tracker lists no application in Martin County; 1 in a neighbouring county, not noticed, so placed by no fact sheet: Gaines County, 7 injection wells into the San Andres at 5,230–6,760 ft true vertical depth, submitted 2025-06-25, pending operator response (RRC Class VI Application Tracker, last updated 2026-12-07, and the notices' fact sheets, read 2026-12-13) — an application is not a permit and a permit is not injection: the tonnage is the operator's plan, and an area of review is the operator's modelled reach for finding and fixing old wells, re-evaluated every five years, not a plume boundary, an easement or a finding about this parcel; RRC has held the Class VI program since 2025-12-15",
     "storage_brine": "storage and brine mining wells: the Commission's UIC records hold 4 brine mining wells (Statewide Rule 81: fresh water injected to dissolve salt and the brine produced; 3 with an active permit) within 5 mi of the centroid; none within 1 mi; the nearest active is a brine mining well, UIC 000113443 (API 42-317-40286) 1.4 mi away, permitted up to 500 psi into 1,400–2,500 ft (RRC-UIC well location, Texas Open Data Portal, read 2026-12-12; type 8 read as brine mining from RRC's own query list and well map) — a permit, not a cavern: the store holds no cavern's size, product or pressure history, this line reads no injection report, and nearness is not a finding about subsidence, a sinkhole or the parcel's groundwater",
     "state_minerals": null,
-    "state_lease_terms": "Oil and gas leases the State made within 10 mi in the 5 years to December 26, 2026, on the General Land Office's map: 1 under a road, by law on terms no less than the best lease's on the land beside it, where that is leased (royalty 25 percent; bonus $12,000 an acre); the lease of November 19, 2024, 5.6 mi off, for 2 years — what these leases drew, not what this parcel's minerals would"
+    "state_lease_terms": "Oil and gas leases the State made within 10 mi in the 5 years to December 26, 2026, on the General Land Office's map: 1 under a road, by law on terms no less than the best lease's on the land beside it, where that is leased (royalty 25 percent; bonus $12,000 an acre); the lease of November 19, 2024, 5.6 mi off, for 2 years — what these leases drew, not what this parcel's minerals would",
+    "pooled_units": null
    },
    "stores": {
     "oilfield_supply_wells": {
@@ -3491,6 +3543,9 @@
     },
     "state_lease_terms": {
      "data/oil/glo_state_leases.json.gz": "97a58e22b5d61801"
+    },
+    "pooled_units": {
+     "data/oil/glo_units.json.gz": "7f77e05d13903a08"
     }
    },
    "checked": {
@@ -4144,10 +4199,12 @@
     "ul_water",
     "ul_surface",
     "state_lease_bids",
-    "state_minerals"
+    "state_minerals",
+    "pooled_units"
    ],
    "silent_checked": {
-    "state_minerals": "the GLO's map server, asked on 2026-12-26 which leases of either layer cover the point: none"
+    "state_minerals": "the GLO's map server, asked on 2026-12-26 which leases of either layer cover the point: none",
+    "pooled_units": "the GLO's map server, asked on 2026-12-26 which units of either layer cover the point: none; the GLO's Energy Resources map service, layers 3 and 13 as served 2026-12-26 (12,756 drawings), read by glo_units_check.py apart from the builder and the line: no unit that stands has land drawn within 3 mi"
    }
   },
   "kendall_hill_country": {
@@ -4194,7 +4251,8 @@
     "carbon_storage": null,
     "storage_brine": null,
     "state_minerals": null,
-    "state_lease_terms": null
+    "state_lease_terms": null,
+    "pooled_units": null
    },
    "stores": {
     "oilfield_supply_wells": {
@@ -4330,6 +4388,9 @@
     },
     "state_lease_terms": {
      "data/oil/glo_state_leases.json.gz": "97a58e22b5d61801"
+    },
+    "pooled_units": {
+     "data/oil/glo_units.json.gz": "7f77e05d13903a08"
     }
    },
    "checked": {
@@ -4487,7 +4548,8 @@
     "state_lease_bids",
     "shaking",
     "state_minerals",
-    "state_lease_terms"
+    "state_lease_terms",
+    "pooled_units"
    ],
    "silent_checked": {
     "oilfield_supply_wells": "TWDB Public/WellReports (queried 2026-10-30): no Rig Supply or Fracking Supply report within 5 mi, none naming Kendall County; no district register lists an oilfield use there",
@@ -4504,7 +4566,8 @@
     "produced_water_tests": "RRC's Oil Well Status file (wlf607.ebc.gz, 3,715,873 bytes, sha256 031f4deeb5409d71…) and Gas Well Status file (gse10.ebc, 21,204,430 bytes, sha256 245f5b34e5be6102…) of 2026-10-24, downloaded 2026-11-08 through the Data Sets page's public links, their records parsed by a reader written apart from the builder (each completion's latest test of the 24 months to 2026-10-24, joined to its API number by a key map built apart from the Full Wellbore file's 02 and 21 segments), each well placed from layer 9 of the RRC GIS viewer read 2026-11-08, else the casing or wellbore store, and measured on the GRS80 ellipsoid by pyproj: no completion's latest test of the 24 months within 10 mi of the centroid",
     "oilfield_violations": "RRC's Oil/ICE violations file of 2026-11-07 (VIOLATIONS.txt, 73,786,998 bytes, downloaded 2026-11-08 through the Data Sets page's public link), its records split by a reader written apart from the builder (each violation at its well by API number or, naming none, by its gas well ID through a key map built apart from the Full Wellbore file; its own rule groups), each well placed from layer 9 of the RRC GIS viewer read 2026-11-08, else the casing or wellbore store, and measured on the GRS80 ellipsoid by pyproj: no violation at a well within 5 mi of the centroid since August 2015",
     "state_minerals": "the GLO's map server, asked on 2026-12-26 which leases of either layer cover the point: none",
-    "state_lease_terms": "the GLO's Energy Resources map service, layers 1 and 11 as served 2026-12-26 (19,651 drawings), read by glo_leases_check.py apart from the builder and the line: no lease of the last five years has land drawn within 10 mi"
+    "state_lease_terms": "the GLO's Energy Resources map service, layers 1 and 11 as served 2026-12-26 (19,651 drawings), read by glo_leases_check.py apart from the builder and the line: no lease of the last five years has land drawn within 10 mi",
+    "pooled_units": "the GLO's map server, asked on 2026-12-26 which units of either layer cover the point: none; the GLO's Energy Resources map service, layers 3 and 13 as served 2026-12-26 (12,756 drawings), read by glo_units_check.py apart from the builder and the line: no unit that stands has land drawn within 3 mi"
    }
   },
   "yoakum_sandy_land": {
@@ -4551,7 +4614,8 @@
     "carbon_storage": "carbon storage (UIC Class VI): no storage project the Railroad Commission has noticed or approved has a well within 50 mi of the centroid; its Class VI tracker of 2026-12-07 lists no application in Yoakum County; 1 in a neighbouring county, not noticed, so placed by no fact sheet: Gaines County, 7 injection wells into the San Andres at 5,230–6,760 ft true vertical depth, submitted 2025-06-25, pending operator response (RRC Class VI Application Tracker, last updated 2026-12-07, and the notices' fact sheets, read 2026-12-13) — an application is not a permit and a permit is not injection: the tonnage is the operator's plan, and an area of review is the operator's modelled reach for finding and fixing old wells, re-evaluated every five years, not a plume boundary, an easement or a finding about this parcel; RRC has held the Class VI program since 2025-12-15",
     "storage_brine": "storage and brine mining wells: the Commission's UIC records hold 2 liquid hydrocarbon storage wells in a salt formation (Statewide Rule 95; none with an active permit) within 5 mi of the centroid; none within 1 mi; the nearest is a liquid hydrocarbon storage well in a salt formation, UIC 000029429 (API 42-501-82448) 4.7 mi away, its permit not active (plugging report 1996-09-09) (RRC-UIC well location, Texas Open Data Portal, read 2026-12-12; type 8 read as brine mining from RRC's own query list and well map) — a permit, not a cavern: the store holds no cavern's size, product or pressure history, this line reads no injection report, and nearness is not a finding about subsidence, a sinkhole or the parcel's groundwater",
     "state_minerals": null,
-    "state_lease_terms": "Oil and gas leases the State made within 10 mi in the 5 years to December 26, 2026, on the General Land Office's map: 2 on Relinquishment Act land, the State's half and the surface owner's together (royalty 25 percent; bonus $750 to $2,000 an acre); 1 on land whose minerals the State leases itself (royalty 25 percent; bonus $2,604 an acre); the newest of January 25, 2026, 5.8 mi off, royalty 25 percent, bonus $2,000 an acre, for 3 years — what these leases drew, not what this parcel's minerals would"
+    "state_lease_terms": "Oil and gas leases the State made within 10 mi in the 5 years to December 26, 2026, on the General Land Office's map: 2 on Relinquishment Act land, the State's half and the surface owner's together (royalty 25 percent; bonus $750 to $2,000 an acre); 1 on land whose minerals the State leases itself (royalty 25 percent; bonus $2,604 an acre); the newest of January 25, 2026, 5.8 mi off, royalty 25 percent, bonus $2,000 an acre, for 3 years — what these leases drew, not what this parcel's minerals would",
+    "pooled_units": null
    },
    "stores": {
     "oilfield_supply_wells": {
@@ -4696,6 +4760,9 @@
     },
     "state_lease_terms": {
      "data/oil/glo_state_leases.json.gz": "97a58e22b5d61801"
+    },
+    "pooled_units": {
+     "data/oil/glo_units.json.gz": "7f77e05d13903a08"
     }
    },
    "checked": {
@@ -5311,13 +5378,15 @@
     "unit_water",
     "ul_water",
     "ul_surface",
-    "state_minerals"
+    "state_minerals",
+    "pooled_units"
    ],
    "silent_checked": {
     "brackish_band": "TWDB's BRACS Access tables and October 2026 GIS layers: no zone well, laboratory analysis or log-interpreted figure within 5 mi",
     "produced_water_permits": "the nearest pending produced-water discharge application, WQ0005505000 in Midland County, is 99.1 mi away",
     "seismic_response_area": "RRC's three area shapefiles read with pyshp and shapely: Gardendale's outermost ring 86 km away, Stanton's 113 km, Northern Culberson-Reeves's 151 km",
-    "state_minerals": "the GLO's map server, asked on 2026-12-26 which leases of either layer cover the point: none"
+    "state_minerals": "the GLO's map server, asked on 2026-12-26 which leases of either layer cover the point: none",
+    "pooled_units": "the GLO's map server, asked on 2026-12-26 which units of either layer cover the point: none; the GLO's Energy Resources map service, layers 3 and 13 as served 2026-12-26 (12,756 drawings), read by glo_units_check.py apart from the builder and the line: unit 1159, effective 1966-06-07, lies 2.19 mi off, none within a mile and none of the last five years within 3"
    }
   },
   "reagan_midland_basin": {
@@ -5364,7 +5433,8 @@
     "carbon_storage": "carbon storage (UIC Class VI): the nearest injection well of a storage project the Railroad Commission has noticed or approved lies 33.9 mi from the centroid, in Upton County — approved 2026-11-12: 1 injection well into the Devonian at 12,200–13,849 ft true vertical depth, 11.9 million metric tons of CO2 planned over 12 years, an area of review of 5 sq mi; the tracker lists no application in Reagan County; none in a neighbouring county but those already said (RRC Class VI Application Tracker, last updated 2026-12-07, and the notices' fact sheets, read 2026-12-13) — an application is not a permit and a permit is not injection: the tonnage is the operator's plan, and an area of review is the operator's modelled reach for finding and fixing old wells, re-evaluated every five years, not a plume boundary, an easement or a finding about this parcel; RRC has held the Class VI program since 2025-12-15",
     "storage_brine": "storage and brine mining wells: the Commission's UIC records hold 1 brine mining well (Statewide Rule 81: fresh water injected to dissolve salt and the brine produced; its permit active) within 5 mi of the centroid; none within 1 mi; the nearest active is a brine mining well, UIC 000117288 (API 42-383-40466) 4.7 mi away, permitted up to 560 psi into 1,130–1,600 ft (RRC-UIC well location, Texas Open Data Portal, read 2026-12-12; type 8 read as brine mining from RRC's own query list and well map) — a permit, not a cavern: the store holds no cavern's size, product or pressure history, this line reads no injection report, and nearness is not a finding about subsidence, a sinkhole or the parcel's groundwater",
     "state_minerals": null,
-    "state_lease_terms": "Oil and gas leases the State made within 10 mi in the 5 years to December 26, 2026, on the General Land Office's map: 1 on Relinquishment Act land, the State's half and the surface owner's together (royalty 25 percent; bonus $10,000 an acre); 1 on land whose minerals the State leases itself (royalty 25 percent; bonus $16,124 an acre); the newest of April 10, 2023, 4.0 mi off, royalty 25 percent, bonus $10,000 an acre, for 3 years — what these leases drew, not what this parcel's minerals would"
+    "state_lease_terms": "Oil and gas leases the State made within 10 mi in the 5 years to December 26, 2026, on the General Land Office's map: 1 on Relinquishment Act land, the State's half and the surface owner's together (royalty 25 percent; bonus $10,000 an acre); 1 on land whose minerals the State leases itself (royalty 25 percent; bonus $16,124 an acre); the newest of April 10, 2023, 4.0 mi off, royalty 25 percent, bonus $10,000 an acre, for 3 years — what these leases drew, not what this parcel's minerals would",
+    "pooled_units": null
    },
    "stores": {
     "oilfield_supply_wells": {
@@ -5519,6 +5589,9 @@
     },
     "state_lease_terms": {
      "data/oil/glo_state_leases.json.gz": "97a58e22b5d61801"
+    },
+    "pooled_units": {
+     "data/oil/glo_units.json.gz": "7f77e05d13903a08"
     }
    },
    "checked": {
@@ -6272,11 +6345,13 @@
    "silent": [
     "seismic_response_area",
     "unit_water",
-    "state_minerals"
+    "state_minerals",
+    "pooled_units"
    ],
    "silent_checked": {
     "seismic_response_area": "RRC's three area shapefiles read with pyshp and shapely: Gardendale's outermost ring 75 km away, Stanton's 101 km, Northern Culberson-Reeves's 212 km",
-    "state_minerals": "the GLO's map server, asked on 2026-12-26 which leases of either layer cover the point: none"
+    "state_minerals": "the GLO's map server, asked on 2026-12-26 which leases of either layer cover the point: none",
+    "pooled_units": "the GLO's map server, asked on 2026-12-26 which units of either layer cover the point: none; the GLO's Energy Resources map service, layers 3 and 13 as served 2026-12-26 (12,756 drawings), read by glo_units_check.py apart from the builder and the line: no unit that stands has land drawn within 3 mi"
    }
   }
  }

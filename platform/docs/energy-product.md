@@ -127,12 +127,15 @@ are already cached per county — 16 minutes for 108 counties.
 
 ### The hard problem, named honestly
 
-> **Mineral severance is not available as free structured data anywhere in Texas.**
+> **Private mineral severance is not available as free structured data anywhere in Texas.**
 
-Whether the minerals under a parcel were severed, when, to whom, and in what
-fraction lives in **county clerk deed records** — county by county, often as
-scanned images with no text layer. There is no API. This is exactly why Enverus
-and DrillingInfo can charge what they charge.
+What the State itself kept is, where a lease of it is on the General Land
+Office's map: the site page's `state_minerals` line reads whose the minerals are
+under each (2026-12-26), and its silence is no sign that the State kept nothing.
+Whether a private owner severed them, when, to whom, and in what fraction lives
+in **county clerk deed records** — county by county, often as scanned images
+with no text layer. There is no API. This is exactly why Enverus and
+DrillingInfo can charge what they charge.
 
 Any tool claiming statewide severance is either licensing it or guessing. For a
 mineral-buying business this is *the* problem, and the honest options are:
@@ -186,8 +189,9 @@ than scoring as zero.
   contour lines and a midpoint would launder a contour map into a measurement.
 - **Proven** [0.20] — offset wells and their status. Production history is not
   licensed, so this says so on every parcel.
-- **Availability** [0.25] — visible encumbrance only. Severance is unknown and
-  reported as unknown; a high score here means *nothing visible holds it*.
+- **Availability** [0.25] — visible encumbrance only. Private severance is
+  unknown and reported as unknown; a high score here means *nothing visible
+  holds it*.
 - **Water** [0.10] — named aquifers, groundwater district, PGMA. An asset here.
 - **Liability** [0.10] — orphan wells, inactive pads, and **contaminated
   sites**: the RRC's Operator Cleanup (3,432), Voluntary Cleanup (186) and

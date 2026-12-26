@@ -6775,6 +6775,15 @@ record cites by hash is on `main`.
   suite 125 against 98, the tenancy suite 41 against 33 and the type check 68 against 50; the checkout took 55 seconds
   against 44. Every step was slower, by about a quarter or more and the checkout too, so it was the runner and not the
   change. The job ended 11.8 minutes inside its 30-minute limit.
+- *2026-12-26, #363:* the portal's stores held packed, `5aa4ea84`. `checks.sh` passed in full, ending at 04:35 UTC.
+  Its smoke job, tests run 3840 (id 51897612425), passed every step from 04:36 to 04:41 UTC, in 5.0 minutes, on its
+  first attempt: its checkout took 50 seconds. #363 merged with a merge commit, `54bd6474`, at 04:41 UTC. The push that
+  merged it ran the full job, run 3841 (id 51898177530), from 04:41 to 04:53 UTC: every suite and the type check
+  passed, in 11.8 minutes, against run 3839's 18.2. The ETL suite took 6.4 minutes against 9.2, the app smoke 15
+  seconds against 22, the presentation suite 28 against 55, the portal suite 55 against 125, the tenancy suite 22
+  against 41 and the type check 41 against 68; the checkout took 51 seconds against 55. The type check, which the
+  change does not touch, fell by two fifths, so much of the gain is the runner's; the portal suite, which loads every
+  store, fell by more than half. The job ended 18.2 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -22577,3 +22586,184 @@ read without them.
 **What is left.** The Commission's production index and the recent months (403 and 334 MB) are as they were: no
 site line reads them. After a first parcel the polygon layers still hold some 680,000 small objects: the parts of
 their shapes, the lists of their grid's index, the features and their boxes.
+
+## Whose the minerals are, and what leases near a tract drew: the State's own leases (2026-12-26)
+
+Two questions a buyer of land in the oil country asks had no answer here. Whose are the oil and gas: under land
+the State sold with a mineral classification between September 1895 and August 1931 they are still the State's,
+and whoever owns the surface leases them as its agent for half of the bonus, rental and royalty. And what a lease
+pays, which no other public record held here gives but for the State's sealed-bid sales, by county (the
+`state_lease_bids` line). The General Land Office (GLO) maps the land under the oil and gas leases it keeps, with
+their terms: those that hold it now and most of those given up since about 2003. Two lines read it:
+`state_minerals`, where the parcel's center lies on land so leased, and `state_lease_terms`, for the leases made
+within ten miles in the last five years.
+
+- **The store.** `build_glo_state_leases.py` reads two layers of the GLO's Energy Resources map service into
+  `data/oil/glo_state_leases.json.gz` (1.4 MB): the land under a lease now (7,470 drawings) and the land no longer
+  under one (12,181), read on 2026-12-26. A lease that gave up a part of its land is drawn on both, so everything
+  is counted by number: 18,844 in all, 15,784 kept, of which 13,961 are leases, 1,799 are filed as unleased (990
+  roads, 768 riverbeds and 41 shares of the minerals) and 24 are agreements that give the State a share of
+  production. Each keeps its number, land type, kind, status, dates, term, acres, royalty, bonus an acre, depths
+  and counties, and a point inside its drawing; one that holds land now also the share of the minerals and the
+  acres it holds, where those are others than it was made for. The drawing itself is kept to about a metre for the
+  land whose oil and gas are the State's, wholly or in part (10,879 drawings over 5,586 square miles: 4,665 of
+  Relinquishment Act land, 323 with a royalty kept, 309 the State leases itself, 218 of its agencies', 43 of two
+  kinds, 29 where it has a part and 19 won by judgment, about 19 of them counted twice), and for the road and
+  river leases of the last ten years (380 more).
+- **Whose the minerals are** is read from the land type filed with each lease, by the legend the GLO gives with
+  its map (`gisweb.glo.texas.gov/webpage/GISWebLegend.pdf`). 07 is Relinquishment Act land; 08 was sold with a
+  royalty kept; 04, 12 and 19 are the State's, surface and minerals both; 15 was sold with all of the minerals
+  kept; of 16 and 18 the State has a part of the minerals, on 18 with the surface; 50, 59, 60 and others are its
+  prisons', parks' and other agencies'; 13 it won by a court's judgment and 14 was a gift. The legend has all of
+  the surface and the minerals of 13 and 14 as the State's "unless otherwise noted". But 40 of the 44 numbers
+  typed 13 pay it under a sixteenth, as the owner of a part of a unit is paid, and the one typed 14 is filed as
+  "Upland Part Minerals"; and of the agencies' land, where 15 of the 39 typed 59 pay under a sixteenth, it does
+  not say how much of the minerals is the State's. So the first line allows for a part on all three, and it says
+  nothing of the surface of 13 and 14: the letter that asks for title does. On the other types whose surface the
+  legend has as the State's it says so, "unless sold since": a lease that has ended keeps the type of its day, and
+  some of that land has been sold since and a newer lease of it typed 15.
+- **A strip tells nothing of the land about it.** A lease of the minerals under a road, or a road or riverbed
+  filed as unleased, may carry the land type of the land it runs through, and is 20 to 370 feet wide: the first
+  line passes over them.
+- **Left out:** 3,083 drawings under bays, lakes and the Gulf; 44 that carry nothing, no number, land type or
+  date; and 13 drawn more than five kilometres outside of every county their lease is filed in, up to 825 km off.
+  There the drawing is wrong or the county is, and the map does not say which. One of the 13 is the newest lease
+  drawn about the Fort Stockton golden parcel, filed in Reeves County and drawn in Pecos.
+- **The drawing and the acres.** Of the leases drawn once on that land 8,214 of 10,035 are drawn to within a tenth
+  of the acres they are filed for, the middle one to 1.9 percent. 347 are drawn over half as large again, the
+  middle one of them filed for 21 acres and drawn over 114. The first line then says so ("for 3.88 of the 22.3
+  acres drawn"), and, where no other drawing bears it out, that the parcel's center "may lie" on such land, since
+  the lease may not hold the tract.
+- **No name.** The layers also hold the lessee, the lessor, the field, a comment and the depth clauses as written,
+  which quote wells by name. None is ever asked for, and a page that answers with a field not asked for stops the
+  build.
+- **How it is read.** 500 drawings a page, each held as served, the whole held to the layer's own count and then
+  to the numbers of the drawings it holds, so that a lease that came or went between two pages is not missed. The
+  server drops many a connection: a page that does not come is asked for in halves, the pages of a new reading
+  gather in a folder of their own, and the last reading stands until the new one is whole and has been read: an
+  answer whose dates or figures take another form, which would read as leases without them, is refused before
+  anything is written.
+- **Shares, and the acres of now.** Owners of undivided shares lease them one by one, each lease drawn over the
+  whole tract. The layers' mark for it does not tell them: 1,057 of the 1,826 leases that carry it, and both
+  acreages, are filed for as many net acres as gross. So a lease is read as one of a share where its net acres are
+  under 95 percent of its gross ones, both as they stand now: one that has given up land files the net acres it
+  has left beside the gross acres it was made for, and those two make no share of anything. Where no gross acres
+  of now are filed, as on 2,638 of the 5,719 leases kept that hold land now, the acres drawn stand for them if
+  under nine tenths of the first are drawn. A lease drawn over its net acres and no more holds all of what is
+  drawn; one with no mark that was not made for a share has kept a part of the land. The line then says "an
+  undivided 521 of 1,042 acres", or "now holding 160 of the 1,042 acres drawn" of one that has given up land and
+  is drawn whole still. Several leases that hold one tract bear it out: of the 116 sets of them all read as shares
+  the shares add up to one, to two hundredths, in 54, where by the acres each was made for they did in 40 of 113.
+- **The bonus** is told whole. The layers give a total for most leases (16,582 numbers) and a figure an acre for
+  some (3,274); a nought is one not given. The total is held to the net acres filed when the lease was made, not
+  to those it holds now: of the 98 leases that have given up over a tenth of their land and file both figures, the
+  figure an acre goes with the first acres on 83 and with those of now on 8. Where the net acres are fewer than
+  the gross, the figure an acre goes with the net on 264 of the 338 that file both, and with the gross on 12. A
+  total that is no round hundred and comes to whole or half dollars for each of the gross acres, and not of the
+  net, was paid on the gross by the look of it, as on 8 of the nine such that file a figure an acre too: of the 21
+  that file none no bonus is told. On the State's own land, rivers and roads the total is the whole bonus: 149 of
+  the 151 leases found among the tracts of the sales whose Tabulations of Bids are held, by county and acreage,
+  are at a high bid of the sale. On a lease the surface owner made the total is the State's half: the GLO's lease
+  form gives "To the State of Texas" on a line of its own, and the figure an acre is twice the total over the
+  acres on 610 of the 798 that give both. On 88 it is the State's part alone and on 20 less than that, 96 of these
+  108 dated from November 2021 to September 2023: a habit of filing, for what the State had an acre on them is
+  what it had on the leases nearby that file it the other way (17 of the 108 have one within three miles and 200
+  days; the middle one is at 1.00 of it). Where the figure an acre is neither the half nor the whole to a tenth,
+  on 70, nothing says which is right and no bonus is told; nor is one under $1 or over $50,000 an acre, nor one of
+  ten dollars or less for a whole lease. Most file the total alone, 5,398 of the 6,128 owners' leases told a
+  bonus: theirs is twice the State's half, the most it can have been, for the owner may waive or put off a part of
+  theirs. Two leases sold at sales carry the bonus and the acres of another tract of the same day, over which they
+  are not drawn, and none is told of them either.
+- **The royalty** of a surface owner's lease is the State's half too (an eighth on 594 of the 662 since 2021, for
+  a lease at a quarter): the first line gives it as filed, "and as much to the surface owner", the second the
+  whole.
+- **Leases the State made itself.** Where the surface owner's agency is forfeited, no owner is found, or the owner
+  is the lessee, the State leases Relinquishment Act land itself and the owner has no part in what the lease pays
+  (Natural Resources Code, Secs. 52.175, 52.186 and 52.190). 85 leases are filed so, 81 of them at a quarter. 98
+  more are filed as an owner's at over 15 percent, which as the State's half would be of a royalty over 30: 62 of
+  them are dated on a day with three or more leases the State made itself, as 79 of the 85 are and 255 of the
+  6,578 filed at a half since 1985, and are read as the State's too. The first line says "made by the State itself
+  and filed with no part for the surface owner" of a lease so read and leaves out the owner's half. Of the 36
+  others, and of 34 filed at about an eighth before 1979, it says what is filed and that nothing says whether the
+  surface owner has as much: an eighth was the usual whole for long, and the State's own leases went to a quarter,
+  of which it is the half, only in 1979. Two leases typed "Free Royalty" on land typed 07 alone are read as the
+  owners' leases they are.
+- **Several leases on one tract.** Leases of undivided shares, and of different depths, lie one over the other.
+  The first line says how many hold the land and how many are filed as producing, and tells the one that holds the
+  most of its oil and gas, not the newest. Where none holds it any longer it tells the last to end, with the day;
+  one that runs on elsewhere is taken to have held it to the end of its primary term, for the State's lease form
+  takes no land back before two years after that.
+- **What holds a lease** is told as filed: producing, in a unit, shut in. One in its primary term gives the day
+  that ends, and one past it says "its primary term over since" that day "and not filed as producing". A share
+  filed as unleased is told apart from the leases. An agreement that gives the State a share of production is not
+  counted as a lease, but the line says that one is in force, and how it is held, where one is on land of the
+  types above (14 of the 21 in force).
+- **The leases under roads** tell what private leases paid. By Natural Resources Code, Sec. 32.201(b)(1), where
+  the land beside a State highway or road is leased, "the royalty, bonus, and rental shall be identical to those
+  amounts contained in the lease covering the adjoining land or, in the event there is more than one lease
+  covering adjoining land, shall be no less favorable to the state than the most favorable of such leases". Most
+  of that land is under private leases, which are on no map, so the line gives the law and compares nothing. The
+  GLO's own map bears it out for the most part where it can: beside the 24 road leases made since 2009 within ten
+  metres of another lease on it that was in effect that day, the royalty is no less than the best of those on 19
+  of 22, the three lower ones each beside a river lease, and the bonus on 12 of 21, the nine lower ones beside
+  leases made one day to 30 months before. Leases of land sold with a royalty kept are left out there, for what is
+  filed of them is the royalty the State kept, not the lease's.
+- **The surface's payments.** The GLO's Guidelines for Leasing Relinquishment Act Lands (revised 5/13/2025) say
+  that "any payment of surface damages or monetary terms other than those authorized in the RAL Lease Form
+  (including pipeline easements) must be shared equally with the State", and that a separate agreement for pay
+  "relating to the mineral development" of the tract could render the lease invalid and forfeit the owner's
+  agency; the first line says both. They let a surface owner agree with a lessee on the use of the surface
+  "provided that no monetary consideration is exchanged".
+- **The lines.** They sit with the oil and gas rows after the sealed bids, and like them are left out of a buyer's
+  pages. At Orla, and at the Reagan County parcel:
+
+> By the General Land Office's map of the State's oil and gas leases, read December 26, 2026, the parcel's center
+> lies on Relinquishment Act land, whose oil and gas are the State's; leased now (dated February 3, 1950,
+> producing, 6.25 percent royalty to the State and as much to the surface owner, a bonus of $5 an acre in all);
+> the surface owner leases them as the State's agent for half of the bonus, rental and royalty, and shares equally
+> with it what a lessee pays beyond the lease form's own terms, as for surface damages or a pipeline easement; an
+> agreement for pay over the minerals' development, made apart from the lease, could void it and forfeit that
+> agency — the General Land Office's drawing, which it says does not establish boundaries between private and
+> public land: not a title opinion
+
+> Oil and gas leases the State made within 10 mi in the 5 years to December 26, 2026, on the General Land Office's
+> map: 1 on Relinquishment Act land, the State's half and the surface owner's together (royalty 25 percent; bonus
+> $10,000 an acre); 1 on land whose minerals the State leases itself (royalty 25 percent; bonus $16,124 an acre);
+> the newest of April 10, 2023, 4.0 mi off, royalty 25 percent, bonus $10,000 an acre, for 3 years — what these
+> leases drew, not what this parcel's minerals would
+
+- **How far they reach.** Of the 92,183 tracts in the list of large ones held here the first line speaks at 3,889,
+  3,439 of them on Relinquishment Act land, and tells a lease in effect at 1,118; the second speaks at 19,086,
+  about a fifth.
+- **Where a buyer acts on it.** An offer's mineral condition asked every seller for a surface-use waiver from the
+  mineral owner, or the buyer might terminate. It still does, but where the land at the tract's center is mapped
+  as the State's it first says so and asks for what a seller there can bring: every lease and each lessee's
+  written agreement to limit its use of the surface; on Relinquishment Act land the surface owner's part, if any,
+  of what each lease pays from closing; on land the State leases itself any waiver of surface rights or drilling
+  site it set when it sold the land. The buyer may terminate where these leave the surface open to drilling, for
+  the State, or the buyer as its agent, may lease later. For any part of the tract whose oil and gas are not the
+  State's the old condition stands. Where the State owns a part of them, keeps a royalty or won them by judgment,
+  the waiver stands and the condition says what the map has; and where the land type has the surface as the
+  State's, the title condition asks the seller to show how the State parted with it (`offers.contingencies`). The
+  letter that asks for title asks the same (`verify.letter`), and the evidence list names the record behind each
+  line, the sealed bids' now too (`evidence.SOURCES`). That list also took the "10 mi" of a line's search radius,
+  and the acres or the depth of a lease, for a value of the site's, in several lines; it no longer does.
+- **What it is not.** The GLO's own drawing, of which it says that it does "not purport to depict or establish
+  boundaries between private and public land": not a title opinion. Silence on the first line is no sign that the
+  State owns nothing there: land never leased is not drawn, few leases that ended before 2000 are, 48 leases and
+  agreements filed with no land type, or with one not read here, are passed over, and none of University Lands is
+  on the map, which the University leases itself. A private owner's lease on land the State keeps a royalty in
+  reaches the map late: of the 355 made since 2010 the middle one is numbered among leases made about two years
+  later. What one lease drew is not what another would. The five years end on the day the map was read, and the
+  line gives the day.
+- **Checked.** `glo_leases_check.py` reads the pages as served, by an outline test, areas and distances of its own
+  and rules written again from the lease form, the legend and the law. The two readings give each of the 15,784
+  numbers the same kind, royalty, bonus, share and date. At 4,194 different places, across the State, on the
+  leases and beside them, they give the same two lines, word for word, but at 17: ten points within a quarter of a
+  metre of an outline's edge, two where a lease lies within half a metre of the ten miles, one where the two
+  newest leases lie as far off to 0.2 m, and four where one distance is rounded up by one and down by the other.
+  The drawing is kept to a metre. The GLO's own server, asked which leases cover 20 points and the eight golden
+  parcels, names the same ones at every one. The suite holds both readers, word for word, to 173 made-up sets of
+  leases, each with its line written out by hand; of 405 small faults put one at a time into the builder, the two
+  readers and the pages, its nineteen checks notice every one. The golden file holds both rows at all eight
+  parcels.

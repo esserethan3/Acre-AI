@@ -116,6 +116,8 @@ OILGAS_KEYS = frozenset({"mineral_sites", "disposal_wells", "pipelines", "pipeli
                          "ul_surface",
                          # and the GLO's lease sales of state minerals in the parcel's county
                          "state_lease_bids",
+                         # and whether the State owns the parcel's minerals, and what its leases near it drew
+                         "state_minerals", "state_lease_terms",
                          # and the GLO's schedule for a right-of-way across state land in the parcel's region
                          "state_easement_rates",
                          # and USGS ShakeMap's estimate of the shaking at the centroid

@@ -103,7 +103,7 @@ regression check in `platform/etl/test_dsl2.py`:
 | Land (lots) | `landscore.py` + `landspec.py` | Can I subdivide and sell lots, under which strategy? | the six above |
 | Site readiness | `readiness.py` | Will this site work for *what I want to build*? | Power, Water, Development, Transportation, Commercial + land fit → ACRE SITE READINESS 0–100 and LIKELY GO / INVESTIGATE / LIKELY NO-GO, every figure labelled **fact**, **estimate** or **confirm** |
 | Industrial | `industrialscore.py` | Can a truck get in, can a plant get power and water, is the pad buildable, is anyone moving here? | freight (required), power, utilities, buildable, momentum, cost; `card()` renders the site-selector card |
-| Energy / minerals | `energyscore.py` | What is under it, has it been proven, can it be acquired? | resource, proven, availability, water, liability (severance is a deed-records question and stays unknown) |
+| Energy / minerals | `energyscore.py` | What is under it, has it been proven, can it be acquired? | resource, proven, availability, water, liability (private severance is a deed-records question and stays unknown) |
 | Solar | `solarscore.py` | Can an array land here and connect? | interconnect (half the weight), assembly, cost, buildable |
 | Buyer personas | `personas.py` | How well does a parcel fit the three buyers who write cheques for Texas land? | per-persona fit 0–100 with must-haves, missing and unmeasured criteria |
 

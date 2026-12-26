@@ -26,9 +26,11 @@ THE DISCIPLINE IS INHERITED, because it is the part that was expensive to learn:
     a bracketing interval because isopachs are contour lines, and squeezing
     that to a midpoint would launder a contour map into a measurement.
 
-WHAT IS NOT HERE, and must not be faked: mineral SEVERANCE. Whether the estate
-under a parcel was severed, and to whom, is a deed-records question — measured
-on 23,501 Reeves CAD records, the free layers contain zero mineral accounts.
+WHAT IS NOT HERE, and must not be faked: private mineral SEVERANCE. Whether an
+owner severed the estate under a parcel, and to whom, is a deed-records question
+— measured on 23,501 Reeves CAD records, the free layers contain zero mineral
+accounts. What the State owns, by the General Land Office's map of its leases,
+the state_minerals line tells (platform/etl/stateleases.py), not this score.
 `availability` therefore scores what CAN be seen (wells, status, orphan) and
 reports severance as unknown. A high availability score means "no visible
 encumbrance", never "the minerals are yours to buy".
@@ -166,7 +168,7 @@ def score_availability(rec: dict) -> SubScore:
         return SubScore("availability", None,
                         penalties=["severance unknown AND no well pass — nothing to score"],
                         confidence=0.3)
-    drivers, pens = [], ["mineral severance UNKNOWN — not in any free layer"]
+    drivers, pens = [], ["private mineral severance UNKNOWN — not in any free layer"]
     s, conf = 50.0, 1.0
     conf = attenuate(conf, 0.6)                      # the severance gap dominates
     live_on = rec.get("parcel.wells_live_on_site")

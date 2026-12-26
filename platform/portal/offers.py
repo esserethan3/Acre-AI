@@ -24,11 +24,13 @@ the load is not yet confirmed, the district where the water is not, the
 city where the zoning is not a fit, TxDOT where the frontage is a state
 highway, the rollback where the tract is under special appraisal, the
 floodplain where the map says so, the corridors where the encumbrance
-layer found one. Every figure is a starting point the buyer edits; the
+layer found one, and the State where its Land Office maps the oil and gas
+as its own. Every figure is a starting point the buyer edits; the
 letter says the LOI is non-binding, and the offer says a contract governs.
 """
 from __future__ import annotations
 import time
+import stateleases                                                       # platform/etl, on the portal's path
 
 KINDS = {"loi": "Letter of intent", "offer": "Offer to purchase", "counter": "Counter"}
 DIRECTIONS = ("out", "in")                                               # out: the workspace's; in: the other side's
@@ -52,6 +54,49 @@ CLOSING_DAYS = 30                                                        # after
 EXTENSIONS = (2, 30, 25_000.0)                                           # extensions of the feasibility period: count, days each, added earnest each
 EXPIRES_DAYS = 10                                                        # the letter's own expiry
 EXPIRES_DAYS_COUNTER = 5
+# The mineral condition, and what it says where the General Land Office's map of its leases has the land at the tract's
+# center, the one point that is tried, as the State's or as land it keeps a royalty in (stateleases.owner; 2026-12-26).
+# A seller cannot convey what the State owns. It can bring a waiver only the State could give, where it gave one when it
+# sold the land (Natural Resources Code, Sec. 51.054(a)), and a lessee's own agreement to limit its use of the surface,
+# which the office's guidelines let a surface owner make for no money. Where nothing is leased there is neither, and the
+# State, or the buyer as its agent, may lease later: so the buyer may terminate over the surface itself, not only over a
+# paper that is missing. The rest of a large tract may be land of another kind, and keeps the condition on private
+# minerals.
+WAIVER = ("Surface waiver from the mineral estate",
+          "Texas severs the minerals; the seller to convey what it owns and to deliver a surface-use waiver from any "
+          "severed mineral owner, or the buyer may terminate")
+_MAPPED = "the General Land Office maps the land at the tract's center as "
+_LEASED = "each lessee's written agreement, on terms the buyer accepts, to limit its use of the surface"
+_REST = ("; for any part of the tract whose oil and gas are not the State's, the seller to convey what it owns and to "
+         "deliver a surface-use waiver from any severed mineral owner; the buyer may terminate where these leave the "
+         "surface open to drilling")
+STATE_MINERALS = {
+    "relinquishment act": (
+        "The State's oil and gas",
+        _MAPPED + "Relinquishment Act land: the oil and gas are the State's, and the surface owner leases them as its "
+        "agent for half of the bonus, rental and royalty; the seller to deliver every lease of them, to assign from "
+        f"closing the surface owner's part, if any, of what each pays, and to deliver {_LEASED} (made for no money, as "
+        "that office's guidelines require)" + _REST),
+    "state land": (
+        "The State's oil and gas",
+        _MAPPED + "land whose oil and gas the State leases itself; the seller to deliver any lease of them it holds, "
+        f"any waiver of surface rights or designated drilling sites the State set when it sold the land, and {_LEASED}"
+        + _REST),
+    "agency": (
+        "The State's oil and gas",
+        _MAPPED + "a State agency's, whose oil and gas, or a part of them, the State leases; the seller to deliver any "
+        f"lease of them it holds and {_LEASED}" + _REST),
+    "judgment": (WAIVER[0], f"{WAIVER[1]}; {_MAPPED}land where a court's judgment gave the State the oil and gas, or a "
+                            "part of them"),
+    "state part": (WAIVER[0], f"{WAIVER[1]}; {_MAPPED}land of whose oil and gas the State owns a part"),
+    "free royalty": (WAIVER[0], f"{WAIVER[1]}; {_MAPPED}land the State sold keeping a royalty in the oil and gas"),
+    "mixed": (WAIVER[0], f"{WAIVER[1]}; {_MAPPED}land whose oil and gas the State owns or keeps a royalty in"),
+    "unsure": (WAIVER[0], WAIVER[1] + "; the General Land Office's map leaves it unsure whether the State owns the oil "
+                                      "and gas at the tract's center or keeps a royalty in them"),
+}
+# no word of leases or minerals here: the developer presentation blanks a text that holds one
+STATE_SURFACE = ("; the General Land Office's map files the land at the tract's center as {}, so the seller to show "
+                 "how the State parted with it")
 
 
 def _n(v):
@@ -142,11 +187,17 @@ def suggest(site: dict) -> dict:
 def contingencies(site: dict) -> list[dict]:
     """The conditions the site's facts say an offer should carry."""
     o = site.get("overview") or {}; t = site.get("target") or {}
+    theirs, fee = stateleases.owner(o.get("lat"), o.get("lon"))
+    minerals = STATE_MINERALS.get(theirs or "", WAIVER)
     ver = {v.get("kind"): v for v in site.get("verifications") or [] if v.get("status") == "verified"}
-    out = [{"key": "title", "label": "Title and survey", "why": "a title commitment with Schedule B and a survey showing every easement, at the seller's cost for the commitment; the buyer may object to any exception"},
+    title = ("a title commitment with Schedule B and a survey showing every easement, at the seller's cost for the "
+             "commitment; the buyer may object to any exception") + (
+        STATE_SURFACE.format(fee if theirs == "agency" else "land whose surface is the State's unless sold since")
+        if fee else "")
+    out = [{"key": "title", "label": "Title and survey", "why": title},
            {"key": "feasibility", "label": "Feasibility period", "why": "an unrestricted right to terminate during the feasibility period, with the earnest money returned less the option fee"},
            {"key": "environmental", "label": "Phase I environmental site assessment", "why": "a Phase I and, on a recognised environmental condition, a Phase II; the seller to deliver any report it holds"},
-           {"key": "minerals", "label": "Surface waiver from the mineral estate", "why": "Texas severs the minerals; the seller to convey what it owns and to deliver a surface-use waiver from any severed mineral owner, or the buyer may terminate"}]
+           {"key": "minerals", "label": minerals[0], "why": minerals[1]}]
     load = _n(t.get("load_mw")) or 0.0
     if load >= 5 and "power" not in ver:
         out.append({"key": "power", "label": "Utility capacity", "why": f"a written confirmation from {o.get('electric_utility') or 'the transmission service provider'} that {load:,.0f} MW can be served on a schedule the buyer accepts; the study's cost is the buyer's"})

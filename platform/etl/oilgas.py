@@ -68,9 +68,9 @@ RADII = {
 }
 
 NOT_A_MINERALS_ANSWER = (
-    "a well location is not a minerals answer: whether the mineral estate under this tract was "
-    "severed from the surface, and to whom, is a county deed-records question that no Railroad "
-    "Commission layer answers"
+    "a well location is not a minerals answer: whether a private owner severed the mineral estate "
+    "under this tract from the surface, and to whom, is a county deed-records question that no "
+    "Railroad Commission layer answers"
 )
 
 NO_BOUNDARY = (

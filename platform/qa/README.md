@@ -147,6 +147,7 @@ step 81).
 | `state_easement_rates` | `glo_rates_check.py` | the GLO's easement application and its map, as held (below) | below |
 | `ul_surface`, `ul_water` | `ul_check.py` | University Lands' rate schedule and its sections, as held (below) | below |
 | `state_lease_bids` | `glo_bids_check.py` | the GLO's Tabulations of Bids, as held, by word boxes (below) | below |
+| `state_minerals`, `state_lease_terms` | `glo_leases_check.py` | the GLO's lease layers, as held, by their outlines as served (below) | below |
 | `unit_water` | `unit_water_check.py` | USGS's two fact sheets and its units' shapefiles, as held (below) | below |
 | `oil_wells` | `oil_wells_check.py` | RRC's Full Wellbore file and DAF318 as held, bottom spots live (below) | below |
 | `offset_design` | `offset_design_check.py` | RRC's wellbore, dump and tests, FracFocus, as held (below) | below |
@@ -345,6 +346,22 @@ and left of the description name water and do not open SURVEYED or PUBLIC SCHOOL
 where it holds no bid. The bidders, lease numbers and legal descriptions are never printed or kept. It writes each
 county's row as the line phrases it. Its self-test runs in the ETL suite. Run: `python3 platform/qa/glo_bids_check.py
 platform/etl/golden/oilfield_parcels.json OUT.json`.
+
+**The state-leases reader** (`glo_leases_check.py`, 2026-12-26). It reads the pages of both layers the builder kept,
+held to the counts of their note, and says first whether they are the ones the store was built from (the sha256 of
+them all). Where the builder draws each outline to a metre in a projection and the reader of the store counts the
+edges a line crosses, it takes the outline as served, in degrees, and sums the angle its edges turn about the parcel's
+center; how far off a drawing lies it measures to the nearest side in a projection laid about that center; the acres
+drawn are the ellipsoid's. Whose the minerals are it reads from the land type by the Land Office's own legend, and a
+lease's kind, the State's half made whole, the acres a bonus was paid on, the bonus an acre, the share of the minerals
+and the acres a lease holds now, and the leases that carry another's figures by rules written again. What it takes
+over from the builder, so that its agreement says nothing about it, its header lists: the figures the lines are drawn
+at, from 15 percent for a royalty filed whole to the five kilometres outside of a county at which a drawing is wrong.
+What holds the terms themselves is the State's sales: it prints how many of the leases sold by sealed bid are told at
+the high bid of a tract of that sale, county and acreage (`data/oil/glo_lease_bids.json`). It writes both rows whole,
+their caveats with them, and prints no name, for none is in the pages. Its self-test runs in the ETL suite, which also
+holds it to the two lines over the same made-up drawings. Run:
+`python3 platform/qa/glo_leases_check.py platform/etl/golden/oilfield_parcels.json OUT.json [RAW_DIR]`.
 
 **The unit-water reader** (`unit_water_check.py`, 2026-11-17). It reads USGS's two water and proppant fact sheets as
 the builder downloaded them (the Eagle Ford Group's, Fact Sheet 2020-3037 in its version 1.1, and the Haynesville

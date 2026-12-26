@@ -713,7 +713,7 @@ def score_physical(county: dict, parcel: Parcel) -> SubScore:
     ml = parcel.mineral_lease_active
     if ml is None:
         conf = attenuate(conf, 0.85)
-        pens.append("mineral lease status not checked")
+        pens.append("mineral lease status not known to this score")
         evid.append(ev("active mineral lease", None, "unknown", "", "no deduction; confidence ×0.85"))
     elif ml:
         s -= 14

@@ -57,7 +57,20 @@ reason.
 ## The contingencies, from the facts
 
 Title and survey, the feasibility period, a Phase I and a surface waiver
-from the mineral estate are always in. The rest are read from the site:
+from the mineral estate are always in. Where the General Land Office's lease
+map has the land at the tract's center, the one point tried, as land whose oil
+and gas are the State's, the condition says so and asks first for what a
+seller there can bring: every lease of them and each lessee's agreement to
+limit its use of the surface; on Relinquishment Act land the surface owner's
+part, if any, of what each pays from closing; on land the State leases itself
+any waiver of surface rights the State gave when it sold the land. For any
+part of the tract whose oil and gas are not the State's the waiver is still
+asked for, and the buyer may terminate where these leave the surface open to
+drilling. Where the State has a part of the oil and gas, or a royalty, the
+waiver stands and the condition says so. Where the map files the land as one
+whose surface the State owned too, the title condition asks how the State
+parted with it (`stateleases.owner`, 2026-12-26). The rest are read from the
+site:
 the utility's written confirmation where the load is 5 MW or more and no
 capacity request is verified; the district's permit path (or a test well)
 where water is asked and no water request is verified; the city's zoning

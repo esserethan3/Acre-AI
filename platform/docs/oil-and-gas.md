@@ -106,12 +106,14 @@ reported, not that the ground is clean.
 
 ## What none of it answers
 
-**A well location is not a minerals answer.** Whether the mineral estate under a
-tract was severed from the surface, and to whom, is a county deed-records
-question that no Railroad Commission layer answers. The row can say "there is a
-producing well on it", which is real and worth knowing before a drive out, and it
-can never say the minerals are intact. The line carries that sentence on every
-parcel it renders.
+**A well location is not a minerals answer.** Whether a private owner severed the
+mineral estate under a tract from the surface, and to whom, is a county
+deed-records question that no Railroad Commission layer answers. The row can say
+"there is a producing well on it", which is real and worth knowing before a drive
+out, and it can never say the minerals are intact. The line carries that sentence
+on every parcel it renders. What the State itself owns or keeps under a tract,
+where a lease of it is on the General Land Office's map, the state_minerals line
+tells (`platform/etl/stateleases.py`).
 
 ## What renders
 

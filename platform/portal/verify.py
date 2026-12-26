@@ -19,6 +19,7 @@ public layer holds.
 from __future__ import annotations
 import time
 import ccnprovider
+import stateleases
 import readiness as _rd
 import research as _rs                                  # a portal module that imports nothing of this one
 
@@ -216,6 +217,30 @@ def letter(kind: str, site: dict, authority: str, question: str, sender: str = "
         "access": ["an access permit for the frontage", "driveway spacing, turn-lane and sight-distance requirements", "any planned project on the highway that changes the frontage"],
         "title": ["a title commitment with Schedule B exceptions", "a survey showing every easement, encroachment and access", "any deed restriction or mineral severance of note"],
     }[kind]
+    theirs, fee = stateleases.owner(lat, lon) if kind == "title" else (None, None)
+    if fee:                                                # the General Land Office's map says so; title has to
+        asks.append("whether the State has parted with the surface, the General Land Office's map filing the land at "
+                    f"the tract's center as {fee}")
+    if theirs:                                             # by the land at the tract's center, the one point tried
+        asks.append({
+            "relinquishment act": "whether the tract, or what part of it, is Relinquishment Act (mineral classified) "
+                                  "land, as the General Land Office maps the land at its center, and every lease of "
+                                  "its oil and gas, by its surface owners or by the State",
+            "state land": "whether the oil and gas are the State's, in the whole tract or a part, as the General Land "
+                          "Office maps those at its center, any lease of them, and any waiver of surface rights or "
+                          "designated drilling site the State set when it sold the land",
+            "agency": "what part of the oil and gas is a State agency's, as whose the General Land Office maps the "
+                      "land at the tract's center, and any lease of it",
+            "judgment": "what part of the oil and gas a court's judgment gave the State, and whether any of the "
+                        "surface, as the General Land Office maps the land at the tract's center, and any lease of it",
+            "state part": "what part of the oil and gas is the State's, which the General Land Office maps as owning "
+                          "one at the tract's center, and any lease of it",
+            "free royalty": "whether the State kept a royalty in the oil and gas, as the General Land Office maps the "
+                            "land at the tract's center",
+            "unsure": "whether the State owns the oil and gas or keeps a royalty in them, which the General Land "
+                      "Office's map leaves unsure at the tract's center",
+        }.get(theirs, "whether the State owns the oil and gas or keeps a royalty in them, as the General Land Office "
+                      "maps the land at the tract's center"))
     lines = [f"To: {authority}", f"Re: {KINDS[kind]['label']} — {where}", "",
              f"We are evaluating this tract for {prog}. We ask for the following in writing:", ""]
     lines += [f"  {i}. {a}." for i, a in enumerate(asks, 1)]

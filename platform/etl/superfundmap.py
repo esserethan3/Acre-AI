@@ -70,7 +70,7 @@ def where(lat, lon, gross_acres=None) -> dict | None:
     dlat = (reach + 50) / M_PER_DEG
     dlon = (reach + 50) / (M_PER_DEG * max(0.2, math.cos(math.radians(lat))))
     inside, near = [], []
-    for f in _ov().near(lat, lon, LAYER, dlat, dlon):
+    for f in _ov().near(lat, lon, LAYER, dlat, dlon, whole=False):
         g, p = f["geometry"], dict(f.get("properties") or {})
         if landoverlay._in_geom(lon, lat, g):
             inside.append(p)

@@ -59,14 +59,12 @@ is read.
 from __future__ import annotations
 
 import functools
-import gzip
-import json
 import math
 import os
-import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import packedrows                                                          # noqa: E402
 import pointgrid                                                           # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -85,106 +83,111 @@ def depth_of(intervals: list) -> int:
     return max(iv[1] for iv in intervals)
 
 
-# The builder writes the store as json.dump({"meta": ..., its columns ..., "plugged": ..., "h15": ...}) with no spaces:
-# its metadata first, then the WBFRESH columns, the plugged table and last the h15 table. Each table is read from its
-# own part of the text, so a reader of one does not parse the others (the plugged table is half of it and the h15 table
-# an eighth, and the store is parsed again after each cache is cleared); a store laid out any other way is parsed whole
-# (2026-11-13).
-_HEAD = re.compile(r'\{\s*"meta"\s*:\s*')
-_TAIL = ',"plugged":'
-_H15 = ',"h15":'                  # the third table, after the plugged one (protection-depths-8)
 H15_KIND = {"F": "a fluid level test", "M": "a mechanical integrity test"}      # WB-H15-TYPE-TEST-FLAG, as the guide
 H15_HOW = {"W": "wire line test", "S": "sonic survey", "V": "visual test",       # WB-H15-FLUID-TEST-FLAG: W, S
            "O": "another kind of test"}                                         # and V as the guide, O its "Other"
 
 
-def _text() -> str:
-    with gzip.open(PATH, "rt", encoding="utf-8") as fh:
-        return fh.read()
+def _letters(iv: list) -> tuple:
+    """(a well's protection depth, its letters' first and last years, 0 where none is dated, and 1 where any interval
+    says field rules apply)."""
+    if len(iv) == 1:                                     # nine wells in ten
+        _top, base, day, rule = iv[0]
+        y = int(day[:4]) if day else 0
+        return base, y, y, 1 if rule else 0
+    ys = [int(x[2][:4]) for x in iv if x[2]]
+    return depth_of(iv), min(ys, default=0), max(ys, default=0), 1 if any(x[3] for x in iv) else 0
 
 
-def _meta_at_head(t: str) -> dict | None:
-    """The metadata block where the text opens with it, else None."""
-    m = _HEAD.match(t)
-    if m:
-        try:
-            v, _end = json.JSONDecoder().raw_decode(t, m.end())
-        except ValueError:
-            return None
-        if isinstance(v, dict):
-            return v
-    return None
+@functools.lru_cache(maxsize=1)
+def _read() -> tuple:
+    """(meta, the WBFRESH columns, the plugged table's columns, its records, the h15 table's columns, its records), all
+    from one reading of the store: _load, _plugged and _h15 say what each holds. The records are kept packed
+    (packedrows): what the counts need of them is taken into the columns as they are read."""
+    if not os.path.exists(PATH):
+        return {}, {}, {}, [], {}, []
+    import numpy as np
+    wells: list = []                   # (depth, first year, last year, field rules) of each well, None with no interval
+    uw, td, flags, count, plugs, zones = [], [], [], [], [], []     # of each plugged bore; its plugs flat, two by two
+    base, fluid = [], []                                            # of each H-15
 
+    def letters(block: list) -> None:
+        wells.extend([_letters(iv) if iv else None for iv in block])
 
-def _without_plugged(t: str) -> dict:
-    """The store, its plugged table left unread where it stands last: the text before its key, closed, is the rest."""
-    i = t.rfind(_TAIL)
-    if i > 0 and t.endswith("}") and _HEAD.match(t):
-        try:
-            d = json.loads(t[:i] + "}")
-        except ValueError:
-            d = None
-        if isinstance(d, dict) and "plugged" not in d:
-            return d
-    d = json.loads(t) or {}
-    d.pop("plugged", None)
-    return d
+    def bores(block: list) -> None:
+        for r in block:
+            uw.append(r[1] or 0)
+            td.append(r[2] or 0)
+            count.append(len(r[3]))
+            flags.append(r[4] if len(r) > 4 else 0)
+            if len(r) > 5:
+                got, unread = zone_classes(r)
+                k = [c for _z, c in got]
+                zones.append((len(uw) - 1, len(k), k.count(ACROSS), k.count(MAYBE), k.count(DEEPER),
+                              sum(c in MISSED for c in k), unread))
+        plugs.append(packedrows._floats([x for r in block for p in r[3] for x in p]))
 
+    def tests(block: list) -> None:
+        for r in block:
+            base.append(r[1])
+            fluid.append(r[3] or 0)
 
-def _plugged_part(t: str) -> tuple[dict, dict]:
-    """(the store's metadata, its plugged table), the table read alone where it stands last: its value ends where the
-    store's closing brace begins."""
-    i, meta = t.rfind(_TAIL), _meta_at_head(t)
-    if i > 0 and meta is not None:
-        try:
-            v, end = json.JSONDecoder().raw_decode(t, i + len(_TAIL))
-        except ValueError:
-            v, end = None, 0
-        if isinstance(v, dict) and (t[end:] == "}" or t.startswith(_H15, end)):
-            return meta, v
-    d = json.loads(t) or {}
-    return d.get("meta") or {}, d.get("plugged") or {}
+    flat = {"numbers": True}
+    d = packedrows.load(PATH, {
+        "api": flat, "lat": flat, "lon": flat, "intervals": {"each": letters, "kept": False},
+        "plugged/api": flat, "plugged/lat": flat, "plugged/lon": flat, "plugged/record": {"each": bores},
+        "h15/api": flat, "h15/lat": flat, "h15/lon": flat, "h15/record": {"each": tests}})
+    m = d.get("meta") or {}
+    s = float(m.get("position_scale") or 1e5)                            # the store's own unit: 10^5 unless it says
 
+    def placed(t: dict) -> dict:
+        api, lat, lon = (np.asarray(t.get(k, ()), dtype=np.float64) for k in ("api", "lat", "lon"))
+        return {"api": packedrows.whole(api, np.int64), "lat_deg": lat / s, "lon_deg": lon / s}
 
-def _h15_part(t: str) -> tuple[dict, dict]:
-    """(the store's metadata, its h15 table), the table read alone where it stands last; no table for a store laid out
-    as the builder writes it with none after its plugged table (one built before protection-depths-8), and a store laid
-    out any other way parsed whole."""
-    i, meta = t.rfind(_H15), _meta_at_head(t)
-    if i > 0 and meta is not None:
-        try:
-            v, end = json.JSONDecoder().raw_decode(t, i + len(_H15))
-        except ValueError:
-            v, end = None, 0
-        if isinstance(v, dict) and t[end:] == "}":
-            return meta, v
-    if i < 0 and meta is not None and t.rfind(_TAIL) > 0:
-        return meta, {}
-    d = json.loads(t) or {}
-    return d.get("meta") or {}, d.get("h15") or {}
+    at = placed(d)
+    n = min(len(wells), *(len(v) for v in at.values()))                  # the wells that all four lists have
+    on = np.array([x is not None for x in wells[:n]], dtype=bool)
+    w = {k: v[:n][on] for k, v in at.items()}
+    got = np.array([x for x in wells[:n] if x is not None], dtype=np.int32).reshape(-1, 4)
+    for j, (k, t) in enumerate((("depth", np.int32), ("y0", np.int16), ("y1", np.int16), ("rules", np.int8))):
+        w[k] = got[:, j].astype(t)
+    order = np.argsort(w["api"], kind="stable")
+    w = {k: v[order] for k, v in w.items()}
+
+    def letter(api):
+        out = np.zeros(len(api), dtype=np.int32)
+        if len(w["api"]):
+            at = np.clip(np.searchsorted(w["api"], api), 0, len(w["api"]) - 1)
+            hit = w["api"][at] == api
+            out[hit] = w["depth"][at[hit]]
+        return out
+
+    pc, precs, hc, hrecs = {}, [], {}, []
+    if len((d.get("plugged") or {}).get("api", ())):
+        pc, precs = placed(d["plugged"]), d["plugged"]["record"]
+        of = np.repeat(np.arange(len(uw)), count)
+        pair = np.concatenate(plugs).reshape(-1, 2)
+        deep = np.array(td, dtype=np.int32)
+        pc["uw"] = np.array(uw, dtype=np.int32)
+        pc["cls"] = _classes(pc["uw"], deep, of, pair)
+        pc["flags"] = np.array(flags, dtype=np.int8)
+        pc["letter"] = letter(pc["api"])
+        pc["lcls"] = _classes(pc["letter"], deep, of, pair)
+        z = np.array(zones, dtype=np.int32).reshape(-1, 7)
+        for j, key in enumerate(("zn", "za", "zm", "zd", "zx", "zu")):
+            pc[key] = np.zeros(len(uw), dtype=np.int8)
+            pc[key][z[:, 0]] = z[:, j + 1]
+    if len((d.get("h15") or {}).get("api", ())):
+        hc, hrecs = placed(d["h15"]), d["h15"]["record"]
+        hc.update(base=np.array(base, dtype=np.int32), fluid=np.array(fluid, dtype=np.int32), letter=letter(hc["api"]))
+    return m, w, pc, precs, hc, hrecs
 
 
 @functools.lru_cache(maxsize=1)
 def _load():
     """(meta, {column: numpy array}) — api (sorted), lat and lon in degrees, depth, the letters' first and last years (0
     where none is dated) and field rules (1 where any interval says they apply); ({}, {}) without the store."""
-    if not os.path.exists(PATH):
-        return {}, {}
-    import numpy as np
-    d = _without_plugged(_text()) or {}
-    s = float((d.get("meta") or {}).get("position_scale") or 1e5)        # the store's own unit: 10^5 unless it says
-    rows = [(a, la, lo, iv) for a, la, lo, iv in zip(d.get("api") or [], d.get("lat") or [], d.get("lon") or [],
-                                                     d.get("intervals") or []) if iv]
-    rows.sort(key=lambda r: r[0])
-    years = [[int(x[2][:4]) for x in iv if x[2]] for _a, _la, _lo, iv in rows]
-    cols = {"api": np.asarray([r[0] for r in rows], dtype=np.int64),
-            "lat_deg": np.asarray([r[1] for r in rows], dtype=np.float64) / s,   # float64: the eighth decimal kept
-            "lon_deg": np.asarray([r[2] for r in rows], dtype=np.float64) / s,
-            "depth": np.asarray([depth_of(r[3]) for r in rows], dtype=np.int32),
-            "y0": np.asarray([min(y) if y else 0 for y in years], dtype=np.int16),
-            "y1": np.asarray([max(y) if y else 0 for y in years], dtype=np.int16),
-            "rules": np.asarray([1 if any(x[3] for x in r[3]) else 0 for r in rows], dtype=np.int8)}
-    return d.get("meta") or {}, cols
+    return _read()[:2]
 
 
 # A plugged bore's plugs against the usable-water depth its W-3 gives (classes of _plug_class).
@@ -236,6 +239,26 @@ def _plug_class(depth, td, plugs) -> int:
     return AROUND if above and below else ABOVE if above else BELOW
 
 
+def _classes(depth, td, of, plugs):
+    """_plug_class for every bore of a table at once: depth and td by bore (0 where not given), of each plug's bore, and
+    the plugs' tops and bottoms (nan where not given)."""
+    import numpy as np
+    top, bottom, d = plugs[:, 0], plugs[:, 1], depth[of]
+    a, b = ~np.isnan(top), ~np.isnan(bottom)
+    both, lo, hi = a & b, np.fmin(top, bottom), np.fmax(top, bottom)
+    round_it = both & (lo <= d) & (d <= hi)
+
+    def any_of(x):
+        return np.bincount(of[x], minlength=len(depth)) > 0
+
+    across = any_of(round_it & (top <= bottom))
+    maybe = any_of((round_it & (top > bottom)) | (b & ~a & (bottom >= d)) | (a & ~b & (top <= d)) | ~(a | b))
+    above = any_of((both & (hi < d)) | (b & ~a & (bottom < d)))
+    below = any_of((both & (lo > d)) | (a & ~b & (top > d)))
+    return np.select([depth == 0, (td > 0) & (depth > td), across, maybe, above & below, above],
+                     [NO_DEPTH, DEEPER, ACROSS, MAYBE, AROUND, ABOVE], BELOW).astype(np.int8)
+
+
 def zone_classes(record) -> tuple[list, int]:
     """([(zone, class), ...], how many zones are not read) for a plugged bore's record: each usable-water zone its W-3
     lists (the record's sixth element, protection-depths-7) whose bottom is given, at or below its top, with the class
@@ -255,33 +278,7 @@ def _plugged():
     and zx those a plug lies across the base of, could, lie below the bore, and that none does, zu those not read),
     beside each bore's [date, depth, total depth, plugs, and its flags where either holds or zones follow, and its
     zones]; ({}, []) without the table (a store built before protection-depths-3)."""
-    if not os.path.exists(PATH):
-        return {}, []
-    import numpy as np
-    m, t = _plugged_part(_text())
-    if not t.get("api"):
-        return {}, []
-    sc = float(m.get("position_scale") or 1e5)
-    recs = t["record"]
-    cols = {"api": np.asarray(t["api"], dtype=np.int64),
-            "lat_deg": np.asarray(t["lat"], dtype=np.float64) / sc, "lon_deg": np.asarray(t["lon"], dtype=np.float64) / sc,
-            "uw": np.asarray([r[1] or 0 for r in recs], dtype=np.int32),
-            "cls": np.asarray([_plug_class(r[1], r[2], r[3]) for r in recs], dtype=np.int8),
-            "flags": np.asarray([r[4] if len(r) > 4 else 0 for r in recs], dtype=np.int8)}
-    w = _load()[1]
-    letter = np.zeros(len(cols["api"]), dtype=np.int32)
-    if w and len(w["api"]):
-        at = np.clip(np.searchsorted(w["api"], cols["api"]), 0, len(w["api"]) - 1)
-        hit = w["api"][at] == cols["api"]
-        letter[hit] = w["depth"][at[hit]]
-    cols["letter"] = letter
-    cols["lcls"] = np.asarray([_plug_class(int(x), r[2], r[3]) for x, r in zip(letter.tolist(), recs)], dtype=np.int8)
-    z = [zone_classes(r) if len(r) > 5 else ([], 0) for r in recs]
-    for key, test in (("zn", lambda k: True), ("za", lambda k: k == ACROSS), ("zm", lambda k: k == MAYBE),
-                      ("zd", lambda k: k == DEEPER), ("zx", lambda k: k in MISSED)):
-        cols[key] = np.asarray([sum(1 for _z, k in got if test(k)) for got, _u in z], dtype=np.int8)
-    cols["zu"] = np.asarray([u for _got, u in z], dtype=np.int8)
-    return cols, recs
+    return _read()[2:4]
 
 
 @functools.lru_cache(maxsize=1)
@@ -290,30 +287,11 @@ def _h15():
     water, the top of fluid (0 where none is given) and the protection depth the bore's letters give in the WBFRESH
     table (0 where it carries none), beside each bore's [test date, base, test type, top of fluid, fluid test kind];
     ({}, []) for a store built before protection-depths-8."""
-    if not os.path.exists(PATH):
-        return {}, []
-    import numpy as np
-    m, t = _h15_part(_text())
-    if not t.get("api"):
-        return {}, []
-    sc = float(m.get("position_scale") or 1e5)
-    recs = t["record"]
-    cols = {"api": np.asarray(t["api"], dtype=np.int64),
-            "lat_deg": np.asarray(t["lat"], dtype=np.float64) / sc,
-            "lon_deg": np.asarray(t["lon"], dtype=np.float64) / sc,
-            "base": np.asarray([r[1] for r in recs], dtype=np.int32),
-            "fluid": np.asarray([r[3] or 0 for r in recs], dtype=np.int32)}
-    w = _load()[1]
-    letter = np.zeros(len(cols["api"]), dtype=np.int32)
-    if w and len(w["api"]):
-        at = np.clip(np.searchsorted(w["api"], cols["api"]), 0, len(w["api"]) - 1)
-        hit = w["api"][at] == cols["api"]
-        letter[hit] = w["depth"][at[hit]]
-    cols["letter"] = letter
-    return cols, recs
+    return _read()[4:]
 
 
 def reload() -> None:
+    _read.cache_clear()
     _load.cache_clear()
     _plugged.cache_clear()
     _h15.cache_clear()
@@ -322,14 +300,8 @@ def reload() -> None:
 
 @functools.lru_cache(maxsize=1)
 def _meta() -> dict:
-    """The store's metadata from the head of its file, where the builder puts it, without building a table; else from
-    the table _load builds."""
-    if not os.path.exists(PATH):
-        return {}
-    with gzip.open(PATH, "rt", encoding="utf-8") as fh:
-        head = fh.read(1 << 20)
-    got = _meta_at_head(head)
-    return got if got is not None else _load()[0]
+    """The store's metadata from the head of its file, where the builder puts it, without building a table."""
+    return (packedrows.head(PATH) or {}) if os.path.exists(PATH) else {}
 
 
 def meta() -> dict:

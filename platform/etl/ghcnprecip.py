@@ -20,13 +20,11 @@ estimate, nothing about water under it.
 from __future__ import annotations
 
 import functools
-import gzip
-import json
-import math
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import packedrows                                                          # noqa: E402
 import pointgrid                                                           # noqa: E402
 
 PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data", "water", "ghcn_precip.json.gz")
@@ -44,14 +42,18 @@ MONTHS = ("January", "February", "March", "April", "May", "June", "July", "Augus
 def _load() -> dict:
     if not os.path.exists(PATH):
         return {"meta": {}, "stations": []}
-    with gzip.open(PATH, "rt", encoding="utf-8") as fh:
-        d = json.load(fh)
-    for s in d.get("stations", []):
-        s["_lat"], s["_lon"] = math.radians(s["lat"]), math.radians(s["lon"])
-        # The month and year rows live in ghcn_precip_rows.json.gz (the record behind the facts); this file carries the facts only.
-        s["series"].pop("month_rows", None)
-        s["series"].pop("year_rows", None)
+    facts: list = []
+    d = packedrows.load(PATH, "stations", at=("lat", "lon"), each=lambda block: facts.extend(
+        (s["id"], s["network"], s["series"].get("to") or "", s["series"].get("complete_years", 0)) for s in block))
+    d["facts"] = facts
     return d
+
+
+def _station(i: int) -> dict:
+    """A station by its place in the store. The month and year rows live in ghcn_precip_rows.json.gz (the record behind
+    the facts); this file carries the facts only."""
+    s = _load()["stations"][i]
+    return dict(s, series={k: v for k, v in s["series"].items() if k not in ("month_rows", "year_rows")})
 
 
 def reload() -> None:
@@ -64,7 +66,7 @@ def meta() -> dict:
 
 def station(sid) -> dict | None:
     k = str(sid or "").strip()
-    return next((s for s in _load().get("stations", []) if s["id"] == k), None) if k else None
+    return next((_station(i) for i, f in enumerate(_load().get("facts", [])) if f[0] == k), None) if k else None
 
 
 def nearest(lat, lon, radius_mi: float = RADIUS_MI, min_complete_years: int = MIN_COMPLETE_YEARS, current_from: str = CURRENT_FROM) -> dict | None:
@@ -72,31 +74,33 @@ def nearest(lat, lon, radius_mi: float = RADIUS_MI, min_complete_years: int = MI
     a still-reporting volunteer gauge, a closed NWS record, a closed volunteer record: {"station", "m", "current", "tier",
     "within" (every station in the radius), "within_current", "within_nws", "within_volunteer"} or None."""
     try:
-        la, lo = math.radians(float(lat)), math.radians(float(lon))
+        la, lo = float(lat), float(lon)
     except (TypeError, ValueError):
         return None
     lim = radius_mi * MI
     best: list = [[None, lim] for _ in range(4)]           # tier 0 NWS current, 1 volunteer current, 2 NWS closed, 3 volunteer closed
     within = within_cur = within_nws = within_vol = 0
-    for s in _load().get("stations", []):
-        d = pointgrid.distance_rad_m(la, lo, s["_lat"], s["_lon"])
-        if d >= lim:
+    held = _load()
+    at = held["stations"].at if held.get("stations") else {"lat": [], "lon": []}
+    for i, d in enumerate(pointgrid.distances_m(la, lo, at["lat"], at["lon"]).tolist()):
+        if not d < lim:
             continue
+        _id, network, to, complete = held["facts"][i]
         within += 1
-        vol = s["network"] in VOLUNTEER
+        vol = network in VOLUNTEER
         within_vol += vol
         within_nws += not vol
-        se = s["series"]
-        cur = (se.get("to") or "") >= current_from
+        cur = to >= current_from
         within_cur += cur
-        if se.get("complete_years", 0) < min_complete_years:
+        if complete < min_complete_years:
             continue
         t = (0 if cur else 2) + (1 if vol else 0)
         if d < best[t][1]:
-            best[t] = [s, d]
-    for t, (s, d) in enumerate(best):
-        if s is not None:
-            return {"station": s, "m": d, "current": t < 2, "tier": t, "within": within, "within_current": within_cur, "within_nws": within_nws, "within_volunteer": within_vol}
+            best[t] = [i, d]
+    for t, (i, d) in enumerate(best):
+        if i is not None:
+            return {"station": _station(i), "m": d, "current": t < 2, "tier": t, "within": within,
+                    "within_current": within_cur, "within_nws": within_nws, "within_volunteer": within_vol}
     return None
 
 

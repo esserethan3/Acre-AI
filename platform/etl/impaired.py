@@ -24,7 +24,8 @@ M_PER_DEG_LAT = pointgrid.M_PER_DEG_LAT_MIN       # the box always reaches the r
 
 @functools.lru_cache(maxsize=1)
 def _load():
-    """(segments, shapely geometries, STRtree) or ([], [], None) without the file."""
+    """(the store, its segments without their lines, the lines' tree, the lines as shapely's); the tree None without the
+    file."""
     if not os.path.exists(PATH):
         return {"meta": {}}, [], None, []
     with open(PATH, encoding="utf-8") as fh:
@@ -35,7 +36,7 @@ def _load():
     segs = []
     for s in d.get("segments", []):
         try:
-            g = shape(s["geometry"])
+            g = shape(s.pop("geometry"))
         except (KeyError, ValueError, TypeError):
             continue
         if g.is_empty:
@@ -83,4 +84,4 @@ def nearest(lat, lon, radius_m: float = RADIUS_M) -> dict | None:
             best, best_m = segs[i], m
     if best is None:
         return None
-    return {"segment": {k: v for k, v in best.items() if k != "geometry"}, "m": round(best_m, 1)}
+    return {"segment": dict(best), "m": round(best_m, 1)}

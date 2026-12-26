@@ -108,11 +108,17 @@ _REL_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file_
 # read them anyway. The suite read the index 6 times and the months 7 with them kept, each after a check's reload(),
 # and ran 29 seconds shorter. The wells of a county (oilwells.county, eight counties held at once) were tried with
 # them and left out: 16 seconds more, and the highest point after the peak 290 MB higher, within 25 MB of the peak.
-KEPT_READERS = frozenset({("protectiondepths", "_load"), ("protectiondepths", "_plugged"), ("protectiondepths", "_h15"),
-                          ("protectiondepths", "_meta"), ("districtoilfield", "_load"), ("gcdnames", "_rows"),
-                          ("gcdnames", "_pairs"), ("wellbores", "_load"), ("oilfieldsupply", "_load"),
-                          ("drillingpermits", "_load"), ("oilfieldlens", "_units"), ("hazards", "_spc"),
-                          ("oilproduction", "_index"), ("oilproduction", "_by_api"), ("oilproduction", "_recent")})
+# One more since 2026-12-25, when the stores came to be held packed (packedrows.py): the protection-depths store's
+# three tables are made in one reading (protectiondepths._read), kept with the readers that share what it made, 3.7
+# seconds and 85 MB for them all in place of 4.3 and 450. Measured again that day, the bottom spots hold 46 MB, the
+# production index and its recent months what they did, and each of the others 15 MB or less.
+KEPT_READERS = frozenset({("protectiondepths", "_read"), ("protectiondepths", "_load"),
+                          ("protectiondepths", "_plugged"),
+                          ("protectiondepths", "_h15"), ("protectiondepths", "_meta"), ("districtoilfield", "_load"),
+                          ("gcdnames", "_rows"), ("gcdnames", "_pairs"), ("wellbores", "_load"),
+                          ("oilfieldsupply", "_load"), ("drillingpermits", "_load"), ("oilfieldlens", "_units"),
+                          ("hazards", "_spc"), ("oilproduction", "_index"), ("oilproduction", "_by_api"),
+                          ("oilproduction", "_recent")})
 
 
 # The full collection is made only where the process has grown (2026-12-13). Timed that day with
@@ -1334,9 +1340,9 @@ check(_gcn_kept._rows.cache_info().currsize == 1 and _gcn_kept._pairs.cache_info
       "...and keeps built the readers KEPT_READERS names (the names of TWDB's district layer here), while it clears "
       "the rest (the production index's metadata here)")
 _kept_fns = [getattr(__import__(_km), _kf, None) for _km, _kf in sorted(KEPT_READERS)]
-check(len(_kept_fns) == 15 and all(callable(getattr(_kv, "cache_clear", None)) and hasattr(_kv, "cache_info")
+check(len(_kept_fns) == 16 and all(callable(getattr(_kv, "cache_clear", None)) and hasattr(_kv, "cache_info")
                                   and (_kv.__module__, _kv.__qualname__) in KEPT_READERS for _kv in _kept_fns),
-      "each of the 15 readers KEPT_READERS names is a cached reader of its module, under the name it gives, so a "
+      "each of the 16 readers KEPT_READERS names is a cached reader of its module, under the name it gives, so a "
       "reader renamed cannot drop out of the list unseen")
 # The full collection is made where the process has grown since the last one, and where its size cannot be read
 # (2026-12-13); the caches are cleared at every call, as the two checks above hold.
@@ -13198,7 +13204,7 @@ import build_bgpz as _bbz                                               # noqa: 
 # punched in a zone must read as OUTSIDE it rather than inside.
 _sq = [[0.0, 0.0], [0.0, 10.0], [10.0, 10.0], [10.0, 0.0], [0.0, 0.0]]
 _hole = [[4.0, 4.0], [4.0, 6.0], [6.0, 6.0], [6.0, 4.0], [4.0, 4.0]]
-_z = {"bbox": [0.0, 0.0, 10.0, 10.0], "rings": [_sq, _hole]}
+_z = {"bbox": [0.0, 0.0, 10.0, 10.0], "rings": [tuple(zip(*_sq)), tuple(zip(*_hole))]}        # as held: x, y apart
 check(_bz._in_zone(2.0, 2.0, _z) and not _bz._in_zone(5.0, 5.0, _z)
       and not _bz._in_zone(11.0, 5.0, _z) and not _bz._in_zone(-1.0, 5.0, _z),
       "a point inside the ring is in, a point in the hole is OUT, and the bbox refuses the far field")
@@ -13245,6 +13251,16 @@ check("in Comal County, lies inside" in _bz.line(5.0, 2.0, county="Comal")
       "the row names the county where one is known and reads correctly where it is not")
 check([z["bgpz"] for z in _bz.zones_at(5.0, 2.0)] == ["OLD1", "HCTL1", "HCTM1"],
       "zones come back in a stable order, oldest designation first")
+# A zone with a hole, one of two parts and one filed without its box: held as arrays, each answers as it is drawn.
+_bgsq = (lambda x, y, r: [[x - r, y - r], [x + r, y - r], [x + r, y + r], [x - r, y + r], [x - r, y - r]])
+with open(_bz.PATH, "w", encoding="utf-8") as fh:
+    _jw.dump({"zones": [{"bgpz": "HOLE", "bbox": [0, 0, 10, 10], "rings": [_bgsq(5, 5, 5), _bgsq(5, 5, 2)]},
+                        {"bgpz": "PARTS", "rings": [_bgsq(5, 5, 1), _bgsq(20, 5, 3)]}, {"bgpz": "NONE", "rings": None},
+                        {"bgpz": "EMPTY", "rings": [[]]}]}, fh)
+_bz.reload()
+_bgat = [[z["bgpz"] for z in _bz.zones_at(*q)] for q in ((5, 1), (5, 5), (5, 6.5), (5, 21), (5, 15), (50, 50))]
+check(_bgat == [["HOLE"], ["PARTS"], [], ["PARTS"], [], []] and _bz.meta() == {},
+      f"a zone's hole is outside of it, each of its parts is in it, and one with no outline holds nothing ({_bgat})")
 _bz.PATH = _bg_path; _bz.reload()
 
 if os.path.exists(_frozen("bgpz.json", _bz)):
@@ -13265,8 +13281,8 @@ if os.path.exists(_frozen("bgpz.json", _bz)):
     # Reprojection is the whole ballgame: TWDB ships GAM Albers feet, and rings
     # left unconverted would sit at x=4,900,000 and hit nothing at all.
     _allz = _bz._load()[1]
-    _xs = [p[0] for z in _allz for rg in z["rings"] for p in rg]
-    _ys = [p[1] for z in _allz for rg in z["rings"] for p in rg]
+    _xs = [x for z in _allz for rg in z["rings"] for x in rg[0]]
+    _ys = [y for z in _allz for rg in z["rings"] for y in rg[1]]
     check(-107.0 < min(_xs) and max(_xs) < -93.0 and 25.0 < min(_ys) and max(_ys) < 37.0,
           f"every ring reprojected into Texas lon/lat ({min(_xs):.2f}..{max(_xs):.2f}, "
           f"{min(_ys):.2f}..{max(_ys):.2f}), not left in GAM Albers feet")
@@ -15119,7 +15135,9 @@ if os.path.exists(_dlh):
     check(_ghmc.startswith("; NOAA's GHCN-Daily record at THORNDALE 8.8 N (a CoCoRaHS volunteer station, US1TXMLM001), 15.8 mi away in Milam County, 2007-10-01 to 2026-09-17 (6,879 days with a value) — a volunteer's gauge, read because no National Weather Service station within 25 mi holding 5 complete years has reported since 2024: ") and _ghmh["tier"] == 1 and _ghmh["station"]["id"] == "US1TXMLM001" and _ghmh["station"]["network"] == "US1" and _ghmh["current"] is True
           and "2025 totalled 35.81 in against a median of 36.80 in over 8 complete years" in _ghmc
           and "10 NWS stations and 20 other CoCoRaHS volunteer gauges within 25 mi — a station's observed totals" in _ghmc and "observation time" not in _ghmc and _ghmh["within_nws"] == 10 and _ghmh["within_volunteer"] == 21
-          and all(s_["series"]["to"] < "2024-01-01" or s_["series"]["complete_years"] < 5 for s_ in _ghs if s_["network"] != "US1" and _ghp.pointgrid.distance_rad_m(_ghp.math.radians(30.85), _ghp.math.radians(-96.98), _ghp.math.radians(s_["lat"]), _ghp.math.radians(s_["lon"])) < 25 * _ghp.MI),
+          and all(s_["series"]["to"] < "2024-01-01" or s_["series"]["complete_years"] < 5 for s_ in _ghs
+                  if s_["network"] != "US1"
+                  and _ghp.pointgrid.distance_m(30.85, -96.98, s_["lat"], s_["lon"]) < 25 * _ghp.MI),
           "  a Milam County point: no NWS station within 25 mi still reports with five complete years, so the nearest volunteer gauge that does (THORNDALE 8.8 N, 8 complete years since 2007) is named, said to be a volunteer's and why; no observation-time sentence (NCEI carries none for CoCoRaHS); the NWS stations and other gauges within 25 mi counted apart")
     check(_ghp.clause(26.0, -95.0) == "" and _ghp.clause(None, None) == "" and _ghp.clause("x", 1) == "" and _ghp.station("USC00410902")["county"] == "Kendall" and _ghp.station("nope") is None
           and "month_rows" not in _ghp.station("USC00410902")["series"] and _ghp.meta()["retrieved"] == "2026-09-22",
@@ -31347,7 +31365,7 @@ check((_slg.LINES["usable_water_bound"]({"location.lat": 31.82, "location.lon": 
       "  and with the committed store restored, the line reads it again (the casing bound alone where it is absent)")
 # Each check below points the module at its made-up store through pointed_at(): the readers it set aside come back as
 # they were, with what they had built, and are cleared where the store they read was written while they were aside.
-_pa_live = {n: getattr(_pdr, n) for n in ("_load", "_plugged", "_h15", "_meta")}
+_pa_live = {n: getattr(_pdr, n) for n in ("_read", "_load", "_plugged", "_h15", "_meta")}
 _pa_size = {n: f.cache_info().currsize for n, f in _pa_live.items()}
 with pointed_at(_pdr, PATH=_pdwout):
     _pa_in = _pdr.PATH == _pdwout and all(getattr(_pdr, n) is not f and getattr(_pdr, n).cache_info().currsize == 0
@@ -31355,7 +31373,7 @@ with pointed_at(_pdr, PATH=_pdwout):
     _pa_h = _pdr.clause(31.82, -103.93) or ""
 check(_pa_in and _pa_h == _pdwh and _pdr.PATH == _pdwpath0
       and all(getattr(_pdr, n) is f and f.cache_info().currsize == _pa_size[n] for n, f in _pa_live.items()),
-      "  pointed_at gives the module's four readers caches of their own for the block, where the made-up store is "
+      "  pointed_at gives the module's five readers caches of their own for the block, where the made-up store is "
       "read, and puts back after it the committed store's path and the readers themselves, with what they had built")
 _pa_a = os.path.join(_pdwd, "protection_depths_aside.json.gz")
 _shutil.copyfile(_pdwout, _pa_a)
@@ -32055,7 +32073,8 @@ check(all(s["located"] in ("exact", "approx") and s["off_county_mi"] is not None
       f"  only a sample's own coordinate inside, or within a mile of, its county is measured from ({len(_pwplaced):,})")
 _pwx = next(s for s in _pwall if s["off_county_mi"] and s["off_county_mi"] > 5)
 _pwn = _pwc.nearby(_pwx["lat"], _pwx["lon"], 100.0)
-check(_pwn is not None and all(_pwplaced[i]["id"] != _pwx["id"] for i, _d in _pwc.within(_pwplaced, _pwg, _pwx["lat"], _pwx["lon"], 100.0)),
+check(_pwn is not None and all(s["id"] != _pwx["id"] for s, _d in _pwc.rows_within(
+          _pwplaced, _pwg, _pwx["lat"], _pwx["lon"], 100.0)),
       f"  a sample {_pwx['off_county_mi']} mi outside its own county is kept and never measured from")
 _pwe = _slg.LINES["produced_water_chemistry"]({"location.lat": 31.90, "location.lon": -102.30, "parcel.county": "Ector"})
 check(bool(_pwe) and _pwe.startswith("produced-water chemistry: ") and "within 10 mi of the centroid" in _pwe
@@ -33901,7 +33920,7 @@ if _dr11:
 _stm11 = _st11.meta()
 if _stm11:
     _sw11 = _st11._load()[1]
-    _rise11 = [v["chloride"] for _k, v in _sw11 if v.get("chloride") and v["chloride"][9]]
+    _rise11 = [v["chloride"] for v in _sw11.values() if v.get("chloride") and v["chloride"][9]]
     check(_rise11 and all(a[4] >= 1.5 * a[1] and a[4] - a[1] >= 100 and not a[2] and not a[5] for a in _rise11),
           f"  every chloride rise is half again the first result and 100 mg/L above it, neither a reporting limit "
           f"({len(_rise11):,} wells)")
@@ -36869,7 +36888,7 @@ try:
     _ods267._well = lambda api: _all267.get(api)
     _ods267._sole = lambda api: _all267[api]["_sole"]
     _owl267.within = lambda lat, lon, r: [(1000.0 * i, w) for i, w in enumerate([_sub267] + _near267)]
-    _owl267.landing = lambda lat, lon, w: w["_land"]
+    _owl267.landing = lambda w: w["_land"]
     _od267.own_first_year = lambda api, first: _all267[api]["_year"]
     _od267.offset_landings = lambda lat, lon, offs: [x["_land"] for _d, x, _b in offs]
     _s267 = _ods267._similar("O-10-999001", [{"api": "99900100", "also_on": []}])
@@ -41156,7 +41175,7 @@ check(_m296.get("version") == "protection-depths-8" and _tw296 == _ks296.get("pl
       f"{_ks296.get('own_positions_beyond_reach_of_the_bottom_spot', 0):,} kept at a bottom spot more than 5 mi from it")
 release_stores()
 # ---------------------------------------------------------------- stores read in less time (2026-11-13)
-print("\nreading in less time: the protection-depths store a table at a time, and the funnel's place lists once")
+print("\nreading in less time: the protection-depths store's columns made as it is read, the funnel's place lists once")
 import gzip as _gz298                                                      # noqa: E402
 import criteria as _cr298                                                  # noqa: E402
 
@@ -41165,7 +41184,8 @@ def _tables298(path):
     """The reader's metadata (read first, from the file's head), tables and records for the store at path."""
     with pointed_at(_pdr, PATH=path):
         mt = _pdr.meta()
-        head_only = _pdr._meta.cache_info().currsize == 1 and _pdr._load.cache_info().currsize == 0
+        head_only = _pdr._meta.cache_info().currsize == 1 and not any(
+            f.cache_info().currsize for f in (_pdr._load, _pdr._read, _pdr._plugged))
         m, w = _pdr._load()
         pc, recs = _pdr._plugged()
         return (mt, m, {k: v.tolist() for k, v in w.items()}, {k: v.tolist() for k, v in pc.items()}, recs), head_only
@@ -41176,28 +41196,50 @@ _o2_298 = os.path.join(_d296, "protection_depths_compact.json.gz")
 with _pdgz.open(_o2_298, "wt", encoding="utf-8") as fh:
     json.dump(_b296, fh, separators=(",", ":"))
 (_a298, _ha298), (_c298, _hc298) = _tables298(_o296), _tables298(_o2_298)
-with _gz298.open(_o296, "rt", encoding="utf-8") as fh:
-    _ta298 = fh.read()
-with _gz298.open(_o2_298, "rt", encoding="utf-8") as fh:
-    _tc298 = fh.read()
-check(_a298 == _c298 and _c298[3]["api"] == [99900057] and _c298[0] == _c298[1] == _b296["meta"] and _ha298 and _hc298
-      and _tc298.count(_pdr._TAIL) == 1 and _pdr._TAIL not in _ta298,
-      "a store laid out as the builder writes it is read a table at a time and one written with spaces is parsed whole, "
-      "and the two give the same tables, records and metadata; the metadata is read from the file's head with no table built")
-# The committed store: each part as the whole file parsed gives it.
+check(_a298 == _c298 and _c298[3]["api"] == [99900057] and _c298[0] == _c298[1] == _b296["meta"] and _ha298 and _hc298,
+      "a store laid out as the builder writes it and one written with spaces give the same tables, records and "
+      "metadata; the metadata is read from the file's head with no table built")
+
+
+def _plain298(d):
+    """The three tables' rows, worked one well bore at a time from the whole store, in the order the reader has them."""
+    s = float(d["meta"].get("position_scale") or 1e5)
+    letters, plugged, h15 = [], [], []
+    for a, la, lo, iv in zip(d["api"], d["lat"], d["lon"], d["intervals"]):
+        if iv:
+            ys = [int(x[2][:4]) for x in iv if x[2]]
+            letters.append((a, la / s, lo / s, _pdr.depth_of(iv), min(ys, default=0), max(ys, default=0),
+                            int(any(x[3] for x in iv))))
+    letters.sort(key=lambda r: r[0])
+    depth = {}
+    for r in letters:
+        depth.setdefault(r[0], r[3])
+    p = d["plugged"]
+    for a, la, lo, r in zip(p["api"], p["lat"], p["lon"], p["record"]):
+        got, unread = _pdr.zone_classes(r)
+        k = [c for _z, c in got]
+        plugged.append((a, la / s, lo / s, r[1] or 0, _pdr._plug_class(r[1], r[2], r[3]), r[4] if len(r) > 4 else 0,
+                        depth.get(a, 0), _pdr._plug_class(depth.get(a, 0), r[2], r[3]), len(k), k.count(_pdr.ACROSS),
+                        k.count(_pdr.MAYBE), k.count(_pdr.DEEPER), sum(c in _pdr.MISSED for c in k), unread))
+    p = d["h15"]
+    for a, la, lo, r in zip(p["api"], p["lat"], p["lon"], p["record"]):
+        h15.append((a, la / s, lo / s, r[1], r[3] or 0, depth.get(a, 0)))
+    return letters, plugged, h15
+
+
+# The committed store: the reader makes its columns of whole tables at a time, as the store is read, and holds the
+# records packed; each is held here to the same working one well bore at a time, and to the records as json reads them.
 with _gz298.open(_pdr.PATH, "rt", encoding="utf-8") as fh:
-    _t298 = fh.read()
-_whole298 = json.loads(_t298)
-_wp298, _wh298 = _whole298.pop("plugged"), _whole298.pop("h15")
-_ok298 = (_t298.count(_pdr._TAIL) == 1 and _t298.count(_pdr._H15) == 1
-          and _pdr._without_plugged(_t298) == _whole298)
-_m298, _p298 = _pdr._plugged_part(_t298)
-_mh298, _h298 = _pdr._h15_part(_t298)
-_ok298 = _ok298 and _p298 == _wp298 and _h298 == _wh298 and _m298 == _mh298 == _whole298["meta"] == _pdr.meta()
-del _t298, _whole298, _wp298, _wh298, _m298, _p298, _mh298, _h298
-check(_ok298, "  the committed store read a table at a time gives each part as the whole file parsed does: the WBFRESH table "
-      "and the metadata from the text before the plugged table's key, the plugged and H-15 tables each from its own "
-      "value, and the metadata from the head")
+    _whole298 = json.load(fh)
+_same298 = []
+for _t298, _want298 in zip((_pdr._load()[1], _pdr._plugged()[0], _pdr._h15()[0]), _plain298(_whole298)):
+    _same298.append(len(_want298) > 5_000 and list(zip(*(v.tolist() for v in _t298.values()))) == _want298)
+_recs298 = [_pdr._plugged()[1] == _whole298["plugged"]["record"], _pdr._h15()[1] == _whole298["h15"]["record"]]
+check(_same298 == [True] * 3 and _recs298 == [True] * 2 and _pdr._load()[0] == _whole298["meta"] == _pdr._meta(),
+      f"  the committed store read at once gives every column of its three tables as one well bore at a time does from "
+      f"the whole file parsed ({_same298}), every plugged and H-15 record as filed ({_recs298}), the same metadata, "
+      f"from the file's head too")
+del _whole298, _t298, _want298
 _ci298 = _cr298._cities()
 check(_ci298 is _cr298._cities() and _cr298._county_names() is _cr298._county_names()
       and isinstance(_cr298._county_names(), tuple) and len(_cr298._county_names()) == 254 and "austin" in _ci298
@@ -46141,7 +46183,7 @@ with _fwgz.open(os.path.join(_fwd, "ff.json.gz"), "wt", encoding="utf-8") as fh:
 for _m in (_fwdp, _fwff, _fwa):
     _m.reload()
 _fwju, _fwhz = _fwa.play_jobs("Permian (Delaware)"), _fwa._horizontal_apis()
-check(_fwju and _fwju["n"] == 61 and _fwju["median"] == 21e6 and "4238900170" in _fwhz and "4238900171" not in _fwhz
+check(_fwju and _fwju["n"] == 61 and _fwju["median"] == 21e6 and 4238900170 in _fwhz and 4238900171 not in _fwhz
       and (_fwa.ahead(31.8, -103.5) or {}).get("rings") == (_fws or {}).get("rings"),
       f"  a horizontal well whose permit the store could not place still has its job counted in the play's median, a "
       f"vertical one not, and neither sits in a ring: {_fwju}")
@@ -57838,6 +57880,596 @@ del _st2, _cn25, _cq25, _cm25, _twice25, _once25, _as25, _eq25, _al25, _spt25, _
 del _cpt25, _cst25, _pct25, _plt25, _tlt25, _prt25, _rst25, _vft25, _two25, _r25, _u25, _l25, _c25, _n25, _ln25
 del _rl25, _mmt25, _smt25, _at25, _pt25, _slt25, _wt25, _lay25, _d25, _wat25, _left25
 del _fee25, _o25, _pl25, _kind25, _ck25, _st25
+
+# ---------------------------------------------------------------- stores held packed (2026-12-25)
+print("\nstores held packed: packedrows gives what json gives, and what the readers keep beside it")
+import gc as _gc26                                                       # noqa: E402
+import gzip as _gz26                                                     # noqa: E402
+import json as _js26                                                     # noqa: E402
+import math as _ma26                                                     # noqa: E402
+import os as _os26                                                       # noqa: E402
+import random as _rn26                                                   # noqa: E402
+import tempfile as _tf26                                                 # noqa: E402
+import numpy as _np26                                                    # noqa: E402
+import packedrows as _pr26                                               # noqa: E402
+import pointgrid as _pg26                                                # noqa: E402
+
+_dir26 = _tf26.TemporaryDirectory()
+_f26 = _os26.path.join(_dir26.name, "store.json")
+_R26 = _rn26.Random(20261226)
+_NAN26 = float("nan")
+
+
+def _put26(v, **how):
+    """A store written to the scratch file, or the text given."""
+    with open(_f26, "w", encoding="utf-8") as fh:
+        fh.write(v if isinstance(v, str) else _js26.dumps(v, **how))
+    return _f26
+
+
+def _word26():
+    return "".join(_R26.choice("abc é’\"\\/{}[],:中xyz\n") for _ in range(_R26.randrange(9)))
+
+
+def _val26(deep=0):
+    """A value of any kind JSON has, a list or an object of them down to three deep."""
+    k = _R26.randrange(11 if deep < 3 else 7)
+    if k > 8:
+        return {_word26(): _val26(deep + 1) for _ in range(_R26.randrange(5))}
+    if k > 6:
+        return [_val26(deep + 1) for _ in range(_R26.randrange(5))]
+    return (None, _R26.uniform(-1e3, 1e3), _R26.randrange(-10 ** 12, 10 ** 12), _word26(), _word26(), k > 5, 0.0)[k]
+
+
+def _plain26(v):
+    """A store load gave, its packed tables as lists and dicts."""
+    if isinstance(v, (dict, _pr26.Keyed)):
+        return {k: _plain26(x) for k, x in v.items()}
+    return [_plain26(x) for x in v] if isinstance(v, (list, _pr26.Rows)) else v
+
+
+def _tried26(f):
+    try:
+        return _js26.dumps(_plain26(f()))
+    except ValueError:                                       # JSONDecodeError and UnicodeDecodeError are both of it
+        return "refused"
+
+
+def _blocks26(small, block, wide):
+    """The block sizes given for the checks, the module's own back when called again with them."""
+    was = _pr26.SMALL, _pr26.BLOCK, _pr26.WIDE
+    _pr26.SMALL, _pr26.BLOCK, _pr26.WIDE = small, block, wide
+    return was
+
+
+_was26 = _blocks26(25, 60, 70)                                          # so that a made-up table takes many blocks
+_ok26 = _broken26 = _refused26 = 0
+for _i26 in range(400):
+    _s26 = {"meta": _val26(), "rows": [_val26(1) for _ in range(_R26.randrange(30))],
+            "by": {_word26() + str(i): _val26(1) for i in range(_R26.randrange(30))},
+            "deep": {_word26() + str(i): {"t": [_val26(2) for _ in range(_R26.randrange(6))]} for i in range(3)}}
+    _put26(_s26, ensure_ascii=_R26.random() < .5, indent=_R26.choice([None, None, 1]))
+    _h26 = _pr26.load(_f26, "rows", "by", "deep/*/t", plain=_R26.random() < .5)
+    _a26, _b26 = _s26["rows"], _h26["rows"]
+    _n26 = len(_a26)
+    _c26 = [_R26.randrange(-_n26 - 2, _n26 + 3) for _ in range(2)]
+    _ok26 += (_js26.dumps(_plain26(_h26)) == _js26.dumps(_s26) and isinstance(_b26, _pr26.Rows) and _b26 == _a26
+              and isinstance(_h26["by"], _pr26.Keyed) and list(_h26["by"]) == list(_s26["by"])
+              and all(isinstance(x["t"], _pr26.Rows) for x in _h26["deep"].values())
+              and _b26[_c26[0]:_c26[1]] == _a26[_c26[0]:_c26[1]] and _b26[::-2] == _a26[::-2] and len(_b26) == _n26
+              and all(_b26[i] == _a26[i] for i in range(-_n26, _n26)) and bool(_b26) == bool(_a26)
+              and all(_h26["by"].get(k) == v and k in _h26["by"] for k, v in _s26["by"].items())
+              and _h26["by"].get("no such key") is None
+              and _h26["by"].many([*list(_s26["by"])[::-2], "no such key"]) == {
+                  k: _s26["by"][k] for k in list(_s26["by"])[::-2]})
+    # The same text cut short, or with one character put wrong: refused where json refuses it, read alike where not.
+    with open(_f26, "rb") as fh:
+        _t26 = fh.read()
+    _k26 = _R26.randrange(len(_t26))
+    with open(_f26, "wb") as fh:
+        fh.write(_t26[:_k26] if _R26.random() < .5 else
+                 _t26[:_k26] + _R26.choice([b",", b":", b"]", b"}", b"[", b"x", b'"', b"1"]) + _t26[_k26 + 1:])
+    _x26 = _tried26(lambda: _js26.loads(open(_f26, "rb").read().decode("utf-8")))
+    _broken26 += _x26 == _tried26(lambda: _pr26.load(_f26, "rows", "by", "deep/*/t"))
+    _refused26 += _x26 == "refused"
+check(_ok26 == _broken26 == 400 and 250 < _refused26 < 400,
+      f"400 made-up stores, their names holding quotes, brackets and accents: every table packed gives each row, slice "
+      f"and key as json reads it, and of 400 texts broken at one place the {_refused26} json refuses are refused here "
+      f"too, and the others read alike")
+
+# The options: what is kept beside a table, or in its place.
+_nm26 = ["a", "é", "b,[", "lat", "lon"]
+_bad26 = []
+for _i26 in range(150):
+    _n26 = _R26.randrange(40)
+    _num26 = [_R26.choice([None, 0, _R26.randrange(-9, 9), _R26.uniform(-1e6, 1e6)]) for _ in range(_n26)]
+    _ls26 = [[_x, "[" + _word26(), _i, _R26.uniform(-2, 2), _R26.uniform(-2, 2)] for _i, _x in enumerate(_num26)]
+    _ds26 = [{"lat": None if _R26.random() < .1 else r[3], "lon": r[4], "name": r[1],
+              "rings": [[[_R26.uniform(-3, 3), _R26.uniform(-3, 3)] for _ in range(_R26.randrange(4))]
+                        for _ in range(2)]} for r in _ls26]
+    _five26 = [[_x, 1, None, 2.5, _i] for _i, _x in enumerate(_num26)]
+    _put26({"meta": {"cols": _nm26}, "l": _ls26, "m": _ls26, "d": _ds26, "x": _ds26, "n": _num26, "c": _five26,
+            "k": {str(i): d for i, d in enumerate(_ds26)}, "b": [{"bbox": [r[3], -1, 2, r[4]]} for r in _ls26]})
+    _seen26, _gone26, _keys26 = [], [], {}
+    _h26 = _pr26.load(_f26, {"l": {"fields": _nm26, "at": ("a", "lat"), "each": _seen26.extend},
+                             "m": {"fields": "meta/cols"}, "n": {"numbers": True},
+                             "d": {"at": ("lat", "lon", "none"), "corners": _pr26.ringed},
+                             "x": {"kept": False, "at": ("lon",), "each": _gone26.extend}, "c": {"columns": 5},
+                             "k": {"at": ("lon",), "each": _keys26.update}, "b": {"corners": _pr26.boxed}})
+    _want26 = [dict(zip(_nm26, r)) for r in _ls26]
+
+    def _same26(xs, arr):
+        return arr.dtype == _np26.float64 and _np26.array_equal(_np26.array(xs, dtype=float), arr, equal_nan=True)
+
+    _y26 = {
+        "fields": list(_h26["l"]) == _want26 == _seen26 and list(_h26["m"]) == _want26,
+        "at": (_same26(_num26, _h26["l"].at["a"]) and _same26([d["lat"] for d in _ds26], _h26["d"].at["lat"])
+               and _np26.isnan(_h26["d"].at["none"]).all() and _same26([d["lon"] for d in _ds26], _h26["k"].at["lon"])),
+        "numbers": _same26(_num26, _h26["n"]),
+        "columns": len(_h26["c"]) == 5 and all(_same26([r[c] for r in _five26], _h26["c"][c]) for c in range(5)),
+        "not kept": (len(_h26["x"]) == 0 and _gone26 == _ds26
+                     and _same26([d["lon"] for d in _ds26], _h26["x"].at["lon"])),
+        "keyed": dict(_h26["k"].items()) == _keys26 and list(_keys26.values()) == _ds26,
+    }
+    for _q26 in range(3):
+        _w26, _e26 = sorted((_R26.uniform(-3, 3), _R26.uniform(-3, 3)))
+        _s26, _t26 = sorted((_R26.uniform(-3, 3), _R26.uniform(-3, 3)))
+
+        def _meets26(pts):
+            return bool(pts) and (min(q[0] for q in pts) <= _e26 and max(q[0] for q in pts) >= _w26
+                                  and min(q[1] for q in pts) <= _t26 and max(q[1] for q in pts) >= _s26)
+
+        for _tab26, _f3 in (("d", lambda v: [q for r in v["rings"] for q in r]),       # by hand, not the module's own
+                            ("b", lambda v: [v["bbox"][:2], v["bbox"][2:]])):
+            _y26[f"touching {_tab26} {_q26}"] = (_pr26.touching(_h26[_tab26], _w26, _s26, _e26, _t26)
+                                                 == [i for i, v in enumerate(_h26[_tab26]) if _meets26(_f3(v))])
+        _y26[f"close {_q26}"] = _pr26.close(_h26["d"], _w26, _s26, .5, .7) == [
+            i for i, d in enumerate(_ds26)
+            if d["lat"] is not None and abs(d["lat"] - _w26) <= .5 and abs(d["lon"] - _s26) <= .7]
+    _bad26 += [k for k, v in _y26.items() if not v]
+_l26 = [{"lat": 0.5, "lon": 0.5, "bbox": [0, 0, 1, 1]}]
+_h26 = _pr26.load(_put26({"t": _l26, "none": []}), {"t": {}, "none": {"at": ("lat", "lon"), "corners": _pr26.boxed}})
+_n26 = [_tried26(lambda f=f, x=x: f(x, 0, 0, 1, 1)) for f in (_pr26.touching, _pr26.close)
+        for x in (None, [], _pr26.Rows(), _h26["none"], _l26, _h26["t"])]
+_h26 = _pr26.load(_f26, "t", at=("lat", "lon"), corners=_pr26.boxed, kept=False)["t"]
+check(not _bad26 and _n26 == [*["[]"] * 4, "refused", "refused"] * 2 and len(_h26) == 0
+      and _pr26.touching(_h26, 1, 1, 2, 2) == _pr26.close(_h26, 0, 0, 1, 1) == [0],
+      f"150 made-up tables with every option: rows of values named in the call or by the store, numbers beside a "
+      f"table, in place of it and for a table not kept, a box about each row's corners, and the two searches by them, "
+      f"all as worked from the rows ({_bad26[:4] or 'every one the same'}); a search of a table that is not there "
+      f"or is empty finds nothing, and one of a table read without its places or corners is refused")
+_t26 = [_tried26(lambda s=s: _pr26.load(_put26(s), "t")) for s in (
+    '{"t": [1, 2,]}', '{"t": [1 2]}', '{"t": [1, 2]} x', '{"t": [[1], [2]', '{"t": {"a" 1}}', "",
+    '{"t": {"a": "' + "x" * 80 + '", "a": 2}}')]
+check(_t26 == ["refused"] * 7,
+      f"a table with a comma too many or too few, text after the store, a store cut short, a key with no colon, an "
+      f"empty file and a key that stands in two blocks of an object are each refused ({_t26})")
+_put26({"t": [[1, 2], [3, 4]], "n": None, "c": None, "k": None, "meta": {"cols": ["lat", "b"]}})
+_h26 = _pr26.load(_f26, {"t": {"fields": "meta/cols", "at": ("lat",)}, "n": {"numbers": True}, "c": {"columns": 3},
+                         "k": {"at": ("lat",)}})
+_t26 = _tried26(lambda: _pr26.load(_put26({"c": [[1, 2]]}), "c", columns=3))
+_l26 = _pr26.load(_put26({"p": [{"lat": 1}, {"lat": "2"}, {"lat": ""}, {"lat": None}, None], "n": [4, None, "5", 6.0]}),
+                  {"p": {"at": ("lat",)}, "n": {"numbers": True}})
+
+
+def _refused(xs, dtype):
+    try:
+        return _pr26.whole(xs, dtype).tolist()
+    except ValueError:
+        return "refused"
+
+
+_n26 = [_refused(*q) for q in (([1.0, -1.0, 127.0], "int8"), ([1.0, float("nan")], "int8"), ([128.0], "int8"),
+                               ([99999999999.0], "int64"), ([], "int32"))]
+check(list(_h26["t"]) == [{"lat": 1, "b": 2}, {"lat": 3, "b": 4}] and _h26["t"].at["lat"].tolist() == [1, 3]
+      and [len(_h26["n"]), [len(c) for c in _h26["c"]], len(_h26["k"]), len(_h26["k"].at["lat"])] == [0, [0] * 3, 0, 0]
+      and _pr26.load(_put26(None), "t") == {} and _t26 == "refused"
+      and [x == 1 or x != x for x in _l26["p"].at["lat"].tolist()] == [True] * 5
+      and [x if x == x else None for x in _l26["n"].tolist()] == [4, None, None, 6]
+      and _n26 == [[1, -1, 127], "refused", "refused", [99999999999], []],
+      f"a table whose names the store lists after it is read as one with them before it, a table filed as null comes "
+      f"empty and so does a store that holds nothing, and a row with fewer numbers than were asked for is refused; "
+      f"text in a number's place is a missing number, and a missing one is never made a whole one ({_n26})")
+_names26 = ["[" if i == 3 else "]" if i == 3900 else "a name" for i in range(4000)]
+_rows26 = _pr26.load(_put26({"t": [[i, n] for i, n in enumerate(_names26)]}), "t")["t"]
+check(list(_rows26) == [[i, n] for i, n in enumerate(_names26)] and max(_rows26._first[1:]) < 4000
+      and max(b - a for a, b in zip(_rows26._first, _rows26._first[1:])) < 60,
+      "a bracket alone in a name does not run a block on to the next one that closes it")
+_blocks26(*_was26)
+_put26({"meta": {"n": 3, "é": "’"}, "rows": [1]})
+_g26 = _os26.path.join(_dir26.name, "layer.geojson")
+_fs26 = [{"type": "Feature", "properties": {"n": 'a "coordinates":[1] name', "é": None}, "geometry": {
+    "type": "Polygon", "coordinates": [[[1, -2.5e0], [3, 4]], []]}},
+         {"type": "Feature", "properties": None, "geometry": None},
+         {"type": "Feature", "properties": {"n": "b"}, "geometry": {"coordinates": [1.0, 2], "type": "Point"}}]
+with open(_g26, "w", encoding="utf-8") as fh:
+    _js26.dump({"type": "FeatureCollection", "features": _fs26}, fh, ensure_ascii=False)
+check(_pr26.head(_f26) == {"n": 3, "é": "’"} and _pr26.head(_f26, "rows") == [1] and _pr26.head(_f26, "none") is None
+      and _pr26.properties(_g26) == [f["properties"] or {} for f in _fs26],
+      "a store's metadata is read from its head, another key from the whole; a layer's properties are read without its "
+      "coordinates, the word for them inside a name left alone")
+
+# Points and their grid: the rows with a place, in their order, found as a list of rows is found.
+_was26 = _blocks26(25, 600, 70)
+_bad26, _took26, _values26 = 0, [0], _pr26._Held._values
+
+
+def _counted26(self, b):
+    """_values, each change of block counted."""
+    _took26[0] += self._last[0] != b
+    return _values26(self, b)
+
+
+setattr(_pr26._Held, "_values", _counted26)
+for _i26 in range(60):
+    _ds26 = [{"i": i, "lat": None if _R26.random() < .1 else 31 + _R26.random(), "lon": -99 + _R26.random()}
+             for i in range(_R26.randrange(50))]
+    _rows26 = _pr26.load(_put26({"w": _ds26}), "w", at=("lat", "lon"))["w"]
+    _keep26 = [_R26.random() < .8 for _ in _ds26]
+    _p26 = _pg26.Points.of(_rows26, keep=_keep26 if _ds26 else None)
+    _l26 = [d for d, k in zip(_ds26, _keep26) if k and d["lat"] is not None]
+    _g1, _g2 = _pg26.grid(_p26), _pg26.grid(_l26)
+    _bad26 += not (list(_p26) == _l26 and _p26[2:9:3] == _l26[2:9:3] and len(_p26) == len(_l26)
+                   and (not _l26 or _p26[-1] == _l26[-1]) and {k: list(v) for k, v in _g1.items()} == _g2
+                   and all(_g1.get(k) == v for k, v in _g2.items()) and _g1.get((0, 0), ()) == ()
+                   and len(_g1) == len(_g2)
+                   and list(_p26 + _p26) == _l26 + _l26)
+    for _q26 in range(4):
+        _la26, _lo26, _r26 = 31 + _R26.random(), -99 + _R26.random(), _R26.uniform(10, 60_000)
+        _w26 = _pg26.within(_l26, _g2, _la26, _lo26, _r26)
+        _took26[0] = 0
+        _bad26 += not (_pg26.within(_p26, _g1, _la26, _lo26, _r26) == _w26 and not _took26[0]
+                       and _pg26.rows_within(_p26, _g1, _la26, _lo26, _r26) == [(_l26[i], d) for i, d in _w26]
+                       and _took26[0] <= len(_rows26._blocks if _ds26 else ()))
+    # A place off the globe is in no cell, and never takes another's.
+    _bad26 += not (all(_g1.get((r - 1, c + _g1.WIDE), ()) == () == _g1.get((r + 1, c - _g1.WIDE), ()) for r, c in _g2)
+                   and all(_pg26.within(_p26, _g1, *q, 9e4) == [] for q in ((1e18, -99), (31, 1e30), (-1e300, 1e300))))
+_ds26 = {str(i): {"i": i} for i in range(400)}
+_k26 = _pr26.load(_put26({"k": _ds26}), "k")["k"]
+_took26[0] = 0
+_t26 = _R26.sample(list(_ds26), 300)
+_bad26 += not (_k26.many(_t26) == {k: _ds26[k] for k in _t26} and 9 < _took26[0] <= len(_k26._blocks))
+setattr(_pr26._Held, "_values", _values26)
+_blocks26(*_was26)
+_p26 = _pg26.Points.of([])
+check(_bad26 == 0 and len(_pg26.Points.of(None)) == 0 and _pg26.within(_p26, _pg26.grid(_p26), 31, -99, 9e4) == [],
+      "points kept as arrays over packed rows: the same rows, cells and distances as the list of them gives, at 240 "
+      "places, each block of the rows read once, and none at a place off the globe")
+
+# What a deliberate fault in the code above got past the checks so far (2026-12-26): each of these notices some of them.
+_was26 = _blocks26(25, 60, 70)
+_t26 = [_tried26(lambda s=s: _pr26.load(_put26(s), "t")) for s in ('{"t": ["' + "x" * 80 + '",]}', '{"t": [1],}')]
+_l26 = [{"a": i} for i in range(9)]
+_h26 = _pr26.load(_put26({"t": _l26, "o": {"é": [1, None], "b": [3, 4]}, "meta": {"cols": ["a"]},
+                          "in": {"meta": {"cols": ["z"]}, "r": [[1], [2]]}}),
+                  {"t": {}, "o": {"fields": ("p", "q"), "at": ("p",)}, "in/r": {"fields": "meta/cols"}})
+check(_t26 == ["refused"] * 2 and _h26["t"] == _l26 == _h26["t"] == _pr26.load(_f26, "t")["t"]
+      and _h26["t"] != [*_l26[:8], {"a": 9}] and _h26["t"] != [*_l26, {"a": 9}] and _h26["t"] != _l26[:8]
+      and dict(_h26["o"].items()) == {"é": {"p": 1, "q": None}, "b": {"p": 3, "q": 4}}
+      and _h26["o"].at["p"].tolist() == [1, 3] and list(_h26["in"]["r"]) == [{"a": 1}, {"a": 2}],
+      f"a comma left at the end of a table or of the store is refused; a table equals the list with the same rows and "
+      f"no other; an object's lists take the names given, and names the store lists are read from its own top")
+_blocks26(*_was26)
+_n26 = 40_000
+_h26 = _pr26.load(_put26({"w": [{"lat": 30 + i / 1e5, "lon": -99 - i / 1e5, "bbox": [i, -i, i + 1, 2]}
+                                for i in range(_n26)]}), "w", at=("lat", "lon"), corners=_pr26.boxed)["w"]
+_p26 = _pg26.Points.of(_h26)
+_g26 = _pg26.grid(_p26)
+check(_h26.at["lat"].tolist() == [30 + i / 1e5 for i in range(_n26)] and _h26.box.tolist() == [
+          list(range(_n26)), [-i for i in range(_n26)], list(range(1, _n26 + 1)), [2] * _n26]
+      and all([j for j, _d in _pg26.within(_p26, _g26, 30 + i / 1e5, -99 - i / 1e5, 1)] == [i]
+              for i in (0, 200, 16_384, 32_768, _n26 - 1)),
+      f"a table of {_n26:,} rows has as many places and boxes beside it, each its own, and each row is found by its "
+      f"place")
+_h26 = _pr26.load(_put26({"b": [{"bbox": [0, 0, 1, 1]}], "p": [{"lat": 30.5, "lon": -99.25}],
+                          "r": [{"rings": [[[0, 0], [1, 1]], [[5, -5], [6, 7]]]}]}),
+                  {"b": {"corners": _pr26.boxed}, "r": {"corners": _pr26.ringed}, "p": {"at": ("lat", "lon")}})
+_t26 = [_pr26.touching(_h26["b"], *q) for q in ((1, 1, 2, 2), (-1, -1, 0, 0), (1.01, 0, 2, 1), (0, 1.01, 1, 2),
+                                                (-2, 0, -.01, 1), (0, -2, 1, -.01))]
+_u26 = [_pr26.close(_h26["p"], 30.25, -99, *q) for q in ((.25, .25), (.24, .25), (.25, .24))]
+check(_t26 == [[0], [0], [], [], [], []] and _u26 == [[0], [], []] and _h26["r"].box[:, 0].tolist() == [0, -5, 6, 7],
+      f"a box that only meets a row's edge or corner is met and one just past it is not, a row exactly as far off as "
+      f"was asked is close, and every ring counts in a row's box ({_t26}, {_u26})")
+
+
+def _whole26(xs, dtype):
+    try:
+        a = _pr26.whole(xs, dtype)
+        return [str(a.dtype), a.tolist()]
+    except ValueError:
+        return "refused"
+
+
+_n26 = [_whole26(*q) for q in (([-128.0, 127.0], "int8"), ([-129.0], "int8"), ([1.5], "int64"), ([], "int16"))]
+check(_n26 == [["int8", [-128, 127]], "refused", "refused", ["int16", []]],
+      f"a column made whole is of the type asked for, and a number under that type's least or with a fraction is "
+      f"refused ({_n26})")
+_n26 = [_R26.uniform(30, 30.6) for _ in range(400)]
+_l26 = [{"lat": a, "lon": _R26.uniform(-99.4, -98.8)} for a in _n26]
+_a26 = _pg26.Points.of(_pr26.load(_put26({"w": [{"lat": 30.1, "lon": None}, {"lat": None, "lon": -99}, *_l26[:250]]}),
+                                  "w", at=("lat", "lon"))["w"])
+_b26 = _pg26.Points.of(_pr26.load(_put26({"w": _l26[250:]}), "w", at=("lat", "lon"))["w"])
+_p26 = _a26 + _b26
+_g1, _g2, _bad26 = _pg26.grid(_p26), _pg26.grid(_l26), []
+for _q26 in range(80):
+    _la26, _lo26, _r26 = _R26.uniform(30, 30.6), _R26.uniform(-99.4, -98.8), _R26.uniform(8_500, 11_132)
+    _w26 = sorted(((i, _pg26.distance_m(_la26, _lo26, p["lat"], p["lon"])) for i, p in enumerate(_l26)),
+                  key=lambda t: t[1])
+    _w26 = [t for t in _w26 if t[1] < _r26]
+    _far26 = _w26[-1][1] if _w26 else 0
+    _bad26 += [f"place {_q26}: {len(got)} against {len(want)}" for got, want in (
+        (_pg26.within(_p26, _g1, _la26, _lo26, _r26), _w26), (_pg26.within(_l26, _g2, _la26, _lo26, _r26), _w26),
+        (_pg26.within(_p26, _g1, _la26, _lo26, _far26), _w26[:-1]),
+        (_pg26.within(_l26, _g2, _la26, _lo26, _far26), _w26[:-1])) if got != want]
+
+
+def _off26(points, i):
+    try:
+        return points[i]
+    except IndexError:
+        return "no such place"
+
+
+_c26 = _pg26.Cells([40_000, -40_000, 40_000], [-99_000, 99_000, -99_000], index=[7, 300, 40_000])
+check(not _bad26 and list(_p26) == _l26 and _p26.lats.tolist() == _n26
+      and _p26[-1] == _l26[-1] and _p26[-151] == _l26[249]
+      and [_off26(_p26, i) for i in (400, -401)] == ["no such place"] * 2
+      and dict(_c26.items()) == {(-40_000, 99_000): [300], (40_000, -99_000): [7, 40_000]},
+      f"two tables' points put together answer as one list of them does, the last counted from the end and none past "
+      f"it, one with half a place left out: at 80 places all that lie within a radius of up to a cell and no other, "
+      f"one just as far off as the radius not among them; and a grid of small cells keeps the indexes it is given "
+      f"({_bad26[:3] or 'every one the same'})")
+
+# The collector: held off while the stores are read, put back after, whatever happened, and what is held set aside.
+_on26, _fr26 = _gc26.isenabled(), _gc26.get_freeze_count()
+_gc26.enable()
+with _pr26.steady():
+    _in26 = _gc26.isenabled()
+_st26 = [_in26, _gc26.isenabled(), _gc26.get_freeze_count() > _fr26 + 10_000]
+try:
+    with _pr26.steady():
+        raise KeyError("a store that fails")
+except KeyError:
+    _st26.append(_gc26.isenabled())
+_gc26.disable()
+with _pr26.steady():
+    pass
+_st26.append(_gc26.isenabled())
+_gc26.unfreeze()
+(_gc26.enable if _on26 else _gc26.disable)()
+check(_st26 == [False, True, True, True, False],
+      f"while a process reads its stores the cycle collector is off, and after it as it was, a store that fails "
+      f"included, with what is held set aside from it ({_st26})")
+
+# The layers a point is looked up in: each polygon's corners as arrays, every answer as the GeoJSON itself gives it.
+import landoverlay as _lo26                                              # noqa: E402
+
+_bad26 = _in26 = _by26 = 0
+_ovd26 = _os26.path.join(_dir26.name, "overlays")
+_os26.mkdir(_ovd26)
+
+
+def _ring26(x, y, r):
+    n = _R26.randrange(4, 12)
+    pts = [[round(x + r * _R26.uniform(.6, 1) * _ma26.cos(2 * _ma26.pi * i / n), 5),
+            round(y + r * _R26.uniform(.6, 1) * _ma26.sin(2 * _ma26.pi * i / n), 5)] for i in range(n)]
+    return pts + pts[:1]
+
+
+_fs26 = []
+for _i26 in range(60):
+    _x26, _y26 = _R26.uniform(-99, -98), _R26.uniform(30, 31)
+    _polys26 = [[_ring26(_x26 + d, _y26, .12)] + ([_ring26(_x26 + d, _y26, .05)] if _R26.random() < .5 else [])
+                for d in (0, .3)[:_R26.choice([1, 2])]]
+    _g26 = _R26.choice([{"type": "MultiPolygon", "coordinates": _polys26},
+                        {"type": "Polygon", "coordinates": _polys26[0]}])
+    _cs26 = [q for p in (_polys26 if _g26["type"] == "MultiPolygon" else _polys26[:1]) for q in p[0]]
+    _fs26.append({"type": "Feature", "properties": {"n": _i26, "Name": _word26()}, "geometry": _g26,
+                  **({"bbox": [min(q[0] for q in _cs26), min(q[1] for q in _cs26), max(q[0] for q in _cs26),
+                               max(q[1] for q in _cs26)]} if _R26.random() < .8 else {})})
+_square26 = {"type": "Polygon", "coordinates": [[[-98.6, 30.4], [-98.4, 30.4], [-98.4, 30.6], [-98.6, 30.4]]]}
+_fs26 += [{"type": "Feature", "properties": {"n": 60, "drawn as": _square26}, "geometry": None},
+          {"type": "Feature", "properties": {"n": 61}, "geometry": {"type": "Point", "coordinates": [-98.5, 30.5]}},
+          {"type": "Feature", "properties": {"n": 62}, "geometry": {"type": "GeometryCollection",
+                                                                    "geometries": [_square26]}},
+          {"type": "Feature", "properties": None, "geometry": {"type": "Polygon", "coordinates": []}}]
+with open(_os26.path.join(_ovd26, "made_up.geojson"), "w", encoding="utf-8") as fh:
+    _js26.dump({"type": "FeatureCollection", "features": _fs26}, fh)
+_ov26 = _lo26.Overlays(_ovd26)
+import coastalbarrier as _cb26                                           # noqa: E402
+
+
+def _side26(la, lo, geom):
+    """Metres to the nearest side of a polygon, side by side: what coastalbarrier.edge_m works for all at once."""
+    kx, ky, best = _cb26.M_PER_DEG * _ma26.cos(_ma26.radians(la)), _cb26.M_PER_DEG, _ma26.inf
+    c = geom.get("coordinates") or []
+    c = [r for p in c for r in p] if geom["type"] == "MultiPolygon" else c if geom["type"] == "Polygon" else []
+    for ring in c:
+        for a, b in zip(ring, ring[1:]):
+            ax, ay, dx, dy = (a[0] - lo) * kx, (a[1] - la) * ky, (b[0] - a[0]) * kx, (b[1] - a[1]) * ky
+            t = max(0.0, min(1.0, -(ax * dx + ay * dy) / (dx * dx + dy * dy))) if dx or dy else 0.0
+            best = min(best, _ma26.hypot(ax + t * dx, ay + t * dy))
+    return best
+
+
+_m26 = 0
+for _q26 in range(400):
+    _la26, _lo_26 = _R26.uniform(29.8, 31.2), _R26.uniform(-99.2, -97.6)
+    _w26 = [f["properties"] or {} for f in _fs26 if f["geometry"] and _lo26._in_geom(_lo_26, _la26, f["geometry"])]
+    _h26 = _ov26.hits(_la26, _lo_26, "made_up")
+    _near26 = _ov26.near(_la26, _lo_26, "made_up", .05, .05)
+    _nw26 = [f for f in _fs26 if f["geometry"] and (not f.get("bbox") or (
+        f["bbox"][0] <= _lo_26 + .05 and f["bbox"][2] >= _lo_26 - .05 and f["bbox"][1] <= _la26 + .05
+        and f["bbox"][3] >= _la26 - .05))]
+    _key26 = (lambda f: _js26.dumps(f, sort_keys=True))
+    _bad26 += not (sorted(p.get("n", -1) for p in _h26) == sorted(p.get("n", -1) for p in _w26)
+                   and sorted(map(_key26, _near26)) == sorted(map(_key26, _nw26)))
+    _in26, _by26 = _in26 + len(_h26), _by26 + len(_near26)
+    for _f3, _g3 in zip(_near26, _ov26.near(_la26, _lo_26, "made_up", .05, .05, whole=False)):
+        _w26 = _f3["geometry"]
+        _cs26 = _w26["coordinates"][0][:2] if _w26["type"] == "Polygon" and _w26["coordinates"] else []
+        _pt26 = _R26.choice([(_la26, _lo_26), *(q[::-1] for q in _cs26)])
+        _m26 += 1
+        _bad26 += not (_f3["properties"] == _g3["properties"]
+                       and _cb26.edge_m(*_pt26, _w26) == _cb26.edge_m(*_pt26, _g3["geometry"]) == _side26(*_pt26, _w26)
+                       and _lo26._in_geom(*_pt26[::-1], _g3["geometry"]) == _lo26._in_geom(*_pt26[::-1], _w26))
+check(_bad26 == 0 and _in26 > 200 and _by26 > 400 and _m26 == _by26
+      and _ov26.properties("made_up") == [f["properties"] or {} for f in _fs26] == [
+          f.get("properties") or {} for f in _ov26._layer("made_up")["features"]]
+      and list(_ov26.features("made_up", lambda p: (p.get("n") or 0) % 7 == 0)) == [
+          f for f in _fs26 if ((f["properties"] or {}).get("n") or 0) % 7 == 0],
+      f"64 made-up features, holes, two-part ones, a point, a collection and one with no shape among them: at 400 "
+      f"places the layer answers what holds a point ({_in26} hits) and what lies by it ({_by26}, as GeoJSON) as the "
+      f"features do, and as it holds them they give the same distance to their nearest side, to the bit, as side by "
+      f"side")
+_open26 = {"type": "Polygon", "coordinates": [[[0, 0], [2, 0], [2, 2], [0, 2]]]}
+_edges26 = [(1, 0), (1, 2), (0, 1), (2, 1), (0, 0), (2, 2), (-1, 1), (1, 1), (3, 1), (-1, 0), (-1, 2)]
+_t26 = [[_lo26._in_geom(*q, g) for q in _edges26] for g in (
+    _open26, _lo26._packed({"geometry": _js26.loads(_js26.dumps(_open26))})["geometry"])]
+with open(_os26.path.join(_ovd26, "by_the_edge.geojson"), "w", encoding="utf-8") as fh:
+    _js26.dump({"features": [{"properties": {"n": 1}, "bbox": [0, 0, 2, 2], "geometry": _open26}]}, fh)
+_u26 = [len(_ov26.near(*q, "by_the_edge", .5, .5)) for q in ((2.5, 2.5), (-.5, -.5), (2.51, 1), (1, 2.51), (1, -.51),
+                                                              (-.51, 1))]
+check(_t26[0] == _t26[1] == [True, False, True, False, True, False, False, True, False, False, False]
+      and _u26 == [1, 1, 0, 0, 0, 0],
+      f"a point on a polygon's own side, or west of a ring its layer leaves open, is held or not as GeoJSON's corners "
+      f"say, and a feature whose box only meets the one asked about is among those near ({_t26[1]}, {_u26})")
+
+# Readers whose tables changed shape: what they give is what the store filed.
+import aquifergeology as _ag26                                           # noqa: E402
+import dmrflow as _dm26                                                  # noqa: E402
+import fracahead as _fa26                                                # noqa: E402
+import oildossier as _od26                                               # noqa: E402
+import oilwells as _ow26                                                 # noqa: E402
+
+if _os26.path.exists(_dm26.PATH):
+    with open(_dm26.PATH, encoding="utf-8") as fh:
+        _o26 = _js26.load(fh)["outfalls"]
+    _pm26 = {}
+    for _k26, _v26 in _o26.items():
+        if "/" in _k26:
+            _pm26.setdefault(_k26.split("/")[0], []).append(_v26)
+    _two26 = [k for k, v in _pm26.items() if len(v) > 1][:200] + list(_pm26)[:200]
+    check(len(_two26) > 200 and all(_dm26.of_permit(k) == _pm26[k] for k in _two26) and _dm26.of_permit("none") == [],
+          f"every outfall of a discharge permit is found by its permit, in the order filed ({len(_pm26):,} permits)")
+if _os26.path.exists(_ag26.PATH):
+    with open(_ag26.PATH, encoding="utf-8") as fh:
+        _d26 = _js26.load(fh)
+    _c26 = _ag26._load()[3]
+    _tb26 = _d26["tables"]
+    _w26 = {}
+    for _k26, _places26 in _ag26.RECORDS.items():
+        for _row26 in _d26[_k26]:
+            if _row26[0] % 97 == 3:
+                _rec26 = {p: (None if v is None else (_tb26[t][v] if 0 <= v < len(_tb26[t]) else None)) if t else v
+                          for (p, t), v in zip(_places26, _row26[1:])}
+                _w26.setdefault(_row26[0], {}).setdefault(_k26, []).append(_rec26)
+    for _rec26 in _d26["measured"]:
+        if _rec26["id"] % 97 == 3:
+            _w26.setdefault(_rec26["id"], {}).setdefault("measured", []).append(_rec26)
+    _ids26 = {r[0] for k in _ag26.RECORDS for r in _d26[k]} | {r["id"] for r in _d26["measured"]}
+    check(len(_w26) > 100 and all(_c26[k] == v for k, v in _w26.items()) and len(_c26) == len(_ids26) == len(set(_c26))
+          and _c26.get(-1) is None,
+          f"a brackish-study well's picks, lithology and salinity are made when asked for, as the store files them: "
+          f"{len(_w26):,} of {len(_ids26):,} wells read")
+    del _d26, _c26, _w26, _ids26
+_ccs26 = _os26.listdir(_ow26.DIR) if _os26.path.isdir(_ow26.DIR) else []
+_ccs26 = sorted(p[:3] for p in _ccs26 if p.endswith(".json.gz"))[::60]
+_bad26, _months26 = [], 0
+for _cc26 in _ccs26:
+    with _gz26.open(_os26.path.join(_ow26.DIR, f"{_cc26}.json.gz"), "rt", encoding="utf-8") as fh:
+        _ws26 = _js26.load(fh)["wells"]
+    _by26 = {w["api"]: w for w in _ws26}
+    _day26 = [(w["api"], s) for w in _ws26[::5] for s in ("1985-06-15", "2014-02-04", (w.get("compl") or "2020-01-01"))]
+    _month26 = [(w["api"], w["compl"] + d) for w in _ws26 if len(w.get("compl") or "") == 7 for d in ("-01", "-15")]
+    _day26 += _month26
+    _months26 += len(_month26)
+    if not (_ow26.county(_cc26) == _ws26 and all(_od26._well(a) == _by26[a] for a in list(_by26)[::50])
+            and _od26._well(_cc26 + "99999") is None
+            and all(_fa26._completed(a, s) == ((_by26[a].get("compl") or "") >= s) for a, s in _day26)):
+        _bad26.append(_cc26)
+_wells26 = _os26.path.join(_dir26.name, "wells")
+_os26.mkdir(_wells26)
+with open(_wells26 + ".meta.json", "w", encoding="utf-8") as fh:
+    _js26.dump({"county_boxes": {"001": [31, -100, 32, -99, 2], "003": [31, -100, 32, -99, 1]}}, fh)
+_gone26, _was3 = [], (_ow26.DIR, _ow26.META)
+_ow26.DIR, _ow26.META = _wells26, _wells26 + ".meta.json"
+for _text26 in (None, '{"wells": []}', '{"wells": null}', "{}", '{"wells": [{"api": "1", "lat": 31.5, "lon": -99.5}]}'):
+    for _cc26, _t26 in (("001", _text26), ("003", '{"wells": [{"api": "3", "lat": 31.501, "lon": -99.5}]}')):
+        if _t26 is not None:
+            with _gz26.open(_os26.path.join(_wells26, f"{_cc26}.json.gz"), "wt", encoding="utf-8") as fh:
+                fh.write(_t26)
+    _ow26.reload()
+    _gone26.append([w["api"] for _d3, w in _ow26.within(31.5, -99.5)])
+_ow26.DIR, _ow26.META = _was3
+_ow26.reload()
+check(_gone26 == [["3"]] * 4 + [["1", "3"]],
+      f"a county of the wells store whose file is not there, or holds no wells, is passed over, and the wells of the "
+      f"county beside it are found ({_gone26})")
+check(not _bad26 and (len(_ccs26) > 2 and _months26 > 20 or not _ccs26) and len(_ow26.county("999")) == 0,
+      f"a county's oil and gas wells held packed: each as filed, found by its number, and completed by a day or not as "
+      f"its filed date says, a month alone against the days of that month included ({len(_ccs26)} counties, "
+      f"{_months26:,} such; {_bad26 or 'all the same'})")
+import flood_events as _fe26                                             # noqa: E402
+import sdrwell as _sw26                                                  # noqa: E402
+
+if _os26.path.isdir(_sw26.SHARDS) and _os26.path.exists(_fe26.PATH):
+    _ask26 = [(c, t) for c in ("Hays", "Travis") for t in list(_sw26._shard(c)[2])[3::40]]
+    _ask26 = [*_ask26[::-3], ("Hays", "none"), *_ask26[::2], (None, "1"), ("Nowhere", "1")]
+    _names26 = ("Harris", "Hays County", "loving", "Nowhere")
+    _alone26 = [_fe26.summary(_fe26.in_county(c)) if _fe26.in_county(c) else None for c in _names26]
+    check(len(_ask26) > 200 and _sw26.records(_ask26) == [_sw26.record(c, t) for c, t in _ask26]
+          and [_fe26.county_summary(c) for c in _names26] == _alone26 and _alone26[0] and _alone26[3] is None,
+          f"drillers' reports asked for together ({len(_ask26):,}, a county or a number that is not there among them) "
+          f"and a county's flood reports in sum are what they are one by one")
+    _sw26.reload(), _fe26.reload()
+_ow26.reload(), _od26.reload(), _fa26.reload()
+import ast as _as26                                                      # noqa: E402
+import threading as _th26                                                # noqa: E402
+
+with open(_os26.path.join(_REPO, "platform", "portal", "app.py"), encoding="utf-8") as fh:
+    _wait26 = [n for n in _as26.parse(fh.read()).body
+               if isinstance(n, _as26.FunctionDef) and n.name in ("await_stores", "start_warm")]
+
+
+def _starts26(**env):
+    """Whether a site request waits while the index still opens, by the portal's own start-up code; whether it goes on
+    once the stores are read; and the state the start leaves."""
+    opened, ready, state = _th26.Event(), _th26.Event(), {"state": "cold"}
+
+    def warm():
+        state["state"] = "off" if env.get("ACRE_STORES_WARM") == "0" else "warm"
+        ready.set()
+
+    had = {k: _os26.environ.pop(k, None) for k in ("ACRE_INDEX_WARM", "ACRE_STORES_WARM")}
+    _os26.environ.update(env)
+    try:
+        here = {"os": _os26, "threading": _th26, "INDEX": _dir26.name, "open_index": lambda: opened.wait(20),
+                "warm_index": lambda: None, "warm_stores": warm, "_stores_warm": state, "_stores_ready": ready,
+                "STORES_WAIT": 20.0}
+        exec(compile(_as26.Module(body=list(_wait26), type_ignores=[]), "app.py", "exec"), here)
+        here["start_warm"]()
+        asked = _th26.Thread(target=here["await_stores"], daemon=True)
+        asked.start()
+        asked.join(0.3)
+        waits = asked.is_alive()
+        opened.set()
+        asked.join(10)
+        ready.wait(10)
+        return waits, not asked.is_alive(), state["state"]
+    finally:
+        for k, v in had.items():
+            _os26.environ.pop(k, None)
+            if v is not None:
+                _os26.environ[k] = v
+
+
+_t26 = [_starts26(), _starts26(ACRE_STORES_WARM="0"), _starts26(ACRE_INDEX_WARM="0")]
+check(_t26 == [(True, True, "warm"), (False, True, "off"), (False, True, "off")],
+      f"a site request that comes while the portal's index still opens waits for the stores to be read once, and does "
+      f"not where they are not to be read at start-up ({_t26})")
+_dir26.cleanup()
+del _dir26, _R26, _s26, _h26, _a26, _b26, _ls26, _ds26, _rows26, _p26, _l26, _g1, _g2, _fs26, _ov26, _bad26, _t26
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

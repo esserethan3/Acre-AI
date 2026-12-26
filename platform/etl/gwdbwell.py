@@ -10,8 +10,9 @@ says so.
 from __future__ import annotations
 
 import functools
-import json
 import os
+
+import packedrows
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "gwdb_construction.json")
@@ -21,8 +22,7 @@ PATH = os.path.join(ROOT, "data", "water", "gwdb_construction.json")
 def _load() -> dict:
     if not os.path.exists(PATH):
         return {"meta": {}, "wells": {}}
-    with open(PATH, encoding="utf-8") as fh:
-        return json.load(fh)
+    return packedrows.load(PATH, "wells")
 
 
 def reload() -> None:
@@ -41,8 +41,7 @@ LOG_SHOWN = 6
 def _load_litho() -> dict:
     if not os.path.exists(LITHO_PATH):
         return {"meta": {}, "wells": {}}
-    with open(LITHO_PATH, encoding="utf-8") as fh:
-        return json.load(fh)
+    return packedrows.load(LITHO_PATH, "wells")
 
 
 def reload_litho() -> None:

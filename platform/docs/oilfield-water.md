@@ -6766,6 +6766,15 @@ record cites by hash is on `main`.
   3832's 15.1. The ETL suite took 7.3 minutes against 7.5, the app smoke 13 seconds against 15, the presentation suite
   44 against 46, the portal suite 98 against 103, the tenancy suite 33 against 35 and the type check 50 against 57; the
   checkout took 44 seconds against 43. The job ended 15.2 minutes inside its 30-minute limit.
+- *2026-12-25, #362:* two certificates over one tract said as two, each read on its own number, `f6063af9`.
+  `checks.sh` passed in full, ending at 20:22 UTC. Its smoke job, tests run 3838 (id 51843022058), passed every step
+  from 20:23 to 20:27 UTC, in 4.1 minutes, on its first attempt: its checkout took 38 seconds. #362 merged with a
+  merge commit, `e357fbb9`, at 20:29 UTC. The push that merged it ran the full job, run 3839 (id 51843717670), from
+  20:29 to 20:47 UTC: every suite and the type check passed, in 18.2 minutes, against run 3836's 14.8. The ETL suite
+  took 9.2 minutes against 7.3, the app smoke 22 seconds against 13, the presentation suite 55 against 44, the portal
+  suite 125 against 98, the tenancy suite 41 against 33 and the type check 68 against 50; the checkout took 55 seconds
+  against 44. Every step was slower, by about a quarter or more and the checkout too, so it was the runner and not the
+  change. The job ended 11.8 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -22474,3 +22483,97 @@ no number was given the wrong holder.
 
 **City limits were tried the same way.** Eight pairs of cities overlap in the layer, by 54 acres in all, so the city
 stamp was left as it is.
+
+## The portal's stores are held packed (2026-12-25)
+
+**What was wrong.** The site page tells 143 lines, each worked from stores that a module reads whole on first use
+and keeps. A JSON store read whole is a Python object for every value in it: the district registers' 292,050 rows,
+115 MB of text, took 366 MB. A fresh process held 4.3 GB once it had told one parcel's lines, and 5.3 GB after
+parcels in twelve counties. The deployed portal's container is stopped at 6 GB (`deploy/docker-compose.yml`), and
+sixty parcels' pages opened one after another took it to 6.05 GB. And the first answer took 33 seconds on this
+machine. (GB here are as Docker counts them, of 1,024 MB.)
+
+**The change.** `platform/etl/packedrows.py` reads a store as `json.load` does, but for the long tables it is
+asked to hold: those are kept as the text that was filed, in compressed blocks of about 8 KB, with the numbers a
+search needs (each row's place, the box about its corners) in arrays beside them. A row that is asked for is read
+from its block again, so it is the row the store holds, its keys in their order and its numbers of the type filed.
+68 modules read their stores through it, `landoverlay.py` keeps its polygon layers' corners as arrays, and
+`pointgrid.py` its points and cells (`Points`, `Cells`). No store changed, and none is built differently.
+
+**What it does.** Each figure is a fresh process on this machine with nothing else running, first with the code
+before, then with this (the first two rows and the portal's are the middle of two runs, no two of them two seconds
+apart):
+
+| | before | after |
+|---|---|---|
+| The 143 lines for a first parcel, Python as it comes | 33 s; 4.3 GB held | 20 s; 1.1 GB held |
+| The same with the cycle collector held off | 15 s | 16 s |
+| After one parcel in each of twelve counties | 5.3 GB held | 1.2 GB held |
+| The portal itself: ready to open a parcel | 38 s; 4.4 GB held | 20 s; 1.1 GB held |
+| Sixty parcels' pages, each with all 23 of its answers | 5.4 s a parcel; 6.05 GB at most | 2.9 s; 1.85 GB at most |
+| The ETL suite at its peak | 5.2 GB (2026-12-13) | 3.3 GB |
+
+**Where the time went.** Not into reading. Python's cycle collector walks every object a process holds each time
+enough new ones have come, and with up to twelve million held it did that for 19 of the 33 seconds, and freed
+nothing. Packed, 1.2 million are left to walk; and while the portal reads its stores the collector is now held off
+altogether (`packedrows.steady`), then what is held is set aside from it, so that no later request stops for the
+walk either (0.9 seconds each time, once all is held). So the time is the collector's and the memory the
+packing's: packing alone reads no faster.
+
+**Requests that come first.** The portal opens its index, then reads the stores, on one thread. A site request
+that came while it read them waited for it, but one that came while the index was still opening read them itself,
+beside every other request of that minute. With the stores packed, sixteen requests for sixteen parcels sent then
+were all answered after 325 seconds, and the process held 6.2 GB at most, more than its container may. Such a
+request now waits as well (`app.await_stores`): the same sixteen were answered after 28 to 40 seconds, with 1.8 GB
+at most, and with the same text.
+
+**What it costs.** A row read again takes some hundredths of a millisecond, and a place in an old oil field asks
+for thousands. So the rows round a place are read in the order filed and then put nearest first
+(`pointgrid.rows_within`), a county's wells lie in small blocks that are not compressed, and the sides of a
+boundary or a contour are measured to over arrays, all at once. With that a later parcel's lines take less time
+than before, not more: 407 ms in place of 881 ms over the 781 places below, and 138 ms in place of 311 ms at 76
+places picked for being the densest there are. At one of those 76 they take longer than before, by 4 ms. Single
+lines there do take longer, the worst by three milliseconds in the mean (enhanced recovery, disposal wells), and
+others less, the best by eighty (frac jobs).
+
+**How it was held to the old answers.** Every line at the 781 places, two in every county and the rest at oil
+wells, spills, earthquakes, registered and observed wells, a few with odd values on the record: 111,683 answers,
+66,322 of them with something to say, by the code before and after, and not one differs; nor does one of 10,868 at
+the 76 dense places. Two lines that stay silent without fields those records lack were tried at 500 observation
+wells. The oil dossiers of 200 oil leases and gas wells, the wells on 146 tracts, the water desk's well reports,
+the API's three summaries, the landings of 4,646 horizontals and the contours round 1,500 places were compared the
+same way, and the portal's own pages as a browser gets them: 1,561 answers for 60 parcels, 54 million characters.
+Every loader was compared value for value with the store, every county's wells among them, and the reader itself
+against `json.load` on 6,500 made-up stores and 4,000 broken ones: it refuses what `json` refuses. The suite holds
+twenty-one checks of it.
+
+**What the reviews found.** Nine readers who had not written it looked for an answer that differs, each at a part
+of it, and found none with the stores as they are. The first five found dense places that had grown slower, which
+is why the rows are now read in the order filed, and stores no builder writes that were read otherwise than
+before: a whole number filed as null was cast to some other number, text in a number's place was measured from, a
+table filed before the names of its places could not be read. The first is refused again as before, the second is
+a missing number, and the third is read. A latitude that is not a number now finds no contour, where it had listed
+them all "nan" miles off. The other four, whose findings were each tried again by a reader of their own, found
+that where the file of a county's wells is missing every page in reach of that county stopped with an error, where
+the county had been passed over before: it is passed over again. They found the brackish zones read anew for each
+of the two lines that ask for them, some 40 ms more on a page beside one of the long zones, as a twentieth of the
+State is: their outlines are now arrays, read once, and those lines take less time than before the change. Those
+who read the callers ran the portal's own suite on both codes (1,810 requests, the same answers but for temporary
+paths, random passwords and the clock), asked 319 kinds of request beside the pages, and called 124 of the
+modules' functions at 674 places, and found nothing. And they broke the reader, the grid and the layers in 85
+small ways, one at a time, to see what the suite notices: the thirteen checks there were noticed 50 of them. With
+eight of our own that makes 93, and the twenty-one checks there are now notice 88 of them; the other five change
+how fast a thing is read or which guard refuses it, not what is told.
+
+**What to know when writing a reader.** Ask `packedrows.load` for a table by name where it is long and a page
+reads little of it. A row it gives is made anew: write nothing into it, keep what is worked from it in an array or
+a list beside the table, and compare rows by a key, not by identity. For many rows ask at once: `rows_within` for
+those round a place, `Keyed.many` for those of many keys; nearest first and one by one reads the same block again
+and again. A table that a page reads by the hundred is asked for as `plain`, in small blocks that are not
+compressed. A column of whole numbers goes through `packedrows.whole`, which refuses a missing one and a fraction.
+A table that will be searched by its places or its boxes is read with `at` or `corners`: the search refuses one
+read without them.
+
+**What is left.** The Commission's production index and the recent months (403 and 334 MB) are as they were: no
+site line reads them. After a first parcel the polygon layers still hold some 680,000 small objects: the parts of
+their shapes, the lists of their grid's index, the features and their boxes.

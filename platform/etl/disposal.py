@@ -19,33 +19,28 @@ groundwater. The site line says so. Nothing is stamped.
 from __future__ import annotations
 
 import functools
-import json
 import math
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import packedrows                                                          # noqa: E402
 import pointgrid                                                           # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "disposal_wells.json")
 MILE_M = 1609.344
 RADIUS_M = 5 * MILE_M
-CELL = 0.1                      # degrees; the bucket grid over the points
 
 
 @functools.lru_cache(maxsize=1)
 def _load():
-    """(meta, wells, {cell: [index]}) or ({}, [], {}) without the file."""
+    """(meta, the wells as Points, their grid) or ({}, [], {}) without the file."""
     if not os.path.exists(PATH):
         return {}, [], {}
-    with open(PATH, encoding="utf-8") as fh:
-        d = json.load(fh)
-    wells = d.get("wells") or []
-    grid: dict = {}
-    for i, w in enumerate(wells):
-        grid.setdefault((int(math.floor(w["lat"] / CELL)), int(math.floor(w["lon"] / CELL))), []).append(i)
-    return d.get("meta") or {}, wells, grid
+    d = packedrows.load(PATH, "wells", at=("lat", "lon"))
+    wells = pointgrid.Points.of(d.get("wells") or [])
+    return d.get("meta") or {}, wells, pointgrid.grid(wells)
 
 
 def reload() -> None:
@@ -79,25 +74,18 @@ def nearby(lat, lon, radius_m: float = RADIUS_M) -> dict | None:
         return None
     if not (math.isfinite(la) and math.isfinite(lo)):
         return None
-    span = int(math.ceil(radius_m / (111_320.0 * CELL))) + 1
-    r0, c0 = int(math.floor(la / CELL)), int(math.floor(lo / CELL))
     best, best_m, com, com_m, n1, n2 = None, radius_m, None, radius_m, set(), set()
-    for r in range(r0 - span, r0 + span + 1):
-        for c in range(c0 - span, c0 + span + 1):
-            for i in grid.get((r, c), ()):
-                w = wells[i]
-                d = pointgrid.distance_m(la, lo, w["lat"], w["lon"])
-                if d >= radius_m:
-                    continue
-                key = w.get("api") or (w["lat"], w["lon"])
-                if d < MILE_M:
-                    n1.add(key)
-                if d < 2 * MILE_M:
-                    n2.add(key)
-                # The same well on both layers at the same spot is the commercial facility it is.
-                if d < best_m or (best is not None and d == best_m and w.get("kind") == "commercial" and w.get("api") == best.get("api")):
-                    best, best_m = w, d
-                if w.get("kind") == "commercial" and d < com_m:
-                    com, com_m = w, d
+    for w, d in pointgrid.rows_within(wells, grid, la, lo, radius_m):
+        key = w.get("api") or (w["lat"], w["lon"])
+        if d < MILE_M:
+            n1.add(key)
+        if d < 2 * MILE_M:
+            n2.add(key)
+        # The same well on both layers at the same spot is the commercial facility it is.
+        if d < best_m or (best is not None and d == best_m and w.get("kind") == "commercial"
+                          and w.get("api") == best.get("api")):
+            best, best_m = w, d
+        if w.get("kind") == "commercial" and d < com_m:
+            com, com_m = w, d
     return {"nearest": {"well": best, "m": round(best_m, 1)} if best else None, "within_1mi": len(n1), "within_2mi": len(n2),
             "commercial": {"well": com, "m": round(com_m, 1)} if com else None, "searched_m": radius_m}

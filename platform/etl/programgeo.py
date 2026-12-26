@@ -25,6 +25,8 @@ import json
 import math
 import os
 
+import packedrows
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 HUD_PATH = os.path.join(ROOT, "data", "incentives", "hud_lihtc_2026_tx.json.gz")
 NMTC_PATH = os.path.join(ROOT, "data", "incentives", "nmtc_lic_tx.json.gz")
@@ -37,8 +39,7 @@ EARTH_M = 6_371_008.8
 def _hud() -> dict | None:
     if not os.path.exists(HUD_PATH):
         return None
-    with gzip.open(HUD_PATH, "rt", encoding="utf-8") as fh:
-        d = json.load(fh)
+    d = packedrows.load(HUD_PATH, "dda", corners=packedrows.boxed)
     d["qct_set"] = set(d.get("qct") or [])
     return d
 
@@ -55,8 +56,7 @@ def _nmtc() -> dict | None:
 def _usda() -> dict | None:
     if not os.path.exists(USDA_PATH):
         return None
-    with gzip.open(USDA_PATH, "rt", encoding="utf-8") as fh:
-        return json.load(fh)
+    return packedrows.load(USDA_PATH, "areas", corners=packedrows.boxed)
 
 
 def reload() -> None:
@@ -107,10 +107,8 @@ def dda_at(lat, lon) -> dict | None:
         return None
     pad = BOUNDARY_M / 111_000.0 * 2
     hit, near = None, []
-    for z in d.get("dda") or []:
-        b = z["bbox"]
-        if lo < b[0] - pad or lo > b[2] + pad or la < b[1] - pad or la > b[3] + pad:
-            continue
+    ddas = d.get("dda") or []
+    for z in (ddas[i] for i in packedrows.touching(ddas, lo - pad, la - pad, lo + pad, la + pad)):
         if _inside(lo, la, z["rings"]) and hit is None:
             hit = z
         if _edge_m(lo, la, z["rings"]) <= BOUNDARY_M:
@@ -191,10 +189,8 @@ def usda_at(lat, lon) -> dict | None:
         return None
     pad = BOUNDARY_M / 111_000.0 * 2
     inside, near, eff = False, False, None
-    for a in d.get("areas") or []:
-        b = a["bbox"]
-        if lo < b[0] - pad or lo > b[2] + pad or la < b[1] - pad or la > b[3] + pad:
-            continue
+    areas = d.get("areas") or []
+    for a in (areas[i] for i in packedrows.touching(areas, lo - pad, la - pad, lo + pad, la + pad)):
         if not inside and _inside(lo, la, a["rings"]):
             inside, eff = True, a.get("effective")
         if not near and _edge_m(lo, la, a["rings"]) <= BOUNDARY_M:

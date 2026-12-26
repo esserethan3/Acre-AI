@@ -27,7 +27,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import uic                                                                 # noqa: E402
-from pointgrid import MILE_M, within                                       # noqa: E402
+from pointgrid import MILE_M, rows_within                                  # noqa: E402
 
 KINDS = {5: ("liquid hydrocarbon storage well in a salt formation", "liquid hydrocarbon storage wells in a salt formation",
              "Statewide Rule 95"),
@@ -58,7 +58,7 @@ def near(lat, lon) -> dict | None:
         lat, lon = float(lat), float(lon)
     except (TypeError, ValueError):
         return None
-    close = [(rows[i], d) for i, d in within(rows, g, lat, lon, RINGS_MI[-1] * MILE_M)]
+    close = rows_within(rows, g, lat, lon, RINGS_MI[-1] * MILE_M)
     kept = [(w, d) for w, d in close if w["type"] in KINDS]
     if not kept:
         return None

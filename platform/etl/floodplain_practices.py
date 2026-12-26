@@ -21,6 +21,7 @@ import os
 import re
 
 import nfip_communities
+import packedrows
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "floodplain_practices.json")
@@ -48,8 +49,7 @@ def _load():
         d = json.load(fh)
     names = {}
     if os.path.exists(COUNTIES):
-        with open(COUNTIES, encoding="utf-8") as fh:
-            names = {f["properties"]["fips"]: f["properties"]["name"] for f in json.load(fh)["features"]}
+        names = {p["fips"]: p["name"] for p in packedrows.properties(COUNTIES)}
     cols = d.get("columns") or []
     counties = {county_key(names[f]): dict(zip(cols, r)) for f, r in (d.get("counties") or {}).items() if f in names}
     munis = {k: dict(zip(cols, r)) for k, r in (d.get("municipalities") or {}).items()}

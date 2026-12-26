@@ -163,11 +163,8 @@ def _permit_reported(nid: str):
     outfall average under it. Summing outfalls would double-count a works that
     reports the same treated flow at more than one discharge point, and this
     module would rather understate a measurement than invent one."""
-    d = dmrflow._load()                                       # noqa: SLF001 - same store, one loader
     best = None
-    for key, rec in (d.get("outfalls") or {}).items():
-        if not key.startswith(f"{nid}/"):
-            continue
+    for rec in dmrflow.of_permit(nid):
         v = _f(((rec or {}).get("avg") or {}).get("mean_mgd"))
         if v is not None and (best is None or v > best):
             best = v
@@ -186,11 +183,8 @@ def _gate(design, reported):
 def _permit_limit(nid: str):
     """The stated effluent limit on the average base, taken as the largest across
     the permit's outfalls — the works-level limit rather than one leg of it."""
-    d = dmrflow._load()                                       # noqa: SLF001
     best = None
-    for key, rec in (d.get("outfalls") or {}).items():
-        if not key.startswith(f"{nid}/"):
-            continue
+    for rec in dmrflow.of_permit(nid):
         v = _f(((rec or {}).get("avg") or {}).get("limit_mgd"))
         if v is not None and (best is None or v > best):
             best = v

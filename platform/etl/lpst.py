@@ -15,14 +15,14 @@ is clean. No site is named: the store keeps no name or address. Nothing is stamp
 from __future__ import annotations
 
 import functools
-import json
 import os
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 PATH = os.path.join(ROOT, "data", "water", "lpst_sites.json")
-from pointgrid import MILE_M, grid, within  # noqa: E402
+import packedrows  # noqa: E402
+from pointgrid import MILE_M, Points, grid, rows_within  # noqa: E402
 
 RADIUS_M = 2000.0                 # envscreen.RADII["petroleum_tanks_m"]: the radius the tanks are searched at
 CONFLICT_MI = 1.0                 # countyplace.CONFLICT_MI
@@ -44,20 +44,23 @@ def _placed(r: dict) -> bool:
 def _load():
     if not os.path.exists(PATH):
         return {}, [], {}, {}
-    with open(PATH, encoding="utf-8") as fh:
-        d = json.load(fh)
-    recs = list(d.get("releases") or [])
-    placed = [r for r in recs if _placed(r)]
+    placed: list[bool] = []
     counties: dict[str, dict[str, int]] = {}
-    for r in recs:
-        c = counties.setdefault(str(r.get("county") or "").lower(), {"releases": 0, "open": 0, "unplaced": 0,
-                                                                     "unplaced_open": 0})
-        c["releases"] += 1
-        c["open"] += bool(r.get("open"))
-        if not _placed(r):
-            c["unplaced"] += 1
-            c["unplaced_open"] += bool(r.get("open"))
-    return d.get("meta") or {}, placed, grid(placed), counties
+
+    def each(block: list) -> None:
+        for r in block:
+            c = counties.setdefault(str(r.get("county") or "").lower(), {"releases": 0, "open": 0, "unplaced": 0,
+                                                                         "unplaced_open": 0})
+            c["releases"] += 1
+            c["open"] += bool(r.get("open"))
+            placed.append(_placed(r))
+            if not placed[-1]:
+                c["unplaced"] += 1
+                c["unplaced_open"] += bool(r.get("open"))
+
+    d = packedrows.load(PATH, "releases", at=("lat", "lon"), each=each)
+    pts = Points.of(d.get("releases"), keep=placed)
+    return d.get("meta") or {}, pts, grid(pts), counties
 
 
 def reload() -> None:
@@ -82,7 +85,7 @@ def near(lat, lon, radius_m: float = RADIUS_M) -> list:
         float(lat), float(lon)
     except (TypeError, ValueError):
         return []
-    return [(pts[i], d) for i, d in within(pts, g, lat, lon, radius_m)]
+    return rows_within(pts, g, lat, lon, radius_m)
 
 
 def _dist(m: float) -> str:

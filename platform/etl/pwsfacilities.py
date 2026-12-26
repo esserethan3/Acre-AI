@@ -23,9 +23,10 @@ SDWIS names the seller it should be put to.
 from __future__ import annotations
 
 import functools
-import json
 import os
 import re
+
+import packedrows
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "pws", "facilities.json")
@@ -42,8 +43,7 @@ ORDER = ("wells_active", "intakes_active", "springs_active", "treatment_plants_a
 def _load() -> dict:
     if not os.path.exists(PATH):
         return {}
-    with open(PATH, encoding="utf-8") as fh:
-        return json.load(fh)
+    return packedrows.load(PATH, "systems")
 
 
 def reload() -> None:

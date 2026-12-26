@@ -19,6 +19,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import packedrows                                                          # noqa: E402
 import pointgrid                                                           # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -42,28 +43,28 @@ def county_key(name) -> str:
 
 @functools.lru_cache(maxsize=1)
 def _load():
-    """(meta, positioned rows, their grid, rows by county key); empty without the file."""
+    """(meta, the positioned reports as Points, their grid, every report, the places in it of each county's by its key);
+    empty without the file."""
     if not os.path.exists(PATH):
-        return {}, [], {}, {}
-    with open(PATH, encoding="utf-8") as fh:
-        d = json.load(fh)
+        return {}, [], {}, [], {}
+    fips: list = []
+    d = packedrows.load(PATH, "events", at=("lat", "lon"), fields="columns",
+                        each=lambda block: fips.extend(r.get("counties") or [] for r in block))
     names = {}
     if os.path.exists(COUNTIES):
-        with open(COUNTIES, encoding="utf-8") as fh:
-            names = {f["properties"]["fips"]: f["properties"]["name"] for f in json.load(fh)["features"]}
-    cols = d.get("columns") or []
-    rows = [dict(zip(cols, e)) for e in d.get("events", [])]
-    pts = [r for r in rows if r.get("lat") is not None and r.get("lon") is not None]
+        names = {p["fips"]: p["name"] for p in packedrows.properties(COUNTIES)}
+    pts = pointgrid.Points.of(d.get("events") or [])
     by_county: dict[str, list] = {}
-    for r in rows:
-        for f in r.get("counties") or []:
+    for i, fs in enumerate(fips):
+        for f in fs:
             if f in names:
-                by_county.setdefault(county_key(names[f]), []).append(r)
-    return d.get("meta") or {}, pts, pointgrid.grid(pts), by_county
+                by_county.setdefault(county_key(names[f]), []).append(i)
+    return d.get("meta") or {}, pts, pointgrid.grid(pts), d.get("events") or [], by_county
 
 
 def reload() -> None:
     _load.cache_clear()
+    _county.cache_clear()
     _marks.cache_clear()
     _multi.cache_clear()
     _assist.cache_clear()
@@ -75,12 +76,13 @@ def meta() -> dict:
 
 def near(lat, lon, radius_m: float = RADIUS_M) -> list[dict]:
     """Every report whose begin position lies inside the radius, nearest first, each with its distance as m."""
-    _, pts, g, _ = _load()
-    return [dict(pts[i], m=d) for i, d in pointgrid.within(pts, g, lat, lon, radius_m)]
+    pts, g = _load()[1:3]
+    return [dict(r, m=d) for r, d in pointgrid.rows_within(pts, g, lat, lon, radius_m)]
 
 
 def in_county(name) -> list[dict]:
-    return list(_load()[3].get(county_key(name), []))
+    rows, by_county = _load()[3:]
+    return [rows[i] for i in by_county.get(county_key(name), [])]
 
 
 def summary(rows: list[dict]) -> dict:
@@ -95,16 +97,25 @@ def summary(rows: list[dict]) -> dict:
             "latest": latest}
 
 
+@functools.lru_cache(maxsize=None)
+def _county(key: str) -> dict | None:
+    rows = in_county(key)
+    return summary(rows) if rows else None
+
+
+def county_summary(name) -> dict | None:
+    """summary of a county's reports; None where it has none. Kept once worked, for they lie all over the store and
+    every page in the county asks for it: not to be written into."""
+    return _county(county_key(name))
+
+
 @functools.lru_cache(maxsize=1)
 def _marks():
     """(meta, events by id, positioned marks, their grid) from build_high_water_marks.py; empty without the file."""
     if not os.path.exists(MARKS):
         return {}, {}, [], {}
-    with open(MARKS, encoding="utf-8") as fh:
-        d = json.load(fh)
-    cols = d.get("columns") or []
-    rows = [dict(zip(cols, m)) for m in d.get("marks", [])]
-    pts = [r for r in rows if r.get("lat") is not None and r.get("lon") is not None]
+    d = packedrows.load(MARKS, "marks", at=("lat", "lon"), fields="columns")
+    pts = pointgrid.Points.of(d.get("marks") or [])
     return d.get("meta") or {}, d.get("events") or {}, pts, pointgrid.grid(pts)
 
 
@@ -115,7 +126,8 @@ def marks_meta() -> dict:
 def marks_near(lat, lon, radius_m: float = MARK_RADIUS_M) -> list[dict]:
     """USGS high-water marks inside the radius, nearest first, each with its distance as m and its event's name."""
     _, evs, pts, g = _marks()
-    return [dict(pts[i], m=d, event=(evs.get(str(pts[i]["event_id"])) or {}).get("name")) for i, d in pointgrid.within(pts, g, lat, lon, radius_m)]
+    return [dict(r, m=d, event=(evs.get(str(r["event_id"])) or {}).get("name"))
+            for r, d in pointgrid.rows_within(pts, g, lat, lon, radius_m)]
 
 
 @functools.lru_cache(maxsize=1)
@@ -129,8 +141,7 @@ def _multi():
     cols = d.get("columns") or []
     names = {}
     if os.path.exists(COUNTIES):
-        with open(COUNTIES, encoding="utf-8") as fh:
-            names = {f["properties"]["fips"]: f["properties"]["name"] for f in json.load(fh)["features"]}
+        names = {p["fips"]: p["name"] for p in packedrows.properties(COUNTIES)}
     tracts = {t: dict(zip(cols, row)) for t, row in (d.get("tracts") or {}).items()}
     counties = {county_key(names[f]): dict(zip(cols, row)) for f, row in (d.get("counties") or {}).items() if f in names}
     return d.get("meta") or {}, tracts, counties, d.get("tract20_to_10only") or {}

@@ -18,13 +18,13 @@ from __future__ import annotations
 
 import datetime as _dt
 import functools
-import gzip
 import json
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from pointgrid import MILE_M, grid, within                                 # noqa: E402
+import packedrows                                                          # noqa: E402
+from pointgrid import MILE_M, Points, grid, rows_within                    # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "uic_wells.json.gz")
@@ -42,9 +42,8 @@ def _rows():
     """(meta, every UIC record as a dict, located or not); ({}, []) without the store."""
     if not os.path.exists(PATH):
         return {}, []
-    with gzip.open(PATH, "rt", encoding="utf-8") as fh:
-        d = json.load(fh) or {}
-    return d.get("meta") or {}, [dict(zip(KEYS, r)) for r in d.get("wells") or []]
+    d = packedrows.load(PATH, "wells", at=("lat", "lon"), plain=True, fields=KEYS)
+    return d.get("meta") or {}, d.get("wells") or []
 
 
 @functools.lru_cache(maxsize=1)
@@ -53,19 +52,20 @@ def _load():
     m, rows = _rows()
     if not m and not rows:
         return {}, [], {}
-    located = [r for r in rows if r["lat"] is not None and r["lon"] is not None]
+    located = Points.of(rows)
     return m, located, grid(located)
 
 
 @functools.lru_cache(maxsize=1)
 def _numbers():
-    """The records by UIC number, and by API number where exactly one record carries it."""
+    """Which record a UIC number is, and which an API number is where exactly one record carries it."""
     _m, rows = _rows()
-    by_api = {}
-    for r in rows:
+    by_uic, by_api = {}, {}
+    for i, r in enumerate(rows):
+        by_uic[r["uic"]] = i
         if r["api"]:
-            by_api.setdefault(r["api"], []).append(r)
-    return {r["uic"]: r for r in rows}, {a: rs[0] for a, rs in by_api.items() if len(rs) == 1}
+            by_api.setdefault(r["api"], []).append(i)
+    return by_uic, {a: at[0] for a, at in by_api.items() if len(at) == 1}
 
 
 def reload() -> None:
@@ -80,10 +80,10 @@ def permit(uic_no=None, api10=None) -> tuple[dict, str] | None:
     digit short, and the zero-padded number is a different well in another county."""
     by_uic, by_api = _numbers()
     if uic_no and uic_no in by_uic:
-        return by_uic[uic_no], "uic"
+        return _rows()[1][by_uic[uic_no]], "uic"
     a = str(api10 or "")
     if len(a) == 10 and a[2:] in by_api:
-        return by_api[a[2:]], "api"
+        return _rows()[1][by_api[a[2:]]], "api"
     return None
 
 
@@ -137,7 +137,7 @@ def nearby(lat, lon, radius_m: float = RADIUS_M) -> dict | None:
         float(lat), float(lon)
     except (TypeError, ValueError):
         return None
-    near = [(rows[i], d) for i, d in within(rows, g, lat, lon, radius_m)]
+    near = rows_within(rows, g, lat, lon, radius_m)
     disp = [(w, d) for w, d in near if w["type"] in DISPOSAL]
     live = [(w, d) for w, d in disp if w["active"] and not w["plugged"]]
     rep = [(w, d) for w, d in disp if w["months"]]
@@ -201,8 +201,7 @@ def tests_near(lat, lon, radius_m: float = RADIUS_M) -> dict | None:
     except (TypeError, ValueError):
         return None
     bhp, srt = [], []
-    for i, _d in within(rows, g, lat, lon, radius_m):
-        w = rows[i]
+    for w, _d in rows_within(rows, g, lat, lon, radius_m):
         t = tests.get(w["uic"]) if w["type"] in DISPOSAL else None
         if not t:
             continue

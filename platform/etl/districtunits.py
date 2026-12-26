@@ -20,13 +20,12 @@ never how much may be pumped.
 from __future__ import annotations
 
 import functools
-import json
-import math
 import os
 from collections import Counter
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import packedrows                                                          # noqa: E402
 import pointgrid                                                           # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -35,21 +34,14 @@ PERMITS = os.path.join(ROOT, "data", "water", "district_drilling_permits.json")
 MILE_KM = 1.609344
 
 
-def _read(path: str) -> dict:
-    if not os.path.exists(path):
-        return {}
-    with open(path, encoding="utf-8") as fh:
-        return json.load(fh) or {}
-
-
 @functools.lru_cache(maxsize=1)
 def _units() -> dict:
-    return _read(UNITS)
+    return packedrows.load(UNITS, "units", corners=packedrows.boxed) if os.path.exists(UNITS) else {}
 
 
 @functools.lru_cache(maxsize=1)
 def _permits() -> dict:
-    return _read(PERMITS)
+    return packedrows.load(PERMITS, "permits", at=("lat", "lon")) if os.path.exists(PERMITS) else {}
 
 
 def reload() -> None:
@@ -95,10 +87,8 @@ def unit_at(lat, lon) -> dict | None:
     if not c or not d:
         return None
     y, x = c
-    for u in d.get("units") or []:
-        b = u.get("bbox")
-        if not b or x < b[0] or x > b[2] or y < b[1] or y > b[3]:
-            continue
+    units = d.get("units") or []
+    for u in (units[i] for i in packedrows.touching(units, x, y, x, y)):
         if u.get("rings") and _inside(u["rings"][0], x, y):
             return u
     return None
@@ -155,9 +145,8 @@ def permits_within(lat, lon, radius_km: float = MILE_KM) -> list[tuple[float, di
     y, x = c
     box = radius_km / 100.0
     out = []
-    for p in d.get("permits") or []:
-        if p.get("lat") is None or abs(p["lat"] - y) > box or abs(p["lon"] - x) > box:
-            continue
+    permits = d.get("permits") or []
+    for p in (permits[i] for i in packedrows.close(permits, y, x, box, box)):
         km = _km(y, x, p["lat"], p["lon"])
         if km <= radius_km:
             out.append((km, p))

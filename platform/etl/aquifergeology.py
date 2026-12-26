@@ -37,12 +37,13 @@ picked" is what the record says, and it is what this reports.
 from __future__ import annotations
 
 import functools
-import json
 import os
 import sys
+from collections.abc import Mapping
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from pointgrid import MILE_M, grid, within  # noqa: E402
+import packedrows  # noqa: E402
+from pointgrid import MILE_M, Points, grid, rows_within  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "bracs_geology.json")
@@ -68,46 +69,70 @@ def _load():
     """(meta, wells, index, by_well) or ({}, [], {}, {}) with no store."""
     if not os.path.exists(PATH):
         return {}, [], {}, {}
-    with open(PATH, encoding="utf-8") as fh:
-        d = json.load(fh)
-    # The store writes wells columnar under a declared field order; rebuild the
-    # dicts here so every reader downstream sees names, not positions.
-    fields = d.get("well_fields")
-    rows = d.get("wells", [])
-    if fields:
-        wells = [dict(zip(fields, r)) for r in rows]
-    else:                                   # an older store, still a list of dicts
-        wells = list(rows)
-    wells = [w for w in wells if w.get("lat") is not None and w.get("lon") is not None]
-    idx = grid(wells)
-    tables = d.get("tables", {})
-    by: dict[int, dict] = {}
-
-    def add(key, rows, namer):
-        for r in rows:
-            by.setdefault(r[0], {}).setdefault(key, []).append(namer(r))
-
-    add("strat", d.get("strat", []),
-        lambda r: {"unit": _name(tables.get("formation"), r[1]), "top_ft": r[2], "bot_ft": r[3],
-                   "source": _name(tables.get("source"), r[4]), "study": _name(tables.get("study"), r[5])})
-    add("litho", d.get("litho", []),
-        lambda r: {"unit": _name(tables.get("lithology"), r[1]), "top_ft": r[2], "bot_ft": r[3],
-                   "source": _name(tables.get("source"), r[4]), "study": _name(tables.get("study"), r[5])})
-    add("calc_tds", d.get("calc_tds", []),
-        lambda r: {"formation": _name(tables.get("formation"), r[1]), "depth_ft": r[2],
-                   "method": _name(tables.get("tds_method"), r[3]), "tds": r[4]})
-    for rec in d.get("measured", []):
-        by.setdefault(rec["id"], {}).setdefault("measured", []).append(rec)
-    return d.get("meta", {}), wells, idx, by
+    # The store writes wells columnar under a declared field order; they come back as dicts here so every reader
+    # downstream sees names, not positions.
+    six = {"columns": 6}
+    d = packedrows.load(PATH, {"wells": {"at": ("lat", "lon"), "fields": "well_fields"},
+                               "strat": six, "litho": six, "calc_tds": six})
+    wells = Points.of(d.get("wells"))
+    return d.get("meta", {}), wells, grid(wells), _Carried(d)
 
 
-def _name(table, i):
-    if table is None or i is None:
-        return None
-    try:
-        return table[i]
-    except (IndexError, TypeError):
-        return None
+# What each table's record holds: the name of a place, and the list of names its number stands for (None for a figure).
+_PICK = (("unit", "formation"), ("top_ft", None), ("bot_ft", None), ("source", "source"), ("study", "study"))
+RECORDS = {"strat": _PICK, "litho": (("unit", "lithology"),) + _PICK[1:],
+           "calc_tds": (("formation", "formation"), ("depth_ft", None), ("method", "tds_method"), ("tds", None))}
+
+
+class _Carried(Mapping):
+    """{a well's id: {"strat", "litho", "calc_tds", "measured": its records, in the order filed}}, a key only where it
+    has any. The first three tables are 612,186 rows of numbers: they are kept as arrays in the order of the wells,
+    and a well's records are made when they are asked for."""
+
+    def __init__(self, d: dict):
+        import numpy as np
+        names = d.get("tables") or {}
+        self._tables: dict = {}
+        for key, places in RECORDS.items():
+            cols = d.get(key) or []
+            if not len(cols) or not len(cols[0]):
+                continue
+            order = np.argsort(cols[0], kind="stable")
+            ids, first = np.unique(packedrows.whole(cols[0][order], np.int64), return_index=True)
+            kept = [(place, names.get(table) or [] if table else None,
+                     np.where(np.isnan(c), -1, c).astype(np.int32)[order] if table else c[order])
+                    for (place, table), c in zip(places, cols[1:])]
+            self._tables[key] = (ids, np.append(first, len(order)).astype(np.int32), kept)
+        self._measured: dict[int, list] = {}
+        for rec in d.get("measured") or []:
+            self._measured.setdefault(rec["id"], []).append(rec)
+
+    def __getitem__(self, i) -> dict:
+        import numpy as np
+        out = {}
+        for key, (ids, first, kept) in self._tables.items():
+            j = int(np.searchsorted(ids, i))
+            if j == len(ids) or ids[j] != i:
+                continue
+            a, z = first[j], first[j + 1]
+            cols = [[names[n] if 0 <= n < len(names) else None for n in c[a:z].tolist()] if names is not None
+                    else [None if x != x else x for x in c[a:z].tolist()] for _place, names, c in kept]
+            places = [place for place, _names, _c in kept]
+            out[key] = [dict(zip(places, r)) for r in zip(*cols)]
+        if i in self._measured:
+            out["measured"] = self._measured[i]
+        if not out:
+            raise KeyError(i)
+        return out
+
+    def _ids(self) -> set:
+        return set(self._measured).union(*(ids.tolist() for ids, _first, _kept in self._tables.values()))
+
+    def __iter__(self):
+        return iter(sorted(self._ids()))
+
+    def __len__(self) -> int:
+        return len(self._ids())
 
 
 def meta() -> dict:
@@ -126,8 +151,7 @@ def nearby(lat, lon, radius_m: float = RADIUS_M) -> list | None:
     if not wells:
         return None
     out = []
-    for i, dist in within(wells, idx, lat, lon, radius_m):
-        w = wells[i]
+    for w, dist in rows_within(wells, idx, lat, lon, radius_m):
         rec = by.get(w["id"])
         if not rec:
             continue                      # a BRACS well with no geology picked

@@ -21,15 +21,13 @@ reading; and nothing here is water under this parcel.
 from __future__ import annotations
 
 import functools
-import gzip
-import json
-import math
 import os
 import re
 from collections import Counter
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import packedrows                                                          # noqa: E402
 import pointgrid                                                           # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -44,8 +42,7 @@ def short(district: str) -> str:
 def _load() -> dict:
     if not os.path.exists(PATH):
         return {}
-    with gzip.open(PATH, "rt", encoding="utf-8") as fh:
-        return json.load(fh) or {}  # rows carry a key only where the layer filed a value
+    return packedrows.load(PATH, "wells", at=("lat", "lon")) or {}   # a row has a key only where a value was filed
 
 
 def reload() -> None:
@@ -54,10 +51,6 @@ def reload() -> None:
 
 def meta() -> dict:
     return _load().get("meta") or {}
-
-
-def _km(lat1, lon1, lat2, lon2) -> float:
-    return pointgrid.distance_m(lat1, lon1, lat2, lon2) / 1000.0   # along the GRS80 ellipsoid (round 7, step 62)
 
 
 def within(lat, lon, radius_km: float = MILE_KM) -> list[tuple[float, dict]]:
@@ -69,14 +62,14 @@ def within(lat, lon, radius_km: float = MILE_KM) -> list[tuple[float, dict]]:
         lat, lon = float(lat), float(lon)
     except (TypeError, ValueError):
         return []
-    box = radius_km / 100.0
-    out = []
-    for w in d.get("wells") or []:
-        if w.get("lat") is None or w.get("lon") is None or abs(w["lat"] - lat) > box or abs(w["lon"] - lon) > box:
-            continue
-        km = _km(lat, lon, w["lat"], w["lon"])
-        if km <= radius_km:
-            out.append((km, w))
+    wells = d.get("wells") or packedrows.Rows()
+    if not wells:
+        return []
+    import numpy as np
+    box, la, lo = radius_km / 100.0, wells.at["lat"], wells.at["lon"]
+    ix = np.nonzero((abs(la - lat) <= box) & (abs(lo - lon) <= box))[0]    # a row without a place is nan: never within
+    kms = pointgrid.distances_m(lat, lon, la[ix], lo[ix]) / 1000.0        # along the GRS80 ellipsoid (round 7, step 62)
+    out = [(km, wells[i]) for km, i in zip(kms.tolist(), ix.tolist()) if km <= radius_km]
     out.sort(key=lambda t: t[0])
     return out
 

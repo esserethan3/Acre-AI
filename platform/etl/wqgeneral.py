@@ -14,14 +14,14 @@ store keeps none. Nothing is stamped.
 from __future__ import annotations
 
 import functools
-import json
 import os
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import packedrows                           # noqa: E402
 PATH = os.path.join(ROOT, "data", "water", "wq_general_permits.json")
-from pointgrid import MILE_M, grid, within  # noqa: E402
+from pointgrid import MILE_M, Points, grid, rows_within  # noqa: E402
 
 RADIUS_M = 5 * MILE_M
 CONFLICT_MI = 1.0                 # countyplace.CONFLICT_MI: a point further out than this disagrees with its record
@@ -33,13 +33,13 @@ ORDER = ("WW92", "WW50", "WW11", "WW31", "WW34", "WW13", "WW64", "SWD")
 @functools.lru_cache(maxsize=1)
 def _load():
     if not os.path.exists(PATH):
-        return {}, [], {}, {}
-    with open(PATH, encoding="utf-8") as fh:
-        d = json.load(fh)
-    recs = list(d.get("permits") or [])
-    placed = [r for r in recs if r.get("lat") is not None and r.get("lon") is not None
-              and r.get("off_county_mi") is not None and r["off_county_mi"] <= CONFLICT_MI]
-    return d.get("meta") or {}, placed, grid(placed), {r["permit"]: r for r in recs}
+        return {}, [], {}, {}, []
+    numbers: list = []
+    d = packedrows.load(PATH, "permits", at=("lat", "lon", "off_county_mi"),
+                        each=lambda block: numbers.extend(r["permit"] for r in block))
+    recs = d.get("permits") or packedrows.Rows()
+    placed = Points.of(recs, keep=recs.at["off_county_mi"] <= CONFLICT_MI if recs else None)
+    return d.get("meta") or {}, placed, grid(placed), {k: i for i, k in enumerate(numbers)}, recs
 
 
 def reload() -> None:
@@ -51,7 +51,9 @@ def meta() -> dict:
 
 
 def authorization(number) -> dict | None:
-    return _load()[3].get(str(number or "").strip().upper())
+    by, recs = _load()[3:]
+    i = by.get(str(number or "").strip().upper())
+    return None if i is None else recs[i]
 
 
 def words(program: str, n: int = 1) -> str:
@@ -62,14 +64,14 @@ def words(program: str, n: int = 1) -> str:
 
 def near(lat, lon, radius_m: float = RADIUS_M) -> list:
     """[(record, metres)] for the placed authorizations within the radius, nearest first, never an area-wide one."""
-    _m, pts, g, _by = _load()
+    pts, g = _load()[1:3]
     if not pts or lat is None or lon is None:
         return []
     try:
         float(lat), float(lon)
     except (TypeError, ValueError):
         return []
-    return [(pts[i], d) for i, d in within(pts, g, lat, lon, radius_m) if pts[i].get("program") not in NOT_NEAR]
+    return [(r, d) for r, d in rows_within(pts, g, lat, lon, radius_m) if r.get("program") not in NOT_NEAR]
 
 
 def _dist(m: float) -> str:

@@ -19,6 +19,8 @@ operator's Python 3.14 box where GDAL has no wheels.
 
 from __future__ import annotations
 import json, os, sys, glob
+from array import array
+from collections.abc import Iterator
 from typing import Any
 
 OVERLAY_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "overlays")
@@ -40,7 +42,52 @@ def _pip(lon: float, lat: float, ring: list) -> bool:
     return inside
 
 
+def _packed(d: dict) -> dict:
+    """Each object of a layer as json reads it (its object_hook): the "coordinates" of a feature's own polygon give way
+    to "rings", every ring as an array of its corners' x and one of their y. A corner takes 16 bytes so, and about 140
+    as json's lists of lists; the layers behind one site answer held some 450 MB of corners (2026-12-25)."""
+    g = d.get("geometry")
+    if isinstance(g, dict) and g.get("type") in ("Polygon", "MultiPolygon") and "coordinates" in g:
+        c = g.pop("coordinates") or []
+        g["rings"] = [[(array("d", [p[0] for p in r]), array("d", [p[1] for p in r])) for r in rings]
+                      for rings in ([c] if g["type"] == "Polygon" else c)]
+    return d
+
+
+def _whole(f: dict) -> dict:
+    """A packed feature as GeoJSON again."""
+    g = f.get("geometry")
+    if not g or "rings" not in g:
+        return f
+    polys = [[[[x, y] for x, y in zip(xs, ys)] for xs, ys in rings] for rings in g["rings"]]
+    out = {k: v for k, v in g.items() if k != "rings"}
+    return {**f, "geometry": {**out, "coordinates": polys[0] if g["type"] == "Polygon" else polys}}
+
+
+def _in_ring(lon: float, lat: float, xs, ys) -> bool:
+    """_pip for a packed ring: the same sum for every side, so the same answer."""
+    inside = False
+    if not xs:
+        return inside
+    xj, yj = xs[-1], ys[-1]
+    for xi, yi in zip(xs, ys):
+        if (yi > lat) != (yj > lat):
+            if lon < (xj - xi) * (lat - yi) / (yj - yi) + xi:
+                inside = not inside
+        xj, yj = xi, yi
+    return inside
+
+
+def _holds(lon: float, lat: float, geom: dict) -> bool:
+    """_in_geom for a packed geometry."""
+    return any(rings and _in_ring(lon, lat, *rings[0]) and not any(_in_ring(lon, lat, *h) for h in rings[1:])
+               for rings in geom.get("rings") or ())
+
+
 def _in_geom(lon: float, lat: float, geom: dict) -> bool:
+    """Whether the polygon holds the point, as GeoJSON gives it or packed (Overlays.near, whole=False)."""
+    if "rings" in geom:
+        return _holds(lon, lat, geom)
     t = geom.get("type")
     if t == "Polygon":
         polys = [geom["coordinates"]]
@@ -66,17 +113,34 @@ class Overlays:
 
     def __init__(self, directory: str = OVERLAY_DIR):
         self.directory = directory
-        self._layers: dict[str, Any] = {}       # each layer's GeoJSON, its grid, and its unboxed feature list
+        self._layers: dict[str, Any] = {}       # each layer's GeoJSON, its features packed, and its grid
 
     def layer_names(self) -> list[str]:
         return sorted(os.path.splitext(os.path.basename(p))[0]
                       for p in glob.glob(os.path.join(self.directory, "*.geojson")))
 
     def _layer(self, name: str) -> dict:
+        """The whole layer as its GeoJSON gives it, for a pass over all of it: a point is looked up without it."""
         if name not in self._layers:
             with open(os.path.join(self.directory, name + ".geojson"), encoding="utf-8") as fh:
                 self._layers[name] = json.load(fh)
         return self._layers[name]
+
+    def _features(self, name: str) -> list[dict]:
+        """The layer's features, each polygon packed (_packed): what a point is looked up in."""
+        key = "__features__" + name
+        if key not in self._layers:
+            with open(os.path.join(self.directory, name + ".geojson"), encoding="utf-8") as fh:
+                self._layers[key] = json.load(fh, object_hook=_packed).get("features", [])
+        return self._layers[key]
+
+    def properties(self, name: str) -> list[dict]:
+        """Every feature's properties, in the order filed."""
+        return [f.get("properties") or {} for f in self._features(name)]
+
+    def features(self, name: str, want) -> Iterator[dict]:
+        """The features whose properties want() takes, in the order filed, each as its GeoJSON gives it."""
+        return (_whole(f) for f in self._features(name) if want(f.get("properties") or {}))
 
     def meta(self, name: str) -> dict:
         p = os.path.join(self.directory, name + ".meta.json")
@@ -95,7 +159,7 @@ class Overlays:
         key = "__index__" + name
         if key not in self._layers:
             grid: dict = {}
-            for i, f in enumerate(self._layer(name).get("features", [])):
+            for i, f in enumerate(self._features(name)):
                 bb = f.get("bbox")
                 if not bb:
                     continue
@@ -109,7 +173,7 @@ class Overlays:
     def hits(self, lat: float, lon: float, layer: str) -> list[dict]:
         """Feature properties for every polygon in `layer` containing the point."""
         out = []
-        feats = self._layer(layer).get("features", [])
+        feats = self._features(layer)
         # Features without a bbox are never in the index, so they are tested
         # every time; everything else comes from the cell the point falls in.
         grid = self._index(layer)
@@ -126,16 +190,19 @@ class Overlays:
                 continue
             if not _bbox_ok(lon, lat, f.get("bbox")):
                 continue
-            if _in_geom(lon, lat, g):
+            if _holds(lon, lat, g):
                 out.append(f.get("properties") or {})
         return out
 
-    def near(self, lat: float, lon: float, layer: str, dlat: float, dlon: float) -> list[dict]:
+    def near(self, lat: float, lon: float, layer: str, dlat: float, dlon: float, whole: bool = True) -> list[dict]:
         """Every feature of `layer` whose bbox touches the box dlat/dlon
         degrees about the point — the candidates for a distance test the
         caller makes with the geometry. Features without a bbox are included,
-        as in hits(). Containment is not implied."""
-        feats = self._layer(layer).get("features", [])
+        as in hits(). Containment is not implied. whole=False gives them as
+        they are held (_packed; not to be changed), which saves making GeoJSON
+        of long boundaries that are only asked _in_geom and
+        coastalbarrier.edge_m."""
+        feats = self._features(layer)
         grid = self._index(layer)
         c = self._CELL
         idx: set = set()
@@ -153,7 +220,7 @@ class Overlays:
             if bb and (bb[0] > lon + dlon or bb[2] < lon - dlon or bb[1] > lat + dlat or bb[3] < lat - dlat):
                 continue
             if f.get("geometry"):
-                out.append(f)
+                out.append(_whole(f) if whole else f)
         return out
 
     def where(self, lat: float, lon: float) -> dict[str, list[dict]]:

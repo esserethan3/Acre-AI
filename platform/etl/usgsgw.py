@@ -11,10 +11,10 @@ two witnesses.
 from __future__ import annotations
 
 import functools
-import json
-import math
 import os
+from collections.abc import Mapping
 
+import packedrows
 import pointgrid
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -23,12 +23,12 @@ RADIUS_M = 2 * pointgrid.MILE_M
 
 
 @functools.lru_cache(maxsize=1)
-def _load() -> tuple[dict, dict]:
+def _load() -> tuple[dict, Mapping]:
     if not os.path.exists(PATH):
         return {"meta": {}, "sites": []}, {}
-    with open(PATH, encoding="utf-8") as fh:
-        d = json.load(fh)
-    return d, pointgrid.grid(d.get("sites") or [])
+    d = packedrows.load(PATH, "sites", at=("lat", "lon"))
+    d["sites"] = pointgrid.Points.of(d.get("sites") or [])
+    return d, pointgrid.grid(d["sites"])
 
 
 def reload() -> None:

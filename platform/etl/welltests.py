@@ -19,13 +19,12 @@ under 100 MCF a day may file no test, so the counts are a floor. No operator, le
 from __future__ import annotations
 
 import functools
-import gzip
-import json
 import math
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import packedrows                                                          # noqa: E402
 import pointgrid                                                           # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -43,17 +42,17 @@ def _load():
     if not os.path.exists(PATH):
         return {}, {}
     import numpy as np
-    with gzip.open(PATH, "rt", encoding="utf-8") as fh:
-        d = json.load(fh) or {}
+    d = packedrows.load(PATH, "api", "lat", "lon", "placed", "kind", "test", "state", "water", "liquid", "gas",
+                        numbers=True)
     meta = d.get("meta") or {}
     s = float(meta.get("position_scale") or 1e8)
-    cols = {"lat_deg": np.asarray(d.get("lat") or [], dtype=np.float64) / s,
-            "lon_deg": np.asarray(d.get("lon") or [], dtype=np.float64) / s,
-            "kind": np.asarray(d.get("kind") or [], dtype=np.int8),
-            "test": np.asarray(d.get("test") or [], dtype=np.int32),
-            "state": np.asarray(d.get("state") or [], dtype=np.int8),
-            "water": np.asarray(d.get("water") or [], dtype=np.int64),
-            "liquid": np.asarray(d.get("liquid") or [], dtype=np.int64)}
+    cols = {"lat_deg": np.asarray(d.get("lat", []), dtype=np.float64) / s,
+            "lon_deg": np.asarray(d.get("lon", []), dtype=np.float64) / s,
+            "kind": packedrows.whole(d.get("kind", []), np.int8),
+            "test": packedrows.whole(d.get("test", []), np.int32),
+            "state": packedrows.whole(d.get("state", []), np.int8),
+            "water": packedrows.whole(d.get("water", []), np.int64),
+            "liquid": packedrows.whole(d.get("liquid", []), np.int64)}
     return meta, cols
 
 

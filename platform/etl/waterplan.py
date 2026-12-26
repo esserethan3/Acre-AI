@@ -243,17 +243,15 @@ def planning_area_at(lat, lon, county=None, acres=None, cycle: str = "2027") -> 
     except (TypeError, ValueError):
         return None
     ov = _ov()
-    feats = ov._layer(WUG_LAYER).get("features", [])
     hit_props = ov.hits(lat, lon, WUG_LAYER)
     hit_ids = {p.get("ENTITY_ID") for p in hit_props}
     inside = []
-    for f in feats if hit_ids else ():
-        if (f.get("properties") or {}).get("ENTITY_ID") in hit_ids:
-            d: dict = dict(_props(f), inside_m=_boundary_m(f, lat, lon))
-            d["group"] = wug(d["id"], cycle)
-            inside.append(d)
-            if len(inside) == len(hit_ids):
-                break
+    for f in ov.features(WUG_LAYER, lambda p: p.get("ENTITY_ID") in hit_ids) if hit_ids else ():
+        d: dict = dict(_props(f), inside_m=_boundary_m(f, lat, lon))
+        d["group"] = wug(d["id"], cycle)
+        inside.append(d)
+        if len(inside) == len(hit_ids):
+            break
     inside.sort(key=lambda d: (d["name"] or "", d["entity_id"] or ""))
     r = parcel_radius_m(acres)
     near = []

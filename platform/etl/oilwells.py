@@ -26,7 +26,6 @@ water monthly. No operator or lease name or number is held.
 from __future__ import annotations
 
 import functools
-import gzip
 import json
 import math
 import os
@@ -35,6 +34,7 @@ import sys
 from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import packedrows                                                          # noqa: E402
 import pointgrid                                                           # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -63,14 +63,14 @@ def meta() -> dict:
 
 
 @functools.lru_cache(maxsize=8)
-def county(cc: str) -> list:
-    """The well bores of one API county code, [] where its store is absent. Eight are held at once: a big oil county's
-    file (Andrews, 26,097 well bores) holds about 100 MB once read, and a parcel's 3 mi rarely touches more than three."""
+def county(cc: str) -> packedrows.Rows:
+    """The well bores of one API county code, in the order of their numbers, none where its store is absent. Eight are
+    held at once, packed: a big oil county's file (Andrews, 26,097 well bores) holds 25 MB so, and about 100 MB as
+    objects. A parcel's 3 mi rarely touches more than three. The wells round a place lie all over the file, so the
+    blocks are small and not compressed."""
     p = os.path.join(DIR, f"{cc}.json.gz")
-    if not os.path.exists(p):
-        return []
-    with gzip.open(p, "rt", encoding="utf-8") as fh:
-        return (json.load(fh) or {}).get("wells") or []
+    d = packedrows.load(p, "wells", at=("lat", "lon"), plain=True) if os.path.exists(p) else {}
+    return d.get("wells") or packedrows.Rows()
 
 
 def reload() -> None:
@@ -95,11 +95,12 @@ def within(lat, lon, radius_m: float = RADIUS_MI * MILE_M):
     for cc, (s, w, n, e, _count) in (m.get("county_boxes") or {}).items():
         if la + dlat < s or la - dlat > n or lo + dlon < w or lo - dlon > e:
             continue
-        ws = [x for x in county(cc) if abs(x["lat"] - la) <= dlat and abs(x["lon"] - lo) <= dlon]
-        if not ws:
+        ws = county(cc)
+        ix = packedrows.close(ws, la, lo, dlat, dlon)
+        if not ix:
             continue
-        d = pointgrid.distances_m(la, lo, [x["lat"] for x in ws], [x["lon"] for x in ws])
-        out.extend((float(di), x) for di, x in zip(d, ws) if di < radius_m)
+        d = pointgrid.distances_m(la, lo, ws.at["lat"][ix], ws.at["lon"][ix]).tolist()
+        out.extend((di, ws[i]) for di, i in zip(d, ix) if di < radius_m)
     out.sort(key=lambda t: (t[0], t[1]["api"]))
     return out
 
@@ -290,15 +291,15 @@ def test_phrase(w: dict) -> str | None:
     return s
 
 
-def landing(lat, lon, w: dict) -> str | None:
+def landing(w: dict) -> str | None:
     """The formation a horizontal landed in (oildesign.landing_of), read from the well bores within its radius of the
-    well; they lie within RADIUS_MI and that radius of the parcel the well was found from."""
+    well."""
     import oildesign                                   # here, not above: oildesign reads this module's store
     if not w.get("horizontal"):
         return None
-    pool = [x for _d, x in (within(lat, lon, RADIUS_MI * MILE_M + oildesign.LANDING_RADIUS_M) or []) if x.get("forms")]
+    near = within(w["lat"], w["lon"], oildesign.LANDING_RADIUS_M) or []
     play = w.get("play") or oildesign.play_of(None, w["lat"], w["lon"])
-    return oildesign.landing_of(w, play, oildesign.landing_nearby(w, pool))
+    return oildesign.landing_of(w, play, [(d, x) for d, x in near if x.get("forms") and x["api"] != w["api"]])
 
 
 def describe_well(d: float, w: dict, landed: str | None = None) -> str:
@@ -398,10 +399,10 @@ def clause(lat, lon) -> str | None:
     filed = [(d, w) for d, w in near if _filed(w)] or near
     d0, w0 = filed[0]
     parts.append(("nearest with a completion on file: " if filed is not near else "nearest: ")
-                 + describe_well(d0, w0, landing(lat, lon, w0)))
+                 + describe_well(d0, w0, landing(w0)))
     if hz and not w0.get("horizontal"):
         dh, wh = next(((d, w) for d, w in filed if w.get("horizontal")), None) or next((d, w) for d, w in near if w.get("horizontal"))
-        parts.append("nearest horizontal: " + describe_well(dh, wh, landing(lat, lon, wh)))
+        parts.append("nearest horizontal: " + describe_well(dh, wh, landing(wh)))
     return (" — ".join(parts) + " — what each well's RRC filings and FracFocus disclosures say, as filed: not a title, "
             "lease or royalty record, a reserve estimate or a forecast; a lease's production is the lease's, never split "
             "among its wells, and Texas reports no produced water monthly")

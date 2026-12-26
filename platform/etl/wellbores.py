@@ -18,13 +18,12 @@ Nothing is stamped.
 from __future__ import annotations
 
 import functools
-import gzip
-import json
 import math
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import packedrows                                                          # noqa: E402
 import pointgrid                                                           # noqa: E402
 from pointgrid import MILE_M                                               # noqa: E402
 
@@ -38,15 +37,14 @@ def _load():
     if not os.path.exists(PATH):
         return {}, {}
     import numpy as np
-    with gzip.open(PATH, "rt", encoding="utf-8") as fh:
-        d = json.load(fh) or {}
     # narrow types keep 1.4 million wellbores near 35 MB in a long-running process. The degrees are float64: the store
     # keeps RRC's eight decimals (round 8, step 73), which float32 would round to about 0.7 m again at a Texas longitude
     width = {"api": np.int32, "w3": np.int16, "csg": np.int16, "toc": np.int16, "td": np.int32}
-    cols = {k: np.asarray(d.get(k) or [], dtype=t) for k, t in width.items()}
+    d = packedrows.load(PATH, "lat", "lon", *width, numbers=True)
+    cols = {k: packedrows.whole(d.get(k, []), t) for k, t in width.items()}
     scale = float((d.get("meta") or {}).get("position_scale") or 100_000)     # degrees × scale; 100,000 before round 8
-    cols["lat_deg"] = np.asarray(d.get("lat") or [], dtype=np.int64) / scale
-    cols["lon_deg"] = np.asarray(d.get("lon") or [], dtype=np.int64) / scale
+    cols["lat_deg"] = packedrows.whole(d.get("lat", []), np.int64) / scale
+    cols["lon_deg"] = packedrows.whole(d.get("lon", []), np.int64) / scale
     return d.get("meta") or {}, cols
 
 

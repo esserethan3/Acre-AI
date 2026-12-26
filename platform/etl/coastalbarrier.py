@@ -14,9 +14,13 @@ import math
 import os
 import sys
 
+import numpy as np
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import landoverlay  # noqa: E402
+import pointgrid  # noqa: E402
 
 LAYER = "cbrs"
 BUFFER_M = 6.096            # 20 feet: FWS's CBRS Buffer Zone
@@ -43,24 +47,23 @@ def meta() -> dict:
 
 
 def _rings(geom: dict):
+    """Each ring's x and y as arrays, of a polygon as landoverlay holds it (packed) or as GeoJSON gives it."""
     t, c = geom.get("type"), geom.get("coordinates") or []
+    for poly in geom.get("rings") or ():
+        for xs, ys in poly:
+            yield np.asarray(xs), np.asarray(ys)
     for poly in ([c] if t == "Polygon" else c if t == "MultiPolygon" else []):
-        yield from poly
+        for ring in poly:
+            yield np.array([p[0] for p in ring], dtype=np.float64), np.array([p[1] for p in ring], dtype=np.float64)
 
 
 def edge_m(lat: float, lon: float, geom: dict) -> float:
     """Metres from the point to the nearest edge of a polygon, on a plane about the point (longitude scaled by the cosine
-    of the latitude): at the scale of a parcel and a 20-foot buffer the plane is exact enough."""
+    of the latitude): at the scale of a parcel and a 20-foot buffer the plane is exact enough. Worked for all sides of
+    a ring at once: a water district's boundary has up to tens of thousands."""
     kx, ky = M_PER_DEG * math.cos(math.radians(lat)), M_PER_DEG
-    best = math.inf
-    for ring in _rings(geom):
-        for a, b in zip(ring, ring[1:]):
-            ax, ay = (a[0] - lon) * kx, (a[1] - lat) * ky
-            dx, dy = (b[0] - a[0]) * kx, (b[1] - a[1]) * ky
-            ll = dx * dx + dy * dy
-            t = 0.0 if ll == 0 else max(0.0, min(1.0, -(ax * dx + ay * dy) / ll))
-            best = min(best, math.hypot(ax + t * dx, ay + t * dy))
-    return best
+    return min((pointgrid.nearest_side((x[:-1] - lon) * kx, (y[:-1] - lat) * ky, (x[1:] - x[:-1]) * kx,
+                                       (y[1:] - y[:-1]) * ky) for x, y in _rings(geom)), default=math.inf)
 
 
 def reach_m(gross_acres=None) -> float:
@@ -85,7 +88,7 @@ def where(lat, lon, gross_acres=None) -> dict | None:
     dlat = (reach + 50) / M_PER_DEG
     dlon = (reach + 50) / (M_PER_DEG * max(0.2, math.cos(math.radians(lat))))
     inside, outside = [], []
-    for f in _ov().near(lat, lon, LAYER, dlat, dlon):
+    for f in _ov().near(lat, lon, LAYER, dlat, dlon, whole=False):
         g, p = f["geometry"], dict(f.get("properties") or {})
         d = edge_m(lat, lon, g)
         if landoverlay._in_geom(lon, lat, g):

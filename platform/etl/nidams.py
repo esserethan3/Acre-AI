@@ -20,15 +20,15 @@ Nothing is stamped.
 from __future__ import annotations
 
 import functools
-import json
 import os
 import re
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import packedrows                           # noqa: E402
 PATH = os.path.join(ROOT, "data", "water", "nid_dams.json")
-from pointgrid import MILE_M, grid, within  # noqa: E402
+from pointgrid import MILE_M, Points, grid, rows_within  # noqa: E402
 
 RADIUS_M = 5 * MILE_M             # outfalls.RADIUS_M, the outfalls line's radius
 NEAR_M = MILE_M
@@ -56,18 +56,13 @@ def _key(name) -> str:
     return re.sub(r"[^a-z]", "", str(name or "").lower())
 
 
-def _placed(r: dict) -> bool:
-    return (r.get("lat") is not None and r.get("lon") is not None and r.get("off_county_mi") is not None
-            and r["off_county_mi"] <= CONFLICT_MI)
-
-
 @functools.lru_cache(maxsize=1)
 def _load():
     if not os.path.exists(PATH):
         return {}, [], {}
-    with open(PATH, encoding="utf-8") as fh:
-        d = json.load(fh)
-    placed = [r for r in d.get("dams") or [] if _placed(r)]
+    d = packedrows.load(PATH, "dams", at=("lat", "lon", "off_county_mi"))
+    dams = d.get("dams") or packedrows.Rows()
+    placed = Points.of(dams, keep=dams.at["off_county_mi"] <= CONFLICT_MI if dams else None)
     return d.get("meta") or {}, placed, grid(placed)
 
 
@@ -88,7 +83,7 @@ def near(lat, lon, radius_m: float = RADIUS_M) -> list:
         _ = (float(lat), float(lon))
     except (TypeError, ValueError):
         return []
-    return [(pts[i], d) for i, d in within(pts, g, lat, lon, radius_m)]
+    return rows_within(pts, g, lat, lon, radius_m)
 
 
 def _dist(m: float) -> str:

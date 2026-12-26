@@ -19,13 +19,13 @@ does not mean no base flood elevation. Silent with neither within a mile. Nothin
 from __future__ import annotations
 
 import functools
-import gzip
-import json
 import math
 import os
 import sys
+from array import array
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import packedrows                                                          # noqa: E402
 import pointgrid                                                           # noqa: E402
 from coastalbarrier import reach_m                                         # noqa: E402  (the same parcel reach)
 
@@ -36,43 +36,58 @@ CELL = 0.02                                 # degrees, about 2 km: the index cel
 SMALL_WORDS = frozenset({"a", "an", "and", "at", "by", "for", "in", "of", "on", "the", "to"})
 
 
-def _rows(d: dict, key: str, cols_key: str) -> list[dict]:
-    cols = d.get(cols_key) or []
-    out = []
-    for a in d.get(key) or []:
-        ls = [p for p in a.get("lines") or [] if p]
-        if not ls:
-            continue
-        xs = [q[0] for p in ls for q in p]
-        ys = [q[1] for p in ls for q in p]
-        r = dict(zip(cols, a.get("p") or []))
-        r["_lines"] = ls
-        r["_bbox"] = (min(xs), min(ys), max(xs), max(ys))
-        out.append(r)
-    return out
+class Lines:
+    """The lines of one kind, held as the store's text (packedrows), each one's bounding box beside them, and which of
+    them touch each cell."""
 
+    def __init__(self):
+        self.columns, self.rows = [], []
+        self._corners, self._x, self._y = array("i"), array("d"), array("d")     # how many a line has; all their x, y
 
-def _index(rows: list[dict]) -> dict:
-    """{(row, col): [index]}: each line under every cell its bounding box touches."""
-    g: dict = {}
-    for i, r in enumerate(rows):
-        x0, y0, x1, y1 = r["_bbox"]
-        for cy in range(math.floor(y0 / CELL), math.floor(y1 / CELL) + 1):
-            for cx in range(math.floor(x0 / CELL), math.floor(x1 / CELL) + 1):
-                g.setdefault((cy, cx), []).append(i)
-    return g
+    def each(self, block: list) -> None:
+        """Takes a block of the lines as the store is read."""
+        for a in block:
+            pts = [q for p in a.get("lines") or [] for q in p]
+            self._corners.append(len(pts))
+            self._x.extend([q[0] for q in pts])
+            self._y.extend([q[1] for q in pts])
+
+    def held(self, rows, columns) -> Lines:
+        import numpy as np
+        n = np.array(self._corners, dtype=np.int64)
+        of = np.nonzero(n)[0]                                # the lines with a corner; one with none is in no cell
+        self.box = np.full((4, len(n)), np.nan)              # west, south, east, north
+        if len(of):
+            first, xs, ys = (np.cumsum(n) - n)[of], np.array(self._x, dtype=float), np.array(self._y, dtype=float)
+            self.box[:, of] = [np.minimum.reduceat(xs, first), np.minimum.reduceat(ys, first),
+                               np.maximum.reduceat(xs, first), np.maximum.reduceat(ys, first)]
+        corners = np.floor(self.box[:, of] / CELL).astype(int).tolist()
+        cells = [(cy, cx, i) for i, x0, y0, x1, y1 in zip(of.tolist(), *corners)
+                 for cy in range(y0, y1 + 1) for cx in range(x0, x1 + 1)]
+        self.cells = pointgrid.Cells(*np.array(cells, dtype=np.int64).reshape(-1, 3).T)
+        self.rows, self.columns = rows, columns or []
+        del self._corners, self._x, self._y
+        return self
+
+    def touching(self, x0: float, y0: float, x1: float, y1: float) -> list[tuple]:
+        """[(a line's fields, its parts)] for those whose bounding box touches the box."""
+        at = list(dict.fromkeys(self.cells.box(math.floor(y0 / CELL), math.floor(y1 / CELL),
+                                               math.floor(x0 / CELL), math.floor(x1 / CELL))))
+        w, s, e, n = self.box[:, at]
+        near = [i for i, ok in zip(at, ((x1 >= w) & (x0 <= e) & (y1 >= s) & (y0 <= n)).tolist()) if ok]
+        got = {i: self.rows[i] for i in sorted(near)}        # in the order filed: a block of the text holds many
+        return [(dict(zip(self.columns, got[i].get("p") or [])), [p for p in got[i]["lines"] if p]) for i in near]
 
 
 @functools.lru_cache(maxsize=1)
 def _load():
-    """(meta, base flood elevation lines, their index, cross-sections, their index); empty without the file."""
+    """(meta, the base flood elevation lines, the cross-sections); empty without the file."""
+    bfe, xs = Lines(), Lines()
     if not os.path.exists(PATH):
-        return {}, [], {}, [], {}
-    with gzip.open(PATH, "rt", encoding="utf-8") as fh:
-        d = json.load(fh)
-    b = _rows(d, "bfes", "bfe_columns")
-    x = [r for r in _rows(d, "xss", "xs_columns") if r.get("wsel") is not None]
-    return d.get("meta") or {}, b, _index(b), x, _index(x)
+        return {}, None, None
+    d = packedrows.load(PATH, {"bfes": {"each": bfe.each, "plain": True}, "xss": {"each": xs.each, "plain": True}})
+    return (d.get("meta") or {}, bfe.held(d.get("bfes") or [], d.get("bfe_columns")),
+            xs.held(d.get("xss") or [], d.get("xs_columns")))
 
 
 def reload() -> None:
@@ -100,26 +115,20 @@ def line_m(lat: float, lon: float, ls) -> float:
 
 def near(kind: str, lat, lon, radius_m: float) -> list[dict]:
     """The lines of a kind ("bfe" or "xs") within the radius of the point, nearest first, each as its fields plus m."""
-    _m, b, bg, x, xg = _load()
-    rows, g = (b, bg) if kind == "bfe" else (x, xg)
+    _meta, bfe, sections = _load()
+    lines = bfe if kind == "bfe" else sections
+    if lines is None:
+        return []
     lat, lon = float(lat), float(lon)
     kx, _ky = pointgrid.local_m_per_deg(lat)
     dlat, dlon = radius_m / pointgrid.M_PER_DEG_LAT_MIN, radius_m / max(kx, 1.0)
-    seen: set = set()
     out = []
-    for cy in range(math.floor((lat - dlat) / CELL), math.floor((lat + dlat) / CELL) + 1):
-        for cx in range(math.floor((lon - dlon) / CELL), math.floor((lon + dlon) / CELL) + 1):
-            for i in g.get((cy, cx), ()):
-                if i in seen:
-                    continue
-                seen.add(i)
-                r = rows[i]
-                x0, y0, x1, y1 = r["_bbox"]
-                if lon < x0 - dlon or lon > x1 + dlon or lat < y0 - dlat or lat > y1 + dlat:
-                    continue
-                d = line_m(lat, lon, r["_lines"])
-                if d <= radius_m:
-                    out.append({k: v for k, v in r.items() if not k.startswith("_")} | {"m": round(d, 1)})
+    for r, parts in lines.touching(lon - dlon, lat - dlat, lon + dlon, lat + dlat):
+        if kind != "bfe" and r.get("wsel") is None:              # a cross-section with no regulatory water surface
+            continue
+        d = line_m(lat, lon, parts)
+        if d <= radius_m:
+            out.append(r | {"m": round(d, 1)})
     return sorted(out, key=lambda r: r["m"])
 
 

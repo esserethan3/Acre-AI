@@ -11,6 +11,8 @@ import json
 import os
 import re
 
+import packedrows
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "flood_plan_projects.json")
 COUNTIES = os.path.join(ROOT, "data", "boundaries", "tx_counties.geojson")
@@ -30,8 +32,7 @@ def _load():
         d = json.load(fh)
     names = {}
     if os.path.exists(COUNTIES):
-        with open(COUNTIES, encoding="utf-8") as fh:
-            names = {f["properties"]["fips"]: f["properties"]["name"] for f in json.load(fh)["features"]}
+        names = {p["fips"]: p["name"] for p in packedrows.properties(COUNTIES)}
     cols = d.get("fmp_columns") or []
     out = {}
     for f, v in (d.get("counties") or {}).items():

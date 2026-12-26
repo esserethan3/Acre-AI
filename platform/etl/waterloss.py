@@ -11,8 +11,9 @@ says so.
 from __future__ import annotations
 
 import functools
-import json
 import os
+
+import packedrows
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "water_loss.json")
@@ -22,8 +23,7 @@ PATH = os.path.join(ROOT, "data", "water", "water_loss.json")
 def _load() -> dict:
     if not os.path.exists(PATH):
         return {"meta": {}, "systems": {}}
-    with open(PATH, encoding="utf-8") as fh:
-        return json.load(fh)
+    return packedrows.load(PATH, "systems")
 
 
 def reload() -> None:

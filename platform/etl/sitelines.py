@@ -2889,9 +2889,8 @@ def flood_history_line(r: dict) -> str | None:
             parts.append("no flood report within 2 mi of the centroid")
     if county:
         cty = re.sub(r"\s+county$", "", str(county).strip(), flags=re.I)
-        rows = flood_events.in_county(county)
-        if rows:
-            s_ = flood_events.summary(rows)
+        s_ = flood_events.county_summary(county)
+        if s_:
             la = s_["latest"]
             parts.append(f"{cty} County's record: {s_['events']:,} events in {s_['episodes']:,} storms "
                          f"({flood_events.kinds(s_['by_type'])}), {_deaths(s_['deaths']) if s_['deaths'] else 'no deaths'}, the latest a "

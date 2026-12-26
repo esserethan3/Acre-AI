@@ -29,8 +29,10 @@ Nothing is stamped from here.
 from __future__ import annotations
 
 import functools
-import json
 import os
+from array import array
+
+import packedrows
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "bgpz.json")
@@ -41,11 +43,17 @@ IS_NOT = ("a designation is not a measurement, not a yield and not a permit — 
 
 @functools.lru_cache(maxsize=1)
 def _load() -> tuple[dict, list]:
+    """The store's metadata and its zones, each ring of a zone as two arrays, its x and its y: the outlines are nearly
+    all of the store, and two lines of a page ask for the zones about the same place."""
     if not os.path.exists(PATH):
         return {}, []
-    with open(PATH, encoding="utf-8") as fh:
-        d = json.load(fh)
-    return d.get("meta") or {}, d.get("zones") or []
+    zones: list = []
+
+    def keep(block: list) -> None:
+        zones.extend({**z, "rings": [(array("d", [p[0] for p in r]), array("d", [p[1] for p in r]))
+                                     for r in z.get("rings") or []]} for z in block)
+
+    return packedrows.load(PATH, "zones", each=keep, kept=False).get("meta") or {}, zones
 
 
 def reload() -> None:
@@ -56,20 +64,18 @@ def meta() -> dict:
     return _load()[0]
 
 
-def _in_ring(lon: float, lat: float, ring: list) -> bool:
-    """Ray casting on one ring. Crossings are counted on a half-open edge so a
-    vertex is not counted twice."""
+def _in_ring(lon: float, lat: float, ring) -> bool:
+    """Ray casting on one ring, as its x and its y. Crossings are counted on a
+    half-open edge so a vertex is not counted twice."""
     inside = False
-    n = len(ring)
-    j = n - 1
-    for i in range(n):
-        xi, yi = ring[i][0], ring[i][1]
-        xj, yj = ring[j][0], ring[j][1]
-        if (yi > lat) != (yj > lat):
-            x = (xj - xi) * (lat - yi) / (yj - yi) + xi
-            if lon < x:
-                inside = not inside
-        j = i
+    xs, ys = ring
+    if not xs:
+        return False
+    xj, yj = xs[-1], ys[-1]
+    for xi, yi in zip(xs, ys):
+        if (yi > lat) != (yj > lat) and lon < (xj - xi) * (lat - yi) / (yj - yi) + xi:
+            inside = not inside
+        xj, yj = xi, yi
     return inside
 
 

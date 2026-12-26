@@ -12,13 +12,11 @@ and never a district finding; the clause says so each time.
 from __future__ import annotations
 
 import functools
-import gzip
-import json
-import math
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import packedrows                                                          # noqa: E402
 import pointgrid                                                           # noqa: E402
 
 PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data", "water", "twdb_recorder_wells.json.gz")
@@ -27,14 +25,20 @@ MI = 1609.344
 
 
 @functools.lru_cache(maxsize=1)
-def _load() -> dict:
+def _load() -> tuple:
+    """(meta, the wells, {state well number: its place among them}, whether each has a day of readings)."""
     if not os.path.exists(PATH):
-        return {"meta": {}, "wells": []}
-    with gzip.open(PATH, "rt", encoding="utf-8") as fh:
-        d = json.load(fh)
-    for w in d.get("wells", []):
-        w["_lat"], w["_lon"] = math.radians(w["lat"]), math.radians(w["lon"])
-    return d
+        return {}, [], {}, []
+    where: dict = {}
+    days: list = []
+
+    def each(block: list) -> None:
+        for w in block:
+            where.setdefault(w["swn"], len(days))
+            days.append(bool((w.get("series") or {}).get("days")))
+
+    d = packedrows.load(PATH, "wells", at=("lat", "lon"), each=each)
+    return d.get("meta") or {}, d.get("wells") or [], where, days
 
 
 def reload() -> None:
@@ -42,30 +46,30 @@ def reload() -> None:
 
 
 def meta() -> dict:
-    return _load().get("meta") or {}
+    return _load()[0]
 
 
 def well(swn) -> dict | None:
     s = str(swn or "").strip()
-    return next((w for w in _load().get("wells", []) if w["swn"] == s), None) if s else None
+    _meta, wells, where, _days = _load()
+    return wells[where[s]] if s in where else None
 
 
 def nearest(lat, lon, radius_mi: float = RADIUS_MI) -> dict | None:
     """{"well": {...}, "m": metres, "within": count within the radius} or None."""
     try:
-        la, lo = math.radians(float(lat)), math.radians(float(lon))
+        la, lo = float(lat), float(lon)
     except (TypeError, ValueError):
         return None
-    best, best_m, within = None, radius_mi * MI, 0
-    for w in _load().get("wells", []):
-        if not w.get("series") or not w["series"].get("days"):
-            continue
-        d = pointgrid.distance_rad_m(la, lo, w["_lat"], w["_lon"])
-        if d < radius_mi * MI:
-            within += 1
-        if d < best_m:
-            best, best_m = w, d
-    return {"well": best, "m": best_m, "within": within} if best else None
+    _meta, wells, _where, days = _load()
+    if not wells:
+        return None
+    near = [(d, i) for i, d in enumerate(pointgrid.distances_m(la, lo, wells.at["lat"], wells.at["lon"]).tolist())
+            if days[i] and d < radius_mi * MI]
+    if not near:
+        return None
+    m, i = min(near)                                  # of two as near, the first the store gives
+    return {"well": wells[i], "m": m, "within": len(near)}
 
 
 def _ft(v) -> str:

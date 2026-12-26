@@ -6,9 +6,11 @@ time; `docker compose up -d --build` after that.
 ## The machine
 
 - 4 vCPU, 16 GB RAM, 200 GB disk. The county files and the index are about
-  32 GB; the portal itself is small. Memory matters more than cores: a
-  search reads the 1.85 GB index through DuckDB, and the intake passes (if
-  they run on the same box) hold a county at a time.
+  32 GB. Memory matters more than cores: the portal holds about 1.2 GB
+  once it has read the stores behind its site lines, a search reads the
+  1.85 GB index through DuckDB, and the intake passes (if they run on the
+  same box) hold a county at a time. The portal's container is stopped at
+  6 GB and the monitor's at 4 (`mem_limit` in `deploy/docker-compose.yml`).
 - DNS: `app.acreai.com` → the VM. Ports 80 and 443 open.
 
 ## The data

@@ -13,6 +13,7 @@ import os
 import re
 
 from flood_plan import money
+import packedrows
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "flood_fma.json")
@@ -35,8 +36,7 @@ def _load():
         d = json.load(fh)
     names = {}
     if os.path.exists(COUNTIES):
-        with open(COUNTIES, encoding="utf-8") as fh:
-            names = {f["properties"]["fips"]: f["properties"]["name"] for f in json.load(fh)["features"]}
+        names = {p["fips"]: p["name"] for p in packedrows.properties(COUNTIES)}
     cols = d.get("columns") or []
     return d.get("meta") or {}, {county_key(names[f]): [dict(zip(cols, r)) for r in v or []]
                                  for f, v in (d.get("counties") or {}).items() if f in names}

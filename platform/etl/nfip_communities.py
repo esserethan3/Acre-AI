@@ -13,6 +13,8 @@ import json
 import os
 import re
 
+import packedrows
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "nfip_communities.json")
 COUNTIES = os.path.join(ROOT, "data", "boundaries", "tx_counties.geojson")
@@ -46,8 +48,7 @@ def _load():
     communities = {cid: dict(zip(cols, row), cid=cid) for cid, row in (d.get("communities") or {}).items()}
     names = {}
     if os.path.exists(COUNTIES):
-        with open(COUNTIES, encoding="utf-8") as fh:
-            names = {f["properties"]["fips"]: f["properties"]["name"] for f in json.load(fh)["features"]}
+        names = {p["fips"]: p["name"] for p in packedrows.properties(COUNTIES)}
     counties = {county_key(names[f]): (cid, f"{names[f]} County") for f, cid in (d.get("counties") or {}).items()
                 if f in names}
     pcols = d.get("plan_columns") or []
@@ -66,8 +67,7 @@ def _takeup():
         d = json.load(fh)
     names = {}
     if os.path.exists(COUNTIES):
-        with open(COUNTIES, encoding="utf-8") as fh:
-            names = {f["properties"]["fips"]: f["properties"]["name"] for f in json.load(fh)["features"]}
+        names = {p["fips"]: p["name"] for p in packedrows.properties(COUNTIES)}
     cols = d.get("takeup_columns") or []
     return {county_key(names[f]): dict(zip(cols, row), name=f"{names[f]} County")
             for f, row in (d.get("takeup") or {}).items() if f in names}

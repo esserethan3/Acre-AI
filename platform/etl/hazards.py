@@ -21,7 +21,9 @@ import gzip
 import json
 import math
 import os
-from array import array
+
+import packedrows
+from pointgrid import Cells
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SPC_PATH = os.path.join(ROOT, "data", "hazards", "spc_severe.json.gz")
@@ -39,30 +41,25 @@ EARTH_M = 6_371_008.8
 
 @functools.lru_cache(maxsize=1)
 def _spc() -> dict | None:
-    """Columnar arrays and a cell grid per report kind; None without the store."""
+    """Columnar arrays and a cell grid per report kind, and the tornadoes as filed with the box of each track; None
+    without the store."""
     if not os.path.exists(SPC_PATH):
         return None
-    with gzip.open(SPC_PATH, "rt", encoding="utf-8") as fh:
-        doc = json.load(fh)
-    out: dict = {"meta": doc.get("meta") or {}}
+    import numpy as np
+    doc = packedrows.load(SPC_PATH, {"hail": {"columns": 6}, "wind": {"columns": 7},
+                                     "tornado": {"plain": True, "corners": lambda t: [e[::-1] for e in _ends(t) if e]}})
+    out: dict = {"meta": doc.get("meta") or {}, "tornado": doc.get("tornado") or []}
     for kind in ("hail", "wind"):
-        rows = doc.get(kind) or []
-        lat, lon, ymd = array("d"), array("d"), array("i")
-        mag, meas, grid = array("f"), array("b"), {}
-        for i, r in enumerate(rows):
-            lat.append(r[0]); lon.append(r[1]); ymd.append(r[2] * 10000 + r[3] * 100 + r[4])
-            mag.append(r[5] if r[5] is not None else float("nan"))
-            meas.append(-1 if kind == "hail" or r[6] is None else int(r[6]))
-            grid.setdefault((math.floor(r[0] / CELL), math.floor(r[1] / CELL)), array("i")).append(i)
-        out[kind] = {"lat": lat, "lon": lon, "ymd": ymd, "mag": mag, "measured": meas, "grid": grid}
-    t = doc.get("tornado") or []
-    out["tornado"] = [{"s": (r[0], r[1]), "e": (r[2], r[3]) if r[2] is not None and r[3] is not None else None,
-                       "ymd": r[4] * 10000 + r[5] * 100 + r[6], "mag": r[7], "len": r[8], "wid": r[9]} for r in t]
-    for tr in out["tornado"]:
-        la = [tr["s"][0]] + ([tr["e"][0]] if tr["e"] else [])
-        lo = [tr["s"][1]] + ([tr["e"][1]] if tr["e"] else [])
-        tr["box"] = (min(la), min(lo), max(la), max(lo))
+        c = doc.get(kind) or [np.zeros(0)] * 7
+        out[kind] = {"lat": c[0], "lon": c[1], "ymd": packedrows.whole(c[2] * 10000 + c[3] * 100 + c[4], np.int32),
+                     "mag": c[5].astype(np.float32), "measured": kind == "wind" and c[6] == 1,      # nan where not said
+                     "grid": Cells(np.floor(c[0] / CELL), np.floor(c[1] / CELL))}
     return out
+
+
+def _ends(t: list) -> tuple:
+    """A tornado's start and its end, None where SPC filed none: (lat, lon) each."""
+    return (t[0], t[1]), (t[2], t[3]) if t[2] is not None and t[3] is not None else None
 
 
 def reload() -> None:
@@ -110,23 +107,20 @@ def severe_near(lat, lon, radius_m: float = RADIUS_M, since: int = SINCE) -> dic
     box = d["meta"].get("box") or (25.3, -107.2, 37.0, -93.0)
     if not (box[0] <= la <= box[2] and box[1] <= lo <= box[3]):
         return None
+    import numpy as np
     out: dict = {"radius_m": radius_m, "since": since}
     span = int(math.ceil(radius_m / (111_320.0 * CELL))) + 1
     r0, c0 = math.floor(la / CELL), math.floor(lo / CELL)
     for kind in ("hail", "wind"):
         k = d[kind]
-        hits = []
-        for r in range(r0 - span, r0 + span + 1):
-            for c in range(c0 - span, c0 + span + 1):
-                for i in k["grid"].get((r, c), ()):
-                    if k["ymd"][i] // 10000 < since:
-                        continue
-                    x, y = _xy(la, k["lat"][i], k["lon"][i], lo)
-                    if math.hypot(x, y) < radius_m:
-                        hits.append(i)
-        out[kind] = hits
-    ha = d["hail"]
-    sizes = [(ha["mag"][i], ha["ymd"][i]) for i in out["hail"] if not math.isnan(ha["mag"][i])]
+        i = np.array(k["grid"].box(r0 - span, r0 + span, c0 - span, c0 + span), dtype=int)
+        i = i[k["ymd"][i] // 10000 >= since]
+        x, y = (np.radians(k["lon"][i] - lo) * EARTH_M * math.cos(math.radians(la)),        # _xy, for all of them
+                np.radians(k["lat"][i] - la) * EARTH_M)
+        out[kind] = i[np.hypot(x, y) < radius_m]
+    ha, idx = d["hail"], out["hail"]
+    idx = idx[~np.isnan(ha["mag"][idx])]
+    sizes = list(zip(ha["mag"][idx].tolist(), ha["ymd"][idx].tolist()))
     out["hail_1in"] = sum(1 for s, _ in sizes if s >= 1.0)            # the NWS severe criterion since 2010
     out["hail_2in"] = sum(1 for s, _ in sizes if s >= 2.0)
     out["hail_max"] = max(sizes) if sizes else None
@@ -134,27 +128,28 @@ def severe_near(lat, lon, radius_m: float = RADIUS_M, since: int = SINCE) -> dic
     wi = d["wind"]
     idx = out.pop("wind")
     out["wind_n"] = len(idx)
-    meas = [(wi["mag"][i], wi["ymd"][i]) for i in idx if wi["measured"][i] == 1 and not math.isnan(wi["mag"][i])]
+    idx = idx[wi["measured"][idx] & ~np.isnan(wi["mag"][idx])]
+    meas = list(zip(wi["mag"][idx].tolist(), wi["ymd"][idx].tolist()))
     out["wind_measured"] = len(meas)
     out["wind_max_measured"] = max(meas) if meas else None
     # tornado tracks: the whole record (1950 on), a box prefilter then the distance to the straight track
     pad_lat = radius_m / 111_320.0
     pad_lon = pad_lat / max(0.2, math.cos(math.radians(la)))
     tracks = []
-    for tr in d["tornado"]:
-        b = tr["box"]
-        if la < b[0] - pad_lat or la > b[2] + pad_lat or lo < b[1] - pad_lon or lo > b[3] + pad_lon:
-            continue
-        m = _seg_m(la, lo, tr["s"], tr["e"])
+    for i in packedrows.touching(d["tornado"], lo - pad_lon, la - pad_lat, lo + pad_lon, la + pad_lat):
+        t = d["tornado"][i]
+        start, end = _ends(t)
+        m = _seg_m(la, lo, start, end)
         if m < radius_m:
-            tracks.append((m, tr))
+            tracks.append((m, {"ymd": t[4] * 10000 + t[5] * 100 + t[6], "mag": t[7], "wid": t[9],
+                               "no_end": end is None}))
     tracks.sort(key=lambda t: t[0])
     out["tornado_n"] = len(tracks)
     out["tornado_since"] = sum(1 for _, tr in tracks if tr["ymd"] // 10000 >= since)
     out["tornado_sig"] = sum(1 for _, tr in tracks if tr["mag"] is not None and tr["mag"] >= 2)
     out["tornado_within_1mi"] = sum(1 for m, _ in tracks if m < NEAR_TRACK_M)
     out["tornado_nearest"] = ({"m": tracks[0][0], "date": _fmt(tracks[0][1]["ymd"]), "mag": tracks[0][1]["mag"],
-                               "wid_yd": tracks[0][1]["wid"], "no_end": tracks[0][1]["e"] is None} if tracks else None)
+                               "wid_yd": tracks[0][1]["wid"], "no_end": tracks[0][1]["no_end"]} if tracks else None)
     periods = d["meta"].get("periods") or {}
     out["through"] = max((p[1] for p in periods.values() if p), default=None)
     out["tornado_from"] = (periods.get("tornado") or [None])[0]
@@ -208,8 +203,7 @@ def severe_clause(lat, lon) -> str | None:
 def _nri() -> dict | None:
     if not os.path.exists(NRI_PATH):
         return None
-    with gzip.open(NRI_PATH, "rt", encoding="utf-8") as fh:
-        d = json.load(fh)
+    d = packedrows.load(NRI_PATH, "tracts")
     d["by_name"] = {str(v.get("COUNTY") or "").lower(): k for k, v in (d.get("counties") or {}).items()}
     return d
 

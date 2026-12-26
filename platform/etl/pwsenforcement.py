@@ -23,8 +23,9 @@ from __future__ import annotations
 
 import datetime as dt
 import functools
-import json
 import os
+
+import packedrows
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "pws_enforcement.json")
@@ -38,8 +39,7 @@ TAIL = (". AN ENFORCEMENT ACTION IS THE STATE'S RESPONSE TO A VIOLATION, DATED â
 def _load() -> dict:
     if not os.path.exists(PATH):
         return {}
-    with open(PATH, encoding="utf-8") as fh:
-        return json.load(fh)
+    return packedrows.load(PATH, "systems")
 
 
 def reload() -> None:

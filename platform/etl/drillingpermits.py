@@ -25,13 +25,12 @@ from __future__ import annotations
 
 import calendar
 import functools
-import gzip
-import json
 import math
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import packedrows                                                          # noqa: E402
 import pointgrid                                                           # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -58,20 +57,20 @@ def _load():
     if not os.path.exists(PATH):
         return {}, {}
     import numpy as np
-    with gzip.open(PATH, "rt", encoding="utf-8") as fh:
-        d = json.load(fh) or {}
+    d = packedrows.load(PATH, "api", "permit", "lat", "lon", "placed", "issued", "spud", "expired", "hd", "td",
+                        numbers=True)
     meta = d.get("meta") or {}
     s = float(meta.get("position_scale") or 1e8)
-    cols = {"api": np.asarray(d.get("api") or [], dtype=np.int64),
-            "lat_deg": np.asarray(d.get("lat") or [], dtype=np.float64) / s,
-            "lon_deg": np.asarray(d.get("lon") or [], dtype=np.float64) / s,
-            "issued": np.asarray(d.get("issued") or [], dtype=np.int32),
-            "spud": np.asarray(d.get("spud") or [], dtype=np.int32),
-            "expired": np.asarray(d.get("expired") or [], dtype=np.int32),
+    cols = {"api": packedrows.whole(d.get("api", []), np.int64),
+            "lat_deg": np.asarray(d.get("lat", []), dtype=np.float64) / s,
+            "lon_deg": np.asarray(d.get("lon", []), dtype=np.float64) / s,
+            "issued": packedrows.whole(d.get("issued", []), np.int32),
+            "spud": packedrows.whole(d.get("spud", []), np.int32),
+            "expired": packedrows.whole(d.get("expired", []), np.int32),
             "type": np.asarray([int(t) if str(t).isdigit() else -1 for t in d.get("type") or []], dtype=np.int16),
-            "hd": np.asarray(d.get("hd") or [], dtype=np.int8),
-            "permit": np.asarray(d.get("permit") or [], dtype=np.int64),
-            "td": np.asarray(d.get("td") or [], dtype=np.int32)}
+            "hd": packedrows.whole(d.get("hd", []), np.int8),
+            "permit": packedrows.whole(d.get("permit", []), np.int64),
+            "td": packedrows.whole(d.get("td", []), np.int32)}
     return meta, cols
 
 

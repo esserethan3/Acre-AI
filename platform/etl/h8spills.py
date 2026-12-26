@@ -20,8 +20,6 @@ THE COUNTY is matched on its letters alone and named as the parcel's record name
 from __future__ import annotations
 
 import functools
-import gzip
-import json
 import math
 import os
 import re
@@ -29,6 +27,7 @@ import sys
 from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import packedrows                                                          # noqa: E402
 import pointgrid                                                           # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -39,12 +38,16 @@ LEASE_SPREAD_KM = 1.609
 
 
 @functools.lru_cache(maxsize=1)
-def _load() -> tuple[dict, list]:
+def _load() -> tuple:
+    """(meta, the reports, whether each may be measured from, the key of each one's county, the years they were filed
+    in)."""
     if not os.path.exists(PATH):
-        return {}, []
-    with gzip.open(PATH, "rt", encoding="utf-8") as fh:
-        d = json.load(fh) or {}
-    return d.get("meta") or {}, d.get("reports") or []
+        return {}, [], [], [], []
+    seen: list = []
+    d = packedrows.load(PATH, "reports", at=("lat", "lon"), each=lambda block: seen.extend(
+        (placed_near(r), _key(r.get("county")), r.get("year")) for r in block))
+    placed, county, years = zip(*seen) if seen else ((), (), ())
+    return d.get("meta") or {}, d.get("reports") or [], placed, county, sorted({y for y in years if y})
 
 
 def reload() -> None:
@@ -63,7 +66,7 @@ def placed_near(r: dict) -> bool:
 
 def near(lat, lon, radius_m: float = RADIUS_MI * MILE_M):
     """[(metres, report), ...] nearest first, of the reports placed closely enough; None without the store or a point."""
-    m, reps = _load()
+    m, reps, placed = _load()[:3]
     if not m:
         return None
     try:
@@ -74,11 +77,11 @@ def near(lat, lon, radius_m: float = RADIUS_MI * MILE_M):
         return None
     dlat = radius_m / pointgrid.M_PER_DEG_LAT_MIN
     dlon = radius_m / (111_320.0 * max(0.2, math.cos(math.radians(la))))
-    box = [r for r in reps if placed_near(r) and abs(r["lat"] - la) <= dlat and abs(r["lon"] - lo) <= dlon]
+    box = [i for i in packedrows.close(reps, la, lo, dlat, dlon) if placed[i]]
     if not box:
         return []
-    d = pointgrid.distances_m(la, lo, [r["lat"] for r in box], [r["lon"] for r in box])
-    out = [(float(di), r) for di, r in zip(d, box) if di < radius_m]
+    d = pointgrid.distances_m(la, lo, reps.at["lat"][box], reps.at["lon"][box])
+    out = [(di, reps[i]) for di, i in zip(d.tolist(), box) if di < radius_m]
     out.sort(key=lambda t: (t[0], t[1].get("date") or ""))
     return out
 
@@ -101,17 +104,16 @@ def clause(lat, lon, county: str | None = None) -> str | None:
     rs = near(lat, lon)
     if rs is None:
         return None
-    m, reps = _load()
+    _m, reps, _placed, counties, years = _load()
     cty = None
     if county:
         cty = " ".join(str(county).split())
         cty = cty[:-7] if cty.lower().endswith(" county") else cty
         cty = cty.title() if cty in (cty.upper(), cty.lower()) else cty      # "DeWitt" and "McMullen" kept as named
     k = _key(cty)
-    in_cty = [r for r in reps if k and _key(r.get("county")) == k]
+    in_cty = [reps[i] for i, c in enumerate(counties) if k and c == k]
     if not rs and not in_cty:
         return None
-    years = sorted({r["year"] for r in reps if r.get("year")})
     span = f"{years[0]}–{years[-1]}" if years else "2009 on"
     parts = []
     if rs:

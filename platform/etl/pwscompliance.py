@@ -26,8 +26,9 @@ from __future__ import annotations
 
 import datetime as dt
 import functools
-import json
 import os
+
+import packedrows
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "pws_compliance.json")
@@ -47,8 +48,7 @@ CATEGORY_WORDS = {"MCL": "over a maximum contaminant level", "MRDL": "over a max
 def _load() -> dict:
     if not os.path.exists(PATH):
         return {}
-    with open(PATH, encoding="utf-8") as fh:
-        return json.load(fh)
+    return packedrows.load(PATH, "systems")
 
 
 def reload() -> None:

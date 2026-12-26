@@ -13,9 +13,11 @@ whose absence is not absence of risk; a required siren is the city's or the coun
 from __future__ import annotations
 
 import functools
-import json
 import math
 import os
+
+import packedrows
+from pointgrid import Cells
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 STORE = os.path.join(ROOT, "data", "water", "flash_flood_risk.json")
@@ -26,10 +28,21 @@ KINDS = (("buildings", "with buildings at moderate to high hazard"), ("park", "o
 
 @functools.lru_cache(maxsize=1)
 def _load() -> dict:
+    """The store, its cells as arrays: the place of each, as a pointgrid.Cells, and its figures; {} without it."""
     if not os.path.exists(STORE):
         return {}
-    with open(STORE, encoding="utf-8") as fh:
-        return json.load(fh)
+    import numpy as np
+    keys: list = []
+    rows: list = []
+
+    def take(block) -> None:
+        keys.extend(block)
+        rows.append(np.array(list(block.values()), dtype=float))
+
+    d = packedrows.load(STORE, "cells", each=take, kept=False)
+    at = np.array([k.split(",") for k in keys] or np.zeros((0, 2))).astype(np.int64)
+    d["cells"], d["figures"] = Cells(at[:, 0], at[:, 1]), np.concatenate(rows) if rows else []
+    return d
 
 
 def reload() -> None:
@@ -57,11 +70,13 @@ def cell(lat, lon) -> dict | None:
         return None
     i = math.floor((lon - g["x0"]) / g["step"])
     j = math.floor((lat - g["y0"]) / g["step"])
-    v = (d.get("cells") or {}).get(f"{i},{j}")
-    if not v:
+    held = d["cells"].box(i, i, j, j)
+    if not held:
         return None
-    return {"ffhi": v[0], "class": klass(v[0]), "buildings": v[1], "population": v[2],
-            "pieces": {k: n for (k, _), n in zip(KINDS, v[3:6])}}
+    ffhi, *counts = d["figures"][held[0]].tolist()
+    buildings, population, *pieces = map(int, counts)
+    return {"ffhi": ffhi, "class": klass(ffhi), "buildings": buildings, "population": population,
+            "pieces": {k: n for (k, _), n in zip(KINDS, pieces)}}
 
 
 def _n(n: int, one: str, many: str) -> str:

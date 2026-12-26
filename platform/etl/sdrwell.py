@@ -38,6 +38,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import packedrows                                                         # noqa: E402
 import pointgrid                                                          # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -70,19 +71,20 @@ def _index():
 # A cross-county lookup asks one or two neighbours as well, and a render that
 # walks a county's parcels revisits the same handful of shards constantly, so
 # the cache holds enough for a boundary neighbourhood without growing unbounded.
+# The reports are held packed (packedrows, 2026-12-25): 21 counties' shards held
+# as objects had taken 850 MB of a portal that had answered for twelve counties.
 @functools.lru_cache(maxsize=24)
 def _shard(county: str):
     """(points, grid, wells) for one county, or empty where there is none."""
     name = str(county or "").strip().replace(" County", "").strip()
     if not name:
-        return [], {}, {}
+        return [], {}, packedrows.Keyed()
     path = os.path.join(SHARDS, name.replace("/", "-") + ".json.gz")
     if not os.path.exists(path):
-        return [], {}, {}
-    with gzip.open(path, "rt", encoding="utf-8") as fh:
-        d = json.load(fh)
-    pts = [{"tn": p[0], "lat": p[1], "lon": p[2]} for p in d.get("points") or []]
-    return pts, pointgrid.grid(pts), d.get("wells") or {}
+        return [], {}, packedrows.Keyed()
+    d = packedrows.load(path, "wells", {"points": {"fields": ("tn", "lat", "lon"), "at": ("lat", "lon")}})
+    pts = pointgrid.Points.of(d.get("points"))
+    return pts, pointgrid.grid(pts), d.get("wells") or packedrows.Keyed()
 
 
 def reload() -> None:
@@ -94,6 +96,14 @@ def record(county, tracking) -> dict | None:
     """One report's technical record by its WellReportTrackingNumber, from the shard of the county the report names;
     None where the shard holds no technical detail for it."""
     return (_shard(county)[2] or {}).get(str(tracking or "").strip()) or None
+
+
+def records(wanted) -> list:
+    """record for each (county, tracking number), in the order given. Hundreds round some places: a shard's are read
+    in the order filed, so that each block of it is read once."""
+    want = [(county, str(tracking or "").strip()) for county, tracking in wanted]
+    held = {c: _shard(c)[2].many(t for c2, t in want if c2 == c) for c in dict.fromkeys(c for c, _t in want)}
+    return [held[c].get(t) or None for c, t in want]
 
 
 def meta() -> dict:

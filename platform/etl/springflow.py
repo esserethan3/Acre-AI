@@ -32,6 +32,8 @@ def _load() -> dict:
         d = json.load(fh)
     for s in d.get("sites", []):
         s["_lat"], s["_lon"] = math.radians(s["lat"]), math.radians(s["lon"])
+        for k in ("water_years", "months", "daily"):   # the record behind the facts: 19 MB held, and none of it is said
+            s.pop(k, None)
     return d
 
 

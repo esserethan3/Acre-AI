@@ -123,7 +123,7 @@ What the two leave out, and how they say so (2026-12-26):
 a project, a tract and the records desk's sample tract; saves the letters', a response's and an answer's forms as they
 stand and sends the other texts back through the API; and holds the store to what was on it before. (It does not open
 a delivered archive's pages, a research package, or the desk's wells and zones.) `smoke_portal.py` runs it after its
-own pass.
+own pass, both presentations at once, each over a portal and in a browser of its own.
 
 ## The API (`/api/v1`, `ref-api.md`)
 

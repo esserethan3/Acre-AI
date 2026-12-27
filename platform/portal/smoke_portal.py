@@ -17,7 +17,7 @@ uvicorn), a Chromium or a node runtime — the pinned CI suite is not held to it
 the CI step installs the stack and the runner carries both browsers.
 """
 from __future__ import annotations
-import glob, http.cookiejar, json, os, shutil, signal, socket, subprocess, sys, tempfile, time
+import glob, http.cookiejar, io, json, os, shutil, signal, socket, subprocess, sys, tempfile, time
 import urllib.parse, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -37,7 +37,7 @@ try:
     import test_portal as T                                             # sets the ACRE_* environment to a throwaway directory and builds the index on request
 except SystemExit:
     skip("the portal suite's stack is not installed")
-import smoke_app as SA                                                  # noqa: E402  — the app smoke's Chromium finder, CDP script and target wait
+import smoke_app as SA                                                  # noqa: E402  — the app smoke's Chromium finder and target wait
 
 NODE = shutil.which("node") or shutil.which("nodejs") or ""
 CHROME = SA._chromium() or next((p for p in ["/opt/pw-browsers/chromium", *glob.glob("/opt/pw-browsers/chromium-*/chrome-linux/chrome")] if os.path.exists(p)), "")
@@ -82,6 +82,27 @@ def free_port() -> int:
 # asked two of them.)
 NO_OUTSIDE = {**{k: "http://127.0.0.1:9" for k in ("http_proxy", "https_proxy", "HTTP_PROXY", "HTTPS_PROXY")},
               **{k: "127.0.0.1,localhost" for k in ("no_proxy", "NO_PROXY")}}
+# The browser's driver: one process a browser. It reads an expression a line (as JSON), has the page work it out over
+# the debugger's address, and writes what came of it as a line: its value, null where the page was left meanwhile, or
+# an "__error" where it broke off or took more than half a minute. Between one expression and the next the page has a
+# moment, in which it goes where the last one sent it. (Each had a process of its own until 2026-12-27, for a tenth of
+# a second of a processor.)
+DRIVER = r"""const ws = new WebSocket(process.argv[1]), asked = new Map(); let id = 0;
+const ask = expression => new Promise(answer => {
+  const late = setTimeout(() => answer({__error: 'TIMEOUT'}), 30000);
+  asked.set(++id, x => { clearTimeout(late); answer(x); });
+  ws.send(JSON.stringify({id, method: 'Runtime.evaluate',
+                          params: {expression, returnByValue: true, awaitPromise: true}})); });
+ws.onmessage = e => { const m = JSON.parse(e.data), broke = m.result?.exceptionDetails, answer = asked.get(m.id);
+  asked.delete(m.id); if (!answer) return;
+  answer(broke ? {__error: ('EXCEPTION: ' + (broke.exception?.description || broke.text)).slice(0, 300)}
+               : m.result?.result?.value); };
+ws.onclose = ws.onerror = () => process.exit(1);
+ws.onopen = async () => {
+  for await (const line of require('readline').createInterface({input: process.stdin})) {
+    await new Promise(r => setTimeout(r, 50));
+    process.stdout.write(JSON.stringify(await ask(JSON.parse(line)) ?? null) + '\n'); }
+  process.exit(0); };"""
 # the browser's window made another size, over the debugger's address
 SIZE = """const [, url, width, height] = process.argv, ws = new WebSocket(url); let n = 0;
 const send = (method, params) => ws.send(JSON.stringify({id: ++n, method, params}));
@@ -114,7 +135,8 @@ class Stage:
         self.log = open(self.env["ACRE_REPORTS"] + "-smoke.log", "w+")
         run = [sys.executable, *(command or [os.path.join(HERE, "app.py")]), "--port", str(self.port)]
         self.server = subprocess.Popen(run, cwd=HERE, env=self.env, stdout=self.log, stderr=subprocess.STDOUT)
-        self.chrome = None; self.js_path = ""; self.prof = None; self.ws = ""
+        self.chrome = None; self.driver: subprocess.Popen[str] | None = None; self.prof = None; self.ws = ""
+        self.missed = 0
 
     def tail(self) -> str:
         self.log.flush(); self.log.seek(0); return self.log.read()[-1200:].strip()
@@ -135,8 +157,6 @@ class Stage:
     def open(self) -> bool:
         """Whether Chromium has the portal open and answers."""
         cdp = free_port(); self.prof = tempfile.mkdtemp(prefix="acre-smoke-")
-        with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as jsf:
-            jsf.write(SA._CDP_JS); self.js_path = jsf.name
         run = [CHROME, "--headless", "--disable-gpu", "--no-sandbox", "--disable-dev-shm-usage",
                "--enable-unsafe-swiftshader", f"--user-data-dir={self.prof}", *SA.OFFLINE, "--proxy-server=direct://",
                "--proxy-bypass-list=*", "--window-size=1280,900", f"--remote-debugging-port={cdp}", self.base + "/"]
@@ -151,10 +171,16 @@ class Stage:
         return bool(self.ws)
 
     def ev(self, expr: str):
-        r = subprocess.run([NODE, self.js_path, self.ws, expr], capture_output=True, text=True, timeout=60)
-        if r.returncode != 0:
-            return {"__error": (r.stderr or "").strip()[:300]}
-        return json.loads(r.stdout or "null")
+        """What the page answers an expression with (DRIVER)."""
+        if self.driver is None or self.driver.poll() is not None:
+            self.driver = subprocess.Popen([NODE, "-e", DRIVER, self.ws], stdin=subprocess.PIPE, stderr=self.log,
+                                           stdout=subprocess.PIPE, encoding="utf-8")
+        asked, told = self.driver.stdin, self.driver.stdout; assert asked and told
+        try:
+            asked.write(json.dumps(expr) + "\n"); asked.flush(); line = told.readline()
+        except BrokenPipeError:
+            line = ""
+        return json.loads(line or '{"__error": "the browser is gone"}')
 
     def size(self, width: int, height: int = 900) -> bool:
         """Whether the window has been made that wide, for every page from here on."""
@@ -162,11 +188,15 @@ class Stage:
         return self.until(f"innerWidth === {width}", 10)
 
     def until(self, expr: str, seconds: float = 60) -> bool:
-        end = time.time() + seconds
+        """Whether an expression comes true in that time. After three in a row that did not, it is the app that is
+        broken: the next ones get five seconds each, until one comes true again."""
+        end = time.time() + (seconds if self.missed < 3 else min(seconds, 5))
         while time.time() < end:
             if self.ev(expr) is True:
+                self.missed = 0
                 return True
-            time.sleep(0.5)
+            time.sleep(0.1)
+        self.missed += 1
         return False
 
     def go(self, hash_: str, ready: str, seconds: float = 60) -> bool:
@@ -194,26 +224,24 @@ class Stage:
                 "document.querySelector('#loginForm button[type=submit]').click(); true")
 
     def close(self) -> None:
-        for p in (self.chrome, self.server):
+        for p in (self.driver, self.chrome, self.server):
             if p and p.poll() is None:
                 p.terminate()
                 try:
                     p.wait(timeout=10)
                 except subprocess.TimeoutExpired:
                     p.kill()
-        if self.js_path:
-            try:
-                os.unlink(self.js_path)
-            except OSError:
-                pass
         if self.prof:                                       # the browser profile, 11-13 MB a run
             shutil.rmtree(self.prof, ignore_errors=True)
         self.log.close()
 
 
 def stoppable() -> None:
-    """A run that is stopped (a job past its time) closes its portal and its browser on the way out."""
+    """A run that is stopped (a job past its time) closes its portals and its browsers on the way out, and every check
+    that it came to stands in the log."""
     signal.signal(signal.SIGTERM, lambda *a: sys.exit(1))
+    if isinstance(sys.stdout, io.TextIOWrapper):
+        sys.stdout.reconfigure(line_buffering=True)
 
 
 # what the pages send from here on, kept in window.__sent (a file asked for is not downloaded)

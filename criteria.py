@@ -605,7 +605,8 @@ def funnel(p: dict, con=None, limit: int = 15000, index_dir: str = INDEX, tier1_
         return _strategy_funnel(p, con, total, where, matched, target, strat, limit, tier1_n)
     order = (f'"parcel.grid_hv_m" asc nulls last, {ACRES} desc' if target["use"] in ("data_center", "industrial")
              else f'"parcel.growth_score" desc nulls last, {ACRES} desc')
-    cur = con.execute(f"select * from parcels where {where} order by {order} limit {limit}")
+    # (the account last: tracts alike in all else kept no order, and a watched search told of changes that were none)
+    cur = con.execute(f"select * from parcels where {where} order by {order}, county, apn limit {limit}")
     cols = [d[0] for d in cur.description]
     rows = []
     for row in cur.fetchall():
@@ -653,7 +654,8 @@ def _strategy_funnel(p, con, total, where, matched, target, strat, limit, tier1_
                 "note": f"this index carries no {word} — rebuild it with build_index.py --strategy-scores"}
     base = where_sql({**p, "min_strategy_score": None, "strategy": None})
     unscored = (con.execute(f'select count(*) from parcels where {base} and "{col}" is null').fetchone() or (0,))[0]
-    cur = con.execute(f'select * from parcels where {where} and "{col}" is not null order by "{col}" desc, {ACRES} desc limit {limit}')
+    cur = con.execute(f'select * from parcels where {where} and "{col}" is not null '
+                      f'order by "{col}" desc, {ACRES} desc, county, apn limit {limit}')
     names = [d[0] for d in cur.description]
     rows = []
     for row in cur.fetchall():
@@ -705,7 +707,7 @@ def facts_list(p: dict, con=None, limit: int = 2000, index_dir: str = INDEX) -> 
     matched = (con.execute(f"select count(*) from parcels where {where}").fetchone() or (0,))[0]
     have = {d[0] for d in con.execute("select * from parcels limit 0").description}
     cols = {k: c for k, c in FACT_COLS.items() if c in have}
-    cur = con.execute(f"select * from parcels where {where} order by county, {ACRES} desc limit {int(limit)}")
+    cur = con.execute(f"select * from parcels where {where} order by county, {ACRES} desc, apn limit {int(limit)}")
     names = [d[0] for d in cur.description]
     rows = []
     for row in cur.fetchall():

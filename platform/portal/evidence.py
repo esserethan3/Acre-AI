@@ -276,6 +276,11 @@ def _finding(site: dict, key: str, claim: str, *, status: str = "reported", src:
             "conflicts": conflicts or [], "freshness": None, "limitation": lim, "registered": bool(src)}
 
 
+# what a figure of each kind of the ledger (values.py) is not; the platform's own are its arithmetic
+VALUE_LIMITS = {"assessed": "a value for taxation, not a price", "asking": "an asking price, not a sale",
+                "transaction": "a closed sale as its source reports it; how far another parcel compares is a judgement"}
+
+
 def findings(site: dict, outline: dict | None = None) -> list[dict]:
     """Every finding on the site page as an evidence record, the decision-relevant domains first.
     `outline` is the cached TxGIO parcel outline (outline.cached), when one is held."""
@@ -382,18 +387,18 @@ def findings(site: dict, outline: dict | None = None) -> list[dict]:
         out.append(_finding(site, f"value.{kind}.{i}", f"{e.get('label')}: ${e.get('value'):,.0f}" + (f" (${e['per_acre']:,.0f}/ac)" if e.get("per_acre") is not None else ""),
                             status="estimate" if kind == "modeled" else "reported", value=e.get("value"), unit="USD",
                             src={"domain": "valuation", "publisher": e.get("source"), "scope": "the parcel", "transform": e.get("basis"),
-                                 "limitation": {"assessed": "a value for taxation, not a price", "asking": "an asking price, not a sale", "sale": "a recorded sale price where the source states it",
-                                                "comp": "another parcel's sale; comparability is a judgement"}.get(kind, "Acre's arithmetic on stated assumptions")},
+                                 "limitation": VALUE_LIMITS.get(kind, "Acre's arithmetic on stated assumptions")},
                             excerpt=e.get("basis"), locator="the price card"))
     order = {"water": 0, "power": 1, "access": 2, "title": 3, "valuation": 4, "flood": 5, "hazard": 6, "heritage": 7, "incentives": 8, "market": 9}
     out.sort(key=lambda f: (order.get(f["domain"], 10), STATUS.index(f["status"]) if f["status"] in STATUS else 9))
     return out
 
 
-def summary(fs: list[dict]) -> dict:
-    """Counts by status, and the share of findings whose source is registered."""
+def summary(fs: list[dict], hidden: int = 0) -> dict:
+    """Counts by status, and the share of findings whose source is registered; `hidden` is how many more a presentation
+    does not show (present.listed)."""
     n = {s: 0 for s in STATUS}
     for f in fs:
         n[f["status"]] = n.get(f["status"], 0) + 1
     reg = sum(1 for f in fs if f["registered"])
-    return {"n": len(fs), "by_status": n, "registered": reg}
+    return {"n": len(fs), "by_status": n, "registered": reg, **({"not_shown": hidden} if hidden else {})}

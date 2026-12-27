@@ -169,6 +169,12 @@ appear on start. Refresh the data with `rsync` of `cad_local/` from the
 build box after a pass; the portal picks up a rebuilt index on the next
 search (the DuckDB view re-reads the Parquet files).
 
+A browser needs no clearing: the page names each of its scripts but `app.js`
+by the file's contents (`/static/records.js?v=…`), and a browser asks whether
+one that it has kept is still the portal's before it uses it. Until 2026-12-27
+it was told neither, and could draw the new portal's pages with last week's
+scripts; an `app.js` from that time is told by what it lacks and fetched anew.
+
 ## Security notes
 
 `platform/docs/portal-security.md` has the review. Still to do here: a

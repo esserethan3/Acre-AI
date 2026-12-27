@@ -7,7 +7,8 @@ Home, AI Search (with the pipeline marks and their toggle), the Site
 Intelligence page, the project board (with the bulk-move bar), Tasks, Digest,
 Reports, Alerts, Knowledge, Data and Settings — with every uncaught script
 error collected. The API suite cannot see a handler bound to the wrong page
-or a route set during boot; this can.
+or a route set during boot; this can. Then the same for the two presentations
+(smoke_present.py), whose pages no other test opens.
 
     python3 platform/portal/smoke_portal.py
 
@@ -16,7 +17,8 @@ uvicorn), a Chromium or a node runtime — the pinned CI suite is not held to it
 the CI step installs the stack and the runner carries both browsers.
 """
 from __future__ import annotations
-import glob, http.cookiejar, json, os, shutil, socket, subprocess, sys, tempfile, time, urllib.parse, urllib.request
+import glob, http.cookiejar, json, os, shutil, signal, socket, subprocess, sys, tempfile, time
+import urllib.parse, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, "platform", "bulk")); sys.path.insert(0, HERE); sys.path.insert(0, ROOT)
@@ -30,6 +32,7 @@ try:
     import duckdb, pyarrow, fastapi, uvicorn                            # noqa: F401
 except ImportError as e:
     skip(str(e))
+os.environ.pop("ACRE_PRESENTATION", None)   # the ordinary portal's pages come first, whatever this shell is set to show
 try:
     import test_portal as T                                             # sets the ACRE_* environment to a throwaway directory and builds the index on request
 except SystemExit:
@@ -73,6 +76,22 @@ def free_port() -> int:
         s.bind(("127.0.0.1", 0)); return s.getsockname()[1]
 
 
+# The portal asks the State's parcel service, an imagery service, the USGS and FEMA for what its pages show of a
+# tract. The smoke's tracts are made up, so its server is given a proxy that nothing listens at: each such request is
+# refused on this machine, and the pages are read as they are when a service does not answer. (Until 2026-12-26 a run
+# asked two of them.)
+NO_OUTSIDE = {**{k: "http://127.0.0.1:9" for k in ("http_proxy", "https_proxy", "HTTP_PROXY", "HTTPS_PROXY")},
+              **{k: "127.0.0.1,localhost" for k in ("no_proxy", "NO_PROXY")}}
+# the browser's window made another size, over the debugger's address
+SIZE = """const [, url, width, height] = process.argv, ws = new WebSocket(url); let n = 0;
+const send = (method, params) => ws.send(JSON.stringify({id: ++n, method, params}));
+ws.onopen = () => send('Browser.getWindowForTarget');
+ws.onmessage = e => { const m = JSON.parse(e.data);
+  if (m.id === 1) send('Browser.setWindowBounds', {windowId: m.result.windowId,
+                                                   bounds: {width: +width, height: +height}});
+  else if (m.id === 2) ws.close(); };"""
+
+
 class Api:
     """The seeded workspace, through the same HTTP API the pages call."""
     def __init__(self, base: str):
@@ -86,26 +105,240 @@ class Api:
             return json.loads(r.read() or b"null")
 
 
-def main() -> None:
-    T.make_index()
-    port = free_port(); base = f"http://127.0.0.1:{port}"
-    env = dict(os.environ, ACRE_HOOK_ALLOW_LOCAL="1")
-    log = open(os.path.join(os.environ["ACRE_REPORTS"] + "-smoke.log"), "w+")
-    server = subprocess.Popen([sys.executable, os.path.join(HERE, "app.py"), "--port", str(port)], cwd=HERE, env=env, stdout=log, stderr=subprocess.STDOUT)
-    chrome = None; js_path = None; prof = None
-    try:
-        api = Api(base); up = False
+class Stage:
+    """The portal served on a port of its own, its API as the pages call it, and headless Chromium with the portal
+    open."""
+    def __init__(self, env: dict | None = None, command: list[str] | None = None):
+        self.port = free_port(); self.base = f"http://127.0.0.1:{self.port}"; self.api = Api(self.base)
+        self.env = {**os.environ, "ACRE_HOOK_ALLOW_LOCAL": "1", **NO_OUTSIDE, **(env or {})}
+        self.log = open(self.env["ACRE_REPORTS"] + "-smoke.log", "w+")
+        run = [sys.executable, *(command or [os.path.join(HERE, "app.py")]), "--port", str(self.port)]
+        self.server = subprocess.Popen(run, cwd=HERE, env=self.env, stdout=self.log, stderr=subprocess.STDOUT)
+        self.chrome = None; self.js_path = ""; self.prof = None; self.ws = ""
+
+    def tail(self) -> str:
+        self.log.flush(); self.log.seek(0); return self.log.read()[-1200:].strip()
+
+    def up(self) -> bool:
+        """Whether the portal answers, waited for."""
         for _ in range(120):
             try:
-                api.call("GET", "/health"); up = True; break
+                self.api.call("GET", "/health"); print(f"portal up on :{self.port}"); return True
             except Exception:
-                if server.poll() is not None:
+                if self.server.poll() is not None:
                     break
                 time.sleep(0.5)
-        if not up:
-            log.flush(); log.seek(0); tail = log.read()[-1200:]
-            check(False, f"the portal did not come up on :{port} ({tail.strip().splitlines()[-1] if tail.strip() else 'no output'})"); sys.exit(1)
-        print(f"portal up on :{port}")
+        check(False, f"the portal did not come up on :{self.port} "
+                     f"({self.tail().splitlines()[-1] if self.tail() else 'no output'})")
+        return False
+
+    def open(self) -> bool:
+        """Whether Chromium has the portal open and answers."""
+        cdp = free_port(); self.prof = tempfile.mkdtemp(prefix="acre-smoke-")
+        with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as jsf:
+            jsf.write(SA._CDP_JS); self.js_path = jsf.name
+        run = [CHROME, "--headless", "--disable-gpu", "--no-sandbox", "--disable-dev-shm-usage",
+               "--enable-unsafe-swiftshader", f"--user-data-dir={self.prof}", *SA.OFFLINE, "--proxy-server=direct://",
+               "--proxy-bypass-list=*", "--window-size=1280,900", f"--remote-debugging-port={cdp}", self.base + "/"]
+        # its own scratch files go into the profile, which close() takes away, unless a socket among them would have no
+        # room there: its path may hold 103 bytes on a Mac (107 on Linux), and Chromium's own part of it is 45
+        own = {"TMPDIR": self.prof} if len(self.prof.encode()) <= 58 else {}
+        self.chrome = subprocess.Popen(run, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                       env={**os.environ, **own})
+        self.ws = wait_for_target(cdp, 90) or ""
+        if not self.ws:
+            check(False, "Chromium exposed no debug target within 90 seconds")
+        return bool(self.ws)
+
+    def ev(self, expr: str):
+        r = subprocess.run([NODE, self.js_path, self.ws, expr], capture_output=True, text=True, timeout=60)
+        if r.returncode != 0:
+            return {"__error": (r.stderr or "").strip()[:300]}
+        return json.loads(r.stdout or "null")
+
+    def size(self, width: int, height: int = 900) -> bool:
+        """Whether the window has been made that wide, for every page from here on."""
+        subprocess.run([NODE, "-e", SIZE, self.ws, str(width), str(height)], capture_output=True, timeout=60)
+        return self.until(f"innerWidth === {width}", 10)
+
+    def until(self, expr: str, seconds: float = 60) -> bool:
+        end = time.time() + seconds
+        while time.time() < end:
+            if self.ev(expr) is True:
+                return True
+            time.sleep(0.5)
+        return False
+
+    def go(self, hash_: str, ready: str, seconds: float = 60) -> bool:
+        self.ev(f"location.hash = {json.dumps(hash_)}; true")
+        return self.until(ready, seconds)
+
+    def slow(self, path: str) -> None:
+        """The page's next request of `path` is answered a second and a half late."""
+        self.ev("(() => { const f = fetch; let n = 0; window.__late = false; window.fetch = (u, o) => "
+                f"u === {json.dumps(path)} && !n++ ? new Promise(r => setTimeout(r, 1500)).then(() => f(u, o))"
+                ".finally(() => { window.__late = true; }) : f(u, o); })(); true")
+
+    def late(self, expr: str) -> object:
+        """`expr` once the slowed answer has come and the page has had the time to draw it."""
+        return (self.until("window.__late", 30)
+                and self.ev(f"new Promise(r => setTimeout(r, 400)).then(() => {expr})"))
+
+    def sign_in(self, email: str, password: str) -> None:
+        """The sign-in form filled and sent, with every script error from here on collected."""
+        self.ev("window.__errs = []; addEventListener('error', e => __errs.push('error: ' + e.message)); "
+                "addEventListener('unhandledrejection', e => __errs.push("
+                "'rejection: ' + (e.reason && e.reason.message || e.reason))); true")
+        self.ev(f"document.querySelector('#email').value = {json.dumps(email)}; "
+                f"document.querySelector('#pw').value = {json.dumps(password)}; "
+                "document.querySelector('#loginForm button[type=submit]').click(); true")
+
+    def close(self) -> None:
+        for p in (self.chrome, self.server):
+            if p and p.poll() is None:
+                p.terminate()
+                try:
+                    p.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    p.kill()
+        if self.js_path:
+            try:
+                os.unlink(self.js_path)
+            except OSError:
+                pass
+        if self.prof:                                       # the browser profile, 11-13 MB a run
+            shutil.rmtree(self.prof, ignore_errors=True)
+        self.log.close()
+
+
+def stoppable() -> None:
+    """A run that is stopped (a job past its time) closes its portal and its browser on the way out."""
+    signal.signal(signal.SIGTERM, lambda *a: sys.exit(1))
+
+
+# what the pages send from here on, kept in window.__sent (a file asked for is not downloaded)
+SENT = """window.__sent = []; (() => {
+  const ask = api;
+  api = (path, o) => { __sent.push([path, (o || {}).body || null]); return ask(path, o); };
+  download = (path, body) => { __sent.push([path, body]); };
+  window.__plain = () => { api = ask; };
+})(); true"""
+
+
+def inside_a_circle(st: Stage, q: str) -> None:
+    """A search saved with a map area: its run and its page keep to the area, and so does what is asked from there.
+    (Until 2026-12-26 the export, the shortlist's memo and the what-if's comparison left it out, and answered for the
+    whole State.)"""
+    area = {"circle": [-97.45, 31.05, 3]}; ev, until = st.ev, st.until
+    made = st.api.call("POST", "/api/searches", {"text": q, "name": "Inside a circle", "area": area})["id"]
+    shown = "location.hash.startsWith('#/search/') && document.querySelectorAll('#view tbody tr').length > 0"
+    for press, what in ((".run", "Run of"), (".ssOpen", "Open on")):
+        button = f"document.querySelector('#view {press}[data-id=\"{made}\"]')"
+        st.go("#/searches", f"!!{button}", 60); ev(f"{button}.click(); true")
+        check(until(f"{shown} && !!document.querySelector('#areaClear')", 90)
+              and ev("/undefined|NaN/.test(document.querySelector('#view').innerText)") is False,
+              f"{what} a search saved with a map area lists its tracts under the area, and says no “undefined”")
+    ev(SENT)
+    ev("""(() => { const i = document.querySelector('#scForm .sc[data-k="acres_min"]'); i.value = '250';
+              document.querySelector('#scForm').dispatchEvent(new Event('submit', {cancelable: true})); })(); true""")
+    check(until("document.querySelector('#scOut').textContent.includes('Press Apply')", 60),
+          "the what-if's comparison is drawn")
+    ev("document.querySelector('#scApply').click(); true")
+    until(f"{shown} && !!document.querySelector('#scClear')", 90)
+    ev("""(() => { const q = s => document.querySelector(s); window.open = () => null;
+              for (const s of ['#whereCard', '#edgeCard', '#whyCard']) q(s).open = true;
+              q('#whyCounty').value = 'Bell'; q('#whyApn').value = 'FLOOD-1';
+              q('#whyForm').dispatchEvent(new Event('submit', {cancelable: true}));
+              for (const s of ['#listMemo', '#expAll', '#saveSearch']) q(s).click(); })(); true""")
+    check(until("!!document.querySelector('#ssGo')", 20)
+          and ev("document.querySelector('#drawer').innerText.includes('The scenario is not saved with it')") is True,
+          "saving a what-if's result says that the search is kept as it was asked")
+    ev("document.querySelector('#ssGo').click(); true"); until("document.querySelector('#drawer').hidden", 20)
+    asks = [*(f"/api/search{part}" for part in ("", "/counties", "/explain", "/edge")), "/api/reports/search",
+            "/api/export"]
+    until(f"{json.dumps(asks)}.every(p => __sent.some(x => x[0] === p))", 20); sent = ev("__plain(); __sent")
+    bodies = {p: b for p, b in sent if b} if isinstance(sent, list) else {}
+    lost = [p for p in ("/api/search/scenarios", *asks, "/api/searches") if (bodies.get(p) or {}).get("area") != area]
+    check(not lost, "the comparison, the scenario's result, every card under it, its memo, its export and the search "
+                    f"saved all keep the area (without it: {lost})")
+    lost = [p for p in asks if (bodies.get(p) or {}).get("overrides") != {"acres_min": 250}]
+    kept = bodies.get("/api/searches") or {}
+    check(not lost and kept.get("text") == q and not {"counts", "keys"} & set(kept),
+          "they carry the scenario too, and the search saved from it neither the scenario's counts nor its tracts "
+          f"(without it: {lost}; {sorted(kept)})")
+    # the buttons that draw the page again, where the search is not answered (until 2026-12-26 it stood at "Screening")
+    drawn = (f"AREA = {json.dumps({**area, 'for': q})}; "
+             f"again(() => searchView({json.dumps(q)}, {{acres_min: 250}})); true")
+    for button in ("#scClear", "#scApply", "#areaClear"):
+        ev(drawn)
+        ok = until(f"{shown} && !!document.querySelector('{button}')", 90)
+        ev("(() => { const ask = api; api = async (p, o) => { if (p !== '/api/search') return ask(p, o); api = ask; "
+           f"throw new Error('no answer'); }}; document.querySelector('{button}').click(); }})(); true")
+        ok = ok and until("(document.querySelector('#view > .card.bad') || {}).innerText === 'no answer'", 20)
+        check(ok, f"a page that its own button draws again ({button}) says why it could not be drawn")
+
+
+def left_behind(st: Stage, q: str) -> None:
+    """A search is asked by POST: one that answers after the reader went on to another page draws nothing there.
+    (Until 2026-12-26 its results took that page.)"""
+    check(st.go("#/nowhere", "!!document.querySelector('#homeForm')", 60), "an address no page has opens Home")
+    st.slow("/api/search"); st.ev(f"location.hash = '#/search/' + encodeURIComponent({json.dumps(q)}); true")
+    st.ev("new Promise(r => setTimeout(r, 300)).then(() => { location.hash = '#/reports'; return true; })")
+    got = st.late("document.querySelector('#view h1').textContent")
+    check(got == "Reports", f"a search that answers late does not take the page opened since ({got})")
+    # a page left before its request broke off, and one left while the body of its answer was still coming
+    broken = "new Promise((_, no) => setTimeout(() => { done(); no(new TypeError('Failed to fetch')); }, 1500))"
+    body = ("Promise.resolve(new Response(new ReadableStream({start(c) { setTimeout(() => { c.enqueue(new TextEncoder()"
+            ".encode('{\"reports\": []}')); c.close(); done(); }, 1500); }})))")
+    for what, answer in (("the failure of a page that was left", broken), ("an answer whose body is slow", body)):
+        st.ev("(() => { const f = fetch, done = () => { window.fetch = f; window.__late = true; }; "
+              f"window.__late = false; window.fetch = (u, o) => u === '/api/reports' ? {answer} : f(u, o); "
+              "location.hash = '#/home'; setTimeout(() => { location.hash = '#/reports'; "
+              "setTimeout(() => { location.hash = '#/tasks'; }, 300); }, 300); })(); true")
+        got = st.late("[document.querySelector('#view h1').textContent, !!document.querySelector('#view > .card.bad')]")
+        check(got == ["Tasks", False], f"nor does {what} ({got})")
+    # an address that only sends the reader on is not one that Back comes to
+    ok = st.go("#/search/" + urllib.parse.quote("31.05, -97.45"), "location.hash.startsWith('#/locate/')", 20)
+    st.ev("history.back(); true"); ok = ok and st.until("location.hash === '#/tasks'", 20)
+    check(ok, f"Back leads past an address that sent the reader on ({st.ev('location.hash')})")
+    st.until("(document.querySelector('#view h1') || {}).textContent === 'Tasks'", 20)
+    # and the link past the rail, whose own address is no page
+    # what came of a write is told wherever the reader is by then, unlike the answer of a read
+    st.slow("/api/tasks/bulk")
+    st.ev("window.__told = 0; (async () => { try { await api('/api/tasks/bulk', {body: {ids: [0], done: false}}); } "
+          "finally { __told = 1; } })().catch(() => 0); location.hash = '#/reports'; "
+          "setTimeout(() => { location.hash = '#/tasks'; }, 300); true")
+    check(st.late("window.__told") == 1, "what came of a form is told after its page was left too")
+    got = st.ev("(async () => { document.activeElement.blur(); document.querySelector('.skip').click(); "
+                "await new Promise(r => setTimeout(r, 400)); return [location.hash, "
+                "document.querySelector('#view h1').textContent, document.activeElement.id]; })()")
+    check(got == ["#/tasks", "Tasks", "view"], f"“Skip to content” goes past the rail and keeps the page ({got})")
+
+
+def a_letter_not_read(st: Stage) -> None:
+    """The form of an offer saves the letter that it holds, so where the letter cannot be read no form opens. (Until
+    2026-12-26 one opened on the words of the failure, and saved them as the letter.)"""
+    made = st.api.call("POST", "/api/site/Bell/DEMO-1/offers", {"kind": "loi", "price": 900000})["id"]
+    button = f"document.querySelector('#acqCard .oedit[data-id=\"{made}\"]')"
+    st.go("#/home", "!!document.querySelector('#homeForm')"); ok = st.go("#/site/Bell/DEMO-1", f"!!{button}", 90)
+    st.ev("(() => { const f = fetch; window.fetch = (u, o) => { if (!String(u).endsWith('/letter')) return f(u, o); "
+          "window.fetch = f; return Promise.resolve(new Response('{\"detail\": \"no\"}', {status: 500})); }; "
+          f"document.querySelector('#toast').textContent = ''; {button}.click(); }})(); true")
+    ok = ok and st.until("document.querySelector('#toast').textContent.includes('letter could not be read')", 20)
+    check(ok and st.ev("document.querySelector('#drawer').hidden") is True,
+          "an offer whose letter cannot be read opens no form, and says so")
+    st.ev(f"{button}.click(); true"); letter = "(document.querySelector('#oLetter') || {value: ''}).value"
+    ok = st.until(f"{letter}.length > 200", 20)
+    check(ok, f"and the next press opens it with the letter ({st.ev(letter + '.length')} characters)")
+    st.ev("closeDrawer(); true"); st.api.call("PATCH", f"/api/offers/{made}", {"status": "withdrawn"})
+
+
+def main() -> None:
+    stoppable(); T.make_index()
+    st = Stage(); base, api, ev, until, go = st.base, st.api, st.ev, st.until, st.go
+    try:
+        if not st.up():
+            sys.exit(1)
         # the demo workspace, seeded the way an analyst would: a project, a list, a stage, a deadline, a memo
         api.call("POST", "/api/login", {"email": "demo@acreai.com", "password": "portal-test-pw"})
         pid = api.call("POST", "/api/projects", {"name": "Smoke — Bell data center", "criteria_text": "Data center site 200 to 600 acres in Bell County, 150 MW"})["id"]
@@ -125,37 +358,10 @@ def main() -> None:
         _con.commit(); _con.close()
 
         # the browser
-        cdp = free_port(); prof = tempfile.mkdtemp(prefix="acre-smoke-")
-        with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as jsf:
-            jsf.write(SA._CDP_JS); js_path = jsf.name
-        chrome = subprocess.Popen([CHROME, "--headless", "--disable-gpu", "--no-sandbox", "--disable-dev-shm-usage", "--enable-unsafe-swiftshader", f"--user-data-dir={prof}",
-                                   *SA.OFFLINE, "--proxy-server=direct://", "--proxy-bypass-list=*", "--window-size=1280,900", f"--remote-debugging-port={cdp}", base + "/"],
-                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        ws = wait_for_target(cdp, 90)
-        if not ws:
-            check(False, "Chromium exposed no debug target within a minute"); sys.exit(1)
-
-        def ev(expr: str):
-            r = subprocess.run([NODE, js_path, ws, expr], capture_output=True, text=True, timeout=60)
-            if r.returncode != 0:
-                return {"__error": (r.stderr or "").strip()[:300]}
-            return json.loads(r.stdout or "null")
-
-        def until(expr: str, seconds: float = 60) -> bool:
-            end = time.time() + seconds
-            while time.time() < end:
-                if ev(expr) is True:
-                    return True
-                time.sleep(0.5)
-            return False
-
-        def go(hash_: str, ready: str, seconds: float = 60) -> bool:
-            ev(f"location.hash = {json.dumps(hash_)}; true")
-            return until(ready, seconds)
-
+        if not st.open():
+            sys.exit(1)
         check(until("!!document.querySelector('#email') && !!document.querySelector('#loginForm')", 60), "the sign-in page renders")
-        ev("window.__errs = []; addEventListener('error', e => __errs.push('error: ' + e.message)); addEventListener('unhandledrejection', e => __errs.push('rejection: ' + (e.reason && e.reason.message || e.reason))); true")
-        ev("document.querySelector('#email').value = 'demo@acreai.com'; document.querySelector('#pw').value = 'portal-test-pw'; document.querySelector('#loginForm button[type=submit]').click(); true")
+        st.sign_in("demo@acreai.com", "portal-test-pw")
         check(until("!document.querySelector('#rail').hidden && location.hash === '#/home' && !!document.querySelector('#homeForm')", 60), "signing in lands on Home with the rail")
         check(ev("document.querySelector('#wsName').textContent.trim().length > 0 && document.querySelectorAll('#rail a[data-nav]').length >= 14") is True, "the rail lists every page and the workspace is named")
         check(until("document.querySelector('#view').textContent.includes('Assigned to me')", 30), "Home carries the assigned-to-me card")
@@ -241,6 +447,7 @@ def main() -> None:
         ev("document.querySelector('#view .run').click(); true")
         check(until("location.hash.startsWith('#/search/') && !!document.querySelector('#sinceLine')", 90) and ev("document.querySelector('#sinceLine').innerText.includes('entered Tier 1') && document.querySelectorAll('#view .pill.new').length >= 1") is True,
               "Run opens the results, says what entered Tier 1 since the last run and marks the new row")
+        inside_a_circle(st, q); left_behind(st, q)
         # the Site Intelligence page
         check(go("#/site/Bell/DEMO-1", "document.querySelectorAll('#view .card').length > 3 && document.querySelector('#view').innerText.includes('ACRE SCORE')", 150), "the Site Intelligence page renders its cards and the score")
         check(ev("(t => t.includes('DEMO-1') && t.includes('Generate Report') && t.includes('Power') && t.includes('Water'))(document.querySelector('#view').innerText)") is True, "the page names the parcel, the memo button and the readiness reads")
@@ -248,6 +455,7 @@ def main() -> None:
         check(ev("!!document.querySelector('#noteCard') && !!document.querySelector('#sNoteGo')") is True, "the site page offers a note on a parcel already in a pipeline")
         ev("document.querySelector('#noteCard').open = true; document.querySelector('#noteCard').dispatchEvent(new Event('toggle')); document.querySelector('#sNote').value = 'Smoke note: the district was called.'; document.querySelector('#sNoteGo').click(); true")
         check(until("document.querySelector('#sNoteList').textContent.includes('the district was called')", 30), "the note lands on the parcel's record and the card lists it")
+        a_letter_not_read(st)
         # the project board and the bulk-move bar
         check(go("#/projects", "!!document.querySelector('#funnel')", 60) and ev("document.querySelector('#funnel').textContent.includes('live') && document.querySelector('#funnel').textContent.includes('Identified')") is True, "the Projects page opens with the funnel across the pipelines")
         check(go(f"#/project/{pid}", "document.querySelectorAll('.scard').length >= 2", 60), "the project page renders the board with both sites")
@@ -373,21 +581,9 @@ def main() -> None:
         errs = ev("__errs")
         check(isinstance(errs, list) and not errs, f"no uncaught script error on any page ({errs if isinstance(errs, list) else 'not read'})")
     finally:
-        for p in (chrome, server):
-            if p and p.poll() is None:
-                p.terminate()
-                try:
-                    p.wait(timeout=10)
-                except subprocess.TimeoutExpired:
-                    p.kill()
-        if js_path:
-            try:
-                os.unlink(js_path)
-            except OSError:
-                pass
-        if prof:
-            shutil.rmtree(prof, ignore_errors=True)        # the browser profile: 11-13 MB a run, left behind before
-        log.close()
+        st.close()
+    import smoke_present
+    smoke_present.held(Stage, check)
     print("portal smoke passed" if not _fails else f"{_fails} portal smoke check(s) failed")
     sys.exit(1 if _fails else 0)
 

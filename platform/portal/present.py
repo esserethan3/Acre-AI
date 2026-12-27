@@ -18,9 +18,28 @@ it was. In the mode:
     supply stay in full, as do surface, water, drainage and electric easements. A PIPELINE THAT CROSSES THE
     TRACT STAYS, as the corridor it is on the ground: the mapped crossing, its length, the line's size and
     commodity as the Commission maps it, the typical easement width Acre assumes and the acres that takes.
-    Hiding it would hide a constraint of the tract; what stays out is the oil and gas business itself;
+    Hiding it would hide a constraint of the tract; what stays out is the oil and gas business itself. A line on
+    the public records is read by its own key, never by a word in an aside (line);
   * a search lists the tracts that meet its stated requirements by county and acreage instead of ranking them
-    (criteria.facts_list), and the site memo is the fact memo (memo.facts_html).
+    (criteria.facts_list), and the site memo is the fact memo (memo.facts_html). The files follow the screens: a
+    tract's text and a packet are written from the fact memo, the digest, the knowledge rows and the activity log
+    leave out what their pages leave out, and a memo that is nothing without the scores (a pipeline's, a comparison's,
+    a shortlist's), and a copy of the whole workspace, are refused with the reason (refusal).
+
+WHAT A PERSON TYPED IS NEVER LOST TO IT (2026-12-26). A letter, an answer, a note or a project's criteria was read by
+the same rules as any other line, and so could be shown short, or not at all. The page's forms were filled from what is
+shown and sent back every box they held, so a save wrote the shortened text, or a blank, over the one on file. Now a
+text a person typed is shown whole or not at all (typed), since a phrase cut out of it can turn it round ("They can
+serve 40 acres, pipelines excepted"). A letter that is listed is shown whole, as it will be sent (it is the
+workspace's own document); the utility's, which asks for a load in megawatts, is only counted. A row names its texts
+that are not shown as they stand (own_words, `left_out`), and the form says so under its box; and a text that comes back
+as it was shown is put back whole before it is saved (put_back). A line of a list, an alert's, a deadline's or an
+event's, that is not shown keeps its row, its day and its place, and says that it is not shown (marked).
+
+NOT CHANGED BY A PRESENTATION: what a webhook posts to the workspace's own endpoint and what the calendar feed holds,
+both as they stand on file; the share link of a memo written with the scores, which still opens; and the scores
+themselves, which a re-score keeps up to date behind the pages. A saved search's last run is kept for each portal apart
+(app._run_cols): one watches the list of what meets the search, the other its Tier 1.
 
 THE OILFIELD COUNTERPART (ACRE_PRESENTATION=oilfield; platform/docs/oilfield-water.md, next-steps step 12). The same
 fact-only screens with the scoring model taken out, but the oil and gas subjects kept and led with: the tract page and
@@ -34,10 +53,14 @@ promises water, a permit or a buyer.
 A presentation is not a finding: every figure that stays keeps its source, its date and its tier.
 """
 from __future__ import annotations
+import bisect
+import functools
 import math
 import os
 import re
 import sys
+import unicodedata
+from typing import Any, Iterator
 
 _ETL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "etl")
 if _ETL not in sys.path:                                  # this module is loaded by itself too, without app.py's path
@@ -47,11 +70,17 @@ import ccnprovider                                        # noqa: E402
 _ASKED = (os.environ.get("ACRE_PRESENTATION") or "").strip().lower()
 # Which presentation: the developer one ("developer"; "1", "on" and "true" still mean it) or its oilfield counterpart
 # ("oilfield"). Both take the scoring model out; only the developer one takes the oil and gas subjects out.
-MODE = "oilfield" if _ASKED == "oilfield" else "developer" if _ASKED in ("developer", "1", "on", "true") else None
+_MODES: dict[str, str | None] = {**dict.fromkeys(("developer", "1", "on", "true"), "developer"), "oilfield": "oilfield",
+                                 **dict.fromkeys(("", "0", "off", "false", "no", "none"))}
+if _ASKED not in _MODES:                                  # ("dev" started the portal with its scores, and said nothing)
+    raise SystemExit(f"ACRE_PRESENTATION is {_ASKED!r}: it is developer or oilfield; off, or left out, is the portal "
+                     "with its scores")
+MODE = _MODES[_ASKED]
 ON = MODE is not None
 OILFIELD = MODE == "oilfield"
 
 # keys of the scoring model, dropped wherever they appear in a response
+# (two answers hold the workspace's own reasons for turning sites down under "reasons", with how often: _own_list)
 SCORE_KEYS = frozenset({
     "readiness", "verdict", "reasons", "components", "weights", "success_probability", "engine_note",
     "decisive", "strategy_scores", "strategy_score", "strategy_band", "strategy_version", "strategy_financial",
@@ -62,6 +91,10 @@ SCORE_KEYS = frozenset({
     "deductions", "band_formula", "model_version", "gates_passed", "blocking", "rescore",
     # the program's residual land value ends in a sentence on whether the land price fits the program — a verdict
     "residual",
+    # what a market fact did to the scoring model's price card, in the answer to the one who filed it
+    "price_card",
+    # the most the program could pay for the land, which the opening of an offer is held under (offers.suggest)
+    "ceiling", "ceiling_basis", "over_ceiling",
 })
 # where "verdict" is a summary sentence, not the scoring model's: the entitlement timeline's ("about 14 months")
 KEEP_VERDICT = frozenset({"timeline"})
@@ -69,12 +102,17 @@ KEEP_VERDICT = frozenset({"timeline"})
 # Blocks built for other kinds of project that the presentation page never draws: industrial tax incentives (abatements,
 # JETI), wholesale power-price economics, and the comparison against the residual land value. And the development
 # allowances' dollar ranges, which developers read as a verdict on the tract: they stay off the property screens.
-OFF_TOPIC_KEYS = frozenset({"incentives", "incentive_facts", "power_economics", "against_residual", "budget",
+OFF_TOPIC_KEYS = frozenset({"incentives", "incentive_facts", "power_economics", "power_facts", "against_residual",
+                            "budget",
                             # Acre's own valuations of the tract (an estimated acquisition, the pasture average times its acres,
                             # a comparable-implied value): a price put on the property is read as a verdict on it, so the value
                             # ledger keeps the roll's and the market's figures only
                             "modeled"})
-_MODELED = re.compile(r"\bestimated acquisition\b|raw-dirt floor|comparable implied value", re.I)
+# (and the sentence that holds a price on file against the most the program could pay, or is worked out from it: a list
+# loses the one entry, by _OTHER_FRAGMENTS, and any other sentence goes whole, since what is left of it says nothing,
+# 2026-12-26)
+_MODELED = re.compile(r"\bestimated acquisition\b|raw-dirt floor|comparable implied value|\bcentral residual\b|"
+                      r"\bresidual land value\b", re.I)
 OILGAS_KEYS = frozenset({"mineral_sites", "disposal_wells", "pipelines", "pipeline", "rrc", "rrc_wells", "oil_gas", "mix_ercot",
                          "pay_zones", "permits", "laterals", "wells_rrc", "mineral", "minerals", "royalty",
                          # the oilfield water rows (oilfieldsupply, oilfielddemand, oilfieldquality, producedwater, producedwaterpermits); the brackish band stays
@@ -125,21 +163,38 @@ OILGAS_KEYS = frozenset({"mineral_sites", "disposal_wells", "pipelines", "pipeli
                          # and USGS ShakeMap's estimate of the shaking at the centroid
                          "shaking"})
 OILGAS = re.compile(
-    r"\boil\b|\boilfields?\b|\bgas\b|petroleum|pipe ?lines?\b|\bmineral|royalt|\brrc\b|railroad commission|injection well|disposal well|"
-    r"\bfrac(?:k|king)?\b|\brig supply\b|pay zones?|\blaterals?\b|w-1\b|drilling permit|plugged well|\bo&g\b|hydrocarbon|\blease(?:s|d|hold)?\b|"
-    r"\bproduced[- ]waters?\b",
+    # (not the City of Mineral Wells, water that is mineralized, a sewer's lateral, a survey's block W-1, or the permit
+    # of a water well)
+    r"\boil\b|\boilfields?\b|\bgas\b|petroleum|pipe ?lines?\b|"
+    r"\bmineral(?:s|_\w+)?\b(?! (?:wells?|springs?|water|content|soils?)\b)|royalt|\brrc\b|"
+    r"railroad commission|injection well|disposal well|\bfrac(?:k|king)?\b|\brig supply\b|pay zones?|"
+    r"(?<!sewer )(?<!service )(?<!irrigation )(?<!canal )\blaterals?\b(?! (?:support|sewer|earth)\b)|"
+    r"(?<!block )(?<!blk )(?<!lot )(?<!tract )\bw-1\b|(?<!water well )drilling permit|plugged well|\bo&g\b|hydrocarbon|"
+    r"\blease(?:s|d|hold)?\b|\bproduced[- ]waters?\b",
     re.I)
-SCOREWORDS = re.compile(r"\bscore[ds]?\b|\breadiness\b|\bverdict\b|\btier 1\b|\branked\b|\bweighted\b|\bweak:|"
+SCOREWORDS = re.compile(r"\bscore[ds]?\b|\breadiness\b|\bverdict\b|\btier 1\b|\branked\b|(?<!-)\bweighted\b|\bweak:|"
                         r"\bheuristic range\b|\bimputed placeholder\b", re.I)
-VERDICTS = re.compile(r"\bINVESTIGATE\b|\bLIKELY (?:NO-)?GO\b")
+VERDICTS = re.compile(r"\bINVESTIGATE\b|\bLIKELY (?:NO-)?GO\b|"
+                      # and as the titles of the scored memos count and give them (2026-12-26)
+                      r"\b\d+ likely (?:no-)?go\b|\bdevelop and sell lots \d+(?:\.\d+)?/100")
+# The alerts, a site's events and the webhook events that are the scoring model's own, left out where the mode is on: a
+# parcel that entered or left Tier 1, a site whose score moved. A search of the mode raises its own (list_entered,
+# list_left).
+SCORE_KINDS = frozenset({"new_tier1", "left_tier1", "site_changed", "rescored"})
+# a webhook event's description (hooks.EVENTS) as the page says it: without how a finding was weighed, and without the
+# aside for the program that reads the post
+EVENT_SAID = {"diligence": "a document in the data room carries a serious finding",
+              "assigned": "a site was assigned to a person", "mention": "a person was named with @ in a site note"}
 # fragments a source string names oil and gas layers with; taken out, the rest of the string kept
 _OILGAS_FRAGMENTS = [re.compile(p, re.I) for p in (
     r",\s*RRC pipelines(?: in service)?", r"RRC pipelines(?: in service)?,\s*", r",\s*RRC wells(?:, laterals)?(?: and pipelines)?",
     r",\s*the Railroad Commission's wells(?:, laterals)?(?: and pipelines)?", r",\s*pipelines", r"\s*and RRC pipelines",
-    r",\s*pipeline corridors", r"\s*and the (?:transmission and )?pipeline corridors", r"\s*and pipeline", r",\s*a pipeline(?= or)")]
+    r",\s*pipeline corridors", r"\s*and the (?:transmission and )?pipeline corridors",
+    r"\s*and pipeline(?! easements?\b)",
+    r",\s*a pipeline(?= or)", r",\s*RRC(?=\s*[;)])")]
 # and the residual land value's and the default target's, taken out in either presentation
 _OTHER_FRAGMENTS = [re.compile(p, re.I) for p in (
-    r";\s*residual land value[^;]*", r"residual land value[^;]*(?:;\s*|$)",
+    r";\s*residual land value[^;]*", r"(?:^|(?<=: ))residual land value[^;]*(?:;\s*|$)",
     r"\s*\(\d+(?:\.\d+)? MW\)")]                                  # the assumed load of the default target, not a fact of the tract
 _FRAGMENTS = _OILGAS_FRAGMENTS + _OTHER_FRAGMENTS
 
@@ -160,7 +215,10 @@ _TARGET = re.compile(r"\btarget volume\b|\bshort of the target\b|\bthe target ne
                      r"\bAF/yr asked\b|\bacre target\b|"
                      # questions written for a large electrical or industrial load, and the engine's own working notes
                      r"hosting capacity|spare bay|regional transmission plan|rail spur|the engine reads centroids|the price card lifts|"
-                     r"the pass has not run here", re.I)
+                     # (its note on an input, and not what a blank means in the table of a county's reads); and a
+                     # utility's words after the megawatts it confirmed, which go with them: they name nobody
+                     r"^the response says: |"
+                     r"(?:not measured — |\()the pass has not run here", re.I)
 
 
 # A DISTRICT'S APPLICATION THRESHOLD, SAID AS THE RULE (2026-12-16). The water read says which of a district's
@@ -229,6 +287,8 @@ _REWRITE = [(re.compile(re.escape(a)), b) for a, b in (
      "the figure is the roll's; a listing or a closed sale is what a price rests on"),
     ("Four kinds of figure, kept apart: the roll's, a listing's, closed sales', and Acre's own — each with its source;",
      "Each kind of figure kept apart: the roll's, a listing's and closed sales' — each with its source;"))] + [
+    # where the evidence register says a value stands: the card it names is the scoring model's
+    (re.compile(r"^the price card$"), "the value ledger"),
     # a will-serve request sized to the default target's volume asks for capacity, unsized
     # (a volume under one acre-foot is said to two decimals, and one too small to say as "under 0.01")
     (re.compile(r"capacity for (?:under )?[\d,.]+ acre-ft/yr and the connection cost"),
@@ -238,6 +298,12 @@ _REWRITE = [(re.compile(re.escape(a)), b) for a, b in (
      "about permitted production and"),
     (re.compile(r"whether (?:about|under) [\d,.]+ acre-feet a year is permittable on"),
      "what production is permittable on"),
+    # nor to the volume of a will-serve, a well's yield or an offer's condition on water
+    (re.compile(r"^(a will-serve) for (?:under )?[\d,.]+ acre-feet a year(?: \([^)]*\))? "
+                r"(?=and the connection cost)"), r"\1 "),
+    (re.compile(r"^(rule-of-capture supply) for (?:under )?[\d,.]+ acre-feet a year(?=: )"), r"\1"),
+    (re.compile(r"^(a permit path from .{1,90}?) for about [\d,.]+ acre-feet a year(?=; )"), r"\1"),
+    (re.compile(r"^(a supply) of about [\d,.]+ acre-feet a year (?=confirmed by )"), r"\1 "),
     # a figure by well depth is asked of the district with what the tract's acres would be permitted at the least
     # of them: the comparison with the assumed volume is left out (2026-12-16)
     (re.compile(r"(would be permitted (?:under )?[\d,.]+ acre-ft/yr) against (?:under )?[\d,.]+ needed"), r"\1"),
@@ -246,7 +312,28 @@ _REWRITE = [(re.compile(re.escape(a)), b) for a, b in (
     # a retail territory on a national map says whose area the tract lies in, not that the utility serves it: territories
     # overlap at county scale, and only the utility's own answer to a service request confirms service
     (re.compile(r"^served by (.+?) \(([^)]*)\) — the interconnection request goes there \(HIFLD territories\)$"),
-     r"inside the mapped retail service territory of \1 (\2; HIFLD territories) — the utility's answer to a service request confirms who serves the tract")]
+     r"inside the mapped retail service territory of \1 (\2; HIFLD territories) — the utility's answer to a "
+     r"service request confirms who serves the tract"),
+    # an offer without its amount (the note at _BID), in the lines the platform writes of it: the activity log's and a
+    # site's history, the deadline and the next step it sets, and what the negotiation and the knowledge pages tell
+    (re.compile(r"((?:^|: |\(|— )(?:(?:(?:answer the )?counter|letter of intent|offer to purchase)(?: (?:received|"
+                r"out|drafted|sent|countered|accepted|rejected|expired))?(?: [\d-]{10}| on [^$:]{1,90}?)?|(?:offer )?"
+                r"accepted)) at \$[\d,]+(?: \(\$[\d,]+ an acre\))?"
+                r"(?=[).]?$|: \w+ → \w+$| (?:on|of|since|by) [\d-]{10})", re.I), r"\1"),
+    # (and in the alert that such a deadline raises: "Overdue 2026-12-20: Answer the counter at $... — Bell 1234")
+    (re.compile(r"^((?:Overdue|Due) [\d-]{10}: (?:(?:answer the )?counter|letter of intent|offer to purchase)"
+                r"[^$—]{0,90}?) at \$[\d,]+(?: \(\$[\d,]+ an acre\))?(?= — )", re.I), r"\1"),
+    (re.compile(r"^(Answer the counter of [\d-]{10}) \(the gap is [^)]*\)$"), r"\1"),
+    (re.compile(r"^(The other side's last figure): \$[\d,]+(?: \(\$[\d,]+ an acre\))? on ([\d-]{10})(?:; the gap is "
+                r".*)?\.$"), r"\1 is of \2."),
+    (re.compile(r"(\d offer\(s\) accepted) at a median [\d,]+ an acre"), r"\1"),
+    (re.compile(r"offers accepted at a median \$[\d,]+ an acre \(n=(\d+)\)"), r"\1 offers accepted"),
+    # the other lines of the activity log (2026-12-26): what was done, by whom and when, without the result of the
+    # workspace's investment model, or how the scores split a search's finds
+    (re.compile(r"^(saved an investment model for [^:]+|Investment model saved): .*$", re.S), r"\1"),
+    (re.compile(r"^(searched: .*) → [\d,]+ qualified, \d+ Tier 1$", re.S), r"\1"),
+    # what the oilfield lens is not (oilfieldlens.IS_NOT), without its last words: no part of a score
+    (re.compile(r", and no part of the Readiness Water score\b"), "")]
 
 
 # The index's grade over a window around the centre point (3DEP at 30 m): the tract's own grade, measured on its outline at
@@ -254,8 +341,16 @@ _REWRITE = [(re.compile(re.escape(a)), b) for a, b in (
 _WINDOW = re.compile(r"\bover the parcel window\b", re.I)
 
 
-# A sentence that describes a line crossing the tract on its easement: a corridor on the ground, kept whole (see the note).
-_CORRIDOR_FACT = re.compile(r"\bline\b.{0,120}?\bcrosses (?:the tract )?for\b.{0,80}?\beasement\b", re.I)
+# A sentence that describes a line crossing the tract on its easement: a corridor on the ground, kept whole (see the
+# note), with the index's own of a pipeline before the tract is measured. What a text says beside it is read as any
+# other (2026-12-26): a person's note that a line crosses, that the lease has ended and that the tract is in Tier 1 was
+# shown whole for its first words. The sentence is read from the article before the line, with what the line carries.
+_ARTICLE = r"(?:an?|the|one|this|that) "
+_CORRIDOR_FACT = re.compile(
+    rf"(?:\b{_ARTICLE}(?:(?!{_ARTICLE})[^\s;]+ ){{0,6}}?)?"
+    r"(?:\bline\b.{0,120}?\bcrosses (?:the tract )?for\b.{0,80}?\beasement\b|"
+    r"\bpipeline \(.{0,120}?\) crosses within \d+ m\b(?: — an easement on the plat(?: \(RRC\))?)?)", re.I)
+_HELD_UNDER = re.compile(r"\bleases?\b|\bleased\b|\bminerals?\b|royalt", re.I)
 
 
 def _corridor_row(v: dict) -> bool:
@@ -263,13 +358,189 @@ def _corridor_row(v: dict) -> bool:
     return v.get("key") == "pipelines" or v.get("kind") in ("pipeline", "pipelines")
 
 
+# A LINE ON THE PUBLIC RECORDS IS READ BY ITS KEY (2026-12-26). A tract's lines (`lines`, by their keys, and the rows of
+# the evidence register made of them) were read as any text, and one word in an aside took the whole of a line: the
+# water and sewer certificates went for "no gas pipeline within 25 km", the drinking-water system for the
+# "data-validity score" of its water audit, a county's rainfall for an "area-weighted" series, a leaking tank for being
+# a petroleum one, and five sources for saying that no score uses them. At 120 made-up points in 120 counties the
+# developer presentation lost 1,220 of 8,575 lines on neither subject that it leaves out, and the oilfield one 520, with
+# no word of it. The key says what a line is about. One on oil, gas or minerals (OILGAS_KEYS) leaves the developer
+# presentation, and any other is told in its source's words, whatever they are, without what it says of the platform's
+# own scores and, in the developer presentation, of the nearest gas pipeline. How many a section leaves out is counted
+# (lines_left_out).
+#   Two leave both presentations whatever their words, and are not in the two numbers above: the electric line, which
+# measures the tract for a large load (hosting capacity, plants, the interconnection queue), and the tax incentives, a
+# block neither draws (OFF_TOPIC_KEYS).
+_LINES_OUT = frozenset({"power", "incentives"})
+_OF_THE_SCORES = [re.compile(p) for p in (
+    r"(?:;|,) (?:and )?not used in (?:any score|scores or the price card|the price card or scores|ACRE's scores)\b",
+    r"; not on the price card\b", r" · growth \d+/100\b", r"^growth \d+/100(?: · | — )")]
+_OF_A_PIPELINE = [re.compile(p) for p in (
+    r"(?:^| · )(?:no gas pipeline within [\d,]+ km|[^·—]{0,60}? pipeline [\d,.]+ k?m)(?= · | — )",
+    r"; a pipeline is a tap to negotiate, not a service line\b")]
+
+
+def line(key: str, text: str) -> str | None:
+    """A tract's line on the public records as the mode shows it, or None where it leaves the line out (the note
+    above)."""
+    if key in _LINES_OUT or (key in OILGAS_KEYS and not OILFIELD):
+        return None
+    for rx in _OF_THE_SCORES + ([] if OILFIELD or key != "utilities" else _OF_A_PIPELINE):
+        text = rx.sub("", text)
+    return text.removeprefix(" — ").removeprefix(" · ")
+
+
+def lines_left_out(lines: dict | None) -> int:
+    """How many of a section's lines the mode does not show, for the page to say so."""
+    return sum(1 for k, t in (lines or {}).items() if t and line(k, str(t)) is None)
+
+
+def _of_a_line(v: dict) -> bool:
+    """A row of the evidence register on one of the tract's lines, or on what the platform itself says beside them (its
+    acres, its service area): not one of a value, whose source and basis a person may have typed."""
+    return isinstance(v.get("claim"), str) and isinstance(v.get("key"), str) and "locator" in v and "." not in v["key"]
+
+
+def _line_row(v: dict):
+    """Such a row as the mode shows it: its claim is the line, and what the line is not is read with it."""
+    claim = line(v["key"], v["claim"])
+    if claim is None:
+        return _DROP
+    return {**v, "claim": claim, "limitation": line(v["key"], v["limitation"]) if v.get("limitation") else None}
+
+
+# THE DATA ROOM (2026-12-26). The findings of its reader (diligence.RULES) are rows with a severity and an excerpt. One
+# that a line crosses the tract, or has an easement on it, is the corridor again, and stays; one on another oil, gas or
+# mineral subject goes from the developer presentation. A document used to go with it whole, out of the memo, its other
+# findings too ("no access of record"), and the page said that nothing was flagged in a paper whose only finding was
+# not shown. Now a document says how many of its findings are not shown (not_shown), and is never left out for one.
+_LINE_FOUND = re.compile(r"^a pipeline (?:easement|or power line crossing shown)$")
+
+
+# AN OFFER WITHOUT ITS AMOUNT (2026-12-26). What the workspace bids for a tract is no fact of the tract, and what it may
+# bid at the most is the scoring model's. An offer, a counter and the rounds between them keep their letters, days,
+# states, terms and conditions, and leave out what was bid with all that gives it away: the price of an acre, the money
+# put down, the gap between the two sides, and the median of the offers accepted, which of one offer is its price. (The
+# price had gone and the price of an acre stayed beside the acres.) Of the opening that the platform works out for an
+# offer (offers.suggest) the terms are shown. A letter alone is whole, as it was sent.
+_BID = frozenset({"per_acre", "earnest", "option_fee", "gap", "gap_pct", "median_accepted_per_acre", "accepted_range"})
+_TERMS = frozenset({"acres", "feasibility_days", "closing_days", "expires_days", "extensions", "contingencies",
+                    "not_shown", "why_none"})
+
+
+def _of_offers(v: dict) -> bool:
+    """A row of the workspace's offers, a negotiation's summary, or a county's tally of them (the note above)."""
+    return "direction" in v and "price" in v or "our_last" in v or "median_accepted_per_acre" in v
+
+
+def answered(rows: list[dict]) -> list[dict]:
+    """Verification requests with what was answered to them as the mode shows it, for the sentences that the platform
+    makes of an answer (a request's line, the engine's, the knowledge page's): each text of it, and the question, whole
+    or said to be not shown. A phrase cut out of the sentence turned "the road and pipeline cross" into a road that
+    crosses."""
+    if not ON:
+        return rows
+    said = [{**r, "result": marked([dict(r["result"])], *r["result"])[0]} if isinstance(r.get("result"), dict)
+            else dict(r) for r in rows]
+    return marked(said, "question", "response")
+
+
+def heard(entries: list[dict]) -> list[dict]:
+    """What the workspace has learned (knowledge.entries), for the page and the memo that sum it up: a verified answer
+    and the reason of an outcome with their texts as the mode shows them, and of a utility's answer on its megawatts
+    only that it came, and in how many days, as the tract's own page counts it."""
+    if not ON:
+        return entries
+    out = []
+    for e in entries:
+        fields = dict(e.get("fields") or {})
+        if e.get("source") == "verification request":
+            fields = {} if e["kind"] == "utility_response" else answered([{"result": fields}])[0]["result"]
+        out.append({**e, "fields": marked([fields], "reason")[0]})
+    return out
+
+
+def learned(entries: list[dict]) -> list[dict]:
+    """The same for its file, each entry as the mode shows it. It is read before the file's rows are made: they give
+    each field a name of their own (f_price), which no rule here knows."""
+    if not ON:
+        return entries
+    out = []
+    for e in heard(entries):
+        fields = marked([dict(e.get("fields") or {})], "answer", "source", "reason", "licence")[0]
+        if e["kind"] == "price":                           # a market fact keeps its figure, with its source beside it
+            fields["source"] = marked([{"source": e.get("authority")}], "source")[0]["source"]
+            e = {**e, "authority": fields["source"]}
+        if e["kind"] == "finding":                         # a document's findings, and how grave each is, side by side
+            told = [(f, s) for f, s in zip(fields.get("findings") or [], fields.get("severities") or [])
+                    if clean_text(str(f)) is not None]
+            fields.update(findings=[f for f, _ in told], severities=[s for _, s in told])
+        row = scrub({**e, "fields": fields})
+        if isinstance(row, dict):
+            if e.get("source"):                            # the platform's own word: a deal's "pipeline" is one
+                row["source"] = e["source"]
+            row["fields"] = {k: x for k, x in (row.get("fields") or {}).items()
+                             if k != "source" or e["kind"] != "price"}
+            out.append(row)
+    return out
+
+
+def _finding(f: dict):
+    """A finding of the data room's reader as the mode shows it: the words it quotes are shown whole or said to be not
+    shown."""
+    if clean_text(str(f.get("label") or "")) is None:
+        return _DROP
+    return {**f, "excerpt": (typed(str(f["excerpt"])) or NOT_SHOWN) if f.get("excerpt") else None}
+
+
+def room(docs: list[dict]) -> list[dict]:
+    """The data room's documents as the mode shows them, each with how many of its findings are not shown."""
+    if not ON:
+        return docs
+    out = []
+    for d in docs:
+        had = d.get("findings") or []
+        told = [y for y in (_finding(f) for f in had) if y is not _DROP]
+        out.append({**d, "findings": told, **({"not_shown": len(had) - len(told)} if len(told) < len(had) else {})})
+    return out
+
+
 # WATER SUBJECTS THAT CARRY A WORD OF THE OIL AND GAS VOCABULARY (2026-12-16). A surface-water right "for sale or
 # lease" is water supply, and the Drilling Permit a groundwater district's rules ask of an application is a permit
 # to drill a water well. Both lines went whole, for "lease" and for "drilling permit". The oil and gas test reads
-# past those two phrases and no other: a line that also names an oil or gas subject still goes.
-_WATER_RIGHT = re.compile(r"\bsurface-water right is for sale or lease\b", re.I)
+# past those two phrases, past the water desk's list of the uses that its supply wells were drilled for, and past a
+# pipeline's easement, which is the corridor on the ground (the module note) and part of what a tract's totals take
+# out: without it "net developable 824.6 of 1,046.0 acres" went for each tract that a line crosses. It reads past no
+# other: a line that also names an oil or gas subject still goes.
+# And past the gas that a house is served with, a gas station, and the Railroad Commission's service where all that is
+# said of it is that it did not answer: that sentence names the layers which could not be measured, the floodplain among
+# them, and went whole, so that the acreage read as if they had been (2026-12-26).
+_SERVED = (r"\b(?:electric\w*|sewer\w*|telephone|telecom\w*|cable|power|light|utilit(?:y|ies)|drainage)"
+           r"[ ,/&()]+(?:and |or )?(?:natural )?gas\b(?! (?:pipe|lease|well|plant|field))|"
+           r"\bwater[ ,/&()]+(?:and |or )?(?:natural )?gas (?:lines?|mains?|service|utilit\w*|meters?)\b|"
+           r"\b(?:natural )?gas[ ,/&()]+(?:and |or )?(?:electric\w*|sewer\w*|telephone|telecom\w*|cable|power|light|"
+           r"utilit(?:y|ies)|water(?=[ ,/&()]+(?:and |or )?(?:electric|sewer|telephone|telecom|cable|power|drainage))|"
+           r"water (?:lines?|mains?|service|utilit\w*)|service|meters?|tanks?|stations?)\b|\bpropane(?: gas)?\b")
+_WATER_RIGHT = re.compile(r"\bsurface-water right is for sale or lease\b|\braw water for sale or lease\b|"
+                          r"\bpublic supply, industrial and rig supply\b|\bpipeline easements?\b|"
+                          r"\bpipelines \(the Railroad Commission's service did not answer\)|" + _SERVED, re.I)
 _RULE_ASKS = re.compile(r": of an application (?:over|of) [^:]*? the rules ask ")
 _WELL_PERMIT = re.compile(r"\bdrilling permit\b", re.I)
+
+
+# HOW A TEXT READS (2026-12-27). Each pattern here has one plain space between two words, and a plain hyphen. A text
+# that is pasted from a letter, a slide or a web page holds the end of a line inside a phrase, two spaces, spaces and
+# hyphens that do not break, letters printed as one and marks that are not seen, and a page draws them all alike: words
+# that were held back when typed were shown when pasted. So a text is judged as it reads, and told as it stands.
+_UNSEEN = re.compile("[\u00ad\u200b-\u200d\u2060\ufeff]")
+_HYPHEN = re.compile("(?<=\\w)[\u2010-\u2013\u2212](?=\\w)")
+
+
+def _as_read(s: str) -> str:
+    """A text with plain spaces and hyphens, as its reader has it (the note above)."""
+    if s.isascii() and s.isprintable() and "  " not in s:
+        return s
+    return " ".join(_HYPHEN.sub("-", unicodedata.normalize("NFKC", _UNSEEN.sub("", s))).split())
 
 
 def _judged(t: str) -> str:
@@ -278,23 +549,87 @@ def _judged(t: str) -> str:
     return _WELL_PERMIT.sub(" ", t) if _RULE_ASKS.search(t) else t
 
 
-def clean_text(s: str) -> str | None:
-    """A string with its oil and gas fragments taken out; None when the subject is the string itself."""
-    if _CORRIDOR_FACT.search(s):
-        return s
+def _reworded(s: str) -> str:
+    """The platform's own sentences, said without what the mode leaves out of them (_REWRITE)."""
     for rx, b in _REWRITE:
         s = rx.sub(b, s)
-    t = s
+    return s
+
+
+def _of_the_model(t: str) -> bool:
+    """Whether a text speaks of the scoring model, its verdicts or its target, which either presentation leaves out."""
+    return any(rx.search(t) for rx in (SCOREWORDS, VERDICTS, _LOAD, _MODELED, _TARGET, _WINDOW))
+
+
+def _of_a_corridor(s: str) -> bool:
+    """Whether a text says of a line, or of several, that it crosses the tract on its easement, and nothing beside that
+    on a subject the mode leaves out (the note at _CORRIDOR_FACT)."""
+    if not (lines := _CORRIDOR_FACT.findall(s)):
+        return bool(_LINE_FOUND.match(s))
+    crossing = re.sub(r"\((?:[^()]|\([^()]*\))*\)", " ", " ".join(lines))     # an operator's name may hold any word
+    beside = _CORRIDOR_FACT.sub(" ", s)
+    return not (_of_the_model(f"{crossing} {beside}")
+                or not OILFIELD and (OILGAS.search(_judged(beside)) or _HELD_UNDER.search(f"{crossing} {beside}")))
+
+
+# What the engine tells of the data room in a sentence: its documents' findings, by how grave each is (readiness). Each
+# is read by itself and those that the mode leaves out are counted, as in the room's own lines (room): one on an oil and
+# gas lease took the covenants and the encroachment beside it along (2026-12-26).
+_ROOM_SAID = re.compile(r"^(data room: \d+ documents? read(?: \([^)]*\))?|material findings in the data room|"
+                        r"the data room holds a blocking finding)((?: — [\w' ]+)?: .+)$", re.S)
+_GRAVITY = r" — (?:blocking|material|in the buyer's favour|noted)"
+_BY_GRAVITY = re.compile(rf"((?:{_GRAVITY})?: )(.+?)(?={_GRAVITY}: |$)", re.S)
+# And a line of the portal's own list of its routes (the Data page): the pipeline it speaks of is a deal's.
+_ROUTE = re.compile(r"^(?:GET|POST|PATCH|PUT|DELETE) /api/")
+
+
+def _of_these(parts: list[str], told: list[str]) -> str:
+    """The parts of a sentence that the mode tells, and how many it does not."""
+    n = len(parts) - len(told)
+    return "; ".join([*told, *([f"{n} {'more ' if told else ''}{NOT_SHOWN}"] if n else [])])
+
+
+def _room_said(m: re.Match[str]) -> str:
+    """What the engine tells of the data room, as the mode shows it (the note above)."""
+    def part(p: re.Match[str]) -> str:
+        said = p[2].split("; ")                            # "an encroachment (Survey)"
+        return p[1] + _of_these(said, [x for x in said if clean_text(x.rsplit(" (", 1)[0]) is not None])
+    return m[1] + _BY_GRAVITY.sub(part, m[2])
+
+
+def clean_text(s: str) -> str | None:
+    """A string with its oil and gas fragments taken out; None when the subject is the string itself. It is judged as it
+    reads (_as_read), and keeps its lines and spaces, but where the end of a line hid a part that is taken out."""
+    read = _as_read(s)
+    t = _cleaned(read)
+    if t is None or read == s:
+        return t
+    if t == read:
+        return s
+    own = _cleaned(s)
+    return own if own is not None and _as_read(own) == _as_read(t) else t
+
+
+def _cleaned(s: str) -> str | None:
+    if m := _ROOM_SAID.match(s):
+        return _room_said(m)
+    if _of_a_corridor(s) or _ROUTE.match(s) and not _of_the_model(s):
+        return s
+    t = s = _reworded(s)
     for f in (_OTHER_FRAGMENTS if OILFIELD else _FRAGMENTS):
         t = f.sub("", t)
-    if ((OILGAS.search(_judged(t)) and not OILFIELD) or SCOREWORDS.search(t) or VERDICTS.search(t)
-            or _LOAD.search(t) or _MODELED.search(t) or _TARGET.search(t) or _WINDOW.search(t)
+    if ((OILGAS.search(_judged(t)) and not OILFIELD) or _of_the_model(t)
             or (t != s and not re.sub(r"^[\w ]+:\s*", "", t).strip())):
         return None
     return t
 
 
-def scrub(v, key: str | None = None):
+def shown(v: str, key: str | None = None) -> str | None:
+    """A text as the mode shows it under a key: whole where the key holds a name, an identifier or a code."""
+    return v if key in _FREE_TEXT else clean_text(v)
+
+
+def scrub(v, key: str | None = None) -> Any:
     """The response as the presentation shows it (see the module note). Lists keep their order."""
     if isinstance(v, dict):
         # a row of Acre's own valuation of the tract (the value ledger's "modeled" kind, and its evidence entry)
@@ -303,16 +638,74 @@ def scrub(v, key: str | None = None):
         # a pipeline crossing the tract: a corridor on the ground, kept as it is (its rings and numbers are not text to judge)
         if _corridor_row(v):
             return dict(v)
-        # a row that is itself an oil or gas measurement (a geometry constraint, an evidence finding), read on its own text
-        for name in _ROW_NAMES:
-            if isinstance(v.get(name), str) and ((OILGAS.search(v[name]) and not OILFIELD) or _RESIDUAL.match(v[name])):
+        if "severity" in v and "excerpt" in v:     # a finding of the data room's reader (room)
+            return _finding(v)
+        if key == "lines":                         # the tract's lines, each read by its key (line)
+            return {k: x for k, x in ((k, line(k, x) if isinstance(x, str) else x) for k, x in v.items())
+                    if x is not None or v[k] is None}
+        if _of_a_line(v):
+            return _line_row(v)
+        if set(v) == {"key", "head", "text"}:      # one of them on the water desk (waterdesk.availability)
+            text = line(v["key"], v["text"])
+            return _DROP if text is None else {**v, "head": line(v["key"], v["head"]), "text": text}
+        if "report" in v and "yield_gpm" in v:     # a groundwater well as its driller reported it (waterdesk)
+            return dict(v)
+        # a row that is itself an oil or gas measurement (a geometry constraint, an evidence finding), read on its own
+        # text; a task is a person's, and one whose words the mode does not show is listed with its day (marked)
+        memo = "token" in v and bool(told_memos([v]))      # its title is a name: a project's, a tract's (told_memos)
+        for name in () if "due_at" in v or memo else _ROW_NAMES:
+            t = v.get(name)
+            if isinstance(t, str) and ((OILGAS.search(_judged(t := _as_read(t))) and not OILFIELD)
+                                       or _RESIDUAL.match(t)):
                 return _DROP
         out = {}
+        # labels, counts or acres by kind (a market fact's is "price", an encumbrance's "pipeline"), not fields of a row
+        by_kind = key in ("kinds", "by_kind")
+        bid = _BID if _of_offers(v) else ()
         for k, x in v.items():
+            if k in bid:                           # an offer without its amount (the note at _BID)
+                continue
+            if by_kind and k == "modeled":
+                continue
+            if memo and k == "title":
+                out[k] = x
+                continue
+            if k == "suggested" and isinstance(x, dict):
+                x = {n: y for n, y in x.items() if n in _TERMS}
+            if _own_list(k, x, v):             # the workspace's own reasons, or the projects a tract is in
+                out[k] = scrub(x, k) if k == "pipeline" else _own_reasons(x)
+                continue
             if OILFIELD and (k in OILFIELD_WHOLE or (k in OILGAS_KEYS and isinstance(x, str))):
                 out[k] = x                     # the lens, or an oilfield row's own sentence: its words are its source's
                 continue
-            if (k in SCORE_KEYS and not (k == "verdict" and key in KEEP_VERDICT)) or (k in OILGAS_KEYS and not OILFIELD) or k in OFF_TOPIC_KEYS:
+            if isinstance(x, str) and (k == "letter" or (k == "body" and "question" in v)):
+                # a letter, an offer's or a verification request's: shown as it will be sent
+                out[k] = x
+                continue
+            if k == "text" and isinstance(x, str) and "understood" in v:
+                out[k] = typed(x)              # a search's sentence, which a page asks again
+                continue
+            if k == "summary" and isinstance(x, str) and "authority" in v and "question" in v:
+                # a request's line, made of its answer as told (answered)
+                out[k] = None if _of_the_model(_as_read(x)) else x
+                continue
+            if k in _ANSWERS and "days_range" in v:
+                out[k] = x                     # what an authority answered, each text of it read already (heard)
+                continue
+            if k == "dataroom":
+                out[k] = x                     # the room's lines, made of the findings as the mode shows them (room)
+                continue
+            if k == "text" and isinstance(x, str) and v.get("kind") in ("list_entered", "list_left", "diligence"):
+                out[k] = alert_told(v)         # an alert that is read by its parts
+                continue
+            if (k == "moved" and isinstance(x, (dict, list))) or (k == "tier" and isinstance(x, int)):
+                continue                       # a readiness before and after; the search tier a site was added at
+            if k == "price" and v.get("source") and "per_acre" in v:
+                # a market fact's own figure, with its source: the value ledger gives it too
+                out[k] = x
+                continue
+            if not by_kind and ((k in SCORE_KEYS and not (k == "verdict" and key in KEEP_VERDICT))
+                                or (k in OILGAS_KEYS and not OILFIELD) or k in OFF_TOPIC_KEYS):
                 continue
             y = scrub(x, k)
             if y is _DROP:
@@ -326,7 +719,9 @@ def scrub(v, key: str | None = None):
     if isinstance(v, list):
         out = []
         for x in v:
-            if key == "kinds" and x == "modeled":
+            if key == "kinds" and x in ("modeled", "pipeline"):        # (a corridor's kind is a name in the list)
+                if x == "pipeline":
+                    out.append(x)
                 continue
             y = scrub(x, key)
             if y is _DROP or (isinstance(x, str) and y is None):
@@ -334,14 +729,288 @@ def scrub(v, key: str | None = None):
             out.append(y)
         return out
     if isinstance(v, str):
-        if key in _FREE_TEXT:                 # identifiers, names and codes are never text to judge
-            return v
-        return clean_text(v)
+        return shown(v, key)
     return v
 
 
 class _Drop:
     pass
+
+
+NOT_SHOWN = "not shown in this presentation"
+
+
+# an authority's answers on the knowledge page (a permit among them is a district's or a road's, and no well's)
+_ANSWERS = frozenset({"stations", "in_service", "processes", "permits"})
+
+
+def _own_list(k: str, x, row: dict) -> bool:
+    """A list that is the workspace's own under a name the rules read otherwise: its reasons for the sites it turned
+    down (beside the count of them), what its documents were found to say, in pairs with how often, and a tract's
+    projects (under "pipeline", the name of an oil and gas subject)."""
+    if not isinstance(x, list):
+        return False
+    return (k == "reasons" and "rejected" in row
+            or k == "findings" and all(isinstance(r, (list, tuple)) and len(r) == 2 for r in x)
+            or k == "pipeline" and all(isinstance(r, dict) and "project_id" in r for r in x))
+
+
+def commonest(rows: list, n: int) -> list:
+    """The `n` commonest of the workspace's reasons for the sites it turned down, or of its documents' findings: of
+    those that the mode tells, with a last row for the rest. Cut before that, a list of five could hold none that is
+    told, with others behind them."""
+    return _own_reasons(rows, n) if ON else rows[:n]
+
+
+def named(rows: list) -> list:
+    """Those of such a list that a sentence can name: all but the row that counts what is not shown."""
+    return [r for r in rows if r[0] != NOT_SHOWN]
+
+
+def _own_reasons(rows, most: int | None = None) -> list:
+    """Why the workspace turned sites down, in its own words with how often ({reason, n}, or a pair of them), and the
+    findings of its documents in the same pairs, `most` of them: each by the rule for a typed text, and those left out
+    counted together in a last row (a pair whose text went, and not its count, printed as "1 ×undefined")."""
+    out, hidden, pairs = [], 0, True
+    for r in rows:
+        pairs = not isinstance(r, dict)
+        text, n = (r[0], r[1]) if pairs else (r.get("reason"), r.get("n"))
+        said = typed(str(text or ""))
+        if said and said != NOT_SHOWN:
+            out.append([said, n] if pairs else dict(r, reason=said))
+        else:
+            hidden += int(n or 0)
+    out = out[:most]
+    if hidden:
+        out.append([NOT_SHOWN, hidden] if pairs else {"reason": NOT_SHOWN, "n": hidden})
+    return out
+
+
+# ------------------------------------------------------------------ what a person typed (the module note) --
+
+def _bare(v) -> str:
+    """A text without its spacing: a box on a page drops the line breaks, or writes them its own way."""
+    return "".join(str("" if v is None else v).split())
+
+
+def typed(v, key: str | None = None) -> Any:
+    """What the mode shows of a text a person typed (under a key, as `shown`): the whole of it, or None. Where a phrase
+    would be cut out of it nothing is shown, since the rest can say something else; a sentence of the platform's own
+    that is kept among them (an offer's line of the history) is said without what the mode leaves out of it. Of a
+    request's structured answer, field by field."""
+    if isinstance(v, dict):
+        seen = scrub(v)
+        seen = seen if isinstance(seen, dict) else {}
+        return {k: x for k, x in seen.items() if not isinstance(v[k], str) or x == v[k]}
+    t = shown(v, key)
+    return t if t in (v, _reworded(v)) else None
+
+
+def withheld(v, key: str | None = None) -> bool:
+    """Whether the mode does not show a stored text, or a request's structured answer, as it stands."""
+    if not ON or not isinstance(v, (str, dict)) or not v:
+        return False
+    return typed(v, key) != v if isinstance(v, dict) else bool(v.strip()) and typed(v, key) != v
+
+
+def own_words(rows: list[dict], *fields: str) -> list[dict]:
+    """The rows as the mode shows the texts a person typed in them, each row naming those that it does not show as they
+    stand (`left_out`)."""
+    for r in rows if ON else ():
+        gone = [k for k in fields if withheld(r.get(k), k)]
+        if gone:
+            r.update({k: typed(r[k], k) for k in gone}, left_out=gone)
+    return rows
+
+
+def marked(rows: list[dict], *fields: str) -> list[dict]:
+    """The rows of a list, each saying of a line the mode does not show that it is not shown: the row keeps its day and
+    its place, where a blank would read as nothing on file."""
+    for r in rows if ON else ():
+        for k in fields:
+            if withheld(r.get(k), k) and typed(r[k], k) is None:
+                r[k] = NOT_SHOWN
+    return rows
+
+
+_QUOTED = re.compile(r"“.*”", re.S)
+
+
+def alert_told(a: dict) -> str:
+    """An alert's sentence as the mode shows it: whole, or said to be not shown. Two are read by their parts: the name a
+    person gave a saved search is a name there, as the list of the searches shows it, and of a document's findings each
+    is told by itself and the rest are counted."""
+    t = str(a.get("text") or "")
+    if a.get("kind") in ("list_entered", "list_left") and not withheld(_QUOTED.sub("“”", t), "text"):
+        return t
+    head, dash, said = t.partition(" — ")
+    if a.get("kind") == "diligence" and dash and not withheld(head, "text"):
+        parts = said.split("; ")
+        return head + dash + _of_these(parts, [p for p in parts if not withheld(p)])
+    return (typed(t, "text") or NOT_SHOWN) if t.strip() else t
+
+
+def alerts_told(rows: list[dict]) -> list[dict]:
+    """The alerts of a list as the mode shows them, one that is not shown as it stands naming its text (`left_out`: the
+    form that makes a task of it tells)."""
+    for a in rows if ON else ():
+        t = alert_told(a)
+        if t != str(a.get("text") or ""):
+            a.update(text=t, left_out=["text"])
+    return rows
+
+
+def unsaid(profile: dict) -> dict:
+    """How many of the conditions that a search read, and of the words that it did not, the mode does not name: the
+    page says so, where its list would seem to be of all that the sentence asks."""
+    gone = {k: sum(clean_text(t) is None for t in profile.get(k) or []) for k in ("understood", "ignored")}
+    return {k: n for k, n in gone.items() if n}
+
+
+def sourced(m: dict) -> dict:
+    """A tract's market facts as the mode shows them: a figure is told with where it comes from or not at all, so a
+    source or a licence that is not shown is said to be not shown, and the figure stays."""
+    out = marked([dict(m)], "asking_source", "asking_licence", "last_sale_source", "last_sale_licence")[0]
+    if out.get("comps"):
+        out["comps"] = marked([dict(c) for c in out["comps"]], "source", "licence")
+    return out
+
+
+def outstanding(lines: list[str], n: int) -> list[str]:
+    """What is still to do on a tract, the first `n` lines of those that the mode tells: cut before that, they gave
+    their places to lines that it leaves out."""
+    if not ON:
+        return lines[:n]
+    asked = lines if OILFIELD else [x.replace("(easements, access, minerals, ", "(easements, access, ") for x in lines]
+    return [t for t in map(clean_text, asked) if t][:n]
+
+
+def left_out(rows: list[dict]) -> int:
+    """How many rows of a list the mode does not show, for the page to say so."""
+    return sum(1 for r in rows if scrub(r) is _DROP) if ON else 0
+
+
+def listed(rows: list[dict]) -> list[dict]:
+    """The rows of a list that the mode shows, so that a count of them is of what is listed (the research plan read "of
+    26" over sixteen questions, and the evidence register "93 findings" over seventy-two)."""
+    return [r for r in rows if scrub(r) is not _DROP] if ON else rows
+
+
+def put_back(sent: dict, stored: dict, *fields: str) -> dict:
+    """What a form sent, with each text on file put back whole where what came for it is only what the mode showed of
+    it. A text that was changed on the page stays as it was sent, and so does a text the mode shows whole, an emptied
+    one included."""
+    for k in fields:
+        if k in sent and withheld(stored.get(k), k):
+            if _bare(sent[k]) in (_bare(typed(stored[k], k)), _bare(NOT_SHOWN)):
+                sent[k] = stored[k]
+    return sent
+
+
+def asks(letter, question) -> bool:
+    """Whether a letter still puts a question in its own words, or none came. A letter is shown whole, so that an amount
+    in it can be corrected where the question beside it was shown without one: the question on file is then no longer
+    the letter's."""
+    return not _bare(letter) or _bare(question) in _bare(letter)
+
+
+def put_back_answer(sent: dict, stored: dict | None) -> dict:
+    """put_back for a request's structured answer, whose form leaves out the boxes that are empty. An answer the mode
+    does not show at all (a row that is an oil and gas subject) comes back empty, and is put back whole."""
+    if not (ON and stored):
+        return sent
+    seen = typed(stored)
+    for k, v in stored.items():
+        if seen.get(k) != v and _bare(sent.get(k)) in (_bare(seen.get(k)), _bare(NOT_SHOWN)):
+            sent[k] = v
+    return sent
+
+
+def put_back_rows(sent: list, stored: list[dict], on_file: bool = True) -> list:
+    """The conditions of an offer that a form sent, whole or by their keys, as they stand among those on file: one that
+    was shown short is whole again, and one that was not shown follows the one it follows there. A condition sent is one
+    on file by its key and by the label it was shown under, each once and in order, since every condition of a person's
+    own has the same key ("custom"); one whose label was changed is known by a key that only one has. Where `stored` is
+    only what the platform suggests (not `on_file`), and nothing that was sent is of it, nothing joins it either: the
+    offer goes with a person's own conditions, or with none. One that was not shown and was sent all the same, by a
+    program that knows its key, stands there once."""
+    if not ON:
+        return sent
+    rows = [r for r in stored if isinstance(r, dict)]
+    seen = [scrub(r) for r in rows]
+    left = sorted(range(len(rows)), key=lambda i: seen[i] is _DROP)
+    at: dict[int, int] = {}                                # a condition on file -> its place among those sent
+
+    def is_one(r, i: int, labelled: bool) -> bool:
+        key = str(rows[i].get("key"))
+        if not isinstance(r, dict):
+            return isinstance(r, str) and r == key
+        labels = [_bare(x.get("label")) for x in (seen[i], rows[i]) if x is not _DROP]
+        return str(r.get("key")) == key and (
+            _bare(r.get("label")) in labels if labelled
+            else key != "custom" and sum(str(x.get("key")) == key for x in rows) == 1)
+    for labelled in (True, False):
+        for n, r in enumerate(sent):
+            i = next((i for i in left if n not in at.values() and is_one(r, i, labelled)), None)
+            if i is not None:
+                left.remove(i)
+                at[i] = n
+    on = {n: rows[i] for i, n in at.items()}
+    out = [[put_back(dict(r), on[n], *on[n]) if isinstance(r, dict) and n in on else r] for n, r in enumerate(sent)]
+    for own in out:                                        # the word that a text is not shown is nobody's text
+        own[:] = [{k: "" if x == NOT_SHOWN else x for k, x in r.items()} if isinstance(r, dict) else r for r in own]
+    head: list[dict] = []
+    for i, r in enumerate(rows if at or on_file else ()):
+        if seen[i] is _DROP and i not in at:
+            before = next((at[j] for j in range(i - 1, -1, -1) if j in at), None)
+            (head if before is None else out[before]).append(r)
+    return [*head, *(r for own in out for r in own)]
+
+
+# What the mode does not write, and why: a memo that is nothing without the scores, and a copy that has to be whole.
+_NOT_WRITTEN = {
+    "memo": "this memo sets the tracts against the platform's own reading of them, which this presentation leaves "
+            "out; write it with the presentation off",
+    "workspace": "a copy of the workspace has to be whole, and this presentation leaves things out; make it with the "
+                 "presentation off",
+    # the developer presentation's alone: the oilfield one leaves nothing of the records desk out
+    "package": "a research package and its register have to be whole, and this presentation leaves oil, gas and "
+               "mineral instruments out; make them with the presentation off",
+    "reviews": "the file of checks has to be whole, for the accuracy report, and this presentation leaves oil, gas and "
+               "mineral instruments out; make it with the presentation off"}
+
+
+def refusal(what: str) -> str | None:
+    """Why the mode does not write a file, or None where it does, or where the presentation is off."""
+    return _NOT_WRITTEN[what] if ON and not (OILFIELD and what in ("package", "reviews")) else None
+
+
+# How the titles of the memos a presentation writes end: each presentation's own, since the oilfield one's hold the
+# oil and gas subjects that the developer one leaves out. A memo written with the scores ends in neither.
+_ENDS = {"developer": ("property fact memo", "property fact packet", "county fact brief", "counties' facts compared"),
+         "oilfield": ("oilfield fact memo", "oilfield fact packet", "county oilfield brief",
+                      "counties' oilfields compared")}
+FACT_MEMO, FACT_PACKET, FACT_BRIEF, FACT_COUNTIES = _ENDS["oilfield" if OILFIELD else "developer"]
+
+
+@functools.lru_cache(maxsize=4096)
+def _with_the_lens(path: str) -> bool:
+    """Whether a memo's file holds the oilfield lens: until 2026-12-26 the title of such a memo ended as a developer
+    presentation's does."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            return "The oilfield lens" in f.read()
+    except OSError:
+        return False
+
+
+def told_memos(rows: list[dict]) -> list[dict]:
+    """The memos on file as the mode lists them: those that a presentation wrote (known by how their titles end), and in
+    the developer one none of the oilfield one's; not one written with the scores, which a click on its title would
+    open. Each keeps its title, whatever the words of a project or a tract in it."""
+    ends = _ENDS["developer"] + (_ENDS["oilfield"] if OILFIELD else ())
+    return [r for r in rows if str(r.get("title") or "").endswith(ends)
+            and (OILFIELD or not _with_the_lens(str(r.get("path") or "")))] if ON else rows
 
 
 _ROW_NAMES = ("kind", "label", "item", "title", "domain", "claim", "use")
@@ -356,8 +1025,15 @@ _DROP = _Drop()
 _FREE_TEXT = frozenset({"county", "apn", "id", "url", "href", "name", "email", "slug", "role", "stage", "status",
                         "created", "updated", "at", "when", "date", "fmt", "format", "token", "text_hash", "page_id",
                         "source_id", "doc_id", "kind_label", "water_ccn", "sewer_ccn", "electric_utility", "gcd",
+                        # (whom a letter goes to is the holder or the district that the overview names whole)
+                        "authority",
                         "aquifer", "zoning", "etj_of", "in_city", "highway_name", "nearest_road", "town_5k", "city_50k",
-                        "survey", "abstract", "survey_label", "workspace", "user", "project", "author", "label_short"})
+                        "survey", "abstract", "survey_label", "workspace", "user", "project", "search", "author",
+                        "label_short"})
+# and of the records desk (desk): an instrument's parties, the scan's own address in the delivery, the disclaimer of a
+# research package, an effect on the title, read already (runsheet), and the class that colours a listed row's dot
+_AS_FILED = _FREE_TEXT | {"grantors", "grantees", "parties", "plaintiff", "defendant", "page_parties", "path", "series",
+                          "not_a_title_opinion", "effect", "chip", "class"}
 
 
 def scrub_dict(d: dict) -> dict:
@@ -366,7 +1042,7 @@ def scrub_dict(d: dict) -> dict:
     return out if isinstance(out, dict) else {}
 
 
-def scrub_response(data, path: str):
+def scrub_response(data, path: str) -> Any:
     """The JSON a /api/ path returns in the mode. The session and the index status pass whole (they hold no score);
     everything else goes through scrub. The records desk's well, lateral, pay-zone and lease views leave the developer
     presentation only."""
@@ -376,12 +1052,29 @@ def scrub_response(data, path: str):
             data["presentation"] = MODE or "developer"
             data.pop("targets", None)
         return data
+    if _ASSUMED.match(path):
+        return {"why": NOT_PART}
+    if path in _READ_ALREADY:
+        return data
+    # recorded instruments and their readings: they hold no score (the note below)
+    if _DESK.match(path):
+        return data if OILFIELD else desk(data)
     if not OILFIELD:
         data = _without_oilgas_records(data, path)
         if isinstance(data, _Answer):
             return data.body
     out = scrub(data)
     return None if out is _DROP else out
+
+
+# what the power for a tract would cost and which incentives it could have, for a load that nobody asked for (they
+# answer for the workspace's default, 150 MW): no page of a presentation draws them
+_ASSUMED = re.compile(r"^/api/(?:site/[^/]+/[^/]+/(?:power|incentives)\.json|incentives/compare)$")
+
+
+# the knowledge file, each entry of which has been read (learned), and the saved searches of the records desk, whose
+# names and terms are given back as they were typed: a term cut short would ask for something else
+_READ_ALREADY = frozenset({"/api/knowledge/export", "/api/records/searches"})
 
 
 class _Answer:
@@ -392,7 +1085,8 @@ class _Answer:
 
 def _without_oilgas_records(data, path: str):
     """The records desk without its oil and gas views (the developer presentation): the wells around a tract, the
-    pay-zone and lease analysis, leases and their assignments and pooling, and the stats' well counts."""
+    pay-zone and lease analysis, and the header's and the statistics' counts of them. Its lists of instruments, and the
+    instruments themselves, are desk's."""
     if _RECORDS_WELLS.match(path):           # the Railroad Commission's wells, laterals and pipelines around a tract: none shown
         return _Answer({"wells": [], "tract_rings": (data or {}).get("tract_rings") if isinstance(data, dict) else None})
     if _RECORDS_OILGAS.match(path):          # the pay-zone and lease analysis pages are oil and gas subjects whole
@@ -400,34 +1094,425 @@ def _without_oilgas_records(data, path: str):
     if isinstance(data, dict) and _RECORDS_TRACT.match(path):
         data = {k: v for k, v in data.items() if k not in ("wells",)}
         if isinstance(data.get("chips"), dict):   # instrument-kind counts, keyed by the kind's own name
-            gone = sum(n for k, n in data["chips"].items() if OILGAS.search(k) or k in _OILGAS_CHIPS)
-            data["chips"] = {k: n for k, n in data["chips"].items() if not (OILGAS.search(k) or k in _OILGAS_CHIPS)}
+            stay = {k: n for k, n in data["chips"].items()
+                    if k == _OTHER_LEASES or not (OILGAS.search(k) or k in _OILGAS_CHIPS)}
             if isinstance(data.get("documents"), int):        # the count of what the list will show
-                data["documents"] -= gone
-    if isinstance(data, dict) and _RECORDS_DOCS.match(path) and isinstance(data.get("instruments"), list):
-        # the oil and gas instruments on a tract — leases, their assignments and pooling — leave the list whole
-        data = dict(data, instruments=[r for r in data["instruments"] if not _oilgas_instrument(r)])
-    if isinstance(data, dict) and _RECORDS_DOC.match(path):
-        inst = data.get("instrument")
-        if isinstance(inst, dict) and _oilgas_instrument(inst):
-            return _Answer({"why": "not part of this presentation"})
+                data["documents"] -= sum(data["chips"].values()) - sum(stay.values())
+            data["chips"] = stay
     if isinstance(data, dict) and path == "/api/records/stats":
         data = {k: v for k, v in data.items() if not k.startswith("wells")}
     return data
 
 
 _RECORDS_WELLS = re.compile(r"^/api/records/tract/[^/]+/[^/]+/wells$")
-_RECORDS_DOCS = re.compile(r"^/api/records/tract/[^/]+/[^/]+/documents$")
-_RECORDS_DOC = re.compile(r"^/api/records/tract/[^/]+/[^/]+/doc/[^/]+$")
+_RECORDS_OILGAS = re.compile(r"^/api/records/(?:tract/[^/]+/[^/]+/analysis|well)$")
+_RECORDS_TRACT = re.compile(r"^/api/records/tract/[^/]+/[^/]+$")
+
+
+# RECORDED INSTRUMENTS (2026-12-26). The desk lists what is recorded against a tract, and the developer presentation
+# leaves out the instruments on oil, gas and mineral subjects. It did so without a word, and what it said in their
+# place was at times wrong: a tract whose instruments were all leases read as one in a county with no records loaded;
+# a lease found by a search stood in the table with its kind blank; a deed that reserves the minerals read as one that
+# reserves nothing; and the runsheet's page did not open, since it read the analysis this mode does not serve. Now:
+#   * an instrument on such a subject leaves the lists, the desk's and the delivered archive's, and each list says how
+#     many it leaves out (not_shown, by the list's name); opened by its address, it answers that it is not part of the
+#     mode;
+#   * an instrument that is shown is shown as recorded. Its parties keep their names, whatever their business, and a
+#     passage on such a subject says in its place that it is not shown;
+#   * an easement stays, a pipeline's too, and its text with it: it is a corridor on the ground (the module note);
+#   * the runsheet, on its page and in its files, lists the same instruments under their numbers in the whole list, and
+#     says at its head that it is not the whole record (runsheet).
+# The oilfield presentation shows the desk as it is: nothing on it is the scoring model's, and the rules for that took a
+# person's check of a reading for the model's verdict (every one of them read as "unsure").
+_DESK = re.compile(r"^/api/(?:archive/|records/(?:search$|dossier/|"
+                   r"tract/[^/]+/[^/]+/(?:documents|doc/[^/]+|runsheet|copy-request)$))")
 _OILGAS_CHIPS = frozenset({"Leases", "Pooling"})
+_OTHER_LEASES = "Other leases and assignments"
+# WHAT AN INSTRUMENT IS ABOUT is read from its title and the types its county's index gives it. The index writes those
+# in the clerks' short forms, which hold none of the words OILGAS looks for (MIN & ROY CONV, MD, REL OGL): of the
+# 48,124 instruments of the delivered Martin archive, by the types that index gives them, the mode listed 6,258 such
+# mineral deeds, royalty conveyances and releases of leases. And every lease and every assignment was taken for one of
+# oil and gas: a surface or a farm lease, the assignment of a lien, of rents or of an easement (132 with the pipelines'
+# easements). One whose name does not say of what it is (Lease, ASG & BOS) still is, as the desk's own kinds take it
+# (instruments.KIND). The short forms are read in the types alone, since one can be a name in a title (Roy, Pool), and
+# a firm's name says nothing of the subject anywhere.
+#   A pooled unit is read here and not from the kind, which is given for any name with UNIT in it: the restrictions of
+# a subdivision's Unit 2 are none, and neither is a swimming pool.
+_NUMBERED = r"(?! (?:owners?|no|number|[a-z]|one|two|three|four|five|six|seven|eight|nine|ten)\b| ?#?\d)"
+_UNIT = (r"\b(?:desig?n?|decl?|ratif|dissol|amend|terminat|releas|creat|unitiz)\w*\.?(?: and \w+)?(?: of)?(?: the)?"
+         r"(?: (?:pool(?:ed)?|gas|oil|prod(?:uction)?|operating|field))* units?\b" + _NUMBERED +
+         r"|(?<!condominium )(?<!condo )\bunit (?:desig|decl|agr|oper|ratif|dissol)")
+_SHORT_FORMS = re.compile(
+    r"\bO ?[&+,/] ?G|\bO ?G ?[&+ ]*M?[&+ ]*LS?\b|\b\w{0,3}OG(?:M?LS?|MD|A)\b|\bOGM?\b|\bMIN\b|\bMI?NL\b|\bBLANKET MI\b|"
+    r"\bROYA?\b|\bRAY D(?:EED)?\b|\b[GM]?M[ /]?D(?:ASG)?\b|\bMWD\b|\bM ?[&+] ?R(?:D|AY)?\b|\bNET PROF|\bAOL\b|\bW?ABOS|"
+    r"\bMR(?:C\b|OR)|\bORRI?\b|\bNPRI?\b|\bNON-? ?PART\b|\bTERM RD\b|^(?:(?:C/?C|CORR?) )?RD$|\bP(?:AI)?D[- ]?UP\b|"
+    r"\bPOO\b|(?<!swimming )\bPOOLE?D?\b|\bRATIF PD\b|\bWELLBORE|(?<!farm )\bPROD(?:UCTION)?\b(?! CREDIT)|\bNONPROD|"
+    r"\b(?:SUPPL|MEMO?|JOINT) OPER\b|\bOPER\w*\.? A(?:G|\b)|\bOPERATOR\W?S? LIEN|\bJOA\b|\bPARTICIPATION AG|"
+    r"(?<!property )\bDIV(?:ISION|N|SN)?\.? ORD|\bTRANSFER ORD|"
+    r"\bSTIP\w*\.?(?: OF)?(?: \w+)? (?:I(?:NT\w*)?\b|MI\b|OWN)|(?<!EASEMENT )\bRENTAL DIV|"
+    r"\bM?SWDA?\b(?= (?:AG|LEASE|LSE|WELL|PERMIT|ETC)|$)|"
+    r"(?<!WATER WELL )\bDRILLING\b|\bDRLG\b|\bEXPLORATION\b|\bFARM-? ?IN\b|\bSEISM|\bDPU\b|"
+    r"(?<!CONDOMINIUM )(?<!CONDO )\bUNIT (?:DES(?!C)|DE?SG|DEC|AG(?:R|MT)|OPER|RATIF|DISS|CORR|AM(?:E?ND?|D)\b|TERM\b|"
+    r"REL\b)|\b(?:DES(?!C)\w*|DE?SG\w*|DEC|AM(?:E?ND?|D)|TERM|REL|CORR|SUPPL?|RATIF\w*|DISS\w*)\.? (?:OF )?UNITS?\b"
+    + _NUMBERED, re.I)
+# (the special warranty deed has the salt water disposal's letters, and keeps them where they stand alone, or with no
+# more than what was done with the deed: corrected, recorded again, given)
+_WARRANTY = re.compile(r"^(?:(?:CORR?(?:ECT(?:ED|ION|ING)?)?|C/?C|RE-? ?REC(?:ORD(?:ED|ING)?)?|GIFT|CASH|2ND|AMND|"
+                       r"AMEND(?:ED)?)\.?[ &/]+)*(?:SWDA?$|SWD(?= ?(?:&|\+|/|W/|WITH\b)))", re.I)
+# the same said in words, as a title says it, where the words alone would also be a firm's or a farm's
+_WRITTEN_OUT = re.compile(
+    r"\b(?:affidavits?|proof|history|assignments?|sale|conveyance|proceeds?|payment)\b[^,;]{0,40}?\b(?:non-? ?)?"
+    r"(?:production|development of (?:the )?lease)\b(?! credit)|\bproduction (?:payment|sharing|unit|histor)|"
+    r"(?<!easement and )(?<!easements and )\boperating agreements?\b|(?<!property )\bdivision orders?\b|"
+    r"\btransfer orders?\b|\bstipulations?(?: and \w+(?: \w+)?)? of (?:\w+ ){0,3}(?:interests?|ownership)\b|"
+    r"\boperator\W?s? liens?\b|\bparticipation agreements?\b|\bexploration (?:agreement|option|permit|licen[cs]e)|"
+    r"(?<!water well )\bdrilling (?:agreement|contract|permit|unit|title)", re.I)
+# (what is explored and drilled for, where it is not water)
+_NO_WATER = (r"(?!\w*(?:,? (?:and|or|for|the|any|all|said|such|its|under\w*|fresh|potable|drill\w*|explor\w*|produc\w*|"
+             r"develop\w*|us(?:e|ing)|sav(?:e|ing)|tak(?:e|ing)))*,? (?:ground)?water\b)")
+_IN_WORDS = re.compile(
+    r"\bpool(?:ed|ing)\b|\b(?:un|commun)itiz|\bworking interests?\b|\boverriding\b|\bwellbores?\b|\bfarm-? ?outs?\b|"
+    r"\bfarmins?\b|\bnet (?:revenue|profits?) interests?\b|\bexecutive rights?\b|\bdelay rentals?\b|"
+    r"\bpaying quantities\b|\bheld by production\b|\bjoint operating\b|\bgathering agreement|\bdrill-? ?sites?\b|"
+    r"\bsalt ?-?water\b|(?<!waste )\bwater disposal\b|\bwater-?flood|\bseismic\b|\bgeophysical\b|\bcondensate\b|"
+    r"\bcasing-?head\b|\bbrines?\b|\blithium\b(?!-? ?(?:ion|batter))|\blignite\b|\buranium\b|"
+    r"\bcoal\b(?! (?:creek|branch|road|rd|street|st|hollow)\b)|\bpore spaces?\b|"
+    r"\bcarbon (?:storage|sequestration|capture|dioxide)\b|\bco2\b|"
+    r"\bexplor(?:e|ing) for\b" + _NO_WATER + r"|\bdrill(?:ing)?(?: for)?,?(?: and| or)? (?:explor|produc|"
+    r"min(?:e|ing)\b)" + _NO_WATER + r"|\bshut-in\b|"
+    r"\bshut in (?:gas|royalt|pay|rent|well)|\bproduced,?(?: and)? saved\b|\bdepths? (?:below|limit)|\b8/8|"
+    r"\bstratigraphic\b|" + _UNIT, re.I)
+_LEASE_WORD = re.compile(r"\bleases?(?:hold)?\b|\bleased\b|\bLSE(?:S|HLD|HOLD)?\b", re.I)
+# what land is leased for, as a lease of it is named, and what else an assignment of the land's is of
+_LAND_USES = (r"grazing|pasture|agricultur\w*|farm(?:ing)?|ranch(?:ing)?|hunting|deer|recreation(?:al)?|surf(?:ace)?|"
+              r"ground|groundwater|(?<!salt )water|wind|solar|battery|energy storage|building|bldg|office|retail|"
+              r"commercial|residential|house|warehouse|tower|antenna|communications?|sign|billboard|airport|hangar|"
+              r"gravel|sand|caliche|quarry|rail(?:road|way)?|restaurant|parking|shopping cent(?:er|re)|school|church")
+_BESIDE = (r"lease[- ]purchase|D/?T|deed of trust|liens?|notes?|rents?|judg\w*|mortgage|contracts?|row|r/w|"
+           r"right[- ]of[- ]way|ease\w*|ucc")
+_OF_THE_LAND = re.compile(
+    rf"\b(?:{_LAND_USES}|(?:ag|land|store|equipment|lot|site|home)(?= leases?\b| lse)|{_BESIDE})\b", re.I)
+# (in a title a use counts beside the word alone: a ranch's name is not what a lease of it is for)
+_SAID_OF_THE_LAND = re.compile(
+    rf"\b(?:{_LAND_USES}|ag|land|store|equipment)(?: (?:&|\w+)){{0,2}} leases?\b|"
+    rf"\bleases?\b[ ,(-]+(?:for |of )?(?:the )?(?:{_LAND_USES})\b|\b(?:{_BESIDE})\b", re.I)
+_ASSIGNED = re.compile(r"\b(?:declarant\w*|develop\w*|plans|permits|warrant\w*|purchase|options?|assessments?|"
+                       r"insurance|(?<=\bof )financing statements?)\b", re.I)
+# a lease in a recorded passage that is one of the land; and the word where it is no lease on record: a restriction on
+# letting a house, and the rents and profits a deed of trust assigns
+_LAND_LEASE = re.compile(rf"\b(?:{_LAND_USES}|land|store|equipment)(?: (?:energy|storage|site|and [a-z]+))? leases?\b|"
+                         r"\b(?:shall|may|must|will|can)(?: not| never)?(?: be)?(?: \w+ or)? leased?\b(?: or \w+)?|"
+                         r"\brents?(?:[, ](?:[, ]|and |issues|revenues|income|profits|royalties)*)?(?:and )?leases?\b|"
+                         r"\bleases?(?:[, ]+(?:and )?(?:issues|revenues|income|profits))*[, ]+(?:and )?rents?\b|"
+                         # and in the usual list of what a deed is subject to, or free of
+                         r"\b(?:liens?|encumbrances?|easements?|covenants?|conditions|restrictions?|reservations?|"
+                         r"tenanc(?:y|ies)|licenses?|mortgages?|assessments?|taxes|rights[- ]of[- ]way)"
+                         r"(?:, (?:and |or )?| and | or )leases?\b|"
+                         r"\bleases?(?:, (?:and |or )?| and | or )(?:other )?(?:liens?|encumbrances?|easements?|"
+                         r"covenants?|conditions|restrictions?|tenanc(?:y|ies)|licenses?|mortgages?|"
+                         r"rights[- ]of[- ]way)\b|\bleases? of record\b", re.I)
+# the rents and profits of the land, its royalties among them as a deed of trust lists them (a mineral deed names the
+# bonuses first); and a road or a creek whose name holds a word of the subject
+_OF_THE_GROUND = re.compile(
+    r"(?<!bonus, )(?<!bonuses, )\brents?(?:, (?:and )?| and )"
+    r"(?:(?:issues|revenues|income|profits|royalties|bonuses|proceeds|benefits)\b"
+    r"(?:, (?:and )?| and |))+|\boil mill\b|(?-i:\b(?:Oil|Gas|Mineral|Royalty|Petroleum|Lease)(?: [A-Z][a-z]+){0,2} "
+    r"(?:Road|Rd|Street|St|Lane|Ln|Drive|Dr|Avenue|Ave|Highway|Hwy|Creek|Branch|Addition|Subdivision)\b)", re.I)
+# a corridor on the ground (the module note): a pipeline of whatever it carries, and the gas a house is served with
+_LINE = re.compile(
+    r"\b(?:(?:(?:natural |sour )?gas[ ,/]+(?:and |& )?|oil[ ,/]+(?:and |& )?|crude |petroleum |products? ){0,8}"
+    r"pipe ?lines?|"
+    r"(?:(?:natural |sour )?gas|oil(?:,| and| &)? (?:and |& )?gas|crude|petroleum|products?)[ -](?:lines?|mains?))\b|"
+    + _SERVED, re.I)
+# and whatever the line of an easement carries, oil or salt water: it is on the ground. (An easement for a drill site,
+# or to put salt water away, is the business itself.)
+_EASED = re.compile(r"\beas(?:em?e?n?t?|mn?t)s?\b|\bR\.?O\.?W\b|R/W|\brights?[- ]of[- ]way\b|\bPLE\b", re.I)
+_LAID = re.compile(r"\b(?:pipe-? ?lines?|flow-? ?lines?|lines?|mains?|PLE?|gathering)\b|"
+                   r"(?<!oil )(?<!oil & )(?<!oil and )\bgas(?=\W*(?:$|eas|esm?t|r\.?/?o?\.?w\b|right))", re.I)
+_CARRIED = re.compile(
+    r"\b(?:(?:natural |sour |casing-? ?head )?gas|oil|o ?&? ?g|petroleum|crude|products?|condensate|hydrocarbons?|"
+    r"(?:salt ?-?|produced )water|brine|co2|carbon dioxide|m?swd|gathering|pipe-? ?lines?)\b", re.I)
+_FIRM = re.compile(
+    r"\b(?:(?:oil|gas|petroleum|royalt(?:y|ies)|minerals?|pipe ?lines?|drilling|exploration|production|operating|"
+    r"energy|resources?|properties|interests?|holdings?|services?|refining|transmission|gathering|marketing|coal|"
+    r"land)[ ,.]+(?:(?:&|and) )?){1,8}"
+    r"(?:co(?!-)|company|corp|corporation|inc|incorporated|l\.?l\.?c|l\.?l\.?p|l\.?p|ltd|limited(?! to\b)|partners|"
+    r"partnership|trust(?! deed))\b", re.I)              # (not minerals limited to a depth, or held with a co-owner)
+# a deed of the land that keeps the minerals back, where its name says so: the deed is listed, and the rest of the name
+# is not shown
+_KEPT_BACK = re.compile(r"^(?P<deed>(?:(?!mineral|royalt|\boil\b|\bgas\b).)*\b(?:deed|S?WD))\b[ ,(\[–—-]*"
+                        r"(?:w/|(?:with|less|res|reserv\w+|except\w*|subject to|save and except)\b|"
+                        r"(?:(?:all|the|of) )*(?:oil|gas|o ?& ?g|min(?:eral)?s?|roy(?:alt(?:y|ies))?)\b.{0,60}?"
+                        r"\b(?:res|reserv\w+|except\w*|excluded|retained)\b).*$", re.I)
+# and what the index remarks of the land, in the same short forms: MIN where it is no minute of a bearing and no least
+# measure, ROY where it is no name (LESS MIN, 1/2 MIN INT, SAVE & EXCEPT 1/16 ROY)
+_REMARKS = re.compile(
+    r"(?<!\d )(?<!\d)\bMINS?\b(?!\.? ?(?:\d|LOT|SIZE|SET|WIDTH|HEIGHT|BLDG))|\d/\d+ (?:OF )?MINS?\b(?! [NSEW]\b)|"
+    r"(?:\d/\d+|\bLESS|\bEXC\w*|\bRES\w*|&|\bAND|\bNO|\bALL) (?:THE )?ROYS?\b|\bROY (?:INT|ONLY|RES)|"
+    r"\b(?:ORRI|NPRI)\b|\bO(?: ?[,/&] ?)?G(?: ?[,/&] ?)?M?L?S?\b", re.I)
+# the desk's lists that a row can leave: instruments, lines of the clerk's index, and findings on them
+_DESK_ROWS = frozenset({"instruments", "documents", "docs", "rows", "findings", "items", "neighbours", "index_entries"})
+NOT_PART = "not part of this presentation"
+
+
+def _plain(t: str) -> str:
+    """A recorded text without its pipelines and the names of firms, which make no oil, gas or mineral subject of it."""
+    return _LINE.sub(" ", _FIRM.sub(" ", t))
+
+
+def _subjects(t: str, leased: bool = False) -> Iterator[tuple[int, int]]:
+    """Where a recorded passage, as it reads (_as_read), is on an oil, gas or mineral subject. The word lease is one,
+    but not in an instrument that is itself a lease of the land, or an assignment (`leased`)."""
+    if not (OILGAS.search(t) or _IN_WORDS.search(t)):
+        return
+    for rx in (_FIRM, _LINE, _LEASE_WORD if leased else _LAND_LEASE, _OF_THE_GROUND):
+        t = rx.sub(lambda m: " " * len(m[0]), t)
+    for rx in (OILGAS, _IN_WORDS):
+        yield from (m.span() for m in rx.finditer(t))
+
+
+def _on_subject(t: str, leased: bool = False) -> bool:
+    return any(True for _ in _subjects(_as_read(t), leased))
+
+
+def _names(r: dict) -> tuple[list[str], list[str]]:
+    """What an instrument is called: the types that its county's index gives it, a letter of a short form without its
+    dot (O.G.L., R.D.), and with them its title. Of a deed that keeps the minerals back, the deed (_KEPT_BACK)."""
+    forms = [re.sub(r"(?<=\b[A-Za-z])\.", "", n.replace("_", " ")).strip()
+             for k in ("type", "index_types") for n in str(r.get(k) or "").split(";") if n.strip()]
+    names = [_as_read(n) for n in (*forms, *([str(r["title"])] if r.get("title") else []))]
+    names = [m["deed"] if (m := _KEPT_BACK.match(n)) else n for n in names]
+    return names[:len(forms)], names
+
+
+def _about(r: dict) -> tuple[str | None, bool]:
+    """The kind of a recorded instrument (instruments.KIND), and whether it is on an oil, gas or mineral subject."""
+    import instruments                                     # the clerks' abbreviations are read there
+    forms, names = _names(r)
+    kinds = [k for k in (instruments.kind_of(n)[0] for n in names) if k not in ("other", "pooling")]
+    kind = r.get("class") if r.get("class") != "pooling" or not names else None
+    kind = kind or (kinds[0] if kinds else None)
+    # a line's easement is left out for a mineral, a royalty or a pooled unit in its name, and not for what it carries
+    eased = [bool((_EASED.search(n) or instruments.kind_of(n)[0] == "easement") and _LAID.search(n)
+                  and not _LEASE_WORD.search(n)) for n in names]
+    names = [_plain(_CARRIED.sub(" ", n) if own else n) for n, own in zip(names, eased)]
+    if (kind == "pooling" or any(_SHORT_FORMS.search(_WARRANTY.sub("", n)) for n in names[:len(forms)])
+            or any(_WRITTEN_OUT.search(n) or _IN_WORDS.search(n) or OILGAS.search(_LEASE_WORD.sub(" ", n))
+                   for n in names)):
+        return kind, True
+    bare = (kind in ("lease", "assignment") or r.get("chip") == "Leases" or any(_LEASE_WORD.search(n) for n in names))
+    return kind, bare and not any((_OF_THE_LAND if i < len(forms) else _SAID_OF_THE_LAND).search(n)
+                                  or kind == "assignment" and _ASSIGNED.search(n) for i, n in enumerate(names))
+
+
+def _easement(r: dict) -> bool:
+    return _about(r) == ("easement", False)
+
+
+def _how(r: dict) -> str:
+    """How the text of an instrument that is listed is read: an easement's comes whole, and in a lease of the land, or
+    an assignment, the word lease says nothing of oil and gas."""
+    kind = _about(r)[0]
+    return "whole" if kind == "easement" else "leased" if kind in ("lease", "assignment") else ""
+
+
+def _called(t: str) -> str:
+    """The name of an instrument that is listed: whole, but for the minerals a deed of the land keeps back."""
+    m = _KEPT_BACK.match(t.replace("_", " "))
+    kept = t[m.end("deed"):].replace("_", " ") if m else ""
+    return f"{t[:m.end('deed')]} (a part {NOT_SHOWN})" if m and (_on_subject(kept) or _SHORT_FORMS.search(kept)) else t
 
 
 def _oilgas_instrument(r: dict) -> bool:
-    """An instrument row that is an oil or gas subject: a lease, an assignment of one, a pooling or unit designation."""
-    return (r.get("chip") in _OILGAS_CHIPS or r.get("class") in ("lease", "pooling", "assignment")
-            or bool(OILGAS.search(str(r.get("type") or ""))))
-_RECORDS_OILGAS = re.compile(r"^/api/records/(?:tract/[^/]+/[^/]+/analysis|well)$")
-_RECORDS_TRACT = re.compile(r"^/api/records/tract/[^/]+/[^/]+$")
+    """An instrument on an oil, gas or mineral subject (the note above). An easement is none, a pipeline's included."""
+    return _about(r)[1]
+
+
+def _listed(rows: list) -> list:
+    """The rows of a list the developer presentation shows. A lease of the land is no longer among the leases, nor the
+    restrictions of a subdivision's Unit 2 among the pooled units."""
+    return [{**r, "chip": "Other" if r["chip"] == "Pooling" else _OTHER_LEASES}
+            if isinstance(r, dict) and r.get("chip") in _OILGAS_CHIPS else r
+            for r in rows if not (isinstance(r, dict) and _oilgas_instrument(r))]
+
+
+def desk_rows(rows: list[dict]) -> list[dict]:
+    """The recorded instruments the mode lists."""
+    return rows if not ON or OILFIELD else _listed(rows)
+
+
+def page_told(on: list[dict], text: str | None = None) -> bool:
+    """Whether a page of the delivered archive is opened: one that holds an instrument the mode lists is, as recorded;
+    one whose instruments are all left out is not; and one in no instrument, or in one without a name, goes by its own
+    words."""
+    if not ON or OILFIELD:
+        return True
+    on = [r for r in on if any(r.get(k) for k in ("type", "index_types", "title"))]
+    return bool(desk_rows(on)) if on else _recorded(text or "") == (text or "")
+
+
+def _recorded(t: str, leased: bool = False) -> str:
+    """A recorded text line by line, a run of lines on an oil, gas or mineral subject said once to be not shown. It is
+    read over the ends of its lines: a phrase that one of them breaks ("the working / interest") is in both, and so is a
+    word, with its hyphen or without ("roy- / alty")."""
+    lines, held = t.split("\n"), set()
+    own = [_as_read(x) for x in lines]
+    for hyphen in (True, False) if any(x.endswith("-") for x in own) else (True,):
+        read, at = "", []
+        for x in own:
+            at.append(len(read))
+            read += x[:-1] if x.endswith("-") and not hyphen else x and x + " "
+        for a, b in _subjects(read, leased):
+            held.update(range(bisect.bisect(at, a) - 1, bisect.bisect_left(at, b)))
+    out: list[str] = []
+    for i, x in enumerate(lines):
+        said = NOT_SHOWN if i in held else x
+        if said != NOT_SHOWN or out[-1:] != [NOT_SHOWN]:
+            out.append(said)
+    return "\n".join(out)
+
+
+def _lane(name: str, deeds: str) -> str:
+    """The kind of interest that a listed instrument is filed under, where the archive's own name for it is the subject:
+    of the leases those of the land are left, and of the minerals the deeds that keep them back, which are `deeds`."""
+    return name if not _on_subject(name) else deeds if re.search(r"mineral|royalt", name, re.I) else _OTHER_LEASES
+
+
+def _remarked(v) -> Any:
+    """The land as a row of the clerk's index gives it (its fields, or the line whole), read by its short forms too."""
+    if isinstance(v, dict):
+        return {k: _remarked(x) for k, x in v.items()}
+    return NOT_SHOWN if isinstance(v, str) and _REMARKS.search(_as_read(v)) else v
+
+
+def _desk(v, key: str | None = None, how: str = "", named: bool = False) -> Any:
+    """A part of a desk answer in the developer presentation (the note above), its text read as `how` says (_how). An
+    instrument that is listed (`named`) keeps its own name, and the lane it is listed in is told by the mode's word."""
+    if isinstance(v, dict):
+        out, gone = {}, {}
+        for k, x in v.items():
+            if k in ("rrc", "by_lane"):        # a research package's Railroad Commission records, and its own count
+                continue
+            # not the others named beside it, nor what a reviewer is asked of a page (a title that may be another's)
+            own = how if k not in ("neighbours", "cites", "cited_by", "research", "detail") else ""
+            if k == "lanes" and isinstance(x, dict):       # a tract's history by kind of interest
+                out[k] = {}
+                for name, rows in x.items():
+                    if kept := [_desk(r, None, _how(r), True) for r in _listed(rows)]:
+                        out[k].setdefault(_lane(name, "Conveyances of the land"), []).extend(kept)
+                for kept in out[k].values():               # by date, where two of them have become one
+                    kept.sort(key=lambda r: (r.get("date_filed") or r.get("date_first") or "9999",
+                                             r.get("doc_id") or ""))
+                gone[k] = sum(map(len, x.values())) - sum(map(len, out[k].values()))
+            elif k in _DESK_ROWS and isinstance(x, list):
+                out[k] = [_desk(r, k, own or _how(r), True) if isinstance(r, dict) else _desk(r, k, own)
+                          for r in _listed(x)]
+                gone[k] = len(x) - len(out[k])
+            elif named and isinstance(x, str) and k in ("type", "index_types", "title", "lane"):
+                out[k] = _lane(x, "Deeds and conveyances") if k == "lane" else _called(x)
+            elif k in ("legal", "legal_raw") and own != "whole":
+                out[k] = _remarked(_desk(x, k, own))
+            else:
+                out[k] = _desk(x, k, own)
+        if isinstance(v.get("text"), str) and NOT_SHOWN in out["text"] and NOT_SHOWN not in v["text"]:
+            # a passage that is not shown leaves no figure of it: the half of a reservation is what it says
+            out = {k: {n: y for n, y in x.items() if n != "fractions_as_written"} if isinstance(x, dict) else x
+                   for k, x in out.items() if k != "fractions_as_written"}
+        gone = {k: n for k, n in gone.items() if n}
+        return {**out, "not_shown": {**(out.get("not_shown") or {}), **gone}} if gone else out
+    if isinstance(v, list):
+        return [_desk(x, key, how) for x in v]
+    return _recorded(v, how == "leased") if isinstance(v, str) and how != "whole" and key not in _AS_FILED else v
+
+
+def desk(data) -> Any:
+    """An answer of the records desk or of a delivered archive as the developer presentation shows it (the note
+    above)."""
+    if not isinstance(data, dict) or set(data) == {"detail"}:                 # the second: why something was refused
+        return data
+    one = data.get("instrument") if isinstance(data.get("instrument"), dict) else data if "page_info" in data else None
+    if one is not None and _oilgas_instrument(one):
+        return {"why": NOT_PART}
+    out = _desk(data, None, _how(one) if one is not None else "", one is data)
+    if one is not None and one is not data:                # the instrument stands in the answer beside its reading
+        out["instrument"] = _desk(one, None, _how(one), True)
+    # the platform's own words on its list
+    out.update({k: data[k] for k in ("note", "not_whole") if isinstance(data.get(k), str)})
+    # a research package: no gap of a row that is not listed
+    if isinstance(data.get("gaps"), list) and isinstance(data.get("rows"), list):
+        left = {r.get("key") for r in data["rows"]} - {r.get("key") for r in out["rows"]}
+        out["gaps"] = [g for g in out["gaps"] if g.get("row") not in left]
+    # the advanced search: no oil or gas well, and the counts of what is listed
+    if isinstance(data.get("wells"), list):
+        out.pop("wells")
+        out["counts"] = {k: len(out.get(k) or []) for k in data.get("counts") or {} if k != "wells"}
+    return out
+
+
+def desk_csv(text: str, instrument: dict) -> str | None:
+    """An instrument's fields and clauses as a file, its passages marked as its page marks them; None for an instrument
+    the mode leaves out."""
+    if not ON or OILFIELD or _easement(instrument):
+        return text
+    if _oilgas_instrument(instrument):
+        return None
+    import csv
+    import io
+    leased = _how(instrument) == "leased"
+    rows = [[_recorded(c, leased) for c in row] for row in csv.reader(io.StringIO(text))]
+    head = rows[0] if rows else []
+    if "value_as_written" in head and "normalized" in head:    # a passage that is not shown leaves no figure of it
+        said, figure = head.index("value_as_written"), head.index("normalized")
+        for row in rows[1:]:
+            if row[said] == NOT_SHOWN:
+                row[figure] = ""
+    out = io.StringIO()
+    csv.writer(out).writerows(rows)
+    return out.getvalue()
+
+
+def _effect(r: dict) -> str:
+    """What an instrument does to the title: the platform's own sentence, read part by part, its parties' names
+    passed over."""
+    import instruments
+    t = str(r.get("effect") or "")
+    if _easement(r):
+        return t
+    names = [f(n) for k in ("grantors", "grantees") for n in r.get(k) or [] for f in (instruments.name_case, str)]
+    leased = _how(r) == "leased"
+
+    def on_subject(part: str) -> bool:
+        for n in names:
+            part = part.replace(n, " ") if n else part
+        return _on_subject(part, leased)
+    parts = t.split("; ")
+    kept = [p for p in parts if not on_subject(p)]
+    return t if len(kept) == len(parts) else "; ".join([*kept, "a part " + NOT_SHOWN]) if kept else NOT_SHOWN
+
+
+def runsheet(an: dict) -> dict:
+    """A tract's instruments as the mode's runsheet lists them, on its page and in its files, with how many are not
+    listed and the sentence that says so."""
+    if not ON or OILFIELD:
+        return an
+    rows = [{**r, **{k: _called(r[k]) for k in ("type", "index_types", "title") if isinstance(r.get(k), str)},
+             "effect": _effect(r)} for r in desk_rows(an["instruments"])]
+    n = len(an["instruments"]) - len(rows)
+    years = [str(r["filed"])[:4] for r in rows if r.get("filed")]
+    out = {**an, "instruments": rows, "counts": {**an["counts"], "documents": len(rows),
+                                                 "first_year": min(years, default=None),
+                                                 "last_year": max(years, default=None)}}
+    more = f"{n} more instrument on file is" if n == 1 else f"{n} more instruments on file are"
+    return out if not n else {
+        **out, "not_shown": {"instruments": n},
+        "not_whole": f"Not the whole record: {more} not listed, as this presentation leaves oil, gas and mineral "
+                     "instruments out. The first column numbers the whole list, so a gap is one that is left out."}
+
+
+def told(text: str | None) -> str | None:
+    """A person's text as a file prints it, with the word that it, or a part of it, is not shown."""
+    t = typed(text) if ON and text else text
+    return t if t == text else f"{t} (a part {NOT_SHOWN})" if t else NOT_SHOWN
 
 
 # ------------------------------------------------------------------ the evidence checklist --
@@ -512,13 +1597,27 @@ def checklist(site: dict) -> list[dict]:
         wt = next((c for c in g.get("constraints") or [] if c.get("key") == "wetlands"), None)
         add("Wetlands", DOCUMENTED, (f"{wt['acres']:,.1f} acres of mapped vegetated wetland on the outline" if wt and wt.get("acres") else "no mapped vegetated wetland on the outline (USFWS National Wetlands Inventory)")
             + "; an inventory drawn from imagery, not a delineation", "a wetland consultant; the U.S. Army Corps of Engineers", "Field delineation where the engineer's layout needs it")
-    add("Environmental records", CONFIRM, "public registry checks are a screen; an empty registry result is not a clearance",
-        "an environmental consultant (ASTM E1527-21)", "Phase I environmental site assessment")
-    room = [d for d in (site.get("dataroom") or {}).get("documents") or []]
-    kinds = {d.get("kind") for d in room}
-    add("Title and survey", DOCUMENTED if {"title", "survey"} <= kinds else MISSING,
-        "title commitment and survey in the data room" if {"title", "survey"} <= kinds else "no title commitment or survey in the data room",
-        "a title company and a surveyor", "Order the title commitment and a boundary and easement survey")
+    # (2026-12-26: read from the kinds of the documents on file. It looked for the documents themselves, which the
+    # payload does not carry, and so said "missing" with the papers in the room.)
+    room_has = set((site.get("dataroom") or {}).get("kinds") or [])
+    phase1 = "phase1" in room_has
+    add("Environmental records", CONFIRM,
+        "public registry checks are a screen; an empty registry result is not a clearance"
+        + ("; a Phase I environmental site assessment is in the data room" if phase1 else ""),
+        "an environmental consultant (ASTM E1527-21)",
+        "Read its findings, and ask the consultant whether it is recent enough to rely on at closing" if phase1
+        else "Phase I environmental site assessment")
+    papers = room_has & {"title", "survey"}
+    tier, said, order = {
+        2: (DOCUMENTED, "a title commitment and a survey are in the data room",
+            "Read the commitment's exceptions against the survey"),
+        0: (MISSING, "no title commitment or survey in the data room",
+            "Order the title commitment and a boundary and easement survey"),
+        1: (CONFIRM, "a title commitment is in the data room, no survey", "Order a boundary and easement survey")
+        if "title" in papers else
+           (CONFIRM, "a survey is in the data room, no title commitment", "Order the title commitment"),
+    }[len(papers)]
+    add("Title and survey", tier, said, "a title company and a surveyor", order)
     rs = site.get("records") or {}
     if rs:
         held = rs.get("documents_held")
@@ -528,8 +1627,10 @@ def checklist(site: dict) -> list[dict]:
             f"the {county} County Clerk (Official Public Records); a title company",
             "Order a title commitment; read the vesting deed, easements, plats and restrictions"
             + ("" if held else f" — or acquire {county} County's records"))
-    add("Studies still needed", MISSING, "geotechnical, drainage, traffic and utility studies are not on file", "the project's engineers",
-        "Scope the studies once the concept plan is set")
+    add("Studies still needed", MISSING,
+        "a geotechnical report is in the data room; drainage, traffic and utility studies are not on file"
+        if "geotech" in room_has else "geotechnical, drainage, traffic and utility studies are not on file",
+        "the project's engineers", "Scope the studies once the concept plan is set")
     add("Plat approval", CONFIRM, f"a subdivision plat goes to {county} County" + (f" and the City of {etj}" if etj else f" and the City of {city}" if city else ""),
         f"{county} County" + (f" / City of {etj or city}" if (etj or city) else ""), "Pre-application meeting with the county engineer or planning staff")
     return out
@@ -731,6 +1832,24 @@ SCENARIO_SIZES = (2.0, 5.0, 10.0)
 DISCREPANCY_HOLD_PCT = 10.0            # the roll and the drawn outline this far apart: no lot count until the acreage is settled
 
 
+def _lot_path(r: dict) -> str:
+    """The water and the wastewater that one of a county's lot rules is for, in words."""
+    water, sewer = str(r.get("water_source")), str(r.get("sewer_source"))
+    return (f"{WATER_LABEL.get(water, water.replace('_', ' '))} and "
+            f"{SEWER_LABEL.get(sewer, sewer.replace('_', ' '))}")
+
+
+def named_lots(gates: list[dict], rules: dict | None) -> list[dict]:
+    """A county's rule items, each lot rule named by the water and the wastewater it is for (`rule`): by the last word
+    of their keys two of them asked the same question."""
+    lots, out = (rules or {}).get("lot_size_rules") or [], []
+    for g in gates:
+        m = re.match(r"lot_size_rules\[(\d+)\]", str(g.get("path") or ""))
+        r = lots[int(m[1])] if m and int(m[1]) < len(lots) else None
+        out.append({**g, "rule": f"Minimum lot in acres, {_lot_path(r)}"} if r else g)
+    return out
+
+
 def _passage(note) -> str | None:
     """The rule as the note quotes it: the citation and the quoted words, without the reader's own commentary after them.
     None where the note quotes nothing: a reader's paraphrase or working note is never shown as the rule's own words."""
@@ -763,8 +1882,7 @@ def lot_rules(rules: dict | None) -> list[dict]:
             ds = [int(x) for x in _re.findall(r"gross_acres / (\d+)", str(r["density_formula"])) if float(x) != float(minimum)]
             divisor = max(ds) if ds else None
         out.append({"water": r.get("water_source"), "sewer": r.get("sewer_source"),
-                    "path": f"{WATER_LABEL.get(r.get('water_source'), str(r.get('water_source')).replace('_', ' '))} and "
-                            f"{SEWER_LABEL.get(r.get('sewer_source'), str(r.get('sewer_source')).replace('_', ' '))}",
+                    "path": _lot_path(r),
                     "min_lot_acres": float(minimum), "density_divisor": float(divisor) if divisor else None,
                     "passage": _passage(pv.get("note") or r.get("note")),
                     "source": pv.get("source_url"), "as_of": pv.get("as_of"), "status": pv.get("status"),

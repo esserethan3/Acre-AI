@@ -13,6 +13,7 @@ The module is `platform/portal/hooks.py`; the routes are in `app.py`.
 |---|---|
 | `new_tier1` | a parcel entered a saved search's Tier 1 on a re-run (the monitor's, or Run now) |
 | `left_tier1` | a parcel left a saved search's Tier 1 |
+| `list_entered`, `list_left` | the same two in a presentation (`present.py`), which has no Tier 1: a tract came onto the list of those that meet a saved search, or left it. There the Settings page offers these in place of `new_tier1`, `left_tier1` and `site_changed` |
 | `site_changed` | a live site's readiness moved five points or more, or its verdict changed, on a re-score |
 | `deadline` | an acquisition deadline is within two days, or past (the monitor raises it once) |
 | `diligence` | a document added to the data room carries a blocking or material finding |
@@ -20,7 +21,7 @@ The module is `platform/portal/hooks.py`; the routes are in `app.py`.
 | `mention` | a person was named with @ in a site note (by email, or by the first word of their name when it names one other person alone — the writer is never a candidate); `for` names them, `data.by` the writer, `data.note` the note's first 300 characters |
 | `rules` | a county's own rules changed under a live site — its subdivision or septic order read for the first time, or a figure in it moved. `data.was.standing` and `data.now.standing` are `own`, `floor` or `none`; `data.now.lot` carries the minimums and `data.now.verified` of `data.now.nodes` how much of the county is cited. The monitor raises it on every live site in the county, and on a followed county with no site it reaches the follower alone with `data.followed` set; the first pass records what it sees and says nothing |
 | `watched` | a site a person follows moved a stage, took a note, had an offer move or a request verified; `for` names the follower, `data.by` who did it (the person who did it is never told, nor one already told by a mention) |
-| `digest` | the day's changes as one summary — sites that joined a pipeline, stage moves, offers, documents, answers, deadlines, memos, alerts (`data` is the object `GET /api/digest?days=1` returns); the monitor posts it once a day to the endpoints that take it and skips a quiet day |
+| `digest` | the day's changes as one summary — sites that joined a pipeline, stage moves, offers, documents, answers, deadlines, memos, alerts (`data` is the object `GET /api/digest?days=1` returns with no presentation on); the monitor posts it once a day to the endpoints that take it and skips a quiet day |
 | `ping` | the Settings page's Test button — one synchronous attempt, always delivered whatever the endpoint subscribes to |
 
 An endpoint with no kinds subscribes to every event.
@@ -49,7 +50,9 @@ name, project_id}`) when it came from a saved search. `data` carries what the
 alert knows: the county and account, the readiness and verdict, a document id
 and its blocking and material counts, a task id and its due date. Nothing in a
 delivery is licensed roll data and nothing is about an owner — the same rule
-as the alerts page.
+as the alerts page. A presentation changes what the portal's pages show, and
+which events its saved searches raise (the table above), not what a post holds:
+`site` carries the readiness and the verdict in one too.
 
 Answer with any 2xx within ten seconds; the body is not read. A 3xx is a
 failure (redirects are never followed), as is any other status, a timeout or a

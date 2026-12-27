@@ -141,6 +141,22 @@ def connect(path: str | None = None) -> sqlite3.Connection:
         con.execute("alter table reports add column access text default 'link'"); con.execute("alter table reports add column expires real"); con.commit()
     if "area_json" not in {r[1] for r in con.execute("pragma table_info(saved_searches)")}:   # the map area a saved search is screened inside, if it was saved with one
         con.execute("alter table saved_searches add column area_json text"); con.commit()
+    # a presentation's own last run of a search: its list is no Tier 1 (present.py), and kept in one place, each
+    # portal's first run after the other's told of tracts that had not moved. What a presentation had stored in the
+    # ordinary portal's place goes to its own
+    if "list_run" not in {r[1] for r in con.execute("pragma table_info(saved_searches)")}:
+        con.execute("begin immediate")           # all of it or none, and once: the portal and the monitor open together
+        if "list_run" not in {r[1] for r in con.execute("pragma table_info(saved_searches)")}:
+            for col in ("list_run real", "list_counts_json text", "list_keys_json text"):
+                con.execute(f"alter table saved_searches add column {col}")
+            con.execute("update saved_searches set list_run=last_run, list_counts_json=last_counts_json, "
+                        "list_keys_json=last_keys_json, last_run=null, last_counts_json=null, last_keys_json=null "
+                        "where last_counts_json like '%\"listed\"%'")
+            # until then the monitor ran a search saved with a map area over the whole State: what it stored is no run
+            # of that search, and the next one is its first (it would tell of every tract outside the area as gone)
+            con.execute("update saved_searches set last_run=null, last_counts_json=null, last_keys_json=null, "
+                        "list_run=null, list_counts_json=null, list_keys_json=null where area_json is not null")
+        con.commit()
     if "user_id" not in {r[1] for r in con.execute("pragma table_info(alerts)")}:      # an alert addressed to one person (an assignment, a mention); null is the workspace's
         con.execute("alter table alerts add column user_id integer"); con.commit()
     if "last_seen" not in {r[1] for r in con.execute("pragma table_info(sessions)")}:  # where a person is signed in: the device, the address, the last request

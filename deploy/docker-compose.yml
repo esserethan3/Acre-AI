@@ -11,6 +11,7 @@ services:
     restart: unless-stopped
     environment:
       ACRE_DEMO_PASSWORD: ${ACRE_DEMO_PASSWORD:-}
+      ACRE_PRESENTATION: ${ACRE_PRESENTATION:-}          # developer or oilfield; empty is the portal with its scores
       ACRE_SEARCH_LIMIT: ${ACRE_SEARCH_LIMIT:-15000}
     volumes:
       - ${ACRE_DATA:?set ACRE_DATA to the host directory holding cad_local}/cad_local:/data/cad_local:ro
@@ -27,6 +28,7 @@ services:
     healthcheck:
       disable: true            # the image's check asks :8300, which only the portal answers
     environment:
+      ACRE_PRESENTATION: ${ACRE_PRESENTATION:-}          # the portal's, or a pass re-runs its searches for the other one
       ACRE_SEARCH_LIMIT: ${ACRE_SEARCH_LIMIT:-15000}     # the same cap as the portal, or a re-run's Tier 1 differs from the saved search's
     volumes:
       - ${ACRE_DATA}/cad_local:/data/cad_local:ro

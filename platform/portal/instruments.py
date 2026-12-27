@@ -579,17 +579,22 @@ def render_sample(inst_id: str) -> list[str]:
 
 # ------------------------------------------------------------------- OCR --
 class Unread(list):
-    """A page tesseract could not read in its time: no words, and a reason the reading carries."""
-    why = "not read: the page took longer than the reader allows (a drawing or a dense scan)"
+    """A page tesseract could not read in its time, or that no tesseract is there to read: no words, and a reason the
+    reading carries."""
+    def __init__(self, why: str = "not read: the page took longer than the reader allows (a drawing or a dense scan)"):
+        super().__init__(); self.why = why
 
 
 def ocr(path: str) -> list[dict]:
     """tesseract's words with their boxes and confidences. A page that runs past the time limit (a survey drawing's line
-    work can) comes back Unread, so one page cannot sink the reading of the rest."""
+    work can) comes back Unread, so one page cannot sink the reading of the rest; and so does every page on a host
+    without tesseract (the container of deploy/ holds none)."""
     try:
         out = subprocess.run(["tesseract", path, "stdout", "--psm", "3", "-l", "eng", "tsv"], capture_output=True, text=True, timeout=120)
     except subprocess.TimeoutExpired:
         return Unread()
+    except FileNotFoundError:
+        return Unread("not read: this host has no page reader (tesseract)")
     words = []
     rd = csv.reader(io.StringIO(out.stdout), delimiter="\t", quoting=csv.QUOTE_NONE)
     head = next(rd, None)
@@ -733,16 +738,18 @@ def read(inst: dict, pages: list[str]) -> dict:
                 looks.append({"page": pi + 1, "what": "handwriting — a note in the margin, read with low confidence" if hand else "a line read with low confidence",
                               "text": " ".join(w["t"] for w in ws), "confidence": round(c), "box": [x0, y0, x1 - x0, y1 - y0]})
                 hl[pi].append({"x": x0, "y": y0, "w": x1 - x0, "h": y1 - y0, "kind": "look", "key": "look"})
-    looks += [{"page": pi + 1, "what": Unread.why, "text": "", "confidence": None} for pi, ws in enumerate(pw) if isinstance(ws, Unread)]
+    unread = [(pi + 1, ws.why) for pi, ws in enumerate(pw) if isinstance(ws, Unread)]
+    looks += [{"page": n, "what": why, "text": "", "confidence": None} for n, why in unread]
     allw = [w for ws in pw for w in ws]
     q = round(sum(w["conf"] for w in allw) / len(allw), 1) if allw else None
     out = {"id": inst["id"], "pages": len(pages), "words": len(allw), "quality": q, "fields": fields, "needs_look": looks,
            "highlights": hl, "text": flat.replace("\f", "").strip(), "engine": "tesseract " + _tess_version(), "version": READ_VERSION,
            "read_at": time.strftime("%Y-%m-%d %H:%M"),
            "disclaimer": "Read by software, not a person. Values carry the OCR confidence of the words they came from. Not legal advice and not a title opinion."}
-    if not any(isinstance(ws, Unread) for ws in pw):       # a page that ran out of time is tried again on the next look
-        with open(cache, "w") as fh:
-            json.dump(out, fh)
+    if unread:                                             # such a page is tried again on the next look
+        return {**out, "unread": unread[0][1]}
+    with open(cache, "w") as fh:
+        json.dump(out, fh)
     return out
 
 
@@ -999,11 +1006,14 @@ def runsheet_rows(an: dict, notes: dict) -> list[list]:
 
 def runsheet_head(county: str, apn: str, an: dict) -> list[str]:
     s = (an.get("surveys") or [{}])[0]
+    years = ", {first_year}–{last_year}".format(**an["counts"]) if an["counts"]["first_year"] else ""
     head = [f"Runsheet — {county} County, account {apn}", landrecords.survey_label(s) if s else "",
-            f"{an['counts']['documents']} instruments, {an['counts']['first_year']}–{an['counts']['last_year']}; prepared {time.strftime('%Y-%m-%d')} by Acre AI",
+            f"{an['counts']['documents']} instruments{years}; prepared {time.strftime('%Y-%m-%d')} by Acre AI",
             "A working list for a landman or attorney, not a title opinion."]
     if an.get("source") == "sample":
         head.insert(1, "SAMPLE INSTRUMENTS — fictitious parties, shown to demonstrate the desk; not this tract's record")
+    if an.get("not_whole"):                  # a presentation that leaves instruments out (present.runsheet)
+        head.append(an["not_whole"])
     return head
 
 

@@ -3130,7 +3130,7 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
     opened issue #355, which stays open until an rrc run passes. Nothing in the builders is at fault: the server did
     not answer.
   - *Freshness:* `water_freshness.py --check --as-of 2026-12-29` on the merged branch, of 217 stores, finds one
-    STALE: `fracfocus_tx.json.gz`, Ethan's download of 2026-10-29, stale from 12-28. Its next download is Ethan's to
+    STALE: `fracfocus_tx.json.gz`, Ethan's download of 2026-10-29, stale from 12-29. Its next download is Ethan's to
     make in a browser (the note for Ethan of 2026-12-13). 27 stores are due. The four the conditions refresh carries
     are fresh again.
   - *plan-reviews* was not dispatched today: its next try comes before the merge of 12-29.
@@ -3176,6 +3176,21 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
     logged, drafted or sent.
   - *The machine this runs on was replaced* at 17:49 UTC. What git leaves out went with it: the offices' attachments
     under `records_requests/water/replies/` are still in the mailbox, and are to be saved again when next needed.
+- *2026-12-26:* one slot had fallen since the last check-in, and it ran by its own schedule and passed: the earthquakes
+  at 11:17, run 155, which updated #357. No slot was dropped, and nothing was dispatched. The nightly tests run, 3844,
+  started at 09:25 and passed. The merge of 12-29 has #354, #357, #358, #359 and #361 to take; #214 and #216 stay open
+  on the question put to Ethan.
+  - *Freshness:* `water_freshness.py --check --as-of 2027-01-02` finds seven stores STALE: `fracfocus_tx.json.gz`,
+    from 12-29, which waits on Ethan's download in a browser; `npdes_sics.json`, which #359 brings in on 12-29;
+    `plan_reviews.json`, whose slot falls on that day at 13:31; and the four weekly ones, drought, reservoirs and the
+    gauge conditions with their rows, which #361 holds as of 12-25. 23 are due and one is missing.
+  - *The mail:* every thread with mail since 12-25 was listed by its Gmail id, 39 of them, and none is among the
+    request and reply threads, whose ids were gathered again from the records kept here (the saved list went with the
+    machine). The same 24 searches from 12-25 found nothing from an office; the word search found three notices that
+    say nothing of groundwater, a district or a records request. A control search found Lone Star's thread. Nothing
+    was logged, drafted or sent.
+  - *The Edwards Aquifer Authority's rain gauges,* asked for on 12-25: its portal listed its 85 gauges and answered
+    HTTP 500 for the daily files of all seven that were asked for, so no gauge is read.
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -6793,6 +6808,14 @@ record cites by hash is on `main`.
   against 22 and the type check 62 against 41; the app smoke took 15 seconds in both, and the checkout 60 against 51.
   The nineteen checks the change brought take 8 seconds here, so most of the difference is the runner's. The job ended
   14.9 minutes inside its 30-minute limit.
+- *2026-12-26, #365:* the pooled units with State land in them, `bfa84947`. `checks.sh` passed in full, ending at
+  10:02 UTC. Its smoke job, tests run 3845 (id 51931901358), passed every step from 10:02 to 10:06 UTC, in 4.4 minutes,
+  on its first attempt: its checkout took 49 seconds. #365 merged with a merge commit, `e8cff3a5`, at 10:07 UTC. The
+  push that merged it ran the full job, run 3846 (id 51932461403), from 10:07 to 10:21 UTC: every suite and the type
+  check passed, in 14.2 minutes, against run 3843's 15.1. The ETL suite took 7.9 minutes against 8.1, with the eleven
+  checks the change brought in it, the presentation suite 34 seconds against 35, the portal suite 72 against 73, the
+  tenancy suite 25 against 26, the portal's browser smoke 57 against 58 and the type check 60 against 62; the checkout
+  took 46 seconds against 60. The job ended 15.8 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

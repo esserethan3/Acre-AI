@@ -26,6 +26,7 @@ _ETL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
 if _ETL not in sys.path:                                  # this module is loaded by itself too, without app.py's path
     sys.path.append(_ETL)
 import ccnprovider                                        # noqa: E402
+import present                                            # noqa: E402
 
 KINDS = {"utility_response": "Utility capacity response", "district_response": "Groundwater district response", "will_serve": "Water will-serve", "sewer_will_serve": "Sewer will-serve",
          "zoning": "Zoning and entitlement answer", "access": "TxDOT access answer", "title": "Title commitment read", "research": "Verified lookup", "offer": "Offer decided",
@@ -56,6 +57,10 @@ def _day(ts) -> str | None:
 def _median(xs: list) -> float | None:
     xs = [x for x in xs if x is not None]
     return round(statistics.median(xs), 1) if xs else None
+
+
+def _by_count(said: dict[str, int]) -> list[tuple[str, int]]:
+    return sorted(said.items(), key=lambda kv: -kv[1])
 
 
 def _rng(xs: list) -> list | None:
@@ -174,12 +179,14 @@ def aggregate(ents: list[dict], pooled: bool = False) -> dict:
             continue
         prices = {pk: {"n": len(v), "median_per_acre": _median(v), "range_per_acre": _rng(v)} for pk, v in c["prices"].items() if not pooled or len(v) >= POOL_MIN}
         acc = c["offers"]["accepted"]
+        why = [] if pooled else present.commonest(_by_count(c["outcomes"]["reasons"]), 5)
         by_cty[k] = {"county": k, "n": c["n"], "parcels": len(c["apns"]) if not pooled else None, "responses": c["responses"], "research": c["research"], "prices": prices,
                      "offers": {"accepted": len(acc), "refused": c["offers"]["refused"], "median_accepted_per_acre": _median(acc) if not pooled or len(acc) >= POOL_MIN else None, "accepted_range": _rng(acc) if not pooled or len(acc) >= POOL_MIN else None, "median_days": _median(c["offers"]["days"])},
                      "outcomes": {"closed": c["outcomes"].get("closed", 0), "rejected": c["outcomes"].get("rejected", 0), "median_days_to_decision": _median(c["outcomes"]["days_to_decision"]),
-                                  "reasons": [] if pooled else sorted(c["outcomes"]["reasons"].items(), key=lambda kv: -kv[1])[:5]},
+                                  "reasons": why},
                      "durations": {w: {"n": len(v), "median_days": _median(v), "range_days": _rng(v)} for w, v in c["durations"].items() if not pooled or len(v) >= POOL_MIN},
-                     "findings": sorted(c["findings"].items(), key=lambda kv: -kv[1])[:8] if not pooled else [(lab, n) for lab, n in sorted(c["findings"].items(), key=lambda kv: -kv[1]) if n >= POOL_MIN][:8]}
+                     "findings": present.commonest([(lab, n) for lab, n in _by_count(c["findings"])
+                                                    if not pooled or n >= POOL_MIN], 8)}
     kinds = {}
     for e in ents:
         kinds[e["kind"]] = kinds.get(e["kind"], 0) + 1
@@ -245,14 +252,14 @@ def facts(kn: dict | None) -> list[str]:
         for pk, p in (c.get("prices") or {}).items():
             if p.get("median_per_acre"):
                 bits.append(f"{p['n']} {pk} fact(s) at a median ${p['median_per_acre']:,.0f} an acre")
-        oc = c["outcomes"]
+        oc = c["outcomes"]; why = present.named(oc.get("reasons") or [])
         if oc["closed"] or oc["rejected"]:
             bits.append(f"{oc['closed']} site(s) closed and {oc['rejected']} rejected" + (f" (median {oc['median_days_to_decision']:.0f} days to the decision)" if oc.get("median_days_to_decision") is not None else "")
-                        + (f"; the reasons: {'; '.join(r for r, _ in oc['reasons'][:3])}" if oc.get("reasons") else ""))
+                        + (f"; the reasons: {'; '.join(r for r, _ in why[:3])}" if why else ""))
         for w, d in list((c.get("durations") or {}).items())[:3]:
             bits.append(f"{w} ran a median {d['median_days']:.0f} days (n={d['n']})")
-        if c.get("findings"):
-            bits.append("documents turned up " + ", ".join(f"{lab} ×{n}" for lab, n in c["findings"][:3]))
+        if found := present.named(c.get("findings") or []):
+            bits.append("documents turned up " + ", ".join(f"{lab} ×{n}" for lab, n in found[:3]))
         if bits:
             out.append(f"{c['county']} County on this workspace's file: " + "; ".join(bits) + ".")
     cp = kn.get("county_pooled")

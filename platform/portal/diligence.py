@@ -147,11 +147,14 @@ def findings(kind: str, text: str) -> list[dict]:
     return out
 
 
-def summary(fs: list[dict]) -> dict:
+def summary(fs: list[dict], hidden: int = 0) -> dict:
+    """The findings by severity, and in a line; `hidden` counts the ones a presentation does not show (present.room)."""
     c = {s: sum(1 for f in fs if f["severity"] == s) for s in SEVERITY}
     bits = [f"{c[s]} {s}" for s in ("blocking", "material", "minor") if c[s]]
     if c["good"]:
         bits.append(f"{c['good']} in the buyer's favour")
+    if hidden:
+        bits.append(f"{hidden} not shown in this presentation")
     return {**c, "line": ", ".join(bits) if bits else "nothing the reader flags"}
 
 
@@ -176,7 +179,7 @@ def lines(docs: list[dict]) -> list[str]:
     out = []
     for d in docs:
         fs = d.get("findings") or []
-        s = summary(fs)
+        s = summary(fs, d.get("not_shown") or 0)
         line = f"{KINDS.get(d.get('kind') or 'other', 'document')} ({d.get('uploaded_on') or ''}): {s['line']}"
         if fs:
             line += " — " + "; ".join(f"{f['label']}" + (f" ×{f['count']}" if f["count"] > 1 else "") for f in fs[:8])

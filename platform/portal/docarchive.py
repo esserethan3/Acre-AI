@@ -272,7 +272,8 @@ def coverage(county: str) -> dict:
 
 
 def search(county: str, q: str = "", series: str | None = None, kind: str | None = None, status: str | None = None,
-           date_from: str | None = None, date_to: str | None = None, field: str | None = None, limit: int = 50, offset: int = 0) -> dict:
+           date_from: str | None = None, date_to: str | None = None, field: str | None = None, limit: int = 50,
+           offset: int = 0, pages: int = 25) -> dict:
     c = connect(county)
     try:
         where, args = [], []
@@ -296,16 +297,16 @@ def search(county: str, q: str = "", series: str | None = None, kind: str | None
                "WHERE " + " AND ".join((["docs_fts MATCH ?"] if fq else []) + where + ["d.kind != 'sensitive'"]) +
                (" ORDER BY rank" if fq else " ORDER BY d.date_first") + " LIMIT ? OFFSET ?")
         rows = [dict(r) for r in c.execute(sql, ([fq] if fq else []) + args + [limit, offset])]
-        pages = []
+        other = []
         if fq:
-            pages = [dict(r) for r in c.execute(
+            other = [dict(r) for r in c.execute(
                 "SELECT p.page_id, p.status, p.label, p.reliability, f.series, f.path, snippet(pages_fts, 0, '[', ']', ' … ', 18) snip "
                 "FROM pages_fts JOIN pages p ON p.rowid = pages_fts.rowid JOIN files f ON f.source_id = p.source_id "
-                "WHERE pages_fts MATCH ? AND p.status NOT IN ('transcribed') " + ("AND f.series = ? " if series else "") + "LIMIT 25",
-                [fq] + ([series] if series else []))]
+                "WHERE pages_fts MATCH ? AND p.status NOT IN ('transcribed') " + ("AND f.series = ? " if series else "")
+                + "LIMIT ?", [fq] + ([series] if series else []) + [pages])]
     finally:
         c.close()
-    return {"query": q, "docs": rows, "other_pages": pages, "coverage": coverage(county),
+    return {"query": q, "docs": rows, "other_pages": other, "coverage": coverage(county),
             "note": "Searched the machine readings of the pages read so far. Pages read as handwriting or drawings are matched on unreliable machine text "
                     "and listed apart; pages not yet read are not searched."}
 
@@ -332,7 +333,7 @@ def doc(county: str, doc_id: str) -> dict | None:
             "SELECT x.from_doc, x.as_written, x.page_id, d.title from_title, d.series FROM xrefs x JOIN docs d ON d.doc_id = x.from_doc WHERE x.to_doc = ?", (doc_id,))]
         sid = out["source_id"]
         out["neighbours"] = [dict(r) for r in c.execute(
-            "SELECT doc_id, title, kind FROM docs WHERE source_id = ? AND doc_id IN (?, ?)",
+            "SELECT doc_id, title, kind, index_types FROM docs WHERE source_id = ? AND doc_id IN (?, ?)",
             (sid, f"{sid}:d{int(doc_id.split(':d')[1]) - 1:04d}", f"{sid}:d{int(doc_id.split(':d')[1]) + 1:04d}"))]
     finally:
         c.close()
@@ -448,7 +449,8 @@ def tract_history(county: str, apn: str) -> dict:
         states = [{"type": x["type"], "text": x["text"][:400], "fractions_as_written": x["detail"].get("fractions_as_written"), "page_id": x["page_id"], "lines": x["lines"]}
                   for x in cs if x["type"] in STATE_CLAUSES][:6]
         lanes[_lane(r.get("title") or "", r.get("index_types") or "", cs)].append({
-            "doc_id": r["doc_id"], "title": r.get("title") or r.get("index_types"), "series": r["series"], "date_filed": fi or filed.get(r["doc_id"]),
+            "doc_id": r["doc_id"], "title": r.get("title") or r.get("index_types"), "index_types": r.get("index_types"),
+            "series": r["series"], "date_filed": fi or filed.get(r["doc_id"]),
             "date_filed_from": "the county's index" if fi else "the instrument's filing stamp" if filed.get(r["doc_id"]) else None,
             "date_first": r.get("date_first"), "link": r["link"], "states": states})
     for v in lanes.values():
@@ -477,7 +479,8 @@ def review_queue(county: str, kind: str | None = None, limit: int = 100, offset:
     c = connect(county)
     try:
         counts = {r["kind"]: r["n"] for r in c.execute("SELECT kind, COUNT(*) n FROM review GROUP BY kind")}
-        rows = [dict(r) for r in c.execute("SELECT r.*, d.title FROM review r LEFT JOIN docs d ON d.doc_id = r.doc_id " + ("WHERE r.kind = ? " if kind else "") +
+        rows = [dict(r) for r in c.execute("SELECT r.*, d.title, d.index_types FROM review r LEFT JOIN docs d "
+                                           "ON d.doc_id = r.doc_id " + ("WHERE r.kind = ? " if kind else "") +
                                            "ORDER BY r.kind, r.doc_id LIMIT ? OFFSET ?", ([kind] if kind else []) + [limit, offset])]
     finally:
         c.close()

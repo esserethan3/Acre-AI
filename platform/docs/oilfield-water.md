@@ -6816,6 +6816,15 @@ record cites by hash is on `main`.
   checks the change brought in it, the presentation suite 34 seconds against 35, the portal suite 72 against 73, the
   tenancy suite 25 against 26, the portal's browser smoke 57 against 58 and the type check 60 against 62; the checkout
   took 46 seconds against 60. The job ended 15.8 minutes inside its 30-minute limit.
+- *2026-12-27, #366:* the presentations lose nothing that was typed in them, and write no score into a file,
+  `26519fa2`. `checks.sh` passed in full, ending at 06:59 UTC. Its smoke job, tests run 3847 (id 52072146594), passed
+  every step from 07:00 to 07:04 UTC, in 4.7 minutes, on its first attempt: its checkout took 68 seconds. #366 merged
+  with a merge commit, `71aa06ed`, at 07:05 UTC. The push that merged it ran the full job, run 3848 (id 52072748968),
+  from 07:05 to 07:31 UTC: every suite and the type check passed, in 26.1 minutes, against run 3846's 14.2. The
+  portal's browser smoke took 9.8 minutes against 57 seconds, as it opens both presentations now, one after the other.
+  The ETL suite took 9.5 minutes against 7.9, the presentation suite 41 seconds against 34, the portal suite 84 against
+  72, the tenancy suite 30 against 25, the type check 70 against 60 and the checkout 67 against 46, most of it the
+  runner's. The job ended 3.9 minutes inside its 30-minute limit, which is why the next change is the smoke's.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

@@ -29,8 +29,8 @@ one on file. What it holds, in each mode:
 Every tract, party and paper in it is made up. The server asks no outside host (smoke_portal.NO_OUTSIDE).
 """
 from __future__ import annotations
-import base64, contextlib, csv, html, io, json, os, re, runpy, shutil, sqlite3, subprocess, sys, tempfile, time
-import urllib.error, urllib.parse, urllib.request
+import base64, contextlib, csv, html, io, json, os, re, runpy, shutil, sqlite3, subprocess, sys, tempfile, threading
+import time, urllib.error, urllib.parse, urllib.request
 from unittest import mock
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -449,8 +449,10 @@ print(json.dumps({"modes": modes, "again": again, "after": after, "paper": paper
                   "on_file": A.q("select status, response from requests where id=?", (n,))}))
 """
 
-# A page opened and read: once every request it made is answered, its text stands still and says no longer that it is
-# loading, and again with its folded parts open. What the page does not finish in 25 seconds is said to be unfinished.
+# A page opened and read: once every request it made is answered, its text stands still for more than half a second (the
+# desk's page asks its last search again after 0.4) and says no longer that it is loading; and again with its folded
+# parts open, each of which asks at once for what it holds. What the page does not finish in 25 seconds is said to be
+# unfinished.
 LOOK = r"""if (!window.__asked) {
   const f = window.fetch; window.__asked = {n: 0}; window.__bids = [];
   const read = async (at, r) => {
@@ -468,13 +470,14 @@ window.__look = async hash => {
   const still = async n => {
     same = 0;
     while (Date.now() < end && same < n) {
-      await wait(150); const t = v.innerText;
-      same = t === last && !__asked.n && t.trim().length > 20 && !busy.test(t) ? same + 1 : 0; last = t; } };
-  __errs.length = 0; location.hash = hash; await wait(150); await still(6);
+      await wait(50); const t = v.innerText;
+      same = t === last && !__asked.n && t.trim().length > 20 && !busy.test(t) ? same + 1 : 0; last = t; }
+    return same >= n; };
+  __errs.length = 0; location.hash = hash; await wait(150); let done = await still(12);
   const folded = [...v.querySelectorAll('details:not([open])')]; folded.forEach(d => { d.open = true; });
-  if (folded.length) await still(6);
+  if (folded.length) done = await still(6);
   const bad = v.querySelector(':scope > .card.bad');
-  return {still: same >= 6, bad: bad ? bad.innerText.slice(0, 200) : null, errs: __errs.slice(0, 4),
+  return {still: done, bad: bad ? bad.innerText.slice(0, 200) : null, errs: __errs.slice(0, 4),
           lines: last.split('\n').map(x => x.trim()).filter(Boolean)};
 }; true"""
 
@@ -683,6 +686,22 @@ def _index() -> str:
     return new
 
 
+def _scans() -> str:
+    """The records desk's sample pages, drawn once for every room: a portal takes six seconds of a processor for them,
+    and longer beside another one, while the page that asked for them waits."""
+    import instruments, records_sample
+    folder = os.environ["ACRE_INDEX"] + "-scans"
+    if not os.path.exists(folder):
+        with mock.patch.object(instruments, "PAGES", folder):
+            for one in records_sample.SET:
+                instruments.render_sample(one["id"])
+    return folder
+
+
+class Broken(RuntimeError):
+    """The pages come to no end: it is the app that is broken, and the room is left."""
+
+
 class Room:
     """One mode's portal, its store read beside it, and a browser signed in to it."""
     def __init__(self, mode: str, stage, check):
@@ -693,8 +712,9 @@ class Room:
                   "RECORDS": "records"}
         env = {"ACRE_PRESENTATION": mode, "ACRE_INDEX": _index(),
                **{"ACRE_" + key: os.path.join(own, name) for key, name in stores.items()}}
+        shutil.copytree(_scans(), os.path.join(env["ACRE_RECORDS"], "pages"))
         self.db = env["ACRE_PORTAL_DB"]; self.st = stage(env, ["-c", SERVE]); self.api = self.st.api.call
-        self.ids: dict = {}; self.told: list[str] = []
+        self.ids: dict = {}; self.told: list[str] = []; self.stuck = 0
 
     def held(self, cond, msg: str) -> None:
         self.check(cond, f"{self.mode}: {msg}")
@@ -754,9 +774,14 @@ class Room:
             return e.code, e.headers.get_content_type()
 
     def look(self, page: str) -> dict:
-        """A page opened and read: its lines, and what went wrong in it."""
+        """A page opened and read: its lines, and what went wrong in it. After three in a row that came to no end no
+        more are opened, since each would take its 25 seconds to say so."""
+        if self.stuck > 2:
+            raise Broken("the last three pages came to no end, so no more are opened")
         r = self.st.ev(f"__look({json.dumps(page)})")
-        return r if isinstance(r, dict) and "lines" in r else {"lines": [], "still": 1, "bad": f"not read ({r})"}
+        r = r if isinstance(r, dict) and "lines" in r else {"lines": [], "still": 1, "bad": f"not read ({r})"}
+        self.stuck = 0 if r["still"] and r["lines"] else self.stuck + 1
+        return r
 
     # ------------------------------------------------------------------------------------------------ the workspace --
 
@@ -1431,13 +1456,17 @@ class Room:
                 return
             self.held(st.until("!!document.querySelector('#loginForm')", 60), "the sign-in page renders")
             st.sign_in("demo@acreai.com", "portal-test-pw")
-            self.held(st.until("!document.querySelector('#rail').hidden && !!ME && !!ME.presentation"
-                               " && location.hash === '#/home'", 60),
-                      "signing in lands on Home, with the presentation on")
+            landed = st.until("!document.querySelector('#rail').hidden && !!ME && !!ME.presentation"
+                              " && location.hash === '#/home'", 60)
+            self.held(landed, "signing in lands on Home, with the presentation on")
+            if not landed:                                   # (no page opens then, and each would wait its 25 seconds)
+                return
             for part in (self.pages, self.area, self.forms, self.kept, self.counted, self.papers, self.printed,
                          self.answered, self.desk, self.again):
                 try:
                     part()
+                except Broken:
+                    raise
                 except Exception as e:                       # one part's failure is said, and the next is still read
                     self.held(False, f"the part “{part.__name__}” broke off: {type(e).__name__}: {str(e)[:300]}")
         finally:
@@ -2264,10 +2293,35 @@ def one_tract(check) -> None:
 
 
 def held(stage, check, modes=MODES) -> None:
-    """The rules, one tract in every mode, a saved search's runs, and then each mode in the browser."""
-    print("presentations"); rules(check); one_tract(check); watched(check)
-    for mode in modes:
-        t = time.time(); Room(mode, stage, check).run(); print(f"  ({mode} read in {time.time() - t:.0f} s)")
+    """The rules, then side by side each mode in the browser, one tract in every mode and a saved search's runs: each
+    waits for a portal or a process of its own most of its time. (One after the other, until 2026-12-27, they took
+    eight and a half of the thirty minutes that CI has for everything.)"""
+    print("presentations"); rules(check); a_line = threading.Lock(); rooms: list[Room] = []
+
+    def told(cond, msg: str) -> None:
+        with a_line:
+            check(cond, msg)
+
+    def read(room: Room) -> None:
+        t = time.time()
+        try:
+            room.run()
+        except Exception as e:                               # (what breaks off in a thread would end there unheard)
+            told(False, f"{room.mode}: the browser's part broke off: {type(e).__name__}: {str(e)[:300]}")
+        with a_line:
+            print(f"  ({room.mode} read in {time.time() - t:.0f} s)")
+    try:
+        for mode in modes:
+            rooms.append(Room(mode, stage, told))
+        beside = [threading.Thread(target=read, args=(room,), daemon=True) for room in rooms]
+        for thread in beside:
+            thread.start()
+        one_tract(told); watched(told)
+        for thread in beside:
+            thread.join()
+    finally:                                                 # a run that is stopped leaves no portal and no browser
+        for room in rooms:
+            room.st.close()
 
 
 if __name__ == "__main__":

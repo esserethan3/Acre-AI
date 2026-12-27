@@ -48,11 +48,12 @@ only Markdown or `docs/` starts no run, and a pull request whose whole diff is d
 | Pyright over every module, held to the list of files not yet clean, which only shrinks | `sh platform/pyright.sh` |
 
 `sh platform/checks.sh [--pyright]` runs the same list locally in CI's order and stops at the first failure; the map
-suite checks that every workflow step appears in `checks.sh`, so the two cannot drift. **CI status** (2026-11-16):
-both jobs run and pass. Main's full run after #188's merge (run 3512) took 21.4 of its 30 minutes, the ETL suite 11.0
-of them; each pull request's CI record, its smoke run and main's run after the merge, is kept in
-`platform/docs/oilfield-water.md`. The scheduled refreshes have a workflow of their own (`oilfield-refresh.yml`,
-09-water.md), which never runs the full suites.
+suite checks that every workflow step appears in `checks.sh`, so the two cannot drift. **CI status** (2026-12-27):
+both jobs run and pass. Main's full run after #366's merge (run 3848) took 26.1 of its 30 minutes, the ETL suite 9.5
+of them and the portal's browser smoke 9.8; the smoke has read its two presentations side by side since then. Each
+pull request's CI record, its smoke run and main's run after the merge, is kept in `platform/docs/oilfield-water.md`.
+The scheduled refreshes have a workflow of their own (`oilfield-refresh.yml`, 09-water.md), which never runs the full
+suites.
 
 ## Readiness and audit tools
 

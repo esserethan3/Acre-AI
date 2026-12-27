@@ -36,8 +36,11 @@ TABLES: list[tuple[str, str, str]] = [
      "every site in every pipeline with its stage, its reason and the scoring snapshot it was saved with"),
     ("site_events", "select e.id, e.site_id, s.county, s.apn, e.user_id, e.at, e.kind, e.text, e.data_json from site_events e join sites s on s.id=e.site_id where s.workspace_id=? order by e.id",
      "each site's history — stage moves, notes, memos, re-scores, documents, models"),
-    ("saved_searches", "select id, project_id, name, text, profile_json, created_by, created, last_run, last_counts_json, monitor from saved_searches where workspace_id=? order by id",
-     "the saved searches, their parsed profile, the last run's counts and whether the monitor re-runs them"),
+    ("saved_searches", "select id, project_id, name, text, area_json, profile_json, created_by, created, last_run, "
+                       "last_counts_json, list_run, list_counts_json, monitor "
+                       "from saved_searches where workspace_id=? order by id",
+     "the saved searches, the map area one is screened inside, their parsed profile, the last run's counts "
+     "(a presentation's own beside them) and whether the monitor re-runs them"),
     ("alerts", "select id, saved_search_id, site_id, user_id, at, kind, text, data_json from alerts where workspace_id=? order by id",
      "every alert raised"),
     ("reports", "select id, site_id, county, apn, project_id, title, token, created_by, created from reports where workspace_id=? order by id",

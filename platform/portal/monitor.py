@@ -12,6 +12,10 @@ and once a day the day's changes go out as one digest event (digest.py).
     python3 platform/portal/monitor.py --every 6h        # loop (6h, 90m, 1d)
     python3 platform/portal/monitor.py --status          # what is monitored and when it last ran
 
+Beside a portal in a presentation it is started with the same ACRE_PRESENTATION (present.py): a saved search keeps a
+last run for each apart, and a pass re-runs them for the one it was started for. A pass of the other is said on the
+Data page and over the saved searches.
+
 Runs beside the portal (the same SQLite file; WAL lets both write). A cron
 line for the once-a-day case is in platform/RUN.md.
 """
@@ -31,15 +35,20 @@ LIVE = ("identified", "viewed", "contacted", "interested", "loi", "diligence")
 
 def run_searches() -> dict:
     n_run = n_alerts = 0
+    A._search_cache.clear()                 # never by the answer that an earlier pass kept
     for s in A.q("select s.*, w.default_use, w.default_load_mw, w.default_water_afy, w.name as ws_name from saved_searches s join workspaces w on w.id=s.workspace_id where s.monitor=1"):
         ws = {"default_use": s["default_use"], "default_load_mw": s["default_load_mw"], "default_water_afy": s["default_water_afy"], "name": s["ws_name"]}
         try:
-            f = A.run_search(s["text"], ws, project_id=s.get("project_id"))
+            # inside the map area it was saved with, as the page's Run screens it (until 2026-12-26 a pass left the
+            # area out, and told of every tract outside it as new)
+            f = A.run_search(s["text"], ws, project_id=s.get("project_id"), area=db.loads(s.get("area_json")))
         except Exception as e:                                   # one bad profile must not stop the rest
             print(f"  search {s['id']} ({s['name']}): {e}", file=sys.stderr)
             continue
         n_alerts += A.record_run(s, f, None); n_run += 1
-        print(f"  {s['ws_name']:<20} {s['name'][:40]:<40} {f['qualified']:>6,} qualified  {len(f['tier1']):>2} Tier 1")
+        found = (f"{f['matched']:>6,} meet it  {f['listed']:>6,} listed" if A.present.ON else
+                 f"{f['qualified']:>6,} qualified  {len(f['tier1']):>2} Tier 1")
+        print(f"  {s['ws_name']:<20} {s['name'][:40]:<40} {found}")
     return {"searches": n_run, "alerts": n_alerts}
 
 
@@ -136,7 +145,8 @@ def once() -> dict:
     a = run_searches(); b = rescore_sites(); c = due_tasks(); r = county_rules_watch(); g = daily_digest()
     drained = hooks.flush(60)                                       # every alert's webhook deliveries are attempted before the pass is written up
     out = {"at": time.strftime("%Y-%m-%d %H:%M"), "seconds": round(time.time() - t0), **{"search_" + k: v for k, v in a.items()}, **{"site_" + k: v for k, v in b.items()}, "task_alerts": c["alerts"], "rules_counties": r["counties"], "rules_changed": r["changed"], "rules_alerts": r["alerts"],
-           "digests": g["posted"], "webhooks_pending": 0 if drained else hooks.pending()}
+           "digests": g["posted"], "webhooks_pending": 0 if drained else hooks.pending(),
+           "presentation": A.present.MODE}                              # the portal it was started for (monitor_status)
     A.x("insert into activity (workspace_id, at, text) values (?,?,?)", (0, time.time(), "monitor: " + json.dumps(out)))
     return out
 
@@ -151,9 +161,15 @@ def main() -> None:
     ap.add_argument("--once", action="store_true"); ap.add_argument("--every", help="loop with this interval (e.g. 6h, 90m, 1d)"); ap.add_argument("--status", action="store_true")
     a = ap.parse_args()
     if a.status:
-        for s in A.q("select s.name, s.text, s.last_run, s.last_counts_json, w.name as ws from saved_searches s join workspaces w on w.id=s.workspace_id where s.monitor=1 order by w.name, s.name"):
+        at, counts, _ = A._run_cols()
+        for s in A.q(f"select s.name, s.text, s.{at} as last_run, s.{counts} as last_counts_json, w.name as ws "
+                     "from saved_searches s join workspaces w on w.id=s.workspace_id where s.monitor=1 "
+                     "order by w.name, s.name"):
             c = db.loads(s["last_counts_json"]) or {}
-            print(f"{s['ws']:<20} {s['name'][:44]:<44} last {time.strftime('%Y-%m-%d %H:%M', time.localtime(s['last_run'])) if s['last_run'] else 'never':<17} {c.get('qualified', '—'):>6} qualified {c.get('tier1', '—'):>3} Tier 1")
+            when = time.strftime("%Y-%m-%d %H:%M", time.localtime(s["last_run"])) if s["last_run"] else "never"
+            found = (f"{c.get('matched', '—'):>6} meet it {c.get('listed', '—'):>6} listed" if A.present.ON else
+                     f"{c.get('qualified', '—'):>6} qualified {c.get('tier1', '—'):>3} Tier 1")
+            print(f"{s['ws']:<20} {s['name'][:44]:<44} last {when:<17} {found}")
         live = A.q1("select count(*) as n from sites where stage in (%s)" % ",".join("'%s'" % x for x in LIVE))
         last = A.q1("select at, text from activity where workspace_id=0 and text like 'monitor:%' order by at desc limit 1")
         print(f"{live['n'] if live else 0} live sites watched; last pass: {last['text'][9:] if last else 'never'}")
@@ -170,3 +186,7 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+    # Every write is committed and the deliveries have been waited for. The thread that warms the index (app.py) can
+    # still be reading, and an exit through the interpreter then ended in an abort: leave without it
+    sys.stdout.flush(); sys.stderr.flush()
+    os._exit(0)

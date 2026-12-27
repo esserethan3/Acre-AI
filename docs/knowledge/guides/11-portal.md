@@ -1,11 +1,13 @@
 # The portal (app.acreai.com): the product a customer logs into
 
 `platform/portal/` is the customer-facing product — the **Texas Site Readiness Engine behind a login**. One FastAPI
-process (`app.py`, ~6,400 lines) serves the single-page front end (`static/index.html`, `app.js`, `app.css`), the JSON
-API it calls, share links for reports, and a bearer-key API (`/api/v1`). Its own state is SQLite (`db.py`, at
-`cad_local/portal.sqlite`, gitignored). Sources: the module docstrings (`extended/code-portal.md`),
-`platform/docs/api.md`, `portal-security.md`, `deploy.md`, `verification.md`, `research.md`, `data-room.md`,
-`offers.md`, `knowledge.md`, `webhooks.md`, `pilot-packet.md`, `platform/docs/meeting/hosting-handoff.md`.
+process (`app.py`, ~6,900 lines) serves the single-page front end (`static/index.html`, `app.js`, `app.css`; the page
+names each script but `app.js` by its contents, and a browser asks whether one that it kept still stands, so an
+upgrade reaches it), the JSON API it calls, share links for reports, and a bearer-key API (`/api/v1`). Its own state
+is SQLite (`db.py`, at `cad_local/portal.sqlite`, gitignored). Sources: the module docstrings
+(`extended/code-portal.md`), `platform/docs/api.md`, `portal-security.md`, `deploy.md`, `verification.md`,
+`research.md`, `data-room.md`, `offers.md`, `knowledge.md`, `webhooks.md`, `pilot-packet.md`,
+`platform/docs/meeting/hosting-handoff.md`.
 
 **Status**: runs locally (`python3 platform/portal/app.py` → http://127.0.0.1:8300, bootstrapping a demo workspace on
 first run). **Nothing is deployed** — hosting is a billable decision for the account owner that had not been made as
@@ -36,7 +38,7 @@ routes alone.
 | **Acquisition memo** | "the document a customer would pay a consultant $5,000 and three weeks for", in about a minute — seventeen sections in the order a buyer reads (executive recommendation, overview, ownership flags, power, water, sewer, transportation, environmental, flood, topography, restrictions and the county's gates, market, comparable land, potential problems, outstanding diligence, next actions); every figure keeps its tier; PDF (headless Chromium), markdown, share link (`/r/{id}`) | `memo.py`, `/api/reports` |
 | **Projects and the pipeline** | sites move identified → viewed → contacted → interested → LOI → diligence → rejected / closed, and a site leaving carries **why** (`stage_reason`) — the outcome dataset | `db.py`, `/api/projects`, `/api/pipeline` |
 | **Outcomes** | what happened to every site Acre recommended; a success-probability model that fits once 200 outcomes exist (leave-one-project-out accuracy beside the base rate) and says "not yet calibrated" until then | `outcomes.py` |
-| **Saved searches, monitoring, alerts** | saved searches re-run every six hours; a parcel entering or leaving Tier 1, or a watched site whose readiness or verdict moved, becomes an alert; `movement.py` says whether the record, the target or Acre's engine moved it | `monitor.py`, `/api/alerts` |
+| **Saved searches, monitoring, alerts** | saved searches re-run every six hours, each inside the map area it was saved with; a parcel entering or leaving Tier 1, or a watched site whose readiness or verdict moved, becomes an alert; `movement.py` says whether the record, the target or Acre's engine moved it | `monitor.py`, `/api/alerts` |
 | **Digest** | what changed in a workspace over a week: alerts by kind, sites that joined a pipeline, stage moves | `digest.py`, `/api/digest(.md)` |
 | **Verification workflow** | utility capacity requests, groundwater-district and CCN inquiries, zoning, access and title asks written from the site's facts; tracked draft → requested → received → verified; a verified answer is read by the engine and the memo as a fact with its provenance | `verify.py` (`ref-verification.md`) |
 | **Research agent** | "Investigate site": every question the parcel's reads left open, classed as a letter, lookup, order, call or pass with the authority that answers it; drafts the letters, sets the tasks, moves each question UNKNOWN → REQUESTED → RECEIVED → VERIFIED | `research.py` (`ref-research.md`) |
@@ -45,7 +47,7 @@ routes alone.
 | **Knowledge network** | everything a workspace learns by working its sites (authorities' verified answers and their days, lookups and sources, offers and settled prices, outcomes and reasons, durations, market facts, document findings), read back by authority, county or parcel; an opt-in pooled network of county and authority aggregates at three entries or more — never a parcel, a workspace, a name, a reason's text or one deal's price | `knowledge.py` (`ref-knowledge.md`) |
 | **Land records desk** | the original survey and abstract a tract lies in, the wells on and around it with what the RRC says, the recorded instruments that run with the tract (matched by legal description, labelled by how they were matched), the property's research register, the county's delivered archive searchable | `landrecords.py`, `instruments.py`, `dossier.py`, `docarchive.py`, `recordstatus.py` (`13-land-records-and-deeds.md`) |
 | **Calendar** | the open deadlines as an iCal feed (`/cal/{id}.ics`) | `ical.py` |
-| **Webhooks** | up to ten HTTPS endpoints per workspace receive the alerts as JSON signed with the endpoint's secret: `new_tier1`, `left_tier1`, `site_changed` (readiness moved 5+ or verdict changed), `deadline`, `diligence`, `assigned`, `mention`, `rules` (a county's own rules changed under a live site), `watched`, `digest`, `ping` | `hooks.py` (`ref-webhooks.md`) |
+| **Webhooks** | up to ten HTTPS endpoints per workspace receive the alerts as JSON signed with the endpoint's secret: `new_tier1`, `left_tier1`, `site_changed` (readiness moved 5+ or verdict changed), `deadline`, `diligence`, `assigned`, `mention`, `rules` (a county's own rules changed under a live site), `watched`, `digest`, `ping`; in a presentation `list_entered` and `list_left` stand for the first two; `site_changed` is still sent, but Settings does not offer it and the Alerts page does not list it | `hooks.py` (`ref-webhooks.md`) |
 | **Exports** | CSV, GeoJSON, KML, Excel of any list; the whole workspace as CSV-in-a-zip or one JSON document | `memo.py`, `wsexport.py` |
 | **Team, roles, settings** | admin / analyst / viewer / external consultant (reads and annotates only their projects); API keys; webhook endpoints; the audit log on the Team page | `db.py` |
 
@@ -57,6 +59,11 @@ developers. **Only the responses change**; nothing stored is touched. The scorin
 or export shows one; oil, gas and mineral subjects leave the fact lists (a pipeline that crosses the tract stays, as the
 corridor it is); a search lists tracts meeting the stated requirements by county and acreage instead of ranking them;
 the memo is the fact memo. Every figure that stays keeps its source, date and tier. The developer films use this mode.
+Start `monitor.py` with the same variable (`deploy/docker-compose.yml` gives both the one in `.env`): a pass re-runs
+the saved searches for the portal it was started for, and the Data page and Saved searches say so when the last pass,
+and every other of the last day and a half, was the other portal's. (That no pass has come for twelve hours is said on
+the Data page alone.) A value that is no mode (`dev`, `oil`) stops both with the ones it may be; it used to start the
+portal with its scores and say nothing.
 
 Its oilfield counterpart, `ACRE_PRESENTATION=oilfield`, keeps the same fact-only screens with the scoring model out but
 the oil and gas subjects in. The tract page and the fact memo open on the oilfield lens (`platform/etl/oilfieldlens.py`):
@@ -65,6 +72,59 @@ water section lists the oilfield rows first, the records desk keeps its well vie
 The default region is the Permian Basin's Texas counties without Martin, and the smallest tract is a 640-acre section.
 Nothing of it feeds the Readiness Water score (`platform/docs/oilfield-water.md`).
 
+What the two leave out, and how they say so (2026-12-26):
+
+- **The files follow the pages.** A tract's text, a packet, a county's brief, the digest, the activity log's file
+  and the runsheet say what their pages say. A memo that is nothing without the scores (a pipeline's, a
+  comparison's, a shortlist's) and a copy of the whole workspace are refused, with the reason; so are a research
+  package's register and zip file in the developer mode. The three files worked out from an assumed load
+  (`power.json`, `incentives.json` and the comparison of incentives) say that they are not part of it, and the Data
+  page's lists of routes leave out what would be refused. A memo written with the scores is only counted; so is one
+  that opens on the oilfield lens, in the developer mode.
+- **What a person typed is never lost to it.** A note, an answer or a project's criteria is read by the same rules
+  as any other line, and is shown whole or as "not shown in this presentation", never with a phrase cut out of it.
+  The rules read a text as its reader does, whatever stands between its words (the end of a line, a tab, a blank or
+  a hyphen that does not break), and a recorded page over the ends of its lines; what is shown stands as it was
+  typed. A form that holds such a text says so under the box, and a text saved as it was shown stays on file as it
+  was: the forms of a letter, a response and an answer send only what was changed on them, in every mode, so a save
+  takes back no text that a colleague filed meanwhile; nor does it take back a request that a colleague has sent, or
+  whose answer they have verified: the server refuses such a save with the reason, and the form stays open with what
+  was typed. A letter that is listed is shown whole: it is the workspace's own document. The utility's, which asks
+  for a load in megawatts, is only counted; of its answer the knowledge page keeps that it came, and in how many
+  days. A page opened in one mode, or in neither, is answered nothing more once the portal has been started again in
+  another: it says so, and has to be opened again.
+- **What is left out is counted** beside what is listed: the plan's questions, the letters, a paper's findings, a
+  tract's source lines, the memos, the conditions that a search read and the words that it did not, and the records
+  desk's instruments (the runsheet's first column numbers the whole list, so a gap is one that is left out). An
+  alert of a document names the findings that may be shown and counts the others, and so does the engine's sentence
+  on the data room. A list with a length (the Reports page, a search of a delivered archive, what is still to do on a
+  tract, the commonest reasons for a rejection) is cut to it after they are left out, so it holds as many as it would
+  without them; an archive's then says that it has counted to the last one listed.
+- **An offer's amount is not shown,** nor anything it can be worked out from (its price an acre, how it stands to the
+  asking price), except in the offer's own letter, which opens whole at its address and which no page of either mode
+  links. Its kind, its dates and its state are.
+- **The records desk of the developer mode lists an instrument by what it is about**, read from the type that the
+  county's index gives it, in the clerks' short forms too ("MIN & ROY CONV", "REL OGL"), and from its title; the
+  index's remarks on it are read by the same rule ("LESS MIN" is not shown, "LESS 2 AC" is). A lease or an assignment
+  that says no more is taken as one of oil and gas, as the desk's own kinds take it. A grazing, farm, wind or solar
+  lease is listed under "Other leases and assignments". The easement of a line stays, a pipeline's or a gas line's;
+  one for a well, a drill site or a disposal site does not. A page on which only papers that are left out stand does
+  not open, in the archive either; one that a listed instrument shares does, its picture whole and its text without
+  the lines on oil and gas.
+- **A saved search's runs are kept apart.** A presentation watches the list of what meets the search, the ordinary
+  portal its Tier 1, each against its own last run, so that turning one on or off raises no alert. The list holds
+  10,000 tracts at most; one that is cut there says in which county, and its runs are compared as far as that
+  county. A search's name is shown as it was given, in its alerts too.
+- **Not changed by either:** what a webhook sends to the workspace's own endpoint and what the calendar feed holds
+  (both carry the figures and words on file), and the share link of a memo that was written with the scores, which
+  still opens.
+
+`platform/portal/smoke_present.py` opens, in a real browser and in both, every page that the rail lists and those of
+a project, a tract and the records desk's sample tract; saves the letters', a response's and an answer's forms as they
+stand and sends the other texts back through the API; and holds the store to what was on it before. (It does not open
+a delivered archive's pages, a research package, or the desk's wells and zones.) `smoke_portal.py` runs it after its
+own pass.
+
 ## The API (`/api/v1`, `ref-api.md`)
 
 Bearer keys (`Authorization: Bearer acre_…`), created by an admin, shown once, stored as a SHA-256 hash; scope *write*
@@ -72,7 +132,7 @@ Bearer keys (`Authorization: Bearer acre_…`), created by an admin, shown once,
 Core routes: `POST /api/v1/search` (the funnel for a sentence), `GET /api/v1/site/{county}/{apn}` (one parcel, every
 read), `GET /api/v1/locate`, `POST /api/v1/readiness` (the engine on a record the customer holds), projects and the
 pipeline, exports. FastAPI's generated docs are switched off; the portal suite drives every route under a key on every
-push. About 190 routes in all (the largest groups: `/api/site` 34, `/api/records` 22, `/api/archive` 15).
+push. About 190 routes in all (the largest groups: `/api/site` 34, `/api/records` 23, `/api/archive` 15).
 
 ## Security (`ref-portal-security.md`, review of 2026-09-06 + SAST sweep 2026-09-07)
 

@@ -130,7 +130,8 @@ def _gis(layer: int, params: dict, ttl: float | None = GIS_TTL) -> dict:
             return d
         except Exception as e:                                      # noqa: BLE001 — one more try, then say so
             last = e
-            time.sleep(2.0 * 2 ** attempt)
+            if attempt < 4:                      # not after the last: whoever asked is waiting
+                time.sleep(2.0 * 2 ** attempt)
     raise RuntimeError(f"RRC map service did not answer: {last}")
 
 

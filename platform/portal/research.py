@@ -172,9 +172,19 @@ def unknowns(site: dict) -> list[dict]:
     gates = site.get("gates") or {}
     for g in (gates.get("load_bearing") or []):
         if str(g.get("status") or "").lower() not in ("verified", "ok"):
-            import present                                  # the developer presentation names the rule in words, not by its rule-file key
-            rule = f"— {present.rule_label(g.get('path'))}:" if present.ON else f"{g.get('path')} ="
-            add("gates", f"confirm the county's rule {rule} {str(g.get('value'))[:40]} ({g.get('status') or 'unverified'})", method="lookup", request_kind=None, authority=f"{site.get('county')} County (the subdivision regulations and the commissioners court)", how="read the county's current order or ask the county's development office; the gate table cites the source on file")
+            import present
+            path, value, state = g.get("path"), g.get("value"), g.get("status") or "unverified"
+            # an answer is on file under these words, whichever portal it was recorded in
+            asked = f"confirm the county's rule {path} = {str(value)[:40]} ({state})"
+            # a presentation names the rule in words, not by its key in the rule file; and a rule that records a finding
+            # and no figure (memo.rule_said) is asked by its name alone
+            rule, is_ = (f"— {g.get('rule') or present.rule_label(path)}", ":") if present.ON else (path, " =")
+            figure = "" if value is None else f"{is_} {str(value)[:40]}"
+            add("gates", asked, question=f"confirm the county's rule {rule}{figure} ({state})", method="lookup",
+                request_kind=None,
+                authority=f"{site.get('county')} County (the subdivision regulations and the commissioners court)",
+                how="read the county's current order or ask the county's development office; the gate table cites "
+                    "the source on file")
     for c in (site.get("encumbrance_facts") or []):
         if "question for the title company" in c or "not located" in c or "disagree" in c:
             add("title", c)
@@ -237,7 +247,9 @@ def merge(questions: list[dict], requests: list[dict], rows: list[dict], docs: l
         q["research_id"] = row["id"] if row else None
         q["status"] = "unknown"; q["basis"] = None
         if row:
-            q.update({"status": row.get("status") or "unknown", "answer": row.get("answer"), "source": row.get("source"), "answered_at": row.get("answered_at"), "task_id": row.get("task_id"), "request_id": row.get("request_id")})
+            # (its own state too: a paper in the data room answers the question below, and not the row)
+            q["status"] = q["row_status"] = row.get("status") or "unknown"
+            q.update({k: row.get(k) for k in ("answer", "source", "answered_at", "task_id", "request_id", "updated")})
         kind = q.get("request_kind")
         each = _letters(by_kind.get(str(kind), []), q)
         if each:
@@ -259,11 +271,13 @@ def merge(questions: list[dict], requests: list[dict], rows: list[dict], docs: l
     return out
 
 
-def progress(plan: list[dict]) -> dict:
+def progress(plan: list[dict], not_shown: int = 0) -> dict:
+    """Where the plan stands. `not_shown`: the questions a presentation leaves out of the plan it lists."""
     n = len(plan)
     c = {s: sum(1 for q in plan if q["status"] == s) for s in STATES}
     nxt = [q for q in plan if q["status"] == "unknown"][:3]
     return {"n": n, **c, "pct": round(c["verified"] / n * 100) if n else 0, "open": n - c["verified"],
+            **({"not_shown": not_shown} if not_shown else {}),
             "next": [{"question": q["question"], "authority": q["authority"], "method": q["method"]} for q in nxt],
             "by_component": {k: {"n": sum(1 for q in plan if q["component"] == k), "verified": sum(1 for q in plan if q["component"] == k and q["status"] == "verified")} for k in dict.fromkeys(q["component"] for q in plan)}}
 
@@ -271,10 +285,22 @@ def progress(plan: list[dict]) -> dict:
 def facts(p: dict | None) -> list[str]:
     if not p or not p.get("n"):
         return []
-    out = [f"Research plan: {p['n']} question(s) — {p['verified']} verified, {p['received']} answered, {p['requested']} requested, {p['unknown']} still unknown ({p['pct']}% verified)."]
+    out = [f"Research plan: {p['n']} question(s) — {p['verified']} verified, {p['received']} answered, "
+           f"{p['requested']} requested, {p['unknown']} still unknown ({p['pct']}% verified)"
+           + (f"; {p['not_shown']} more not shown in this presentation" if p.get("not_shown") else "") + "."]
     if p.get("next"):
-        out.append("Next to ask: " + "; ".join(f"{x['question'][:90]} ({x['authority']})" for x in p["next"]) + ".")
+        out.append("Next to ask: " + "; ".join(f"{_short(x['question'])} ({x['authority']})" for x in p["next"]) + ".")
     return out
+
+
+def _short(question: str) -> str:
+    """A question as the plan's line gives it. A presentation reads it whole before it is cut, and cuts it at a word:
+    a rule that knows a sentence from its first word to its last does not know its first ninety letters."""
+    import present
+    if not present.ON:
+        return question[:90]
+    said = present.clean_text(question) or present.NOT_SHOWN
+    return said if len(said) <= 120 else said[:120].rsplit(" ", 1)[0].rstrip(" ,;:(—") + "…"
 
 
 def summary(p: dict | None) -> str | None:

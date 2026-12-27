@@ -50,6 +50,12 @@ EVENTS = {
     "mention": "a person was named with @ in a site note (the payload names them under `for`)",
     "digest": "the day's changes as one summary — posted by the monitor once a day, skipped on a quiet day",
 }
+# Where a presentation is on (present.py) a saved search is not scored, and the tract that came onto its list or left it
+# is the event, in place of Tier 1's: an endpoint made there may choose them.
+LIST_EVENTS = {
+    "list_entered": "a tract came onto a saved search's list",
+    "list_left": "a tract left a saved search's list",
+}
 PING = "ping"
 RETRY: tuple[float, ...] = (30.0, 300.0)      # seconds before the second and the third attempt
 TIMEOUT = 10.0                                # seconds an endpoint has to answer

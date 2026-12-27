@@ -610,7 +610,8 @@ The memo (`platform/portal/memo.py`) is generated in under a second from
 the site payload: seventeen sections, the tiers kept visible, `/r/<token>`
 to share, `/r/<token>.pdf` (headless Chromium) and `/r/<token>.md`.
 
-Monitoring and outcomes run beside the app on the same SQLite file:
+Monitoring and outcomes run beside the app on the same SQLite file, the monitor with the app's own
+`ACRE_PRESENTATION` where it has one:
 
 ```bash
 python3 platform/portal/monitor.py --once        # re-run monitored searches, re-score live sites, write alerts

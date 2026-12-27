@@ -277,6 +277,7 @@ def problems(site: dict) -> list[str]:
 
 
 def diligence(site: dict) -> list[str]:
+    import present
     seen, out = set(), []
     for c in site.get("confirm") or []:
         if c not in seen:
@@ -287,7 +288,7 @@ def diligence(site: dict) -> list[str]:
     out += ["Title commitment and survey (easements, access, minerals, the legal description behind the roll)",
             "Phase I environmental site assessment", "Geotechnical borings for the building pads",
             "Written will-serve letters: electric, water, wastewater, fiber"]
-    return out[:14]
+    return present.outstanding(out, 14)
 
 
 def next_actions(site: dict) -> list[str]:
@@ -428,15 +429,22 @@ def _budget_html(site: dict) -> str:
     return out
 
 
-def _verifications_html(site: dict) -> str:
+def _more(n: int | None, one: str, many: str) -> str:
+    """The line under a list of which a presentation shows a part."""
+    return f"<p class=mute>{n} more {one if n == 1 else many}, not shown in this presentation.</p>" if n else ""
+
+
+def _verifications_html(site: dict, hidden: int = 0) -> str:
     """The requests on file and their answers — a verified answer is a fact
     with its provenance; a request out is diligence in motion. The recipient's
     name and the response text stay in the workspace; the memo carries the
-    authority, the status, the date and the structured answer."""
+    authority, the status, the date and the structured answer. `hidden` is how
+    many more there are that a presentation does not show."""
     rows = [v for v in site.get("verifications") or [] if v.get("status") != "withdrawn"]
+    title = "<h3>Requests and confirmations on file</h3>"
     if not rows:
-        return ""
-    out = "<h3>Requests and confirmations on file</h3><table><tr><th>Request</th><th>Status</th><th>Answer</th></tr>"
+        return title + _more(hidden, "request on file", "requests on file") if hidden else ""
+    out = title + "<table><tr><th>Request</th><th>Status</th><th>Answer</th></tr>"
     for v in rows:
         head = v.get("summary") or ""
         label, _, rest = head.partition(": ")
@@ -444,7 +452,7 @@ def _verifications_html(site: dict) -> str:
         when = time.strftime("%Y-%m-%d", time.gmtime(v["response_at"])) if v.get("response_at") else (time.strftime("%Y-%m-%d", time.gmtime(v["sent_at"])) + " (sent)" if v.get("sent_at") else "")
         tier = "<span class='tier fact'>Verified fact</span> " if v.get("status") == "verified" else ""
         out += f"<tr><th>{_esc(label)}</th><td>{_esc(v.get('status') or '')}{(' · ' + _esc(when)) if when else ''}</td><td>{tier}{_esc(answer) if answer else '<span class=mute>' + _esc(v.get('question') or '') + '</span>'}</td></tr>"
-    return out + "</table>"
+    return out + "</table>" + _more(hidden, "request on file", "requests on file")
 
 
 def _geometry_html(site: dict) -> str:
@@ -523,7 +531,7 @@ def _dataroom_html(site: dict) -> str:
 def _encumbrances_html(site: dict) -> str:
     """The encumbrance layer — mapped corridors and recorded exceptions — when the site holds one."""
     e = site.get("encumbrances") or {}
-    if not e or not e.get("items") and not e.get("recorded"):
+    if not e or not (e.get("items") or e.get("recorded") or e.get("not_shown")):
         return ""
     rows = "".join(f"<tr><th>{_esc(i['label'])}</th><td>{i['acres']:,.1f}</td><td>{_esc(i['detail'])}</td><td class=mute>{_esc(i['source'])}</td></tr>" for i in e.get("items") or [])
     out = f"<h3>Encumbrances</h3><p><span class='tier fact'>Verified fact</span> {_esc((site.get('encumbrance_facts') or [''])[0])}.</p>"
@@ -532,6 +540,7 @@ def _encumbrances_html(site: dict) -> str:
     rec = e.get("recorded") or []
     if rec:
         out += "<table><tr><th>Of record (the commitment)</th><th>Status</th></tr>" + "".join(f"<tr><th>{_esc(r['label'])}</th><td>{_esc(r['status'])}</td></tr>" for r in rec) + "</table>"
+    out += _more(e.get("not_shown"), "exception of record", "exceptions of record")
     out += "".join(f"<p class=mute>{_esc(n)}</p>" for n in e.get("notes") or [])
     return out
 
@@ -722,8 +731,10 @@ def _evidence_html(site: dict) -> str:
                    + f"</td><td>{_esc(EV_STATUS.get(f['status'], f['status']))}</td><td>{_esc(f.get('publisher') or '—')}"
                    + (f"<br><small>store built {_esc(f['dates']['store_built'])}</small>" if (f.get('dates') or {}).get('store_built') else "")
                    + f"</td><td><small>{_esc(f.get('limitation') or '—')}</small></td></tr>" for f in fs)
+    more = f" {sm['not_shown']:,} more are not shown in this presentation." if sm.get("not_shown") else ""
     return (f"<p class=mute>{sm.get('n', len(fs))} findings on the site page; {len(fs)} printed here (water, power, access, title and acreage, valuation, and every one where records disagree or nothing is held). "
-            "The ids match the site page's evidence register.</p><table><tr><th>Id</th><th>Finding</th><th>Status</th><th>Source</th><th>What it is not</th></tr>" + rows + "</table>")
+            f"The ids match the site page's evidence register.{more}</p><table><tr><th>Id</th><th>Finding</th>"
+            "<th>Status</th><th>Source</th><th>What it is not</th></tr>" + rows + "</table>")
 
 
 STATUS_WORD = {"measured": "measured", "estimated": "estimated", "assumed": "assumed", "unknown": "unknown"}
@@ -820,7 +831,9 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
     acq = (price.get("estimated_acquisition") or {}); imp = (price.get("comparable_implied_value") or {})
     fits_rows = "".join(f"<tr><th>{_esc(f['persona'])}</th><td>{_esc(f.get('line') or '')}</td></tr>" for f in site.get("fits") or [])
     gates = site.get("gates") or {}
-    gate_rows = "".join(f"<tr><td><code>{_esc(g['path'])}</code></td><td>{_esc(str(g.get('value'))[:60])}</td><td>{_esc(g.get('status') or '—')}</td><td>{_esc(g.get('as_of') or '—')}</td></tr>"
+    gate_rows = "".join(f"<tr><td><code>{_esc(g['path'])}</code></td>"
+                        f"<td>{'—' if g.get('value') is None else _esc(str(g['value'])[:60])}</td>"
+                        f"<td>{_esc(g.get('status') or '—')}</td><td>{_esc(g.get('as_of') or '—')}</td></tr>"
                         for g in gates.get("load_bearing") or [])
     dev = site.get("development_score") or {}
     ds = f"{dev['score']:.0f}/100 (band {dev['band'][0]:.0f}–{dev['band'][1]:.0f}, confidence {dev['confidence']:.0%})" if dev.get("score") is not None else (dev.get("why_none") or "not scored")
@@ -1158,6 +1171,12 @@ def project_markdown(project: dict, sites: list[dict], ws: dict, tasks: list[dic
 
 # ------------------------------------------------------------- county brief --
 
+def rule_said(g: dict) -> str:
+    """A county rule and its figure, as a line has them. One rule in eight records a finding or an order, with its
+    source, and no figure of its own: it stands by its name (it read "exempt well rules: None" until 2026-12-26)."""
+    return _gate_label(g) + ("" if g.get("value") is None else f": {g['value']}")
+
+
 def _gate_label(g: dict) -> str:
     """A county rule names itself by the path it sits at in the rule file — `lot_size_rules[1].min_lot_acres`.
     Read that back as words rather than printing an empty cell."""
@@ -1191,6 +1210,12 @@ def _growth_said(g) -> str:
             "Census's estimates.")
 
 
+def _facts_only() -> bool:
+    """Whether a presentation is on (present.py): a county's brief then says nothing of the scoring."""
+    import present
+    return present.ON
+
+
 def _county_lines(c: dict, ask: dict | None) -> list[str]:
     f = c["facts"]; L = []
     big = sum(b["parcels"] for b in f["bands"] if b["from"] >= 100)
@@ -1201,8 +1226,8 @@ def _county_lines(c: dict, ask: dict | None) -> list[str]:
     if ask and ask.get("matched") is not None:
         detail = (f" — a median of {_num(ask.get('acres_median'), 1)} acres, the largest {_num(ask.get('acres_max'), 1)}, "
                   f"and {_num(ask.get('transmission_median_mi'), 1)} miles to high-voltage transmission at the median") if ask.get("acres_median") else ""
-        L.append(f"Against the ask, {ask['matched']:,} parcels here meet the hard requirements{detail}. "
-                 "Readiness is not scored in this brief; the search page ranks them.")
+        L.append(f"Against the ask, {ask['matched']:,} parcels here meet the hard requirements{detail}."
+                 + ("" if _facts_only() else " Readiness is not scored in this brief; the search page ranks them."))
     L.append(f"{f['hv345_within_3mi']:,} parcels sit within three miles of a 345 kV line and {f['hv_within_3mi']:,} within three miles of any high-voltage line."
              + (f" The county's ERCOT queue asks {_num(f['queue_mw'])} MW, {_num(f['queue_signed_mw'])} of it with a signed agreement." if f.get("queue_mw") else ""))
     if f.get("grid_upgrade"):
@@ -1264,7 +1289,10 @@ def county_html(c: dict, ws: dict, author: str | None = None) -> str:
         parts.append(h("What the ask finds here") + f"<p>{_esc(c.get('text') or '')}</p>"
                      f"<table><tr><th>Parcels meeting the hard requirements</th><th>Median acres</th><th>Largest</th><th>Median miles to HV</th></tr>"
                      f"<tr><td>{_num(ask.get('matched'))}</td><td>{_num(ask.get('acres_median'), 1)}</td><td>{_num(ask.get('acres_max'), 1)}</td><td>{_num(ask.get('transmission_median_mi'), 1)}</td></tr></table>"
-                     f"<p class=mute>Readiness is not scored here: this is the screen's own count, not a shortlist. The search page ranks them.</p>")
+                     "<p class=mute>" + ("This is the screen's own count; the search page lists the tracts."
+                                         if _facts_only() else
+                                         "Readiness is not scored here: this is the screen's own count, not a "
+                                         "shortlist. The search page ranks them.") + "</p>")
     parts.append(h("Power") + f"<table><tr><th>Within 3 miles of 345 kV</th><th>Within 3 miles of any HV line</th><th>County queue asking</th><th>With a signed agreement</th></tr>"
                  f"<tr><td>{f['hv345_within_3mi']:,}</td><td>{f['hv_within_3mi']:,}</td><td>{_num(f.get('queue_mw'))} MW</td><td>{_num(f.get('queue_signed_mw'))} MW</td></tr></table>"
                  + (f"<p>Nearest planned transmission work: {_esc(f['grid_upgrade'])}. A planned project is where the utility is investing, not capacity for a new load; the TSP answers that.</p>" if f.get("grid_upgrade") else ""))
@@ -1427,7 +1455,8 @@ def county_markdown(c: dict, ws: dict) -> str:
         L += [f"- minimum lot on {(r.get('water') or '').replace('_', ' ')} with {(r.get('sewer') or '').replace('_', ' ')}: "
               f"{_num(r.get('acres'), 2)} acres, measured {r.get('measured_on') or 'gross'} ({(r.get('source_type') or '').replace('_', ' ')})"
               for r in (st.get("lot_rules") or [])] + [""]
-    L += ([f"- {_gate_label(g)}: {g.get('value')} ({(g.get('severity') or '').lower()}, {g.get('status') or 'unverified'}) — {g.get('source') or 'no source on file'}" for g in gates[:24]]
+    L += ([f"- {rule_said(g)} ({(g.get('severity') or '').lower()}, {g.get('status') or 'unverified'}) — "
+           f"{g.get('source') or 'no source on file'}" for g in gates[:24]]
           or ["- No rule set is encoded for this county yet; the engine reads the statutory floors and says so."])
     L += ["", "## What Acre knows here", "", "| Read | Source | Parcels | Share |", "|---|---|---|---|"]
     L += [f"| {r['label']} | {r['source']} | {r['stamped']:,} | {_pctf(r['share'])} |" for r in (cov.get("reads") or [])]
@@ -1490,8 +1519,9 @@ def _cmp_lines(cols: list, text: str | None) -> list:
     gap = [c["county"] for c in cols if not c["gates"]]
     L.append("Every county here has a rule set encoded." if not gap
              else f"No rule set is encoded yet for {', '.join(gap)}: the engine reads the statutory floors there and says so on every parcel.")
-    L.append("Nothing here is scored or ranked: readiness is a parcel's answer, not a county's, and a county that looks better on these rows "
-             "can still hold no tract that suits the ask.")
+    L.append(("A" if _facts_only() else "Nothing here is scored or ranked: readiness is a parcel's answer, not a "
+              "county's, and a")
+             + " county that looks better on these rows can still hold no tract that suits the ask.")
     return L
 
 
@@ -1518,7 +1548,8 @@ def counties_html(c: dict, ws: dict, author: str | None = None) -> str:
                                f"<td>{_esc((g.get('severity') or '—').lower())}</td><td>{_esc(g.get('status') or '—')}</td></tr>" for g in gs[:16])
                      + "</table>" if gs else "<p class=mute>No rule set encoded yet; the statutory floors apply.</p>"))
     parts.append(f"<div class=foot>Generated {time.strftime('%Y-%m-%d %H:%M')} by Acre AI for {_esc(ws.get('name'))}" + (f" · prepared by {_esc(author)}" if author else "")
-                 + "<br>Every figure is the statewide index's own, counted at the day it was built, and no county is ranked here: an assessment is not a price, "
+                 + "<br>Every figure is the statewide index's own, counted at the day it was built"
+                 + ("" if _facts_only() else ", and no county is ranked here") + ": an assessment is not a price, "
                  "a queue is not capacity, and a read at 0% is one that county is missing. Owner names, mailing addresses and legal descriptions are not printed.</div>")
     parts.append("</div></body></html>")
     return "".join(parts)
@@ -1536,11 +1567,14 @@ def counties_markdown(c: dict, ws: dict) -> str:
     L += ["", "## The counties' own rules", ""]
     for x in cols:
         L.append(f"### {x['county']}")
-        L += ([f"- {_gate_label(g)}: {g.get('value')} ({(g.get('severity') or '').lower()}, {g.get('status') or 'unverified'})" for g in x["gates"][:16]]
+        L += ([f"- {rule_said(g)} ({(g.get('severity') or '').lower()}, {g.get('status') or 'unverified'})"
+               for g in x["gates"][:16]]
               or ["- No rule set encoded yet; the statutory floors apply."])
         L.append("")
-    L += [f"_Generated {time.strftime('%Y-%m-%d')} for {ws.get('name')}. No county is ranked here: every figure is the index's own, an assessment is not a price, "
-          "a queue is not capacity, and a read at 0% is one that county is missing. Owner names and legal descriptions are not printed._"]
+    L += [f"_Generated {time.strftime('%Y-%m-%d')} for {ws.get('name')}. "
+          + ("Every" if _facts_only() else "No county is ranked here: every")
+          + " figure is the index's own, an assessment is not a price, a queue is not capacity, and a read at 0% is "
+          "one that county is missing. Owner names and legal descriptions are not printed._"]
     return "\n".join(L) + "\n"
 
 
@@ -1562,11 +1596,15 @@ def _inner_page(doc: str) -> str:
     return doc[i:j] + "</div>" if i >= 0 and j > i else doc
 
 
-def packet_html(project: dict, parts: list, ws: dict, author: str | None = None, funnel: dict | None = None, note: str | None = None) -> str:
+def packet_html(project: dict, parts: list, ws: dict, author: str | None = None, funnel: dict | None = None,
+                note: str | None = None, facts: bool = False) -> str:
     """The packet: one project's sites bound into a single document — a cover, a contents, and
     each site's own memo in full, one after another. What a client is actually sent, in one link.
-    `parts` is a list of {site, html} where html is that site's memo document."""
+    `parts` is a list of {site, html} where html is that site's memo document. With `facts` (a presentation is on)
+    they are fact memos, and the cover says no verdict, readiness or target."""
     name = project.get("name") or "Project"
+    if facts:
+        return _facts_packet_html(name, parts, note)
     t = project.get("target") or {}
     rows = "".join(
         f"<li><a href=\"#pk{i + 1}\">{i + 1}. {_esc(p_['site']['county'])} County {_esc(p_['site']['apn'])}</a> — "
@@ -1595,13 +1633,44 @@ def packet_html(project: dict, parts: list, ws: dict, author: str | None = None,
     return "".join(out)
 
 
-def packet_markdown(project: dict, parts: list, ws: dict, funnel: dict | None = None, note: str | None = None) -> str:
+def _part_line(site: dict) -> str:
+    """A tract on the cover of a packet of fact memos: its county and account, its acres on file and its stage."""
+    stage = site.get("stage") or ""
+    stage = STAGE_LABEL.get(stage, stage)
+    return (f"{site['county']} County {site['apn']}" + (f" — {site['acres']:,.1f} acres" if site.get("acres") else "")
+            + (f", {stage}" if stage else ""))
+
+
+def _facts_packet_html(name: str, parts: list, note: str | None) -> str:
+    """The packet a presentation writes: the same binding, over fact memos."""
+    rows = "".join(f"<li><a href=\"#pk{i + 1}\">{i + 1}. {_esc(_part_line(p_['site']))}</a></li>"
+                   for i, p_ in enumerate(parts))
+    n = f"{len(parts)} site{'' if len(parts) == 1 else 's'} in this packet."
+    out = ["<!doctype html><html lang=en><head><meta charset=utf-8>"
+           f"<title>Acre packet — {_esc(name)}</title><style>{CSS}{PACKET_CSS}</style></head><body><div class=page>",
+           f"<div class=pk-cover><div class=brand>ACRE AI · SITE PACKET</div><h1>{_esc(name)}</h1>"
+           f"<div class=mute>{n}</div></div>",
+           f"<p>{_esc(note)}</p>" if note else "",
+           f"<h2>Contents</h2><ol class=pk-toc>{rows}</ol>",
+           "<p class=mute>Each site's property fact memo follows in full: public records and measurements, each with "
+           "its source and tier, the county's own rules and the outstanding diligence. Nothing here is a valuation or "
+           "an offer, and no owner, mailing address or legal description is printed.</p></div>"]
+    for i, p_ in enumerate(parts):
+        out.append(f"<div class=pk-part id=pk{i + 1}><div class=page>"
+                   f"<p class=pk-back>{i + 1} of {len(parts)} · {_esc(name)}</p></div>{_inner_page(p_['html'])}</div>")
+    return "".join(out) + "</body></html>"
+
+
+def packet_markdown(project: dict, parts: list, ws: dict, funnel: dict | None = None, note: str | None = None,
+                    facts: bool = False) -> str:
     name = project.get("name") or "Project"
     L = [f"# Acre site packet — {name}", ""]
     if note:
         L += [note, ""]
     L += [f"{len(parts)} site{'' if len(parts) == 1 else 's'}.", "", "## Contents", ""]
-    L += [f"{i + 1}. {p_['site']['county']} County {p_['site']['apn']} — {p_['site'].get('verdict') or 'not scored'}, "
+    L += [f"{i + 1}. {_part_line(p_['site'])}" for i, p_ in enumerate(parts)] if facts else [
+          f"{i + 1}. {p_['site']['county']} County {p_['site']['apn']} — "
+          f"{p_['site'].get('verdict') or 'not scored'}, "
           f"readiness {'—' if p_['site'].get('readiness') is None else round(p_['site']['readiness'])}" for i, p_ in enumerate(parts)]
     for i, p_ in enumerate(parts):
         L += ["", "---", ""]
@@ -1693,17 +1762,37 @@ def export_rows(rows: list, fmt: str, facts: bool = False) -> tuple[bytes, str, 
 # with no score, verdict, rank, tile, buyer fit or success probability, and no oil, gas or mineral subject. It
 # reads the site payload through present.scrub, so a field the presentation leaves out cannot reach it, and it
 # adds the evidence checklist — development readiness as statuses, never as a number.
-FACT_SECTIONS = (("Water", "water", ("water_system", "water_district", "pws_sources", "ccn_release", "source_water_protection", "sole_source_aquifer", "municipal_setting", "aquifer_exemption", "drillers_reports", "groundwater",
-                                     "aquifer_condition", "groundwater_planning", "desired_future_conditions", "groundwater_pumpage", "usgs_groundwater",
-                                     "groundwater_model", "brackish_evidence", "brackish_band", "recoverable_storage", "water_plan", "water_planning_area", "water_use",
-                                     "entity_pumpage", "watermaster")),
-                 ("Wastewater", "water", ("wastewater_capacity", "outfalls", "general_permits", "tri_releases")),
-                 ("Flooding, drainage and surface water", "water", ("watershed", "gauge", "reservoir", "dams", "unique_sites", "springs", "impaired", "tmdl_watershed", "flood_history", "nfip_community", "coastal_barrier", "flood_plan", "flash_flood_risk", "low_water_crossings", "water_quality_monitoring",
-                                                                    "rainfall", "design_storm", "evaporation", "drought")),
-                 ("Soils, ground and hazards", "development", ("floodzones", "flood_map_status", "flood_elevations", "wave_action", "flood_map_changes", "soil", "severe_weather", "hazard_index", "seismicity", "levees", "radon", "historic", "air")),
-                 ("Access and transportation", "transportation", ("road", "highway", "evacuation")),
-                 ("Market, taxes and the area", "commercial", ("housing_market", "tax", "city", "agriculture", "cropland", "incentive_geography")),
-                 ("Power", "power", ("utilities", "power")))
+# Every line of the page on neither excluded subject has its place here but two (smoke_present.py holds the memo to
+# it): `terrain`, a slope measured in another way than the usable acreage screen's, and `incentives`, which reads what a
+# program would come to for the target.
+FACT_SECTIONS = (
+    ("Water", "water", (
+        "water_system", "water_district", "pws_sources", "ccn_release", "source_water_protection",
+        "sole_source_aquifer", "municipal_setting", "aquifer_exemption", "drillers_reports", "groundwater",
+        "groundwater_evidence", "aquifer_condition", "aquifer_geology", "groundwater_planning",
+        "desired_future_conditions", "groundwater_pumpage", "usgs_groundwater", "groundwater_model",
+        "brackish_evidence", "brackish_band", "brackish_production_zone", "salinity_trend", "recoverable_storage",
+        "subsidence", "water_plan", "water_planning_area", "water_use", "entity_pumpage", "water_rights",
+        "watermaster")),
+    ("Wastewater", "water", ("wastewater_capacity", "outfalls", "general_permits", "tri_releases")),
+    ("Flooding, drainage and surface water", "water", (
+        "watershed", "streams", "wetlands", "gauge", "reservoir", "dams", "unique_sites", "springs", "impaired",
+        "tmdl_watershed", "flood_history", "nfip_community", "coastal_barrier", "storm_surge", "sea_level",
+        "tide_station", "flood_plan", "flash_flood_risk", "low_water_crossings", "water_quality_monitoring",
+        "rainfall", "design_storm", "evaporation", "drought")),
+    ("Soils, ground and hazards", "development", (
+        "floodzones", "flood_map_status", "flood_elevations", "wave_action", "flood_map_changes", "soil", "geology",
+        "landcover", "structures", "wildfire", "severe_weather", "hazard_index", "seismicity", "levees", "radon",
+        "historic", "aggregate_sites", "air")),
+    ("Environmental registries and protected land", "development", (
+        "environment", "leaking_tanks", "cleanup_programs", "superfund_site", "enforcement", "gw_contamination",
+        "protected", "habitat")),
+    ("Access and transportation", "transportation", (
+        "road", "highway", "evacuation", "traffic", "bridges", "crossings", "rail", "airport", "aviation")),
+    ("Market, taxes and the area", "commercial", (
+        "housing_market", "tax", "city", "zoning", "schools", "services", "growth", "project", "deeds",
+        "agriculture", "cropland", "incentive_geography")),
+    ("Power", "power", ("utilities", "power", "fiber")))
 CHECK_CLS = {"documented": "fact", "needs confirmation": "conf", "missing": "pen", "not applicable": "est"}
 
 
@@ -1858,13 +1947,16 @@ def facts_html(site: dict, ws: dict, author: str | None = None, project: dict | 
     gates = site.get("gates") or {}
     gate_rows = "".join(f"<tr><td>{_esc(g['rule'])}</td><td>{_esc(g['value'])}</td><td>{_esc(g.get('status') or '—')}</td><td>{_esc(g.get('as_of') or '—')}</td></tr>"
                         for g in raw.get("rule_rows") or present.rule_rows(gates, raw.get("lot_rules")))
+    unlisted = present.left_out([v for v in raw.get("verifications") or [] if v.get("status") != "withdrawn"])
     # The entitlement timeline is left out of the fact memo: its steps are written for a large electrical load (an
     # interconnection study, a substation), which a lot developer does not carry; on a subdivision it reads as a forecast it is not.
     for title, body in (("County rules and recorded restrictions",
                          (f"<p>{gates['n']} cited rule items for {_esc(county)} County; {gates.get('unverified', 0)} not yet verified.</p><table><tr><th>Rule</th><th>Value</th><th>Status</th><th>As of</th></tr>{gate_rows}</table>"
                           if gates.get("n") else "<p class=mute>No county rule set on file.</p>") + _encumbrances_html(site)),
                         ("Values and taxes", _values_html(site) or "<p class=mute>No value records on file.</p>"),
-                        ("Requests, research and documents", (_verifications_html(site) + _research_html(site) + _dataroom_html(site)) or "<p class=mute>No request, research item or document on file.</p>"),
+                        ("Requests, research and documents",
+                         (_verifications_html(site, unlisted) + _research_html(site) + _dataroom_html(site))
+                         or "<p class=mute>No request, research item or document on file.</p>"),
                         ("Outstanding diligence", "<ol>" + "".join(f"<li>{_esc(p)}</li>" for p in site.get("diligence") or []) + "</ol>"),
                         ("Next actions", "<ol>" + "".join(f"<li>{_esc(p)}</li>" for p in site.get("next_actions") or []) + "</ol>"),
                         ("Evidence register", _evidence_html(site))):
@@ -1922,6 +2014,9 @@ def facts_markdown(site: dict, ws: dict) -> str:
         rows = [(k, ls[k]) for k in keys if ls.get(k)]
         if rows:
             out += ["", f"## {title}", ""] + [f"- **{k.replace('_', ' ')}**: {v}" for k, v in rows]
+    papers = (site.get("dataroom") or {}).get("lines") or []
+    if papers:
+        out += ["", "## Documents on file", ""] + [f"- {x}" for x in papers]
     out += ["", "## Outstanding diligence", ""] + [f"1. {p}" for p in site.get("diligence") or []]
     out += ["", f"_Generated {time.strftime('%Y-%m-%d %H:%M')} by Acre AI for {ws.get('name')}._"]
     return "\n".join(out) + "\n"

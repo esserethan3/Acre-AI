@@ -58,7 +58,7 @@ Answer:
 | `tier1` | the ranked shortlist (up to 25): `rank`, `county`, `apn`, `lon`, `lat`, `acres`, `readiness`, `verdict`, `components` (`power`, `water`, `development`, `transportation`, `commercial`, `land` — each `{score, coverage}`), `coverage`, `highlights`, `reasons`, `penalties`, `bldg_count`, `bldg_footprint_m2`, `top_pct`; and, where the workspace already holds the parcel in a pipeline, `stage` (its furthest stage) and `project` |
 | `in_pipeline` | how many of the rows the workspace already holds in a pipeline |
 | `qualified_rows` | the qualified parcels beyond Tier 1, same shape, up to the search limit |
-| `profile` | the sentence as read — `use`, `counties`, `acres_min/max`, `flood_max_pct`, `exclude_floodway`, `line_max_mi` … and `understood`, `not_read` (what the parser said back) |
+| `profile` | the sentence as read — `use`, `counties`, `acres_min/max`, `flood_max_pct`, `exclude_floodway`, `line_max_mi` … and `understood`, `ignored` (what the parser said back); in a presentation `not_shown`, how many of each it leaves out |
 | `target` | `{use, label, load_mw, water_afy, acres: [lo, hi]}` |
 | `read`, `note`, `where`, `truncated`, `seconds` | the chips, the caveats, the screen as SQL, whether the read was capped, the time |
 
@@ -77,7 +77,7 @@ a legend, and the same figures as a table under the map.
 `POST /api/v1/search` with the same body under `/api/search/scenarios` and
 `variants: [{label?, overrides}]` (up to six) runs the base and the
 variants and answers with each variant's counts, its entrants and leavers
-against the base, and the scores that moved.
+against the base, and the scores that moved; an `area` holds all of them to it.
 
 ## GET /api/v1/site/{county}/{apn} — one parcel, every read
 
@@ -106,7 +106,9 @@ The per-read JSON routes under `/api/site/{county}/{apn}/…` —
 `outline.json`, `aerial.json` — answer under the session and carry the same
 objects one at a time, with their own query parameters (the program and its
 size for a concept, the years for a change comparison, the loads and waters
-for a scenario grid).
+for a scenario grid). In a presentation `incentives.json`, `power.json` and
+`GET /api/incentives/compare`, which are worked out from an assumed load,
+answer `{"why": "not part of this presentation"}`.
 
 ## GET /api/v1/locate — a street address or coordinates to a parcel
 
@@ -143,10 +145,10 @@ component's inputs), `facts`, `estimates`, `confirm`, `penalties`,
 | `GET /api/v1/locate?q=` | — | above: a place to a parcel |
 | `GET /api/v1/projects` | — | `projects`: `id`, `name`, `description`, `criteria_text`, `use`, `profile`, `target`, `counts` (sites by stage), `sites` (total), `members`, `created`, `updated`, `archived` |
 | `POST /api/v1/projects/{id}/import` | `{"text": "County,Account,Note\nBell,R12345,broker A\n…"}` or `{"content_b64": "…"}` (CSV; a header naming a county and an account column, else county, account, note; up to 500 lines and 2 MB) | `rows`, `added`, `already`, `not_found`, `missing`, `ids` (the new site ids), `results` — one per line: `line`, `county`, `apn`, `status` (`added` / `already` / `not_found` / `missing`), `site_id`, `readiness`, `verdict`, `acres` or `why` |
-| `POST /api/v1/projects/{id}/report` | `{}` | the pipeline memo (with how the pipeline has moved: live, stale, closed and rejected, the median days at each stage, the rejection reasons): `url` (`/r/{token}`, a page anyone can open; `.pdf` and `.md` beside it), `token`, `title`, `sites`, `live`, `likely_go`, `seconds` |
+| `POST /api/v1/projects/{id}/report` | `{}` | the pipeline memo (with how the pipeline has moved: live, stale, closed and rejected, the median days at each stage, the rejection reasons): `url` (`/r/{token}`, a page anyone can open; `.pdf` and `.md` beside it), `token`, `title`, `sites`, `live`, `likely_go`, `seconds`; in a presentation (`ACRE_PRESENTATION`) a 409 with the reason |
 | `POST /api/v1/projects/{id}/rescore` | `{}` | the monitor's pass for this project now: `sites` read, `alerts` raised, `moved` (`id`, `county`, `apn`, `from`, `to`, `verdict`, `was`), `seconds` |
 | `POST /api/v1/projects/{id}/move` | `{"ids": [7, 9], "stage": "contacted", "reason": "letters out 9/8"}` — `stage` is one of `identified`, `viewed`, `contacted`, `interested`, `loi`, `diligence`, `rejected`, `closed`; a reason is required for `rejected` and `closed`; up to 200 ids, all in this project | `moved`, `skipped` (already at the stage), `ids`, `stage` |
-| `POST /api/v1/reports/compare` | `{"sites": [{"county": "Bastrop", "apn": "R71307"}, {"county": "Williamson", "apn": "R641664"}]}` (two to eight; an account the index does not hold is dropped) | the comparison memo: `url`, `token`, `title`, `sites`, `likely_go`, `stages`, `seconds` |
+| `POST /api/v1/reports/compare` | `{"sites": [{"county": "Bastrop", "apn": "R71307"}, {"county": "Williamson", "apn": "R641664"}]}` (two to eight; an account the index does not hold is dropped) | the comparison memo: `url`, `token`, `title`, `sites`, `likely_go`, `stages`, `seconds`; in a presentation a 409 with the reason |
 
 A stage move writes a `stage` event on each site with the reason, and one
 activity line; a rejection's reason is what the outcome model learns from.
@@ -164,8 +166,9 @@ the workspace or, with `project=`, one project — with `sitting`, the sites at 
 stage for thirty days or more, the longest first), and
 `GET /api/alerts?kind=&unread=&q=&limit=&offset=` (the alerts the caller can
 see, newest first — `kind` one of `new_tier1`, `left_tier1`, `site_changed`,
-`deadline`, `diligence`, `assigned`, `mention`, `watched` — the last three are addressed to
-one person and answer to that person alone; `unread=1` for the caller's own unread; `q` a word
+`list_entered`, `list_left`, `deadline`, `diligence`, `rules`, `assigned`, `mention`,
+`watched` — the last three are addressed to one person and answer to that person
+alone; `unread=1` for the caller's own unread; `q` a word
 on the text, the site's county or account or the search's name; `limit` up
 to 500 and `offset` for the next page — answering `alerts` with the site and
 the project each names, `total` under the filter, `unread` for the caller and
@@ -213,8 +216,9 @@ the events, the request, the signature and its verification are in
 ## Exports
 
 `POST /api/export` (`{"format": "csv" | "geojson" | "kml" | "xlsx", "project_id": 3}`
-or `{"text": "…", "all": true}` or `{"rows": [...]}`) answers with the file as
-an attachment; a cell that would start a spreadsheet formula is quoted.
+or `{"text": "…", "all": true}`, with the `overrides` and the `area` that a
+search takes, or `{"rows": [...]}`) answers with the file as an attachment; a
+cell that would start a spreadsheet formula is quoted.
 
 `GET /api/workspace/export` (`?format=zip`, the default, or `json`) is the
 whole workspace for an admin signed in to the portal — a bearer key is
@@ -226,7 +230,7 @@ their findings by label, market facts, offers and counters, communications,
 tasks, research plans, webhook endpoints) with a README and
 `workspace.json`, or the same tables in one JSON document. Contacts,
 letters, hashes, secrets, files and excerpts stay in the portal; the README
-lists what was left out.
+lists what was left out. In a presentation it answers 409 with the reason.
 
 ## An example, end to end
 

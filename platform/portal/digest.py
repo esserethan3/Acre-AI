@@ -11,10 +11,17 @@ email (`markdown`), a Digest page and a Home card in the portal, and a daily
 A consultant's digest covers the projects they are on: the sites in those
 projects and the alerts about them. Nothing here is licensed roll data or
 about an owner — counties, accounts, scores, stages, prices and counts.
+
+Where a presentation is on (present.py, handed to build as `shown`) the digest is
+told without the scoring model: no score, verdict or alert of its own, the
+documents' findings counted and not weighed in their list, a memo written with
+the scores not listed; an offer without its amount; and a line the presentation
+does not show says so in its place. The daily webhook's digest is the workspace's
+own and stays whole.
 """
 from __future__ import annotations
 import json, os, sys, time
-from typing import Callable
+from typing import Any, Callable
 
 _ETL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "etl")
 if _ETL not in sys.path:                                  # this module is loaded by itself too, without app.py's path
@@ -27,16 +34,20 @@ STALE_DAYS = 30                  # a live site that has not moved in this many d
 
 STAGE_LABEL = {"identified": "Identified", "viewed": "Viewed", "contacted": "Contacted", "interested": "Interested", "loi": "LOI", "diligence": "Diligence", "rejected": "Rejected", "closed": "Closed"}
 ALERT_LABEL = {"new_tier1": "entered Tier 1", "left_tier1": "left Tier 1", "site_changed": "score moved", "deadline": "deadline", "diligence": "document finding",
-               "assigned": "assigned", "mention": "mentioned"}
+               "assigned": "assigned", "mention": "mentioned", "list_entered": "now meets a search",
+               "list_left": "no longer meets a search"}
+OFFER_LABEL = {"loi": "letter of intent", "offer": "offer to purchase", "counter": "counter"}   # offers.KINDS in a line
 
 
 def _day(t: float | None) -> str:
     return time.strftime("%Y-%m-%d", time.gmtime(t)) if t else ""
 
 
-def build(q: Callable[..., list], ws_id: int, days: float = 7.0, project_ids: list[int] | None = None, now: float | None = None, user_id: int | None = None) -> dict:
+def build(q: Callable[..., list], ws_id: int, days: float = 7.0, project_ids: list[int] | None = None,
+          now: float | None = None, user_id: int | None = None, shown: Any = None) -> dict:
     """The window's changes. project_ids limits the sites, moves, offers, documents, answers, tasks and alerts to those
-    projects (a consultant's view); None is the whole workspace."""
+    projects (a consultant's view); None is the whole workspace. `shown` is the presentation that is on (the module
+    note), or None."""
     now = now or time.time(); since = now - days * 86400
     scoped = project_ids is not None
     ids = list(project_ids or []) or [-1]
@@ -52,6 +63,8 @@ def build(q: Callable[..., list], ws_id: int, days: float = 7.0, project_ids: li
                   f"where a.workspace_id=? and a.at>=? {mine} and (ss.project_id in ({ph}) or t.project_id in ({ph})) order by a.at desc", (ws_id, since, user_id or -1, *ids, *ids))
     else:
         arows = q(f"select a.kind, a.text, a.at, a.data_json from alerts a where a.workspace_id=? and a.at>=? {mine} order by a.at desc", (ws_id, since, user_id or -1))
+    if shown:
+        arows = shown.alerts_told([a for a in arows if a["kind"] not in shown.SCORE_KINDS])
     by_kind: dict = {}
     for a in arows:
         by_kind[a["kind"]] = by_kind.get(a["kind"], 0) + 1
@@ -64,6 +77,10 @@ def build(q: Callable[..., list], ws_id: int, days: float = 7.0, project_ids: li
               f"where s.workspace_id=? and s.added>=? {site_in} order by s.added desc", (ws_id, since, *sargs))
     sites = {"added": len(added), "likely_go": sum(1 for s in added if s.get("verdict") == "LIKELY GO"),
              "list": [{k: s.get(k) for k in ("id", "county", "apn", "acres", "readiness", "verdict", "stage", "project", "project_id")} | {"day": _day(s.get("added"))} for s in added[:LIST]]}
+    if shown:
+        sites.pop("likely_go")
+        for s in sites["list"]:
+            s.pop("readiness"); s.pop("verdict")
 
     # stage moves
     mv = q(f"select e.at, e.text, s.county, s.apn, s.stage, s.stage_reason, p.name as project, s.project_id, u.name as who from site_events e join sites s on s.id=e.site_id left join projects p on p.id=s.project_id "
@@ -73,6 +90,8 @@ def build(q: Callable[..., list], ws_id: int, days: float = 7.0, project_ids: li
         dest = (m["text"] or "").split("→", 1)[1].split(":", 1)[0].strip() if "→" in (m["text"] or "") else ""
         if dest:
             to_stage[dest] = to_stage.get(dest, 0) + 1
+    if shown:
+        shown.marked(mv, "text")
     moves = {"n": len(mv), "to_stage": to_stage, "rejected": to_stage.get("rejected", 0), "closed": to_stage.get("closed", 0),
              "list": [{"county": m["county"], "apn": m["apn"], "text": m["text"], "project": m["project"], "project_id": m["project_id"], "who": m["who"], "day": _day(m["at"])} for m in mv[:LIST]]}
 
@@ -85,6 +104,9 @@ def build(q: Callable[..., list], ws_id: int, days: float = 7.0, project_ids: li
     offers = {"n": len(of), "by_status": ost, "sent": sum(1 for o in of if o.get("sent_at") and o["sent_at"] >= since and o["direction"] == "out"),
               "received": sum(1 for o in of if o["direction"] == "in"), "accepted": ost.get("accepted", 0),
               "list": [{"county": o["county"], "apn": o["apn"], "kind": o["kind"], "direction": o["direction"], "price": o["price"], "acres": o["acres"], "status": o["status"], "day": _day(o.get("updated"))} for o in of[:LIST]]}
+    if shown:
+        for o in offers["list"]:
+            o.pop("price")
 
     # documents read
     dc = q(f"select d.kind, d.name, d.county, d.apn, d.uploaded, d.findings_json from documents d left join sites s on s.id=d.site_id where d.workspace_id=? and d.uploaded>=? {site_in} order by d.uploaded desc", (ws_id, since, *sargs))
@@ -95,6 +117,8 @@ def build(q: Callable[..., list], ws_id: int, days: float = 7.0, project_ids: li
     documents = {"n": len(dc), "blocking": blocking, "material": material,
                  "list": [{"county": d["county"], "apn": d["apn"], "kind": d["kind"], "name": d["name"], "day": _day(d["uploaded"]),
                            "findings": len(json.loads(d.get("findings_json") or "[]") or [])} for d in dc[:LIST]]}
+    if shown:
+        documents.pop("blocking"); documents.pop("material")
 
     # answers: the research agent's questions and the verification workflow's requests
     rs = q(f"select r.status, r.answered_at, r.verified_at from research r left join sites s on s.id=r.site_id where r.workspace_id=? and (r.answered_at>=? or r.verified_at>=?) {site_in}", (ws_id, since, since, *sargs))
@@ -107,6 +131,8 @@ def build(q: Callable[..., list], ws_id: int, days: float = 7.0, project_ids: li
     # deadlines
     tk = q(f"select t.title, t.due_at, t.done_at, t.county, t.apn from tasks t left join sites s on s.id=t.site_id where t.workspace_id=? {site_in} and (t.done_at>=? or (t.done_at is null and t.due_at is not null and t.due_at<=?))",
            (ws_id, *sargs, since, now + 7 * 86400))
+    if shown:
+        shown.marked(tk, "title")
     tasks = {"done": sum(1 for t in tk if t.get("done_at") and t["done_at"] >= since), "overdue": sum(1 for t in tk if not t.get("done_at") and t["due_at"] < now),
              "due_week": sum(1 for t in tk if not t.get("done_at") and now <= t["due_at"] <= now + 7 * 86400),
              "list": sorted([{"title": t["title"], "county": t["county"], "apn": t["apn"], "day": _day(t["due_at"]), "state": "done" if t.get("done_at") else ("overdue" if t["due_at"] < now else "due")}
@@ -121,12 +147,19 @@ def build(q: Callable[..., list], ws_id: int, days: float = 7.0, project_ids: li
                          "days": int(max(0.0, now - (x.get("stage_at") or x.get("added") or now)) // 86400)} for x in st[:LIST]]}
 
     # memos
-    rp = q(f"select r.title, r.token, r.created, r.county, r.apn, r.project_id from reports r where r.workspace_id=? and r.created>=? " + (f"and (r.project_id in ({ph}) or r.site_id in (select id from sites where project_id in ({ph})))" if scoped else "") + " order by r.created desc",
+    theirs = f"and (r.project_id in ({ph}) or r.site_id in (select id from sites where project_id in ({ph})))"
+    rp = q("select r.title, r.token, r.created, r.county, r.apn, r.project_id, r.kind, r.path from reports r "
+           f"where r.workspace_id=? and r.created>=? {theirs if scoped else ''} order by r.created desc",
            (ws_id, since, *ids, *ids) if scoped else (ws_id, since))
+    if shown:                                             # as on the Reports page: a scored memo is not listed
+        rp = shown.told_memos(rp)
     reports = {"n": len(rp), "list": [{"title": r["title"], "token": r["token"], "day": _day(r["created"]), "county": r["county"], "apn": r["apn"], "project_id": r["project_id"]} for r in rp[:LIST]]}
 
-    # searches run
-    sr = q("select count(*) as n from saved_searches where workspace_id=? and last_run>=?" + (f" and project_id in ({ph})" if scoped else ""), (ws_id, since, *ids) if scoped else (ws_id, since))
+    # searches run: a presentation's own runs; in the workspace's own digest (the monitor's, whichever portal it runs
+    # beside) those of either
+    ran = "list_run" if shown else "max(coalesce(last_run, 0), coalesce(list_run, 0))"
+    sr = q(f"select count(*) as n from saved_searches where workspace_id=? and {ran}>=?"
+           + (f" and project_id in ({ph})" if scoped else ""), (ws_id, since, *ids) if scoped else (ws_id, since))
     searches = {"run": int((sr[0]["n"] if sr else 0) or 0)}
 
     quiet = not (alerts["total"] or sites["added"] or moves["n"] or offers["n"] or documents["n"] or answers["answered"] or answers["verified"] or answers["requests_sent"] or answers["requests_answered"] or tasks["done"] or reports["n"])
@@ -136,19 +169,26 @@ def build(q: Callable[..., list], ws_id: int, days: float = 7.0, project_ids: li
 
 def headline(alerts: dict, sites: dict, moves: dict, offers: dict, documents: dict, tasks: dict) -> str:
     """One sentence for the Home card, the webhook's text and the markdown's first line."""
-    bits = []
-    if sites["added"]:
+    bits = []; scored = "likely_go" in sites               # without it, the digest of a presentation (the module note)
+    if sites["added"] and not scored:
+        bits.append(f"{sites['added']} site{'s' if sites['added'] != 1 else ''} added to "
+                    f"{'projects' if sites['added'] != 1 else 'a project'}")
+    elif sites["added"]:
         bits.append(f"{sites['added']} site{'s' if sites['added'] != 1 else ''} joined a pipeline" + (f" ({sites['likely_go']} likely go)" if sites["likely_go"] else ""))
     if moves["n"]:
         bits.append(f"{moves['n']} stage move{'s' if moves['n'] != 1 else ''}" + (f" ({moves['rejected']} rejected)" if moves["rejected"] else "") + (f" ({moves['closed']} closed)" if moves["closed"] else ""))
     if offers["n"]:
         bits.append(f"{offers['n']} offer{'s' if offers['n'] != 1 else ''} moved" + (f", {offers['accepted']} accepted" if offers["accepted"] else ""))
     if documents["n"]:
-        bits.append(f"{documents['n']} document{'s' if documents['n'] != 1 else ''} read" + (f" ({documents['blocking']} blocking finding{'s' if documents['blocking'] != 1 else ''})" if documents["blocking"] else ""))
+        n = documents.get("blocking") or 0
+        bits.append(f"{documents['n']} document{'s' if documents['n'] != 1 else ''} read"
+                    + (f" ({n} blocking finding{'s' if n != 1 else ''})" if n else ""))
     if alerts["total"]:
         bits.append(f"{alerts['total']} alert{'s' if alerts['total'] != 1 else ''}")
     if tasks["overdue"]:
         bits.append(f"{tasks['overdue']} deadline{'s' if tasks['overdue'] != 1 else ''} overdue")
+    if not bits and not scored:
+        return "a quiet week — nothing was added, moved, answered or read"
     return "; ".join(bits) if bits else "a quiet week — nothing joined, moved, answered or was read"
 
 
@@ -162,7 +202,15 @@ def _money(v) -> str:
 def markdown(d: dict, workspace: str = "") -> str:
     """The digest as a page to paste into an email."""
     L = [f"# Acre digest — {d['from']} to {d['to']}" + (f" — {workspace}" if workspace else ""), "", d["headline"] + ".", ""]
-    if d["sites"]["added"]:
+    scored = "likely_go" in d["sites"]                    # without it, the digest of a presentation (the module note)
+    if d["sites"]["added"] and not scored:
+        L += [f"## Sites added to projects ({d['sites']['added']})", "",
+              "| Day | Site | Acres | Project |", "|---|---|---|---|"]
+        L += [f"| {s['day']} | {s['county']} {s['apn']} | "
+              f"{'—' if s.get('acres') is None else format(s['acres'], ',.1f')} | {s['project'] or '—'} |"
+              for s in d["sites"]["list"]]
+        L.append("")
+    elif d["sites"]["added"]:
         L += [f"## Sites that joined a pipeline ({d['sites']['added']})", "", "| Day | Site | Project | Score | Verdict |", "|---|---|---|---|---|"]
         L += [f"| {s['day']} | {s['county']} {s['apn']} | {s['project'] or '—'} | {round(s['readiness']) if s.get('readiness') is not None else '—'} | {s['verdict'] or '—'} |" for s in d["sites"]["list"]]
         L.append("")
@@ -170,9 +218,15 @@ def markdown(d: dict, workspace: str = "") -> str:
         L += [f"## Stage moves ({d['moves']['n']})", ""] + [f"- {m['day']} — {m['county']} {m['apn']}: {m['text']}" + (f" ({m['who']})" if m.get("who") else "") for m in d["moves"]["list"]] + [""]
     if d["offers"]["n"]:
         L += [f"## Offers ({d['offers']['n']}: {', '.join(f'{v} {k}' for k, v in d['offers']['by_status'].items())})", ""]
-        L += [f"- {o['day']} — {o['county']} {o['apn']}: {o['kind']} {'from the other side' if o['direction'] == 'in' else 'sent'}, {_money(o['price'])}, {o['status']}" for o in d["offers"]["list"]] + [""]
+        # in a presentation by its name and where it stands: "loi sent, draft" was said of a letter that had not gone
+        L += [f"- {o['day']} — {o['county']} {o['apn']}: "
+              + (f"{o['kind']} {'from the other side' if o['direction'] == 'in' else 'sent'}, {_money(o['price'])}, "
+                 if scored else OFFER_LABEL.get(str(o["kind"]), str(o["kind"]))
+                 + (" from the other side, " if o["direction"] == "in" else ", "))
+              + f"{o['status']}" for o in d["offers"]["list"]] + [""]
     if d["documents"]["n"]:
-        L += [f"## Documents read ({d['documents']['n']}; {d['documents']['blocking']} blocking, {d['documents']['material']} material findings)", ""]
+        weighed = "; {blocking} blocking, {material} material findings".format(**d["documents"]) if scored else ""
+        L += [f"## Documents read ({d['documents']['n']}{weighed})", ""]
         L += [f"- {x['day']} — {x['county']} {x['apn']}: {x['kind']} “{x['name']}”, {x['findings']} finding{'s' if x['findings'] != 1 else ''}" for x in d["documents"]["list"]] + [""]
     a = d["answers"]
     if a["answered"] or a["verified"] or a["requests_sent"] or a["requests_answered"]:
@@ -190,5 +244,7 @@ def markdown(d: dict, workspace: str = "") -> str:
         L += [f"## Memos written ({d['reports']['n']})", ""] + [f"- {r['day']} — {r['title']}" for r in d["reports"]["list"]] + [""]
     if d["alerts"]["total"]:
         L += [f"## Alerts ({d['alerts']['total']}: {', '.join(f'{v} {ALERT_LABEL.get(k, k)}' for k, v in d['alerts']['by_kind'].items())})", ""] + [f"- {x['day']} — {x['text']}" for x in d["alerts"]["latest"]] + [""]
-    L += [f"_{d['searches']['run']} saved search{'es' if d['searches']['run'] != 1 else ''} re-run in the window. Counties, accounts, scores and stages only; no owner and no licensed field._", ""]
+    L += [f"_{d['searches']['run']} saved search{'es' if d['searches']['run'] != 1 else ''} re-run in the window. "
+          + ("Counties, accounts, scores and stages only; no owner and no licensed field._" if scored
+             else "No owner and no licensed field is in it._"), ""]
     return "\n".join(L)

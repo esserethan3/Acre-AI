@@ -59,6 +59,7 @@ Other parcel sources, written **beside** the StratMap file and never merged sile
 | The first converter kept only the last row per key (`out[apn] = row`): Comanche lost 16.5% of its parcels | `deficit_repair.py`, `parcel_recover.py` | Re-converts into a scratch file and **adds** the missing keys without touching stamped parcels |
 | Parcels filed under a county that does not contain them | `county_shapes.py`, `county_audit.py`, `county_repair.py` | Containment against `data/boundaries/tx_counties.geojson` (built by `build_county_bounds.py` at containment resolution) with slack for the layer's simplification and bbox-midpoint centroids; stamps `parcel.county_offset_m`, `parcel.county_geom` and quarantines geometry-only shells — never concludes a stray "belongs" to another county |
 | A county's acreage does not add up to the county | `acreage_audit.py` | Sums parcel acreage against the county's area |
+| Of the 92,183 rows of October's list of large tracts 5,695 were no tract of their own, and 1,291 tracts were missing (codes read as accounts, one section under each of its owners, another county's outlines, square metres read as square feet) | `large_tracts.py` | Lists each tract once, measured on its outline and left to the county it lies in; `check` looks for rows that break that: 87,054 tracts on 2026-12-28 (`platform/docs/large-tracts.md`) |
 | Two parcel sources disagree | `platform/etl/county_inventory.py`, `county_reconcile.py`, `candidate_dispositions.py` | One inventory per county with every acreage measure kept side by side; records in one source and not the other matched by polygon |
 
 ## Changes in the roll over time (`roll_diff.py`)
@@ -73,10 +74,10 @@ mile. `roll_map.py` / `roll_page.py` aggregate it into "Where the Roll Is Moving
 
 Most work runs on centroids; polygons are recovered where the product needs them: `rings_bulk.py` (StratMap boundaries
 for parcels that need them), `geom_bulk.py` (boundaries for value-screen leads), `large_tracts.py` (every Texas tract
-of 500+ acres with its boundary — 92,026 tracts by any acreage measure, `data/inventory/statewide_large_tracts.csv.gz`),
-`platform/portal/outline.py` (one parcel's polygon on demand from TxGIO's statewide layer) and `outline_bulk.py` (a list
-of parcels measured on their own outlines with the portal's geometry module). `zonal_slope_bulk.py` takes the 3DEP slope
-inside each polygon (model dsl-2).
+of 500+ acres with its boundary: 87,054 tracts by any acreage measure, `data/inventory/statewide_large_tracts.csv.gz`;
+`platform/docs/large-tracts.md`), `platform/portal/outline.py` (one parcel's polygon on demand from TxGIO's statewide
+layer) and `outline_bulk.py` (a list of parcels measured on their own outlines with the portal's geometry module).
+`zonal_slope_bulk.py` takes the 3DEP slope inside each polygon (model dsl-2).
 
 ## The statewide index (`cad_local/index/<County>.parquet`)
 

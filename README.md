@@ -246,6 +246,7 @@ honest too:
 | [platform/docs/calibration-protocol.md](platform/docs/calibration-protocol.md) | The calibration protocol — how a broker's read of the packet is scored against the engine (Spearman, permutation, bootstrap, class agreement) |
 | [platform/docs/data-sourcing-and-product.md](platform/docs/data-sourcing-and-product.md) | Data sourcing and the path to a sellable product — the early plan the platform grew from |
 | [platform/docs/free-parcel-data.md](platform/docs/free-parcel-data.md) | The owned, no-vendor parcel data route — TxGIO StratMap and the appraisal rolls instead of a licensed feed |
+| [platform/docs/large-tracts.md](platform/docs/large-tracts.md) | The statewide list of tracts of 500 acres or more — how it is read from the State's parcel files, what was wrong with the list of October 2026, and what it does not settle |
 | [platform/docs/energy-product.md](platform/docs/energy-product.md) | Product #2 — the energy-rights scorer (a plan; the energy and solar lead exports are its first output) |
 | [platform/docs/ordinance-requests.md](platform/docs/ordinance-requests.md) | The Public Information Act letters for the counties whose orders are not online — drafted, not sent |
 | [platform/docs/ordinance-call-sheet.md](platform/docs/ordinance-call-sheet.md) | The ordinance call sheet — the questions to ask a county office when its order is not online |

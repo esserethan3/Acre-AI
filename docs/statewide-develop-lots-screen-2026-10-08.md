@@ -3,6 +3,16 @@
 Every Texas county was screened for tracts a lot developer would look at first.
 The model is dsl-2, with the fixes listed below, each of which has a regression check.
 
+> **2026-12-28:** the list of large tracts that this run read has been built anew. 5,695 of its 92,183 rows were no
+> tract of their own (the same land under several accounts, codes read as accounts, one county's outlines in another's
+> file), and 1,291 tracts were missing from it, 537 of them because eleven counties file their areas in square metres;
+> `platform/docs/large-tracts.md` tells it whole. The counts below are the October run's and stay as they were. Of its
+> 1,214 measured tracts 1,143 stand in the new list with the same acres, 8 of them under another number. Of the 57 at
+> 65 or more (one of them stopped by a gate) 47 do (one, in Ellis, under another number). Three in Parker are one
+> tract that ten accounts stand on; four in Johnson are parts of tracts of 507 to 654 acres, and hold 331 to 452
+> themselves, as the district records the whole's acres on each part; and the accounts of three in Denton and Collin
+> hold 130 to 435 acres in the files that the State has put out since.
+
 ## Result
 
 | Search (the portal's own) | Tracts | Where |
@@ -158,11 +168,10 @@ or `platform/etl/test_etl.py`.
 ## Reproduce
 
 ```sh
-python3 platform/bulk/large_tracts.py pull --all --workers 3
-python3 platform/bulk/large_tracts.py attrs --all
+python3 platform/bulk/large_tracts.py pull --all --workers 3      # --again where the files are October's
 python3 platform/bulk/large_tracts.py dedupe
-python3 platform/bulk/large_tracts.py acreage
-python3 platform/bulk/large_tracts.py landbasis
+python3 platform/bulk/large_tracts.py inventory
+python3 platform/bulk/large_tracts.py check
 python3 platform/bulk/statewide_screen.py local --all
 python3 platform/bulk/statewide_screen.py prescore --out prescore.csv
 python3 platform/bulk/statewide_screen.py shortlist --prescore <selected rows> --cut 0 --out cad_local/shortlist

@@ -4,12 +4,15 @@ statewide_screen — rank every Texas tract of 500+ acres for "develop and sell 
 
     python3 platform/bulk/statewide_screen.py local --all [--workers 3]
     python3 platform/bulk/statewide_screen.py prescore --out <csv>
-    python3 platform/bulk/statewide_screen.py shortlist --prescore <csv> --top 400 --out <dir>
+    python3 platform/bulk/statewide_screen.py shortlist --prescore <csv> --cut 65 --out <dir>
+    python3 platform/bulk/statewide_screen.py slow --cad-dir <dir>
     python3 platform/bulk/statewide_screen.py score --cad-dir <dir> --out <jsonl>
+    python3 platform/bulk/statewide_screen.py merge --cad-dir <dir>
 
 The tracts come from large_tracts.py (one file per county, only 500+ acre tracts,
-each with its boundary). Scoring is strategyscore.develop_lots, unchanged: the
-same function the portal, the memo and Burnet's durable record use.
+each with its boundary; platform/docs/large-tracts.md). Scoring is
+strategyscore.develop_lots, unchanged: the same function the portal, the memo and
+Burnet's durable record use.
 
 A FUNNEL, BECAUSE THE SLOW INPUTS ARE PER-TRACT NETWORK WORK. Flood (FEMA NFHL),
 floodway, zonal slope (3DEP), soils (SSURGO) and road frontage take seconds to
@@ -18,6 +21,7 @@ are local layers and run everywhere:
 
   local     PUC water and sewer CCN share of each boundary (ccn_bulk --share)
             and city limits / ETJ (city_bulk). Location needs only the point.
+            A county is done once, and again when its tracts are pulled anew.
   prescore  every tract scored twice:
               now   — on what it has (flood and slope unmeasured)
               best  — the same tract with the slow inputs set to their best
@@ -26,7 +30,11 @@ are local layers and run everywhere:
             `best` is an upper bound on what the slow inputs could give it.
   shortlist every tract whose best case reaches the cut, copied to a working
             directory where the slow passes run (and only there).
+  slow      those passes, on the shortlist.
   score     the shortlisted tracts on their measured inputs.
+  merge     what the slow passes measured, back onto the county files. The roll's
+            part of a record is left as it stands there: a county may have been
+            pulled anew since the cut.
 
 A tract left out of the shortlist could not have reached the cut even with a
 perfect flood, slope and frontage reading, so the funnel loses nothing above
@@ -76,12 +84,32 @@ def _run(args: list[str], cad_dir: str | None = None) -> tuple[int, str]:
     return p.returncode, (tail[-1] if tail else "")
 
 
+def undone(names: list[str]) -> list[str]:
+    """Of these counties, those whose tracts the local passes have not stamped: never, not whole, or not since the
+    tracts were pulled anew, which writes a file without their stamps."""
+    led, pulled = ({}, {})
+    for kept, path in ((led, LOCAL_LEDGER), (pulled, LARGE_LEDGER)):
+        try:
+            with open(path) as fh:
+                kept.update(json.load(fh))
+        except (OSError, ValueError):
+            pass
+    ok = {c for c, v in led.items() if v.get("ccn") == v.get("city") == "ok"
+          and v.get("at", "") >= (pulled.get(c) or {}).get("at", "")}
+    return [c for c in names if c not in ok]
+
+
 def local_county(county: str) -> dict:
-    out = {"county": county}
+    out = {"county": county, "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
     for name, args in (("ccn", ["ccn_bulk.py", "--county", county, "--share"]), ("city", ["city_bulk.py", "--county", county])):
         rc, last = _run(args)
         out[name] = "ok" if rc == 0 else f"FAILED: {last[:160]}"
     return out
+
+
+def _as_cut(path: str) -> str:
+    """Where a shortlist keeps a county's tracts as they were cut, beside the file that the slow passes stamp."""
+    return os.path.join(os.path.dirname(path), ".cut", os.path.basename(path))
 
 
 def _acres(rec: dict) -> float:
@@ -131,34 +159,44 @@ def main() -> None:
         # the shortlisted tracts on their measurements; every other tract is left as it was
         import glob
         import cadio
-        for f in sorted(glob.glob(os.path.join(a.cad_dir, "*.json"))):
+        files = sorted(glob.glob(os.path.join(a.cad_dir, "*.json")))
+        if bare := [f for f in files if not os.path.exists(_as_cut(f))]:
+            sys.exit(f"{a.cad_dir} does not hold {len(bare)} of its {len(files)} counties as they were cut, so what "
+                     "the slow passes measured cannot be told from the roll: shortlist them again")
+        for f in files:
             c = os.path.splitext(os.path.basename(f))[0]
             main_path = os.path.join(CAD, f"{c}.json")
             short = {k: v for k, v in cadio.iter_records(f) if isinstance(v, dict)}
+            cut = {k: v for k, v in cadio.iter_records(_as_cut(f)) if isinstance(v, dict)}
             base, stamp = cadio.read(main_path)
-            upd = {}
+            upd, other = {}, 0
             for apn, rec in short.items():
                 cur = base.get(apn) or {}
-                diff = {k: v for k, v in rec.items() if cur.get(k) != v}
+                if any(cur.get(k) != rec.get(k) for k in ("rings", "parcel.gross_acres", "parcel.legal_acres")):
+                    other += 1                            # pulled anew since, or gone: these are another outline's
+                    continue
+                had = cut.get(apn) or {}
+                diff = {k: v for k, v in rec.items() if had.get(k) != v and cur.get(k) != v}
                 if diff:
                     upd[apn] = diff
             cadio.stamp(main_path, upd, stamp)
-            print(f"  {c}: {len(upd)} of {len(short)} tracts updated", flush=True)
+            print(f"  {c}: {len(upd)} of {len(short)} tracts updated" + (
+                f"; {other} passed over: the county file has another outline or other acres for them, or none"
+                if other else ""), flush=True)
         return
 
     if a.cmd == "local":
-        todo = counties() if a.all else [c.strip() for c in a.counties.split(",")]
+        todo = undone(counties() if a.all else [c.strip() for c in a.counties.split(",")])
         try:
             led = json.load(open(LOCAL_LEDGER))
         except (OSError, ValueError):
             led = {}
-        todo = [c for c in todo if not (led.get(c, {}).get("ccn") == "ok" and led.get(c, {}).get("city") == "ok")]
         print(f"{len(todo)} counties", flush=True)
         with ProcessPoolExecutor(max_workers=a.workers) as ex:
             for r in ex.map(local_county, todo):
                 led[r["county"]] = r
                 json.dump(led, open(LOCAL_LEDGER, "w"), indent=1, sort_keys=True)
-                bad = {k: v for k, v in r.items() if k != "county" and v != "ok"}
+                bad = {k: v for k, v in r.items() if k not in ("county", "at") and v != "ok"}
                 print(f"  {r['county']}: {'ok' if not bad else bad}", flush=True)
         return
 
@@ -180,14 +218,18 @@ def main() -> None:
     if a.cmd == "shortlist":
         rows = list(csv.DictReader(open(a.prescore)))
         keep = [r for r in rows if r["gates_best"] == "True" and float(r["score_best"]) >= a.cut]
-        os.makedirs(a.out, exist_ok=True)
+        if os.path.isdir(a.out) and os.listdir(a.out):
+            # another cut's tracts, and its ledger of the slow passes done on them
+            sys.exit(f"{a.out} holds another cut: give a folder of its own")
+        os.makedirs(os.path.dirname(_as_cut(os.path.join(a.out, "x"))), exist_ok=True)
         import cadio
         by = {}
         for r in keep:
             by.setdefault(r["county"], set()).add(r["apn"])
         for c, apns in sorted(by.items()):
             data = {k: v for k, v in cadio.iter_records(os.path.join(CAD, f"{c}.json")) if k in apns}
-            cadio.write(os.path.join(a.out, f"{c}.json"), data)
+            for path in (os.path.join(a.out, f"{c}.json"), _as_cut(os.path.join(a.out, f"{c}.json"))):
+                cadio.write(path, data)
         print(f"cut {a.cut}: {len(keep):,} of {len(rows):,} tracts in {len(by)} counties -> {a.out}")
         return
 

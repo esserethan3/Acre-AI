@@ -6846,6 +6846,16 @@ record cites by hash is on `main`.
   41, the portal suite 73 against 84, the tenancy suite 27 against 30, the type check 63 against 70 and the checkout
   61 against 67, which is the runner's. The nightly run between the two, 3849 (id 52087839518), on the code of #366,
   took 20.8 minutes, 8.5 of them the browser smoke. The job ended 11.0 minutes inside its 30-minute limit.
+- *2026-12-28, #369:* an outside consultant is told what is on file for their own tracts, and the negotiation to none,
+  `74305d10`. `checks.sh` passed in full, ending at 19:54 UTC. Its smoke job, tests run 3853 (id 52373412937), passed
+  every step from 19:55 to 20:00 UTC, in 4.6 minutes, on its first attempt: its checkout took 59 seconds. #369 merged
+  with a merge commit, `69e94355`, at 20:00 UTC. The push that merged it ran the full job, run 3854 (id 52374348784),
+  from 20:00 to 20:17 UTC: every suite and the type check passed, in 16.6 minutes, against run 3851's 19.0. The tenancy
+  suite, which holds the consultants' checks now, took 72 seconds against 27. The ETL suite took 7.5 minutes against
+  8.4, the portal's browser smoke 3.6 against 4.0, the presentation suite 30 seconds against 34, the portal suite 57
+  against 73, the type check 47 against 63 and the checkout 52 against 61, which is the runner's: the nightly run
+  between the two, 3852 (id 52266449622), on the code of #368, took 16.6 minutes as well. The job ended 13.4 minutes
+  inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

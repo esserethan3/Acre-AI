@@ -56,7 +56,8 @@ TABLES: list[tuple[str, str, str]] = [
     ("models", "select id, site_id, county, apn, name, deal, inputs_json, outputs_json, created_by, created from models where workspace_id=? order by id",
      "the saved underwriting runs with their inputs and outputs"),
     ("documents", "select id, site_id, county, apn, kind, name, size, sha256, text_chars, method, findings_json, uploaded_by, uploaded from documents where workspace_id=? order by id",
-     "the data room's documents by name and hash with their findings by label and severity — no excerpt; the files stay with the portal"),
+     "the data room's documents by name and hash with their findings by label and severity — no excerpt, and none of "
+     "the sentences that the reader did not count; the files stay with the portal"),
     ("market_facts", "select id, site_id, county, apn, kind, price, per_acre, date, acres, distance_mi, source, licence, created_by, created from market_facts where workspace_id=? order by id",
      "the asking prices, sales and comparables entered or imported, each with its source and licence"),
     ("offers", "select id, site_id, county, apn, kind, direction, price, acres, earnest, option_fee, feasibility_days, closing_days, expires_days, contingencies_json, note, status, parent_id, contact_id, sent_at, expires_at, responded_at, created_by, created, updated from offers where workspace_id=? order by id",

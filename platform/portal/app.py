@@ -1827,11 +1827,64 @@ def _room_line(told: list) -> str:
 
 
 def _doc_rows(ws_id: int, county: str, apn: str) -> list:
-    rows = q("select id, kind, name, size, text_chars, method, findings_json, uploaded_by, uploaded from documents where workspace_id=? and lower(county)=lower(?) and apn=? order by uploaded", (ws_id, county, apn))
+    rows = q("select id, kind, name, size, text_chars, method, findings_json, passed_json, uploaded_by, uploaded "
+             "from documents where workspace_id=? and lower(county)=lower(?) and apn=? order by uploaded",
+             (ws_id, county, apn))
     for r in rows:
         r["findings"] = db.loads(r.pop("findings_json", None)) or []
+        r["passed"] = db.loads(r.pop("passed_json", None)) or []
         r["uploaded_on"] = time.strftime("%Y-%m-%d", time.gmtime(r["uploaded"])) if r.get("uploaded") else None
     return rows
+
+
+def read_again(project_id: int | None = None, workspace_id: int | None = None) -> int:
+    """The data room's papers that an older reader read, read again before a tract is scored by what they say: of a
+    project's tracts, of a workspace, or all. Answers how many there were. A blocking or a material finding that the
+    older reader missed is told to the team as a new paper's is; what else changed stands in the activity log and in the
+    tract's history. A paper whose file is not to be had here, or gives no text any more, is left as it was."""
+    where: list[str] = ["coalesce(reader, 1) < ?"]
+    args: list = [diligence.READER]
+    if workspace_id is not None:
+        where.append("workspace_id=?"); args.append(workspace_id)
+    if project_id is not None:
+        where.append("exists (select 1 from sites s where s.project_id=? and s.workspace_id=documents.workspace_id "
+                     "and lower(s.county)=lower(documents.county) and s.apn=documents.apn)"); args.append(project_id)
+    n = 0
+    for d in q("select id, workspace_id, county, apn, kind, name, path, text_chars, findings_json from documents where "
+               + " and ".join(where) + " order by id", tuple(args)):
+        if not os.path.exists(d["path"]):
+            continue
+        text, method = diligence.extract_text(d["path"], d["name"])
+        if not text.strip() and d["text_chars"]:
+            continue
+        fs, passed = diligence.read(d["kind"], text)
+        with _dblock:                                        # (the monitor and a press of "Re-score" may both be at it)
+            mine = _dbcon.execute("update documents set findings_json=?, passed_json=?, text_chars=?, method=?, "
+                                  "reader=? where id=? and coalesce(reader, 1) < ?",
+                                  (json.dumps(fs), json.dumps(passed), len(text.strip()), method, diligence.READER,
+                                   d["id"], diligence.READER)).rowcount
+            _dbcon.commit()
+        if not mine:
+            continue
+        n += 1
+        was, new = {f.get("key") for f in db.loads(d["findings_json"]) or []}, {f["key"] for f in fs}
+        if was == new:
+            continue
+        kind, sm = diligence.KINDS.get(d["kind"], "Document"), diligence.summary(fs)
+        db.log(_dbcon, d["workspace_id"], None,
+               f"read again: a {kind.lower()} for {d['county']} {d['apn']}: {sm['line']}")
+        site = q1("select id from sites where workspace_id=? and lower(county)=lower(?) and apn=? "
+                  "order by updated desc", (d["workspace_id"], d["county"], d["apn"]))
+        if site:
+            x("insert into site_events (site_id, at, kind, text) values (?,?,?,?)",
+              (site["id"], now(), "document", f"{kind} read again: {sm['line']}"))
+        grave = [f["label"] for f in fs if f["key"] in new - was and f["severity"] in ("blocking", "material")]
+        if grave:
+            alert(d["workspace_id"], "diligence",
+                  f"{kind} on {d['county']} {d['apn']}, read again: {sm['line']} — " + "; ".join(grave)[:300],
+                  {"county": d["county"], "apn": d["apn"], "document_id": d["id"], "blocking": sm["blocking"],
+                   "material": sm["material"]}, site_id=site["id"] if site else None)
+    return n
 
 
 def overlay(rec: dict, ws_id: int | None, county: str, apn: str) -> dict:
@@ -3288,10 +3341,14 @@ async def document_add(request: Request, county: str, apn: str):
     text, method = diligence.extract_text(path, name)
     if kind == "other":
         kind = diligence.guess_kind(name, text)
-    fs = diligence.findings(kind, text)
+    fs, passed = diligence.read(kind, text)
     site_row = q1("select id, readiness, verdict, project_id, snapshot_json from sites where workspace_id=? and lower(county)=lower(?) and apn=? order by updated desc", (u["workspace_id"], co, apn))
-    did = x("insert into documents (workspace_id, site_id, county, apn, kind, name, path, size, sha256, text_chars, method, findings_json, uploaded_by, uploaded) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-            (u["workspace_id"], site_row["id"] if site_row else None, co, apn, kind, name, path, len(blob), hashlib.sha256(blob).hexdigest(), len(text.strip()), method, json.dumps(fs), u["id"], now()))
+    did = x("insert into documents (workspace_id, site_id, county, apn, kind, name, path, size, sha256, text_chars, "
+            "method, findings_json, passed_json, reader, uploaded_by, uploaded) "
+            "values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (u["workspace_id"], site_row["id"] if site_row else None, co, apn, kind, name, path, len(blob),
+             hashlib.sha256(blob).hexdigest(), len(text.strip()), method, json.dumps(fs), json.dumps(passed),
+             diligence.READER, u["id"], now()))
     sm = diligence.summary(fs)
     db.log(_dbcon, u["workspace_id"], u["id"], f"added a {diligence.KINDS[kind].lower()} to the data room for {co} {apn}: {sm['line']}")
     moved = None
@@ -3313,7 +3370,8 @@ async def document_add(request: Request, county: str, apn: str):
                 x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (site_row["id"], u["id"], now(), "rescored", f"readiness {old_r if old_r is None else round(old_r)} → {round(sp['readiness'])}, {old_v} → {sp['verdict']} after the {diligence.KINDS[kind].lower()}"))
         except HTTPException:
             pass
-    read = present.room([{"findings": fs}])                     # (with not_shown, where a presentation leaves some out)
+    # (with not_shown, where a presentation leaves some out, and there without what the paper only names)
+    read = present.room([{"findings": fs, "passed": passed}])
     return {"id": did, "kind": kind, "name": name, "size": len(blob), "text_chars": len(text.strip()),
             "method": method, **read[0], "summary": _room_line(read), "moved": moved}
 
@@ -5582,7 +5640,9 @@ def rescore_live(project_id: int | None = None, workspace_id: int | None = None)
     verified answers, the measurement and the room's findings laid over the
     record; a verdict change or a move of five points or more becomes an alert
     and a site event. The monitor runs it every six hours over every workspace;
-    the project page runs it for one project on demand."""
+    the project page runs it for one project on demand. The room's papers that an
+    older reader read are read again first."""
+    papers = read_again(project_id, workspace_id)
     where = ["s.stage in (%s)" % ",".join("'%s'" % st for st in ("identified", "viewed", "contacted", "interested", "loi", "diligence"))]
     args: list = []
     if project_id is not None:
@@ -5636,7 +5696,7 @@ def rescore_live(project_id: int | None = None, workspace_id: int | None = None)
                                                          "cause": att["cause"], "why": att["why"], "basis": att["basis"], "changed_fields": att["fields"]}, site_id=s_["id"])
         n_alerts += 1; moved_sites.append({"id": s_["id"], "county": s_["county"], "apn": s_["apn"], "from": old_r, "to": r["readiness"], "verdict": r["verdict"], "was": old_v,
                                            "cause": att["cause"], "changed_fields": att["fields"]})
-    return {"sites": n, "alerts": n_alerts, "moved": moved_sites, "gone": gone}
+    return {"sites": n, "alerts": n_alerts, "moved": moved_sites, "gone": gone, "papers_read_again": papers}
 
 
 @app.post("/api/projects/{pid}/rescore")

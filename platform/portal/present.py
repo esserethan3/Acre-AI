@@ -494,13 +494,15 @@ def _finding(f: dict):
 
 
 def room(docs: list[dict]) -> list[dict]:
-    """The data room's documents as the mode shows them, each with how many of its findings are not shown."""
+    """The data room's documents as the mode shows them, each with how many of its findings are not shown. What a paper
+    names and the reader does not count (`passed`) is not told: it is no finding, and its sentences are the paper's."""
     if not ON:
         return docs
     out = []
     for d in docs:
         had = d.get("findings") or []
         told = [y for y in (_finding(f) for f in had) if y is not _DROP]
+        d = {k: v for k, v in d.items() if k != "passed"}
         out.append({**d, "findings": told, **({"not_shown": len(had) - len(told)} if len(told) < len(had) else {})})
     return out
 

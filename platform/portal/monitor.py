@@ -55,7 +55,7 @@ def run_searches() -> dict:
 def rescore_sites() -> dict:
     """Every workspace's live sites, through the same re-score the project page runs on demand."""
     out = A.rescore_live()
-    return {"sites": out["sites"], "alerts": out["alerts"] + out["gone"]}
+    return {"sites": out["sites"], "alerts": out["alerts"] + out["gone"], "papers_read_again": out["papers_read_again"]}
 
 
 def due_tasks(within_days: float = 2.0) -> dict:
@@ -143,9 +143,11 @@ def daily_digest() -> dict:
 def once() -> dict:
     t0 = time.time()
     a = run_searches(); b = rescore_sites(); c = due_tasks(); r = county_rules_watch(); g = daily_digest()
+    papers = b.pop("papers_read_again")
     drained = hooks.flush(60)                                       # every alert's webhook deliveries are attempted before the pass is written up
     out = {"at": time.strftime("%Y-%m-%d %H:%M"), "seconds": round(time.time() - t0), **{"search_" + k: v for k, v in a.items()}, **{"site_" + k: v for k, v in b.items()}, "task_alerts": c["alerts"], "rules_counties": r["counties"], "rules_changed": r["changed"], "rules_alerts": r["alerts"],
            "digests": g["posted"], "webhooks_pending": 0 if drained else hooks.pending(),
+           "papers_read_again": papers,
            "presentation": A.present.MODE}                              # the portal it was started for (monitor_status)
     A.x("insert into activity (workspace_id, at, text) values (?,?,?)", (0, time.time(), "monitor: " + json.dumps(out)))
     return out

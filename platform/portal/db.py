@@ -209,6 +209,11 @@ def connect(path: str | None = None) -> sqlite3.Connection:
             con.execute("update saved_searches set last_run=null, last_counts_json=null, last_keys_json=null, "
                         "list_run=null, list_counts_json=null, list_keys_json=null where area_json is not null")
         con.commit()
+    if "reader" not in {r[1] for r in con.execute("pragma table_info(documents)")}:
+        # which reader read a paper (diligence.READER; none is the one of before 2026-12-28), and what the paper names
+        # that the reader does not count
+        con.execute("alter table documents add column reader integer")
+        con.execute("alter table documents add column passed_json text"); con.commit()
     if "user_id" not in {r[1] for r in con.execute("pragma table_info(alerts)")}:      # an alert addressed to one person (an assignment, a mention); null is the workspace's
         con.execute("alter table alerts add column user_id integer"); con.commit()
     if "last_seen" not in {r[1] for r in con.execute("pragma table_info(sessions)")}:  # where a person is signed in: the device, the address, the last request

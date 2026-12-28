@@ -330,6 +330,7 @@ def consultants(A) -> None:
 
     def rows() -> dict[str, list[str]]:
         """The store, but for the log of who did what, the sign-ins, and what each person has read or searched for."""
+        A.hooks.flush(5)                                 # a delivery that is on its way has arrived
         return {t: [repr(tuple(row.values())) for row in A.q(f"select * from {t} order by rowid")] for t in tables
                 if t not in ("activity", "sessions", "alert_reads", "records_searches")}
 
@@ -1071,7 +1072,7 @@ seller."""
 
     # Papers as an older reader left them, with what it had found. That reader took each mention for a finding, and knew
     # neither "encroachments" nor a waiver in these words.
-    waiver = "SURFACE WAIVER. The owners of the minerals release all rights to use the surface of the land."
+    waiver = "SURFACE WAIVER. All rights to use the surface of the land are hereby waived."
     encroaches = "ENCROACHMENTS: the barn stands 2.3 feet over the west line."
     left = {"Commitment": (new, ["lien"])} | {name: (add(who, apn, kind, f"{name}.txt", text), had)
                                               for name, who, apn, kind, text, had in (
@@ -1147,6 +1148,8 @@ def main() -> None:
     import app as A
 
     A.bootstrap()
+    # nothing is sent to a webhook from here, and none is tried again half a minute later, when rows are being compared
+    A.hooks._post = lambda url, body, headers: (200, None)                      # type: ignore[assignment]
     c = TestClient(A.app)
     r = c.post("/api/login", json={"email": A.DEMO_EMAIL, "password": "a-password"})
     if r.status_code != 200:

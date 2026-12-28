@@ -409,7 +409,7 @@ def _line_row(v: dict):
     return {**v, "claim": claim, "limitation": line(v["key"], v["limitation"]) if v.get("limitation") else None}
 
 
-# THE DATA ROOM (2026-12-26). The findings of its reader (diligence.RULES) are rows with a severity and an excerpt. One
+# THE DATA ROOM (2026-12-26). The findings of its reader (diligence.read) are rows with a severity and an excerpt. One
 # that a line crosses the tract, or has an easement on it, is the corridor again, and stays; one on another oil, gas or
 # mineral subject goes from the developer presentation. A document used to go with it whole, out of the memo, its other
 # findings too ("no access of record"), and the page said that nothing was flagged in a paper whose only finding was

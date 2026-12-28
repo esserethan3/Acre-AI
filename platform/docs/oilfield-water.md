@@ -6856,6 +6856,26 @@ record cites by hash is on `main`.
   against 73, the type check 47 against 63 and the checkout 52 against 61, which is the runner's: the nightly run
   between the two, 3852 (id 52266449622), on the code of #368, took 16.6 minutes as well. The job ended 13.4 minutes
   inside its 30-minute limit.
+- *2026-12-28, #370:* the statewide list of large tracts is built anew, `438de028`. The change reaches a module that
+  the refreshes share, so the runner-parity step asks the USGS for its catalogue of earthquakes. `checks.sh` therefore
+  ran in two parts, the steps up to that one and the other fifteen, and passed in full, ending at 21:02 UTC. Its smoke
+  job, tests run 3855 (id 52385027132), passed every step from 21:03 to 21:07 UTC, in 4.1 minutes, on its first
+  attempt: its checkout took 51 seconds. #370 merged with a merge commit, `0ea10bae`, at 21:08 UTC. The push that merged
+  it ran the full job, run 3856 (id 52385930829), from 21:08 to 21:29 UTC: every suite and the type check passed, in
+  20.9 minutes, against run 3854's 16.6. The runner was slower throughout: the ETL suite, which holds the list's 51 new
+  checks, took 9.5 minutes against 7.5, the portal's browser smoke 4.3 against 3.6, the portal suite 78 seconds against
+  57, the type check 62 against 47. Those checks take 6 seconds of it. The job ended 9.1 minutes inside its 30-minute
+  limit.
+- *2026-12-28, #371:* the data room's reader asks of each mention whether the paper says that it is so, `f2b7ab2c`.
+  `checks.sh` passed in full, ending at 21:31 UTC. Its smoke job, tests run 3857 (id 52389813972), passed every step
+  from 21:31 to 21:35 UTC, in 3.9 minutes, on its first attempt: its checkout took 52 seconds. #371 merged with a merge
+  commit, `4d7fb1f2`, at 21:35 UTC. The push that merged it ran the full job, run 3858 (id 52390556656), which failed
+  at 21:47 UTC in the tenancy suite: "no read by a consultant changes a row" found a row of `webhook_deliveries`
+  changed. No consultant had changed it. The suite's second customer has a webhook whose address does not answer, a
+  delivery that fails is tried again 30 seconds later, and that second try fell between the two looks at the store.
+  The check came with #369 and could have failed on any run since. The same job, run again on the same commit, passed
+  from 21:51 to 22:11 UTC: every suite and the type check, in 19.4 minutes. The suite has sent nothing to a webhook
+  since the change that brings this record.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

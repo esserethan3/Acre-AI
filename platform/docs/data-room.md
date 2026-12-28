@@ -12,9 +12,12 @@ reaches the memo — by label, never by excerpt.
 
 ## The reader
 
-`platform/portal/diligence.py` holds the rules — a regular expression per
-issue, per kind of document, each with a label and a severity — and
-`platform/portal/denials.py` reads the sentence round what a rule matches:
+`platform/portal/diligence.py` reads a paper by the rules of its kind — a
+regular expression per issue, each with a label and a severity — which stand
+in `paper_title.py`, `paper_phase1.py`, `paper_land.py` (surveys and soil
+reports) and `paper_letters.py` beside it, each with what tells a finding
+from a mention in papers of that kind. `denials.py` reads the sentence round
+what a rule matches, for all of them:
 
 | Kind | Blocking | Material | Minor | In the buyer's favour |
 |---|---|---|---|---|
@@ -69,11 +72,33 @@ presentation.
 
 **How well it reads.** 669 passages were written for this, many of them
 meant to be hard, and labelled by readers who had not seen the rules. The
-reader tells exactly what the passage says at 375 of them (56 in 100), the
-one before did at 295 (44). It tells 100 things that are not so, where that
-one told 215. Of the 633 things that the passages do say it finds 357, where
-that one found 330. So nearly half goes unread, and a paper without a
-finding is not a clean paper.
+first reader to ask whether a mention is so was measured on all of them.
+Half were then used to teach it more of the words that such papers use. The
+other half, 331, was kept from whoever chose those words and mended the
+rules, who saw only these counts:
+
+| 331 passages kept unseen | Every mention counted | The first of 2026-12-28 | This reader |
+|---|---:|---:|---:|
+| Told exactly what the passage says | 141 (43 in 100) | 183 (55) | 263 (79) |
+| Found, of the 307 things they say | 155 | 169 | 277 |
+| Told, and not so | 109 | 43 | 59 |
+
+The passages were invented, and a real paper can say a thing in words that
+none of them used. So one passage in five is still read wrongly in some
+point, and a paper without a finding is not a clean paper. Zoning letters
+are read worst, 14 of 22; the other kinds lie between 77 and 92 in 100.
+
+What stands beside a passage takes nothing from it: of 1,113 things said in
+640 papers put together from ten labelled passages each, five are lost, each
+beside a passage that says the opposite, and nothing is told that none of the
+ten says. The suite holds the reader to that.
+
+Of the 813 conditions in the four modules of rules, 427 can be taken out
+without a change to how any labelled passage of the suite is read. That was
+tried: the reader then told 253 of the 331 in place of 264, and 65 untrue
+things in place of 58 (before the last mends, which keep the items of a paper
+apart). So they stay, though no test holds them. A rule that is taken out
+because the suite still passes may be one of those.
 
 **Papers read before.** `documents.reader` holds the number of the reader
 that read a paper (`diligence.READER`). After an upgrade the monitor's first

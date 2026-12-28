@@ -61405,6 +61405,13 @@ title | Oil and gas leases of record: none. | -
 title | No unreleased oil and gas lease was found. | -
 title | The oil and gas lease was not released. | og_lease
 title | Encroachments of the barn onto the north adjoiner. | encroachment
+title | 1. Restrictive covenants: Item 1 is deleted. / 10. a. Pipeline easement, Volume 5, Page 3. | pipeline_easement
+title | 1. Mineral reservation in deed, Volume 44, Page 7. / 2. Item No. 3 is hereby deleted. | minerals
+title | 1. The oil and gas lease has expired. / 2. No release of the tax lien was found. | lien
+title | There are no utility easements. / Easement to Sample Electric Coop, Volume 3, Page 7. | transmission_easement
+title | Tract 2 is landlocked. / Water line easement along the creek, Volume 3, Page 9. | no_access easement
+title | SURFACE WAIVER. All rights to use the surface of the land are hereby waived. | surface_waiver
+title | No rights to use the surface of the land are waived. | -
 title | Drainage easements along the creek, Volume 3, Page 4. | easement
 title | There are no utility easements, drainage easements or access easements. | -
 survey | No encroachments were observed. There are no gaps or overlaps along the boundary. | -
@@ -61437,6 +61444,9 @@ phase1 | No historical recognized environmental conditions were identified. | -
 phase1 | No underground storage tanks were observed. There is no landfill within a mile. | -
 phase1 | No stained soil, underground storage tanks, pits, lagoons, or landfills were observed. | -
 phase1 | Two USTs were observed near the barn. | ust
+phase1 | TWO USTS WERE OBSERVED NEAR THE BARN. / No landfills were observed. | ust
+phase1 | This represents a recognized environmental condition. / Underground storage tanks – none observed. | rec
+phase1 | 1. No landfills are located within one-half mile. / 2. An abandoned well lies in the north pasture. | oilgas
 phase1 | No releases from the underground storage tank were reported. | ust
 phase1 | No staining was observed around the aboveground storage tank. | ust
 phase1 | An underground storage tank was not found to be leaking. | ust
@@ -61457,6 +61467,7 @@ geotech | The upper soils are not expansive soils. | -
 geotech | Replace the upper two feet with non-expansive soil. | -
 geotech | The potential vertical rise is less than 1 inch. | -
 geotech | No groundwater was encountered. | -
+geotech | No groundwater was encountered. / Boring B-7 was offset 60 feet because of an overhead line. | -
 geotech | Groundwater was not observed at first, but groundwater was observed at 20 feet. | groundwater
 geotech | Bedrock was not encountered to the depth of the borings. | -
 utility | Capacity is available; no system impact study is required. | -
@@ -61482,6 +61493,7 @@ other | The seller is not aware of any pending litigation or condemnation. | -
 other | NOTICE OF LIS PENDENS | lis_pendens
 other | If condemnation proceedings are begun before closing, the buyer may end the contract. | -
 other | The State has begun condemnation of the front forty feet. | condemnation
+other | If condemnation is begun, the buyer may withdraw. / The condemnation of the front acre is known. | condemnation
 """
 _rows32 = [[x.strip() for x in r.split(" | ")] for r in _SAID32.strip().split("\n")]
 _bad32 = [(k, t, sorted(got)) for k, t, w in _rows32
@@ -61539,7 +61551,7 @@ _ways32 = [_keys32("title", _filled32), *(_keys32("title", _FORM32.replace(_one3
 check(_ways32 == [{"pipeline_easement"}, set(), set(), {"restrictions"}],
       f"filled in, it holds what was written into it; minerals left out by rote are no reservation ({_ways32})")
 
-# 4,704 labelled passages, most of them written by reviewers in order to mislead the reader: each is read as its label
+# 5,041 labelled passages, most of them written by reviewers in order to mislead the reader: each is read as its label
 # says, or, for the few that it is known to misread, as it was read when they were counted
 import gzip as _gz32
 with _gz32.open(os.path.join(_REPO, "platform", "etl", "golden", "dataroom_sentences.json.gz"), "rt",
@@ -61548,9 +61560,30 @@ with _gz32.open(os.path.join(_REPO, "platform", "etl", "golden", "dataroom_sente
 _off32 = [(k, t[:80], sorted(got)) for k, t, keys, *known in _room32
           if (got := _keys32(k, t)) != set(keys) and sorted(got) not in known]
 _known32 = sum(len(r) == 4 for r in _room32)
-check(not _off32 and len(_room32) >= 4704 and _known32 <= 46,
+check(not _off32 and len(_room32) >= 5041 and _known32 <= 43,
       f"{len(_room32)} labelled passages are read as they are meant, but for {_known32} that are known "
       f"({len(_off32)} otherwise: {_off32[:3]})")
+
+# Ten passages of one kind as the items of a paper, two that say something among eight that do not: what stands beside
+# a passage takes nothing from it, but for a few that contradict each other, and nothing is told that none of them says
+_by32: dict = {}
+for _k32, _t32, _w32, *_known in _room32:
+    if not _known and "\n" not in _t32 and 15 < len(_t32) < 400 and _t32[-1] in ".;)" and _t32[0].isupper():
+        _by32.setdefault(_k32, ([], []))[bool(_w32) and _w32 != ["clean"]].append((_t32, set(_w32) - {"clean"}))
+_said_all32, _lost32, _more32 = 0, [], []
+for _k32, (_no32, _yes32) in _by32.items():
+    for _i32 in range(80 if min(len(_no32), len(_yes32)) > 40 else 0):
+        _ten = [_no32[(_i32 * 31 + _j * 47) % len(_no32)] for _j in range(8)]
+        _ten.insert(_i32 % 8, _yes32[_i32 * 13 % len(_yes32)])
+        _ten.insert(_i32 * 5 % 9, _yes32[(_i32 * 29 + 7) % len(_yes32)])
+        _all32 = set().union(*(w for _, w in _ten))
+        _got32 = _keys32(_k32, "\n".join(f"{n}. {t}" for n, (t, _) in enumerate(_ten, 1)) if _i32 % 2
+                         else "\n\n".join(t for t, _ in _ten)) - {"clean"}
+        _said_all32 += len(_all32); _lost32 += [(_k32, x) for x in _all32 - _got32]
+        _more32 += [(_k32, x) for x in _got32 - _all32]
+check(_said_all32 > 1100 and len(_lost32) <= 5 and not _more32,
+      f"of {_said_all32} things said in 640 papers of ten passages {len(_lost32)} are lost beside the others, where "
+      f"these say the opposite, and none is told that no passage says ({_lost32}; {_more32[:5]})")
 
 # What is named and not counted is kept with the sentence that says so
 _named32 = {f["key"]: f["excerpt"] for f in _dg32.read("phase1", """The following were not observed on the tract:

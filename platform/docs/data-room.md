@@ -52,9 +52,9 @@ findings' labels and counts.
 
 | Route | Who | What |
 |---|---|---|
-| `GET /api/site/{county}/{apn}/documents` | any role | the documents with their findings, the kinds, a one-line summary |
+| `GET /api/site/{county}/{apn}/documents` | any role; an external consultant on a live project with the tract | the documents with their findings, the kinds, a one-line summary |
 | `POST /api/site/{county}/{apn}/documents` | admin, analyst | `{kind, name, content_b64}`, 20 MB, PDF / Word / text; stored under a safe name at `ACRE_DOCS/<workspace>/<county>/<apn>/`, never in git |
-| `GET /api/documents/{id}` | any role | the file as an attachment, never rendered |
+| `GET /api/documents/{id}` | any role; an external consultant on a live project with the tract | the file as an attachment, never rendered |
 
 ## What it is not
 

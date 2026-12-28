@@ -22,10 +22,16 @@ acquisition routes alone, for the caller's workspace alone:
   gap, the counts of open and overdue tasks — and not one field from
   `contacts`;
 - the memo's section 13 carries the same table of rounds and the same
-  lines; `_acquisition_html` is written so it cannot reach a contact;
+  lines; `_acquisition_html` is written so it cannot reach a contact. An
+  external consultant reads the memo's copy, which is written without them
+  and says so (`guest.py`); a link for anyone to the client's own opens for
+  them too, and to send one is the client's own act;
 - exports read `sites` and the index, never `contacts`;
 - an external consultant on the project is refused the negotiation
-  altogether (403) — the pipeline stage on the site page is what they see;
+  altogether (403) — the pipeline stage on the site page is what they see,
+  without the reason that an offer or a call gave it. The site payload, the
+  project's page, the alerts, the digest and the deadlines leave it out for
+  them as well (`guest.py`); a deadline that is assigned to them is told;
 - the letter text is stored with the offer and served back to the
   workspace as a download; it may name the addressee, because the
   workspace wrote it, and it goes nowhere else.

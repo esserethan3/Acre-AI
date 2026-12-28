@@ -122,13 +122,26 @@ def entries(q, ws_id: int) -> list[dict]:
 
 def aggregate(ents: list[dict], pooled: bool = False) -> dict:
     """By authority and by county. The pooled form keeps counts, medians and
-    ranges at POOL_MIN entries or more and drops every parcel, reason and text."""
+    ranges at POOL_MIN entries or more and drops every parcel, reason and text.
+    (2026-12-28: what a person had typed for a year in service, a zoning process or a permit went out pooled too, and
+    a range, a median or a count of one entry or two, which is another customer's own.)"""
+    def told(xs: list, of):
+        """A median or a range; in the pooled form of POOL_MIN figures or more."""
+        return None if pooled and sum(x is not None for x in xs) < POOL_MIN else of(xs)
+
+    def count(n: int) -> int | None:
+        """A count; in the pooled form none under POOL_MIN, and none is not nought."""
+        return None if pooled and n < POOL_MIN else n
+
+    def typed(xs: set) -> list:
+        return [] if pooled else sorted(xs)[:6]
+
     auth: dict[str, dict] = {}
     for e in ents:
         if e["kind"] not in ("utility_response", "district_response", "will_serve", "sewer_will_serve", "zoning", "access", "title") or not e.get("authority"):
             continue
-        a = auth.setdefault(e["authority"], {"authority": e["authority"], "kind": e["kind"], "n": 0, "days": [], "counties": set(), "mw": [], "afy": [], "stations": set(), "in_service": set(), "processes": set(), "permits": set(), "gpd": [], "last": None})
-        a["n"] += 1; a["days"].append(e.get("days")); a["counties"].add(e["county"]); a["last"] = max(a["last"] or "", e.get("when") or "")
+        a = auth.setdefault(e["authority"], {"authority": e["authority"], "kind": e["kind"], "n": 0, "days": [], "counties": {}, "mw": [], "afy": [], "stations": set(), "in_service": set(), "processes": set(), "permits": set(), "gpd": [], "last": None})
+        a["n"] += 1; a["days"].append(e.get("days")); a["counties"][e["county"]] = a["counties"].get(e["county"], 0) + 1; a["last"] = max(a["last"] or "", e.get("when") or "")
         f = e.get("fields") or {}
         if _n(f.get("mw")) is not None: a["mw"].append(_n(f.get("mw")))
         if _n(f.get("afy")) is not None: a["afy"].append(_n(f.get("afy")))
@@ -140,9 +153,13 @@ def aggregate(ents: list[dict], pooled: bool = False) -> dict:
     for k, a in auth.items():
         if pooled and a["n"] < POOL_MIN:
             continue
-        by_auth[k] = {"authority": k, "kind": a["kind"], "label": KINDS.get(a["kind"], a["kind"]), "n": a["n"], "median_days": _median(a["days"]), "days_range": _rng(a["days"]), "counties": sorted(a["counties"]),
-                      "mw": _rng(a["mw"]), "afy": _rng(a["afy"]), "gpd": _rng(a["gpd"]), "stations": sorted(a["stations"])[:6] if not pooled else [], "in_service": sorted(a["in_service"])[:6],
-                      "processes": sorted(a["processes"])[:6], "permits": sorted(a["permits"])[:6], "last": a["last"]}
+        by_auth[k] = {"authority": k, "kind": a["kind"], "label": KINDS.get(a["kind"], a["kind"]), "n": a["n"],
+                      "median_days": told(a["days"], _median), "days_range": told(a["days"], _rng),
+                      "counties": sorted(c for c, n in a["counties"].items() if count(n)),
+                      "mw": told(a["mw"], _rng), "afy": told(a["afy"], _rng),
+                      "gpd": told(a["gpd"], _rng), "stations": typed(a["stations"]),
+                      "in_service": typed(a["in_service"]), "processes": typed(a["processes"]),
+                      "permits": typed(a["permits"]), "last": None if pooled else a["last"]}
     cty: dict[str, dict] = {}
     for e in ents:
         c = cty.setdefault(e["county"], {"county": e["county"], "n": 0, "responses": 0, "prices": {}, "offers": {"accepted": [], "refused": 0, "days": []}, "outcomes": {"closed": 0, "rejected": 0, "reasons": {}, "days_to_decision": []},
@@ -180,9 +197,14 @@ def aggregate(ents: list[dict], pooled: bool = False) -> dict:
         prices = {pk: {"n": len(v), "median_per_acre": _median(v), "range_per_acre": _rng(v)} for pk, v in c["prices"].items() if not pooled or len(v) >= POOL_MIN}
         acc = c["offers"]["accepted"]
         why = [] if pooled else present.commonest(_by_count(c["outcomes"]["reasons"]), 5)
-        by_cty[k] = {"county": k, "n": c["n"], "parcels": len(c["apns"]) if not pooled else None, "responses": c["responses"], "research": c["research"], "prices": prices,
-                     "offers": {"accepted": len(acc), "refused": c["offers"]["refused"], "median_accepted_per_acre": _median(acc) if not pooled or len(acc) >= POOL_MIN else None, "accepted_range": _rng(acc) if not pooled or len(acc) >= POOL_MIN else None, "median_days": _median(c["offers"]["days"])},
-                     "outcomes": {"closed": c["outcomes"].get("closed", 0), "rejected": c["outcomes"].get("rejected", 0), "median_days_to_decision": _median(c["outcomes"]["days_to_decision"]),
+        by_cty[k] = {"county": k, "n": c["n"], "parcels": len(c["apns"]) if not pooled else None,
+                     "responses": count(c["responses"]), "research": count(c["research"]), "prices": prices,
+                     "offers": {"accepted": count(len(acc)), "refused": count(c["offers"]["refused"]),
+                                "median_accepted_per_acre": told(acc, _median), "accepted_range": told(acc, _rng),
+                                "median_days": told(c["offers"]["days"], _median)},
+                     "outcomes": {"closed": count(c["outcomes"].get("closed", 0)),
+                                  "rejected": count(c["outcomes"].get("rejected", 0)),
+                                  "median_days_to_decision": told(c["outcomes"]["days_to_decision"], _median),
                                   "reasons": why},
                      "durations": {w: {"n": len(v), "median_days": _median(v), "range_days": _rng(v)} for w, v in c["durations"].items() if not pooled or len(v) >= POOL_MIN},
                      "findings": present.commonest([(lab, n) for lab, n in _by_count(c["findings"])
@@ -190,7 +212,8 @@ def aggregate(ents: list[dict], pooled: bool = False) -> dict:
     kinds = {}
     for e in ents:
         kinds[e["kind"]] = kinds.get(e["kind"], 0) + 1
-    return {"by_authority": by_auth, "by_county": by_cty, "n": len(ents), "kinds": kinds, "pooled": pooled, "pool_min": POOL_MIN if pooled else None}
+    return {"by_authority": by_auth, "by_county": by_cty, "n": len(ents),
+            "kinds": {k: n for k, n in kinds.items() if count(n)}, "pooled": pooled, "pool_min": POOL_MIN if pooled else None}
 
 
 # ----------------------------------------------------------------- for a site --
@@ -267,8 +290,8 @@ def facts(kn: dict | None) -> list[str]:
         bits = []
         if cp["offers"].get("median_accepted_per_acre"):
             bits.append(f"offers accepted at a median ${cp['offers']['median_accepted_per_acre']:,.0f} an acre (n={cp['offers']['accepted']})")
-        if cp["outcomes"]["closed"] or cp["outcomes"]["rejected"]:
-            bits.append(f"{cp['outcomes']['closed']} closed and {cp['outcomes']['rejected']} rejected across the network")
+        if ends := [f"{cp['outcomes'][k]} {k}" for k in ("closed", "rejected") if cp["outcomes"][k]]:
+            bits.append(" and ".join(ends) + " across the network")
         for w, d in list((cp.get("durations") or {}).items())[:2]:
             bits.append(f"{w} a median {d['median_days']:.0f} days (n={d['n']})")
         if bits:

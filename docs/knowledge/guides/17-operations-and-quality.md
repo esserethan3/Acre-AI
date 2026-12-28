@@ -43,7 +43,7 @@ only Markdown or `docs/` starts no run, and a pull request whose whole diff is d
 | Portal end to end on a throwaway database and a two-parcel index | `platform/portal/test_portal.py` |
 | Land records (surveys, permits, pay zones, matching, runsheet; offline) | `platform/portal/test_records.py` |
 | Delivered archive (page counts, page route and resume, reconciliation, search; needs tesseract + poppler) | `platform/etl/test_archive.py` |
-| Tenancy (customer A against customer B on every id-taking route) | `platform/portal/test_tenancy.py` |
+| Tenancy (customer A against customer B on every id-taking route; an outside consultant on every route) | `platform/portal/test_tenancy.py` |
 | Portal browser smoke (uvicorn + headless Chromium through every page) | `platform/portal/smoke_portal.py` |
 | Pyright over every module, held to the list of files not yet clean, which only shrinks | `sh platform/pyright.sh` |
 

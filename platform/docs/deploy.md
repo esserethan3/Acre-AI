@@ -165,7 +165,12 @@ cd /srv/acre/Acre-AI && git pull && docker compose -f deploy/docker-compose.yml 
 ```
 
 The SQLite schema is created with `create table if not exists`; new tables
-appear on start. Refresh the data with `rsync` of `cad_local/` from the
+appear on start. The first start of a version from 2026-12-28 or later also
+makes each table of an older store anew, once, so that no number is given twice
+(`db._once`). Take a backup before it, and have twice the store's size free on
+its disk: with less, the portal ends with "database or disk is full" at each
+start until there is enough. No row is lost by it.
+Refresh the data with `rsync` of `cad_local/` from the
 build box after a pass; the portal picks up a rebuilt index on the next
 search (the DuckDB view re-reads the Parquet files).
 

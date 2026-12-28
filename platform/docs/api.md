@@ -2,7 +2,7 @@
 
 The portal's bearer-key API answers what the portal answers, for a
 customer's own GIS, model or integration. FastAPI's generated docs are
-switched off on purpose (`docs_url=None`); this page is the reference, and
+switched off on purpose (`docs_url`, `openapi_url`); this page is the reference, and
 the portal suite (`platform/portal/test_portal.py`) drives every route below
 under a key on every push.
 
@@ -13,8 +13,9 @@ under a key on every push.
   `Authorization: Bearer acre_…`. A key carries a scope chosen when it is
   made: **write** acts as an analyst of its workspace — it reads and writes
   the pipeline; **read** acts as a viewer — the search, the sites, the
-  projects list, the readiness route and the session reads answer, and every
-  write is `403` with the reason. Neither manages people, keys or webhooks.
+  projects list, the readiness route and the session reads answer, a saved
+  search runs, and every write is `403` with the reason. Neither manages
+  people, keys or webhooks, and neither follows a site or a county.
 - **300 requests in five minutes per key** (a sliding window). Past that the
   answer is `429` with `Retry-After` in seconds and the limit in words.
 - Bodies are JSON (`Content-Type: application/json`); anything else is read
@@ -109,6 +110,22 @@ size for a concept, the years for a change comparison, the loads and waters
 for a scenario grid). In a presentation `incentives.json`, `power.json` and
 `GET /api/incentives/compare`, which are worked out from an assumed load,
 answer `{"why": "not part of this presentation"}`.
+
+An outside consultant's answers carry `kept_back`: an object with a sentence for
+each thing that is on file and not told to them. `deal` (the negotiation) stands
+on every tract, on a project's page and in the digest; `file` on a tract that is
+on none of their live projects (its page, `values.json`, `encumbrances.json` and
+the runsheet's notes), where the letters, the research, the papers, the prices,
+the notes and the pipeline are left out and the routes that serve them answer
+403. A list, a site's history and the other files of a tract leave out and do
+not say so. A number that is not theirs is 403 to them, and so is one that no
+row has. A memo of a project or of its site is written with a copy for the
+project's consultants, without the negotiation; `GET /api/reports` and a
+project's page give a consultant the copies, by a `token` of their own, and the
+workspace's people each memo with its copy's as `guest_token` (null where there
+is none). The memos without one, those written until 2026-12-28 among them, a
+consultant finds counted as `kept_back.memos`. A saved search that they run screens for the workspace's own
+target and answers with the usual one of its use.
 
 ## GET /api/v1/locate — a street address or coordinates to a parcel
 

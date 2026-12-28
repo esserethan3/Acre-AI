@@ -291,6 +291,13 @@ def diligence(site: dict) -> list[str]:
     return present.outstanding(out, 14)
 
 
+def _kept_back(of: dict) -> str:
+    """What the copy of a memo that is written for a project's outside consultants says of the part that is not in it
+    (guest.py); nothing in the client's own."""
+    kept = (of.get("kept_back") or {}).get("deal")
+    return f"This copy is for the project's outside consultants: {kept}, and is not in it." if kept else ""
+
+
 def next_actions(site: dict) -> list[str]:
     v = site["verdict"]; o = site["overview"]; t = site["target"]
     acts = []
@@ -330,7 +337,7 @@ def next_actions(site: dict) -> list[str]:
         acts.append(f"Answer the counter at ${a['their_last']['price']:,.0f} of {a['their_last']['date']}" + (f" (the gap is {a['gap_pct'] * 100:+.0f}% on our last figure)" if a.get("gap_pct") is not None else ""))
     elif a.get("our_last") and a["our_last"].get("status") == "sent":
         acts.append(f"{offers.KINDS.get(a['our_last']['kind'], 'Offer')} out at ${a['our_last']['price']:,.0f} since {a['our_last']['date']}: follow up before it expires")
-    else:
+    elif not site.get("kept_back"):                      # (a consultant is told nothing of the deal: guest.py)
         acts.append("Approach the owner of record (an entity" + (" with an out-of-state address" if o.get("owner_out_of_state") else "") + ")" if o.get("owner_is_entity")
                     else "Approach the owner of record (an individual or family; a broker-led approach usually lands better)")
     if a.get("next_due"):
@@ -945,6 +952,7 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
     spv = ("%.0f%%" % (100 * sp["value"])) if sp.get("value") is not None else "not yet calibrated"
     parts.append(f"<div class=foot>Generated {time.strftime('%Y-%m-%d %H:%M')} by Acre AI for {_esc(ws.get('name'))}" + (f" · prepared by {_esc(author)}" if author else "")
                  + f" · success probability: {spv} ({_esc(sp.get('note') or '')})"
+                 + (f"<br>{_esc(kept)}" if (kept := _kept_back(site)) else "")
                  + "<br>Facts are public records with their source; estimates are Acre's reading against the stated target; items marked confirmation need an engineer's or the utility's answer. "
                  "Acre promises neither power nor water — it narrows the search. Every distance is straight-line unless a drive time is stated. Texas is a non-disclosure state; price figures are assessed comparisons unless a licensed feed is cited.</div>")
     parts.append("</div></body></html>")
@@ -979,7 +987,8 @@ def markdown(site: dict, ws: dict) -> str:
     ev = [f for f in site.get("evidence") or [] if f.get("domain") in EV_KEY_DOMAINS or f.get("status") in ("conflict", "unavailable")]
     if ev:
         L += ["", "## Evidence register", ""] + [f"- `{f['id']}` {EV_STATUS.get(f['status'], f['status'])} — {f['claim']} (source: {f.get('publisher') or '—'}; not: {f.get('limitation') or '—'})" for f in ev]
-    L += ["", f"_Generated {time.strftime('%Y-%m-%d')} for {ws.get('name')}. Owner names and legal descriptions are not printed._"]
+    L += ["", f"_Generated {time.strftime('%Y-%m-%d')} for {ws.get('name')}. "
+          + (f"{kept} " if (kept := _kept_back(site)) else "") + "Owner names and legal descriptions are not printed._"]
     return "\n".join(L) + "\n"
 
 
@@ -1020,9 +1029,10 @@ def _site_row(entry: dict) -> dict:
     if a and (a.get("n") or a.get("open_tasks")):
         bits = []
         if a.get("our_last") is not None:
-            bits.append(f"ours {_money(a['our_last'])}")
+            bits.append(f"ours {_money(a['our_last']['price'])}")
         if a.get("their_last") is not None:
-            bits.append(f"theirs {_money(a['their_last'])}" + (f" ({a['gap_pct']:+.0f}%)" if a.get("gap_pct") is not None else ""))
+            bits.append(f"theirs {_money(a['their_last']['price'])}"
+                        + (f" ({a['gap_pct'] * 100:+.0f}%)" if a.get("gap_pct") is not None else ""))
         if a.get("accepted"):
             bits.append("accepted")
         row["offer"] = ", ".join(bits) or (f"{a.get('open_tasks')} task(s) open" if a.get("open_tasks") else None)
@@ -1055,7 +1065,7 @@ def _project_summary(project: dict, rows: list[dict], tasks: list[dict] | None, 
         lines.append(f"{acres:,.0f} acres across the live sites.")
     if budgets:
         lines.append(f"Estimated site basis runs {_money_range(min(b[0] for b in budgets), max(b[1] for b in budgets))} per site across the {len(budgets)} with a budget — planning ranges, never bids.")
-    offers = [r for r in live if r.get("offer")]
+    offers = [r for r in live if (r.get("offer") or "").startswith(("ours", "theirs"))]
     if offers:
         lines.append(f"{len(offers)} site{'s' if len(offers) != 1 else ''} with an offer or a counter on the table.")
     if tasks:
@@ -1107,11 +1117,17 @@ def project_html(project: dict, sites: list[dict], ws: dict, author: str | None 
              "<div class=rec><b>SUMMARY</b><br>" + " ".join(f"<p>{_esc(x)}</p>" for x in sm["lines"]) + "</div>"]
     def cell(v):
         return "—" if v is None else _esc(str(v))
-    parts.append(f"<h2>1 · {glance}</h2><table><tr><th>Site</th><th>Stage</th><th>Who</th><th>Acres</th><th>ACRE score</th><th>Verdict</th><th>Site basis</th><th>Offer</th><th>Research</th><th>Next deadline</th></tr>"
+    kept = _kept_back(project)
+
+    def deals(cells: str) -> str:
+        """The cells of the two columns that a copy for consultants does not have."""
+        return "" if kept else cells
+    parts.append(f"<h2>1 · {glance}</h2><table><tr><th>Site</th><th>Stage</th><th>Who</th><th>Acres</th><th>ACRE score</th><th>Verdict</th><th>Site basis</th>{deals('<th>Offer</th>')}<th>Research</th>{deals('<th>Next deadline</th>')}</tr>"
                  + "".join(f"<tr><td>{_esc(r['county'])} {_esc(r['apn'])}{'' if r['in_index'] else ' <span class=mute>(not in the index now)</span>'}</td><td>{_esc(STAGE_LABEL.get(r['stage'], r['stage']))}</td><td>{cell(r.get('who'))}</td>"
                            f"<td>{_acres(r['acres'])}</td><td>{'—' if r['readiness'] is None else round(r['readiness'])}</td>"
                            f"<td><span class='verdict {_cls(r['verdict'] or '')}'>{_esc(r['verdict'] or '—')}</span></td><td>{_esc(_money_range(*r['budget'])) if r['budget'] else '—'}</td>"
-                           f"<td>{cell(r['offer'])}</td><td>{cell(r['research'])}</td><td>{cell(r['deadline'])}</td></tr>" for r in rows) + "</table>")
+                           + deals(f"<td>{cell(r['offer'])}</td>") + f"<td>{cell(r['research'])}</td>"
+                           + deals(f"<td>{cell(r['deadline'])}</td>") + "</tr>" for r in rows) + "</table>")
     fl = _funnel_lines(funnel) if kind == "pipeline" else []
     if fl:
         parts.append("<h3>How the pipeline has moved</h3>" + "".join(f"<p>{_esc(x)}</p>" for x in fl))
@@ -1138,6 +1154,7 @@ def project_html(project: dict, sites: list[dict], ws: dict, author: str | None 
                      + "".join(f"<tr><td>{_esc(time.strftime('%Y-%m-%d', time.gmtime(t['due_at'])) if t.get('due_at') else 'no date')}{' — overdue' if t.get('overdue') else ''}</td>"
                                f"<td>{_esc(t.get('county') or '')} {_esc(t.get('apn') or '')}</td><td>{_esc(t.get('title') or '')}</td><td>{_esc(t.get('assignee') or '—')}</td></tr>" for t in tasks) + "</table>")
     parts.append(f"<div class=foot>Generated {time.strftime('%Y-%m-%d %H:%M')} by Acre AI for {_esc(ws.get('name'))}" + (f" · prepared by {_esc(author)}" if author else "")
+                 + (f"<br>{_esc(kept)}" if kept else "")
                  + "<br>" + MEMO_FOOT.get(kind, MEMO_FOOT[""]) + " Owner names, mailing addresses and legal descriptions are not printed.</div>")
     parts.append("</div></body></html>")
     return "".join(parts)
@@ -1148,10 +1165,16 @@ def project_markdown(project: dict, sites: list[dict], ws: dict, tasks: list[dic
     sm = _project_summary(project, rows, tasks, kind)
     brand, _, glance = MEMO_KINDS.get(kind, MEMO_KINDS["pipeline"])
     L = [f"# Acre {brand.lower()} — {project.get('name') or 'Project'}", "", _target_line(project), ""] + [f"- {x}" for x in sm["lines"]]
-    L += ["", f"## {glance}", "", "| Site | Stage | Who | Acres | ACRE score | Verdict | Site basis | Offer | Research | Next deadline |", "|---|---|---|---|---|---|---|---|---|---|"]
+    kept = _kept_back(project)
+    head = ["Site", "Stage", "Who", "Acres", "ACRE score", "Verdict", "Site basis", *([] if kept else ["Offer"]), "Research",
+            *([] if kept else ["Next deadline"])]
+    L += ["", f"## {glance}", "", "| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     for r in rows:
-        L.append(f"| {r['county']} {r['apn']} | {STAGE_LABEL.get(r['stage'], r['stage'])} | {r.get('who') or '—'} | {_acres(r['acres'])} | "
-                 f"{'—' if r['readiness'] is None else round(r['readiness'])} | {r['verdict'] or '—'} | {_money_range(*r['budget']) if r['budget'] else '—'} | {r['offer'] or '—'} | {r['research'] or '—'} | {r['deadline'] or '—'} |")
+        L.append("| " + " | ".join(str(c) for c in (
+            f"{r['county']} {r['apn']}", STAGE_LABEL.get(r["stage"], r["stage"]), r.get("who") or "—", _acres(r["acres"]),
+            "—" if r["readiness"] is None else round(r["readiness"]), r["verdict"] or "—",
+            _money_range(*r["budget"]) if r["budget"] else "—", *([] if kept else [r["offer"] or "—"]), r["research"] or "—",
+            *([] if kept else [r["deadline"] or "—"]))) + " |")
     fl = _funnel_lines(funnel) if kind == "pipeline" else []
     if fl:
         L += ["", "### How the pipeline has moved", ""] + [f"- {x}" for x in fl]
@@ -1165,7 +1188,8 @@ def project_markdown(project: dict, sites: list[dict], ws: dict, tasks: list[dic
         L += ["## Set aside", ""] + [f"- {r['county']} {r['apn']}: {STAGE_LABEL.get(r['stage'], r['stage'])}" + (f" — {r['stage_reason']}" if r.get("stage_reason") else "") for r in sm["aside"]]
     if tasks:
         L += ["", "## Deadlines", ""] + [f"- {time.strftime('%Y-%m-%d', time.gmtime(t['due_at'])) if t.get('due_at') else 'no date'}{' (overdue)' if t.get('overdue') else ''}: {t.get('county') or ''} {t.get('apn') or ''} — {t.get('title') or ''}" for t in tasks]
-    L += ["", f"_Generated {time.strftime('%Y-%m-%d')} for {ws.get('name')}. " + MEMO_FOOT.get(kind, MEMO_FOOT[""]) + " Owner names and legal descriptions are not printed._"]
+    L += ["", f"_Generated {time.strftime('%Y-%m-%d')} for {ws.get('name')}. " + (f"{kept} " if kept else "")
+          + MEMO_FOOT.get(kind, MEMO_FOOT[""]) + " Owner names and legal descriptions are not printed._"]
     return "\n".join(L) + "\n"
 
 
@@ -1963,6 +1987,7 @@ def facts_html(site: dict, ws: dict, author: str | None = None, project: dict | 
         n += 1
         parts.append(f"<h2>{n} · {title}</h2>{body}")
     parts.append(f"<div class=foot>Generated {time.strftime('%Y-%m-%d %H:%M')} by Acre AI for {_esc(ws.get('name'))}" + (f" · prepared by {_esc(author)}" if author else "")
+                 + (f"<br>{_esc(kept)}" if (kept := _kept_back(raw)) else "")
                  + "<br>Facts are public records with their source and date; estimates are Acre's reading and say so; items marked confirmation need the "
                  "named authority's answer. A service area is not service, a mapped road is not legal access, a FEMA map is not a drainage study, and an "
                  "empty registry is not a clearance. Distances are straight-line unless a drive time is stated. "
@@ -2018,5 +2043,6 @@ def facts_markdown(site: dict, ws: dict) -> str:
     if papers:
         out += ["", "## Documents on file", ""] + [f"- {x}" for x in papers]
     out += ["", "## Outstanding diligence", ""] + [f"1. {p}" for p in site.get("diligence") or []]
-    out += ["", f"_Generated {time.strftime('%Y-%m-%d %H:%M')} by Acre AI for {ws.get('name')}._"]
+    out += ["", f"_Generated {time.strftime('%Y-%m-%d %H:%M')} by Acre AI for {ws.get('name')}."
+            + (f" {kept}" if (kept := _kept_back(raw)) else "") + "_"]
     return "\n".join(out) + "\n"

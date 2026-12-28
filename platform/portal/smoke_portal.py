@@ -606,6 +606,16 @@ def main() -> None:
               and ev("!document.querySelector('#toast').textContent.includes('needs one of') && [...document.querySelectorAll('#rail a[data-nav]')].filter(a => !a.hidden).map(a => a.dataset.nav).join(',')") == "home,assemble,projects,searches,sites,reports,alerts,digest,settings",
               "a consultant signs in to a page that renders with no refusal, and the rail keeps to their pages")
         check(go(f"#/site/Bell/DEMO-1", "!!document.querySelector('#acqH')", 90) and ev("document.querySelector('#acqCard').textContent.includes('the client')") is True, "a consultant's site page says the negotiation is the client's without asking for it")
+        copies = {r["guest_token"] for r in api.call("GET", "/api/reports")["reports"]} - {None}
+        read = go("#/reports", "document.querySelectorAll('#rpBody a[href^=\"/r/\"]').length > 0", 60)
+        links = ev("[...document.querySelectorAll('#rpBody a[href^=\"/r/\"]')].map(a => a.getAttribute('href').split(/[/.]/)[2])")
+        check(read and set(links) <= copies and ev("document.querySelector('#view').textContent.includes('is not in it')")
+              is True, "of a project's memos a consultant is given the links of the copies alone, and is told what they are")
+        api.call("PATCH", f"/api/projects/{pid}", {"members": []})
+        check(go("#/site/Bell/DEMO-1", "(document.querySelector('#verifyCard') || {textContent: ''}).textContent"
+                                       ".includes('is not shown to you')", 90)
+              and ev("['#researchCard', '#acqCard', '#roomCard', '#kbCard'].every(c => document.querySelector(c).hidden)") is True,
+              "off the project one card of the tract's page says that the client's file of it is not shown to them")
         errs = ev("__errs")
         check(isinstance(errs, list) and not errs, f"no uncaught script error on any page ({errs if isinstance(errs, list) else 'not read'})")
     finally:

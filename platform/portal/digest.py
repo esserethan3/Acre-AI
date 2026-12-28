@@ -44,10 +44,11 @@ def _day(t: float | None) -> str:
 
 
 def build(q: Callable[..., list], ws_id: int, days: float = 7.0, project_ids: list[int] | None = None,
-          now: float | None = None, user_id: int | None = None, shown: Any = None) -> dict:
+          now: float | None = None, user_id: int | None = None, shown: Any = None, guest: Any = None) -> dict:
     """The window's changes. project_ids limits the sites, moves, offers, documents, answers, tasks and alerts to those
     projects (a consultant's view); None is the whole workspace. `shown` is the presentation that is on (the module
-    note), or None."""
+    note), or None; `guest` (guest.py) is given for an outside consultant, whose digest says nothing of the
+    negotiation."""
     now = now or time.time(); since = now - days * 86400
     scoped = project_ids is not None
     ids = list(project_ids or []) or [-1]
@@ -58,9 +59,15 @@ def build(q: Callable[..., list], ws_id: int, days: float = 7.0, project_ids: li
     # alerts, by kind, newest first
     # an alert addressed to one person (an assignment, a mention) is in that person's digest alone; the workspace's are in everyone's
     mine = "and (a.user_id is null or a.user_id=?)"
+    own = (user_id or -1,) if guest else ()              # the reader, whom guest.py's clauses ask for
     if scoped:
-        arows = q(f"select a.kind, a.text, a.at, a.data_json from alerts a left join saved_searches ss on ss.id=a.saved_search_id left join sites t on t.id=a.site_id "
-                  f"where a.workspace_id=? and a.at>=? {mine} and (ss.project_id in ({ph}) or t.project_id in ({ph})) order by a.at desc", (ws_id, since, user_id or -1, *ids, *ids))
+        arows = q("select a.kind, a.text, a.at, a.data_json from alerts a left join saved_searches ss on "
+                  "ss.id=a.saved_search_id left join sites t on t.id=a.site_id "
+                  f"where a.workspace_id=? and a.at>=? {mine} and (ss.project_id in ({ph}) or t.project_id in ({ph}))"
+                  + (guest.ALERTS if guest else "") + " order by a.at desc",
+                  (ws_id, since, user_id or -1, *ids, *ids, *own))
+        if guest:
+            guest.alerts(arows)
     else:
         arows = q(f"select a.kind, a.text, a.at, a.data_json from alerts a where a.workspace_id=? and a.at>=? {mine} order by a.at desc", (ws_id, since, user_id or -1))
     if shown:
@@ -85,6 +92,9 @@ def build(q: Callable[..., list], ws_id: int, days: float = 7.0, project_ids: li
     # stage moves
     mv = q(f"select e.at, e.text, s.county, s.apn, s.stage, s.stage_reason, p.name as project, s.project_id, u.name as who from site_events e join sites s on s.id=e.site_id left join projects p on p.id=s.project_id "
            f"left join users u on u.id=e.user_id where e.kind='stage' and e.at>=? and s.workspace_id=? {site_in} order by e.at desc", (since, ws_id, *sargs))
+    if guest:
+        for m in mv:
+            m["text"] = guest.said(m["text"])
     to_stage: dict = {}
     for m in mv:
         dest = (m["text"] or "").split("→", 1)[1].split(":", 1)[0].strip() if "→" in (m["text"] or "") else ""
@@ -98,6 +108,8 @@ def build(q: Callable[..., list], ws_id: int, days: float = 7.0, project_ids: li
     # offers and counters
     of = q(f"select o.kind, o.direction, o.price, o.acres, o.status, o.sent_at, o.responded_at, o.updated, o.county, o.apn from offers o left join sites s on s.id=o.site_id "
            f"where o.workspace_id=? and coalesce(o.updated, o.created)>=? {site_in} order by coalesce(o.updated, o.created) desc", (ws_id, since, *sargs))
+    if guest:
+        of = []
     ost: dict = {}
     for o in of:
         ost[o["status"]] = ost.get(o["status"], 0) + 1
@@ -129,8 +141,9 @@ def build(q: Callable[..., list], ws_id: int, days: float = 7.0, project_ids: li
                "list": [{"county": r["county"], "apn": r["apn"], "kind": r["kind"], "authority": r["authority"], "status": r["status"], "day": _day(r.get("response_at") or r.get("sent_at"))} for r in rq[:LIST]]}
 
     # deadlines
-    tk = q(f"select t.title, t.due_at, t.done_at, t.county, t.apn from tasks t left join sites s on s.id=t.site_id where t.workspace_id=? {site_in} and (t.done_at>=? or (t.done_at is null and t.due_at is not null and t.due_at<=?))",
-           (ws_id, *sargs, since, now + 7 * 86400))
+    tk = q("select t.title, t.due_at, t.done_at, t.county, t.apn from tasks t left join sites s on s.id=t.site_id "
+           f"where t.workspace_id=? {site_in} and (t.done_at>=? or (t.done_at is null and t.due_at is not null "
+           "and t.due_at<=?))" + (guest.TASKS if guest else ""), (ws_id, *sargs, since, now + 7 * 86400, *own))
     if shown:
         shown.marked(tk, "title")
     tasks = {"done": sum(1 for t in tk if t.get("done_at") and t["done_at"] >= since), "overdue": sum(1 for t in tk if not t.get("done_at") and t["due_at"] < now),
@@ -148,9 +161,11 @@ def build(q: Callable[..., list], ws_id: int, days: float = 7.0, project_ids: li
 
     # memos
     theirs = f"and (r.project_id in ({ph}) or r.site_id in (select id from sites where project_id in ({ph})))"
-    rp = q("select r.title, r.token, r.created, r.county, r.apn, r.project_id, r.kind, r.path from reports r "
+    rp = q("select r.title, r.token, r.created, r.county, r.apn, r.project_id, r.kind, r.path, r.guest_token from reports r "
            f"where r.workspace_id=? and r.created>=? {theirs if scoped else ''} order by r.created desc",
            (ws_id, since, *ids, *ids) if scoped else (ws_id, since))
+    if guest:
+        rp = guest.memos(rp)
     if shown:                                             # as on the Reports page: a scored memo is not listed
         rp = shown.told_memos(rp)
     reports = {"n": len(rp), "list": [{"title": r["title"], "token": r["token"], "day": _day(r["created"]), "county": r["county"], "apn": r["apn"], "project_id": r["project_id"]} for r in rp[:LIST]]}
@@ -247,4 +262,6 @@ def markdown(d: dict, workspace: str = "") -> str:
     L += [f"_{d['searches']['run']} saved search{'es' if d['searches']['run'] != 1 else ''} re-run in the window. "
           + ("Counties, accounts, scores and stages only; no owner and no licensed field._" if scored
              else "No owner and no licensed field is in it._"), ""]
+    if d.get("kept_back"):
+        L += [f"_Not told here: {d['kept_back']['deal']}._", ""]
     return "\n".join(L)

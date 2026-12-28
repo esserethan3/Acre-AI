@@ -44,12 +44,12 @@ routes alone.
 | **Research agent** | "Investigate site": every question the parcel's reads left open, classed as a letter, lookup, order, call or pass with the authority that answers it; drafts the letters, sets the tasks, moves each question UNKNOWN → REQUESTED → RECEIVED → VERIFIED | `research.py` (`ref-research.md`) |
 | **Diligence data room** | title commitment, survey, Phase I, geotechnical, utility letters uploaded to a site and read for easements, reservations, liens, conditions and refusals; findings move the score, alert the team and reach the memo | `diligence.py` (`ref-data-room.md`) |
 | **Acquisition CRM and offers** | the opening offer the evidence supports (the price card's anchor, the residual's ceiling), contingencies from the facts, LOI, offer to purchase, counter responses; rounds with the gap and the days; contacts, calls, emails, deadlines and alerts | `offers.py` (`ref-offers.md`) |
-| **Knowledge network** | everything a workspace learns by working its sites (authorities' verified answers and their days, lookups and sources, offers and settled prices, outcomes and reasons, durations, market facts, document findings), read back by authority, county or parcel; an opt-in pooled network of county and authority aggregates at three entries or more — never a parcel, a workspace, a name, a reason's text or one deal's price | `knowledge.py` (`ref-knowledge.md`) |
+| **Knowledge network** | everything a workspace learns by working its sites (authorities' verified answers and their days, lookups and sources, offers and settled prices, outcomes and reasons, durations, market facts, document findings), read back by authority, county or parcel; an opt-in pooled network of county and authority aggregates, each count, median and range over three entries or more — never a parcel, a workspace, a person's name, one deal's price or anything typed but the name of an office that two customers wrote to | `knowledge.py` (`ref-knowledge.md`) |
 | **Land records desk** | the original survey and abstract a tract lies in, the wells on and around it with what the RRC says, the recorded instruments that run with the tract (matched by legal description, labelled by how they were matched), the property's research register, the county's delivered archive searchable | `landrecords.py`, `instruments.py`, `dossier.py`, `docarchive.py`, `recordstatus.py` (`13-land-records-and-deeds.md`) |
 | **Calendar** | the open deadlines as an iCal feed (`/cal/{id}.ics`) | `ical.py` |
 | **Webhooks** | up to ten HTTPS endpoints per workspace receive the alerts as JSON signed with the endpoint's secret: `new_tier1`, `left_tier1`, `site_changed` (readiness moved 5+ or verdict changed), `deadline`, `diligence`, `assigned`, `mention`, `rules` (a county's own rules changed under a live site), `watched`, `digest`, `ping`; in a presentation `list_entered` and `list_left` stand for the first two; `site_changed` is still sent, but Settings does not offer it and the Alerts page does not list it | `hooks.py` (`ref-webhooks.md`) |
 | **Exports** | CSV, GeoJSON, KML, Excel of any list; the whole workspace as CSV-in-a-zip or one JSON document | `memo.py`, `wsexport.py` |
-| **Team, roles, settings** | admin / analyst / viewer / external consultant (reads and annotates only their projects); API keys; webhook endpoints; the audit log on the Team page | `db.py` |
+| **Team, roles, settings** | admin / analyst / viewer / external consultant (reads and annotates only their projects, and never the negotiation: below); API keys; webhook endpoints; the audit log on the Team page | `db.py`, `guest.py` |
 
 ## Developer presentation mode
 
@@ -143,6 +143,19 @@ library); parameter-bound SQL and a funnel whose sentence never enters SQL; an a
 enumeration: `test_tenancy.py` runs customer A against customer B on every id-taking route. Still to do before a public
 deployment: a dedicated security plugin scan.
 
+**What an outside consultant is told** (`guest.py`; held by the second half of `test_tenancy.py`, by every route).
+What the workspace has on file for a tract (letters and answers, papers, prices, saved models, notes, its stage) is
+told to a consultant where a live project of theirs holds the tract; of any other tract they read what the platform
+itself holds, with a sentence that there is more. The negotiation (offers, contacts, calls, the deadlines they set, a
+model run on an offer that somebody typed) is told to no consultant, on their own project either: they see the stage.
+A memo of a project or of its site is written with a copy for them, under a link of its own, in which the negotiation
+is not told. Four things to know when working with one. They find no memo that was written before 2026-12-28, nor one
+of a site that has gone to another project since: write it anew. What a colleague types on the project (a note, the
+reason of a stage, a deadline of their own) is read by its consultants as it stands, so keep the price out of it. The
+client's own link of a memo opens for whoever holds it, where it is open to anyone: send a consultant the link of the
+copy (Reports, "Consultants' copy"). And the keys and webhooks that a person made go on when that person is made a
+consultant or leaves; the Team page names them then.
+
 ## Run and check
 
 ```bash
@@ -151,7 +164,7 @@ python3 platform/bulk/build_index.py --all               # the index (needs the 
 python3 platform/portal/app.py                           # http://127.0.0.1:8300, prints the demo sign-in
 python3 platform/portal/app.py --create-workspace "Acme Data Centers" --admin cto@acme.com
 python3 platform/portal/test_portal.py                   # end to end on a two-parcel index
-python3 platform/portal/test_tenancy.py                  # customer A vs customer B on every route
+python3 platform/portal/test_tenancy.py                  # customer A vs customer B, and a consultant, on every route
 python3 platform/portal/smoke_portal.py                  # every page in headless Chromium
 python3 platform/launch_check.py --quick                 # LAUNCH READY / NOT LAUNCH READY with the reasons
 ```

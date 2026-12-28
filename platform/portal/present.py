@@ -1617,6 +1617,11 @@ def checklist(site: dict) -> list[dict]:
         if "title" in papers else
            (CONFIRM, "a survey is in the data room, no title commitment", "Order the title commitment"),
     }[len(papers)]
+    # an outside consultant reads a tract that is on none of their projects without the client's file (guest.py)
+    kept = "file" in (site.get("kept_back") or {})
+    if kept:
+        tier, said, order = (CONFIRM, "whether the client has a title commitment or a survey is not shown to you",
+                             "Ask the client")
     add("Title and survey", tier, said, "a title company and a surveyor", order)
     rs = site.get("records") or {}
     if rs:
@@ -1627,7 +1632,8 @@ def checklist(site: dict) -> list[dict]:
             f"the {county} County Clerk (Official Public Records); a title company",
             "Order a title commitment; read the vesting deed, easements, plats and restrictions"
             + ("" if held else f" — or acquire {county} County's records"))
-    add("Studies still needed", MISSING,
+    add("Studies still needed", CONFIRM if kept else MISSING,
+        "whether the client has geotechnical, drainage, traffic and utility studies is not shown to you" if kept else
         "a geotechnical report is in the data room; drainage, traffic and utility studies are not on file"
         if "geotech" in room_has else "geotechnical, drainage, traffic and utility studies are not on file",
         "the project's engineers", "Scope the studies once the concept plan is set")

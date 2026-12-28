@@ -43,8 +43,10 @@ TABLES: list[tuple[str, str, str]] = [
      "(a presentation's own beside them) and whether the monitor re-runs them"),
     ("alerts", "select id, saved_search_id, site_id, user_id, at, kind, text, data_json from alerts where workspace_id=? order by id",
      "every alert raised"),
-    ("reports", "select id, site_id, county, apn, project_id, title, token, created_by, created from reports where workspace_id=? order by id",
-     "the memos by title with their share tokens (/r/<token>, .md, .pdf); the files themselves stay with the portal"),
+    ("reports", "select id, site_id, county, apn, project_id, title, token, guest_token, created_by, created "
+                "from reports where workspace_id=? order by id",
+     "the memos by title with their share tokens (/r/<token>, .md, .pdf), and those of their copies for a project's "
+     "outside consultants; the files themselves stay with the portal"),
     ("activity", "select id, user_id, at, text from activity where workspace_id=? order by id",
      "the workspace's activity log"),
     ("requests", "select id, site_id, county, apn, kind, question, authority, recipient, body, status, sent_at, due_at, response, response_at, responded_by, result_json, created_by, created, updated from requests where workspace_id=? order by id",

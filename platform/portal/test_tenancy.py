@@ -25,7 +25,8 @@ Two rules keep it honest:
 Its second half is the wall inside one customer's account: what an outside
 consultant of theirs reads and writes, by every route as well (`consultants`),
 and the copy of each memo that is written for them (`copies`). `numbers` holds
-that no row takes the number of a deleted one, and with it what hung on that.
+that no row takes the number of a deleted one, and with it what hung on that;
+`papers`, what the data room keeps of a paper and reads again after an upgrade.
 
 Skips (exit 0, one line) when the optional stack is not installed, like the
 portal suite, so the pinned CI run is not held to it.
@@ -1027,6 +1028,117 @@ def numbers() -> None:
           f"a view, a table and a trigger that an operator has added to the store stand and work as they did ({own})")
 
 
+def papers(A) -> None:
+    """The data room (diligence.py): what a paper says is so is a finding, what it only names stands beside it with its
+    sentence, and a paper that an older reader read is read again, once."""
+    import monitor
+    from smoke_present import _mode
+    print("\nthe data room: what a paper only names, and the papers that an older reader read")
+    ws = db.create_workspace(A._dbcon, "Customer P", "p@example.com", "P Admin", "p-password-1")["id"]
+    db.create_workspace(A._dbcon, "Customer Q", "q@example.com", "Q Admin", "q-password-1")
+    admin, other = signed_in(A, "p@example.com", "p-password-1"), signed_in(A, "q@example.com", "q-password-1")
+
+    def add(who, apn: str, kind: str, name: str, text: str) -> dict:
+        blob = base64.b64encode(text.encode()).decode()
+        return ok(who.post(f"/api/site/Bell/{apn}/documents", json={"kind": kind, "name": name, "content_b64": blob}))
+
+    def of(d: dict, what: str = "findings") -> dict:
+        return {f["key"]: f for f in d.get(what) or []}
+    pid = ok(admin.post("/api/projects", json={"name": "Papers", "criteria_text": "300 acres in Bell County"}))["id"]
+    ok(admin.post(f"/api/projects/{pid}/sites", json={"county": "Bell", "apn": "DEMO-3"}))
+    title = """COMMITMENT FOR TITLE INSURANCE
+SCHEDULE B
+1. The following restrictive covenants of record: Item No. 1, Schedule B, is hereby deleted.
+10. a. Pipeline easement granted to Sample Pipe Line Company, recorded in Volume 512, Page 33.
+SCHEDULE C
+We find no judgment lien, federal tax lien or abstract of judgment of record against the
+seller."""
+    new = add(admin, "DEMO-3", "title", "Commitment.txt", title)
+    page = "/api/site/Bell/DEMO-3/documents"
+    listed = ok(admin.get(page))["documents"][0]
+    check([set(of(d)) for d in (new, listed)] == [{"pipeline_easement"}] * 2
+          and [set(of(d, "passed")) for d in (new, listed)] == [{"lien", "restrictions"}] * 2
+          and "We find no judgment lien" in of(listed, "passed")["lien"]["excerpt"]
+          and "is hereby deleted" in of(listed, "passed")["restrictions"]["excerpt"],
+          "a commitment that names a lien and covenants in order to deny them has neither among its findings: both are "
+          f"listed beside them, each with its sentence ({sorted(of(listed))}; {sorted(of(listed, 'passed'))})")
+    told = {}
+    for mode in ("developer", "oilfield"):
+        with _mode(mode):
+            told[mode] = [ok(admin.get(page))["documents"][0], add(other, "DEMO-3", "title", "Commitment.txt", title)]
+    check(all(set(of(d)) == {"pipeline_easement"} and "passed" not in d for d in sum(told.values(), [])),
+          "a presentation tells the finding, and nothing of what the paper only names")
+
+    # Papers as an older reader left them, with what it had found. That reader took each mention for a finding, and knew
+    # neither "encroachments" nor a waiver in these words.
+    waiver = "SURFACE WAIVER. The owners of the minerals release all rights to use the surface of the land."
+    encroaches = "ENCROACHMENTS: the barn stands 2.3 feet over the west line."
+    left = {"Commitment": (new, ["lien"])} | {name: (add(who, apn, kind, f"{name}.txt", text), had)
+                                              for name, who, apn, kind, text, had in (
+        ("Survey", admin, "DEMO-3", "survey", encroaches, []),
+        ("Known", admin, "DEMO-3", "title", title, ["lien", "pipeline_easement"]),
+        ("Same", admin, "DEMO-3", "title", title, ["pipeline_easement"]),
+        ("Small", admin, "DEMO-3", "title", waiver, []),
+        ("Gone", admin, "DEMO-3", "title", title, ["lien"]),
+        ("Blank", admin, "DEMO-3", "title", title, ["lien"]),
+        ("Far", admin, "DEMO-5", "title", title, ["lien"]),
+        ("Next county", admin, "DEMO-3", "title", title, ["lien"]),
+        ("Theirs", other, "DEMO-3", "title", title, ["lien"]))}
+
+    def rows() -> dict[str, tuple]:
+        return {name: (r["reader"], sorted(f["key"] for f in json.loads(r["findings_json"]))) for name, r in
+                ((name, A.q1("select reader, findings_json from documents where id=?", (d["id"],)))
+                 for name, (d, _) in left.items())}
+    was = {name: (None, had) for name, (_, had) in left.items()}
+    for d, had in left.values():
+        A.x("update documents set reader=null, passed_json=null, findings_json=? where id=?",
+            (json.dumps([{"key": k, "label": k, "severity": "blocking", "count": 1, "excerpt": ""} for k in had]),
+             d["id"]))
+    A.x("update documents set county='Milam' where id=?", (left["Next county"][0]["id"],))
+    A.x("update documents set text_chars=0 where id=?", (left["Gone"][0]["id"],))
+    os.remove(A.q1("select path from documents where id=?", (left["Gone"][0]["id"],))["path"])
+    open(A.q1("select path from documents where id=?", (left["Blank"][0]["id"],))["path"], "w").close()
+
+    def heard() -> list[str]:
+        return [r["text"] for r in
+                A.q("select text from alerts where workspace_id=? and kind='diligence' order by id", (ws,))]
+
+    def logged() -> list[str]:
+        return [r["text"] for r in A.q(
+            "select text from activity where workspace_id=? and text like 'read again:%' order by id", (ws,))]
+    before, n = heard(), A.diligence.READER
+    again, pipe = ok(admin.post(f"/api/projects/{pid}/rescore", json={})), (n, ["pipeline_easement"])
+    check(again["papers_read_again"] == 5
+          and rows() == {**was, "Commitment": pipe, "Survey": (n, ["encroachment"]), "Known": pipe, "Same": pipe,
+                         "Small": (n, ["surface_waiver"])},
+          "a project that is scored again has the papers of its own tracts read again that an older reader read; one "
+          f"whose file is gone, or gives no text any more, stays as it was ({rows()})")
+    check(heard() == before + ["Title commitment on Bell DEMO-3, read again: 1 material — a pipeline easement",
+                               "Survey on Bell DEMO-3, read again: 1 material — an encroachment shown"]
+          and logged() == [f"read again: a {kind} for Bell DEMO-3: {found}" for kind, found in (
+              ("title commitment", "1 material"), ("survey", "1 material"), ("title commitment", "1 material"),
+              ("title commitment", "1 in the buyer's favour"))]
+          and [r["text"] for r in A.q("select e.text from site_events e join sites s on s.id=e.site_id where "
+                                      "s.project_id=? and e.text like '%read again%' order by e.id", (pid,))]
+          == ["Title commitment read again: 1 material", "Survey read again: 1 material",
+              "Title commitment read again: 1 material", "Title commitment read again: 1 in the buyer's favour"],
+          "a blocking or material finding that the older reader missed is told to the team; whatever changed stands in "
+          f"the log and in the tract's history, and what did not change nowhere ({heard()[len(before):]}; {logged()})")
+    opened = []
+    with mock.patch.object(A.diligence, "extract_text", lambda path, name, read=A.diligence.extract_text: (
+            opened.append(name), read(path, name))[1]):
+        passes = [(monitor.rescore_sites()["papers_read_again"], sorted(opened), opened.clear())[:2] for _ in range(2)]
+    check(passes == [(3, ["Blank.txt", "Far.txt", "Next county.txt", "Theirs.txt"]), (0, ["Blank.txt"])]
+          and [rows()[name] for name in ("Far", "Next county", "Theirs", "Gone")] == [pipe] * 3 + [was["Gone"]]
+          and len(logged()) == 6
+          and set(of(ok(admin.get("/api/site/Bell/DEMO-5/documents"))["documents"][0], "passed"))
+          == {"lien", "restrictions"},
+          f"the monitor's next pass reads the rest again, whosever they are, and the one after it none ({passes})")
+    copy = ok(admin.get("/api/workspace/export?format=json"))
+    check("We find no judgment" not in json.dumps(copy) and len(copy["tables"]["documents"]) == 9,
+          "the workspace's export holds none of the sentences")
+
+
 def main() -> None:
     numbers()
     make_index()
@@ -1252,6 +1364,7 @@ def main() -> None:
 
     consultants(A)
     copies(A)
+    papers(A)
 
     print("\nall tenancy tests passed" if not _fails else f"\n{_fails} tenancy test(s) failed")
     sys.exit(1 if _fails else 0)

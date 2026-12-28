@@ -361,6 +361,28 @@ def a_letter_not_read(st: Stage) -> None:
     st.ev("closeDrawer(); true"); st.api.call("PATCH", f"/api/offers/{made}", {"status": "withdrawn"})
 
 
+def a_paper_with_a_no(st: Stage) -> None:
+    """A paper filed from the tract's page: what it tells stands among the findings, and what it denies under them,
+    with its sentence, in a fold."""
+    text = ("SCHEDULE B. A pipeline easement granted to Sample Pipe Line Company. SCHEDULE C. We find no federal tax "
+            "lien of record against the seller.")
+    st.ev("(() => { const files = new DataTransfer(); "
+          f"files.items.add(new File([{json.dumps(text)}], 'Commitment.txt')); "
+          "document.querySelector('#docFile').files = files.files; document.querySelector('#docKind').value = 'title'; "
+          "document.querySelector('#docForm').requestSubmit(); })(); true")
+    st.until("!!document.querySelector('#docList details.passed')", 60)
+    told = st.ev("(() => { const li = document.querySelector('#docList li'), "
+                 "fold = li.querySelector('details.passed'); "
+                 "const was = fold.open; fold.open = true; const parts = u => [...u.children].map(x => x.innerText); "
+                 "return [parts(li.querySelector('ul')), was, fold.querySelector('summary').innerText, "
+                 "parts(fold.querySelector('ul'))]; })()")
+    check(isinstance(told, list) and "a pipeline easement" in "".join(told[0]) and len(told[0]) == 1
+          and told[1:3] == [False, "Named, and not counted as a finding (1)"]
+          and [x.split("\n") for x in told[3]] == [["a lien, judgment or lis pendens",
+                                                    "“We find no federal tax lien of record against the seller.”"]],
+          f"a paper's finding is told, and what the paper denies stands in a fold under it with its sentence ({told})")
+
+
 def main() -> None:
     stoppable(); T.make_index()
     st = Stage(); base, api, ev, until, go = st.base, st.api, st.ev, st.until, st.go
@@ -494,7 +516,7 @@ def main() -> None:
         check(ev("!!document.querySelector('#noteCard') && !!document.querySelector('#sNoteGo')") is True, "the site page offers a note on a parcel already in a pipeline")
         ev("document.querySelector('#noteCard').open = true; document.querySelector('#noteCard').dispatchEvent(new Event('toggle')); document.querySelector('#sNote').value = 'Smoke note: the district was called.'; document.querySelector('#sNoteGo').click(); true")
         check(until("document.querySelector('#sNoteList').textContent.includes('the district was called')", 30), "the note lands on the parcel's record and the card lists it")
-        a_letter_not_read(st)
+        a_letter_not_read(st); a_paper_with_a_no(st)
         # the project board and the bulk-move bar
         check(go("#/projects", "!!document.querySelector('#funnel')", 60) and ev("document.querySelector('#funnel').textContent.includes('live') && document.querySelector('#funnel').textContent.includes('Identified')") is True, "the Projects page opens with the funnel across the pipelines")
         check(go(f"#/project/{pid}", "document.querySelectorAll('.scard').length >= 2", 60), "the project page renders the board with both sites")

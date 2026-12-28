@@ -61343,6 +61343,254 @@ finally:
     _lt30.CAD, _lt30.SRC, _lt30.LEDGER, _lt30.INVENTORY, _lt30.fetch = _keep30
 
 
+print("the data room's reader: what a paper says is not there")
+import diligence as _dg32
+
+
+def _keys32(kind: str, text: str) -> set:
+    return {f["key"] for f in _dg32.findings(kind, text)}
+
+
+# a kind of paper, what it says (" / " ends a line), and what is to be found in it
+_SAID32 = """
+title | There are no judgment liens or tax liens of record. | -
+title | Federal tax lien filed against the seller. | lien
+title | Judgment liens are recorded in Volume 12, Page 4. | lien
+title | No lis pendens, abstract of judgment or tax lien was found. | -
+title | The tax lien has not been released. | lien
+title | The property is free and clear of any tax lien. | -
+title | The property is not free of tax liens. | lien
+title | A mechanic’s lien was filed in 2024. | lien
+title | Tax liens: none. | -
+title | Tax liens, if any. | -
+title | • No tax liens, abstracts of judgment or mechanic's liens of record / • Judgment lien, Volume 3 | lien
+title | There is no lack of access. | -
+title | The tract has no access of record to a public road. | no_access
+title | The land is landlocked. | no_access
+title | The land is not landlocked. | -
+title | No access easement is needed. | -
+title | There are no access restrictions on the highway. | -
+title | 10. Pipeline easement to Sample Pipe Line Company, Volume 512, Page 33. | pipeline_easement
+title | Pipeline easements recorded in Volume 512, Page 33. | pipeline_easement
+title | 10. Easement for a pipeline, Volume 512, Page 33, does not affect the subject tract. | -
+title | The pipeline easement, Document No. 5, does not affect the tract. | -
+title | The easement is not a pipeline easement. | -
+title | No buildings, a pipeline easement along the south line. | pipeline_easement
+title | There is no pipeline easement on the tract. | -
+title | The tract has no improvements and a pipeline easement crosses it. | pipeline_easement
+title | The tract, which has no improvements, is subject to a pipeline easement. | pipeline_easement
+title | No easements other than a pipeline easement were found. | pipeline_easement
+title | There are no liens, and pipeline easements are shown in Schedule B. | pipeline_easement
+title | There are no liens; a pipeline easement is of record. | pipeline_easement
+title | Pipeline right-of-way agreement, Volume 3, Page 9, not plottable. | pipeline_easement
+title | No house may be built within the pipeline easement. | pipeline_easement
+title | The house does not encroach on the pipeline easement. | pipeline_easement
+title | No transmission line easement is of record. | -
+title | Easement No. 5 to Sample Electric Coop for a transmission line. | transmission_easement
+title | Reservation of all oil, gas and other minerals in a deed dated 1962. | minerals
+title | There is no mineral reservation of record. | -
+title | The conveyance does not include mineral rights. | minerals
+title | No mineral rights are conveyed. | minerals
+title | The mineral rights are included in the sale. | -
+title | The land is sold without mineral rights. | minerals
+title | The title company found no outstanding mineral interest. | -
+title | No royalty interest was reserved. | -
+title | A surface waiver is recorded with the reservation of minerals. | minerals surface_waiver
+title | The minerals were reserved without a waiver of surface rights. | minerals
+title | There are no deed restrictions. | -
+title | The tract is not subject to restrictive covenants. | -
+title | Oil, Gas and Mineral Lease dated 1978, Volume 40, Page 2. | og_lease
+title | Oil, Gas & Mineral Lease, Volume 40, Page 2. | og_lease
+title | Oil and gas leases of record: none. | -
+title | No unreleased oil and gas lease was found. | -
+title | The oil and gas lease was not released. | og_lease
+title | Encroachments of the barn onto the north adjoiner. | encroachment
+title | Drainage easements along the creek, Volume 3, Page 4. | easement
+title | There are no utility easements, drainage easements or access easements. | -
+survey | No encroachments were observed. There are no gaps or overlaps along the boundary. | -
+survey | There are no visible encroachments except as shown. | encroachment
+survey | The barn does not encroach on the adjoining tract. | -
+survey | There is a gap along the boundary with the north adjoiner. | gap
+survey | There is no apparent access to a public road. | no_access
+survey | No part of the property lies in Zone AE. | -
+survey | No portion of the surveyed tract is located within Zone A. | -
+survey | A portion of the tract lies within Zone AE. | flood
+survey | The tract lies in Zone X, and not in Zone AE. | -
+survey | Part of the tract is in Zone “A” of the flood map. | flood
+survey | Neither the tract nor its access road lies in Zone AE. | -
+survey | No evidence of a pipeline was found. | -
+survey | The city may zone a portion of the tract. | -
+phase1 | The assessment has revealed no recognized environmental conditions on the property. | clean
+phase1 | The assessment did not identify any recognized environmental conditions. | clean
+phase1 | Recognized environmental conditions were not identified. | clean
+phase1 | RECs: none. | clean
+phase1 | No RECs, CRECs or HRECs were identified. | clean
+phase1 | No recognized environmental conditions, except for the following: a former gas station. | rec
+phase1 | The former gas station is a recognized environmental condition. | rec
+phase1 | The former gas station is not considered a recognized environmental condition. | -
+phase1 | The purpose of this assessment is to identify recognized environmental conditions. | -
+phase1 | The term recognized environmental conditions means the presence of a release. | -
+phase1 | A historical recognized environmental condition is a past release that was cleaned up. | -
+phase1 | No RECs were identified on the north tract. The gas station on the south one is a REC. | rec
+phase1 | The former dry cleaner represents a controlled recognized environmental condition. | crec
+phase1 | No historical recognized environmental conditions were identified. | -
+phase1 | No underground storage tanks were observed. There is no landfill within a mile. | -
+phase1 | No stained soil, underground storage tanks, pits, lagoons, or landfills were observed. | -
+phase1 | Two USTs were observed near the barn. | ust
+phase1 | No releases from the underground storage tank were reported. | ust
+phase1 | No staining was observed around the aboveground storage tank. | ust
+phase1 | An underground storage tank was not found to be leaking. | ust
+phase1 | There is no evidence on the property of underground storage tanks. | -
+phase1 | No evidence was found of underground storage tanks. | -
+phase1 | No evidence of a landfill, a debris pile or an underground storage tank was found. | -
+phase1 | The presence of underground storage tanks is unlikely. | -
+phase1 | There are no plugged wells or abandoned wells on the property. | -
+phase1 | Asbestos-containing materials were not assessed. | -
+phase1 | Asbestos was found in the barn's siding. | acm
+phase1 | The center for rec sports adjoins the property. | -
+phase1 | The following were not observed: / • underground storage tanks / • landfills | -
+phase1 | The following were not observed: / • landfills /  / • Two USTs lie by the barn. | ust
+phase1 | The following were not observed: /  / • landfills /  / • pits, ponds or USTs | -
+phase1 | The following were observed: / • an underground storage tank / • a debris pile | landfill ust
+geotech | The site is underlain by expansive clay with a potential vertical rise of 4.5 inches. | expansive
+geotech | The upper soils are not expansive soils. | -
+geotech | Replace the upper two feet with non-expansive soil. | -
+geotech | The potential vertical rise is less than 1 inch. | -
+geotech | No groundwater was encountered. | -
+geotech | Groundwater was not observed at first, but groundwater was observed at 20 feet. | groundwater
+geotech | Bedrock was not encountered to the depth of the borings. | -
+utility | Capacity is available; no system impact study is required. | -
+utility | There is no capacity constraint at the substation. | -
+utility | No capacity upgrades are needed to serve 40 MW. | capacity
+utility | We cannot serve 150 MW from this substation. | refused
+utility | The load shall not exceed 50 MW. | capacity
+utility | Interconnection studies are required. | study
+water | The district has no moratorium in force. No application has been denied. | -
+water | The district has adopted a moratorium on new permits. | denied
+water | The moratorium was lifted in 2023. | -
+water | No new permits are being issued. | denied
+water | No new permits are required for a livestock well. | -
+water | The district has not issued a will-serve letter. | -
+water | The district cannot commit to 500 acre-feet a year. | -
+zoning | No rezoning is required; the use is permitted by right. | by_right
+zoning | The proposed use is not a permitted use. | rezoning
+zoning | The proposed use is not a prohibited use. | -
+zoning | No specific use permit is needed. | -
+zoning | The city has no moratorium on building permits. | -
+other | There is no pending litigation and no condemnation is known. | -
+other | The seller is not aware of any pending litigation or condemnation. | -
+other | NOTICE OF LIS PENDENS | lis_pendens
+other | If condemnation proceedings are begun before closing, the buyer may end the contract. | -
+other | The State has begun condemnation of the front forty feet. | condemnation
+"""
+_rows32 = [[x.strip() for x in r.split(" | ")] for r in _SAID32.strip().split("\n")]
+_bad32 = [(k, t, sorted(got)) for k, t, w in _rows32
+          if (got := _keys32(k, t.replace(" / ", "\n"))) != (set() if w == "-" else set(w.split()))]
+check(not _bad32 and len(_rows32) > 100,
+      f"{len(_rows32)} sentences of a deal's papers are read as they are meant ({_bad32[:5]})")
+
+# The State's title commitment before a line of it is filled in: Form T-7 of the Texas Department of Insurance,
+# effective January 3, 2014, as far as it names what the reader looks for
+_FORM32 = """
+Some of these risks are listed in Schedule B of the attached Commitment as Exceptions. The Policy is not an abstract
+of title nor does a Company have an obligation to determine the ownership of any mineral interest.
+
+- MINERALS AND MINERAL RIGHTS may not be covered by the Policy. The Company may be unwilling to insure title unless
+there is an exclusion or an exception as to Minerals and Mineral Rights in the Policy. If the title insurer issues
+the title policy with an exclusion or exception to the minerals and mineral rights, neither this Policy, nor the
+optional endorsements, ensure that the purchaser has title to the mineral rights related to the surface estate.
+
+If your policy is amended, it will insure you against loss because of discrepancies or conflicts in boundary lines,
+encroachments or protrusions, or overlapping of improvements.
+
+SCHEDULE B
+1. The following restrictive covenants of record itemized below (We must either insert specific
+recording data or delete this exception):
+
+2. Any discrepancies, conflicts, or shortages in area or boundary lines, or any encroachments
+or protrusions, or any overlapping of improvements.
+
+8. Liens and leases that affect the title to the land, but that are subordinate to the lien of the
+insured mortgage. (Applies to Loan Policy (T-2) only.)
+10. The following matters and all terms of the documents creating or offering evidence of the
+matters (We must insert matters or delete this exception.):
+
+SCHEDULE C
+2. Satisfactory evidence must be provided that:
+c. all contractors, sub-contractors, laborers and suppliers have been fully paid, and that no mechanic's,
+laborer's or materialmen's liens have attached to the property,
+d. there is legal right of access to and from the land,
+"""
+_one32 = "recording data or delete this exception):"
+_ten32 = "matters (We must insert matters or delete this exception.):"
+_line32 = _dg32.summary(_dg32.findings("title", _FORM32))["line"]
+check(_keys32("title", _FORM32) == set() and _line32 == "nothing the reader flags",
+      f"the State's title commitment holds no finding before it is filled in ({_keys32('title', _FORM32)})")
+_filled32 = _FORM32.replace(_ten32, _ten32 + """
+b. Easement for pipeline purposes granted to Sample Pipe Line Company, recorded in Volume 512,
+Page 33, Deed Records of the county.
+c. All leases, grants, exceptions or reservations of coal, lignite, oil, gas and other minerals, together with all
+rights, privileges, and immunities relating thereto, appearing in the Public Records whether listed in Schedule B or
+not. There may be leases, grants, exceptions or reservations of mineral interest that are not listed.
+e. Easement to Sample Water Supply Corporation for a pipeline, Volume 700, Page 14, does not affect the tract.""")
+_ways32 = [_keys32("title", _filled32), *(_keys32("title", _FORM32.replace(_one32, _one32 + x)) for x in (
+    "\nItem No. 1, Schedule B, is hereby deleted.", "\nVolume 900, Page 1: item deleted.",
+    "\nVolume 900, Page 1, Real Property Records."))]
+check(_ways32 == [{"pipeline_easement"}, set(), set(), {"restrictions"}],
+      f"filled in, it holds what was written into it; minerals left out by rote are no reservation ({_ways32})")
+
+# 4,704 labelled passages, most of them written by reviewers in order to mislead the reader: each is read as its label
+# says, or, for the few that it is known to misread, as it was read when they were counted
+import gzip as _gz32
+with _gz32.open(os.path.join(_REPO, "platform", "etl", "golden", "dataroom_sentences.json.gz"), "rt",
+                encoding="utf-8") as _fh32:
+    _room32 = json.load(_fh32)
+_off32 = [(k, t[:80], sorted(got)) for k, t, keys, *known in _room32
+          if (got := _keys32(k, t)) != set(keys) and sorted(got) not in known]
+_known32 = sum(len(r) == 4 for r in _room32)
+check(not _off32 and len(_room32) >= 4704 and _known32 <= 46,
+      f"{len(_room32)} labelled passages are read as they are meant, but for {_known32} that are known "
+      f"({len(_off32)} otherwise: {_off32[:3]})")
+
+# What is named and not counted is kept with the sentence that says so
+_named32 = {f["key"]: f["excerpt"] for f in _dg32.read("phase1", """The following were not observed on the tract:
+• Underground storage tanks
+• Landfills
+
+Plugged wells
+None observed.
+
+This assessment has revealed no evidence of recognized environmental conditions.""")[1]}
+check(_named32 == {"ust": "The following were not observed on the tract: … Underground storage tanks",
+                   "landfill": "The following were not observed on the tract: … Landfills",
+                   "oilgas": "Plugged wells None observed.",
+                   "rec": "This assessment has revealed no evidence of recognized environmental conditions."}
+      and _dg32.read("title", "")[1] == [],
+      f"what a paper names and denies is kept, each with the words that deny it ({_named32})")
+
+# What a file is, its first bytes say: a name may have lost its ending, or bear another
+import tempfile as _tf32
+import zipfile as _zf32
+with _tf32.TemporaryDirectory() as _dir32:
+    def _file32(what: bytes, name: str) -> str:
+        with open(os.path.join(_dir32, "paper"), "wb") as fh:
+            fh.write(what)
+        return _dg32._sort(os.path.join(_dir32, "paper"), name)
+    _sorts32 = [_file32(b"%PDF-1.7\n", "Survey"), _file32(b"PK\x03\x04", "Survey.txt"), _file32(b"No liens.", "Letter"),
+                _file32("§ 1".encode("cp1252") * 9, "Letter"), _file32(b"\0\1\2", "Letter.doc")]
+    _word32 = os.path.join(_dir32, "word")
+    with _zf32.ZipFile(_word32, "w") as _z32:
+        _z32.writestr("word/document.xml", "<w:p><w:r><w:t>No liens</w:t></w:r></w:p><w:tbl><w:tr><w:tc><w:p><w:r><w:t>"
+                      "Pipeline easement</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>Volume 3</w:t></w:r></w:p></w:tc>"
+                      "</w:tr></w:tbl><w:p><w:del><w:r><w:delText>Tax lien</w:delText></w:r></w:del></w:p>")
+    _said_in32 = _dg32.extract_text(_word32, "Commitment of a tract whose name is cut")
+check(_sorts32 == [".pdf", ".docx", ".txt", "", ".doc"] and _said_in32[1] == "docx"
+      and [" ".join(x.split()) for x in _said_in32[0].split("\n") if x.strip()]
+      == ["No liens", "Pipeline easement Volume 3"],
+      f"a paper is read by what it is, not by its name's ending; a table's row is a line, and what was struck out in "
+      f"a Word file is not read ({_sorts32}, {_said_in32})")
+
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

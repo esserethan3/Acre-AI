@@ -48,17 +48,17 @@ ALERTS = (" and not (a.kind='watched' and json_extract(a.data_json, '$.offer_id'
           "k.id=json_extract(a.data_json, '$.task_id') and (k.offer_id is null or k.assigned_to=?)))")
 # an alert's text as a consultant may search it: a followed site's move is on file with the price that moved it (`said`
 # below is given to the store as a function of that name)
-ALERT_TEXT = ("case when json_extract(a.data_json, '$.stage') is null and a.kind <> 'site_changed' then a.text "
-              "else said(a.text) end")
+ALERT_TEXT = ("case when json_extract(a.data_json, '$.stage') is null "
+              "and a.kind not in ('site_changed', 'number_gone') then a.text else said(a.text) end")
 
 # the reason that the platform gives a stage when the deal moves it (app._move_stage): alone, or as the whole of what a
 # line gives after the stage. (A colleague's own reason may end in such words: it is read as it stands.)
 _MOVED = (r"(?:(?:letter of intent|offer to purchase|counter) sent at \$[\d,]+|accepted at \$[\d,]+"
           r"|(?:call|email|letter|meeting|text) to the other side)")
 _BY_THE_DEAL = re.compile(rf"(?:^|(→ \w+)(?:: | — )){_MOVED}\Z")
-# the platform's own lines that name a project, which need not be the reader's: a score that moved names the one that
-# the site was in that day, and the first line of a copied site the one that it was copied from
-_ELSEWHERE = re.compile(r" in “.*”(?=: readiness )|(?<=\(copied) from .*(?=\)\Z)")
+# the platform's own lines that name a project, which need not be the reader's: a score that moved and a number that is
+# gone name the one that the site was in that day, and the first line of a copied site the one that it was copied from
+_ELSEWHERE = re.compile(r" in “.*”(?=: (?:readiness |no tract has this number ))|(?<=\(copied) from .*(?=\)\Z)")
 
 
 def said(text: str | None) -> str | None:
@@ -76,10 +76,10 @@ def reasons(rows: list) -> list:
 
 def history(rows: list) -> list:
     """The events of a site or a project (EVENTS leaves the deal's own out): a stage without the deal's reason, a score
-    that moved without the name of a project, and a saved model without its verdict: an event of before 2026-12-28 does
-    not say whether the model was run on what the client may pay."""
+    that moved or a number that is gone without the name of a project, and a saved model without its verdict: an event
+    of before 2026-12-28 does not say whether the model was run on what the client may pay."""
     for e in rows:
-        if e["kind"] in ("stage", "rescored"):
+        if e["kind"] in ("stage", "rescored", "number_gone"):
             e["text"] = said(e["text"])
         elif e["kind"] == "model":
             e["text"] = "Investment model saved"
@@ -88,9 +88,9 @@ def history(rows: list) -> list:
 
 def alerts(rows: list) -> list:
     """The alerts (ALERTS leaves the deal's own out): a followed site's move without the deal's reason, and a score
-    that moved without the name of a project."""
+    that moved or a number that is gone without the name of a project."""
     for a in rows:
-        if a["kind"] == "site_changed" or (a["kind"] == "watched"
+        if a["kind"] in ("site_changed", "number_gone") or (a["kind"] == "watched"
                                            and "stage" in (json.loads(a.get("data_json") or "{}") or {})):
             a["text"] = said(a["text"])
     return rows

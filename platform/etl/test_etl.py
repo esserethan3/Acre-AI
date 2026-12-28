@@ -60122,6 +60122,1227 @@ if _os29.path.exists(_pu29.PATH):
     _pu29.reload()
 del _served29, _page29, _fy29, _lines29, _apart29, _kept29, _app29
 
+# ---- the large-tract list: distinct land, each tract once, in its own county (platform/bulk/large_tracts.py)
+#
+# Of the 92,183 rows of October's list 5,695 were no tract of their own, and 1,291 tracts were missing from it
+# (platform/docs/large-tracts.md). Each fault is made up again below in a small county file: real county lines, invented
+# numbers, invented owners.
+import contextlib as contextlib30, io as _io30, math as _m30, shapefile as _shp30, shapely as shapely30
+import tempfile as _tf30, zipfile as _zf30
+from unittest.mock import patch as _mp30
+_patch30 = _mp30.object
+_lt30 = __import__("large_tracts")
+_cad30 = __import__("cadio")
+_cs30 = __import__("county_shapes")
+
+
+_list30 = _lt30.read_inventory()
+_bad30 = _lt30.faults(_list30)
+check(len(_list30) > 80_000 and len({x["county"] for x in _list30}) == 253 and list(_list30[0]) == _lt30.INV_COLS
+      and not _bad30, f"large tracts: the list on file is distinct land, each tract in its county ({len(_list30):,} "
+      f"tracts; {len(_bad30)} faults {_bad30[:2]})")
+
+
+def _ring30(lon, lat, w, h, start=0, turn=1):
+    """A rectangle's closed ring, clockwise unless turned round, begun at any of its corners."""
+    c = [[lon, lat], [lon, lat + h], [lon + w, lat + h], [lon + w, lat]][::turn]
+    c = c[start:] + c[:start]
+    return [*c, c[0]]
+
+
+# A cell of 0.05 by 0.05 degrees at three latitudes, in acres by pyproj's geodesic area along its own parallels.
+_cell30 = {26.0: 6850.706, 31.0: 6539.510, 36.0: 6178.472}
+_got30 = {k: _lt30._poly_acres([_ring30(-99.5, k, .05, .05)]) for k in _cell30}
+_hole30 = _lt30._poly_acres([_ring30(-99.5, 31.0, .05, .05), _ring30(-99.4875, 31.0125, .025, .025, 0, -1)])
+check(all(abs(_got30[k] / v - 1) < 1e-6 for k, v in _cell30.items()) and abs(_hole30 / _got30[31.0] - .75) < 1e-6
+      and _lt30._poly_acres([]) == 0.0,
+      f"  an outline's acres are the ground's own from the coast to the Panhandle, less its holes "
+      f"({', '.join(f'{v:,.1f}' for v in _got30.values())})")
+
+_ix30 = {"GEO_ID": 0, "PROP_ID": 1}
+_acc30 = _lt30.accounts_of([["R-1", "1"], ["R-1", "1"], ["A-9", "2"], ["A-9", "3"], ["A-9", ""], ["A-9", "R-1"],
+                            ["", "4"], ["0", "5"], ["N/A", "0"], ["unknown", None], [None, " 6 "], ["B-1", ""],
+                            ["C-2", "8"], ["C-2", "9"]], _ix30)
+check(_acc30 == [("R-1", False), ("R-1", False), ("2", True), ("3", True), ("", False), ("", False), ("4", True),
+                 ("5", True), ("", False), ("", False), ("6", True), ("B-1", False), ("8", True), ("9", True)]
+      and _lt30.accounts_of([["7"], ["0"]], {"PROP_ID": 0}) == [("7", True), ("", False)],
+      f"  a GEO_ID over several property numbers is the code of a survey or a block, and each property number under it "
+      f"an account; a number that stands for a missing one is none, and neither is a row that has no other ({_acc30})")
+check([_lt30.read_acres(*x) for x in (([640.0, 640.0], 645.0), ([320.0, 320.0], 645.0), ([128.0, 341.3, 170.7], 645.0),
+                                      ([330.0, 340.0], 645.0), ([640.0], 80.0), ([200.0, 200.0, 200.0], 0.0))]
+      == [(640.0, False), (640.0, True), (640.0, True), (670.0, True), (640.0, False), (200.0, False)],
+      "  acres recorded on several rows are the whole of the tract each time or each row's own part, whichever comes "
+      "nearer to the land they stand on")
+
+
+# boxes of 4,180 acres, of 376 in seven places, and of 42 in two; of each row, its account, its acres and its box
+_near30 = [(-101.5 + .05 * k, 31.2, -101.5 + .05 * k + w, 31.2 + w)
+           for k, w in enumerate((.04, *[.012] * 7, .004, .004))]
+_asks30 = [("A", "60", 0), ("", "700", 0), ("B", "700", 1), ("B2", "20", 1), ("C", "9999.9", 2), ("D", "499", 3),
+           ("E", "300", 4), ("E2", "200", 4), ("F", "300", 5), ("F2", "199", 5), ("G", "60", 6), ("G", "700", 7),
+           ("G2", "", 6), ("H", "300", 8), ("H2", "300", 8), ("I", "2178000", 9)]
+
+
+def _asked30(few=2_000):
+    """The accounts that are looked at, of a file in which so many with 500 acres on hardly any land are few."""
+    with _patch30(_lt30, "FAR_FEW", few):
+        got = _lt30.select_accounts([[acres] for _, acres, _ in _asks30], {"LEGAL_AREA": 0},
+                                    [(k, False) for k, *_ in _asks30], lambda i: _near30[_asks30[i][2]], 500)
+    return {k: v for k, v in sorted(got.items())}
+_lots30 = [_asked30(), sorted(_asked30(1)), sorted(_asked30(0))]
+check(_lots30 == [{"A": [0], "B": [2], "B2": [3], "E": [6], "E2": [7], "G": [10, 11], "G2": [12], "I": [15]},
+                  ["A", "B", "B2", "E", "E2", "G", "G2", "I"], ["A", "B", "B2", "E", "E2", "G", "G2"]],
+      f"  a tract is looked at for its outline's box, for its recorded acres, for what all the accounts on its ground "
+      f"record together, or for lying on the ground of one that is; and a lot with a county's worth of acres only "
+      f"where such lots are few ({_lots30})")
+_priced30 = [{"legal": 100.0 * k, "land": shapely30.box(0, 0, 4046.8564224 * k, 100),
+              "values": {"parcel.market_value": 100.0 * k * p + 7e5, "parcel.improvement_value": 7e5}}
+             for k, p in enumerate((900, 100, 300, 200, 50), 1)]
+check((_lt30.value_an_acre(_priced30), _lt30.value_an_acre(_priced30[1:]),
+       [_lt30.land_value({"parcel." + f: v for f, v in zip(("land_value", "market_value", "improvement_value"), x)
+                          if v is not None})
+        for x in ((), (5, 9), (None, 9), (None, 9, 9), (5,), (25, 100), (24, 100), (24, 104, 8), (24, 105, 8),
+                  (24, 90, 95))])
+      == (200.0, None, [(None, False), (5, False), (9, True), (None, False), (5, False), (25, False), (100, True),
+                        (24, False), (97, True), (24, False)]),
+      "  land is worth what the district files for it or, where it files none, or a homesite's quarter and less, the "
+      "market value less the improvements, and an acre in a county what it is at the middle of five tracts or more")
+_same30 = [_lt30._land([_ring30(-101.5 + dx, 31.2, .01, .01)]) for dx in [0] * 30 + [.0001] * 30 + [.02] * 2 + [0]]
+_laid30: list[int] = []
+_cut30 = shapely30.intersection
+with _patch30(shapely30, "intersection", lambda a, b: (_laid30.append(len(a)), _cut30(a, b))[1]):
+    _piles30 = [len(x) for x in _lt30.one_land([*_same30, shapely30.Polygon(), shapely30.Polygon()])]
+check(_piles30 == [61, 2, 1, 1] and _laid30 == [1],
+      f"  sixty units drawn on one piece of land are one tract, and only outlines drawn differently are laid over each "
+      f"other to tell; a row without an outline is on no other's land ({_piles30}, {_laid30})")
+
+
+class _Row30(dict):
+    """A converted row that counts how often it is asked for a field."""
+    asked = 0
+
+    def get(self, key, default=None):
+        _Row30.asked += 1
+        return super().get(key, default)
+
+
+_units30 = [("U-1", "g", _Row30(_owner="MADE UP LAND LLC", _legal="LOT 1", _mkt_value=float(max(k, 1)),
+                                **({"_situs": "1 MADE UP RD"} if k != 30 else {}))) for k in range(60)]
+_joined30 = __import__("stratmap_convert")._assemble(_units30, {"U-1": 59})
+check(_joined30 == ({"U-1": {"_owner": "MADE UP LAND LLC", "_legal": "LOT 1", "_geom_id": "g",
+                             "parcel.source_apn": "U-1", "parcel.source_row_count": 60, "parcel.identity_note":
+                             "60 accounts share this tract and disagree on 2 field(s); those are left unknown rather "
+                             "than taken from one of them"}}, 59, 0) and _Row30.asked <= 60 * 4 * 2,
+      f"  the converter finds what sixty accounts on one outline disagree about without holding every one against "
+      f"every other ({_Row30.asked} fields asked for)")
+
+
+# A made-up county file, as the State ships them.
+_F30 = [("PROP_ID", "C", 50, 0), ("GEO_ID", "C", 50, 0), ("OWNER_NAME", "C", 60, 0), ("LEGAL_DESC", "C", 60, 0),
+        ("LEGAL_AREA", "F", 31, 15), ("LGL_AREA_U", "C", 20, 0), ("GIS_AREA", "F", 31, 15), ("GIS_AREA_U", "C", 20, 0),
+        ("LAND_VALUE", "F", 31, 15), ("IMP_VALUE", "F", 31, 15), ("MKT_VALUE", "F", 31, 15),
+        ("STAT_LAND_", "C", 20, 0), ("TAX_YEAR", "C", 4, 0)]
+
+
+def _archive30(path, *parts):
+    """An archive of so many shapefiles, a list of rows each (Harris County's has two). True, as fetch gives it."""
+    with _zf30.ZipFile(path, "w") as z:
+        for k, rows in enumerate(parts):
+            ws, wx, wd = _io30.BytesIO(), _io30.BytesIO(), _io30.BytesIO()
+            with _shp30.Writer(shp=ws, shx=wx, dbf=wd, shapeType=_shp30.POLYGON) as w:
+                for f in _F30:
+                    w.field(*f)
+                for r in rows:
+                    said = {"LGL_AREA_U": "Acres", "GIS_AREA_U": "Acres", "TAX_YEAR": "2026", **r}
+                    w.record(*(said.get(f[0], "") for f in _F30))
+                    if r["drawn"]:
+                        w.poly(r["drawn"])
+                    else:
+                        w.null()
+            for ext, b in ((".shp", ws), (".shx", wx), (".dbf", wd)):
+                z.writestr(f"lp{k}{ext}", b.getvalue())
+    return True
+
+
+_cells30 = iter([(i, j) for j in range(14) for i in range(12)])
+
+
+def _at30(acres, lon=None, lat=None, **how):
+    """A square of so many acres: in the next free cell of Reagan County, or with its middle at a place."""
+    if lon is None:
+        i, j = next(_cells30)
+        lon, lat = -101.74 + .038 * i, 31.12 + .035 * j
+    side = _m30.sqrt(acres * 4046.8564224)
+    h, w = side / 110_875.0, side / (111_320.0 * _m30.cos(_m30.radians(lat)))
+    return [_ring30(lon - w / 2, lat - h / 2, w, h, **how)]
+
+
+def _again30(rings, start):
+    """The same outline drawn from another corner."""
+    r = rings[0][:-1]
+    r = r[start:] + r[:start]
+    return [[*r, r[0]]]
+
+
+def _row30(geo, prop, drawn, legal="", **more):
+    return {"GEO_ID": geo, "PROP_ID": prop, "drawn": drawn, "LEGAL_AREA": legal, "OWNER_NAME": "MADE UP LAND LLC",
+            **more}
+
+
+_t2, _s30, _u30, _v30, _v31, _w30 = (_at30(640) for _ in range(6))
+_half30 = _at30(320)
+_over30 = _at30(1280, -101.32, 31.55), _at30(640, -101.32, 31.55), _at30(640, -101.32, 31.5572)
+_rows30 = [
+    # the area in square metres, read as square feet before: 640 acres as 59
+    _row30("R-1", "1", _at30(640), GIS_AREA=640 * 4046.8564224, GIS_AREA_U="SQUARE METER"),
+    # three accounts under one code, a row under it without a number, and one with another account's
+    _row30("A-100", "201", _at30(640)), _row30("A-100", "202", _at30(640)), _row30("A-100", "203", _at30(40)),
+    _row30("A-100", "", _at30(640), 1_300.0), _row30("A-100", "R-1", _at30(640)),
+    # one outline drawn twice, the second time from another corner
+    _row30("T-1", "11", _half30, 320.0), _row30("T-1", "11", _again30(_half30, 2), 320.0),
+    _row30("T-2", "12", _t2, 640.0, LAND_VALUE=80_000.0), _row30("T-2", "12", _again30(_t2, 1), 640.0),
+    # three pieces: the whole on every row, and each row its own
+    *(_row30("P-1", "21", _at30(250), 750.0, LAND_VALUE=90_000.0) for _ in range(3)),
+    *(_row30("P-2", "22", _at30(250), 250.0, LAND_VALUE=v, LEGAL_DESC=f"TRACT {k}")
+      for k, v in enumerate((30_000.0, 30_000.0, 31_000.0))),
+    # large by its recorded acres alone, on one row and over three; and a fill value, which is none
+    _row30("B-1", "23", _at30(400), 600.0),
+    *(_row30("B-2", "24", _at30(150), 180.0, LEGAL_DESC=f"TRACT {k}") for k in range(3)),
+    _row30("B-3", "25", _at30(700), 9_999.9),
+    # one section drawn whole for each of the four who own a part of it
+    *(_row30(f"S-{k}", f"3{k}", _again30(_s30, k % 4), 160.0, LAND_VALUE=16_000.0, MKT_VALUE=21_000.0,
+             IMP_VALUE=4_000.0, STAT_LAND_=("D1", "E1", "D1", "")[k - 1], OWNER_NAME=f"INVENTED HOLDINGS {k} LP")
+      for k in (1, 2, 3, 4)),
+    # an undivided half each, both recording the whole
+    *(_row30(f"U-{k}", f"4{k}", _u30, 640.0, LAND_VALUE=50_000.0) for k in (1, 2)),
+    # a tract inside a larger one, and two of one size that share half their land: neither is the other's
+    _row30("O-1", "45", _over30[0]), _row30("O-2", "46", _over30[1]), _row30("O-3", "47", _over30[1]),
+    _row30("O-4", "48", _over30[2]),
+    # more acres over the accounts than the land has, the same on each and not the same; and all but one recording none
+    *(_row30(f"V-{k}", f"5{k}", _v30, 800.0) for k in (1, 2)),
+    *(_row30(f"V-{k + 2}", f"5{k + 2}", _v31, 360.0 + 40.0 * k,
+             OWNER_NAME="INVENTED RAILWAY" if k == 1 else "MADE UP LAND LLC") for k in (1, 2)),
+    *(_row30(f"W-{k}", f"6{k}", _w30, 100.0 if k == 1 else "",
+             OWNER_NAME="CITY OF NOWHERE" if k > 1 else "MADE UP LAND LLC") for k in (1, 2, 3)),
+    # two acres recorded on a section's outline: with the value of 330 acres at the county's price, with none, with that
+    # of 309, and of 33; there are more of these than of any other kind, and they do not set the price
+    *(_row30(f"H-{k}", f"9{k + 5}", _at30(640), 2.0, LAND_VALUE=v)
+      for k, v in enumerate((40_000.0, "", 37_500.0, 4_000.0, 4_000.0, 4_000.0, 4_000.0), 1)),
+    # and where the market value alone is filed: the land's part of it is that of 330 acres, and of 309
+    *(_row30(f"H-{k}", f"9{k + 5}", _at30(640), 2.0, MKT_VALUE=50_000.0, IMP_VALUE=v)
+      for k, v in ((8, 10_000.0), (9, 12_500.0))),
+    # another county's outlines: filed there too; filed there alone, beside a row without an outline and by itself; over
+    # the line by less than its doubt; in one without a file of its own
+    _row30("E-1", "71", _at30(640), 640.0), _row30("E-1", "71", _at30(640, -101.5, 30.85), 640.0),
+    _row30("E-2", "72", _at30(640, -101.6, 30.85), 640.0), _row30("E-3", "75", None, 640.0),
+    _row30("E-3", "75", _at30(640, -101.4, 30.85), 640.0), _row30("N-1", "73", _at30(640, -101.5, 31.065), 640.0),
+    _row30("I-1", "74", _at30(640, -101.0, 31.3), 640.0, GIS_AREA=640 * 4046.8564224, GIS_AREA_U="SQUARE METER"),
+    # numbers that are none
+    *(_row30("0", "0", _at30(200)) for _ in range(5)),
+    # a parent tract's acres on its parts; the same difference on one account alone; square feet called acres
+    *(_row30(f"J-{k}", f"8{k}", _at30(510), 1_500.21 + .05 * k) for k in (1, 2)),
+    _row30("K-1", "83", _at30(510), 1_300.0),
+    _row30("Q-1", "84", _at30(600), 600 * 43_560.0),
+    # a market value alone; no outline; a small tract; a strip whose box is large
+    _row30("M-1", "91", _at30(640), MKT_VALUE=200_000.0, IMP_VALUE=50_000.0), _row30("X-1", "92", None, 900.0),
+    _row30("Y-1", "93", _at30(100), 90.0),
+    _row30("Z-1", "94", [[[-101.70, 31.60], [-101.67, 31.63], [-101.669, 31.63], [-101.699, 31.60], [-101.70, 31.60]]]),
+]
+_keep30 = (_lt30.CAD, _lt30.SRC, _lt30.LEDGER, _lt30.INVENTORY, _lt30.fetch)
+_dir30 = _tf30.mkdtemp()
+_lt30.CAD, _lt30.SRC = _dir30, os.path.join(_dir30, "src")
+_lt30.LEDGER, _lt30.INVENTORY = os.path.join(_dir30, ".ledger.json"), os.path.join(_dir30, "inv", "list.csv.gz")
+_files30: dict = {}
+
+
+def _fetch30(url, dest, tries=3, expect=None):
+    if url not in _files30:
+        return False
+    rows = _files30[url]                                    # the large file in two parts
+    return _archive30(dest, rows[::2], rows[1::2]) if len(rows) > 20 else _archive30(dest, rows)
+
+
+def _tell30(made):
+    """What the records of a county say of their land: acres recorded and drawn, outlines, other accounts."""
+    return {k: (r.get("parcel.legal_acres"), round(r["parcel.gross_acres"] / 10) * 10, r["parcel.pieces"],
+                len(r.get("parcel.shared_ground_accounts") or [])) for k, r in made.items()}
+
+
+_lt30.fetch = _fetch30
+try:
+    _files30["x/stratmap26-landparcels_48383_lp.zip"] = _rows30
+    _res30 = {"resource": "x/stratmap26-landparcels_48383_lp.zip", "area_type_name": "Reagan"}
+    _filed30 = frozenset({"Reagan", "Crockett", "Upton"})
+    _pull30 = _lt30.pull_county(_res30, 500.0, _filed30)
+    _made30 = _cad30.load(os.path.join(_dir30, "Reagan.json")) if "error" not in _pull30 else {}
+    _told30 = _tell30(_made30)
+    _want30 = {"R-1": (None, 640, 1, 0), "201": (None, 640, 1, 0), "202": (None, 640, 1, 0), "T-2": (640.0, 640, 1, 0),
+               "P-1": (750.0, 750, 3, 0), "P-2": (750.0, 750, 3, 0), "S-1": (640.0, 640, 1, 3),
+               "U-1": (640.0, 640, 1, 1), "B-1": (600.0, 400, 1, 0), "B-2": (540.0, 450, 3, 0),
+               "B-3": (None, 700, 1, 0),
+               "O-1": (None, 1280, 1, 0), "O-2": (None, 640, 1, 1), "O-4": (None, 640, 1, 0),
+               "V-1": (800.0, 640, 1, 1), "V-3": (None, 640, 1, 1), "W-1": (None, 640, 1, 2), "H-1": (None, 640, 1, 0),
+               **{f"H-{k}": (2.0, 640, 1, 0) for k in (2, 3, 4, 5, 6, 7, 9)}, "H-8": (None, 640, 1, 0),
+               "E-1": (640.0, 640, 1, 0),
+               "N-1": (640.0, 640, 1, 0), "I-1": (640.0, 640, 1, 0), "J-1": (None, 510, 1, 0),
+               "J-2": (None, 510, 1, 0), "K-1": (1300.0, 510, 1, 0), "Q-1": (None, 600, 1, 0),
+               "M-1": (None, 640, 1, 0)}
+    _other30 = {k: (_told30.get(k), _want30.get(k)) for k in {*_told30, *_want30} if _told30.get(k) != _want30.get(k)}
+    check(_told30 == _want30,
+          f"  a county file with every fault of the State's own gives each tract once, by its own number, with its own "
+          f"acres ({_other30 or len(_told30)}, { {k: v for k, v in _pull30.items() if k != 'inventory'} })")
+    _f30 = {k: (lambda k: lambda f: _made30.get(k, {}).get(f))(k) for k in _want30}
+    _none30 = {"parcel." + f for f in ("part_rings", "shared_ground_accounts", "state_land_use", "outlines_left_out",
+                                       "legal_acres_rejected", "land_value_source", "improvement_value",
+                                       "identity_note", "county_offset_m")} | {"ownership.owner_on_record"}
+    _large30 = {k for k, (legal, drawn, *_) in _want30.items() if (legal or drawn) >= 500}
+    check([sorted(_none30 & {*_made30[k]}) for k in ("R-1", "T-2", "U-1")]
+          == [[], [], ["parcel.shared_ground_accounts"]]
+          and _pull30["acquisition_500"] == len(_large30) < len(_want30)
+          and {x["apn"]: x["acquisition_basis"] for x in _pull30["inventory"]}
+          == {k: "legal" if v[0] else "polygon" for k, v in _want30.items()},
+          f"  a plain tract's record says nothing of parts, other accounts, codes or doubts, and the list says whose "
+          f"acres it gives ({_pull30['acquisition_500']} of {len(_want30)} at 500 acres or more to buy)")
+    check((_f30["S-1"]("parcel.land_value"), _f30["S-1"]("parcel.improvement_value"),
+           _f30["S-1"]("parcel.market_value"), _f30["S-1"]("_mkt_value"), _f30["S-1"]("parcel.state_land_use"),
+           _f30["S-1"]("_owner"),
+           _f30["S-1"]("parcel.shared_ground_accounts")) == (64_000, 16_000, 84_000, 84_000.0, "D1,E1", None,
+                                                              ["S-2", "S-3", "S-4"])
+          and "4 accounts share this tract and disagree on 1 field(s)" in (_f30["S-1"]("parcel.identity_note") or "")
+          and _f30["U-1"]("parcel.land_value") == 100_000 and _f30["U-1"]("_owner") == "MADE UP LAND LLC"
+          and _f30["P-1"]("parcel.land_value") == 90_000 and _f30["P-2"]("parcel.land_value") == 91_000
+          and len(_f30["P-1"]("parcel.part_rings")) == 2
+          and (_f30["M-1"]("parcel.land_value"), str(_f30["M-1"]("parcel.land_value_source"))[:30])
+          == (150_000, "market value less improvements"),
+          f"  values are added over the accounts on a tract, and over an account's rows only where each has its own; "
+          f"an owner the accounts dispute is left unknown; a land value is the market's less the improvements where "
+          f"none is filed ({[_f30[k]('parcel.land_value') for k in ('S-1', 'U-1', 'P-1', 'P-2', 'M-1')]})")
+    _held30 = {k: [_f30[k]("ownership." + f) for f in ("owner_on_record", "owner_public", "holding_class")]
+               for k in ("S-1", "V-3", "W-1", "U-1")}
+    check(_held30 == {"S-1": [True, None, None], "V-3": [True, None, None], "W-1": [True, True, None],
+                      "U-1": [None, None, None]},
+          f"  a tract whose accounts name different owners still has one on record, and is no developer's land where "
+          f"those who do not sell hold half of it or more ({_held30})")
+    _basis30 = {k: str(_f30[k]("parcel.acquisition_acres_basis")).split("(", 1)[-1]
+                for k in ("T-2", "P-2", "S-1", "V-3")}
+    _refused30 = {k: _f30[k]("parcel.legal_acres_rejected") for k in ("V-3", "W-1", "J-1", "Q-1", "H-1", "K-1")}
+    check(_basis30 == {"T-2": "StratMap LEGAL_AREA, 2026 roll)",
+                       "P-2": "StratMap LEGAL_AREA, 2026 roll, the sum over its rows)",
+                       "S-1": "StratMap LEGAL_AREA, 2026 roll, the sum over the 4 accounts on it)",
+                       "V-3": "no legal acreage recorded)"}
+          and str(_refused30["V-3"]).startswith("840.0 legal acres recorded over 2 of the 2 accounts on these 64")
+          and str(_refused30["V-3"]).endswith("acres: more than the land, not used")
+          and str(_refused30["W-1"]).startswith("100.0 legal acres recorded over 1 of the 3 accounts on these 64")
+          and str(_refused30["W-1"]).endswith("acres: the others record none, not used")
+          and str(_refused30["J-1"]).startswith("1,500.3 legal acres recorded on 2 accounts: the parent tract's figure")
+          and str(_refused30["Q-1"]).endswith("a unit or placeholder error, not used") and _refused30["K-1"] is None
+          and str(_refused30["H-1"]).startswith("2.0 legal acres against 64")
+          and str(_refused30["H-1"]).endswith("the land value is the boundary's: a placeholder, not used")
+          and _f30["H-3"]("parcel.acquisition_acres") == 2.0 and _f30["H-3"]("parcel.acres_discrepancy_pct") == 99.7
+          and (_f30["K-1"]("parcel.acres_discrepancy_pct") or 0) > 55,
+          f"  the record says whose acres they are, and why a recorded figure is not used ({_basis30}, {_refused30})")
+    check(_f30["E-1"]("parcel.outlines_left_out") == "1 in Crockett County, which has a file of its own"
+          and _f30["I-1"]("parcel.county_geom") == "Irion" and (_f30["I-1"]("parcel.county_offset_m") or 0) > 5_000
+          and _f30["I-1"]("parcel.outlines_left_out") is None and _pull30["outlines_elsewhere"] == 3
+          and _pull30["rows_without_a_number"] == 7 and _pull30["accounts_folded"] == 9,
+          f"  an outline in a county with a file of its own is left to it, and the record and the ledger say so; one "
+          f"in a county without a file stays, marked as the converter marks it "
+          f"({ {k: v for k, v in _pull30.items() if k != 'inventory'} })")
+
+    # what a pull may write over
+    _t30 = lambda name: os.path.getmtime(os.path.join(_dir30, name))
+    _was30 = open(os.path.join(_dir30, "Reagan.json"), "rb").read()
+    _twice30 = _lt30.pull_county(_res30, 500.0, _filed30)
+    _files30[_res30["resource"]] = _rows30[:1]
+    _anew30 = _lt30.pull_county(_res30, 500.0, _filed30, True)
+    _less30 = sorted(_cad30.load(os.path.join(_dir30, "Reagan.json")))
+    _cad30.write(os.path.join(_dir30, "Upton.json"), {"1": {"_owner": "MADE UP LAND LLC"}})
+    _files30["x/stratmap26-landparcels_48461_lp.zip"] = _rows30[:1]
+    _upton30 = {"resource": "x/stratmap26-landparcels_48461_lp.zip", "area_type_name": "Upton"}
+    _full30 = _lt30.pull_county(_upton30, 500.0, _filed30, True)
+    check("skipped" in _twice30 and _anew30.get("tracts") == 1 and _less30 == ["R-1"] and "skipped" in _full30
+          and sorted(_cad30.load(os.path.join(_dir30, "Upton.json"))) == ["1"],
+          f"  a county pulled before is pulled anew only when asked, and a county file this pull did not write is "
+          f"never written over ({_twice30.get('skipped')}; {_less30}; {_full30.get('skipped')})")
+    _open30 = _lt30.INVENTORY
+    with contextlib30.redirect_stdout(_io30.StringIO()) as _said30:
+        for _r30 in (*({**_pull30, "inventory": list(_pull30["inventory"])} for _ in range(2)), dict(_full30),
+                     {"county": "Reagan", "error": "download failed"}):
+            _lt30._record(_r30)
+        _lt30._record({"county": "Winkler", "error": "download failed"})
+    _rows30b, _led30 = _lt30.read_inventory(), _lt30._ledger_load()
+    check([x["apn"] for x in _rows30b] == sorted(_want30) and list(_rows30b[0]) == _lt30.INV_COLS
+          and {x["apn"]: x["accounts"] for x in _rows30b if x["accounts"] != "1"}
+          == {"S-1": "4", "U-1": "2", "V-1": "2", "V-3": "2", "W-1": "3", "O-2": "2"}
+          and (_led30["Reagan"]["tracts"], _led30["Reagan"]["error"]) == (len(_want30), "download failed")
+          and list(_lt30._pulled()) == ["Reagan"] and "tracts" not in _led30["Winkler"],
+          f"  the list has a row a tract, with the accounts on it, and a pull that fails leaves the county as it was "
+          f"({len(_rows30b)} rows, {sorted(_led30)})")
+
+    # a tract over a county line, on both rolls, each with the whole of it drawn
+    def _run30(*words):
+        with contextlib30.redirect_stdout(_io30.StringIO()) as said, _patch30(sys, "argv", ["large_tracts.py", *words]):
+            try:
+                _lt30.main()
+            except SystemExit as e:
+                return e.code, said.getvalue()
+        return 0, said.getvalue()
+    for _n30 in ("Reagan.json", "Upton.json", ".ledger.json"):
+        os.unlink(os.path.join(_dir30, _n30))
+    os.unlink(_lt30.INVENTORY)
+    # Reagan's roll: L-1 and L-2 on one tract whose middle lies in Irion, L-5 in Reagan; Irion's: L-7 and L-4 on the
+    # same two, drawn 20 metres off. L-3 and L-8 are 400 metres apart, of one size, and two tracts.
+    _line30 = _at30(640, -101.262, 31.3)
+    for _c30, _rs30 in (("Reagan", [_row30("L-1", "1", _line30, 640.0), _row30("L-2", "2", _again30(_line30, 2), 640.0),
+                                    _row30("L-3", "3", _at30(640, -101.262, 31.36), 640.0),
+                                    _row30("L-5", "5", _at30(640, -101.285, 31.2001), 640.0)]),
+                        ("Irion", [_row30("L-7", "7", _again30(_line30, 1), 640.0),
+                                   _row30("L-8", "8", _at30(640, -101.262, 31.364), 640.0),
+                                   _row30("L-4", "4", _at30(640, -101.285, 31.1999), 640.0)])):
+        _files30[f"x/lp_{_c30}_lp.zip"] = _rs30
+        with contextlib30.redirect_stdout(_io30.StringIO()):
+            _lt30._record(_lt30.pull_county({"resource": f"x/lp_{_c30}_lp.zip", "area_type_name": _c30}, 500.0,
+                                            frozenset({"Reagan", "Irion"})))
+    _before30 = {(x["county"], x["apn"]): x["accounts"] for x in _lt30.read_inventory()}
+    _said30 = [_run30("dedupe"), _run30("dedupe"), _run30("inventory"), _run30("check")]
+    _after30 = {(x["county"], x["apn"]): x["accounts"] for x in _lt30.read_inventory()}
+    _l30 = next(x for x in _lt30.read_inventory() if x["apn"] == "L-7")
+    check(_before30 == {("Reagan", "L-1"): "2", ("Reagan", "L-3"): "1", ("Reagan", "L-5"): "1", ("Irion", "L-7"): "1",
+                        ("Irion", "L-8"): "1", ("Irion", "L-4"): "1"}
+          and _after30 == {("Reagan", "L-3"): "1", ("Reagan", "L-5"): "2", ("Irion", "L-7"): "3", ("Irion", "L-8"): "1"}
+          and _cad30.load(os.path.join(_dir30, "Irion.json"))["L-7"]["parcel.shared_ground_accounts"]
+          == ["Reagan County L-1", "Reagan County L-2"]
+          and "Reagan L-1: the same land as Irion L-7, which lies in Irion" in _said30[0][1]
+          and _said30[1][1].startswith("0 tracts")
+          and _said30[3][0] == 1 and _said30[3][1].count("\n") == 1
+          and _said30[3][1].startswith("no tract listed in 251 counties: Anderson, ") and "Donley" not in _said30[3][1]
+          and [_l30[k] for k in ("accounts", "apn")] == ["3", "L-7"],
+          f"  a tract over a county line that stands on both rolls is listed once, in the county its middle lies in, "
+          f"with the other's accounts ({_before30} -> {_after30})")
+    _good30 = _lt30.read_inventory()
+    _edge30 = [{**next(x for x in _good30 if x["apn"] == "L-7"), "apn": n, "lon": lon, "lat": lat}
+               for n, lon, lat in (("e", "-101.262480", "31.304480"), ("f", "-101.262520", "31.304520"))]
+    _apart30 = [{**_edge30[0], "apn": n, **v} for n, v in (
+        ("e", {}), ("50 metres east", {"lon": "-101.261980"}), ("50 metres north", {"lat": "31.304980"}),
+        ("a hundredth larger", {"polygon_acres": str(float(_edge30[0]["polygon_acres"]) * 1.01)}))]
+    _both30c = {c: v for c, v in _cs30.shapes().items() if c in ("Reagan", "Irion")}
+    with _patch30(_cs30, "shapes", lambda: _both30c):
+        _sound30 = _run30("check")
+    _wrong30 = {"listed 2 times": {"lat": "31.23"}, "a tract in the Gulf": {"apn": "g", "lon": "-94.0", "lat": "27.5"},
+                "not an account number": {"apn": "0", "lat": "31.2"},
+                "no measure reaches 500 acres": {"apn": "a", "lat": "31.21", "polygon_acres": "499.9",
+                                                 "legal_acres": ""},
+                "km outside the county": {"apn": "b", "lon": "-101.6"},
+                "the same land as Irion L-7": {"apn": "c", "county": "Reagan", "pieces": "3"},
+                "acres listed, and the county has": {"apn": "d", "lat": "31.22", "polygon_acres": "900000"}}
+    _found30 = {k: _lt30.faults([*_good30, {**next(x for x in _good30 if x["apn"] == "L-7"), **v}])
+                for k, v in _wrong30.items()}
+    _lt30.write_inventory([*_good30, {**_good30[0], "apn": "0", "lat": "31.2"}])
+    _gulf30 = _found30.pop("a tract in the Gulf")
+    check(_lt30.faults(_good30) == [] and all(len(v) == 1 and k in v[0] for k, v in _found30.items())
+          and len(_gulf30) == 1 and "km outside the county" in _gulf30[0]
+          and _lt30.faults(_edge30) == ["Irion f: the same land as Irion e"] and _lt30.faults(_apart30) == []
+          and _sound30 == (0, "none of the faults that this looks for is in the list\n")
+          and _run30("check")[1].startswith("Irion 0: not an account number\nno tract listed in 251 counties"),
+          f"  the check of the list finds each thing it must not hold, and nothing in a sound one ({_found30})")
+    # a county pulled before whose file is another source's now: its rows stay, and that file's are not read
+    _cad30.write(os.path.join(_dir30, "Reagan.json"), {"1": {"_owner": "MADE UP LAND LLC"}})
+    _lt30.write_inventory(_good30)
+    with contextlib30.redirect_stdout(_io30.StringIO()):
+        _lt30._record(_lt30.pull_county({"resource": "x/lp_Reagan_lp.zip", "area_type_name": "Reagan"}, 500.0,
+                                        frozenset({"Reagan", "Irion"}), True))
+    _entry30, _again30b, _stay30 = _lt30._ledger_load()["Reagan"], _run30("inventory"), _lt30.read_inventory()
+    check("skipped" in _entry30 and _entry30.get("tracts") == 2 and _stay30 == _good30 and "Reagan" in _again30b[1],
+          f"  a county whose file came from another source after its pull keeps its rows in the list "
+          f"({len(_stay30)} of {len(_good30)})")
+    # the screen's own passes over a county: once, and again when its tracts are pulled anew
+    _ss30 = __import__("statewide_screen")
+    _oct30, _dec30 = "2026-10-08T10:00:00", "2026-12-27T10:00:00"
+    _kept30 = {"pulled": {c: {"tracts": 3, "at": _dec30 if c in "BE" else _oct30} for c in "ABCDE"},
+               "local": {c: {"ccn": "ok", "city": "FAILED: x" if c == "D" else "ok", "at": "2026-10-08T12:00:00"}
+                         for c in "ABDF"} | {"E": {"ccn": "ok", "city": "ok"}}}
+    for _n30, _v30b in _kept30.items():
+        with open(os.path.join(_dir30, _n30 + ".json"), "w") as _fh30:
+            json.dump(_v30b, _fh30)
+    with _mp30.multiple(_ss30, LARGE_LEDGER=os.path.join(_dir30, "pulled.json"),
+                        LOCAL_LEDGER=os.path.join(_dir30, "local.json"), _run=lambda args: (0, "")):
+        _todo30, _ran30 = _ss30.undone(list("ABCDEF")), _ss30.local_county("A")
+        os.unlink(os.path.join(_dir30, "local.json"))
+        _first30 = _ss30.undone(list("AB"))
+    check(_todo30 == list("BCDE") and _first30 == list("AB") and _ran30["ccn"] == _ran30["city"] == "ok"
+          and _ran30["at"] > _dec30[:10],
+          f"  a county whose tracts are pulled anew is stamped anew by the screen's local passes ({_todo30})")
+    # ---- what the checks above do not reach (review of 2026-12-27)
+    # outlines that are no plain square, figures near each limit, and rows the converter holds back
+    _xy30 = iter([(-101.72 + .07 * i, 31.14 + .06 * j) for j in range(8) for i in range(6)])
+
+    def _put30(acres, *more, dx=0.0, **how):
+        """An outline of so many acres in a free place of Reagan County, with others in it."""
+        x, y = next(_xy30)
+        return [r for a, turn in ((acres, 1), *more) for r in _at30(a, x + dx, y, turn=turn, **how)], (x, y)
+    _hole30b, _ = _put30(1280, (320, -1))
+    _pair30 = [*_put30(300)[0], *_put30(300)[0]]
+    _bx30, _by30 = next(_xy30)
+    _tie30 = [[[_bx30 + .011 * a, _by30 + .011 * b] for a, b in ((-1, -1), (1, 1), (1, -1), (-1, 1), (-1, -1))]]
+    (_big30, _bigxy30), (_one30, _), (_two30, _) = _put30(520), _put30(320), _put30(320)
+    (_al30, _), (_ov30, _), (_si30, _), (_sg30, _sgxy30) = (_put30(640) for _ in range(4))
+    _limit30 = [
+        _row30("HO-1", "1", _hole30b), _row30("TW-1", "2", _pair30), _row30("BT-1", "3", _tie30),
+        *(_row30("PC-1", "4", d, LAND_VALUE=v, OWNER_NAME=f"INVENTED HOLDINGS {k} LP")
+          for k, (d, v) in enumerate(((_put30(100)[0], -9e6), (_big30, 50_000.0), (_put30(60)[0], "")))),
+        *(_row30("RO-1", "5", d, 320.0, LEGAL_DESC=f"SHARE {k}")
+          for d, k in ((_one30, 1), (_again30(_one30, 1), 1), (_two30, 2))),
+        _row30("RA-1", "6", _put30(640)[0], 6_000.0), _row30("RA-2", "7", _put30(640)[0], 14_000.0),
+        _row30("UN-1", "8", _put30(640)[0], 640 * 43_560.0, LGL_AREA_U="SQUARE FEET"),
+        *(_row30(f"AL-{k}", f"1{k}", _al30, a) for k, a in ((2, 850.0), (1, 800.0))),
+        *(_row30(f"OV-{k}", f"2{k}", _ov30, a) for k, a in ((1, 360.0), (2, 400.0))),
+        *(_row30(f"SI-{k}", f"3{k}", _si30, a, LEGAL_DESC=f"SHARE {k}") for k, a in ((1, 500.0), (2, ""))),
+        *(_row30(f"PA-{k}", f"4{k}", _put30(520)[0], 1_144.0) for k in (1, 2)),
+        *(_row30(f"SG-{k}", f"5{k}", _at30(640, _sgxy30[0] + .002 * k, _sgxy30[1])) for k in (0, 1)),
+        # no owner, no description, no value, far outside the county in one without a file: a shell of the converter's
+        _row30("", "777", _at30(640, -101.0, 31.4), OWNER_NAME="")]
+    _limit30[0]["TAX_YEAR"] = ""
+    _files30[_res30["resource"]] = _limit30
+    for _n30 in ("Reagan.json", "Irion.json", ".ledger.json"):
+        os.unlink(os.path.join(_dir30, _n30))
+    _far30 = _lt30.pull_county(_res30, 500.0, _filed30)
+    _made30 = _cad30.load(os.path.join(_dir30, "Reagan.json")) if "error" not in _far30 else {}
+    _told30 = _tell30(_made30)
+    _want30b = {"HO-1": (None, 960, 1, 0), "TW-1": (None, 600, 2, 0), "BT-1": (None, 630, 1, 0),
+                "PC-1": (None, 680, 3, 0), "RO-1": (640.0, 640, 2, 0), "RA-1": (6000.0, 640, 1, 0),
+                "RA-2": (None, 640, 1, 0), "UN-1": (640.0, 640, 1, 0), "AL-1": (None, 640, 1, 1),
+                "OV-1": (None, 640, 1, 1), "SI-1": (None, 640, 1, 1), "PA-1": (None, 520, 1, 0),
+                "PA-2": (None, 520, 1, 0), "SG-0": (None, 640, 1, 0), "SG-1": (None, 640, 1, 0)}
+    _odd30 = {k: (_told30.get(k), _want30b.get(k)) for k in {*_told30, *_want30b} if _told30.get(k) != _want30b.get(k)}
+    _pc30 = _made30.get("PC-1", {})
+    check(_told30 == _want30b and round(_lt30._poly_acres(_pc30["rings"]) / 10) == 52
+          and abs(_pc30["location.lon"] - _bigxy30[0]) < 1e-4 and _pc30["_owner"] == "INVENTED HOLDINGS 1 LP"
+          and _pc30["parcel.land_value"] == 50_000 and _made30["SI-1"].get("_legal") is None
+          and _far30["tax_year"] == "2026" and not os.listdir(_lt30.SRC),
+          f"  holes, outlines in parts, outlines that cross themselves, a piece's own rows, and figures on either side "
+          f"of each limit ({_odd30 or len(_told30)}, { {k: v for k, v in _far30.items() if k != 'inventory'} })")
+
+    # a county that cannot be read, one without a large tract, and a size the catalogue has wrong
+    _asked30: list = []
+
+    def _late30(url, dest, tries=3, expect=None):
+        _asked30.append(expect)
+        return expect is None and _fetch30(url, dest)
+    _none30 = {"resource": "x/lp_none_lp.zip", "area_type_name": "Irion", "filesize": 9}
+    _files30[_none30["resource"]] = [_row30("Y-1", "93", _at30(100), 90.0)]
+    with _patch30(_lt30, "fetch", _late30):
+        _small30 = _lt30.pull_county(_none30, 500.0, _filed30)
+    with _patch30(_lt30, "fetch", lambda url, dest, tries=3, expect=None: bool(open(dest, "wb").write(b"PK no zip"))):
+        _broken30 = _lt30.pull_county(_none30, 500.0, _filed30)
+    check(_small30.get("tracts") == 0 and _asked30 == [9, None] and "BadZipFile" in _broken30.get("error", "")
+          and not os.listdir(_lt30.SRC),
+          f"  a county without a large tract is one of none, a broken archive is that county's error, and a size the "
+          f"catalogue has wrong is not asked for twice ({_small30}, {_broken30})")
+
+    # the command line: which counties it pulls, with what, and what the ledger and the list say after
+    class _Here30:
+        """The workers' pool, in this process, each job done when it is asked for."""
+        def __init__(self, max_workers=None): pass
+        def __enter__(self): return self
+        def __exit__(self, *gone): return False
+        submit = staticmethod(lambda f, *a: type("Job", (), {"result": lambda _s: f(*a), "cancel": lambda _s: None})())
+    _cat30 = [{"resource": f"x/lp_{c}_lp.zip", "area_type_name": c} for c in ("Texas", "Reagan", "Upton", "Irion")]
+    _calls30: list = []
+
+    def _pulls30(res, floor, filed, again):
+        _calls30.append((res["area_type_name"], floor, len(filed), again))
+        return {"county": res["area_type_name"], "tracts": 0, "inventory": []}
+    _went30 = {}
+    with _mp30.multiple(_lt30, ProcessPoolExecutor=_Here30, as_completed=lambda jobs: jobs, catalogue=lambda: _cat30,
+                        pull_county=_pulls30):
+        for _w30b in ("--all", "--all --redo-errors", "--all --again", "--counties Reagan",
+                      "--counties Reagan, --again", "--counties Irion --min-acres 600"):
+            with open(_lt30.LEDGER, "w") as _fh30:
+                json.dump({"Reagan": {"tracts": 3}, "Upton": {"tracts": 2, "error": "x"}}, _fh30)
+            _cad30.write(os.path.join(_dir30, "Upton.json"), {})
+            _calls30.clear()
+            _run30("pull", *_w30b.split())
+            _went30[_w30b] = list(_calls30)
+        _led30b, _stat30 = _lt30._ledger_load(), _run30("status")[1]
+        with open(_lt30.LEDGER, "w") as _fh30:
+            json.dump({"Reagan": {"tracts": 3}, "Irion": {"error": "x"}}, _fh30)
+        _stat30 += _run30("status")[1]
+        with open(_lt30.LEDGER, "w") as _fh30:
+            json.dump(_led30b, _fh30)
+        os.unlink(os.path.join(_dir30, "Upton.json"))
+        _calls30.clear()
+        _run30("pull", "--all")
+        _went30["with Upton's file gone"] = [c for c, *_ in _calls30]
+    check(_went30 == {"--all": [("Irion", 500.0, 4, True)],
+                      "--all --redo-errors": [("Upton", 500.0, 4, True), ("Irion", 500.0, 4, True)],
+                      "--all --again": [(c, 500.0, 4, True) for c in ("Reagan", "Upton", "Irion")],
+                      "--counties Reagan": [], "--counties Reagan, --again": [("Reagan", 500.0, 4, True)],
+                      "--counties Irion --min-acres 600": [("Irion", 600.0, 4, True)],
+                      "with Upton's file gone": ["Upton"]}
+          and re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d", _led30b["Irion"].get("at") or "") is not None
+          and "errors: ['Upton']" in _stat30
+          and "1 counties pulled, 3 tracts; errors: ['Irion']" in _stat30,
+          f"  the command line pulls the counties it is asked for, once or again or where a file is gone, and the "
+          f"ledger keeps the hour "
+          f"({_went30}, {_stat30.strip()})")
+    check({x["tax_year"] for x in _good30} == {"2026"}
+          and any("the same land as" in s for s in _lt30.faults([
+              _good30[0], {**_good30[0], "apn": "near", "lon": f"{float(_good30[0]['lon']) + 5e-5:.6f}",
+                           "polygon_acres": str(float(_good30[0]["polygon_acres"]) * 1.001)}])),
+          "  the list built from the county files keeps the roll's year, and its check knows a tract drawn five metres "
+          "off")
+
+    # ---- an archive in two parts, a parent's parts and a section drawn in part, values filed as text, runs that stop
+    def _clear30():
+        for n in os.listdir(_dir30):
+            if n.endswith((".json", ".tmp")):
+                os.unlink(os.path.join(_dir30, n))
+        if os.path.exists(_lt30.INVENTORY):
+            os.unlink(_lt30.INVENTORY)
+
+    def _county30(name, *parts):
+        """One county's file, in one part or more, through the pull: {number: record}, and what the pull said."""
+        _clear30()
+        with _patch30(_lt30, "fetch", lambda url, dest, tries=3, expect=None: _archive30(dest, *parts)):
+            said = _lt30.pull_county({"resource": f"x/lp_{name}_lp.zip", "area_type_name": name}, 500.0, _filed30)
+        said.pop("inventory", None)
+        return (_cad30.load(os.path.join(_dir30, name + ".json")) if said.get("tracts") else {}), said
+    _k30 = iter([(-101.72 + .06 * i, 31.14 + .05 * j) for j in range(9) for i in range(7)])
+    _north30, _south30, _half30a, _half30b = (_at30(a, *next(_k30)) for a in (640, 700, 520, 560))
+    _first30b = [_row30("", "1", _north30, 640.0, TAX_YEAR=""),
+                 _row30("", "2", _half30a, 520.0, TAX_YEAR="", LAND_VALUE=9_000.0)]
+    _second30 = [_row30("", "3", _south30, 700.0), _row30("", "2", _half30b, 560.0, LAND_VALUE=8_000.0),
+                 _row30("", "4", _again30(_north30, 1), 640.0), _row30("", "5", _at30(20, *next(_k30)))]
+    _made30, _both30 = _county30("Reagan", _first30b, _second30)
+    _told30 = _tell30(_made30)
+    check(_told30 == {"1": (640.0, 640, 1, 1), "2": (1080.0, 1080, 2, 0), "3": (700.0, 700, 1, 0)}
+          and _made30["2"]["parcel.land_value"] == 17_000 and _both30["rows"] == 6 and _both30["tax_year"] == "2026",
+          f"  an archive in two parts (Harris: east and west) is read whole, one tract an account and one a piece of "
+          f"land over both ({_told30}, {_both30})")
+    _kept30f = _F30[-1]
+    try:                                                  # and two parts with different columns are no one table
+        _one30z, _other30z = (os.path.join(_dir30, f"{n}.zip") for n in "ab")
+        _archive30(_one30z, _second30)
+        _F30[-1] = ("TAX_YEAR", "C", 6, 0)
+        _archive30(_other30z, _second30)
+    finally:
+        _F30[-1] = _kept30f
+    with _zf30.ZipFile(_one30z) as _za30, _zf30.ZipFile(_other30z) as _zb30, \
+            _zf30.ZipFile(os.path.join(_dir30, "c.zip"), "w") as _zc30:
+        for _n30 in _za30.namelist():
+            _zc30.writestr(_n30, _za30.read(_n30))
+            _zc30.writestr("x" + _n30, _zb30.read(_n30))
+    with _zf30.ZipFile(os.path.join(_dir30, "c.zip")) as _zc30:
+        try:
+            _odd30t = str(len(_lt30.Table(_zc30).rows))
+        except ValueError as e:
+            _odd30t = str(e)
+    check(_odd30t == "the archive's shapefiles have different columns",
+          f"  parts of different columns are told ({_odd30t})")
+
+    # numbers cut to their column's ten characters (Culberson, November 2026): two sections under one; a tract in two
+    # pieces, each with the whole's acres; one outline drawn twice; and small ones that are no large tract together
+    _kept30f, _F30[0] = _F30[0], ("PROP_ID", "C", 10, 0)
+    try:
+        _a30, _b30, _c30, _d30, _e30 = (_at30(a, *next(_k30)) for a in (640, 700, 330, 340, 610))
+        _made30, _cut30c = _county30("Reagan", [
+            _row30("", "00011-0002", _a30, 640.0, LAND_VALUE=1_000.0),
+            _row30("", "00011-0002", _b30, 700.0, LAND_VALUE=2_000.0),
+            _row30("", "00011-0003", _c30, 670.0), _row30("", "00011-0003", _d30, 670.0),
+            _row30("", "00011-0004", _e30, 610.0), _row30("", "00011-0004", _again30(_e30, 1), 610.0),
+            *(_row30("", "00011-0005", _at30(210, *next(_k30)), 210.0) for _ in range(3)),
+            _row30("", "777", _at30(260, *next(_k30)), 260.0), _row30("", "777", _at30(260, *next(_k30)), 260.0)])
+    finally:
+        _F30[0] = _kept30f
+    _told30 = {k: (r.get("parcel.legal_acres"), round(r["parcel.gross_acres"] / 10) * 10, r["parcel.pieces"],
+                   r.get("parcel.land_value")) for k, r in _made30.items()}
+    check(_told30 == {"00011-0002": (640.0, 640, 1, 1000), "00011-0002_2": (700.0, 700, 1, 2000),
+                      "00011-0003": (670.0, 670, 2, None), "00011-0004": (610.0, 610, 1, None),
+                      "777": (260.0, 520, 2, None)}
+          and _lt30.accounts_of([["R-1", "9"], ["", "R-1"], ["7", "1"], ["7", "2"], ["7", "R-1"], ["", "<New Parcel>"],
+                                 ["", "0.00000000"], ["1.5", ""]], _ix30)
+          == [("R-1", False), ("", False), ("1", True), ("2", True), ("", False), ("", False), ("", False),
+              ("1.5", False)],
+          f"  accounts that stand under one cut number are told apart, and a row whose number is another's is not "
+          f"added to it ({_told30}, {_cut30c.get('error')})")
+
+    # a file without a property number (Terrell): one GEO_ID over the outlines of three owners, one of them drawn
+    # again; over two pieces of one owner; over two that are no large tract each; and on one outline for two owners
+    _o30 = [f"INVENTED HOLDINGS {k} LP" for k in range(4)]
+    _a30, _b30, _c30, _d30, _e30, _f30b, _g30, _h30 = (
+        _at30(a, *next(_k30)) for a in (640, 700, 100, 330, 340, 620, 300, 310))
+    _made30, _bare30 = _county30("Reagan", [
+        _row30("S-17", "", _a30, 640.0, OWNER_NAME=_o30[1], LAND_VALUE=1_000.0),
+        _row30("S-17", "", _b30, 700.0, OWNER_NAME=_o30[2], LAND_VALUE=2_000.0),
+        _row30("S-17", "", _c30, 100.0, OWNER_NAME=_o30[3], LAND_VALUE=300.0),
+        _row30("S-17", "", _again30(_b30, 1), 700.0, OWNER_NAME=_o30[2], LAND_VALUE=2_000.0),
+        _row30("S-18", "", _d30, 670.0), _row30("S-18", "", _e30, 670.0),
+        _row30("S-19", "", _g30, 300.0, OWNER_NAME=_o30[1]), _row30("S-19", "", _h30, 310.0, OWNER_NAME=_o30[2]),
+        *(_row30("S-20", "", _f30b, 310.0, OWNER_NAME=o) for o in _o30[:2])])
+    _told30 = {k: (r.get("parcel.legal_acres"), round(r["parcel.gross_acres"] / 10) * 10, r["parcel.pieces"],
+                   r.get("parcel.land_value"), str(r.get("_owner"))[-4:]) for k, r in _made30.items()}
+    _reads30: list[int] = []
+    _bx30b = [(0, 0, 1, 1), (1, 0, 2, 1), (2, 0, 3, 1), (3, 0, 4, 1), (4, 0, 5, 1), (5, 0, 6, 1), (5, 0, 6, 1)]
+    _names30 = ["", "A", "B", "C", "A", "C", "D"]
+    _apart30c = [_lt30.told_by_owner(rows, numbered.__contains__, _bx30b.__getitem__,
+                                     lambda i: (_reads30.append(i), _names30[i])[1]) for rows, numbered in (
+        ({"S": [0, 1, 2, 3, 4, 5, 6]}, ()), ({"S": [1, 2, 3], "T": [5, 6]}, (3,)), ({"S": [1, 4], "T": [2, 0]}, ()),
+        ({"S": [2, 6, 3, 1]}, ()))]
+    check(_told30 == {"S-17": (640.0, 640, 1, 1000, "1 LP"), "S-17_2": (700.0, 700, 1, 2000, "2 LP"),
+                      "S-18": (670.0, 670, 2, None, " LLC"), "S-20": (620.0, 620, 1, None, "None")}
+          and _bare30["accounts_by_owner"] == 3
+          and _apart30c == [{"S": [0, 1, 4], "S_2": [2], "S_3": [3, 5, 6]}, {"S": [1, 2, 3], "T": [5, 6]},
+                            {"S": [1, 4], "T": [2, 0]}, {"S": [1], "S_2": [2], "S_3": [3], "S_4": [6]}]
+          and _reads30 == [0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 4, 1, 2, 3, 6],
+          f"  where no property number stands under a GEO_ID, outlines that share neither an owner nor a box are "
+          f"accounts of their own, one without a name stays, and no name is read where there is nothing to tell "
+          f"apart ({_told30}, {_apart30c}, {_reads30}, {_bare30.get('error')})")
+
+    # the rolls of two years in one file (Wharton): each account twice, with another year's values
+    _made30, _years30 = _county30("Reagan", [
+        _row30("", f"1{k}", d, 640.0, LAND_VALUE=v, IMP_VALUE=i, MKT_VALUE=v + i) for k in range(12)
+        for d in [_at30(640, -101.72 + .06 * (k % 6), 31.15 + .06 * (k // 6))] for v, i in ((5e4, 9e3), (3e4, 9.5e3))])
+    check(len(_made30) == 12 and {(r["parcel.land_value"], r["parcel.improvement_value"], r["parcel.market_value"])
+                                  for r in _made30.values()} == {(50_000, 9_500, 59_000)},
+          f"  a file that holds the rolls of two years gives each tract one, with the larger of each value "
+          f"({_years30})")
+
+    # most of a holding not drawn (Trinity), at the county's price and at three times it; two side by side with one
+    # figure, and one beside the tract that it is a corner of; a homesite's LAND_VALUE beside the ranch's market
+    # value; a small account on the ground of a large one that its box does not show; and three that reach 500 acres
+    # only together
+    _g30b, _h30b = _at30(480, *next(_k30)), _at30(490, *next(_k30))
+    (_two30x, _two30y), (_sec30x, _sec30y) = next(_k30), next(_k30)
+    _made30, _far30b = _county30("Reagan", [
+        *(_row30("", str(k), _at30(700, *next(_k30)), 700.0, LAND_VALUE=70_000.0) for k in range(6)),
+        _row30("", "11", _at30(68, *next(_k30)), 9_000.0, LAND_VALUE=900_000.0),
+        _row30("", "12", _at30(68, *next(_k30)), 8_000.0, LAND_VALUE=2_400_000.0),
+        *(_row30("", f"3{k}", _at30(20, _two30x + .006 * k, _two30y), 800.0, LAND_VALUE=80_000.0 + k) for k in (0, 1)),
+        _row30("", "17", _at30(720, _sec30x, _sec30y), 720.0, LAND_VALUE=72_000.0),
+        _row30("", "18", _at30(20, _sec30x + .014, _sec30y), 720.0, LAND_VALUE=72_000.0),
+        _row30("", "13", _at30(660, *next(_k30)), 660.0, LAND_VALUE=1_000.0, IMP_VALUE=4_000.0, MKT_VALUE=71_000.0),
+        _row30("", "14", _g30b, 640.0, LAND_VALUE=64_000.0), _row30("", "15", _again30(_g30b, 1), 20.0),
+        *(_row30("", f"2{k}", _h30b, 170.0) for k in range(3))])
+    _told30 = {k: (r.get("parcel.legal_acres"), round(r["parcel.gross_acres"] / 10) * 10, r.get("parcel.land_value"),
+                   len(r.get("parcel.shared_ground_accounts") or [])) for k, r in _made30.items() if len(k) > 1}
+    check(_told30 == {"11": (9_000.0, 70, 900_000, 0), "13": (660.0, 660, 67_000, 0), "14": (640.0, 480, 64_000, 1),
+                      "17": (720.0, 720, 72_000, 0), "20": (510.0, 490, None, 2)}
+          and _made30["13"]["parcel.land_value_source"] == "market value less improvements (the district's "
+          "LAND_VALUE, 1,000 dollars, is under a quarter of it: a homesite's)",
+          f"  a holding of which hardly anything is drawn is listed at the acres its value bears out, a ranch at the "
+          f"whole of its worth, and a tract with every account on its ground ({_told30}, {_far30b.get('error')})")
+
+    # a district's code over a dozen strips of 50 acres, a mile and more apart, with nothing recorded, and the same
+    # dozen with a value; a dozen side by side; and one of three pieces
+    _made30, _codes30 = _county30("Reagan", [
+        *[_row30("", "9001", _at30(50, -101.75 + .035 * k, 31.15)) for k in range(12)],
+        *[_row30("", "9002", _at30(50, -101.75 + .035 * k, 31.20), LAND_VALUE=100.0) for k in range(12)],
+        *[_row30("", "9003", _at30(50, -101.75 + .006 * (k % 4), 31.25 + .006 * (k // 4))) for k in range(12)],
+        *[_row30("", "9004", _at30(200, -101.75 + .05 * k, 31.30)) for k in range(3)]])
+    check(sorted(_made30) == ["9002", "9003", "9004"] and _made30["9002"]["parcel.pieces"] == 12
+          and _codes30["codes"] == 1,
+          f"  a code over scattered strips with nothing recorded is no tract ({sorted(_made30)}, "
+          f"{_codes30.get('error')})")
+
+    # 640 acres on many accounts of a county where an acre is worth 100. Two (PT) are parts of one tract, drawn side by
+    # side, each with the whole's acres and value; two (PV) make up another, each with half the acres' value and more;
+    # two (NX) lie side by side, of different values, and make up no section. SE-0 is a section with a third of it drawn
+    # and the value of all; SE-1 has the value of what is drawn, SE-2 none; SE-9 lies next to a whole section
+    _px30, _py30 = next(_k30)
+    _part30 = [_at30(210, _px30, _py30), _at30(210, _px30 + .0101, _py30)]
+    (_vx30, _vy30), (_nx30, _ny30) = next(_k30), next(_k30)
+    _made30p = [_at30(300, _vx30, _vy30), _at30(300, _vx30 + .0124, _vy30)]
+    _next30p = [_at30(210, _nx30, _ny30), _at30(210, _nx30 + .0101, _ny30)]
+    _hx30, _hy30 = next(_k30)                                 # two parts of 700 acres, of 520 (PH) and of 180
+    _most30p = [_at30(520, _hx30, _hy30), _at30(180, _hx30 + .0137, _hy30)]
+    _alone30 = [_at30(210, *next(_k30)) for _ in range(3)]
+    _sx30, _sy30 = next(_k30)
+    _rows30p = [
+        *(_row30(f"R-{k}", f"1{k}", _at30(700, *next(_k30)), 700.0, LAND_VALUE=70_000.0) for k in range(5)),
+        *(_row30(f"PT-{k}", f"2{k}", d, 640.0, LAND_VALUE=64_000.0) for k, d in enumerate(_part30)),
+        *(_row30(f"PV-{k}", f"5{k}", d, 640.0, LAND_VALUE=60_000.0 + k) for k, d in enumerate(_made30p)),
+        *(_row30(f"NX-{k}", f"6{k}", d, 640.0, LAND_VALUE=63_000.0 + k) for k, d in enumerate(_next30p)),
+        *(_row30(f"PH-{k}", f"7{k}", d, 700.4, LAND_VALUE=70_000.0 - k) for k, d in enumerate(_most30p)),
+        *(_row30(f"SE-{k}", f"3{k}", d, 640.0, LAND_VALUE=v) for k, (d, v) in enumerate(zip(
+            _alone30, (64_000.0, 21_000.0, "")))),
+        _row30("SE-9", "39", _at30(300, _sx30, _sy30), 640.0, LAND_VALUE=64_000.0),
+        _row30("WH-1", "41", _at30(640, _sx30 + .018, _sy30), 640.0, LAND_VALUE=64_000.0)]
+    _made30, _par30 = _county30("Reagan", _rows30p)
+    _got30p = {k: r.get("parcel.legal_acres") for k, r in _made30.items() if not k.startswith("R-")}
+    check(_got30p == {"NX-0": 640.0, "NX-1": 640.0, "SE-0": 640.0, "SE-9": 640.0, "WH-1": 640.0, "PH-0": None},
+          f"  a figure that other accounts record too is the tract's own where its land value bears it out, unless it "
+          f"and those beside it make up the figure or have one value too ({_got30p}, {_par30.get('error')})")
+    check([_lt30._value([v], {"LAND_VALUE": 0}, "LAND_VALUE")
+           for v in ("$1,234,567.50", "640", 12.5, "", None, "N/A", "-3")]
+          == [1234567.5, 640.0, 12.5, 0.0, 0.0, 0.0, 0.0],
+          "  a value filed as text with a dollar sign and commas is read, and one that is no number is none")
+    _ix30s = {"LEGAL_AREA": 0}
+    with _patch30(_lt30, "FAR_FEW", 0):
+        _sums30 = _lt30.select_accounts(
+            [["520"], ["520"], ["520"], ["700"], ["700"]], _ix30s, [(k, False) for k in "AAABB"],
+            [(-101.5, 31.2, -101.5 + w, 31.2 + w) for w in (.002, .002, .002, .001, .001)].__getitem__, 500)
+    _boxes30 = [_lt30._box_acres((-99.5, k, -99.45, k + .05)) / v for k, v in _cell30.items()]
+    check(_sums30 == {"A": [0, 1, 2]} and all(1 <= x < 1.004 for x in _boxes30),
+          f"  recorded acres are held to the outline by what one row records, not by what the rows add up to, and a "
+          f"box is never less than its outline ({_sums30}, {_boxes30})")
+
+    # runs that stop, or that find what they did not write
+    _cat30 = [{"resource": f"x/lp_{c}_lp.zip", "area_type_name": c, "filesize": 9 - k}
+              for k, c in enumerate(("Reagan", "Upton", "Irion"))]
+    _place30 = {"Reagan": (-101.5, 31.2), "Upton": (-102.05, 31.35), "Irion": (-100.98, 31.3)}
+    for _c30, (_x30, _y30) in _place30.items():
+        _files30[f"x/lp_{_c30}_lp.zip"] = [_row30(f"{_c30[0]}-{k}", str(k), _at30(640, _x30 + .05 * k, _y30), 640.0)
+                                           for k in range(2)]
+
+    def _listed30():
+        return {c: sum(x["county"] == c for x in _lt30.read_inventory()) for c in _place30}
+    with _mp30.multiple(_lt30, ProcessPoolExecutor=_Here30, as_completed=lambda jobs: jobs, catalogue=lambda: _cat30):
+        _clear30()
+        _record30 = _lt30._record
+
+        def _dies30(res):                             # stopped after the first county: the others' files are written
+            _record30(res)
+            for x in _cat30[1:]:
+                _lt30.pull_county(x, 500.0, _filed30)
+            raise KeyboardInterrupt
+        with _patch30(_lt30, "_record", _dies30):
+            try:
+                _run30("pull", "--all")
+            except KeyboardInterrupt:
+                pass
+        _stop30 = (_listed30(), sorted(_lt30._ledger_load()))
+        _go30 = _run30("pull", "--all")
+        _went30 = (_listed30(), sorted(_lt30._pulled()), "skipped" in json.dumps(_lt30._ledger_load()))
+        # a county with a file of its own now, one whose tracts are gone, and one whose file is cut short
+        _cad30.write(os.path.join(_dir30, "Upton.json"), {str(k): {"_owner": "MADE UP LAND LLC"} for k in range(9)})
+        _files30["x/lp_Reagan_lp.zip"] = [_row30("R-9", "9", _at30(100, -101.5, 31.2), 100.0)]
+        with open(os.path.join(_dir30, "Irion.json"), "r+b") as _fh30:
+            _fh30.truncate(300)
+        _run30("pull", "--all", "--again")
+        _errs30 = {c: v["error"] for c, v in _lt30._ledger_load().items() if "error" in v}
+        _then30 = (_listed30(), os.path.exists(os.path.join(_dir30, "Reagan.json")),
+                   len(_cad30.load(os.path.join(_dir30, "Upton.json"))))
+        os.unlink(os.path.join(_dir30, "Irion.json"))
+        _run30("pull", "--all", "--redo-errors")
+        _run30("inventory")
+        _last30 = _listed30()
+        _nobody30 = _run30("pull", "--counties", "reagan")[0]
+        with _patch30(__import__("fcntl"), "lockf", side_effect=BlockingIOError):
+            _busy30 = [_run30(*w)[0] for w in (("pull", "--all"), ("dedupe",), ("inventory",), ("status",), ("check",))]
+        with open(_lt30.LEDGER, "w") as _fh30:
+            _fh30.write('{"Reagan": {"tra')
+        try:
+            _cut30 = _run30("inventory")
+        except ValueError:
+            _cut30 = "told"
+        _still30 = _listed30()
+    check(_stop30 == ({"Reagan": 2, "Upton": 0, "Irion": 0}, ["Reagan"])
+          and _went30 == ({"Reagan": 2, "Upton": 2, "Irion": 2}, ["Irion", "Reagan", "Upton"], False),
+          f"  a pull that was stopped is taken up again where it stopped: what it had finished is listed "
+          f"({_stop30} -> {_went30})")
+    check(_then30 == ({"Reagan": 0, "Upton": 2, "Irion": 2}, False, 9)
+          and _errs30 == {"Irion": "its county file cannot be read (ValueError)"}
+          and _last30 == {"Reagan": 0, "Upton": 2, "Irion": 2} and "reagan" in str(_nobody30)
+          and _cut30 == "told" and _still30 == _last30
+          and [str(x).startswith("another run of large_tracts.py") for x in _busy30] == [True] * 3 + [False] * 2,
+          f"  a county left without a large tract leaves the list, one with a file of its own stays as it is listed, a "
+          f"file or a ledger that cannot be read is told, and so are a county no one knows and a second run beside the "
+          f"first ({_then30}, {_errs30}, {_last30}, {_nobody30}, {_cut30}, {_busy30})")
+
+    # a tract on a county line when one of the two counties is pulled anew, and a shortlist of before a pull
+    _clear30()
+    for _c30, _rs30 in (("Reagan", [_row30("L-1", "1", _line30, 640.0),
+                                    _row30("L-2", "2", _again30(_line30, 2), 640.0)]),
+                        ("Irion", [_row30("L-7", "7", _again30(_line30, 1))])):          # which records no acres
+        _files30[f"x/lp_{_c30}_lp.zip"] = _rs30
+    with _mp30.multiple(_lt30, ProcessPoolExecutor=_Here30, as_completed=lambda jobs: jobs,
+                        catalogue=lambda: _cat30[::2]):
+        for _w30b in ("pull --all", "dedupe", *(["pull --counties Reagan --again", "dedupe"] * 2), "inventory"):
+            _run30(*_w30b.split())
+        _count30 = _run30("status")[1]
+    _l30 = _cad30.load(os.path.join(_dir30, "Irion.json"))["L-7"]
+    _held30c = {c: {k: v.get(k) for k in ("tracts", "acquisition_500", "accounts_folded", "holds", "deduped")}
+                for c, v in _lt30._ledger_load().items()}
+    with _mp30.multiple(_lt30, ProcessPoolExecutor=_Here30, as_completed=lambda jobs: jobs,
+                        catalogue=lambda: _cat30[::2]):
+        _told30l = [_run30("check")[1], _run30("pull", "--counties", "Irion", "--again")[1], _run30("check")[1]]
+        _back30 = {c: v["tracts"] for c, v in _lt30._ledger_load().items()}
+        _told30l += [_run30("dedupe")[1], _run30("check")[1], _run30("pull", "--all")[1]]
+        _run30("inventory")
+        _line_file30 = os.path.join(_dir30, "Irion.json")
+        with open(_line_file30, "rb") as _fh30:
+            _kept_file30 = _fh30.read()
+        os.unlink(_line_file30)                             # lost: it is pulled again, and with it Reagan, whose
+        # account it held, anew
+        _asked30: list = []
+        with _mp30.multiple(_lt30, _record=lambda res: None, pull_county=lambda res, acres, filed, again:
+                            _asked30.append((_lt30.county_of(res), again))):
+            _run30("pull", "--all")
+        with open(_line_file30, "wb") as _fh30:
+            _fh30.write(_kept_file30)
+    check(_held30c == {"Reagan": {"tracts": 0, "acquisition_500": 0, "accounts_folded": 0, "holds": None,
+                                  "deduped": True},
+                       "Irion": {"tracts": 1, "acquisition_500": 1, "accounts_folded": 2, "holds": ["Reagan"],
+                                 "deduped": True}}
+          and _back30 == {"Reagan": 1, "Irion": 1}
+          and ["after the last dedupe" in x for x in _told30l] == [False, False, True, False, False, False]
+          and "may stand twice: Irion, Reagan" in _told30l[2] and "2 counties to pull" in _told30l[1]
+          and "Reagan among them: accounts of theirs stand in the files" in _told30l[1]
+          and "0 counties to pull" in _told30l[5] and "2 stand as they were pulled before, the first of them on 20"
+          in _told30l[5] and "among them" not in _told30l[5]
+          and sorted(_asked30) == [("Irion", False), ("Reagan", True)],
+          f"  after dedupe the ledger counts what the files hold, a county whose tract was left to another is pulled "
+          f"anew with it, and the check tells of counties pulled since ({_held30c}, {_back30}, {_told30l}, "
+          f"{_asked30})")
+    check([(x["county"], x["apn"], x["accounts"], x["legal_acres"], x["acquisition_acres"])
+           for x in _lt30.read_inventory()] == [("Irion", "L-7", "3", "640.0", "640.0")]
+          and _l30["parcel.acquisition_acres_basis"]
+          == "district legal acreage (StratMap LEGAL_AREA, 2026 roll), on Reagan County's roll"
+          and ", 1 tracts" in _count30,
+          f"  the accounts of a tract on a county line are not told again when the other county is pulled anew, and "
+          f"the acres that only the other roll records are the tract's "
+          f"({[(x['apn'], x['accounts'], x['legal_acres']) for x in _lt30.read_inventory()]})")
+    # a shortlist cut before a pull: what the slow passes measured on it goes back, and nothing else of its records
+    with open(os.path.join(_dir30, "pre.csv"), "w") as _fh30:
+        _fh30.write("county,apn,gates_best,score_best\nIrion,L-7,True,90\nIrion,L-8,True,49\nReagan,L-3,False,90\n")
+    _irion30 = os.path.join(_dir30, "Irion.json")
+    _now30 = {k: v for k, v in _cad30.load(_irion30).items() if k == "L-7"}
+
+    def _screen30(*words):
+        """What the screen's command prints, or the words it ends with."""
+        with _patch30(_ss30, "CAD", _dir30), _patch30(sys, "argv", ["x", *words]), \
+                contextlib30.redirect_stdout(_io30.StringIO()) as told:
+            try:
+                _ss30.main()
+            except SystemExit as e:
+                return str(e.code)
+        return told.getvalue()
+
+    def _back30b(name, measured, pulled):
+        """The county's tract after a cut, a slow pass that stamps `measured`, a pull that files `pulled`, and a merge;
+        and what the merge told."""
+        folder = os.path.join(_dir30, name)
+        _cad30.write(_irion30, _now30)
+        _screen30("shortlist", "--prescore", os.path.join(_dir30, "pre.csv"), "--cut", "50", "--out", folder)
+        _cad30.write(os.path.join(folder, "Irion.json"), {"L-7": {**_now30["L-7"], **measured}})
+        _cad30.write(_irion30, {"L-7": {**_now30["L-7"], **pulled}})
+        told = _screen30("merge", "--cad-dir", folder)
+        return _cad30.load(_irion30)["L-7"], told
+    _slope30 = {"parcel.slope_pct": 3.0}
+    _roll30 = {"_owner": "PAT EXAMPLE", "parcel.land_value": 7, "parcel.shared_ground_accounts": ["Z-1"]}
+    _merged30 = [_back30b(f"short{k}", _slope30, {**_roll30, **more}) for k, more in enumerate((
+        {}, {"parcel.gross_acres": 1281.6}, {"parcel.legal_acres": 639.0}, {"rings": []}))]
+    _merged30.append(_back30b("short4", {}, _roll30))
+    _folder30 = os.path.join(_dir30, "short0")
+    _again30d = _screen30("shortlist", "--prescore", os.path.join(_dir30, "pre.csv"), "--cut", "50", "--out", _folder30)
+    os.unlink(os.path.join(_folder30, ".cut", "Irion.json"))
+    _bare30b = _screen30("merge", "--cad-dir", _folder30)
+    check([{k: now.get(k) for k in (*_slope30, *_roll30)} for now, _ in _merged30]
+          == [{**_slope30, **_roll30}, *[{"parcel.slope_pct": None, **_roll30}] * 4]
+          and ["1 passed over" in told for _, told in _merged30] == [False, True, True, True, False]
+          and "holds another cut" in _again30d and "shortlist them again" in _bare30b
+          and sorted(_cad30.load(os.path.join(_dir30, "short1", "Irion.json"))) == ["L-7"],
+          f"  a shortlist gives back what was measured on it: not the roll's part of a record that a pull has changed "
+          f"since, nothing for a tract with another outline or other acres; and a folder that holds one takes no other "
+          f"({[t for _, t in _merged30]}, {_again30d!r}, {_bare30b!r})")
+    _cad30.write(_irion30, _now30)
+
+    # the ways a county files an account's acres. One county files the account's record on each of its outlines, every
+    # row twice, and a share for each owner; the other each outline's own acres, and the account's value on each
+    _cells30 = iter([(i, j) for j in range(14) for i in range(12)])
+    _twice30b = lambda rows: [r for r in rows for _ in (1, 2)]
+    _own30 = [f"INVENTED HOLDINGS {k} LP" for k in range(4)]
+    _each30 = _twice30b(
+        [_row30(f"K-{k}", f"1{k}", _at30(a), 400.0) for k in range(4) for a in (100, 300)]       # its way: the pieces
+        + [_row30(f"K-{k}", f"1{k}", d, 320.0, OWNER_NAME=o) for k in (4, 5, 6) for d in [_at30(640)]     # the owners
+           for o in _own30[:2]]
+        + [_row30("A-1", "21", _at30(a), 500.0, LAND_VALUE=70_000.0) for a in (500, 700)]           # 1,000 before
+        + [_row30("A-2", "22", _at30(640), 640.0) for _ in (1, 2)]                                    # 1,280 before
+        + [_row30("A-3", "23", d, 330.0, LAND_VALUE=9_000.0, OWNER_NAME=o) for d in [_at30(510)]
+           for o in _own30[:2]]
+        + [_row30("A-4", "24", _at30(a), 180.0) for a in (120, 320)]                                  # no tract of 500
+        + [_row30("A-5", "25", d, a, LAND_VALUE=5_000.0, OWNER_NAME=o) for d in [_at30(640)]
+           for a, o in ((200.0, _own30[0]), (440.0, "CITY OF NOWHERE"))]
+        + [_row30(k, "26", d, a, **v) for d in [_at30(640)] for k, a, v in (                   # a homesite and its farm
+            ("A-6", 1.0, dict(LAND_VALUE=1_000.0, IMP_VALUE=9_000.0, MKT_VALUE=10_000.0)),
+            ("A-7", 639.0, dict(IMP_VALUE=11_000.0, MKT_VALUE=650_000.0)))])
+    _way30, _saidw30 = _county30("Reagan", _each30)
+    _got30b = {k: (r.get("parcel.legal_acres"), r.get("parcel.land_value")) for k, r in _way30.items() if k[0] == "A"}
+    _parts30 = [_row30(f"G-{k}", f"3{k}", _at30(a), float(a), MKT_VALUE=90_000.0 + k) for k in range(4)
+                for a in (300, 400)]
+    _parts30 += [_row30("G-4", "34", d, 640.0, MKT_VALUE=v, IMP_VALUE=30_000.0, OWNER_NAME=o) for d in [_at30(640)]
+                 for v, o in zip((80_000.0, 40_000.0, 40_000.0), _own30)]                      # a half and two quarters
+    _parts30 += [_row30("G-5", "35", d, 600.0, MKT_VALUE=50_000.0, OWNER_NAME=o) for d in [_at30(600)]
+                 for o in _own30[:2]]                                                               # and two halves
+    _parts30 += [_row30("G-6", "36", d, 620.0, MKT_VALUE=v) for d in [_at30(620)] for v in (80_000.0, 81_000.0)]
+    _way31, _saidx30 = _county30("Reagan", _parts30)                                   # G-6: two interests of one owner
+    _got31 = {k: (r.get("parcel.legal_acres"), r.get("parcel.market_value")) for k, r in _way31.items()}
+    check(_got30b == {"A-1": (500.0, 70_000), "A-2": (640.0, None), "A-3": (660.0, 18_000),
+                      "A-5": (640.0, 10_000), "A-6": (640.0, 640_000)}
+          and "1 of the 2 accounts" in _way30["A-6"]["parcel.land_value_source"]
+          and [[_way30[k].get("ownership." + f) for f in ("owner_on_record", "owner_public")]
+               for k in ("A-1", "A-3", "A-5")] == [[None, None], [True, None], [True, True]]
+          and _way30["A-1"]["_owner"] == "MADE UP LAND LLC"
+          and _got31 == {**{f"G-{k}": (700.0, 90_000 + k) for k in range(4)}, "G-4": (640.0, 160_000),
+                         "G-5": (600.0, 100_000), "G-6": (620.0, 161_000)}
+          and _way31["G-4"]["parcel.land_value"] == 130_000
+          and [_lt30.owners_way([[(100.0, [(a, {})] * 2)]] * n)[0] for a, n in ((100.0, 3), (50.0, 3), (50.0, 2))]
+          == [True, False, None],
+          f"  a record on several outlines, or filed again, counts once; owners' shares are added up, and each "
+          f"outline's own acres; a value on each of them is the account's; and of several owners the record says that "
+          f"there are some ({_got30b}, {_got31}, "
+          f"{_saidw30.get('error')})")
+    # 640 acres recorded on parts of 640-acre sections, with their value and without; the two halves of one section,
+    # each with the whole's figure and its value; a street's code; a tract round a bend; money as text; two shapefiles
+    _cells30 = iter([(i, j) for j in range(14) for i in range(12)])
+    _side30 = _at30(320, -101.3, 31.3), _at30(320, -101.2873, 31.3)
+    _bend30 = [[[-101.35, 31.50], [-101.35, 31.54], [-101.30, 31.54], [-101.30, 31.50], [-101.305, 31.50],
+                [-101.305, 31.535], [-101.345, 31.535], [-101.345, 31.50], [-101.35, 31.50]]]
+    _east30 = [*(_row30(f"P-{k}", f"4{k}", _at30(640), 640.0, LAND_VALUE=64_000.0) for k in range(6)),
+               _row30("D-1", "51", _at30(200), 640.0, LAND_VALUE=64_000.0),
+               _row30("D-2", "52", _at30(200), 640.0, LAND_VALUE=20_000.0),
+               *(_row30(f"D-{k + 3}", f"5{k + 3}", d, 640.5, LAND_VALUE=64_000.0) for k, d in enumerate(_side30)),
+               *(_row30("901-22", "61", _at30(60)) for _ in range(12))]
+    _west30 = [_row30("C-1", "71", _bend30), _row30("C-2", "72", _at30(700), 700.0)]
+    _made31, _saidy30 = _county30("Reagan", _east30, _west30)
+    _inside30 = {k: shapely30.Polygon(r["rings"][0], r["rings"][1:]).contains(
+        shapely30.Point(r["location.lon"], r["location.lat"])) for k, r in _made31.items()}
+    _legal31 = {k: _made31.get(k, {}).get("parcel.legal_acres") for k in ("D-1", "D-2", "D-3", "D-4", "C-2")}
+    # the converter's check of the county is of the middle of a box: this pull's is of the tract's own point
+    _stale30 = {**_made31["C-1"], "parcel.county_offset_m": 900.0, "parcel.county_geom": "Irion"}
+    _moved30 = [_lt30.tract_record({"polys": [_at30(640, *at)], "land": _lt30._land(_at30(640, *at)),
+                                    "rec": dict(_stale30), "accounts": ["C-1"], "elsewhere": {}, "codes": set(),
+                                    "values": {}, "legal": None, "owners": [], "silent": 0, "alike": True,
+                                    "added": None, "apn": "C-1"}, "2026", county="Reagan").get(f)
+                for at, f in (((-101.5, 31.2), "parcel.county_offset_m"), ((-101.5, 31.2), "parcel.county_geom"),
+                              ((-101.0, 31.3), "parcel.county_geom"))]
+    check(_legal31 == {"D-1": 640.0, "D-2": None, "D-3": None, "D-4": None, "C-2": 700.0} and "C-1" in _made31
+          and not {"D-2", "D-3", "D-4", "901-22"} & {*_made31} and _saidy30.get("codes") == 1
+          and _saidy30.get("rows") == len(_east30) + 2
+          and len(_inside30) == 9 and all(_inside30.values())
+          and _moved30 == [None, None, 'Irion'],
+          f"  a section's figure on a part of one stands where the value bears it out, not beside the parts that make "
+          f"it up; a code in a dozen places is no tract; a tract's point is in it, and so is its county's check; both "
+          f"halves of an archive are read "
+          f"({_legal31}, {_saidy30}, {[k for k, v in _inside30.items() if not v]})")
+    # ---- the single functions, at their limits (each case is a fault planted on 2026-12-27 that no check above told)
+    _nowhere30 = (0.0, 0.0, 1.0, 1.0)                       # in the Gulf of Guinea, where a lost coordinate lies
+    _nul30 = [_row30("1", "1", _at30(640, -101.5, 31.2), 640.0), _row30("2", "2", None, 9_999.0)]
+    _archive30(os.path.join(_dir30, "n.zip"), _nul30)
+    with _zf30.ZipFile(os.path.join(_dir30, "n.zip")) as _zn30:
+        _nt30 = _lt30.Table(_zn30)
+    _boxed30 = [(0, 0, 1, 1), (2, 2, 3, 3), None]
+    check(_lt30.accounts_of([["D-7", "10"], ["D-7", ""]], _ix30) == [("D-7", False)] * 2
+          and _lt30.cut_numbers([("0123456789", True)] * 3, 10, _boxed30.__getitem__, lambda i: 600.0 + i,
+                                lambda i: 640.0)
+          == [("0123456789", True), ("0123456789_2", True), ("0123456789", True)]
+          and _lt30.cut_numbers([("0123456789", False)] * 2, 10, _boxed30.__getitem__, lambda i: 600.0 + i,
+                                lambda i: 640.0) == [("0123456789", False)] * 2
+          and _nt30.box(0) is not None and _nt30.box(1) is None
+          and _lt30._box_acres(_nowhere30) == _lt30._box_acres((-101.5, 31.2, 1.0, 1.0)) == 0.0
+          and _lt30.lies_elsewhere("Reagan", _nowhere30) is None
+          and [_lt30._legal(r, {"LEGAL_AREA": 0}) for r in ([9_999.0], [9_998.9])] == [None, 9_998.9]
+          and _lt30._legal([5.0], {}) is None and _lt30._value([5.0], {}, "LAND_VALUE") == 0.0,
+          "  a number on two rows, one of them without a property number, is one account; only a property number is "
+          "taken to be cut; and a row without an outline, an outline without a place, a county without a column and a "
+          "fill value are read for what they are")
+
+    _sq30 = _at30(640, -101.5, 31.2)
+    _line30b = [[[-101.4, 31.2], [-101.39, 31.2], [-101.39, 31.2], [-101.4, 31.2]]]      # an outline without any land
+
+    def _one30(*rows, way=(None, set()), again=False):
+        """The acres and the land value of one account, from its rows of (acres, value, owner) on one section."""
+        laid = _lt30.lay_out([([_sq30, _line30b], a, (("parcel.land_value", v),), (o, "")) for a, v, o in rows], again)
+        got = _lt30.read_parts(laid["parts"], laid["land"].area / 4046.8564224, way)
+        return len(laid["polys"]), got["legal"], got["values"].get("parcel.land_value")
+    _again30c = [[_one30(*((640.0, v, o) for v, o in rows), again=again)[1:] for again in (False, True)] for rows in (
+        ((80.0, "A"), (40.0, "A")), ((95.0, "A"), (96.0, "A"), (90.0, "A")), ((80.0, "A"), (40.0, "B")))]
+    # of ten accounts on a file's list so many stand twice with other values, or with other acres, or without a number
+    _rolls30 = [_lt30.two_rolls([[a, v] for _, a, v in rows], {"LEGAL_AREA": 0, "MKT_VALUE": 1},
+                                [(n, True) for n, *_ in rows])
+                for rows in ([(str(k), 9.0, k + v) for k in range(n) for v in ((0, .5) if k < two else (0,))]
+                             for n, two in ((10, 10), (9, 9), (40, 10), (41, 10), (200, 49), (200, 50)))]
+    _rolls30 += [_lt30.two_rolls(
+        [[a, v] for _, a, v in rows], {"LEGAL_AREA": 0, "MKT_VALUE": 1}, [(n, True) for n, *_ in rows])
+        for rows in ([(str(k), 9.0 + v, v) for k in range(20) for v in (0, 1)],
+                     [("", 9.0, k) for k in range(20)] + [(str(k), 9.0, 1) for k in range(20)])]
+    check(_again30c == [[(640.0, 120.0), (640.0, 80.0)], [(640.0, 281.0), (640.0, 96.0)],
+                        [(640.0, 120.0), (640.0, 120.0)]]
+          and _one30((640.0, 5.0, "A")) == (1, 640.0, 5.0)
+          and _rolls30 == [True, False, True, False, False, True, False, False],
+          f"  one owner's records on one tract that differ by their values are so many interests in it; where a "
+          f"quarter of the file's accounts stand there twice so, it holds the rolls of two years, and the larger value "
+          f"of each is taken ({_again30c}, {_rolls30})")
+
+    def _way30b(*filed, acres=100.0):
+        """What a county files, by accounts whose owners record these acres on a piece of land."""
+        return _lt30.owners_way([[(acres, [(a, {}) for a in f])] for f in filed])[0]
+    _w30c, _s30c = (100.0, 100.0), (50.0, 50.0)
+
+    def _split30(n, of):
+        """Whether a value is taken to be shared out where it differs at n of so many accounts."""
+        f = "parcel.land_value"
+        return _lt30.owners_way([[(100.0, [(100.0, {f: 1.0}), (100.0, {f: 2.0 if k < n else 1.0})])]
+                                 for k in range(of)])[1] == {f}
+    _ways30 = [_way30b(*[_w30c] * 3, (70.0, 70.0)), _way30b(*[_w30c] * 3, (100.0, None)),
+               _way30b(*[_w30c] * 3, acres=0.0), _way30b(*[(100.0, 50.0)] * 3), _way30b(*[(106.0, 106.0)] * 3),
+               _way30b(*[(108.0, 108.0)] * 3), _way30b(*[_w30c] * 9, _s30c), _way30b(*[_w30c] * 2, _s30c),
+               _way30b(*[_s30c] * 9, _w30c), _way30b(*[_s30c] * 2, _w30c),
+               _way30b(*[_s30c] * 3, *[(100.0,)] * 9)]
+    check(_ways30 == [True, True, None, None, True, None, True, None, False, None, False]
+          and [_split30(*x) for x in ((1, 10), (2, 15))] == [False, True],
+          f"  a county's way of filing its owners' acres and values is learned from the accounts that can tell, nine "
+          f"in ten of them alike ({_ways30})")
+    _read30 = [[_lt30.read_parts(ps, land, (way, set())).get(k) for k in ("legal", "added")] for ps, land, way in (
+        *(([(land, [(320.0, {}), (320.0, {})])], land, way) for land, way in (
+            (450.0, False), (450.0, None), (460.0, True), (460.0, None), (640.0, True), (0.0, False))),
+        *(([(640.0, [(a, {}), (a, {})])], 640.0, way) for a, way in (
+            (640.0, False), (540.0, False), (550.0, False), (730.0, False), (740.0, False))),
+        ([(640.0, [(240.0, {}), (400.0, {})])], 640.0, True),
+        ([(250.0, [(250.0, {})])] * 3, 750.0, True), ([(640.0, [(540.0, {})])], 640.0, False),
+        ([(333.0, [(250.0, {})])] * 3, 1000.0, True), ([(1000.0, [(240.0, {}), (400.0, {})])], 1000.0, True))]
+    check(_read30 == [[640.0, "its rows"], [320.0, None], [320.0, None], [640.0, "its rows"], [640.0, "its rows"],
+                      [640.0, "its rows"],
+                      [640.0, None], [1080.0, "its rows"], [550.0, None], [730.0, None], [1480.0, "its rows"],
+                      [640.0, "its rows"], [750.0, "its rows"], [540.0, None], [750.0, "its rows"],
+                      [640.0, "its rows"]],
+          f"  where a county always files the whole, or always a share, two owners' equal acres are read that way if "
+          f"the land fits neither reading; unequal ones and an account's pieces by the land ({_read30})")
+
+    _city30, _rail30, _us30 = "CITY OF NOWHERE", "INVENTED RAILWAY", "MADE UP LAND LLC"
+    _apart30b = [_lt30.owners_apart([(n, "", a) for n, a in who]) for who in (
+        [("", 5.0), ("", 6.0)], [(_city30, 10.0), (_us30, None), (_us30, 500.0)], [(_city30, 100.0), (_us30, 100.0)],
+        [(_us30, 50.0), (_rail30, 100.0)])]
+    check(_apart30b[:3] == [{}, {"ownership.owner_on_record": True},
+                            {"ownership.owner_on_record": True, "ownership.owner_public": True}]
+          and set(_apart30b[3]) == {"ownership.owner_on_record", "ownership.holding_class"}
+          and _apart30b[3]["ownership.holding_class"],
+          f"  accounts that name no one say nothing of an owner; a public body with half the land counts, one of three "
+          f"does not where an account records no acres; and a railway is no public body ({_apart30b})")
+
+    def _tract30(*polys, **how):
+        polys = list(polys) or [_sq30]
+        return {"polys": polys, "land": shapely30.union_all([_lt30._land(p) for p in polys]), "rec": {"_owner": _us30},
+                "accounts": [how.get("apn", "1")], "elsewhere": _lt30.Counter(), "codes": set(), "values": {},
+                "legal": None, "owners": [], "silent": 0, "alike": True, "added": None, "apn": "1", **how}
+    _mv30 = {"parcel.market_value": 50_000.0, "parcel.improvement_value": 10_000.0}
+    _pair30b = _lt30.tract_record(_lt30.one_ground([
+        _tract30(apn="1", values=dict(_mv30)),
+        _tract30(apn="2", values={"parcel.market_value": 60_000.0}, legal=640.0, added="its rows")])[0], "2026",
+        county="Reagan")
+    _third30 = [_lt30.tract_record(_tract30(_at30(200, -101.5, 31.2), legal=640.0,
+                                            values={"parcel.land_value": 64_000.0}), "", {640.0: 3}, price,
+                                   county="Reagan") for price in (None, 100.0)]
+    check((_pair30b["parcel.land_value"], _pair30b["parcel.legal_acres"], _pair30b.get("parcel.identity_note"))
+          == (100_000, 640.0, None)
+          and _pair30b["parcel.land_value_source"]
+          == "market value less improvements (the district published no LAND_VALUE)"
+          and _pair30b["parcel.acquisition_acres_basis"].endswith("2026 roll, the sum over its rows)")
+          and [x.get("parcel.legal_acres") for x in _third30] == [None, 640.0]
+          and _third30[1]["parcel.acquisition_acres_basis"] == "district legal acreage (StratMap LEGAL_AREA)",
+          f"  the record of two accounts that agree says so by saying nothing, and where its figures come from; and a "
+          f"figure that others record too needs a price of the county's to stand by "
+          f"({_pair30b['parcel.land_value_source']}; {[x.get('parcel.legal_acres') for x in _third30]})")
+
+    # what several accounts, or one, record on a section where an acre is worth 100: with a value or none, over the land
+    # or under it, as one figure or as a sum
+    def _stands30(legal, value=None, **how):
+        """Why the record of such a tract does not keep its recorded acres, in a word; "" where it does."""
+        values = {"parcel.land_value": value} if value else {}
+        rec = _lt30.tract_record(_tract30(_at30(640, -101.5, 31.2), legal=legal, values=values, **how), "",
+                                 {640.0: 3, 700.0: 2, 710.0: 2}, 100.0, frozenset({"9"}), "Reagan")
+        why = rec.get("parcel.legal_acres_rejected") or ""
+        return next((w for w in ("more", "none", "unit", "boundary's", "parent") if w in why), why)
+    _two30k, _sum30k = {"accounts": ["1", "2"]}, {"accounts": ["1", "2"], "added": "the 2 accounts on it"}
+    _stood30 = [(_stands30(*x, **how), want) for x, how, want in (
+        ((800.0,), {**_two30k, "alike": False}, "more"), ((800.0, 73_000.0), {**_two30k, "alike": False}, ""),
+        ((800.0, 70_000.0), {**_two30k, "alike": False}, "more"), ((800.0,), _two30k, ""),
+        ((800.0,), _sum30k, "more"), ((700.0,), {**_sum30k, "alike": False}, ""), ((800.0, 73_000.0), _sum30k, ""),
+        ((300.0,), {**_two30k, "silent": 1}, "none"), ((300.0, 43_000.0), {**_two30k, "silent": 1}, ""),
+        ((300.0, 45_000.0), {**_two30k, "silent": 1}, "none"), ((600.0,), {**_two30k, "silent": 1}, ""),
+        ((9_000.0,), {}, ""), ((13_000.0,), {}, "unit"), ((13_000.0, 660_000.0), {}, ""),
+        ((13_000.0, 640_000.0), {}, "unit"), ((13_000.0, 2_590_000.0), {}, ""), ((13_000.0, 2_610_000.0), {}, "unit"),
+        ((30.0, 32_100.0), {}, "boundary's"), ((30.0, 31_900.0), {}, ""), ((33.0, 64_000.0), {}, ""),
+        ((710.0, 71_000.0), {"apn": "9"}, "parent"), ((700.0, 70_000.0), {"apn": "9"}, ""),
+        ((710.0, 71_000.0), {}, ""), ((800.0,), {"alike": False, "added": "its rows"}, ""))]
+    _parts30 = [_lt30.tract_record({**_tract30(_at30(640, -101.5, 31.2)), "polys": [_at30(640, -101.5, 31.2)] * k}, "")
+                for k in (1, 2)]
+    check([len(r.get("parcel.part_rings") or []) for r in _parts30] == [0, 1]
+          and [r["parcel.pieces"] for r in _parts30] == [1, 2],
+          f"  a tract of two pieces keeps both ({[sorted(r) for r in _parts30]})")
+    check(all(got == want for got, want in _stood30),
+          f"  acres that go against the land stand where the land value is theirs, and those of one account that go "
+          f"twenty times against it only where it is theirs within a half and twice ({_stood30})")
+
+    _x30b, _y30b = -101.5, 31.2
+    _hollow30 = [_ring30(_x30b, _y30b, .02, .02), _ring30(_x30b + .005, _y30b + .005, .01, .01, 0, -1)]
+    _shape30 = type("Shape", (), {"points": [tuple(p) for r in (_ring30(_x30b + .03, _y30b, .01, .01), *_hollow30)
+                                             for p in r], "parts": [0, 5, 10]})()
+    _places30 = lambda n: shapely30.union_all([shapely30.box(1000 * k, 0, 1000 * k + 100, 100) for k in range(n)])
+    check(_lt30.middle_of([_ring30(_x30b, _y30b, .02, .01)]) == (-101.49, 31.205)
+          and shapely30.Polygon(_hollow30[0], _hollow30[1:]).contains(shapely30.Point(*_lt30.middle_of(_hollow30)))
+          and [len(p) for p in _lt30._polygons(_shape30)] == [1, 2]
+          and [_lt30.is_code({"legal": a, "values": v, "land": _places30(n)}) for a, v, n in (
+              (None, {}, 10), (None, {}, 9), (5.0, {}, 10), (None, {"parcel.land_value": 5.0}, 10))]
+          == [True, False, False, False]
+          and [_lt30.reaches({f: a}) for f in ("parcel.legal_acres", "parcel.gross_acres") for a in (500.0, 499.999)]
+          == [True, False] * 2
+          and [_lt30.value_an_acre([_tract30(legal=640 * k, values={"parcel.land_value": 6_400.0 * k})] * 5) is None
+               for k in (1.09, 1.12)] == [False, True],
+          "  a rectangle's point is its centre and a hollow tract's lies on its land; a hole belongs to the outline it "
+          "is in; a code is one over ten places, with neither acres nor value; and 500 acres are 500 acres")
+
+    # tracts on both sides of the lines of the grid by which two counties' tracts are held side by side, on three
+    # counties' rolls, and with acres recorded by one county, by neither or by both
+    _grid30 = [(-101.30 + dx, 31.30 + dy) for dx, dy in ((5e-5, .002), (-5e-5, .012), (.002, 5e-5), (.012, -5e-5))]
+
+    def _held30b(c, apn, lon, lat, legal=None, w=.012, basis="its own"):
+        ring = _ring30(lon - w / 2, lat - .006, w, .012)
+        return {"rings": [ring], "location.lon": lon, "location.lat": lat, "parcel.large_tract_source": "made up",
+                "parcel.gross_acres": round(_lt30._poly_acres([ring]), 3), "parcel.legal_acres": legal,
+                "parcel.acquisition_acres_basis": basis}
+    _books30: dict = {c: {} for c in ("Irion", "Reagan", "Upton")}
+    for _k30b, (_x30c, _y30c) in enumerate(_grid30):
+        _s30b = 1 if _k30b % 2 == 0 else -1                 # each a few metres off, over the line between two cells
+        _books30["Irion"][f"G-{_k30b}"] = _held30b("Irion", "", _x30c, _y30c)
+        _books30["Reagan"][f"G-{_k30b}"] = _held30b("Reagan", "", _x30c - (1e-4 * _s30b if _k30b < 2 else 0),
+                                                    _y30c - (1e-4 * _s30b if _k30b > 1 else 0))
+    for _c30, _dx30 in (("Irion", 0.0), ("Reagan", 0.0), ("Upton", 0.0)):                       # one tract, three rolls
+        _books30[_c30]["T-1"] = _held30b(_c30, "", -101.5 + _dx30, 31.2)
+    for _c30, _dx30 in (("Irion", -.03), ("Reagan", .03), ("Upton", 0.0)):    # Upton's is Irion's and Reagan's, but
+        _books30[_c30]["T-2"] = _held30b(_c30, "", -101.0 + .012 * _dx30, 31.3)     # theirs are not one another's
+    for _k30b, (_i30, _r30b) in enumerate(((370.0, None), (None, 370.0), (180.0, 370.0), (370.0, 180.0), (None, None))):
+        _books30["Irion"][f"L-{_k30b}"] = _held30b("Irion", "", -101.0 + .05 * _k30b, 31.4, _i30, basis="Irion's own")
+        _books30["Reagan"][f"L-{_k30b}"] = _held30b("Reagan", "", -101.0 + .05 * _k30b, 31.4, _r30b,
+                                                    basis="Reagan's own")
+        _books30["Irion"][f"L-{_k30b}"] |= {"parcel.land_value": 5, "parcel.improvement_value": 6}
+        if _k30b != 2:
+            _books30["Reagan"][f"L-{_k30b}"] |= {"parcel.land_value": 7, "parcel.land_value_source": "worked out"}
+    _clear30()
+    for _c30, _b30b in _books30.items():
+        _cad30.write(os.path.join(_dir30, f"{_c30}.json"), _b30b)
+    _lost30 = _lt30.across_counties(["Upton", "Reagan", "Irion"])
+    _left30 = {c: _cad30.load(os.path.join(_dir30, f"{c}.json")) for c in _books30}
+    _sides30 = {k: next((c, *r.get("parcel.shared_ground_accounts", [])) for c in ("Irion", "Reagan") for r in
+                        [_left30[c].get(k)] if r) for k in _books30["Reagan"] if k[0] == "G"}
+    _roll30 = [(_left30["Irion"][f"L-{k}"]["parcel.legal_acres"],
+                _left30["Irion"][f"L-{k}"]["parcel.acquisition_acres_basis"]) for k in range(5)]
+    _worth30 = [[_left30["Irion"][f"L-{k}"].get("parcel." + f) for f in ("land_value", "improvement_value",
+                                                                         "land_value_source")] for k in range(5)]
+    check(len(_lost30) == 4 + 2 + 1 + 5 and all(len(v) == 2 for v in _sides30.values())
+          and {c for c in _left30 if "T-1" in _left30[c]} == {"Reagan"}
+          and _left30["Reagan"]["T-1"]["parcel.shared_ground_accounts"] == ["Irion County T-1", "Upton County T-1"]
+          and [c for c in _left30 if "T-2" in _left30[c]] == ["Irion", "Reagan"]
+          and _roll30 == [(370.0, "Irion's own"), *[(370.0, "Reagan's own, on Reagan County's roll")] * 2,
+                          (370.0, "Irion's own"), (None, "Irion's own")]
+          and _worth30 == [[5, 6, None], [7, None, "worked out"], *[[5, 6, None]] * 3],
+          f"  a tract that two counties draw a few metres apart is found over every line of the grid, one on three "
+          f"rolls is listed once, and the recorded acres are those of the roll that has some, or the nearer ones "
+          f"with what they are worth there ({len(_lost30)} found; {_roll30}, {_worth30})")
+finally:
+    _lt30.CAD, _lt30.SRC, _lt30.LEDGER, _lt30.INVENTORY, _lt30.fetch = _keep30
+
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

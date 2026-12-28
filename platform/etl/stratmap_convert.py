@@ -236,9 +236,9 @@ def _assemble(rows: list, seen_apn: dict) -> tuple[dict, int, int]:
             # to what the old code wrote.
             row = dict(group[-1][1])
             if len(group) > 1:
-                disputed = sorted({k for a in group for b in group
-                                   for k in set(a[1]) | set(b[1])
-                                   if a[1].get(k) != b[1].get(k)})
+                # Each against the first. Every pair was compared until 2026-12-27: 2,000 accounts took half a minute.
+                first = group[0][1]
+                disputed = sorted({k for _, a in group for k in {*a, *first} if a.get(k) != first.get(k)})
                 for k in disputed:
                     row.pop(k, None)
                 if disputed:

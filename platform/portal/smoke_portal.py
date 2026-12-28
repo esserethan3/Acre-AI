@@ -383,6 +383,17 @@ def main() -> None:
         _wsid = _con.execute("select workspace_id from sites where id=?", (sid,)).fetchone()[0]
         _con.execute("insert into alerts (workspace_id, site_id, at, kind, text, data_json, read) values (?,?,?,?,?,?,0)", (_wsid, sid, time.time() - 60, "deadline", "Overdue 2020-01-01: Order the survey — Bell DEMO-1", json.dumps({"county": "Bell", "apn": "DEMO-1"})))
         _con.execute("insert into alerts (workspace_id, site_id, at, kind, text, data_json, read) values (?,?,?,?,?,?,0)", (_wsid, sid, time.time() - 30, "site_changed", "Bell DEMO-1 moved 61 → 72 (INVESTIGATE → LIKELY GO)", json.dumps({"county": "Bell", "apn": "DEMO-1"})))
+        # and what the monitor files of a county's rules, on a site and to a follower without one, and of a number gone
+        _rules = {"county": "Bell", "was": {"standing": "own"},
+                  "now": {"standing": "own", "lot": [], "nodes": 1, "verified": 1}}
+        for _ago, _site, _kind, _text, _data in (
+                (90, sid, "rules", "Bell County's rules changed", _rules),
+                (95, None, "rules", "Bell County's rules changed", {**_rules, "followed": True}),
+                (100, sid, "number_gone", "Bell DEMO-1: no tract has this number any more; its land is under DEMO-9",
+                 {"county": "Bell", "apn": "DEMO-1", "now": "DEMO-9"})):
+            _con.execute("insert into alerts (workspace_id, site_id, at, kind, text, data_json, read) "
+                         "values (?,?,?,?,?,?,0)",
+                         (_wsid, _site, time.time() - _ago, _kind, _text, json.dumps(_data)))
         _con.commit(); _con.close()
 
         # the browser
@@ -534,6 +545,14 @@ def main() -> None:
         check(go("#/alerts", "!!document.querySelector('#readAll') && document.querySelectorAll('#alList .al').length >= 2", 60)
               and ev("!!document.querySelector('nav[aria-label=\"Alert kinds\"] a[aria-current=\"page\"]') && !!document.querySelector('#alUnread') && !!document.querySelector('#alQ')") is True,
               "Alerts lists the seeded alerts with the kind chips, the unread toggle and the filter box")
+        _opens = ev("""[...document.querySelectorAll('#alList .al')].map(c => { const to = c.querySelector('a.ul');
+            return [c.querySelector('.up').textContent, to ? to.getAttribute('href') : 'nothing',
+                    c.querySelector('.alTask') ? 'a task' : 'no task'].join(' | '); })""") or []
+        check([x for x in _opens if "rules" in x or "listed" in x] == [
+            "a county's rules | #/site/Bell/DEMO-1 | a task", "a county's rules | nothing | no task",
+            "number no longer listed | #/site/Bell/DEMO-9 | a task"],
+              f"an alert opens its own site, a gone number's the tract that lists its land, one on no tract none "
+              f"({_opens})")
         check(go("#/alerts/deadline", "document.querySelectorAll('#alList .al').length === 1", 60) and ev("document.querySelector('#alList .al .up').textContent.trim() === 'deadline' && document.querySelector('#alSum').textContent.includes('deadline')") is True,
               "the deadline chip keeps the deadline alert alone and the summary says so")
         ev("document.querySelector('#alQ').value = 'moved'; document.querySelector('#alQ').dispatchEvent(new Event('input')); true")

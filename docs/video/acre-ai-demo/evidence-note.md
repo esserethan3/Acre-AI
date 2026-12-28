@@ -13,8 +13,8 @@ records desk shows 254 counties, because original surveys and wells are mapped f
 
 | Count | Value | What it is |
 |---|---|---|
-| Parcel records in the search index | **92,026** | `cad_local/index/*.parquet`: 252 county files (`.meta.json` row counts sum to 92,026) |
-| What each county holds | 500+ acre tracts | Every tract that reaches 500 acres by any measure: one record per tract, with 13,757 duplicate accounts on an identical boundary folded in (`data/inventory/statewide_large_tracts.csv.gz`, TxGIO StratMap Land Parcels 2026) |
+| Parcel records in the search index | **92,026** | `cad_local/index/*.parquet`: 252 county files (`.meta.json` row counts sum to 92,026; the list of October 2026, before it was built anew) |
+| What each county holds | 500+ acre tracts | Every tract that reaches 500 acres by any measure: one record per tract, with 13,757 duplicate accounts on an identical boundary folded in (`data/inventory/statewide_large_tracts.csv.gz` as it stood in October 2026, TxGIO StratMap Land Parcels 2026) |
 | Counties missing | 2 | **Donley County** is not in TxGIO's Land Parcels collection (`platform/bulk/deficit_repair.py`), so the index has no Donley rows. **Burnet County**'s enriched roll was built from a licensed Regrid export and was destroyed on 2026-10-12 under that licence (`docs/data-licensing.md`); Burnet's 500+ acre tracts from the state collection have not been loaded in its place |
 | Fully measured on the slow layers | 1,214 | The statewide shortlist. Flood by area, 3DEP slope, SSURGO, TWDB wells and TxDOT roads. A tract left off it could not reach the cut even in its best case |
 | Scored with dsl-2 in the index | 92,026 | Every row carries `score.dsl*`; no county reported a scoring error |

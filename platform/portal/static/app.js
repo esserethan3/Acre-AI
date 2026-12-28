@@ -1422,7 +1422,8 @@ async function project(id) {
   if (canEdit) {
     $('#runCrit').onclick = () => location.hash = '#/search/' + encodeURIComponent(p.criteria_text);
     $('#rescoreNow').onclick = async () => { const b = $('#rescoreNow'); b.disabled = true; b.textContent = 'Scoring…';
-      try { const r = await api(`/api/projects/${p.id}/rescore`, {body: {}}); toast(r.alerts ? `${r.sites} sites re-scored in ${r.seconds}s — ${r.alerts} moved: ${r.moved.map(m => `${m.county} ${m.apn} ${m.from == null ? '—' : Math.round(m.from)} → ${m.to == null ? '—' : Math.round(m.to)}`).join('; ')}` : `${r.sites} sites re-scored in ${r.seconds}s — nothing moved`, 6000); route(); }
+      try { const r = await api(`/api/projects/${p.id}/rescore`, {body: {}}); const gone = r.gone ? `; ${r.gone} saved under a number that no tract has any more, see Alerts` : '';
+        toast((r.alerts ? `${r.sites} sites re-scored in ${r.seconds}s — ${r.alerts} moved: ${r.moved.map(m => `${m.county} ${m.apn} ${m.from == null ? '—' : Math.round(m.from)} → ${m.to == null ? '—' : Math.round(m.to)}`).join('; ')}` : `${r.sites} sites re-scored in ${r.seconds}s — nothing moved`) + gone, 6000); route(); }
       catch (e) { toast(e.message, 5000); b.disabled = false; b.textContent = 'Re-score now'; } };
     $('#pipeMemo').onclick = async () => { const b = $('#pipeMemo'); b.disabled = true; b.textContent = 'Writing…';
       try { const r = await api(`/api/projects/${p.id}/report`, {body: {}}); toast(`Pipeline memo ready in ${r.seconds}s — ${r.sites} sites, ${r.likely_go} likely go`); window.open(r.url, '_blank'); route(); }
@@ -1449,9 +1450,9 @@ async function project(id) {
       <label class="small mute">File <input type="file" id="ilFile" accept=".csv,text/csv,.txt"></label>
       <label class="small mute" style="display:block;margin-top:10px">Or paste the lines<textarea id="ilText" rows="6" style="width:100%" placeholder="County,Account,Note&#10;Bell,R71307,broker A&#10;Williamson,R641664"></textarea></label>
       <div class="row" style="margin-top:12px"><button class="pri" id="ilGo">Import</button></div><div id="ilOut" class="small" aria-live="polite" style="margin-top:10px"></div>`);
-      const show = out => { const bad = out.results.filter(r => r.status !== 'added');
+      const show = out => { const bad = out.results.filter(r => r.status !== 'added' || r.asked);
         $('#ilOut').innerHTML = `<p><b>${out.added}</b> added · ${out.already} already in the project · ${out.not_found} not in the index · ${out.missing} missing a county or an account (${out.rows} lines).</p>` +
-          (bad.length ? `<div class="tbl"><table><thead><tr><th>Line</th><th>County</th><th>Account</th><th>Why</th></tr></thead><tbody>${bad.slice(0, 60).map(r => `<tr><td class="n">${r.line}</td><td>${esc(r.county)}</td><td>${esc(r.apn)}</td><td>${esc(r.why || r.status)}</td></tr>`).join('')}</tbody></table></div>` : '') +
+          (bad.length ? `<div class="tbl"><table><thead><tr><th>Line</th><th>County</th><th>Account</th><th>Why</th></tr></thead><tbody>${bad.slice(0, 60).map(r => `<tr><td class="n">${r.line}</td><td>${esc(r.county)}</td><td>${esc(r.asked || r.apn)}</td><td>${r.status === 'added' ? 'added: ' : ''}${esc(r.why || r.status)}</td></tr>`).join('')}</tbody></table></div>` : '') +
           (out.added ? `<p><button class="sm" id="ilDone">Show the pipeline</button></p>` : '');
         if ($('#ilDone')) $('#ilDone').onclick = () => { closeDrawer(); route(); }; };
       const send = async body => { try { show(await api(`/api/projects/${p.id}/import`, {body})); } catch (e) { toast(e.message, 5000); } };
@@ -1585,14 +1586,16 @@ async function reports() {
 // a presentation's saved searches are not scored: a tract that came onto a search's list, or left it, is the alert in place of Tier 1's
 const LISTED = {list_entered: 'now meets a search', list_left: 'no longer meets a search'};
 async function alerts(kind = 'all', flag = '') {
-  const KINDS = {...(pres() ? {} : {new_tier1: 'entered Tier 1', left_tier1: 'left Tier 1', site_changed: 'score moved'}), ...LISTED, deadline: 'deadline', diligence: 'data room', assigned: 'assigned to you', mention: 'mentioned you', watched: 'a site you follow', rules: "a county's rules"};
+  const KINDS = {...(pres() ? {} : {new_tier1: 'entered Tier 1', left_tier1: 'left Tier 1', site_changed: 'score moved'}), ...LISTED, number_gone: 'number no longer listed', deadline: 'deadline', diligence: 'data room', assigned: 'assigned to you', mention: 'mentioned you', watched: 'a site you follow', rules: "a county's rules"};
   if (!KINDS[kind]) kind = 'all';
   const unreadOnly = flag === 'unread'; const canMark = !!ME.user.id; const canEditT = ['admin', 'analyst'].includes(ME.user.role);
   const st = {q: '', offset: 0, rows: [], total: 0, kinds: {}, unread: 0};
   const PAGE = 50;
   const qs = () => `/api/alerts?limit=${PAGE}&offset=${st.offset}${kind !== 'all' ? '&kind=' + kind : ''}${unreadOnly ? '&unread=1' : ''}${st.q ? '&q=' + encodeURIComponent(st.q) : ''}`;
   const hash = (k, u) => `#/alerts/${k}${u ? '/unread' : ''}`;
-  const siteOf = a => a.site_county ? {county: a.site_county, apn: a.site_apn} : a.data && a.data.county ? {county: a.data.county, apn: a.data.apn} : null;
+  // (of a number that is gone: the tract that lists its land now; a county's rules file an object under that name)
+  const siteOf = a => { const d = a.data || {}; return a.kind === 'number_gone' && d.now ? {county: d.county, apn: d.now}
+    : a.site_county ? {county: a.site_county, apn: a.site_apn} : d.county && d.apn ? {county: d.county, apn: d.apn} : null; };
   const card = a => { const s = siteOf(a); return `<div class="card al ${a.read ? 'rd' : 'un'}" data-id="${a.id}" style="margin-bottom:8px"><div class="row"><span class="up">${esc(KINDS[a.kind] || a.kind.replace('_', ' '))}</span>${a.read ? '' : '<span class="pill new" aria-label="unread">new</span>'}<span class="mute small right">${when(a.at)}</span></div><p style="margin:4px 0">${esc(a.text)}</p><div class="row small">${s ? `<a class="ul" href="#/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}">Open site →</a>` : ''}${a.project_id ? `<a class="ul" href="#/project/${a.project_id}">${esc(a.project || 'Project')}</a>` : ''}${a.search ? `<span class="mute">search “${esc(a.search)}”</span>` : ''}${s && canEditT ? `<button class="sm alTask" data-id="${a.id}" data-c="${esc(s.county)}" data-a="${esc(s.apn)}" aria-label="Make a task of this alert on ${esc(s.county)} ${esc(s.apn)}">Make a task</button>` : ''}${!a.read && canMark ? `<button class="sm alRead right" data-id="${a.id}">Mark read</button>` : ''}</div></div>`; };
   const summary = () => `${st.total} alert${st.total === 1 ? '' : 's'}${kind !== 'all' ? ` · ${KINDS[kind]}` : ''}${unreadOnly ? ' · unread' : ''}${st.q ? ` · matching “${st.q}”` : ''}`;
   const empty = () => st.q ? `Nothing matches “${esc(st.q)}”.` : unreadOnly ? 'Nothing unread.' : kind !== 'all' ? `No “${KINDS[kind]}” alerts yet.` : pres() ? 'Nothing yet. An alert is a tract that comes onto a monitored search\'s list or leaves it, a deadline within two days, or a serious finding in a data room. An admin can have every alert posted to a webhook under Settings.'

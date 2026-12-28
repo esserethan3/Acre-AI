@@ -14,9 +14,9 @@ depths lie one over the other, how many there are, how many of them are filed as
 stands there now it tells how the last one ended, or that it stands and was redrawn without that land, or as what it is
 filed though it is mapped with the former ones. And it counts the units within three miles, and those of the last five
 years among them: a tract reaches past its center, and where units are being formed wells are being drilled. Of the
-92,183 large tracts held here 1,666 have their center in a unit that stands, 422 in a former one alone, and 5,833 more
-have one within a mile or a new one within three. At 7,031 with only an older one, one to three miles off, it is
-silent, as at the rest.
+92,183 rows of October's list of large tracts 1,666 have their center in a unit that stands, 422 in a former one
+alone, and 5,833 more have one within a mile or a new one within three. At 7,031 with only an older one, one to three
+miles off, it is silent, as at the rest.
 
 WHAT IT IS NOT. The GLO's own drawing, not a title opinion: which tracts are committed to a unit its recorded
 designation says. A unit with no State land, river or road in it is not on the map, so the count is the least there

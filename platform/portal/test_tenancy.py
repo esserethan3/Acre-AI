@@ -1167,6 +1167,7 @@ def main() -> None:
           "A's own project_id still scopes A's own search")
     check(c.post("/api/searches", json={"text": "300 acres in Bell", "name": "A's search", "project_id": apid}).status_code == 200,
           "A can still save a search against A's own project")
+    a_number_that_is_gone(A, c, a_ws, apid)
 
     # ------------------------------------------------------ B reads B's own --
     d = TestClient(A.app)
@@ -1254,6 +1255,89 @@ def main() -> None:
 
     print("\nall tenancy tests passed" if not _fails else f"\n{_fails} tenancy test(s) failed")
     sys.exit(1 if _fails else 0)
+
+
+def a_number_that_is_gone(A, c, ws_id: int, project_id: int) -> None:
+    """A county's file pulled anew lists a tract under one number and names the others on its land. The page of such a
+    number says where the land is listed now, a list or a search that names it says the same, and a site saved on it is
+    told once, to the workspace that saved it."""
+    import digest, guest, monitor
+    print("\na number that a county's new file has no more")
+    fields = bi.field_set()
+    schema, path = bi.schema_for(fields), os.path.join(os.environ["ACRE_INDEX"], "Ward.parquet")
+
+    def file_of(**tracts) -> None:
+        row = {"county": ["Ward"] * len(tracts), "apn": [k.replace("_", "-") for k in tracts],
+               "parcel.shared_ground_accounts": [bi._str(v or None) for v in tracts.values()]}
+        none = [None] * len(tracts)
+        pq.write_table(pyarrow.table({f.name: pyarrow.array(row.get(f.name, none), f.type) for f in schema},
+                                     schema=schema), path + ".new")
+        os.replace(path + ".new", path)
+    site = A.x("insert into sites (workspace_id, project_id, county, apn, stage, added, updated, snapshot_json) "
+               "values (?,?,?,?,?,?,?,?)",
+               (ws_id, project_id, "Ward", "W-2", "viewed", A.now(), A.now(), json.dumps({"readiness": 61.0})))
+    imported: list[int] = []
+
+    def told() -> list[tuple]:
+        return [(a["workspace_id"], a["site_id"], a["text"].partition(": ")[2],
+                 (db.loads(a["data_json"]) or {}).get("now"))
+                for a in A.q("select * from alerts where kind='number_gone' order by id")]
+    def snap() -> dict:
+        return db.loads(A.q("select snapshot_json from sites where id=?", (site,))[0]["snapshot_json"]) or {}
+    try:
+        # a county whose file is not there tells nothing: the index may be on its way; nor does another county's
+        if os.path.exists(path):
+            os.unlink(path)
+        before = A.rescore_live()["gone"]
+        file_of(W_1=["W-2", "W-3", "W-5"], W_9=["W-3", "W5"])
+        check(before == 0 and not told() and A.index_row_loose("Bell", "W-2") is None,
+              "nothing is told of a county whose file is not there, and no other county's tract is named")
+        said = {n: c.get(f"/api/site/Ward/{n}") for n in ("W-2", "W-3", "W-4", "W-5", "w5", "w 5")}
+        known = "no parcel {} in Ward County in the index"
+        check([(r.status_code, r.json().get("detail")) for r in said.values()] == [
+            (404, known.format("W-2") + "; its land is listed under W-1"), (404, known.format("W-3")),
+            (404, known.format("W-4")), (404, known.format("W-5") + "; its land is listed under W-1"),
+            (404, known.format("w5")), (404, known.format("w 5"))],
+            f"its page says under which number the land is listed, where one tract names it "
+            f"({[r.json().get('detail') for r in said.values()]})")
+        once = (ws_id, site, "no tract has this number any more; its land is listed under W-1", "W-1")
+        raised = [monitor.rescore_sites()["alerts"] for _ in range(2)]
+        check(raised == [1, 0] and told() == [once]
+              and len(A.q("select id from site_events where site_id=? and kind='number_gone'", (site,))) == 1
+              and snap() == {"readiness": 61.0, "number_gone": True}
+              and "number_gone" in A.ALERT_KINDS and digest.ALERT_LABEL["number_gone"],
+              f"a site saved on it is told once, to its own workspace, and what was on file of it stays ({raised})")
+        plain, on_file = f"Ward W-2: {once[2]}", A.q("select * from alerts where kind='number_gone'")
+        event = A.q("select * from site_events where site_id=? and kind='number_gone'", (site,))
+        guests = [guest.alerts([dict(a) for a in on_file])[0]["text"],
+                  guest.history([dict(e) for e in event])[0]["text"],
+                  A.q(f"select {guest.ALERT_TEXT} as text from alerts a where a.kind='number_gone'")[0]["text"]]
+        check("Ward W-2 in “" in on_file[0]["text"] == event[0]["text"] and guests == [plain] * 3,
+              f"a consultant is told it without the project that the site was in ({guests})")
+        # a list that names it, twice and with a number of its own; and a records search
+        sent = c.post(f"/api/projects/{project_id}/import",
+                      json={"text": "County,Account\nWard,w 2\nWard,W-2\nWard,w1\nWard,W-3"}).json()
+        imported += sent["ids"]
+        on, first = "account {} is listed under W-1", ("added", "W-1", "w 2")
+        check([(r["status"], r["apn"], r.get("asked"), r.get("why")) for r in sent["results"]] == [
+            (*first, on.format("w 2")), ("already", "W-1", "W-2", "already in this project: " + on.format("W-2")),
+            ("already", "W-1", None, "already in this project"),
+            ("not_found", "W-3", None, "not in the index for that county, or more than one account reads the same")]
+            and [e["text"] for e in A.q("select text from site_events where site_id=?", (imported[0],))] == [
+                "identified (imported list, as account w 2)"], f"a list that names it says where it went in ({sent})")
+        asked = {n: c.post("/api/records/search", json={"county": "Ward", "apn": n, "search_in": ["parcels"]}).json()
+                 ["notes"] for n in ("W-2", "w1")}
+        check(asked == {"W-2": [on.format("W-2")], "w1": []}, f"and so does a search of the records ({asked})")
+        file_of(W_1=[], W_2=[])
+        back = A.rescore_live()["gone"]
+        file_of(W_1=[])
+        check(back == 0 and A.rescore_live()["gone"] == 1 and [t[2:] for t in told()] == [
+            once[2:], ("no tract has this number any more", None)], "and again where the number came back and went")
+    finally:
+        os.unlink(path)
+        for table, key in (("alerts", "site_id"), ("site_events", "site_id"), ("sites", "id")):
+            for sid in (site, *imported):
+                A.x(f"delete from {table} where {key}=?", (sid,))
 
 
 if __name__ == "__main__":

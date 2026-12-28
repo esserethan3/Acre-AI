@@ -34,7 +34,7 @@ STALE_DAYS = 30                  # a live site that has not moved in this many d
 
 STAGE_LABEL = {"identified": "Identified", "viewed": "Viewed", "contacted": "Contacted", "interested": "Interested", "loi": "LOI", "diligence": "Diligence", "rejected": "Rejected", "closed": "Closed"}
 ALERT_LABEL = {"new_tier1": "entered Tier 1", "left_tier1": "left Tier 1", "site_changed": "score moved", "deadline": "deadline", "diligence": "document finding",
-               "assigned": "assigned", "mention": "mentioned", "list_entered": "now meets a search",
+               "number_gone": "number no longer listed", "assigned": "assigned", "mention": "mentioned", "list_entered": "now meets a search",
                "list_left": "no longer meets a search"}
 OFFER_LABEL = {"loi": "letter of intent", "offer": "offer to purchase", "counter": "counter"}   # offers.KINDS in a line
 

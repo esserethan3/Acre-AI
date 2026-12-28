@@ -693,6 +693,11 @@ def index_row(county: str, apn: str) -> dict | None:
     return rec
 
 
+def _bare(apn) -> str:
+    """An account number as its letters and digits alone, in capitals."""
+    return re.sub(r"[^0-9A-Z]", "", str(apn or "").upper())
+
+
 def index_row_loose(county: str, apn: str) -> dict | None:
     """index_row, then the same account read past the punctuation and the case a broker's
     sheet carries — "r-71307", "R71307 " — and a county named with its word ("Bell County")."""
@@ -703,15 +708,33 @@ def index_row_loose(county: str, apn: str) -> dict | None:
     rec = index_row(county, apn)
     if rec is not None:
         return rec
-    key = re.sub(r"[^0-9A-Z]", "", apn.upper())
+    key = _bare(apn)
     if not key:
         return None
     with _index_lock:
         cur = index_con().execute("select apn from parcels where lower(county)=lower(?) and regexp_replace(upper(apn), '[^0-9A-Z]', '', 'g')=?", (county, key))
         rows = cur.fetchall()
+    if not rows and (path := _county_file(county)):
+        # a tract of the large-tract list names the other accounts on its land (platform/docs/large-tracts.md)
+        try:
+            with _index_lock:
+                rows = index_con().execute("""select apn, list_contains(named, ?) from (select apn,
+                    from_json("parcel.shared_ground_accounts", '["VARCHAR"]') as named from read_parquet(?)) where
+                    list_contains([regexp_replace(upper(x), '[^0-9A-Z]', '', 'g') for x in named], ?)""",
+                                           (apn, path, key)).fetchall()
+            rows = [r for r in rows if r[1]] or rows           # the very number before one that only reads the same
+        except Exception:                                      # noqa: BLE001 — an index built before the column was
+            rows = []
     if len(rows) != 1:                      # none, or an ambiguous account: the row says so rather than guessing
         return None
     return index_row(county, rows[0][0])
+
+
+def _listed_under(county: str, apn: str) -> tuple[str, str | None]:
+    """For a number that the index does not have: the end of a sentence that says under which one its land is listed,
+    and that number; ("", None) where no tract names it, or more than one does."""
+    on = index_row_loose(county, apn)
+    return (f"; its land is listed under {on['apn']}", str(on["apn"])) if on else ("", None)
 
 
 def _gates(county: str) -> list:
@@ -858,7 +881,7 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None, 
     await_stores()
     rec = index_row(county, apn)
     if rec is None:
-        raise HTTPException(404, f"no parcel {apn} in {county} County in the index")
+        raise HTTPException(404, f"no parcel {apn} in {county} County in the index{_listed_under(county, apn)[0]}")
     county = rec["parcel.county"]
     found = overlay(rec, ws_id, county, apn)
     if theirs is not None and not ws_id:                  # (off the project there is no data room to add a paper to)
@@ -3434,6 +3457,8 @@ def _records_found(u: dict, d: dict) -> dict:
         rec = index_row_loose(county, str(d["apn"]))
         if rec:
             tracts.append((rec["parcel.county"], rec["apn"]))
+            if _bare(rec["apn"]) != _bare(d["apn"]):
+                out["notes"].append(f"account {d['apn']} is listed under {rec['apn']}")
         else:
             out["notes"].append(f"no account {d['apn']} in the index for {county}")
     if has_survey:
@@ -4774,12 +4799,17 @@ async def project_import(request: Request, pid: int):
         if rec is None:
             results.append({"line": line, "county": county, "apn": apn, "status": "not_found", "why": "not in the index for that county, or more than one account reads the same"}); continue
         found_apn, found_county = str(rec.get("apn") or apn), rec["parcel.county"]
+        # another account's tract holds this one's land (platform/docs/large-tracts.md): the line says which was asked
+        under = ({} if _bare(apn) == _bare(found_apn) else
+                 {"asked": apn, "why": f"account {apn} is listed under {found_apn}"})
         if q1("select id from sites where workspace_id=? and project_id=? and lower(county)=lower(?) and apn=?", (u["workspace_id"], pid, found_county, found_apn)):
-            results.append({"line": line, "county": found_county, "apn": found_apn, "status": "already", "why": "already in this project"}); continue
-        sid = _add_site(u, pid, target, rec, found_apn, None, "imported list", note or None)
+            results.append({"line": line, "county": found_county, "apn": found_apn, "status": "already", **under,
+                            "why": "already in this project" + (f": {under['why']}" if under else "")}); continue
+        how = "imported list" + (f", as account {apn}" if under else "")
+        sid = _add_site(u, pid, target, rec, found_apn, None, how, note or None)
         ids.append(sid)
         s = q1("select readiness, verdict, acres from sites where id=?", (sid,)) or {}
-        results.append({"line": line, "county": found_county, "apn": found_apn, "status": "added", "site_id": sid, "readiness": s.get("readiness"), "verdict": s.get("verdict"), "acres": s.get("acres")})
+        results.append({"line": line, "county": found_county, "apn": found_apn, "status": "added", **under, "site_id": sid, "readiness": s.get("readiness"), "verdict": s.get("verdict"), "acres": s.get("acres")})
     x("update projects set updated=? where id=?", (now(), pid))
     counts = {k: sum(1 for r in results if r["status"] == k) for k in ("added", "already", "not_found", "missing")}
     if ids:
@@ -5186,8 +5216,8 @@ def _alerts_sql(u: dict) -> tuple[str, tuple]:
 
 # the kinds an alert row carries (the digest is a webhook event alone; the last two are a presentation's searches':
 # _record_run_list)
-ALERT_KINDS = ("new_tier1", "left_tier1", "site_changed", "deadline", "diligence", "assigned", "mention", "watched",
-               "rules", "list_entered", "list_left")
+ALERT_KINDS = ("new_tier1", "left_tier1", "site_changed", "number_gone", "deadline", "diligence", "assigned", "mention",
+               "watched", "rules", "list_entered", "list_left")
 MENTION = re.compile(r"(?<![\w.])@([\w.+-]+@[\w-]+(?:\.[\w-]+)+|[A-Za-z][\w.'-]*)")
 
 
@@ -5559,16 +5589,28 @@ def rescore_live(project_id: int | None = None, workspace_id: int | None = None)
         where.append("s.project_id=?"); args.append(project_id)
     if workspace_id is not None:
         where.append("s.workspace_id=?"); args.append(workspace_id)
-    n = n_alerts = 0; moved_sites = []
+    n = n_alerts = gone = 0; moved_sites = []
     for s_ in q("select s.*, p.target_json, p.name as project from sites s left join projects p on p.id=s.project_id where " + " and ".join(where), tuple(args)):
         target = db.loads(s_.get("target_json")) or dict(rd.TARGETS["data_center"], use="data_center")
         rec = index_row(s_["county"], s_["apn"])
         if rec is None:
+            # the county's file was built anew without this number: said once, where it was passed over without a word
+            snap = db.loads(s_.get("snapshot_json")) or {}
+            if _county_file(s_["county"]) and not snap.get("number_gone"):
+                there, on = _listed_under(s_["county"], s_["apn"])
+                text = (f"{s_['county']} {s_['apn']} in “{s_['project'] or 'saved sites'}”: no tract has this "
+                        f"number any more{there}")
+                x("insert into site_events (site_id, at, kind, text) values (?,?,?,?)",
+                  (s_["id"], now(), "number_gone", text))
+                x("update sites set snapshot_json=? where id=?", (json.dumps({**snap, "number_gone": True}), s_["id"]))
+                alert(s_["workspace_id"], "number_gone", text, {"county": s_["county"], "apn": s_["apn"], "now": on},
+                      site_id=s_["id"])
+                gone += 1
             continue
         overlay(rec, s_["workspace_id"], rec["parcel.county"], s_["apn"])
         r = rd.readiness(rec, target); n += 1
         old_r, old_v = s_.get("readiness"), s_.get("verdict")
-        snap = db.loads(s_.get("snapshot_json")) or {}
+        snap = db.loads(s_.get("snapshot_json")) or {}; snap.pop("number_gone", None)
         # WHY it moved, measured against the fingerprints stored with the last
         # score: the record, the target, or us. See platform/portal/movement.py.
         att = movement.attribute(snap, rec, target)
@@ -5594,14 +5636,15 @@ def rescore_live(project_id: int | None = None, workspace_id: int | None = None)
                                                          "cause": att["cause"], "why": att["why"], "basis": att["basis"], "changed_fields": att["fields"]}, site_id=s_["id"])
         n_alerts += 1; moved_sites.append({"id": s_["id"], "county": s_["county"], "apn": s_["apn"], "from": old_r, "to": r["readiness"], "verdict": r["verdict"], "was": old_v,
                                            "cause": att["cause"], "changed_fields": att["fields"]})
-    return {"sites": n, "alerts": n_alerts, "moved": moved_sites}
+    return {"sites": n, "alerts": n_alerts, "moved": moved_sites, "gone": gone}
 
 
 @app.post("/api/projects/{pid}/rescore")
 def project_rescore(request: Request, pid: int):
     """Re-score the project's live sites now — after a utility's or a district's answer
     lands, a document is read or a pass re-runs — rather than at the monitor's next
-    six-hour pass. Answers with the sites read, the alerts raised and who moved."""
+    six-hour pass. Answers with the sites read, the alerts raised and who moved, and how many
+    stand under a number that the index no longer has (an alert of its own, once a site)."""
     u = current(request); require(u, "admin", "analyst"); p = project_for(u, pid)
     t0 = now()
     out = rescore_live(pid, u["workspace_id"])

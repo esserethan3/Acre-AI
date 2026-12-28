@@ -161,9 +161,9 @@ component's inputs), `facts`, `estimates`, `confirm`, `penalties`,
 |---|---|---|
 | `GET /api/v1/locate?q=` | — | above: a place to a parcel |
 | `GET /api/v1/projects` | — | `projects`: `id`, `name`, `description`, `criteria_text`, `use`, `profile`, `target`, `counts` (sites by stage), `sites` (total), `members`, `created`, `updated`, `archived` |
-| `POST /api/v1/projects/{id}/import` | `{"text": "County,Account,Note\nBell,R12345,broker A\n…"}` or `{"content_b64": "…"}` (CSV; a header naming a county and an account column, else county, account, note; up to 500 lines and 2 MB) | `rows`, `added`, `already`, `not_found`, `missing`, `ids` (the new site ids), `results` — one per line: `line`, `county`, `apn`, `status` (`added` / `already` / `not_found` / `missing`), `site_id`, `readiness`, `verdict`, `acres` or `why` |
+| `POST /api/v1/projects/{id}/import` | `{"text": "County,Account,Note\nBell,R12345,broker A\n…"}` or `{"content_b64": "…"}` (CSV; a header naming a county and an account column, else county, account, note; up to 500 lines and 2 MB) | `rows`, `added`, `already`, `not_found`, `missing`, `ids` (the new site ids), `results` — one per line: `line`, `county`, `apn`, `status` (`added` / `already` / `not_found` / `missing`), `site_id`, `readiness`, `verdict`, `acres` or `why`; and `asked`, the number of the line, with `why` where its land is listed under another account's number, `apn` |
 | `POST /api/v1/projects/{id}/report` | `{}` | the pipeline memo (with how the pipeline has moved: live, stale, closed and rejected, the median days at each stage, the rejection reasons): `url` (`/r/{token}`, a page anyone can open; `.pdf` and `.md` beside it), `token`, `title`, `sites`, `live`, `likely_go`, `seconds`; in a presentation (`ACRE_PRESENTATION`) a 409 with the reason |
-| `POST /api/v1/projects/{id}/rescore` | `{}` | the monitor's pass for this project now: `sites` read, `alerts` raised, `moved` (`id`, `county`, `apn`, `from`, `to`, `verdict`, `was`), `seconds` |
+| `POST /api/v1/projects/{id}/rescore` | `{}` | the monitor's pass for this project now: `sites` read, `alerts` raised, `moved` (`id`, `county`, `apn`, `from`, `to`, `verdict`, `was`), `gone` (sites told now that no tract has their number any more), `seconds` |
 | `POST /api/v1/projects/{id}/move` | `{"ids": [7, 9], "stage": "contacted", "reason": "letters out 9/8"}` — `stage` is one of `identified`, `viewed`, `contacted`, `interested`, `loi`, `diligence`, `rejected`, `closed`; a reason is required for `rejected` and `closed`; up to 200 ids, all in this project | `moved`, `skipped` (already at the stage), `ids`, `stage` |
 | `POST /api/v1/reports/compare` | `{"sites": [{"county": "Bastrop", "apn": "R71307"}, {"county": "Williamson", "apn": "R641664"}]}` (two to eight; an account the index does not hold is dropped) | the comparison memo: `url`, `token`, `title`, `sites`, `likely_go`, `stages`, `seconds`; in a presentation a 409 with the reason |
 
@@ -183,6 +183,8 @@ the workspace or, with `project=`, one project — with `sitting`, the sites at 
 stage for thirty days or more, the longest first), and
 `GET /api/alerts?kind=&unread=&q=&limit=&offset=` (the alerts the caller can
 see, newest first — `kind` one of `new_tier1`, `left_tier1`, `site_changed`,
+`number_gone` (no tract of the index has a saved site's account number any more; the
+alert names the one that lists its land, where there is one),
 `list_entered`, `list_left`, `deadline`, `diligence`, `rules`, `assigned`, `mention`,
 `watched` — the last three are addressed to one person and answer to that person
 alone; `unread=1` for the caller's own unread; `q` a word

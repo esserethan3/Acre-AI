@@ -55,7 +55,7 @@ def run_searches() -> dict:
 def rescore_sites() -> dict:
     """Every workspace's live sites, through the same re-score the project page runs on demand."""
     out = A.rescore_live()
-    return {"sites": out["sites"], "alerts": out["alerts"]}
+    return {"sites": out["sites"], "alerts": out["alerts"] + out["gone"]}
 
 
 def due_tasks(within_days: float = 2.0) -> dict:

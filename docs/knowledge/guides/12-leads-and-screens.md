@@ -59,15 +59,18 @@ asks whether the ranking is "a result or an opinion with a legend".
 
 ## The statewide develop-and-sell-lots screen (2026-10-08, model dsl-2)
 
-Every Texas county screened for tracts a lot developer would look at first (500+ acres): 92,026 tracts reach 500 acres
-by some measure (`data/inventory/statewide_large_tracts.csv.gz`); 80,276 outside Burnet were pre-scored on local inputs
+Every Texas county screened for tracts a lot developer would look at first (500+ acres): 92,026 tracts reached 500 acres
+by some measure in that month's list (rebuilt on 2026-12-28, when 5,695 of its rows proved to be no tract of their own:
+`platform/docs/large-tracts.md`); 80,276 outside Burnet were pre-scored on local inputs
 (`data/statewide/prescore.csv.gz`); 1,214 shortlisted tracts were measured and scored with the full `strategyscore`
 payload (`scores_shortlist.jsonl.gz`); example candidates were measured on their own boundaries (`outline_measure/`).
 Result: **56 tracts statewide at a score of 65+** (35 around Dallas–Fort Worth, 9 near Houston, 7 near San Antonio, 3 near
 Austin) and **22 in the 16-county Hill Country region at 60+**; highest 68.8 statewide, 66.7 in the Hill Country. The
 financial sub-score is **25 on every tract** (imputed for insufficient evidence, or a placeholder where no pro forma could
 run) — a screening result, never a finding of profitability, capacity, access or approval. Burnet's part of that run was
-purged with the Regrid data the next day.
+purged with the Regrid data the next day. Of the 57 measured tracts at 65 or more (one of them stopped by a gate), 47
+stand in the list of 2026-12-28 with the same acres; three in Parker are one tract on ten accounts, four in Johnson are
+parts of larger tracts whose acres the district records on each part, and three in Denton and Collin have been divided.
 
 ## Other screens and studies
 

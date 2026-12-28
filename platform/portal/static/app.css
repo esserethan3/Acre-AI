@@ -22,6 +22,8 @@ input,select,textarea{border:1px solid var(--line);background:var(--panel);borde
 .mute{color:var(--mute)}.small{font-size:12px}.up{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600}
 h1{font-size:22px;margin:0 0 4px;letter-spacing:-.01em;text-wrap:balance}h2{font-size:15px;margin:22px 0 8px}h3{font-size:13px;margin:14px 0 6px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 [hidden]{display:none!important}
+/* what the server refuses everybody of a role (require in app.py) is not offered to them: an outside consultant writes no memo and saves, exports and searches nothing; a viewer writes no memo */
+.is-external :is(#btnReport,#btnSave,#btnProject,#btnGis,#gisFmt,#pexp,#pexpGo,#pxFmt,#pxExp,#sexp,#sexpGo,#saveSearch,#addAll,#exp,#expFmt,#expAll,.ssOpen,#covCard),.is-viewer #btnReport{display:none!important}
 #shell{display:grid;grid-template-columns:216px 1fr;grid-template-rows:52px 1fr;height:100%}
 #rail{grid-row:1/3;background:var(--rail);color:var(--rail-ink);display:flex;flex-direction:column;padding:14px 0}
 #rail .brand{padding:6px 18px 18px;font-weight:700;letter-spacing:.16em;font-size:13px;color:#fff}#rail .brand span{color:#6fb3bf}

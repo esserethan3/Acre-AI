@@ -58,7 +58,9 @@ draft ──▶ requested ──▶ received ──▶ verified
   without the structured result.
 
 Viewers read the card and download letters and attachments; analysts and
-admins draft, move and verify. Every transition is logged and, when the
+admins draft, move and verify. An external consultant reads them for the
+tracts of their own live projects, and is refused (403) for any other. Every
+transition is logged and, when the
 parcel is in a project, written to the site's event stream.
 
 ## What a verified answer changes

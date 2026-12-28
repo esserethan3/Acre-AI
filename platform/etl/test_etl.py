@@ -7888,6 +7888,34 @@ check(_pool["pooled"] and "Oncor Electric Delivery" not in _pool["by_authority"]
       "the pooled form drops an authority under three answers, the parcel count, every reason's text, one deal's price, a price kind under three and a finding under three")
 _pool3 = _kn.aggregate(_ents + [dict(_u[0], apn="A9")], pooled=True)
 check(_pool3["by_authority"]["Oncor Electric Delivery"]["n"] == 3 and _pool3["by_authority"]["Oncor Electric Delivery"]["stations"] == [] and _pool3["by_authority"]["Oncor Electric Delivery"]["mw"] == [150.0, 300.0], "at three answers the authority enters the pool with its range and days, without its stations")
+_typed = ("stations", "in_service", "processes", "permits")
+_o3 = _pool3["by_authority"]["Oncor Electric Delivery"]
+_few = [dict(_u[0], apn="A8", fields={"mw": 150, "in_service": "typed"}),
+        dict(_u[0], apn="A7", days=None, fields={"process": "typed", "zoning": "typed"}),
+        dict(_u[0], apn="A6", days=None, fields={"permit": "typed", "kind": "typed", "station": "typed"})]
+_few1 = _kn.aggregate(_few)["by_authority"]["Oncor Electric Delivery"]
+_few3 = _kn.aggregate(_few, pooled=True)["by_authority"]["Oncor Electric Delivery"]
+check(_on["in_service"] and [_o3[k] for k in _typed] == [_few3[k] for k in _typed] == [[], [], [], []]
+      and [_few1[k] for k in _typed] == [["typed"]] * 4,
+      "what a person typed (a station, a year in service, a process, a permit) is in the workspace's own form and "
+      "never in the pooled one")
+check(_few3["n"] == 3 and [_few3[k] for k in ("mw", "median_days", "days_range")] == [None, None, None]
+      and [_few1[k] for k in ("mw", "median_days")] == [[150.0, 150.0], 30.0]
+      and _b["offers"]["median_days"] and _pool["by_county"]["Bell"]["offers"]["median_days"] is None
+      and _pool["by_county"]["Bell"]["outcomes"]["median_days_to_decision"] is None,
+      "and of fewer than three figures the pooled form gives no median and no range: one is another customer's answer")
+_bp = _pool["by_county"]["Bell"]
+_ends = [{"kind": "outcome", "county": _c, "apn": f"E{_n}", "fields": {"stage": _s}}
+         for _c, _most, _one in (("Bell", "closed", "rejected"), ("Milam", "rejected", "closed"))
+         for _n, _s in enumerate([_most] * 3 + [_one])] + [{"kind": "zoning", "county": "Bell", "apn": "E0"}]
+_ep = _kn.aggregate(_ends, pooled=True)["by_county"]
+check([_bp["research"], _bp["offers"]["accepted"], _bp["offers"]["refused"], _bp["outcomes"]["closed"],
+       _bp["outcomes"]["rejected"]] == [None] * 5 and _bp["responses"] == 3 and _pool["kinds"] == {"duration": 7}
+      and [[_ep[c]["outcomes"][k] for k in ("closed", "rejected")] + [_ep[c]["responses"]] for c in ("Bell", "Milam")]
+      == [[3, None, None], [None, 3, None]] and [_kn.facts({"county_pooled": _ep[c]}) for c in ("Bell", "Milam")]
+      == [["Bell County across the pooled network: 3 closed across the network."],
+          ["Milam County across the pooled network: 3 rejected across the network."]],
+      "nor a count of one or two: it is left out, and told as neither nought nor its own number")
 _kn1 = _kn.for_site(_agg, {"electric_utility": "Oncor / Bluebonnet", "gcd": "Clearwater UWCD", "water_ccn": "NONE", "in_city": "NONE", "etj_of": "NONE"}, "Bell", _pool3)
 check([a["authority"] for a in _kn1["authorities"]] == ["Oncor Electric Delivery", "Clearwater UWCD"] and _kn1["authorities"][0]["role"] == "utility" and not _kn1["authorities"][0]["pooled"] and _kn1["county"]["n"] == len(_ents) and _kn1["county_pooled"]["county"] == "Bell" and _kn1["n"] == 3 + len(_ents) and _kn1["shares"],
       "for a parcel: the utility is matched on either name of the pair, the district by name, the workspace's own answers come first and the pooled county sits beside")
@@ -7896,8 +7924,10 @@ check(_kn2["n"] == 0 and _kn2["authorities"] == [] and _kn2["county"] is None an
 _ff = _kn.facts(_kn1)
 check(_ff[0].startswith("Oncor Electric Delivery has answered 2 utility capacity responses in a median 35 days, 150–300 MW confirmed, in service 2028-Q2, 2029 — this workspace's own file.") and "Clearwater UWCD has answered 1 groundwater district response" in _ff[1] and "1,200 AF/yr" in _ff[1]
       and _ff[2].startswith("Bell County on this workspace's file:") and "1 offer(s) accepted at a median 17,500 an acre" in _ff[2] and "1 refused" in _ff[2] and "2 comp fact(s) at a median $17,000 an acre" in _ff[2] and "1 site(s) closed and 1 rejected" in _ff[2] and "owner would not sell" in _ff[2] and "a pipeline easement ×1" in _ff[2]
-      and _ff[3].startswith("Bell County across the pooled network:") and "1 closed and 1 rejected" in _ff[3] and _kn.summary(_kn1).endswith("2 authorities on file"),
-      "the memo lines: the authority's record, the district's, the county's own file with its reasons and the pooled county without them")
+      and _ff[3:] == ["Bell County across the pooled network: stage identified a median 10 days (n=3)."]
+      and _kn.summary(_kn1).endswith("2 authorities on file"),
+      "the memo lines: the authority's record, the district's, the county's own file with its reasons, and the pooled "
+      "county without them or its one deal closed and one rejected")
 _fl = _kn.flat(_ents)
 check(len(_fl) == len(_ents) and _fl[0]["kind"] == "utility_response" and _fl[0]["f_mw"] == 150 and _fl[0]["f_station"] == "Navo" and all("apn" in r and "authority" in r and "source" in r for r in _fl) and any(r.get("f_findings") == "a pipeline easement; a lien" for r in _fl),
       "the export flattens every entry's fields into columns, lists joined")

@@ -87,21 +87,22 @@
   async function homeP() {
     const reg = await api('/api/present/region').catch(() => null);
     const pl = await api('/api/projects').catch(() => ({projects: []}));
-    const proj = projOf(pl, reg);
+    const proj = projOf(pl, reg), ext = ME.user.role === 'external';
     $('#view').innerHTML = `
     <div style="max-width:980px;margin:24px auto 0">
       <div class="up">${esc((reg && reg.region_label) || 'Central Texas')} · ${reg ? reg.region.length : 18} counties · ${oil() ? 'oilfield water' : 'land development'}</div>
-      <h1 style="font-size:28px;margin:4px 0 6px">What land are you looking for?</h1>
-      <p class="mute">Describe the ground the way you would to an analyst — the use, the acreage, the counties. Acre lists every tract in its index that meets what you state, with the public record behind each fact.${oil() ? ' Each tract\'s page opens on its oilfield lens: the water an oilfield draws near it, the water oilfield work takes, and where produced water goes, each fact with its reach and the date it was read.' : ''}</p>
+      <h1 style="font-size:28px;margin:4px 0 6px">${ext ? 'Your projects' : 'What land are you looking for?'}</h1>
+      ${ext ? '' : `<p class="mute">Describe the ground the way you would to an analyst — the use, the acreage, the counties. Acre lists every tract in its index that meets what you state, with the public record behind each fact.${oil() ? ' Each tract\'s page opens on its oilfield lens: the water an oilfield draws near it, the water oilfield work takes, and where produced water goes, each fact with its reach and the date it was read.' : ''}</p>
       <form id="homeForm" class="row" style="margin:14px 0"><input class="big" id="homeQ" placeholder="${esc(asks()[0])}" aria-label="What land are you looking for"><button class="pri" style="padding:14px 22px">Search</button></form>
-      <div>${asks().map(e => `<span class="chip" data-q="${esc(e)}">${esc(e)}</span>`).join('')}</div>
+      <div>${asks().map(e => `<span class="chip" data-q="${esc(e)}">${esc(e)}</span>`).join('')}</div>`}
       <div class="grid g3" style="margin-top:24px">
         <div class="card"><div class="up">The region</div><p class="small">${reg ? `${reg.region.length} counties: ${esc(reg.region.join(', '))}.` : ''}</p><p><a href="#/map">Regional map →</a></p></div>
-        <div class="card"><div class="up">Demonstration tracts</div><p class="small">${proj ? `${proj.n_sites ?? (proj.counts ? Object.values(proj.counts).reduce((a, b) => a + b, 0) : '')} tracts of ${fmt((reg && reg.min_acres) || 2500)} acres or more, one in each county that has one, saved in the project <b>${esc(proj.name)}</b>.` : 'No demonstration project yet.'}</p>${proj ? `<p><a href="#/project/${proj.id}">Open the project →</a></p>` : ''}</div>
+        <div class="card"><div class="up">Demonstration tracts</div><p class="small">${proj ? `${proj.n_sites ?? (proj.counts ? Object.values(proj.counts).reduce((a, b) => a + b, 0) : '')} tracts of ${fmt((reg && reg.min_acres) || 2500)} acres or more, one in each county that has one, saved in the project <b>${esc(proj.name)}</b>.` : ext ? 'None that you are on.' : 'No demonstration project yet.'}</p>${proj ? `<p><a href="#/project/${proj.id}">Open the project →</a></p>` : ''}</div>
         <div class="card"><div class="up">Coverage</div><p class="small">${fmt(ME.index.parcels)} large tracts in ${ME.index.counties} counties in this index, with the public layers measured against each.</p><p><a href="#/data">Data / Exports →</a></p></div>
       </div>
       ${RECORDS(reg && reg.records_note, reg && reg.records_today, reg && reg.records_counties, reg && reg.records_plan_note)}
     </div>`;
+    if (ext) return;
     $('#homeForm').onsubmit = e => { e.preventDefault(); const q = $('#homeQ').value.trim() || asks()[0]; location.hash = '#/search/' + enc(q); };
     document.querySelectorAll('.chip[data-q]').forEach(c => c.onclick = () => location.hash = '#/search/' + enc(c.dataset.q));
   }
@@ -314,7 +315,7 @@
       const img = $('#aerialImg'); img.alt = a.alt; img.src = a.url; $('#aerialCap').textContent = `NAIP ${a.aerial.date} at ${a.aerial.gsd_m} m, about ${fmt(a.aerial.side_m)} m across${a.aerial.outline ? '; the cyan line is the tract\'s outline from TxGIO\'s StratMap layer' : ''} — what the camera saw that day, not a survey. USDA, public domain.`; card.hidden = false; loadChanges(s);
       api(`${sitePath(s.county, s.apn)}/outline.json?fetch=0`).then(ol => { if (!ol || !ol.outline || !(ol.facts || []).length) return; const ul = document.createElement('ul'); ul.className = 't'; ul.id = 'outlineFacts';
         ul.innerHTML = ol.facts.map(x => `<li><span class="tier fact">Verified fact<span class="sr">: </span></span>${esc(x)}</li>`).join(''); card.appendChild(ul); loadGeometry(s); }).catch(() => {}); }).catch(() => {});
-    loadVerify(s, t); loadResearch(s, t); loadRoom(s).then(() => retext($('#roomCard'))); loadMarket(s);
+    if (!keptBack(s)) { loadVerify(s, t); loadResearch(s, t); loadRoom(s).then(() => retext($('#roomCard'))); loadMarket(s); }
     $('#btnReport').onclick = async () => { const b = $('#btnReport'); b.disabled = true; b.textContent = 'Writing the memo…';
       try { const r = await api('/api/reports', {body: {county: s.county, apn: s.apn, site_id: (s.pipeline || [])[0]?.id, project_id: (s.pipeline || [])[0]?.project_id}}); toast(`Memo ready in ${r.seconds}s`); window.open(r.url, '_blank'); } catch (e) { if (!e.toasted) toast(e.message, 5000); } finally { b.disabled = false; b.textContent = 'Fact memo'; } };
     $('#btnProject').onclick = () => pickProject(async pid => { const r = await api(`/api/projects/${pid}/sites`, {body: {sites: [{county: s.county, apn: s.apn, how: 'site page'}]}}); toast(r.added ? 'Added to the project' : 'Already in that project'); route(); });
@@ -410,7 +411,7 @@
       <section class="card" id="presentSites"><h2 style="margin:0 0 6px">${sites.length} tract${sites.length === 1 ? '' : 's'}</h2><div class="tbl"><table class="small"><caption class="sr">Tracts in this project, by county</caption><thead><tr><th>County</th><th>Account</th><th class="n">Acres (index)</th><th>Stage</th><th>Added</th></tr></thead><tbody>${sites.map(x => `<tr class="click" data-c="${esc(x.county)}" data-a="${esc(x.apn)}" tabindex="0"><td>${esc(x.county)}</td><td class="mono">${esc(x.apn)}</td><td class="n">${fmt(x.acres, 1)}</td><td>${esc(STAGE_LABEL[x.stage] || x.stage)}</td><td class="small mute">${esc(x.how || '')}</td></tr>`).join('')}</tbody></table></div>
       <p class="small mute">Listed by county, then acreage. Acres are the index's figure for the outline; each tract's page gives the district's legal acreage and the outline as measured there. Saved searches on this project re-run on their schedule and report the tracts that enter or leave the list.</p></section>
       ${(p.searches || []).length ? `<section class="card"><h2 style="margin:0 0 6px">Monitoring</h2><ul class="small">${p.searches.map(x => `<li><b>${esc(x.name)}</b> — ${esc(x.text || NOT_SHOWN)} · ${x.monitor ? 'monitored' : 'not monitored'} · last run ${x.last_run ? when(x.last_run) : 'never'}</li>`).join('')}</ul></section>` : ''}
-      ${(p.reports || []).length || unlisted ? `<section class="card"><h2 style="margin:0 0 6px">Memos</h2>${(p.reports || []).length ? `<ul class="small">${p.reports.map(r => `<li><a class="ul" href="/r/${esc(r.token)}" target="_blank" rel="noopener">${esc(r.title)}</a> <span class="mute">${when(r.created)}</span></li>`).join('')}</ul>` : ''}${unlisted ? `<p class="small mute">${unlisted} ${(p.reports || []).length ? 'more ' : ''}memo${unlisted === 1 ? '' : 's'} on file, ${NOT_SHOWN}</p>` : ''}</section>` : ''}`;
+      ${(p.reports || []).length || unlisted || (p.kept_back || {}).memos ? `<section class="card"><h2 style="margin:0 0 6px">Memos</h2>${(p.reports || []).length ? `<ul class="small">${p.reports.map(r => `<li><a class="ul" href="/r/${esc(r.token)}" target="_blank" rel="noopener">${esc(r.title)}</a> <span class="mute">${when(r.created)}</span></li>`).join('')}</ul>` : ''}${unlisted ? `<p class="small mute">${unlisted} ${(p.reports || []).length ? 'more ' : ''}memo${unlisted === 1 ? '' : 's'} on file, ${NOT_SHOWN}</p>` : ''}${keptMemos(p.kept_back)}</section>` : ''}`;
     bind(v);
     $('#pxExp').onclick = () => download('/api/export', {format: $('#pxFmt').value, project_id: p.id}, 'acre-project');
   }

@@ -76,7 +76,8 @@ unknowns, each read's tally) and the states, methods and transitions;
 its answer and source — a jump to verified is refused, an answer received
 needs its text, verification its source, and a letter's state is refused
 here with a pointer to the Verification card. Admins and analysts
-investigate and record; viewers read.
+investigate and record; viewers read, and an external consultant for the
+tracts of their own live projects.
 
 ## Where it shows
 

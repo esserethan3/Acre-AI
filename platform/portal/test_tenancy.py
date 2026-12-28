@@ -22,11 +22,18 @@ Two rules keep it honest:
   * Success is not "no 500". A 200 carrying B's data is the bug; a 200 is a
     failure whatever the body says.
 
+Its second half is the wall inside one customer's account: what an outside
+consultant of theirs reads and writes, by every route as well (`consultants`),
+and the copy of each memo that is written for them (`copies`). `numbers` holds
+that no row takes the number of a deleted one, and with it what hung on that.
+
 Skips (exit 0, one line) when the optional stack is not installed, like the
 portal suite, so the pinned CI run is not held to it.
 """
 from __future__ import annotations
-import json, os, re, sys, tempfile
+import base64, contextlib, itertools, json, os, re, sqlite3, sys, tempfile, time
+from html import unescape
+from unittest import mock
 import gc
 # The collector's thresholds raised, as in the ETL suite (platform/etl/test_etl.py says why): at its defaults it sets off
 # full collections again and again while the stores are parsed, each walking the whole heap. This suite ran in 56 s in
@@ -69,17 +76,31 @@ def check(cond, msg):
         _fails += 1
 
 
+def signed_in(A, email: str, password: str):
+    c = TestClient(A.app, raise_server_exceptions=False)
+    assert c.post("/api/login", json={"email": email, "password": password}).status_code == 200, email
+    return c
+
+
+def ok(r) -> dict:
+    assert r.status_code == 200, (r.request.method, r.request.url.path, r.status_code, r.text[:300])
+    return r.json()
+
+
 def make_index():
     fields = bi.field_set()
     schema = bi.schema_for(fields)
     conv = {f: (bi._num if bi.kind(f) == "double" else bi._bool if bi.kind(f) == "bool" else bi._str) for f in fields}
-    demo = dict(rd.DEMO, **{"location.lon": -97.45, "location.lat": 31.05, "parcel.county": "Bell"})
+    demo = dict(rd.DEMO, **{"location.lon": -97.45, "location.lat": 31.05, "parcel.county": "Bell",
+                            "parcel.grid_hv_kv": 138.0})      # enough for 150 MW, and not for Customer C's own load
     os.makedirs(os.environ["ACRE_INDEX"], exist_ok=True)
-    table = pyarrow.table({"county": pyarrow.array(["Bell"], pyarrow.string()), "apn": pyarrow.array(["DEMO-1"], pyarrow.string()),
-                           **{f: pyarrow.array([conv[f](demo.get(f))], schema.field(f).type) for f in fields}}, schema=schema)
+    table = pyarrow.table({"county": pyarrow.array(["Bell"] * 5, pyarrow.string()),
+                           "apn": pyarrow.array([f"DEMO-{n}" for n in range(1, 6)], pyarrow.string()),
+                           **{f: pyarrow.array([conv[f](demo.get(f))] * 5, schema.field(f).type) for f in fields}},
+                          schema=schema)
     pq.write_table(table, os.path.join(os.environ["ACRE_INDEX"], "Bell.parquet"))
     with open(os.path.join(os.environ["ACRE_INDEX"], ".meta.json"), "w", encoding="utf-8") as fh:
-        json.dump({"counties": {"Bell": {"rows": 1, "bytes": 1, "indexed": "test"}}, "fields": fields}, fh)
+        json.dump({"counties": {"Bell": {"rows": 5, "bytes": 1, "indexed": "test"}}, "fields": fields}, fh)
 
 
 # The path segment in front of an {id} names the collection it indexes, so the
@@ -99,8 +120,918 @@ PUBLIC = ("/r/", "/health", "/ready", "/tiles", "/static", "/api/login", "/favic
 IDPARAM = re.compile(r"^(\w*id|id)$")
 
 
+# ----------------------------------------------- the outside consultants --
+# Inside one customer's account there is a second wall: an outside consultant "reads and annotates only the projects
+# they are on" (db.py, guest.py). The portal suite names the routes that it tries on one, and a tract's own (its
+# letters, answers, papers, prices, models and notes) were on no list: until 2026-12-28 all of it was told to a
+# consultant on no project at all. So this half walks the routes too. Every row of one tract has a word of its own, and
+# every route is called by a consultant on no project, by one on another tract's, by one whose project with this tract
+# is archived, by a colleague who followed the tract and was then made a consultant, and by one on the tract's own. The
+# first four may read none of the words and change no row, and the tract's pages are, word for word, what they are for
+# a tract with nothing on file.
+#
+# A word that begins with zq is on file for the tract: its own project's consultant reads it. One that begins with zx is
+# of the negotiation, and one with zw the workspace's own: no consultant reads either. The figures below stand for a
+# word each, since a price is told in many shapes.
+FIGURES = {7_654_321: "zxoffered", 8_765_432: "zxcountered", 1_111_111: "zxgap", 6_543_210: "zqasked",
+           23_456: "zqcompared", 3_217: "zqmegawatts", 8_771: "zwload", 23_451: "zwwater", 4_829: "zwdue"}
+NOT_READ = ("/r/", "/cal/", "/tiles", "/tx/", "/static")       # a memo's or a calendar's own link, the map, the files
+NOT_SENT = ("/api/login", "/api/logout", "/api/password", "/api/2fa", "/api/sessions", "/api/calendar")  # the account
+OUTSIDERS = ("nowhere", "elsewhere", "past", "former")
+# (two days: midnight may fall in the run)
+TODAY, NEXT = (time.strftime("%Y-%m-%d", time.localtime(time.time() + s)) for s in (0, 86_400))
+# Routes that are answered to nobody here, an admin neither: this store has no delivered archive of Bell, no dossier, no
+# picture and no region, and a search of the desk needs a county. What they would tell a consultant is not tried, so
+# each is named: one added tomorrow that no call below reaches is reported, like an id that cannot be filled.
+MUTE = {"POST /api/records/search", "POST /api/archive/{county}/by_index"} | {f"GET /api/{p}" for p in (
+    "present/region", "records/surveys", "records/well", "records/page/{source}/{inst}/{n}.png", "v1/locate",
+    "site/{county}/{apn}/aerial.png", "site/{county}/{apn}/changes.png",
+    *(f"records/dossier/{{county}}/{{name}}{e}" for e in ("", "/register.csv", "/package.zip")),
+    *(f"archive/{{county}}/{e}" for e in (
+        "coverage", "doc/{doc}", "doc/{doc}.csv", "doc/{doc}/reviews", "page/{page}", "page/{page}.png", "report.json",
+        "review", "reviews.jsonl", "search", "tract/{apn}", "tract/{apn}/history", "volumes")))}
+
+
+with open(__file__, encoding="utf-8") as _own:           # (a memo's token may hold such letters by chance: not a word)
+    WORDS = tuple(set(re.findall(r"z[qxw][a-z]+", _own.read())))
+
+
+def said(text: str) -> set[str]:
+    """The words of the rows, and of the figures, that stand in a text."""
+    return {w for w in re.findall(r"z[qxw][a-z]+", text) if w.startswith(WORDS)} | {
+        w for n, w in FIGURES.items() if re.search(rf"(?<![\d.,])(?:{n}|{n:,})(?!\d)", text)}
+
+
+def where(told: dict[str, set[str]]) -> str:
+    """For a check's line: which words were told, and one address of each."""
+    return "".join(f"\n       {w}: {min(urls)} and {len(urls) - 1} more" for w, urls in sorted(told.items()))
+
+
+def consultants(A) -> None:
+    import guest
+    from smoke_present import _mode
+    import monitor
+    import offers
+    print("\nan outside consultant, on every route of the workspace that invited them")
+    # No host outside is asked: what a route tries goes to a closed port, and the State's map of the surveys is silent.
+    # The made-up papers of records_sample.py stand for the tract's record, so that its runsheet has rows.
+    os.environ.update({k: "http://127.0.0.1:9" for k in ("http_proxy", "https_proxy", "HTTP_PROXY", "HTTPS_PROXY")})
+
+    def silent(*a, **k):
+        raise RuntimeError("no host is asked in this test")
+    desk = A.instruments
+    papers_of, sample = desk.for_tract, desk.sample_tract()
+    legal = desk.sample_rows(*sample)[0]["legal"]
+    unit = desk._unit(legal)
+    survey = {"abstract_no": unit["abstract"], "abstract": "A-" + unit["abstract"], "survey": legal["Survey"],
+              "section": unit["section"], "block": legal.get("Block")}
+    A.landrecords._gis = silent                                                # type: ignore[assignment]
+    desk.surveys_cached = lambda c, a: {"surveys": [dict(survey)]}             # type: ignore[assignment]
+    desk.for_tract = lambda c, a, s=False: papers_of(*sample, True)            # type: ignore[assignment]
+    desk.ocr = lambda path: []                                                 # type: ignore[assignment]
+
+    def made(path: str, **d) -> int:
+        return ok(admin.post(path, json=d))["id"]
+    ws = db.create_workspace(A._dbcon, "Customer C", "c@example.com", "C Admin", "c-password-1")
+    admin = signed_in(A, "c@example.com", "c-password-1")
+
+    # ------------------------------------------------- the projects, the people --
+    C: dict = {"users": ws["admin"]["id"]}                                     # a row of each table, as B's above
+    ask = {"criteria_text": "300 acres in Bell County"}
+    past, another = made("/api/projects", name="Past", **ask), made("/api/projects", name="Another", **ask)
+    C["projects"] = made("/api/projects", name="zqproject", description="zqdescription", **ask)
+    for pid, apn in ((past, "DEMO-1"), (another, "DEMO-2"), (C["projects"], "DEMO-4"), (C["projects"], "DEMO-1")):
+        ok(admin.post(f"/api/projects/{pid}/sites", json={"county": "Bell", "apn": apn}))
+    C["sites"] = A.q1("select id from sites where project_id=? and apn='DEMO-1'", (C["projects"],))["id"]
+    ids, people = {}, {}
+    for who, role, on in (("nowhere", "external", None), ("elsewhere", "external", another), ("past", "external", past),
+                          ("former", "viewer", None), ("theirs", "external", C["projects"]),
+                          ("viewer", "viewer", None)):
+        new = ok(admin.post("/api/team", json={"email": f"{who}@example.com", "role": role, "project_id": on}))
+        people[who], ids[who] = signed_in(A, f"{who}@example.com", new["temporary_password"]), new["id"]
+        ok(people[who].post("/api/password", json={"password": f"{who}-password-1"}))
+    theirs = people["theirs"]
+    ok(admin.patch(f"/api/projects/{past}", json={"archived": True}))
+    for path in (f"/api/sites/{C['sites']}/watch", "/api/counties/Bell/watch", "/api/calendar"):
+        ok(people["former"].post(path, json={}))
+    feed = ok(people["former"].post("/api/calendar", json={}))["url"]
+    ok(people["viewer"].post("/api/counties/Bell/watch", json={}))
+    for who in ("theirs", "viewer"):
+        ok(people[who].post(f"/api/sites/{C['sites']}/watch", json={}))
+
+    # --------------------------------------------------------- what is on file --
+    tract = "/api/site/Bell/DEMO-1"
+    # a letter through to its verified answer, with a file; a question answered; a paper; two prices; a model
+    C["requests"] = r = made(tract + "/requests", kind="power", authority="zqauthority", question="zqquestion?",
+                             recipient="zqrecipient", body="To: zqauthority\nzqletter")
+    answer = {"mw": 3217, "station": "zqstation", "in_service": "zqyear", "note": "zqremark"}
+    for d in ({"status": "requested"}, {"status": "received", "response": "zqresponse", "responded_by": "zqanswerer"},
+              {"status": "verified", "result": answer}):
+        ok(admin.patch(f"/api/requests/{r}", json=d))
+    filed = base64.b64encode(b"zqfiled").decode()
+    C["request_files"] = made(f"/api/requests/{r}/files", name="zqattached.txt", content_b64=filed)
+    ok(admin.post(tract + "/investigate", json={}))
+    C["research"] = next(q["research_id"] for q in ok(admin.get(tract + "/research"))["plan"] if q.get("research_id"))
+    ok(admin.patch(f"/api/research/{C['research']}", json={"answer": "zqfound", "source": "zqsource",
+                                                          "status": "received"}))
+    paper = base64.b64encode(b"SCHEDULE B. 1. A utility easement, zqexception, in Volume 100, Page 200.").decode()
+    C["documents"] = made(tract + "/documents", kind="title", name="zqpaper.txt", content_b64=paper)
+    C["market_facts"] = made(tract + "/market", kind="asking", price=6_543_210, date="2026-10-01", source="zqsheet",
+                             licence="zqlicence")
+    made(tract + "/market", kind="comp", price_per_acre=23_456, acres=100, distance_mi=2, date="2026-09-01",
+         source="zqcomparable")
+    run = ok(admin.get(tract + "/underwrite.json?load_mw=100&water_afy=100"))["underwriting"]
+    # what people wrote on the project: a deadline, a note, a stage with its reason, a search, a runsheet's note
+    C["tasks"] = made(tract + "/tasks", title="zqtask", due_at=time.strftime("%Y-%m-%d"))
+    ok(admin.patch(f"/api/sites/{C['sites']}", json={"note": "zqnote"}))
+    ok(admin.patch(f"/api/sites/{C['sites']}", json={"stage": "contacted", "reason": "zqreason"}))
+    C["saved_searches"] = made("/api/searches", name="zqsearch", text=ask["criteria_text"], project_id=C["projects"])
+    ok(admin.post("/api/records/tract/Bell/DEMO-1/notes", json={"id": "S01", "note": "zqrunsheet"}))
+    made(tract + "/models", name="zqmodel", inputs=run["inputs"],
+         outputs={**run, "verdict": "zqverdict", "text": ["zqtext"]})
+    memos: dict[str, dict] = {}                          # each opens for the workspace alone
+
+    def memo(name: str, path: str = "/api/reports", **d) -> None:
+        memos[name] = ok(admin.post(path, json={"county": "Bell", "access": "workspace", **d}))
+    memo("without a copy", apn="DEMO-1", site_id=C["sites"])
+    C["reports"] = memos["without a copy"]["id"]
+    A.x("update reports set guest_token=null where id=?", (C["reports"],))     # as one written until 2026-12-28 is
+
+    # -------------------------------------------------------------- the routes --
+    def address(path: str) -> str:
+        """A route's address on the tract and its rows."""
+        out = path
+        for p in re.findall(r"\{(\w+)\}", path):
+            seg = re.search(rf"([\w.]+)/\{{{p}\}}", path)
+            out = out.replace("{" + p + "}", str(
+                C[SEGMENT_TABLE[seg.group(1) if seg else ""]] if IDPARAM.match(p) else
+                {"county": "Bell", "apn": "DEMO-1", "fmt": "csv", "inst": "S01", "n": "1"}.get(p, "x")))
+        return out + {"/api/locate": "?q=31.05,-97.45", "/api/incentives/compare": "?sites=Bell:DEMO-1"}.get(path, "")
+    routes = [(m, r.path) for r in A.app.routes for m in sorted(getattr(r, "methods", None) or ()) if m != "HEAD"]
+    writes = sorted((mp for mp in routes if mp[0] != "GET" and not mp[1].startswith(NOT_SENT)),
+                    key=lambda mp: mp[0] == "DELETE")
+    of_it = [address(p) for m, p in routes if m == "GET" and ("{apn}" in p or p == "/api/incentives/compare")]
+
+    def plain(text: str) -> str:
+        """An answer without the minute it was made in, the register's numbers and the stage in the pipeline."""
+        return re.sub(r'ev-[0-9a-f]{10}|\d{4}-\d\d-\d\d \d\d:\d\d|"pipeline":\[[^]]*\]', "", text).replace(NEXT, TODAY)
+
+    # ---------------------------------------------------------- the negotiation --
+    # a model run on what the client may pay, a contact, a call, an offer sent (on DEMO-4 too, whose stage rests there),
+    # a counter accepted, the deadlines that they set, and memos of each kind. Until 2026-12-28 a follower was told a
+    # move with the price that moved it, and such an alert is on file still
+    without = {u: plain(theirs.get(u).text) for u in of_it}
+    other = "/api/site/Bell/DEMO-4"
+    for at in (other, tract):
+        made(at + "/models", name="zxmodel", inputs={**run["inputs"], "offer": 7_654_321},
+             outputs={**run, "verdict": "zxverdict", "text": ["zxtext"]})
+    second = A.q1("select id from sites where project_id=? and apn='DEMO-4'", (C["projects"],))["id"]
+    memo("of a model", apn="DEMO-4", site_id=second)
+    A.alert(ws["id"], "watched", "Bell DEMO-1: Contacted → LOI — letter of intent sent at $7,654,321",
+            {"stage": "loi", "from": "contacted"}, site_id=C["sites"], user_id=ids["theirs"])
+    C["contacts"] = made(tract + "/contacts", role="broker", name="zxcontact", org="zxorg")
+    C["comms"] = made(tract + "/comms", kind="call", direction="out", summary="zxcall")
+    for at in (other, tract):
+        C["offers"] = made(at + "/offers", kind="loi", price=7_654_321, note="zxoffernote", buyer="zxbuyer")
+        ok(admin.patch(f"/api/offers/{C['offers']}", json={"status": "sent"}))
+    counter = made(tract + "/offers", kind="counter", price=8_765_432, parent_id=C["offers"])
+    ok(admin.patch(f"/api/offers/{counter}", json={"status": "accepted"}))
+    memo("of a tract", apn="DEMO-1", site_id=C["sites"])
+    memo("of the pipeline", f"/api/projects/{C['projects']}/report")
+    memo("of every tract", f"/api/projects/{C['projects']}/packet")
+    A.x("update tasks set title='zxdeadline', due_at=? where offer_id is not null and workspace_id=?",
+        (A.now() + 3600, ws["id"]))
+    # the workspace's own: its standing target, a project with the tract that no consultant is on (older than theirs, so
+    # that no new work goes there), a site in no project, a desk search, a check of the archive, a key, and how many
+    # deadlines the monitor's last pass told of
+    A.x("insert into activity (workspace_id, at, text) values (0, ?, ?)", (A.now(), 'monitor: {"task_alerts": 4829}'))
+    ok(admin.patch("/api/workspace", json={"default_load_mw": 8771.0, "default_water_afy": 23451.0}))
+    loose = A.x("insert into sites (workspace_id, county, apn, stage, stage_reason, added, updated) "
+                "values (?,?,?,?,?,?,?)", (ws["id"], "Bell", "DEMO-3", "contacted", "zwreason", A.now(), A.now()))
+    A.x("insert into sites (workspace_id, project_id, county, apn, stage, stage_reason, added, updated) "
+        "values (?,?,?,?,?,?,?,?)", (ws["id"], made("/api/projects", name="zwproject", **ask), "Bell", "DEMO-1",
+                                     "contacted", "zwwhy", A.now() - 3600, A.now() - 3600))
+    A.x("insert into site_events (site_id, at, kind, text) values (?,?,?,?)", (loose, A.now(), "note", "zwnote"))
+    A.alert(ws["id"], "deadline", "zwalert", {"county": "Bell", "apn": "DEMO-3"}, site_id=loose)
+    ok(admin.post("/api/records/searches", json={"name": "zwdesksearch", "params": {"party": "zwparty"}}))
+    A.x("insert into archive_reviews (workspace_id, county, doc_id, target, value_as_read, verdict, corrected, note, "
+        "by_user, by_email, at) values (?,?,?,?,?,?,?,?,?,?,?)",
+        (ws["id"], "Martin", "S1:d0001", "field:0", "x", "wrong", "zwcorrected", "zwreview", C["users"], "x", A.now()))
+    C["webhooks"] = A.x("insert into webhooks (workspace_id, url, secret, active, created_by, created) "
+                        "values (?,?,?,?,?,?)", (ws["id"], "https://zwhook.example", "x", 0, C["users"], A.now()))
+    key = ok(admin.post("/api/keys", json={"name": "zwkey", "scope": "read"}))["key"]
+    C["api_keys"] = A.q1("select id from api_keys where workspace_id=?", (ws["id"],))["id"]
+    monitor.due_tasks(400.0)
+    ok(admin.patch(f"/api/team/{ids['former']}", json={"role": "external"}))
+
+    # ----------------------------------------------------- what each of them reads --
+    tables = [t["name"] for t in A.q("select name from sqlite_master where type='table' and name not like 'sqlite_%'")]
+
+    def rows() -> dict[str, list[str]]:
+        """The store, but for the log of who did what, the sign-ins, and what each person has read or searched for."""
+        return {t: [repr(tuple(row.values())) for row in A.q(f"select * from {t} order by rowid")] for t in tables
+                if t not in ("activity", "sessions", "alert_reads", "records_searches")}
+
+    def changed(before: dict[str, list[str]]) -> list[str]:
+        after = rows()
+        return [t for t in after if after[t] != before[t]]
+    reads = [address(p) for m, p in routes if m == "GET" and not p.startswith(NOT_READ)] + [
+        *(f"/api/site/Bell/DEMO-{n}" for n in (2, 3, 4)), f"/api/sites/{loose}", f"/api/projects/{past}",
+        f"/api/digest?project={C['projects']}", "/api/archive/Martin/doc/S1:d0001/reviews"]
+    written = said(repr(rows())) | {"zwdesksearch", "zwparty"}
+    told: dict[str, dict[str, set[str]]] = {}
+    pages: dict[str, dict[str, str]] = {}
+    broke, before, codes = [], rows(), {}
+    for who, c in (*people.items(), ("admin", admin)):
+        if who == "viewer":
+            check(not (moved := changed(before)), f"no read by a consultant changes a row {moved or ''}")
+        told[who], pages[who] = {}, {}
+        for url in reads:
+            r = c.get(url)
+            pages[who][url], codes[who, url] = r.text, r.status_code
+            if r.status_code >= 500:
+                broke.append(f"{who} GET {url} {r.status_code}")
+            for w in said(r.text):
+                told[who].setdefault(w, set()).add(url)
+    every = written | set(told["admin"]) | set(told["theirs"])
+    unread = sorted(every - set(told["admin"]) - set(told["theirs"]))
+    placed = sorted({f"{who} {url}" for who in people for url, text in pages[who].items() if TMP in text})
+    check(not placed, f"no answer tells where a file lies on the server {placed or ''}")
+    check(len(every) > 50 and not unread, f"each of the {len(every)} words is read by somebody {unread or ''}")
+    mute = sorted({f"GET {p}" for m, p in routes if m == "GET" and not p.startswith(NOT_READ)
+                   and codes["admin", address(p)] >= 400} - MUTE)
+    check(not mute, f"every GET route but those named above is answered to an admin {mute or ''}")
+    bare = {u: plain(people["nowhere"].get(u.replace("DEMO-1", "DEMO-5")).text.replace("DEMO-5", "DEMO-1"))
+            for u in of_it}
+    for who in OUTSIDERS:
+        check(not told[who], f"{who}: none of them is told at any of {len(reads)} addresses" + where(told[who]))
+        odd = [u for u in of_it if plain(pages[who][u]) != bare[u]]
+        check(not odd, f"and the tract's {len(of_it)} pages are those of a tract with nothing on file {odd or ''}")
+    odd = {w: told["theirs"].get(w, {"told nowhere"}) for w in set(told["theirs"]) ^ {w for w in every if w[1] == "q"}}
+    check(not odd, "on the tract's own project: all that is on file for it is told, and nothing of the negotiation or "
+          "of what is the workspace's own" + where(odd))
+    odd = [u for u in of_it if plain(pages["theirs"][u]) != without[u]]
+    check(not odd, "and but for the stage in the pipeline its pages are those of a tract that nobody has made an offer "
+          f"on {odd or ''}")
+    kept = {who: c.get(tract).json().get("kept_back") for who, c in (*people.items(), ("admin", admin))}
+    check(kept == {**dict.fromkeys(OUTSIDERS, {"deal": guest.DEAL, "file": guest.FILE}),
+                   "theirs": {"deal": guest.DEAL}, "viewer": None, "admin": None},
+          "and the tract's page says to each of them what is kept back, and to the workspace's own people nothing")
+    # a tract that is measured (a made-up square with nothing mapped on it), against which the papers are read
+    ring = [[-97.46, 31.04], [-97.45, 31.04], [-97.45, 31.05], [-97.46, 31.05], [-97.46, 31.04]]
+    measured, drawn = A.geometry.cached, A.outline.cached
+    A.geometry.cached = lambda *a: {"complete": True}                          # type: ignore[assignment]
+    A.outline.cached = lambda *a: {"rings": [ring]}                            # type: ignore[assignment]
+    title = {}
+    for who, c in (*people.items(), ("admin", admin)):
+        e = ok(c.get(tract + "/encumbrances.json?fetch=0"))
+        title[who] = [r["document"] for r in e["encumbrances"]["recorded"]], (e.get("kept_back") or {}).get("file")
+    A.geometry.cached, A.outline.cached = measured, drawn                      # type: ignore[assignment]
+    check(title == {**dict.fromkeys(OUTSIDERS, ([], guest.FILE)),
+                    **dict.fromkeys(("theirs", "viewer", "admin"), (["zqpaper.txt"], None))},
+          f"the commitment's exceptions are told where its paper is, and elsewhere that they are kept back ({title})")
+
+    followed = [ok(people["former"].get(f"/api/{at}")) for at in ("counties/watching", "calendar")]
+    check(TestClient(A.app).get(feed).status_code == 404
+          and ok(people["viewer"].get("/api/counties/watching"))["counties"],
+          "the link of the feed that they had opens no more, and a colleague goes on following the county")
+    steps = {who: [s for s in ok(c.get("/api/site/Bell/DEMO-5"))["next_actions"] if "owner of record" in s]
+             for who, c in (*people.items(), ("admin", admin))}
+    check(not followed[0]["counties"] and not followed[1]["active"]
+          and all(bool(steps[who]) == (who in ("viewer", "admin")) for who in steps),
+          "a colleague who was made a consultant follows no county and has no calendar feed any more, and to approach "
+          f"the owner is no step of theirs ({followed}, {steps})")
+    values_of = {who: ok(c.get(tract + "/values.json")) for who, c in (*people.items(), ("admin", admin))}
+    kept = {who: (v.get("kept_back") or {}).get("file") for who, v in values_of.items()}
+    check(kept == {**dict.fromkeys(people, None), "admin": None, **dict.fromkeys(OUTSIDERS, guest.FILE)}
+          and not [who for who in OUTSIDERS if "on file" in json.dumps(values_of[who]).replace(guest.FILE, "")],
+          "a price that the client has is said to be kept back, and not that there is none on file")
+    check("no price on file beyond the roll" in theirs.get(other + "/values.json").text,
+          "and on a tract of their own project without a price it is said that there is none")
+    odd = [u for u in of_it if theirs.get(u.replace("/Bell/", "/Bell%20/")).status_code != codes["theirs", u]]
+    check(not odd, f"a blank typed beside the county makes no other tract of it {odd or ''}")
+    asker = A.q1("select * from users where id=?", (ids["theirs"],))
+    check([A._on_tract(asker, county, "DEMO-1") for county in ("bell", "Travis")] == [True, False],
+          "the same account number in another county is another tract")
+    why = [people[who].get(f"/api/projects/{past}").json().get("detail") for who in ("past", "nowhere")]
+    check([[p["id"] for p in ok(people[who].get("/api/projects"))["projects"]] for who in ("past", "elsewhere")]
+          == [[], [another]] and not ok(people["past"].get("/api/sites"))["sites"],
+          "and an archived project is on no list of theirs, nor are its sites")
+    check(why == ["archived projects are the workspace's own", "you are not on this project"],
+          f"that a project is archived is told to one who was on it, and to nobody else ({why})")
+    entered = {who: ok(TestClient(A.app).post("/api/login", json={"email": f"{who}@example.com", "password":
+                                                                  f"{who}-password-1"}))["workspace"]
+               for who in ("theirs", "viewer")}
+    check(set(entered["theirs"]) == {"id", "name", "slug", "plan", "default_use", "require_2fa"}
+          and entered["viewer"]["default_load_mw"] == 8771.0,
+          f"signing in tells them no more of the workspace than its pages need ({', '.join(entered['theirs'])})")
+
+    print("\nwhat the deal moved is told without the deal")
+    moved = [f"{kind.lower()} sent at $7,654,321" for kind in offers.KINDS.values()] + ["accepted at $7,654,321"] + [
+        f"{kind} to the other side" for kind in offers.COMM_KINDS if kind != "note"]
+    shapes = {"{}": None, "contacted → loi: {}": "contacted → loi", "Bell DEMO-1: Contacted → LOI — {}":
+              "Bell DEMO-1: Contacted → LOI"}
+    odd = [s.format(why) for why in moved for s, rest in shapes.items() if guest.said(s.format(why)) != rest]
+    own = ("spoke with the office", "a letter to the other side of the road", "it was accepted",
+           "The board said yes: accepted at $7,654,321", "Second try — email to the other side")
+    odd += [s.format(why) for why in own for s in shapes if guest.said(s.format(why)) != s.format(why)]
+    check(not odd and len(moved) == 9, f"the reason of each of the {len(moved)} moves is taken off, and none that a "
+                                       f"person gave ({odd})")
+    typed = [{"kind": kind, "text": s.format(why), "data_json": "{}"} for why in moved for s in shapes
+             for kind in ("note", "watched")]
+    check(guest.alerts(guest.history([dict(t_) for t_ in typed])) == typed,
+          "and a note in the same words, or a follower's alert of one, is told as it stands")
+    page, digest = (ok(theirs.get(f"/api/{u}")) for u in (f"projects/{C['projects']}", "digest"))
+    alerts = ok(theirs.get("/api/alerts"))["alerts"]
+    stages = [e["text"] for e in page["activity"] if e["kind"] == "stage" and e["site_id"] == C["sites"]]
+    moves = [a["text"].split(": ", 1)[1] for a in alerts if "→" in a["text"]]
+    check(stages[:-1] == ["loi → diligence", "contacted → loi", "identified → contacted: zqreason"]
+          and moves == ["LOI → diligence", "contacted → LOI", "Contacted → LOI",
+                        "identified → contacted — zqreason"],
+          f"a stage that an offer moved has no reason, one that a person gave is told ({stages}, {moves})")
+    saved = {who: sorted((e["site_id"], e["text"]) for e in ok(c.get(f"/api/projects/{C['projects']}"))["activity"]
+                         if e["kind"] == "model") for who, c in (("theirs", theirs), ("admin", admin))}
+    check(saved["theirs"] == [(C["sites"], "Investment model saved")] and len(saved["admin"]) == 3,
+          f"and that a model was run on a price is not told, by its event either ({saved})")
+    check({s["apn"]: (s["stage"], s["stage_reason"]) for s in page["sites"]}
+          == {"DEMO-1": ("diligence", None), "DEMO-4": ("loi", None)}
+          and digest.get("kept_back") == {"deal": guest.DEAL} and digest["offers"]["n"] == 0
+          and [guest.DEAL in c.get("/api/digest.md").text for c in (theirs, admin)] == [True, False],
+          "the project's page and the digest, the one to paste too, say that the negotiation is the client's own")
+    older, *others = [A.q1("select token, guest_token from reports where id=?", (m["id"],)) for m in memos.values()]
+    listed = ok(theirs.get("/api/reports"))
+    shown = [u for u, text in pages["theirs"].items() for r in (older, *others) if r["token"] in text]
+    check([m["token"] for m in listed["reports"]] == [m["token"] for m in page["reports"]]
+          == [m["token"] for m in digest["reports"]["list"]] == [r["guest_token"] for r in others[::-1]]
+          and listed.get("kept_back") == page.get("kept_back") == {"deal": guest.DEAL, "memos": 1} and not shown,
+          f"of the project's {len(memos)} memos the {len(others)} that have a copy are listed by its link, never by "
+          f"the client's own, and the one that has none is counted {shown or ''}")
+    opens = {who: [c.get(f"/r/{r['token']}{form}").status_code for r in (older, *others) for form in ("", ".md")]
+             for who, c in (*people.items(), ("admin", admin))}
+    told_by = [["".join(sorted({w[1] for form in ("", ".md") for w in said(c.get(f"/r/{r['token']}{form}").text)}))
+                for c in (theirs, admin)] for r in others]
+    check(opens == {**dict.fromkeys(OUTSIDERS, [404] * 10), "theirs": [403] * 2 + [200] * 8,
+                    "viewer": [200] * 10, "admin": [200] * 10}
+          and told_by == [["q", "qx"]] * len(others),
+          "by the link of the client's own they read the copy, which tells what is on file and none of the deal "
+          f"({opens}, {told_by})")
+    new = ok(admin.post("/api/team", json={"email": "newer@example.com", "role": "viewer"}))
+    newer = signed_in(A, "newer@example.com", new["temporary_password"])
+    shut = [c.get(f"/r/{older['token']}") for c in (theirs, newer)]
+    check([(r.status_code, "Kept by the client" in r.text, guest.MEMO in r.text) for r in shut]
+          == [(403, True, True), (403, False, False)] and "a password of your own" in shut[1].text,
+          "a memo without a copy says to them in words that it is the client's own; to a colleague who must first set "
+          "a password it says that")
+    with _mode("developer"):
+        lists = {who: {r["item"]: f"{r['status']}: {r['evidence']}" for r in ok(c.get(tract))["checklist"]}
+                 for who, c in (("nowhere", people["nowhere"]), ("theirs", theirs), ("viewer", people["viewer"]))}
+    rows_of = {who: [r[k] for k in ("Title and survey", "Studies still needed")] for who, r in lists.items()}
+    check(["needs confirmation" in t and "not shown to you" in t for t in rows_of["nowhere"]] == [True, True]
+          and rows_of["theirs"] == rows_of["viewer"] and "title commitment is in the data room" in rows_of["theirs"][0],
+          f"a presentation's checklist says of a paper that it is not shown to them, and not that there is none "
+          f"({rows_of['nowhere']})")
+    price = "7,654,321"
+    found = [ok(theirs.get(f"/api/alerts?q={word}"))["total"] for word in (price, "DEMO-1", "zqtask")]
+    box = ok(theirs.get("/api/alerts"))
+    check(box["unread"] == sum(not a["read"] for a in box["alerts"]) > 0, "and their unread are counted of those alone")
+    check(A.q("select id from alerts where user_id=? and text like ?", (ids["theirs"], f"%{price}%"))
+          and not found[0] and found[1] > found[2] > 0,
+          f"an alert on file with a price is not found by the price, and one that is told to them by its words {found}")
+    deadline = A.q1("select id from tasks where title='zxdeadline' and site_id=? order by id", (C["sites"],))["id"]
+    ok(admin.patch(f"/api/tasks/{deadline}", json={"assigned_to": ids["theirs"], "due_at": time.strftime("%Y-%m-%d")}))
+    monitor.due_tasks(400.0)
+    mine = ok(theirs.get(f"/api/projects/{C['projects']}"))["tasks"]
+    alerts = ok(theirs.get("/api/alerts"))["alerts"]
+    check([t_["id"] for t_ in mine if t_["title"] == "zxdeadline"] == [deadline]
+          and {a["data"]["task_id"] for a in alerts if "zxdeadline" in a["text"]} == {deadline},
+          "a deadline of the deal that is given to a consultant is told to them, that one alone")
+    check("zxdeadline" in [t_["title"] for t_ in ok(theirs.get("/api/digest"))["tasks"]["list"]]
+          and "in what is told to you" in ok(people["nowhere"].get("/api/digest"))["headline"],
+          "the digest tells it as well, and a week with nothing to tell a consultant is not called a quiet one")
+    ok(admin.delete(f"/api/tasks/{deadline}"))
+    check("zxdeadline" not in theirs.get("/api/alerts").text, "and none of the deal's once it is deleted")
+
+    print("\na saved search is run for the workspace, by whoever runs it")
+    ran, search = [], A.run_search
+
+    def seen(text, w, *a, **k):
+        ran.append((w.get("default_load_mw"), w.get("default_water_afy")))
+        found = search(text, w, *a, **k)                  # (with rows under the first list too)
+        return {**found, "qualified_rows": [{**r} for r in found["tier1"]] + found["qualified_rows"]}
+    A.run_search = seen                                                        # type: ignore[assignment]
+    by = {who: ok(c.post(f"/api/searches/{C['saved_searches']}/run", json={})) for who, c in
+          (("admin", admin), ("theirs", theirs))}
+    A.run_search = search                                                      # type: ignore[assignment]
+    short = {who: [p for r in f["tier1"] + f["qualified_rows"] for p in r["penalties"] if " need" in p]
+             for who, f in by.items()}
+    check(ran == [(8771.0, 23451.0)] * 2 and by["admin"]["target"]["load_mw"] == 8771.0
+          and by["theirs"]["target"]["load_mw"] == 150.0 and not said(json.dumps(by["theirs"])) - {"zqsearch"}
+          and short["admin"] and not short["theirs"],
+          "both runs screen for the client's own target, and the consultant's answer does not tell it, nor what a "
+          f"tract lacks against it ({short['admin'][:1]})")
+
+    # --------------------------------------------------------- every write route --
+    print("\nand none of them writes there")
+    T, R = "/api/site/{county}/{apn}", "/api/records/tract/{county}/{apn}"
+    bodies: dict[str, dict] = {                                                # what an analyst may send
+        f"POST {T}/requests": {"kind": "access", "authority": "The county", "question": "Is it open?", "body": "x"},
+        "PATCH /api/requests/{rid}": {"recipient": "x"},
+        "POST /api/requests/{rid}/files": {"name": "x.txt", "content_b64": filed},
+        "PATCH /api/research/{rid}": {"answer": "x", "source": "x"},
+        f"POST {T}/contacts": {"role": "broker", "name": "x"},
+        "PATCH /api/contacts/{cid}": {"org": "x"},
+        f"POST {T}/offers": {"kind": "loi", "price": 1_000_000},
+        "PATCH /api/offers/{oid}": {"note": "x"},
+        f"POST {T}/comms": {"kind": "call", "direction": "out", "summary": "x"},
+        f"POST {T}/tasks": {"title": "x"},
+        "PATCH /api/tasks/{tid}": {"title": "x"},
+        "POST /api/tasks/bulk": {"ids": [C["tasks"]], "done": True},
+        f"POST {T}/models": {"name": "x", "inputs": {"deal": "land"}, "outputs": run},
+        f"POST {T}/documents": {"kind": "other", "name": "x.txt", "content_b64": paper},
+        f"POST {T}/market": {"kind": "asking", "price": 1_000_000, "date": "2026-10-02", "source": "x"},
+        f"POST {R}/notes": {"id": "S01", "note": "x"},
+        f"POST {R}/copy-request": {"ids": ["S01"], "save": True},
+        "PATCH /api/projects/{pid}": {"description": "x"},
+        "POST /api/projects/{pid}/copy": {"name": "x"},
+        "POST /api/projects/{pid}/sites": {"county": "Bell", "apn": "DEMO-3"},
+        "POST /api/projects/{pid}/move": {"ids": [C["sites"]], "stage": "contacted"},
+        "POST /api/projects/{pid}/import": {"text": "county,apn\nBell,DEMO-2\n"},
+        "PATCH /api/sites/{sid}": {"note": "x"},
+        "POST /api/sites/assign": {"ids": [C["sites"]], "assigned_to": C["users"]},
+        "POST /api/searches": {"name": "x", "text": ask["criteria_text"], "project_id": C["projects"]},
+        "PATCH /api/searches/{sid}": {"name": "x"},
+        "PATCH /api/reports/{rid}": {"access": "workspace"},
+        "POST /api/reports": {"county": "Bell", "apn": "DEMO-1"},
+    }
+
+    def write(c, m: str, p: str):
+        return c.request(m, address(p), json=bodies.get(f"{m} {p}", {}) if m != "DELETE" else None)
+    came: dict[str, set[int]] = {}
+    for who in OUTSIDERS:
+        before, heard = rows(), set()
+        for m, p in writes:
+            r = write(people[who], m, p)
+            heard |= said(r.text)
+            came.setdefault(f"{m} {p}", set()).add(r.status_code)
+            if r.status_code >= 500:
+                broke.append(f"{who} {m} {p} {r.status_code}")
+        check(not heard and not (moved := changed(before)),
+              f"{who}: {len(writes)} writes leave every row as it was and tell nothing {heard or ''} {moved or ''}")
+    reader = TestClient(A.app, headers={"Authorization": f"Bearer {key}"}, raise_server_exceptions=False)
+    by = [write(c, "POST", f"{R}/notes").status_code for c in (people["viewer"], reader)]
+    check(by == [403, 403] and ok(reader.get(address(f"{R}/notes")))["notes"] == {"S01": "zqrunsheet"},
+          "nor does a viewer, or a key that only reads, write over a colleague's note on the runsheet")
+
+    def kept_by_a_key() -> str:
+        """The store, but for what a key's call itself leaves: its last use, and a saved search's last run (api.md)."""
+        return repr([(t, *(tuple(v for k, v in r.items() if t != "api_keys" or k != "last_used")
+                           for r in A.q(f"select * from {t} order by rowid")))
+                     for t in tables if t not in ("activity", "sessions", "saved_searches")])
+    wrote, was = [], kept_by_a_key()
+    for m, p in writes:
+        if (r := write(reader, m, p)).status_code >= 500 or kept_by_a_key() != was:
+            wrote.append(f"{m} {p} {r.status_code}")
+            was = kept_by_a_key()
+    check(not wrote, f"and no write route takes anything from a key that only reads {wrote or ''}")
+    before = rows()
+    heard = set().union(*(said(write(theirs, m, p).text) for m, p in writes))
+    moved = changed(before)
+    check(not {w for w in heard if w[1] != "q"} and sorted(moved) ==
+          ["alerts", "copy_requests", "records_notes", "saved_searches", "site_events", "site_watch", "sites"],
+          "the project's own consultant leaves a note on the site (its followers hear of it) and one on the runsheet, "
+          f"runs its search, follows it or stops, and lists the copies to ask for: no more ({', '.join(moved)})")
+    refused = [f"{m} {p} {r.status_code}" for m, p in writes
+               if f"{m} {p}" in bodies and (r := write(admin, m, p)).status_code != 200]
+    check(not refused, f"what they sent to {len(bodies)} of these routes is taken from an admin {refused or ''}")
+    held = sqlite3.connect(":memory:")
+    A._dbcon.backup(held)
+    mute = [at for m, p in writes if (at := f"{m} {p}") not in MUTE | set(bodies) and came[at] != {403}
+            and write(admin, m, p).status_code >= 400]
+    held.backup(A._dbcon._con)
+    held.close()
+    check(not mute, "and every other but those named above refuses an outsider, or is answered to an admin "
+                    f"{mute or ''}")
+    check(not broke, f"and no route breaks for any of them {broke or ''}")
+
+    was, at = rows(), f"/api/sites/{C['sites']}"
+    refused = [r.status_code for r in (
+        theirs.patch(at, json={"note": "x", "contact": {"summary": "x"}}),
+        theirs.patch(at, json={"note": "x", "assigned_to": C["users"]}),
+        admin.patch(at, json={"stage": "contacted", "note": "x", "project_id": 9_999}),
+        admin.patch(at, json={"stage": "contacted", "note": "x", "assigned_to": 9_999}))]
+    check(refused == [403, 403, 404, 400] and not (moved := changed(was)),
+          f"a save of a site that is refused is refused whole ({refused}) {moved or ''}")
+    far = db.create_workspace(A._dbcon, "Customer X", "far@example.com", "X Admin", "far-password-1")
+    foreign = ok(signed_in(A, "far@example.com", "far-password-1").post("/api/projects", json={"name": "Theirs"}))["id"]
+    at, was = f"/api/searches/{C['saved_searches']}", rows()
+    refused = [admin.patch(at, json={"name": "x", "project_id": p}).status_code for p in (foreign, 9_999, "x")]
+    asked = {"email": "invited@example.com", "role": "external"}
+    refused += [admin.post("/api/team", json={**asked, "project_id": p}).status_code for p in (foreign, 9_999, "x")]
+    check(refused == [404, 404, 400] * 2 and not (moved := changed(was)),
+          f"no saved search and no consultant is put on a project of another customer, or on none ({refused}) "
+          f"{moved or ''}")
+    ok(admin.patch(at, json={"project_id": another})); ok(admin.patch(at, json={"project_id": C["projects"]}))
+    ok(admin.post("/api/team", json={**asked, "project_id": another}))
+    by_number = [f"/api/{of}" for of in ("projects/{}", "sites/{}", "requests/{}/letter", "documents/{}")]
+    told_of = {who: sorted({(r.status_code, r.json().get("detail")) for of in by_number
+                            for n in (C[of.split("/")[2]], 9_999) for r in (people[who].get(of.format(n)),)})
+               for who in ("nowhere", "elsewhere")}
+    check(set(map(repr, told_of.values())) == {repr([(403, guest.FILE), (403, "you are not on this project")])},
+          f"and a number tells an outsider nothing: they are refused alike, whether there is such a row or not "
+          f"({told_of})")
+    seen_by = [ok(c.get("/api/data"))["monitor"]["pass"] for c in (theirs, admin)]
+    check(seen_by[0] is None and seen_by[1]["task_alerts"] == 4829,
+          "what the monitor's last pass counted, over every project, is told to no consultant")
+
+    print("\nwhat is told besides")
+    odd = [f"{at}?{t}" for t in ("load_mw=nan", "load_mw=inf", "water_afy=-1", "acres_min=many", "acres_max=1e12")
+           for at in ("", "/research") if theirs.get(f"/api/site/Bell/DEMO-4{at}?{t}").status_code not in (400, 422)]
+    check(not odd, f"a target in the address that is no figure is refused, and breaks nothing off {odd or ''}")
+    failed = A._told_failure(FileNotFoundError(2, "No such file or directory", "/srv/acre/index/Bell.parquet"))
+    check("Bell.parquet" in failed and "/srv" not in failed,
+          f"a file that is missing is told without its folder ({failed})")
+    # an admin's keys and webhooks are the workspace's: they go on when that person is no longer one, and it is said
+    new = ok(admin.post("/api/team", json={"email": "second@example.com", "role": "admin"}))
+    ok(signed_in(A, "second@example.com", new["temporary_password"]).post("/api/password",
+                                                                          json={"password": "second-one"}))
+    second_admin = signed_in(A, "second@example.com", "second-one")
+    for name in ("Ended", "Nightly"):
+        ok(second_admin.post("/api/keys", json={"name": name, "scope": "read"}))
+    A.x("update api_keys set revoked=1 where name='Ended'")
+    for url, active in (("https://off.example", 0), ("https://hook.example", 1)):
+        A.x("insert into webhooks (workspace_id, url, secret, active, created_by, created) values (?,?,?,?,?,?)",
+            (ws["id"], url, "x", active, new["id"], A.now()))
+    on = [*(ok(admin.patch(f"/api/team/{new['id']}", json={"role": role})) for role in ("viewer", "external")),
+          ok(admin.delete(f"/api/team/{new['id']}")), ok(admin.delete(f"/api/team/{ids['nowhere']}"))]
+    check([([k["name"] for k in r["go_on"]["keys"]], [h["url"] for h in r["go_on"]["webhooks"]]) for r in on[:3]]
+          == [(["Nightly"], ["https://hook.example"])] * 3 and "go_on" not in on[3],
+          "when an admin is made a consultant, or is removed, the keys and webhooks they made are named: they go on")
+    # several sites moved at once, as the project's page moves them
+    ok(theirs.post(f"/api/sites/{second}/watch", json={}))
+    ok(admin.post(f"/api/projects/{C['projects']}/move", json={"ids": [second, C["sites"]], "stage": "diligence"}))
+    last = ok(theirs.get("/api/alerts"))["alerts"][0]["text"]
+    check(last == "Bell DEMO-4: LOI → diligence",
+          f"a move of several sites at once is told to who follows one ({last})")
+    # the pooled network tells an office's answers where two customers name the office, and a typed name is one's own
+    other = db.create_workspace(A._dbcon, "Customer E", "e@example.com", "E Admin", "e-password-1")["id"]
+    A.x("update workspaces set share_knowledge=1 where id in (?,?)", (ws["id"], other))
+    mine = [e for e in A.knowledge.entries(A.q, ws["id"]) if e.get("authority") == "zqauthority"]
+    pools = []
+    for theirs_too in (0, 1):
+        with mock.patch.object(A.knowledge, "entries", lambda q, w: mine * (3 if w == ws["id"] else theirs_too)):
+            pools.append(list(A._pooled()["by_authority"]))
+    check(mine and pools == [[], ["zqauthority"]],
+          f"an office that one customer alone names is not in the pool ({pools})")
+
+
+def copies(A) -> None:
+    """A project's memo is written twice: the client's own, and a copy for the project's outside consultants
+    (guest.py). The copy is held to the memo that would be written had nobody dealt: the same one, made while the deal's
+    rows are out of the store. No list of the words that give a deal away is kept: the first was found wanting in two of
+    every five states of one."""
+    import guest
+    import present
+    from smoke_present import _mode
+    print("\na memo and its copy for the outside consultants, through the states of a deal")
+    ws = db.create_workspace(A._dbcon, "Customer D", "d@example.com", "D Admin", "d-password-1")
+    admin, stranger = signed_in(A, "d@example.com", "d-password-1"), TestClient(A.app)
+
+    def made(path: str, **d) -> int:
+        return ok(admin.post(path, json=d))["id"]
+    tract, pid = "/api/site/Bell/DEMO-1", made("/api/projects", name="Dealt", criteria_text="300 acres in Bell County")
+    for apn in ("DEMO-1", "DEMO-2"):                     # (the second set aside, for a reason that a person gave)
+        ok(admin.post(f"/api/projects/{pid}/sites", json={"county": "Bell", "apn": apn}))
+    site, aside = (r["id"] for r in A.q("select id from sites where project_id=? order by apn", (pid,)))
+    ok(admin.patch(f"/api/sites/{aside}", json={"stage": "rejected", "reason": "The road is closed"}))
+    people = {}
+    for who, role in (("follower", "external"), ("colleague", "viewer")):
+        new = ok(admin.post("/api/team", json={"email": f"{who}@example.com", "role": role, "project_id": pid}))
+        people[who] = signed_in(A, f"{who}@example.com", new["temporary_password"])
+        ok(people[who].post("/api/password", json={"password": f"{who}-password-1"}))
+        ok(people[who].post(f"/api/sites/{site}/watch", json={}))
+    follower, colleague = people["follower"], people["colleague"]
+    run = ok(admin.get(tract + "/underwrite.json?load_mw=100&water_afy=100"))["underwriting"]
+    kinds = (("/api/reports", {"county": "Bell", "apn": "DEMO-1", "site_id": site}),
+             (f"/api/projects/{pid}/packet", {"note": "The second is the one to read"}),
+             (f"/api/projects/{pid}/report", {}))
+
+    def written() -> dict[str, list[str]]:
+        """The project's memos written anew (in a presentation the two that it has), each with its Markdown: the
+        client's own and the copies, but for the minute."""
+        out: dict[str, list[str]] = {"own": [], "copy": []}
+        for path, d in kinds[:2] if present.ON else kinds:
+            r = A.q1("select token, guest_token, title from reports where id=?", (made(path, **d),))
+            for whose, token in (("own", r["token"]), ("copy", r["guest_token"])):
+                for form in ("", ".md"):
+                    text = stranger.get(f"/r/{token}{form}").text + r["title"]
+                    out[whose].append(re.sub(r"ev-[0-9a-f]{10}|\d{4}-\d\d-\d\d \d\d:\d\d", "", text)
+                                      .replace(NEXT, TODAY))
+        return out
+
+    def undealt() -> dict[str, list[str]]:
+        """The same, had nobody dealt: without the deal's rows, and without the reason that it gave a stage. The store
+        is put back after."""
+        held = sqlite3.connect(":memory:")
+        A._dbcon.backup(held)
+        for sql in ("delete from offers", "delete from contacts", "delete from comms",
+                    "delete from tasks where offer_id is not null",
+                    "delete from models where json_extract(inputs_json, '$.offer') is not null",
+                    "delete from site_events where kind in ('offer', 'contact')",
+                    f"update sites set stage_reason=null where id={site}"):
+            A.x(sql)
+        try:
+            return written()
+        finally:
+            held.backup(A._dbcon._con)
+            held.close()
+
+    # what a copy is to leave out of a memo with no deal in it: the step to the owner, what the network knows and the
+    # deal's two columns; and what it says of that
+    apart = re.compile(r"(?:<li>|\d+\. )Approach the owner of record[^<\n]*(?:</li>|\n)|(?m:^\d+\. )"
+                       r"|<h3>What the network knows</h3>(?:<p>[^<]*</p>)*"
+                       r"|<th>(?:Offer|Next deadline)</th>|<td>—</td>| (?:Offer|Next deadline) \|| — \||---\|"
+                       rf"|(?:<br>| )This copy is for [^:]*: {re.escape(guest.DEAL)}, and is not in it\.")
+
+    def less(two: dict[str, list[str]]) -> bool:
+        """Whether the copies leave out more than that."""
+        return [apart.sub("", unescape(t)) for t in two["own"]] != [apart.sub("", unescape(t)) for t in two["copy"]]
+
+    offer: dict[str, int] = {}
+
+    def put(name: str, price: int, **d) -> None:
+        offer[name] = made(tract + "/offers", price=price, **d)
+
+    def to(name: str, *states: str) -> None:
+        for status in states:
+            ok(admin.patch(f"/api/offers/{offer[name]}", json={"status": status}))
+    steps = {
+        "a model run on a price": lambda: made(tract + "/models", name="Ours", outputs=run,
+                                               inputs={**run["inputs"], "offer": 7_654_321}),
+        "a contact": lambda: made(tract + "/contacts", role="broker", name="A broker"),
+        "a call": lambda: made(tract + "/comms", kind="call", direction="out", summary="They may sell"),
+        "a letter drafted": lambda: put("loi", 7_654_321, kind="loi"),
+        "sent": lambda: to("loi", "sent"),
+        "a deadline of it in one's own words": lambda: ok(admin.patch(
+            f"/api/tasks/{A.q1('select id from tasks where offer_id=?', (offer['loi'],))['id']}",
+            json={"title": "Ring them"})),
+        "their counter": lambda: put("theirs", 8_765_432, kind="counter", parent_id=offer["loi"]),
+        "ours": lambda: put("ours", 7_654_321, kind="counter", direction="out", parent_id=offer["theirs"]),
+        "ours sent": lambda: to("ours", "sent"),
+        "accepted": lambda: to("ours", "accepted"),
+        "withdrawn": lambda: to("ours", "withdrawn"),
+        "an offer refused": lambda: (put("offer", 8_765_432, kind="offer"), to("offer", "sent", "rejected")),
+        "a letter lapsed": lambda: (put("last", 8_765_432, kind="loi"), to("last", "sent", "expired")),
+    }
+    lots = A.q1("select token, guest_token from reports where id=?",
+                (made("/api/reports", **kinds[0][1], strategy="develop_and_sell_lots"),))
+    thin = ["lots"] * less({k: [stranger.get(f"/r/{lots[t]}").text]
+                            for k, t in (("own", "token"), ("copy", "guest_token"))})
+    posted: list[dict] = []                              # what the workspace's webhooks would be sent
+    odd, silent, bare, table, unsaid = [], [], {}, "", []
+    with mock.patch.object(A.hooks, "dispatch", lambda w, kind, payload: posted.append(payload)):
+        for name, step in steps.items():
+            step()
+            stage = A.q1("select stage from sites where id=?", (site,))["stage"]
+            told = written()
+            if stage not in bare:                        # (but for the deal it is the stage alone that moves)
+                bare[stage] = undealt()
+            odd += [name] * (told["copy"] != bare[stage]["copy"])
+            silent += [name] * (told["own"] == bare[stage]["own"])
+            unsaid += [name] * ([guest.DEAL in unescape(t) for t in told["copy"] + told["own"]]
+                                != [True] * 6 + [False] * 6)
+            table = " ".join(told["own"]) if name == "their counter" else table
+    check(not odd and not silent and len(bare) == 4,
+          f"in each of {len(steps)} states of a deal the copies of the site's memo, the packet and the pipeline memo "
+          "are, word for word, those of a tract that nobody deals for, and the client's own are not "
+          f"{odd or ''} {silent or ''}")
+    thin += [stage for stage, two in bare.items() if less(two)]
+    for mode in ("developer", "oilfield"):
+        with _mode(mode):
+            told, without = written(), undealt()
+        thin += [mode] * less(without)
+        odd += [mode] * (told["copy"] != without["copy"] or told["own"] == without["own"] or len(told["own"]) != 4)
+        unsaid += [mode] * ([guest.DEAL in unescape(t) for t in told["copy"] + told["own"]]
+                            != [True] * 4 + [False] * 4)
+    check(not odd, f"and so they are in the two presentations, whose fact memos tell the deal's letters {odd or ''}")
+    check(not thin, "and but for the step to the owner, the network and the deal's two columns, a copy tells all that "
+                    f"the client's own memo of a tract without a deal tells {thin or ''}")
+    uneven = [t for two in bare.values() for text in (*two["own"], *two["copy"])
+              for t in re.findall(r"(?:^\|.*\n)+", text, re.M)
+              if len({row.count("|") for row in t.split("\n")[:-1]}) > 1]
+    told_of = [h for two in bare.values() for text in two["copy"]
+               for h in ("<th>Offer", "| Offer |", "Next deadline") if h in text]
+    check(not uneven and not told_of, "in Markdown each table has as many cells in a row as in its head, and a copy "
+                                      f"has no column of offers or deadlines, an empty one either {uneven or ''} "
+                                      f"{told_of or ''}")
+    check(not unsaid, "each copy says that the negotiation is not in it, before there is one too, and the client's own "
+          f"says no such thing {unsaid or ''}")
+    check(all(t in table for t in ("ours $7,654,321, theirs $8,765,432 (+15%)", "(the gap is +15% on our last figure)",
+                                   "1 site with an offer or a counter on the table")),
+          "the client's own memos give the two prices on the table and the gap, and count the site that has them")
+    texts = {who: [p["text"].split(": ", 1)[1] for p in posted if (p["for"] or {}).get("email") == f"{who}@example.com"]
+             for who in people}
+    check(texts["follower"] == ["identified → contacted", "contacted → LOI", "LOI → diligence"]
+          and not said(json.dumps([p for p in posted if (p["for"] or {}).get("email") == "follower@example.com"]))
+          and len([t for t in texts["colleague"] if "$" in t]) == 10,
+          "a webhook is sent a follower's alert as they are told it: a consultant's without the price, and none for an "
+          f"offer's own move ({texts['follower']}, {len(texts['colleague'])} of a colleague's)")
+
+    # ------------------------------------------------------------- the links --
+    ids = [made(path, **{**d, "access": "workspace"}) for path, d in kinds]
+    rows = [A.q1("select * from reports where id=?", (i,)) for i in ids]
+    lists = {who: [c.get(at).text for at in ("/api/reports", f"/api/projects/{pid}")] for who, c in people.items()}
+    every = A.q("select token, guest_token from reports where workspace_id=?", (ws["id"],))
+    check(not [r for r in every for text in (*lists["follower"], follower.get("/api/digest").text,
+                                             follower.get("/api/digest.md").text) if r["token"] in text]
+          and all(r["guest_token"] in text for r in rows for who in people for text in lists[who])
+          and all(r["token"] in text for r in rows for text in lists["colleague"]),
+          "a consultant is given the link of each copy and of no memo of the client's own; the client is given both")
+    out = ok(admin.get("/api/workspace/export?format=json"))["tables"]["reports"]
+    check([(r["token"], r.get("guest_token")) for r in out] == [(r["token"], r["guest_token"]) for r in every],
+          "and both are in the export of the workspace")
+    printed: list[str] = []
+
+    def prints(cmd, **k):
+        printed.append(cmd[-1])
+        with open(cmd[-2].split("=", 1)[1], "wb") as fh:
+            fh.write(cmd[-1].encode())
+    odd = []
+    with mock.patch.object(A, "CHROME", "x"), mock.patch.object(A.subprocess, "run", prints):
+        for r in rows:
+            for form in ("", ".md", ".pdf"):
+                own, copy = (colleague.get(f"/r/{r[t]}{form}").content for t in ("token", "guest_token"))
+                got = [follower.get(f"/r/{r[t]}{form}").content for t in ("token", "guest_token")]
+                shut = [stranger.get(f"/r/{r[t]}{form}").status_code for t in ("token", "guest_token")]
+                odd += [f"{r['kind']}{form}"] * (got != [copy, copy] or own == copy or shut != [401, 401])
+    check(not odd and len(printed) == 6 and all(sum(r[t] in p for p in printed) == 1 for r in rows
+                                                for t in ("token", "guest_token")),
+          "by either link a consultant reads the copy, printed to PDF too, a colleague what the link is of, and a "
+          f"stranger, of what is kept to the workspace, nothing {odd or ''}")
+    A.x("update reports set expires=1 where id=?", (ids[1],))
+    over = {c.get(f"/r/{rows[1][t]}").status_code
+            for c in (*people.values(), stranger) for t in ("token", "guest_token")}
+    A.x("update reports set expires=null where id=?", (ids[1],))
+    check(over == {410}, f"a memo whose last day is over opens by neither link ({over})")
+    left = set(os.listdir(A.REPORTS_DIR))
+    refused = [admin.post(path, json={**d, "expires_days": "soon"}).status_code for path, d in kinds]
+    check(refused == [400] * 3 and set(os.listdir(A.REPORTS_DIR)) == left
+          and len(A.q("select id from reports where workspace_id=?", (ws["id"],))) == len(every),
+          f"a memo whose share settings are refused leaves no row and no file, of its copy either ({refused})")
+    typed = {**kinds[0][1], "use": "data_center", "load_mw": 877, "water_afy": 4321, "rank": 3, "top_pct": 0.5,
+             "funnel": {"analysed": 14_233}}
+    two = A.q1("select token, guest_token from reports where id=?", (made("/api/reports", **typed),))
+    own, copy = (stranger.get(f"/r/{two[t]}").text for t in ("token", "guest_token"))
+    check([[w in unescape(t) for w in ("877 MW", "4,321 acre-ft", "14,233")] for t in (own, copy)]
+          == [[True] * 3, [False] * 3] and "150 MW" in copy,
+          "a memo written at figures of the client's own, from a search of theirs, tells them; its copy stands on the "
+          "project's target and says nothing of the search")
+    ok(admin.delete(f"/api/reports/{rows[2]['id']}"))
+    gone = [f for f in os.listdir(A.REPORTS_DIR) if f.startswith((rows[2]["token"], rows[2]["guest_token"]))]
+    still = [c.get(f"/r/{rows[2][t]}").status_code for c in people.values() for t in ("token", "guest_token")]
+    check(not gone and still == [404] * 4,
+          f"a revoked memo takes its copy along, with the Markdown and the PDF of both {gone or ''}")
+    ok(admin.patch(f"/api/reports/{ids[0]}", json={"access": "link"}))
+    for t in ("token", "guest_token"):
+        os.remove(os.path.join(A.REPORTS_DIR, rows[0][t] + ".md"))
+    twin = {who: [c.get(f"/r/{rows[0][t]}.md").status_code for t in ("token", "guest_token")]
+            for who, c in (("stranger", stranger), *people.items())}
+    check(twin == {"stranger": [404, 404], "follower": [404, 404], "colleague": [200, 200]},
+          f"a memo's Markdown that is gone is written anew, of what is on file today, for a colleague alone ({twin})")
+    elsewhere = made("/api/projects", name="Elsewhere", criteria_text="300 acres in Bell County")
+    ok(admin.post(f"/api/projects/{elsewhere}/sites", json={"county": "Bell", "apn": "DEMO-4"}))
+    made("/api/site/Bell/DEMO-4/tasks", title="Ring the county", due_at=time.strftime("%Y-%m-%d"))
+    text = stranger.get(ok(admin.post(f"/api/projects/{elsewhere}/report", json={}))["url"] + ".md").text
+    check("Ring the county" in text and "on the table" not in text,
+          "a site with a deadline and no offer is not counted among those with an offer on the table")
+    named = made("/api/reports", county="Bell", apn="DEMO-1", site_id=site, project_id=elsewhere)
+    check(A.q1("select guest_token from reports where id=?", (named,))["guest_token"] is None
+          and ok(follower.get("/api/reports"))["kept_back"] == {"deal": guest.DEAL, "memos": 1},
+          "a memo that names another project than the site's is written for the client alone, and is counted")
+    loose = A.x("insert into sites (workspace_id, county, apn, stage, added, updated) values (?,?,?,?,?,?)",
+                (ws["id"], "Bell", "DEMO-5", "identified", A.now(), A.now()))
+    named = made("/api/reports", county="Bell", apn="DEMO-5", site_id=loose)
+    check(A.q1("select guest_token from reports where id=?", (named,))["guest_token"] is None,
+          "and so is the memo of a site in no project, which stands on the workspace's own target")
+    told = [r["token"] for r in ok(follower.get("/api/reports"))["reports"]]
+    for n in range(201):
+        A.x("insert into reports (workspace_id, project_id, title, token, path, created) values (?,?,?,?,?,?)",
+            (ws["id"], pid, "Older", f"older{n}", "", A.now() + 60))
+    full = ok(follower.get("/api/reports"))
+    A.x("delete from reports where title='Older'")
+    check([r["token"] for r in full["reports"]] == told != [] and full["kept_back"]["memos"] == 202,
+          "and however many have no copy, the copies are on the list")
+    # the site goes to the other project, whose consultant is on no other
+    new = ok(admin.post("/api/team", json={"email": "farther@example.com", "role": "external",
+                                           "project_id": elsewhere}))
+    farther = signed_in(A, "farther@example.com", new["temporary_password"])
+    ok(farther.post("/api/password", json={"password": "farther-one"}))
+    A.x("update sites set readiness=1, snapshot_json=? where id=?",
+        (json.dumps({"target": {"load_mw": 641.5}, "readiness": 1}), site))
+    moved = A.rescore_live(pid, ws["id"])["alerts"]
+    left = [r["guest_token"] for r in A.q("select guest_token from reports where site_id=? and guest_token is not null",
+                                          (site,))]
+    ok(admin.patch(f"/api/sites/{site}", json={"project_id": elsewhere}))
+    over = {at: farther.get(f"/api/{at}").text for at in ("reports", f"projects/{elsewhere}", f"sites/{site}", "sites",
+                                                          "alerts", "digest", "digest.md")}
+    odd = [at for at, text in over.items() if "Dealt" in text or "641.5" in text]
+    hits = [ok(farther.get(f"/api/alerts?q={word}"))["total"] for word in ("Dealt", "readiness")]
+    check(moved == 1 and len(left) > 1 and not odd and hits == [0, 1]
+          and not [f for f in os.listdir(A.REPORTS_DIR) if f.startswith(tuple(left))]
+          and "readiness 1 → " in over["alerts"] and "readiness 1 → " in over[f"sites/{site}"],
+          "a site that goes to another project takes its history along, and to that one's consultants neither the name "
+          f"nor the target of the first is told: the copies of its memos stay behind {odd or ''} ({hits})")
+    again = ok(admin.post(f"/api/projects/{elsewhere}/copy", json={"name": "Again", "members": True}))["id"]
+    first = [e["text"] for e in ok(farther.get(f"/api/projects/{again}"))["activity"]]
+    check(set(first) == {"identified (copied)"}, f"nor is the project that another was copied from ({set(first)})")
+    ok(admin.patch(f"/api/projects/{pid}", json={"members": []}))
+    check([follower.get(f"/r/{rows[1][t]}").status_code for t in ("token", "guest_token")] == [404, 404]
+          and not ok(follower.get("/api/reports"))["reports"],
+          "and a consultant who leaves the project leaves the copies")
+
+
+def numbers() -> None:
+    """A row's number is given once (db._once): what hung on a deleted row does not come to hang on the next one."""
+    print("\na number is given once")
+    path, serial = os.path.join(TMP, "older.sqlite"), itertools.count(-1, -1)
+
+    def add(con, table: str, **d) -> int:
+        """A row with these, and with anything in the columns that must hold something."""
+        must = {c[1]: next(serial) for c in con.execute(f"pragma table_info({table})")
+                if c[3] and c[4] is None and c[1] != "id"}
+        row = {**must, **d}
+        return con.execute(f"insert into {table} ({', '.join(row)}) values ({', '.join('?' * len(row))})",
+                           tuple(row.values())).lastrowid
+
+    def store(con) -> dict[str, list]:
+        return {t: con.execute(f"select * from {t} order by rowid").fetchall() for (t,) in con.execute(
+            "select name from sqlite_master where type='table' and name not like 'sqlite_%'").fetchall()}
+    con = sqlite3.connect(path)                          # as every store was made until 2026-12-28
+    con.executescript(db.SCHEMA)
+    tables = [t for t, in con.execute("select name from sqlite_master where sql like '%(id integer primary key,%'")]
+    for t in tables:
+        add(con, t, id=5)
+    columns = {t: [c[1] for c in con.execute(f"pragma table_info({t})")] for t in store(con)}
+    top = dict.fromkeys(tables, 5)
+    for t, names in db._NAMED_IN.items():                # a row that is gone, and every row that still names it
+        for c, at in ((c, at) for c in names for at in columns if c in columns[at]):
+            top[t] += 7
+            add(con, at, **{c: top[t]})
+    top["tasks"] += 7
+    add(con, "alerts", data_json=json.dumps({"task_id": top["tasks"]}))
+    top = {t: max(top[t], con.execute(f"select max(id) from {t}").fetchone()[0]) for t in tables}
+    was = store(con)
+    con.commit(); con.close()
+
+    def keeps(con) -> bool:
+        return {t: [tuple(r)[:len(columns.get(t, ()))] for r in rows] for t, rows in store(con).items()} == was
+    with mock.patch.dict(db._NAMED_IN, webhooks=None), contextlib.suppress(TypeError):
+        db.connect(path)                                 # broken off halfway, it leaves the store as it was
+    gc.collect()                                         # (and the connection it was broken off on is let go)
+    con = sqlite3.connect(path)
+    check(keeps(con), "an older store whose bringing over is broken off keeps its rows and its tables")
+    con.close()
+    con = db.connect(path)
+    same = keeps(con) and not con.in_transaction
+    given = {t: add(con, t) for t in tables}
+    con.commit(); con.close()
+    check(len(tables) > 20 and same and given == {t: n + 1 for t, n in top.items()},
+          f"an older store's {len(tables)} tables keep their rows, and count on from the highest number that any row "
+          f"still names {[t for t in tables if given[t] != top[t] + 1] or ''}")
+    con = db.connect(path)
+    for t in tables:
+        con.execute(f"delete from {t} where id=?", (given[t],))
+    again = {t: add(con, t) for t in tables}
+    kept, fresh = (dict(tuple(r) for r in c.execute(
+        "select name, sql from sqlite_master where type='index' and sql is not null"))
+                   for c in (con, db.connect(os.path.join(TMP, "fresh.sqlite"))))
+    named = {"workspace_id", *(c for names in db._NAMED_IN.values() for c in names)}
+    unlike = [t for t, sql in con.execute("select name, sql from sqlite_master where type='table'").fetchall()
+              if "autoincrement" not in sql
+              and [c for c in con.execute(f"pragma table_info({t})") if c[1] == "id" and c[5]]]
+    unlike += [f"{t}.{c[1]}" for t in store(con) for c in con.execute(f"pragma table_info({t})")
+               if c[2].lower() == "integer" and re.search(r"_(id|by|to|user)$", c[1]) and c[1] not in named]
+    check(not unlike, f"no table is made in words that db._once does not know, and no column names a row unknown to it "
+                      f"{unlike or ''}")
+    check(all(again[t] == given[t] + 1 for t in tables) and kept and kept == fresh,
+          "and the number of a deleted last row is not given to the next, whatever the table; its indexes are those of "
+          "a new store")
+    con = sqlite3.connect(os.path.join(TMP, "added.sqlite"))
+    con.executescript(db.SCHEMA + """
+        create view own_view as select s.apn from sites s join projects p on p.id=s.project_id;
+        create table "own table" (name text, user_id text); insert into "own table" values ('x', 'A-17');
+        create trigger own_trigger after insert on sites begin insert into "own table" values (new.apn, 'y'); end;""")
+    con.close(); con = db.connect(os.path.join(TMP, "added.sqlite"))
+    add(con, "sites", apn="DEMO-1", project_id=add(con, "projects"))
+    own = [[tuple(r) for r in con.execute(f"select * from {t}")] for t in ("own_view", '"own table"')]
+    check(own == [[("DEMO-1",)], [("x", "A-17"), ("DEMO-1", "y")]],
+          f"a view, a table and a trigger that an operator has added to the store stand and work as they did ({own})")
+
+
 def main() -> None:
+    numbers()
     make_index()
+
+
     import app as A
 
     A.bootstrap()
@@ -293,6 +1224,33 @@ def main() -> None:
           and (A.q1("select count(*) as n from reports") or {"n": 0})["n"] == n_before,
           "an unknown access mode or an expiry past a year is refused, and leaves no memo open behind it")
     check(c.delete(f"/api/reports/{rw}").status_code == 200 and c.get(f"/r/{tw}").status_code == 404, "revoking a workspace-only link removes it for the workspace too")
+
+    print("\nwhat a stranger may ask")
+    lists = {path: anon.get(path).status_code for path in ("/openapi.json", "/docs", "/redoc")}
+    held, said_of = A.INDEX, [anon.get("/ready")]
+    for folder in (os.path.join(TMP, "none"), tempfile.mkdtemp(dir=TMP)):      # no index, and an empty one
+        A.INDEX = folder
+        A._ready.update(state=None)
+        said_of += [anon.get("/ready"), anon.get("/health")]
+    A.INDEX = held
+    A._ready.update(state=None)
+    check(lists == dict.fromkeys(lists, 404) and [r.status_code for r in said_of] == [200, 503, 503, 503, 503]
+          and not any(TMP in r.text for r in said_of)
+          and all("ACRE_INDEX" in str(r.json()["why"]) for r in said_of[1:]),
+          f"no list of the portal's addresses, and of its readiness not where the index lies on the server ({lists})")
+    with mock.patch.object(A, "index_con", side_effect=OSError(f"nothing matches {TMP}/index/*.parquet")), \
+            mock.patch.dict(os.environ, ACRE_STORES_WARM="1"):
+        for state, warm in ((A._index_warm, A.warm_index), (A._stores_warm, A.warm_stores)):
+            was = dict(state)
+            state["state"] = "cold"
+            warm()
+            failed = anon.get("/health").text
+            state.update(was)
+            check("nothing matches" in failed and TMP not in failed, "nor in what a warm-up that fails says of itself")
+    A._ready.update(state=None)
+
+    consultants(A)
+    copies(A)
 
     print("\nall tenancy tests passed" if not _fails else f"\n{_fails} tenancy test(s) failed")
     sys.exit(1 if _fails else 0)

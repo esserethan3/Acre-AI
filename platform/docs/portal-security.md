@@ -10,7 +10,7 @@ Findings and what was done about each; the portal suite pins every fix.
 | 2 | No sign-in throttling | five bad passwords in ten minutes lock the email for ten; twenty lock the client address (an office shares one) — behind a proxy the address is the *last* entry of `X-Forwarded-For`, the one the proxy appended, so a forged first entry cannot pick a fresh address per twenty attempts |
 | 3 | A temporary password was enforced only by the front end | the server refuses everything but `/api/me`, `/api/password` and `/api/logout` until it is changed |
 | 4 | Any content type was parsed as JSON, so a cross-site `text/plain` form post reached the handlers (Lax cookies already withheld the session; defence in depth) | only `application/json` bodies are read |
-| 5 | An external consultant could run the statewide search, list every saved search, alert and report in the workspace, and read the team | search, team and the API keys are closed to the role; saved searches, alerts and reports are scoped to the consultant's projects; the workspace endpoint returns the name only |
+| 5 | An external consultant could run the statewide search, list every saved search, alert and report in the workspace, and read the team | search, team and the API keys are closed to the role; saved searches, alerts and reports are scoped to the consultant's projects; the workspace endpoint returns the name only (the routes of a tract were missed until 2026-12-28: *What an outside consultant is told*, below) |
 | 6 | CSV and Excel exports carried user text verbatim, so a note starting `=` would execute as a formula in Excel | cells starting `= + - @ TAB CR` are quoted |
 | 7 | No security response headers | `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`; `Cache-Control: no-store` on `/api/*` |
 | 8 | A markdown share link dereferenced a workspace row that could be absent | 404 |
@@ -116,7 +116,8 @@ every write on a site's own route. The hole was exactly the set of routes that
 accepted an id as data rather than as a path.
 
 **The fix** is two helpers next to `project_for`, and every body-supplied id
-now goes through one of them:
+now goes through one of them (one was missed until 2026-12-28, on the route that
+changes a saved search: the next section):
 
 - `client_project_id(u, value)` — type-checks, then `project_for`, which
   answers **404** for a project in another workspace. A 404 and not a 403:
@@ -140,6 +141,140 @@ and that A's own project id still works everywhere it did before.
 **Verified failing before the fix**: run the new tests against the previous
 `app.py` and ten of them fail, `/api/reports` with B's `site_id` returning 200
 with the memo rendered.
+
+## What an outside consultant is told, 2026-12-28
+
+Inside one customer's account stands a second wall. An outside consultant (the
+role `external`) is asked onto a project and "reads and annotates only the
+projects they are on". The routes that take a project, a site or a saved
+search have held to that since finding 5 above, but for a site in no project and
+a project that is archived. **The routes of a tract, which take a county and an
+account number, never asked whose tract it was**, and what
+the client had offered, which the offers' own routes refuse a consultant, stood
+in nine other answers.
+
+Measured on made-up data, with a word of its own in every row: 26 of the
+portal's 99 GET routes told a consultant who is on no project at all something
+that was the client's own.
+
+| Route | What came back |
+|---|---|
+| `/api/site/{county}/{apn}` (and under `/api/v1`), its `text`, `evidence.json`, `values.json`, `underwrite.json`, `timeline.json` | the stage and its reason, each offer and counter with its price, the deadlines, the verified answers, the asking price and the comparables with their sources, the newest saved model |
+| `…/requests`, `/api/requests/{id}/letter` and `/files/{id}`, `…/research` | each letter, the answer to it and what was attached, each question and what was found |
+| `…/documents`, `/api/documents/{id}`, `encumbrances.json`, `…/models`, `…/market` | the papers in the data room, whole, and what the title commitment excepts; the investment models with the offer they were run on; the prices |
+| `/api/records/tract/…/notes` and the runsheet's file, `/api/records/searches`, an archive document's `reviews`, `/api/sites/{id}` of a site in no project | the notes on the runsheet, colleagues' searches of the records desk, their corrections, the site with its history |
+| `/api/me`, `scenarios.json`, `power.json`, `incentives.json`, `/api/incentives/compare` | the load and the water that the client screens for |
+
+On their own project a consultant was also told the prices offered: by the
+site's page, the project's page, the site's history, the alerts, the digest and
+the project's memos. A consultant's visit moved a site from identified to
+viewed. And `POST /api/records/tract/{county}/{apn}/notes` took a note from
+anyone who was signed in, a viewer and a key that only reads included, and put
+it in the place of a colleague's.
+
+**The rule now**, in `platform/portal/guest.py`:
+
+1. What the workspace has on file for a tract is told to a consultant where a
+   live project of theirs holds the tract. Of any other they read what the
+   platform itself holds, and `kept_back.file` says that there is more. An
+   archived project is the workspace's own again.
+2. The negotiation is told to no consultant: offers, contacts, calls, the
+   deadlines that an offer set, a saved model run on an offer that somebody
+   typed, and the reason that the platform gives a stage when one of them moves
+   it. The stage itself is told, and `kept_back.deal` says what is not.
+3. A memo of a project, or of a site in one, is written twice: the client's
+   own, and a copy for the project's consultants, made of what their own page of
+   the tract is made of, at the project's own target and without the search that
+   found the tract. The copy has a link of its own (`reports.guest_token`) and
+   says, deal or no deal, that the negotiation is not in it. By the link of the
+   client's own that is open to the workspace alone a consultant is given the
+   copy. A memo without a copy is not told to them, and `kept_back.memos` counts
+   it: one written before there were copies, one that names another project than
+   the site's, and those of a site that has gone to another project since. One
+   written anew has its copy.
+
+(The first version of rule 3 kept a memo back where its words told of the deal.
+Reviewers were set to get round it, and in two of every five states of a deal
+that they tried it was told in words that the rule did not know. The copy needs
+no list of words: what it is made of holds nothing of the deal.)
+
+Four things are left as they are on purpose. What a colleague types on the
+project is read by its consultants as it stands, a price in a note included. A
+deadline of the deal that is assigned to a consultant is told to them, that one
+alone. The target of a project is told to its consultants, also where the
+project took it from the workspace. And the client's own link of a memo that is
+open to anyone opens for whoever holds it: to send it is the client's act.
+
+`platform/portal/test_tenancy.py` holds it by enumeration (`consultants`): a
+consultant on no project, one on another tract's, one whose project with the
+tract is archived, a colleague who followed the tract and was then made a
+consultant, and one on the tract's own call every GET route and every write
+route there is, but for the map's files, a memo's or a calendar's own link (the
+memos' are tried apart) and what a person does with their own sign-in. The
+first four may read none of the words and change no row, and the tract's pages
+must be word for word those of a tract with nothing on file; the last reads all
+that is on file for the tract, and but for its stage the same pages as before
+the negotiation began. `copies` holds rule 3 the same
+way: in each of thirteen states of a deal the copies of the site's memo, the
+packet and the pipeline memo must be, word for word, those that are written when
+the deal's rows are taken out of the store. And `numbers` holds the first line
+of what follows.
+
+**Verified failing before the fix**: over the code before it, given the one new
+column so that the test can begin, twenty-six of its first twenty-eight checks
+fail, and it breaks off in the next.
+
+Found with it and mended:
+
+- **A number was given twice.** SQLite gives the number of a deleted last row to
+  the next one, and what hung on it goes along: the memos and the alerts of a
+  deleted site came to the project of the next site saved, and so to its
+  consultants, and the deadlines, alerts and follows of a person who was removed
+  to the next one invited. Every table now counts on (`db._once`; an older store
+  is brought over with its rows when it is first opened). What hangs on a number
+  that was given twice before cannot be told from what belongs there.
+- Signing in answered a consultant with the whole row of the workspace, and a
+  saved search that they ran named the client's target in what a tract lacks
+  against it.
+- A move of a followed site went to the workspace's webhooks with the price that
+  moved it and a consultant's address as the one it was for. A consultant is
+  sent no alert of an offer's own move, and a webhook is sent an alert as the
+  person it is for is told it.
+- A key that only reads could write a note on a site or a runsheet, a search of
+  the records desk and a copy request. Every write refuses it now, as `api.md`
+  always said; a saved search still runs for it, and its last run is kept.
+- **A saved search could be put on another customer's project.** The route that
+  changes one (`PATCH /api/searches/{id}`) took any number as the project's,
+  where the one that makes it asks. Each of the two customers then read the
+  other's: the one the project's name, the other the search's name and its
+  sentence. The number has to be a project of the workspace now.
+- A site that was moved to another project took its past along: its memos, the
+  target that it was scored at, and the first project's name in the lines that
+  the platform writes itself ("readiness 20 → 68", "copied from"). The memos'
+  copies and the target stay behind now, and those lines name no project to a
+  consultant.
+- Where several followed sites were moved in one save, only the first one's
+  followers were told.
+- The keys and webhooks that an admin made are the workspace's, and go on when
+  that person is made a consultant or is removed. The Team page names them then.
+- A memo whose Markdown was gone from the disk had it written anew, of what is on
+  file today, for whoever came with the link. A signed-in colleague is the only
+  one for whom it is now.
+- A consultant went on reading a project that had been archived, with its sites
+  and its memos.
+- A number told a consultant whether there is such a row: 404 where there was
+  none, 403 where it was not theirs, and so how many letters and papers the
+  client has on file. Both are 403 now.
+- `GET /api/data` told a consultant what the monitor's last pass had counted, of
+  every project and of every customer.
+- The pooled knowledge network told other customers what a person had typed, and
+  counts and ranges of one entry (`knowledge.md`, "The pool").
+
+Two answers to anybody at all, found on the way: FastAPI's list of the routes
+(`/openapi.json`, 112 KB with the notes of the code) stood open although its
+pages, `/docs` and `/redoc`, were switched off; and `/ready` named the folder of
+the index on the server, as `/health` did too where no index is there. The list
+is off now, and the two answer without the folder.
 
 ## Readiness, 2026-09-12
 

@@ -27,7 +27,7 @@ place a workspace writes a name — its own contacts on its own deal — and
 those rows are read by the acquisition routes alone, for that workspace.
 """
 from __future__ import annotations
-import argparse, calendar, contextlib, functools, hashlib, io, json, math, os, re, secrets, subprocess, sys
+import argparse, calendar, contextlib, copy, functools, hashlib, io, json, math, os, re, secrets, subprocess, sys
 import threading, time
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -68,6 +68,7 @@ import research                                                           # noqa
 import knowledge                                                          # noqa: E402
 import hooks                                                              # noqa: E402
 import digest                                                             # noqa: E402
+import guest                                                              # noqa: E402
 import wsexport                                                           # noqa: E402
 import totp                                                               # noqa: E402
 import ical                                                               # noqa: E402
@@ -139,7 +140,8 @@ async def lifespan(_app: FastAPI):
         pass
 
 
-app = FastAPI(title="Acre AI portal", docs_url=None, redoc_url=None, lifespan=lifespan)
+# (the generated list of the routes goes with its pages: until 2026-12-28 it was open to anyone, notes and all)
+app = FastAPI(title="Acre AI portal", docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
 COOKIE_SECURE = os.environ.get("ACRE_COOKIE_SECURE", "").lower() in ("1", "true", "yes")
 LOGIN_WINDOW, LOGIN_LOCK = 600, 600                              # bad passwords within ten minutes lock for ten: five on an email, twenty on an address (an office shares one)
 LOGIN_FAILS = {"e": 5, "a": 20}
@@ -268,6 +270,7 @@ class _Serialised:
 
 _dblock = threading.RLock()
 _dbcon = _Serialised(db.connect(), _dblock)
+_dbcon.create_function("said", 1, guest.said)            # (guest.ALERT_TEXT)
 _index_con = None
 _index_lock = threading.Lock()
 _gates_cache: dict = {}
@@ -298,6 +301,11 @@ WARM_COLUMNS = ('"parcel.gross_acres"', '"parcel.grid_hv_m"', '"parcel.grid_hv_k
 _index_warm: dict = {"state": "cold", "seconds": None, "at": None, "error": None}
 
 
+def _told_failure(e: Exception) -> str:
+    """A failure as /ready and /health tell it to anybody who asks: without the folder that a file lies in."""
+    return re.sub(r"(?:/[\w.@+-]+)+/", "", str(e))
+
+
 def warm_index() -> dict:
     """Read the screen's own columns once, so the first search does not have to."""
     if _index_warm["state"] in ("warming", "warm"):
@@ -310,7 +318,7 @@ def warm_index() -> dict:
             con.execute("select " + ", ".join(f"count({c})" for c in WARM_COLUMNS) + " from parcels").fetchone()
         _index_warm.update({"state": "warm", "seconds": round(now() - t0, 1), "at": now(), "error": None})
     except Exception as e:                       # a missing or half-built index must not stop the portal
-        _index_warm.update({"state": "cold", "seconds": round(now() - t0, 1), "at": now(), "error": str(e)[:200]})
+        _index_warm.update({"state": "cold", "seconds": round(now() - t0, 1), "at": now(), "error": _told_failure(e)[:200]})
     return _index_warm
 
 
@@ -363,7 +371,7 @@ def warm_stores() -> dict:
         _stores_warm.update({"state": "warm", "seconds": round(now() - t0, 1), "at": now(), "lines": len(LINES),
                              "error": ("lines that raised while warming: " + ", ".join(failed)) if failed else None})
     except Exception as e:                       # noqa: BLE001 — a failed warm leaves the lazy path, never a dead portal
-        _stores_warm.update({"state": "cold", "seconds": round(now() - t0, 1), "at": now(), "error": str(e)[:200]})
+        _stores_warm.update({"state": "cold", "seconds": round(now() - t0, 1), "at": now(), "error": _told_failure(e)[:200]})
     finally:
         _stores_ready.set()
     return _stores_warm
@@ -428,7 +436,7 @@ def open_index() -> None:
         with _index_lock:
             index_con()
     except Exception as e:                       # a missing or half-built index must not stop the portal
-        _index_warm.update({"state": "cold", "at": now(), "error": str(e)[:200]})
+        _index_warm.update({"state": "cold", "at": now(), "error": _told_failure(e)[:200]})
 
 
 def start_warm() -> None:
@@ -500,11 +508,11 @@ def index_ready(force: bool = False) -> dict:
     counties = 0
     probe = "not reached — an earlier check failed"
     if not os.path.isdir(INDEX):
-        why.append(f"the parcel index directory is not there ({INDEX})")
+        why.append("the parcel index directory is not there (ACRE_INDEX)")
     else:
         parquets = [f for f in os.listdir(INDEX) if f.endswith(".parquet")]
         if not parquets:
-            why.append(f"the parcel index holds no county files ({INDEX})")
+            why.append("the parcel index holds no county files (ACRE_INDEX)")
         meta_path = os.path.join(INDEX, ".meta.json")
         if not why:
             try:
@@ -542,7 +550,7 @@ def index_ready(force: bool = False) -> dict:
                     index_con().execute("select county, apn from parcels limit 1").fetchone()
                     _ready["read_at"] = round(now(), 3)
                 except Exception as e:                  # noqa: BLE001 — ANY failure to read the index is unreadiness
-                    why.append(f"the parcel index cannot be queried ({type(e).__name__}: {str(e)[:160]})")
+                    why.append(f"the parcel index cannot be queried ({type(e).__name__}: {_told_failure(e)[:160]})")
                 finally:
                     _index_lock.release()
             elif _index_warm.get("error"):
@@ -774,6 +782,14 @@ def target_from(ws: dict, params: dict) -> dict:
     if use not in rd.TARGETS:
         use = "data_center"
     t = dict(rd.TARGETS[use], use=use)
+    params = dict(params)
+    for k in ("load_mw", "water_afy", "acres_min", "acres_max"):        # as typed in an address: a figure, or nothing
+        try:
+            params[k] = float(params.get(k) or 0)
+        except (TypeError, ValueError):
+            params[k] = -1.0
+        if not 0 <= params[k] < 1e9:                                    # (nor "nan", nor "inf")
+            raise HTTPException(400, f"{k} is a number of 0 or more")
     lm = params.get("load_mw") or (ws.get("default_load_mw") if use == ws.get("default_use") else None)
     wa = params.get("water_afy") or (ws.get("default_water_afy") if use == ws.get("default_use") else None)
     if lm:
@@ -827,13 +843,26 @@ def strategy_payload(county: str, apn: str, rec: dict) -> dict:
     return d
 
 
-def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) -> dict:
+def site_for(u: dict, county: str, apn: str, target: dict) -> dict:
+    """A tract's payload as the person who asks may read it (guest.py): what the workspace has on file goes to an
+    outside consultant where a live project of theirs holds the tract, and the negotiation nowhere."""
+    if u["role"] != "external":
+        return site_payload(county, apn, target, u["workspace_id"])
+    return site_payload(county, apn, target, u["workspace_id"] if _on_tract(u, county, apn) else None,
+                        theirs=_member_projects(u))
+
+
+def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None, theirs: list | None = None) -> dict:
+    """What a tract's page, its memo and the routes beside them are made of, with what the workspace `ws_id` has on
+    file. `theirs` stands for an outside consultant: the live projects they are on (site_for)."""
     await_stores()
     rec = index_row(county, apn)
     if rec is None:
         raise HTTPException(404, f"no parcel {apn} in {county} County in the index")
     county = rec["parcel.county"]
     found = overlay(rec, ws_id, county, apn)
+    if theirs is not None and not ws_id:                  # (off the project there is no data room to add a paper to)
+        rec["encumbrance.title_read"] = True
     if present.ON:                                        # as the page tells them, and not as a re-score takes them
         rec.update(verify.confirmations(present.answered(found["verifications"]), rec.get("parcel.water_ccn")))
     verifications = found["verifications"]; geo = found["geo"]; pd = found["pads"]; docs = found["docs"]
@@ -920,13 +949,6 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
         out["timeline"] = timeline.build(rec, target, _county_rules(county))
     except Exception as e:                                                # a timeline that will not build is a note, not a broken page
         out["timeline"] = {"why_none": f"timeline not built ({type(e).__name__})"}
-    fm = q1("select id, name, deal, outputs_json, created from models where workspace_id=? and lower(county)=lower(?) and apn=? order by created desc", (ws_id, county, apn)) if ws_id else None
-    if fm:
-        fo = db.loads(fm.pop("outputs_json", None)) or {}
-        out["feasibility"] = {"id": fm["id"], "name": fm["name"], "deal": fm["deal"], "created": fm["created"], "verdict": fo.get("verdict"), "text": fo.get("text") or [],
-                              "base": {k: v for k, v in (fo.get("cases") or {}).get("base", {}).items() if k != "flows"}, "sensitivity": fo.get("sensitivity") or []}
-    else:
-        out["feasibility"] = None
     fields = ("id", "kind", "authority", "status", "question", "sent_at", "response_at", "summary", "result")
     out["verifications"] = [{k: v.get(k) for k in fields} for v in present.answered(verifications)]
     try:
@@ -940,6 +962,11 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
         for e, t in zip(out["values"]["entries"], told["entries"]):
             e["source"], e["licence"] = t["source"], t["licence"]
     out["value_facts"] = values.facts(out["values"])
+    top = out["values"]["summary"]
+    if theirs is not None and not ws_id and not (top["asking"] or top["last_sale"] or top["comps"]):
+        top["headline"] = top["headline"].replace("no price on file beyond the roll",
+                                                  "no price beyond the roll's is shown to you")
+        out["value_facts"] = out["value_facts"][:-1]     # (its last line says that none is on file)
     try:
         out["incentives"] = incentives.build(rec, target, out.get("budget"), out.get("residual")); out["incentive_facts"] = incentives.facts(out["incentives"])
     except Exception as e:                                          # a programmes file that will not load must not take the page down
@@ -948,7 +975,6 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
         out["power_economics"] = power_econ.build(rec, target); out["power_facts"] = power_econ.facts(out["power_economics"])
     except Exception as e:
         out["power_economics"] = None; out["power_facts"] = [f"power economics not read: {e}"]
-    out["acquisition"], out["acquisition_facts"] = _acq_summary(ws_id, county, apn) if ws_id else (None, [])
     if ws_id:
         plan = research.merge(research.unknowns(out), verifications, _research_rows(ws_id, county, apn), docs, rec)
         told = present.listed(plan); out["research"] = research.progress(told, len(plan) - len(told))
@@ -957,7 +983,35 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
         out["research_facts"] = research.facts(out["research"])
     else:
         out["research"], out["research_facts"] = None, []
-    if ws_id:
+    try:                                             # one record per finding: the same ids on the page, the comparison and the memo
+        out["evidence"] = evidence_mod.findings(out, outline.cached(county, apn))
+        told = present.listed(out["evidence"])      # what a presentation shows of it, counted
+        out["evidence_summary"] = evidence_mod.summary(told, len(out["evidence"]) - len(told))
+    except Exception as e:                           # noqa: BLE001 — the register is a view of the page; it never takes the page down
+        out["evidence"], out["evidence_summary"] = [], {"n": 0, "by_status": {}, "registered": 0, "error": type(e).__name__}
+    out["analysis"] = memo_mod.analysis(out)
+    out["diligence"] = memo_mod.diligence(out)
+    return _as_read(out, ws_id, theirs)
+
+
+def _as_read(out: dict, ws_id: int | None, theirs: list | None) -> dict:
+    """The parts of a tract's payload that depend on who reads it, written into it: the saved investment model, the
+    negotiation, what the network knows, the next steps and the pipeline (`theirs` as in site_payload)."""
+    county, apn = out["county"], out["apn"]
+    if theirs is not None:                               # what is not told to a consultant is said, never told as none
+        out["kept_back"] = {"deal": guest.DEAL, **({} if ws_id else {"file": guest.FILE})}
+    saved = q("select id, name, deal, inputs_json, outputs_json, created from models where workspace_id=? and "
+              "lower(county)=lower(?) and apn=? order by created desc", (ws_id, county, apn)) if ws_id else []
+    fm = next((m for m in saved if theirs is None or not guest.priced(db.loads(m["inputs_json"]))), None)
+    if fm:
+        fo = db.loads(fm.pop("outputs_json", None)) or {}
+        out["feasibility"] = {"id": fm["id"], "name": fm["name"], "deal": fm["deal"], "created": fm["created"], "verdict": fo.get("verdict"), "text": fo.get("text") or [],
+                              "base": {k: v for k, v in (fo.get("cases") or {}).get("base", {}).items() if k != "flows"}, "sensitivity": fo.get("sensitivity") or []}
+    else:
+        out["feasibility"] = None
+    out["acquisition"], out["acquisition_facts"] = (
+        _acq_summary(ws_id, county, apn) if ws_id and theirs is None else (None, []))
+    if ws_id and theirs is None:                         # the network is not a consultant's to read (/api/knowledge)
         try:
             known = knowledge.aggregate(present.heard(knowledge.entries(q, ws_id)))
             pool = _pooled() if _ws_shares(ws_id) else None
@@ -967,18 +1021,12 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
             out["knowledge"], out["knowledge_facts"] = None, [f"knowledge network not read: {type(e).__name__}"]
     else:
         out["knowledge"], out["knowledge_facts"] = None, []
-    try:                                             # one record per finding: the same ids on the page, the comparison and the memo
-        out["evidence"] = evidence_mod.findings(out, outline.cached(county, apn))
-        told = present.listed(out["evidence"])      # what a presentation shows of it, counted
-        out["evidence_summary"] = evidence_mod.summary(told, len(out["evidence"]) - len(told))
-    except Exception as e:                           # noqa: BLE001 — the register is a view of the page; it never takes the page down
-        out["evidence"], out["evidence_summary"] = [], {"n": 0, "by_status": {}, "registered": 0, "error": type(e).__name__}
-    out["analysis"] = memo_mod.analysis(out)
-    out["diligence"] = memo_mod.diligence(out)
     out["next_actions"] = memo_mod.next_actions(out)
     if ws_id:
         out["pipeline"] = q("select s.id, s.project_id, p.name as project, coalesce(p.archived, 0) as archived, s.stage, s.stage_reason, s.stage_at from sites s left join projects p on p.id=s.project_id "
                             "where s.workspace_id=? and lower(s.county)=lower(?) and s.apn=? order by s.updated desc", (ws_id, county, apn))
+        if theirs is not None:
+            out["pipeline"] = guest.reasons([s for s in out["pipeline"] if s["project_id"] in theirs])
         present.marked(out["pipeline"], "stage_reason")
     return out
 
@@ -1176,6 +1224,8 @@ def current(request: Request) -> dict:
     if (u["workspace"] or {}).get("require_2fa") and not u.get("totp_enabled") and request.url.path not in TFA_OPEN and not (request.method == "GET" and request.url.path == "/api/workspace"):
         # the workspace requires the second factor: until this person sets one up, only their session, the password change and the Settings reads answer
         raise HTTPException(403, REQUIRE_2FA_MSG)
+    if u["role"] == "external":
+        u["workspace"] = guest.workspace(u["workspace"])
     return u
 
 
@@ -1186,10 +1236,13 @@ def require(u: dict, *roles: str) -> None:
 
 def project_for(u: dict, project_id: int) -> dict:
     p = q1("select * from projects where id=? and workspace_id=?", (project_id, u["workspace_id"]))
-    if not p:
-        raise HTTPException(404, "no such project")
-    if u["role"] == "external" and not q1("select 1 as ok from project_members where project_id=? and user_id=?", (project_id, u["id"])):
-        raise HTTPException(403, "you are not on this project")
+    if not p:                                            # (a consultant is not told that there is none of that number)
+        raise HTTPException(*((403, "you are not on this project") if u["role"] == "external"
+                              else (404, "no such project")))
+    if u["role"] == "external" and p["id"] not in _member_projects(u):
+        was = p["archived"] and q1("select 1 as ok from project_members where project_id=? and user_id=?",
+                                   (p["id"], u["id"]))
+        raise HTTPException(403, "archived projects are the workspace's own" if was else "you are not on this project")
     return p
 
 
@@ -1229,12 +1282,20 @@ def client_site(u: dict, value, field: str = "site_id") -> dict | None:
         return None
     if not (isinstance(value, int) and not isinstance(value, bool)):
         raise HTTPException(400, f"{field} is a site's id")
-    row = q1("select * from sites where id=? and workspace_id=?", (int(value), u["workspace_id"]))
-    if not row:
+    return _saved_site(u, int(value))
+
+
+def _saved_site(u: dict, sid: int) -> dict:
+    """A site of the workspace by its number, for a person who may read it: a consultant reads those of the live
+    projects they are on, and a site in no project is the workspace's own."""
+    s = q1("select * from sites where id=? and workspace_id=?", (sid, u["workspace_id"]))
+    if u["role"] == "external" and not (s or {}).get("project_id"):              # (as in project_for)
+        raise HTTPException(403, "you are not on this project")
+    if not s:
         raise HTTPException(404, "no such site")
-    if row.get("project_id"):
-        project_for(u, row["project_id"])
-    return row
+    if s.get("project_id"):
+        project_for(u, s["project_id"])
+    return s
 
 
 def visible_projects_sql(u: dict) -> tuple[str, tuple]:
@@ -1347,7 +1408,8 @@ async def login(request: Request):
     for k in ("pw_hash", "salt", "totp_secret", "cal_token"):
         u.pop(k, None)
     db.log(_dbcon, u["workspace_id"], u["id"], f"{u['email']} signed in")
-    resp = JSONResponse({"user": u, "workspace": q1("select * from workspaces where id=?", (u["workspace_id"],))})
+    ws = q1("select * from workspaces where id=?", (u["workspace_id"],))
+    resp = JSONResponse({"user": u, "workspace": guest.workspace(ws) if u["role"] == "external" else ws})
     secure = COOKIE_SECURE or request.url.scheme == "https" or (request.headers.get("x-forwarded-proto") or "").lower() == "https"
     resp.set_cookie(COOKIE, token, httponly=True, samesite="lax", secure=secure, max_age=14 * 86400, path="/")
     return resp
@@ -1818,8 +1880,9 @@ def _as_seen(d: dict, row: dict, what: str) -> None:
 
 def _request(rid: int, u: dict) -> dict:
     r = q1("select * from requests where id=? and workspace_id=?", (rid, u["workspace_id"]))
-    if not r:
-        raise HTTPException(404, "no such request")
+    if not r:                                            # (as in project_for)
+        raise HTTPException(*((403, guest.FILE) if u["role"] == "external" else (404, "no such request")))
+    _their_tract(u, r["county"], r["apn"])
     r["result"] = db.loads(r.pop("result_json", None)) or {}
     return r
 
@@ -1831,7 +1894,8 @@ def site_requests(request: Request, county: str, apn: str, use: str | None = Non
     rec = index_row(county, apn)
     if rec is None:
         raise HTTPException(404, "no such parcel")
-    site = site_payload(county, apn, target_from(u["workspace"], target_params(request, use)), u["workspace_id"])
+    _their_tract(u, rec["parcel.county"], apn)
+    site = site_for(u, county, apn, target_from(u["workspace"], target_params(request, use)))
     rows = _request_rows(u["workspace_id"], rec["parcel.county"], apn)
     # what is still to ask is worked out from the requests as they stand on file; one whose question a presentation does
     # not show (the utility's, of a load) is only counted
@@ -1850,7 +1914,7 @@ async def request_create(request: Request, county: str, apn: str):
     rec = index_row(county, apn)
     if rec is None:
         raise HTTPException(404, "no such parcel")
-    site = site_payload(county, apn, target_from(u["workspace"], {"use": d.get("use")}), u["workspace_id"])
+    site = site_for(u, county, apn, target_from(u["workspace"], {"use": d.get("use")}))
     planned, made = verify.plan(site), _live_requests(u["workspace_id"], rec["parcel.county"], apn)
     sugg = next((p for p in [*verify.still_to_ask(planned, made), *planned] if p["kind"] == kind), None)
     if present.asks(d.get("body"), (sugg or {}).get("question")):  # a suggestion shown short, and sent as it was shown
@@ -1994,10 +2058,14 @@ def _ws_shares(ws_id: int) -> bool:
 
 
 def _pooled() -> dict:
-    ents: list = []; n_ws = 0
+    ents: list = []; n_ws = 0; named: dict = {}
     for w in q("select id from workspaces where share_knowledge=1", ()):
-        ents += present.heard(knowledge.entries(q, w["id"])); n_ws += 1
+        own = present.heard(knowledge.entries(q, w["id"])); ents += own; n_ws += 1
+        for a in {e["authority"] for e in own if e.get("authority")}:
+            named[a] = named.get(a, 0) + 1
     agg = knowledge.aggregate(ents, pooled=True); agg["workspaces"] = n_ws
+    # the office that a letter went to is typed: a name that one customer alone uses may be a person's
+    agg["by_authority"] = {k: v for k, v in agg["by_authority"].items() if named.get(k, 0) > 1}
     return agg
 
 
@@ -2041,7 +2109,7 @@ def site_knowledge(request: Request, county: str, apn: str):
     rec = index_row(county, apn)
     if rec is None:
         raise HTTPException(404, "no such parcel")
-    site = site_payload(county, apn, target_from(u["workspace"], {}), u["workspace_id"])
+    site = site_for(u, county, apn, target_from(u["workspace"], {}))
     return {"knowledge": site.get("knowledge"), "facts": site.get("knowledge_facts"), "summary": knowledge.summary(site.get("knowledge"))}
 
 
@@ -2059,7 +2127,8 @@ def _plan(u: dict, county: str, apn: str, use: str | None = None, params: dict |
     rec = index_row(county, apn)
     if rec is None:
         raise HTTPException(404, "no such parcel")
-    site = site_payload(county, apn, target_from(u["workspace"], dict(params or {}, use=use) if use else (params or {})), u["workspace_id"])
+    _their_tract(u, rec["parcel.county"], apn)
+    site = site_for(u, county, apn, target_from(u["workspace"], dict(params or {}, use=use) if use else (params or {})))
     plan = research.merge(research.unknowns(site), _request_rows(u["workspace_id"], rec["parcel.county"], apn), _research_rows(u["workspace_id"], rec["parcel.county"], apn),
                           _doc_rows(u["workspace_id"], rec["parcel.county"], apn))
     return rec, site, plan
@@ -2220,28 +2289,34 @@ def _when(v) -> float | None:
 def _tell_watchers(site: dict | None, actor_id: int | None, what: str, data: dict | None = None, skip: set | None = None) -> int:
     """The people following a site each get an alert of their own when it moves — a stage, a note,
     an offer, a verified answer — never the person who did it, and never one already told another way
-    (a mention, an assignment). Returns how many were told."""
+    (a mention, an assignment). Returns how many were told. An outside consultant is told of the sites of
+    their live projects, and nothing of the deal (guest.py)."""
     if not site:
         return 0
     told = 0
-    for w in q("select w.user_id from site_watch w join users u on u.id=w.user_id where w.site_id=? and u.workspace_id=?", (site["id"], site["workspace_id"])):
+    for w in q("select w.user_id, u.role from site_watch w join users u on u.id=w.user_id where w.site_id=? and u.workspace_id=?", (site["id"], site["workspace_id"])):
         if w["user_id"] == actor_id or (skip and w["user_id"] in skip):
             continue
-        alert(site["workspace_id"], "watched", f"{site['county']} {site['apn']}: {what}", {"county": site["county"], "apn": site["apn"], **(data or {})}, site_id=site["id"], user_id=w["user_id"])
+        said = what
+        if w["role"] == "external":
+            on = _member_projects({"id": w["user_id"], "role": w["role"], "workspace_id": site["workspace_id"]})
+            if "offer_id" in (data or {}) or site.get("project_id") not in on:
+                continue
+            said = guest.said(what)
+        alert(site["workspace_id"], "watched", f"{site['county']} {site['apn']}: {said}", {"county": site["county"], "apn": site["apn"], **(data or {})}, site_id=site["id"], user_id=w["user_id"])
         told += 1
     return told
 
 
-def _watch_site(u: dict, sid: int) -> dict:
-    """The site a person may follow: in their workspace, and in a project they can see."""
+def _follower(u: dict) -> None:
     if u.get("api"):
         raise HTTPException(403, "a key is not a person; following is for the people of the workspace")
-    s = q1("select * from sites where id=? and workspace_id=?", (sid, u["workspace_id"]))
-    if not s:
-        raise HTTPException(404, "no such site")
-    if s.get("project_id"):
-        project_for(u, s["project_id"])
-    return s
+
+
+def _watch_site(u: dict, sid: int) -> dict:
+    """The site a person may follow: in their workspace, and in a project they can see."""
+    _follower(u)
+    return _saved_site(u, sid)
 
 
 def _county_name(raw) -> str:
@@ -2257,10 +2332,12 @@ def counties_watching(request: Request):
     county is how a prospector hears about a place before they hold anything in it."""
     u = current(request)
     rows = q("select county, at from county_watch where workspace_id=? and user_id=? order by county", (u["workspace_id"], u["id"]))
+    theirs, ids = _scope(u, "project_id")
     for r_ in rows:
         r_["rules"] = county_rules_flag(r_["county"])
-        r_["sites"] = (q1("select count(*) as n from sites where workspace_id=? and county=? and stage not in ('rejected','closed')",
-                          (u["workspace_id"], r_["county"])) or {}).get("n", 0)
+        r_["sites"] = (q1("select count(*) as n from sites where workspace_id=? and county=? "
+                          "and stage not in ('rejected','closed')" + theirs,
+                          (u["workspace_id"], r_["county"], *ids)) or {}).get("n", 0)
     return {"counties": rows, "note": "A county's own rules changing reaches every follower, whether or not they hold a site there."}
 
 
@@ -2268,7 +2345,7 @@ def counties_watching(request: Request):
 def county_watch_on(request: Request, county: str):
     """Follow a county: when its own subdivision or septic order is read at last, or a figure in it
     moves, the change reaches this person as an alert of their own."""
-    u = current(request); require(u, "admin", "analyst", "viewer"); name = _county_name(county)
+    u = current(request); _follower(u); require(u, "admin", "analyst", "viewer"); name = _county_name(county)
     if not _county_rules(name) and not os.path.exists(os.path.join(INDEX, f"{name}.parquet")):
         raise HTTPException(404, f"{name} is not a county this platform holds")
     had = q1("select 1 from county_watch where workspace_id=? and county=? and user_id=?", (u["workspace_id"], name, u["id"]))
@@ -2280,7 +2357,7 @@ def county_watch_on(request: Request, county: str):
 @app.delete("/api/counties/{county}/watch")
 def county_watch_off(request: Request, county: str):
     """Stop following a county."""
-    u = current(request); require(u, "admin", "analyst", "viewer"); name = _county_name(county)
+    u = current(request); _follower(u); require(u, "admin", "analyst", "viewer"); name = _county_name(county)
     had = q1("select 1 from county_watch where workspace_id=? and county=? and user_id=?", (u["workspace_id"], name, u["id"]))
     x("delete from county_watch where workspace_id=? and county=? and user_id=?", (u["workspace_id"], name, u["id"]))
     return {"county": name, "watching": False, "was": bool(had)}
@@ -2344,7 +2421,7 @@ def acquisition(request: Request, county: str, apn: str, use: str | None = None)
     communications, the tasks, the history and the opening the evidence suggests."""
     u = current(request); require(u, "admin", "analyst", "viewer")
     rec, _ = _acq_site(u, county, apn)
-    site = site_payload(county, apn, target_from(u["workspace"], target_params(request, use)), u["workspace_id"])
+    site = site_for(u, county, apn, target_from(u["workspace"], target_params(request, use)))
     rows = _acq_rows(u["workspace_id"], rec["parcel.county"], apn)
     present.own_words(rows["offers"], "note"); present.own_words(rows["contacts"], "org", "phone", "address", "notes")
     present.marked(rows["comms"], "summary", "body"); present.marked(rows["tasks"], "title")
@@ -2452,7 +2529,7 @@ async def offer_create(request: Request, county: str, apn: str):
     why = offers.validate(kind, direction, d.get("price"), d.get("acres"), parent)
     if why:
         raise HTTPException(400, why)
-    site = site_payload(county, apn, target_from(u["workspace"], {"use": d.get("use")}), u["workspace_id"])
+    site = site_for(u, county, apn, target_from(u["workspace"], {"use": d.get("use")}))
     sugg = offers.suggest(site)
     acres = _fnum(d.get("acres")) or sugg.get("acres") or _fnum((site.get("overview") or {}).get("acres"))
     contact_id = None
@@ -2837,12 +2914,12 @@ def site(request: Request, county: str, apn: str, use: str | None = None, load_m
          acres_min: float | None = None, acres_max: float | None = None):
     u = current(request)
     target = target_from(u["workspace"], {"use": use, "load_mw": load_mw, "water_afy": water_afy, "acres_min": acres_min, "acres_max": acres_max})
-    out = site_payload(county, apn, target, u["workspace_id"])
+    out = site_for(u, county, apn, target)
     if present.ON:                      # the evidence checklist and the lot arithmetic, read before the scrub drops the engine's fields
         _present_extras(out, county)
         rec_ = index_row(county, apn) or {}               # schools, services and the county's growth, as the passes stamped them
         out["surroundings"] = {k: rec_.get(f"parcel.{k}") for k in present.SURROUNDINGS}
-    if not u.get("api"):
+    if not u.get("api") and u["role"] != "external":       # (a consultant annotates and does not move the pipeline)
         for s in out.get("pipeline") or []:
             if s["stage"] == "identified":
                 x("update sites set stage='viewed', stage_at=?, updated=? where id=? and stage='identified'", (now(), now(), s["id"]))
@@ -2905,7 +2982,7 @@ def site_evidence(request: Request, county: str, apn: str, use: str | None = Non
     """The site's evidence register alone: one record per finding with its id, claim, source, dates, status and limits."""
     u = current(request)
     target = target_from(u["workspace"], {"use": use, "load_mw": load_mw, "water_afy": water_afy, "acres_min": acres_min, "acres_max": acres_max})
-    out = site_payload(county, apn, target, u["workspace_id"])
+    out = site_for(u, county, apn, target)
     return {"county": out["county"], "apn": out["apn"], "summary": out["evidence_summary"], "findings": out["evidence"],
             "statuses": evidence_mod.STATUS_LABEL}
 
@@ -3023,7 +3100,7 @@ def site_underwrite(request: Request, county: str, apn: str, deal: str = "land",
     if rec is None:
         raise HTTPException(404, "no such parcel")
     target = target_from(u["workspace"], {"use": use, "load_mw": load_mw, "water_afy": water_afy})
-    site = site_payload(county, apn, target, u["workspace_id"])
+    site = site_for(u, county, apn, target)
     ov = {k: v for k, v in (("offer", offer), ("hold_months", hold_months), ("hold_years", hold_years), ("ltc", ltc), ("rate", rate), ("construction_months", construction_months), ("discount_rate", discount_rate)) if v is not None}
     geo = geometry.cached(rec["parcel.county"], apn)
     rec2 = dict(rec)
@@ -3047,6 +3124,8 @@ async def model_save(request: Request, county: str, apn: str):
     outputs = d.get("outputs"); inputs = d.get("inputs") or {}
     if not isinstance(outputs, dict) or not outputs.get("cases") or not isinstance(inputs, dict):
         raise HTTPException(400, "a saved model carries the run's inputs and outputs")
+    if isinstance(outputs.get("inputs"), dict):          # (what the run was given, an offer among it: guest.priced)
+        inputs = {**outputs["inputs"], **inputs}
     deal = str(inputs.get("deal") or outputs.get("deal") or "land")
     if deal not in underwrite.DEALS:
         raise HTTPException(400, "unknown deal")
@@ -3058,18 +3137,22 @@ async def model_save(request: Request, county: str, apn: str):
             (u["workspace_id"], site_id["id"] if site_id else None, rec["parcel.county"], apn, name, deal, json.dumps(inputs), json.dumps(keep), u["id"], now()))
     db.log(_dbcon, u["workspace_id"], u["id"], f"saved an investment model for {rec['parcel.county']} {apn}: {keep.get('verdict') or name}")
     if site_id:
-        x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (site_id["id"], u["id"], now(), "model", f"Investment model saved: {keep.get('verdict') or name}"))
+        x("insert into site_events (site_id, user_id, at, kind, text, data_json) values (?,?,?,?,?,?)",
+          (site_id["id"], u["id"], now(), "model", f"Investment model saved: {keep.get('verdict') or name}",
+           json.dumps({"offer": 1}) if guest.priced(inputs) else None))
     return {"id": mid, "name": name, "verdict": keep.get("verdict")}
 
 
 @app.get("/api/site/{county}/{apn}/models")
 def models_list(request: Request, county: str, apn: str):
-    u = current(request)
+    u = current(request); county = county.strip(); _their_tract(u, county, apn)
     rows = q("select id, name, deal, inputs_json, outputs_json, created_by, created from models where workspace_id=? and lower(county)=lower(?) and apn=? order by created desc", (u["workspace_id"], county, apn))
     for r in rows:
         r["inputs"] = db.loads(r.pop("inputs_json", None)) or {}
         o = db.loads(r.pop("outputs_json", None)) or {}
         r["verdict"] = o.get("verdict"); r["base"] = (o.get("cases") or {}).get("base", {}).get("summary")
+    if u["role"] == "external":
+        rows = [r for r in rows if not guest.priced(r["inputs"])]
     return {"models": rows}
 
 
@@ -3108,7 +3191,7 @@ def site_scenarios(request: Request, county: str, apn: str, use: str | None = No
     for lm in loads:
         for wa in waters:
             t = target_from(u["workspace"], {"use": use, "load_mw": lm, "water_afy": wa, "acres_min": acres_min, "acres_max": acres_max})
-            sp = site_payload(county, apn, t, u["workspace_id"])
+            sp = site_for(u, county, apn, t)
             b = sp.get("budget") or {}; r = sp.get("residual") or {}
             rows.append({"load_mw": t.get("load_mw"), "water_afy": t.get("water_afy"), "readiness": sp["readiness"], "verdict": sp["verdict"],
                          "components": {k: v.get("score") for k, v in (sp.get("components") or {}).items()}, "penalties": len(sp.get("penalties") or []), "confirm": len(sp.get("confirm") or []),
@@ -3134,7 +3217,8 @@ def site_timeline(request: Request, county: str, apn: str, use: str | None = Non
     if rec is None:
         raise HTTPException(404, "no such parcel")
     target = target_from(u["workspace"], {"use": use, "load_mw": load_mw, "water_afy": water_afy})
-    rows = _request_rows(u["workspace_id"], rec["parcel.county"], apn)
+    on = _on_tract(u, rec["parcel.county"], apn)
+    rows = _request_rows(u["workspace_id"], rec["parcel.county"], apn) if on else []
     rec2 = dict(rec); rec2.update(verify.confirmations(rows, rec.get("parcel.water_ccn")))
     t = timeline.build(rec2, target, _county_rules(rec["parcel.county"]))
     t["text"] = timeline.text(t)
@@ -3147,6 +3231,7 @@ def documents_list(request: Request, county: str, apn: str):
     rec = index_row(county, apn)
     if rec is None:
         raise HTTPException(404, "no such parcel")
+    _their_tract(u, rec["parcel.county"], apn)
     docs = present.room(_doc_rows(u["workspace_id"], rec["parcel.county"], apn))
     return {"documents": docs, "kinds": diligence.KINDS, "summary": _room_line(docs) if docs else None}
 
@@ -3195,7 +3280,7 @@ async def document_add(request: Request, county: str, apn: str):
         try:
             proj = q1("select target_json from projects where id=?", (site_row["project_id"],)) if site_row.get("project_id") else None
             target = db.loads((proj or {}).get("target_json")) or target_from(u["workspace"], {})
-            sp = site_payload(county, apn, target, u["workspace_id"])
+            sp = site_for(u, county, apn, target)
             old_r, old_v = site_row.get("readiness"), site_row.get("verdict")
             if sp["readiness"] is not None and (old_r is None or abs(sp["readiness"] - old_r) >= 0.5 or sp["verdict"] != old_v):
                 snap = db.loads(site_row.get("snapshot_json")) or {}
@@ -3214,8 +3299,10 @@ async def document_add(request: Request, county: str, apn: str):
 def document_get(request: Request, did: int):
     u = current(request)
     dr = q1("select * from documents where id=? and workspace_id=?", (did, u["workspace_id"]))
-    if not dr or not os.path.exists(dr["path"]):
-        raise HTTPException(404, "no such document")
+    if not dr or not os.path.exists(dr["path"]):         # (as in project_for)
+        raise HTTPException(*((403, guest.FILE) if u["role"] == "external" and not dr
+                              else (404, "no such document")))
+    _their_tract(u, dr["county"], dr["apn"])
     with open(dr["path"], "rb") as fh:
         return Response(fh.read(), media_type="application/octet-stream", headers={"Content-Disposition": f'attachment; filename="{_safe_name(dr["name"])}"'})
 
@@ -3434,13 +3521,19 @@ def _records_found(u: dict, d: dict) -> dict:
 
 @app.get("/api/records/searches")
 def records_searches_list(request: Request):
+    """The workspace's searches of the desk; a consultant's own."""
     u = current(request)
-    return {"searches": [dict(r) | {"params": json.loads(r["params_json"])} for r in q("select * from records_searches where workspace_id=? order by created desc", (u["workspace_id"],))]}
+    own, who = (" and user_id=?", (u["id"],)) if u["role"] == "external" else ("", ())
+    rows = q(f"select * from records_searches where workspace_id=?{own} order by created desc",
+             (u["workspace_id"], *who))
+    return {"searches": [dict(r) | {"params": json.loads(r["params_json"])} for r in rows]}
 
 
 @app.post("/api/records/searches")
 async def records_search_save(request: Request):
     u = current(request); d = await body(request)
+    if u.get("api"):                                     # (a key that only reads writes nothing; a person's own)
+        require(u, "admin", "analyst")
     name = str(d.get("name") or "").strip()[:120] or "Records search"
     sid = x("insert into records_searches (workspace_id, user_id, name, params_json, created) values (?,?,?,?,?)",
             (u["workspace_id"], u["id"], name, json.dumps(d.get("params") or {}), now()))
@@ -3771,6 +3864,8 @@ def archive_doc_reviews(request: Request, county: str, doc: str):
     """People's checks of this instrument's extracted values, oldest first (the last for a value is its standing verdict)."""
     u = current(request)
     c = _arch_county(county)
+    if u["role"] == "external":            # the workspace's own work, on no project, with its people's addresses
+        return {"reviews": []}
     rows = [dict(r) for r in q("select id, target, value_as_read, verdict, corrected, note, by_email, at "
                                "from archive_reviews where workspace_id=? and county=? and doc_id=? order by id",
                                (u["workspace_id"], c, doc))]
@@ -3921,7 +4016,7 @@ def records_wells_fetch(request: Request, county: str, apn: str, radius: float =
 def records_water(request: Request, county: str, apn: str, radius: float = 2.0):
     """The water desk: the supply wells drillers reported around the tract, what they found, and the
     water available to it — provider, aquifer, regional plan, conditions now — from the site's own lines."""
-    u = current(request)
+    current(request)
     rec = _rec_tract(county, apn)
     key = ("water", rec["parcel.county"], apn, max(0.25, min(radius, 5.0)))
     hit = _RECORDS_ZONES.get(key)
@@ -3931,8 +4026,8 @@ def records_water(request: Request, county: str, apn: str, radius: float = 2.0):
         w = waterdesk.water_wells(rec["parcel.county"], apn, key[3])
     except RuntimeError as e:
         w = {"wells": [], "summary": None, "why": str(e)}
-    try:
-        lines = site_payload(county, apn, target_from(u["workspace"], {"use": "residential"}), u["workspace_id"]).get("lines") or {}
+    try:                                   # the answer is kept for whoever asks next, so no workspace has a part in it
+        lines = site_payload(county, apn, target_from({}, {"use": "residential"})).get("lines") or {}
     except HTTPException:
         lines = {}
     t = landrecords.tract(rec["parcel.county"], apn) or {}
@@ -3943,8 +4038,10 @@ def records_water(request: Request, county: str, apn: str, radius: float = 2.0):
 
 @app.get("/api/records/tract/{county}/{apn}/notes")
 def records_notes(request: Request, county: str, apn: str):
-    u = current(request)
-    notes = _rec_notes(u, _rec_tract(county, apn)["parcel.county"], apn)
+    u = current(request); co = _rec_tract(county, apn)["parcel.county"]
+    if not _on_tract(u, co, apn):
+        return {"notes": {}, "kept_back": {"file": guest.FILE}}
+    notes = _rec_notes(u, co, apn)
     # a person's note the presentation does not show whole
     gone = [k for k, v in notes.items() if present.withheld(v)]
     return {"notes": {k: present.typed(v) if k in gone else v for k, v in notes.items()},
@@ -3953,8 +4050,10 @@ def records_notes(request: Request, county: str, apn: str):
 
 @app.post("/api/records/tract/{county}/{apn}/notes")
 async def records_note_set(request: Request, county: str, apn: str):
-    u = current(request); d = await body(request)
-    rec = _rec_tract(county, apn)
+    """An instrument has one note, so a save replaces what a colleague wrote: not a viewer's to do, and a
+    consultant's on the tracts of their projects alone."""
+    u = current(request); require(u, "admin", "analyst", "external"); d = await body(request)
+    rec = _rec_tract(county, apn); _their_tract(u, rec["parcel.county"], apn)
     iid = str(d.get("id") or "")[:40]
     sent = str(d.get("note") or "")[:2000]
     note = present.put_back({"note": sent}, {"note": _rec_notes(u, rec["parcel.county"], apn).get(iid)}, "note")["note"]
@@ -3985,7 +4084,7 @@ def records_runsheet(request: Request, county: str, apn: str, fmt: str, sample: 
     rec = _rec_tract(county, apn)
     co = rec["parcel.county"]
     an = present.runsheet(instruments.analysis(co, apn, bool(sample)))
-    notes = {k: present.told(v) for k, v in _rec_notes(u, co, apn).items()}
+    notes = {k: present.told(v) for k, v in _rec_notes(u, co, apn).items()} if _on_tract(u, co, apn) else {}
     name = f"runsheet-{co}-{apn}".replace(" ", "_") + ("-SAMPLE" if an.get("source") == "sample" else "")
     kinds = {"csv": (instruments.runsheet_csv, "text/csv"), "pdf": (instruments.runsheet_pdf, "application/pdf"),
              "xlsx": (instruments.runsheet_xlsx, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")}
@@ -4007,7 +4106,9 @@ async def records_copy_request(request: Request, county: str, apn: str):
     rec = _rec_tract(county, apn)
     t = instruments.for_tract(rec["parcel.county"], apn, bool(d.get("sample")))
     cr = instruments.copy_request(t["instruments"], [str(i) for i in d.get("ids") or []])
-    if d.get("save") and cr["instruments"]:
+    if d.get("save") and u.get("api"):
+        require(u, "admin", "analyst")
+    if d.get("save") and cr["instruments"] and _on_tract(u, rec["parcel.county"], apn):
         cr["id"] = x("insert into copy_requests (workspace_id, county, apn, items_json, pages, fee_estimate, status, created_by, created) values (?,?,?,?,?,?,?,?,?)",
                      (u["workspace_id"], rec["parcel.county"], apn, json.dumps(cr["instruments"]), cr["pages"], cr["fee_estimate"], "draft", u["id"], now()))
     return cr
@@ -4029,12 +4130,14 @@ def site_encumbrances(request: Request, county: str, apn: str, fetch: int = 1):
     g = geometry.cached(co, apn); o = outline.cached(co, apn)
     if not g or not g.get("complete") or not o:
         return {"encumbrances": None, "why": "the parcel is not measured yet — the geometry card measures it once the outline is held"}
-    docs = _doc_rows(u["workspace_id"], co, apn)
+    on = _on_tract(u, co, apn)
+    docs = _doc_rows(u["workspace_id"], co, apn) if on else []
     e = encumbrances.build(co, apn, g, docs, o.get("rings"), fetch=bool(fetch))
     if not e:
         return {"encumbrances": None, "why": "no layer could be built"}
     return {"encumbrances": _encumbered(e), "features": encumbrances.features(e), "facts": encumbrances.facts(e),
-            "kinds": {k: {"label": v["label"], "colour": v["colour"]} for k, v in encumbrances.KINDS.items()}}
+            "kinds": {k: {"label": v["label"], "colour": v["colour"]} for k, v in encumbrances.KINDS.items()},
+            **({} if on else {"kept_back": {"file": guest.FILE}})}
 
 
 @app.get("/api/site/{county}/{apn}/aerial.json")
@@ -4111,8 +4214,10 @@ def site_values(request: Request, county: str, apn: str, use: str | None = None)
     """The value ledger: assessed, asking, transaction and modeled figures
     side by side with their sources, and the price card they feed."""
     u = current(request)
-    out = site_payload(county, apn, target_from(u["workspace"], target_params(request, use)), u["workspace_id"])
-    return {"values": out.get("values"), "facts": out.get("value_facts"), "price": out.get("price")}
+    out = site_for(u, county, apn, target_from(u["workspace"], target_params(request, use)))
+    file = (out.get("kept_back") or {}).get("file")
+    return {"values": out.get("values"), "facts": out.get("value_facts"), "price": out.get("price"),
+            **({"kept_back": {"file": file}} if file else {})}
 
 
 @app.get("/api/site/{county}/{apn}/market")
@@ -4122,7 +4227,7 @@ def market_list(request: Request, county: str, apn: str):
     rec = index_row(county, apn)
     if rec is None:
         raise HTTPException(404, "no such parcel")
-    co = rec["parcel.county"]
+    co = rec["parcel.county"]; _their_tract(u, co, apn)
     rows = [dict(r) for r in q("select * from market_facts where workspace_id=? and lower(county)=lower(?) and apn=? order by created desc", (u["workspace_id"], co, apn))]
     feed = _market(co)[0].get(apn) or {}
     merged = _market_for(u["workspace_id"], co, apn, feed)
@@ -4235,7 +4340,7 @@ def site_incentives(request: Request, county: str, apn: str, use: str | None = N
     the discretionary ones with who to ask, and the net effective development
     cost after the valued ones."""
     u = current(request)
-    out = site_payload(county, apn, target_from(u["workspace"], {"use": use, "load_mw": load_mw}), u["workspace_id"])
+    out = site_for(u, county, apn, target_from(u["workspace"], {"use": use, "load_mw": load_mw}))
     return {"incentives": out.get("incentives"), "facts": out.get("incentive_facts"), "lines": incentives.lines(out.get("incentives")), "statuses": incentives.STATUS_LABEL}
 
 
@@ -4252,7 +4357,7 @@ def incentives_compare(request: Request, sites: str, use: str | None = None, loa
     for k in keys:
         co, apn = k.split(":", 1)
         try:
-            sp = site_payload(co, apn, target, u["workspace_id"])
+            sp = site_for(u, co, apn, target)
         except HTTPException:
             rows.append({"county": co, "apn": apn, "why": "no such parcel"}); continue
         b = sp.get("incentives")
@@ -4272,14 +4377,14 @@ def site_power(request: Request, county: str, apn: str, use: str | None = None, 
     around the site, the county's queue, and the annual cost under each
     scenario."""
     u = current(request)
-    out = site_payload(county, apn, target_from(u["workspace"], {"use": use, "load_mw": load_mw}), u["workspace_id"])
+    out = site_for(u, county, apn, target_from(u["workspace"], {"use": use, "load_mw": load_mw}))
     return {"power": out.get("power_economics"), "facts": out.get("power_facts"), "summary": power_econ.summary(out.get("power_economics"))}
 
 
 @app.get("/api/site/{county}/{apn}/text")
 def site_text(request: Request, county: str, apn: str, use: str | None = None):
     u = current(request)
-    out = site_payload(county, apn, target_from(u["workspace"], target_params(request, use)), u["workspace_id"])
+    out = site_for(u, county, apn, target_from(u["workspace"], target_params(request, use)))
     return PlainTextResponse(_site_markdown(out, county, u["workspace"]))
 
 
@@ -4400,6 +4505,9 @@ def project_get(request: Request, pid: int):
     for s in sites:
         s["snapshot"] = db.loads(s.pop("snapshot_json", None))
     _assignees(sites); _stage_age(sites)
+    outside = u["role"] == "external"                   # a consultant's page: nothing of the negotiation (guest.py)
+    if outside:
+        guest.reasons(sites)
     p["sites"] = present.marked(sites, "stage_reason")
     present.own_words([p], "description", "criteria_text")
     p["members"] = q("select u.id, u.name, u.email, u.role from project_members m join users u on u.id=m.user_id where m.project_id=?", (pid,))
@@ -4407,19 +4515,25 @@ def project_get(request: Request, pid: int):
                       "where project_id=? order by created desc".format(*_run_cols()), (pid,))
     for s in present.own_words(p["searches"], "text"):
         s["last_counts"] = db.loads(s.pop("last_counts_json", None))
-    memos = q("select id, county, apn, project_id, title, token, created" + (", kind, path" if present.ON else "")
+    memos = q("select id, county, apn, project_id, title, token, guest_token, created, path" + (", kind" if present.ON else "")
               + " from reports where workspace_id=? and (project_id=? or site_id in "
                 "(select id from sites where project_id=?)) order by created desc", (u["workspace_id"], pid, pid))
+    if outside:
+        memos, on_file = guest.memos(memos), len(memos)
+        p["kept_back"] = {"deal": guest.DEAL, **({"memos": n} if (n := on_file - len(memos)) else {})}
     p["reports"] = present.told_memos(memos)
-    for m in memos if present.ON else ():
+    for m in memos:
         m.pop("path")
     if n := len(memos) - len(p["reports"]):
         p["not_shown"] = {"reports": n}
-    p["activity"] = present.marked(q("select e.*, u.name as user from site_events e left join users u on "
-                                     "u.id=e.user_id where e.site_id in (select id from sites where project_id=?)"
-                                     + _told("e.kind") + " order by e.at desc limit 60", (pid,)), "text")
+    ev = q("select e.*, u.name as user from site_events e left join users u on u.id=e.user_id "
+           "where e.site_id in (select id from sites where project_id=?)" + _told("e.kind")
+           + (guest.EVENTS if outside else "") + " order by e.at desc limit 60", (pid,))
+    p["activity"] = present.marked(guest.history(ev) if outside else ev, "text")
     p["tasks"] = q("select t.id, t.county, t.apn, t.kind, t.title, t.due_at, t.offer_id, u.name as assignee from tasks t left join users u on u.id=t.assigned_to "
-                   "where t.done_at is null and t.site_id in (select id from sites where project_id=?) order by t.due_at is null, t.due_at limit 40", (pid,))
+                   "where t.done_at is null and t.site_id in (select id from sites where project_id=?)"
+                   + (guest.TASKS if outside else "") + " order by t.due_at is null, t.due_at limit 40",
+                   (pid, u["id"]) if outside else (pid,))
     for t_ in present.marked(p["tasks"], "title"):
         t_["overdue"] = bool(t_.get("due_at") and t_["due_at"] < now())
     return p
@@ -4618,7 +4732,7 @@ async def project_move(request: Request, pid: int):
         reason = why[r["id"]]
         x("update sites set stage=?, stage_reason=?, stage_at=?, updated=? where id=?", (stage, reason or None, now(), now(), r["id"]))
         x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (r["id"], u["id"], now(), "stage", f"{r['stage']} → {stage}" + (f": {reason}" if reason else "")))
-        _tell_watchers({**r, "workspace_id": u["workspace_id"]}, u["id"], f"{memo_mod.STAGE_LABEL.get(r['stage'], r['stage'])} → {memo_mod.STAGE_LABEL.get(stage, stage)}" + (f" — {reason}" if reason else ""), {"stage": stage, "from": r["stage"], "by": u.get("name") or u.get("email")})
+        _tell_watchers({**r, "workspace_id": u["workspace_id"], "project_id": pid}, u["id"], f"{memo_mod.STAGE_LABEL.get(r['stage'], r['stage'])} → {memo_mod.STAGE_LABEL.get(stage, stage)}" + (f" — {reason}" if reason else ""), {"stage": stage, "from": r["stage"], "by": u.get("name") or u.get("email")})
         moved.append(r["id"])
     if moved:
         said = set(why.values())                              # one for all of them, but where each kept its own
@@ -4706,21 +4820,21 @@ def sites(request: Request, stage: str | None = None, mine: int = 0, stale: int 
         rows = [r for r in rows if r["stale"]]
     if watching:
         rows = [r for r in rows if r["watching"]]
+    if u["role"] == "external":
+        guest.reasons(rows)
     return {"sites": present.marked(rows, "stage_reason"), "stages": db.STAGES}
 
 
 @app.get("/api/sites/{sid}")
 def site_get(request: Request, sid: int):
-    u = current(request)
-    s = q1("select * from sites where id=? and workspace_id=?", (sid, u["workspace_id"]))
-    if not s:
-        raise HTTPException(404, "no such site")
-    if s.get("project_id"):
-        project_for(u, s["project_id"])
+    u = current(request); s = _saved_site(u, sid)
     s["snapshot"] = db.loads(s.pop("snapshot_json", None))
-    s["events"] = present.marked(q("select e.*, u.name as user from site_events e left join users u on "
-                                   "u.id=e.user_id where e.site_id=?" + _told("e.kind") + " order by e.at desc",
-                                   (sid,)), "text")
+    outside = u["role"] == "external"
+    ev = q("select e.*, u.name as user from site_events e left join users u on u.id=e.user_id where e.site_id=?"
+           + _told("e.kind") + (guest.EVENTS if outside else "") + " order by e.at desc", (sid,))
+    if outside:                                          # (nothing of the negotiation: guest.py)
+        guest.history(ev); guest.reasons([s])
+    s["events"] = present.marked(ev, "text")
     present.marked([s], "stage_reason"); _assignees([s]); _watching([s], u)
     return s
 
@@ -4729,12 +4843,13 @@ def site_get(request: Request, sid: int):
 async def site_patch(request: Request, sid: int):
     """Move a site through the pipeline. A stage change carries its reason —
     that reason is the outcome the success model learns from."""
-    u = current(request); d = await body(request)
-    s = q1("select * from sites where id=? and workspace_id=?", (sid, u["workspace_id"]))
-    if not s:
-        raise HTTPException(404, "no such site")
-    if s.get("project_id"):
-        project_for(u, s["project_id"])
+    u = current(request); d = await body(request); s = _saved_site(u, sid)
+    # who may, and where to, before the first write: what is refused is refused whole
+    if any(k in d for k in ("stage", "project_id", "assigned_to")) or isinstance(d.get("contact"), dict):
+        require(u, "admin", "analyst")
+    to = project_for(u, int(d["project_id"]))["id"] if "project_id" in d else None
+    if "assigned_to" in d:
+        _assignee(u, d["assigned_to"])
     if "stage" in d:
         require(u, "admin", "analyst")
         stage = d["stage"]
@@ -4748,6 +4863,8 @@ async def site_patch(request: Request, sid: int):
         db.log(_dbcon, u["workspace_id"], u["id"], f"{s['county']} {s['apn']}: {s['stage']} → {stage}")
         _tell_watchers(s, u["id"], f"{memo_mod.STAGE_LABEL.get(s['stage'], s['stage'])} → {memo_mod.STAGE_LABEL.get(stage, stage)}" + (f" — {reason}" if reason else ""), {"stage": stage, "from": s["stage"], "by": u.get("name") or u.get("email")})
     if "note" in d and (d["note"] or "").strip():
+        if u.get("api"):                                 # (a key that only reads writes nothing; a person may annotate)
+            require(u, "admin", "analyst")
         note = d["note"].strip()
         x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (sid, u["id"], now(), "note", note))
         x("update sites set updated=? where id=?", (now(), sid))
@@ -4761,9 +4878,14 @@ async def site_patch(request: Request, sid: int):
         require(u, "admin", "analyst")
         x("insert into site_events (site_id, user_id, at, kind, text, data_json) values (?,?,?,?,?,?)",
           (sid, u["id"], now(), "contact", d["contact"].get("summary") or "contact logged", json.dumps(d["contact"])))
-    if "project_id" in d:
-        require(u, "admin", "analyst"); project_for(u, int(d["project_id"]))
-        x("update sites set project_id=?, updated=? where id=?", (int(d["project_id"]), now(), sid))
+    if to is not None:
+        x("update sites set project_id=?, updated=? where id=?", (to, now(), sid))
+        if to != s["project_id"]:
+            # the copies of its memos name the project that it leaves, and its score is at that one's target
+            for r in q("select * from reports where site_id=? and guest_token is not null", (sid,)):
+                _drop_files(guest.copy(r)["path"])
+                x("update reports set guest_token=null where id=?", (r["id"],))
+            x("update sites set snapshot_json=json_remove(snapshot_json, '$.target') where id=?", (sid,))
     if "assigned_to" in d:
         # who is working the site: a person of the workspace, or nobody; the board and the Sites page say who, and the site's history records the hand-over
         require(u, "admin", "analyst")
@@ -4847,7 +4969,11 @@ def site_delete(request: Request, sid: int):
 # ------------------------------------------------------------ saved searches --
 
 def _member_projects(u: dict) -> list:
-    return [r["project_id"] for r in q("select project_id from project_members where user_id=?", (u["id"],))] if u["role"] == "external" else []
+    """The live projects that an outside consultant is on; an archived one is the workspace's own."""
+    if u["role"] != "external":
+        return []
+    return [r["id"] for r in q("select p.id from projects p join project_members m on m.project_id=p.id "
+                               "where m.user_id=? and p.workspace_id=? and p.archived=0", (u["id"], u["workspace_id"]))]
 
 
 def _scope(u: dict, col: str) -> tuple[str, tuple]:
@@ -4856,6 +4982,22 @@ def _scope(u: dict, col: str) -> tuple[str, tuple]:
         return "", ()
     ids = _member_projects(u) or [-1]
     return f" and {col} in ({','.join('?' * len(ids))})", tuple(ids)
+
+
+def _on_tract(u: dict, county: str, apn: str) -> bool:
+    """Whether what the workspace has on file for a tract is told to this person (guest.py): always to its own
+    people, to an outside consultant where a live project of theirs holds the tract."""
+    if u["role"] != "external":
+        return True
+    theirs, ids = _scope(u, "project_id")
+    return bool(q1("select 1 as ok from sites where workspace_id=? and lower(county)=lower(?) and apn=?" + theirs,
+                   (u["workspace_id"], county.strip(), apn, *ids)))
+
+
+def _their_tract(u: dict, county: str, apn: str) -> None:
+    """Refuse an outside consultant what is on file for a tract that no live project of theirs holds."""
+    if not _on_tract(u, county, apn):
+        raise HTTPException(403, guest.FILE)
 
 
 def _run_cols() -> tuple[str, str, str]:
@@ -4910,10 +5052,17 @@ def search_run(request: Request, sid: int):
         raise HTTPException(404, "no such saved search")
     # (read anew: an answer kept from before the index was renewed would say that a tract had left, and the next run
     # that it had come back)
-    f = run_search(s["text"], u["workspace"], project_id=s.get("project_id"), area=db.loads(s.get("area_json")),
-                   cached=False)
+    # (and by the workspace's own target whoever presses Run: it is kept as the last run of the workspace)
+    ws = q("select * from workspaces where id=?", (u["workspace_id"],))[0]
+    f = run_search(s["text"], ws, project_id=s.get("project_id"), area=db.loads(s.get("area_json")), cached=False)
     new_alerts = record_run(s, f, u["id"])
     f["new_alerts"] = new_alerts
+    if u["role"] == "external":              # the target that the sentence leaves to the workspace is its own
+        said = cr.parse(s["text"])
+        f["profile"].update({k: said[k] for k in ("load_mw", "water_afy")})
+        f["target"] = cr.target_of(f["profile"])
+        for r in f["tier1"] + f["qualified_rows"]:       # ("... against 23,451 needed", "... against a 345 kV need")
+            r["penalties"] = [p for p in r.get("penalties") or [] if " need" not in p]
     return f
 
 
@@ -5001,6 +5150,8 @@ async def search_patch(request: Request, sid: int):
     u = current(request); require(u, "admin", "analyst"); d = await body(request)
     if not q1("select id from saved_searches where id=? and workspace_id=?", (sid, u["workspace_id"])):
         raise HTTPException(404, "no such saved search")
+    if "project_id" in d:
+        d["project_id"] = client_project_id(u, d["project_id"])
     for k in ("name", "monitor", "project_id"):
         if k in d:
             x(f"update saved_searches set {k}=? where id=?", (d[k], sid))
@@ -5019,15 +5170,17 @@ def search_delete(request: Request, sid: int):
 # ------------------------------------------------------------------- alerts --
 
 def _alerts_sql(u: dict) -> tuple[str, tuple]:
-    """The alerts this person can see, with their own read mark: a consultant sees their projects' alone. Read marks are
-    per person (alert_reads); the alerts table's own read flag is the mark every earlier reader left, kept as read for all."""
+    """The alerts this person can see, with their own read mark: a consultant sees their projects' alone, and none of
+    the negotiation (guest.py). Read marks are per person (alert_reads); the alerts table's own read flag is the mark
+    every earlier reader left, kept as read for all."""
     frm = ("from alerts a left join saved_searches s on s.id=a.saved_search_id left join sites t on t.id=a.site_id "
            "left join projects p on p.id=coalesce(t.project_id, s.project_id) left join alert_reads r on r.alert_id=a.id and r.user_id=?")
     # a personal alert is its person's alone; a key sees the workspace's only; a presentation, none of the scoring's
     mine = "and (a.user_id is null or a.user_id=?)" + _told("a.kind")
     if u["role"] == "external":
         ids = _member_projects(u) or [-1]; ph = ",".join("?" * len(ids))
-        return (f"{frm} where a.workspace_id=? {mine} and (s.project_id in ({ph}) or t.project_id in ({ph}))", (u.get("id"), u["workspace_id"], u.get("id") or -1, *ids, *ids))
+        return (f"{frm} where a.workspace_id=? {mine} and (s.project_id in ({ph}) or t.project_id in ({ph}))"
+                + guest.ALERTS, (u.get("id"), u["workspace_id"], u.get("id") or -1, *ids, *ids, u["id"]))
     return (f"{frm} where a.workspace_id=? {mine}", (u.get("id"), u["workspace_id"], u.get("id") or -1))
 
 
@@ -5075,8 +5228,9 @@ def alerts(request: Request, kind: str = "", unread: int = 0, q_: str = Query(""
         where.append("a.read=0 and r.user_id is null")
     word = (q_ or "").strip()[:80]
     if word:
-        like = f"%{word}%"
-        where.append("(a.text like ? or t.county like ? or t.apn like ? or s.name like ?)"); wargs += [like, like, like, like]
+        text = guest.ALERT_TEXT if u["role"] == "external" else "a.text"
+        where.append(f"({text} like ? or t.county like ? or t.apn like ? or s.name like ?)")
+        wargs += [f"%{word}%"] * 4
     base_where = "".join(" and " + w for w in where)
     kinds = {r["kind"]: int(r["n"]) for r in q(f"select a.kind, count(*) as n {frm}{base_where} group by a.kind", (*args, *wargs))}
     kw = base_where + (" and a.kind=?" if kind else ""); kargs = (*args, *wargs, *([kind] if kind else []))
@@ -5084,7 +5238,7 @@ def alerts(request: Request, kind: str = "", unread: int = 0, q_: str = Query(""
     rows = q(f"select a.id, a.workspace_id, a.saved_search_id, a.site_id, a.at, a.kind, a.text, a.data_json, s.name as search, "
              f"t.county as site_county, t.apn as site_apn, t.stage as site_stage, coalesce(t.project_id, s.project_id) as project_id, p.name as project, "
              f"case when a.read=1 or r.user_id is not null then 1 else 0 end as read {frm}{kw} order by a.at desc, a.id desc limit ? offset ?", (*kargs, limit, offset))
-    for a in present.alerts_told(rows):
+    for a in present.alerts_told(guest.alerts(rows) if u["role"] == "external" else rows):
         a["data"] = db.loads(a.pop("data_json", None))
     present.marked([a["data"] for a in rows if isinstance(a["data"], dict)], "note")
     return {"alerts": rows, "total": total, "unread": unread_alerts(u), "kinds": kinds, "limit": limit, "offset": offset, "kind": kind or None, "q": word or None}
@@ -5129,6 +5283,49 @@ def share_settings(d: dict) -> tuple[str, float | None]:
     return access, now() + days * 86400
 
 
+def _tract_memo(pay: dict, ws: dict, author: str | None, project: dict | None, **found) -> tuple[str, str]:
+    """A tract's memo and its Markdown twin, scored against the same target; in a presentation the fact memo: no score,
+    verdict, rank or oil, gas and mineral subject (present.py)."""
+    if present.ON:
+        _present_extras(pay, pay["county"])
+        return memo_mod.facts_html(pay, ws, author=author, project=project), memo_mod.facts_markdown(pay, ws)
+    return memo_mod.html(pay, ws, author=author, project=project, **found), memo_mod.markdown(pay, ws)
+
+
+def _for_guests(pay: dict, ws_id: int, pid: int | None) -> dict:
+    """The payload that a colleague's memo is written of, as the consultants of the memo's project read the tract: what
+    its copy for them is written of (guest.py). Taken before the memo is written, which adds to the payload."""
+    return _as_read(copy.deepcopy(pay), ws_id, [pid] if pid else [])
+
+
+def _kept_memo(html: str, md: str) -> tuple[str, str]:
+    """A memo's HTML and Markdown on file under a token of their own: the token and the HTML's path."""
+    token = secrets.token_urlsafe(12)
+    os.makedirs(REPORTS_DIR, exist_ok=True)
+    path = os.path.join(REPORTS_DIR, f"{token}.html")
+    for name, text in ((path, html), (path[:-5] + ".md", md)):
+        with open(name, "w", encoding="utf-8") as fh:
+            fh.write(text)
+    return token, path
+
+
+def _drop_files(base: str) -> None:
+    """The files of a memo, or of its copy, gone: the HTML, the Markdown and the PDF printed of it."""
+    for f in ([base, base[:-5] + ".md", base[:-5] + ".pdf"] if base.endswith(".html") else [base]):
+        try:
+            if f and os.path.exists(f):
+                os.remove(f)
+        except OSError:
+            pass
+
+
+def _drop_memo(r: dict) -> None:
+    """A memo's row and files gone, and those of its copy."""
+    for base in (r.get("path") or "", guest.copy(r)["path"] if r.get("guest_token") else ""):
+        _drop_files(base)
+    x("delete from reports where id=?", (r["id"],))
+
+
 def apply_share(rid: int, d: dict) -> None:
     """A new memo's share settings, when its request named them. Settings that do not parse
     take the new memo back out rather than leave it open to anyone with the link."""
@@ -5137,15 +5334,7 @@ def apply_share(rid: int, d: dict) -> None:
     try:
         access, expires = share_settings(d)
     except HTTPException:
-        r = q1("select path from reports where id=?", (rid,)) or {}
-        base = r.get("path") or ""
-        for f in ([base, base[:-5] + ".md", base[:-5] + ".pdf"] if base.endswith(".html") else [base]):
-            try:
-                if f and os.path.exists(f):
-                    os.remove(f)
-            except OSError:
-                pass
-        x("delete from reports where id=?", (rid,))
+        _drop_memo(q1("select * from reports where id=?", (rid,)) or {"id": rid})
         raise
     x("update reports set access=?, expires=? where id=?", (access, expires, rid))
 
@@ -5154,12 +5343,16 @@ def shared_report(request: Request, token: str) -> dict:
     """The report behind a share token, if this request may read it. The check is the server's,
     on every form of the memo (HTML, PDF, markdown): an expired link answers 410; a workspace-only
     link answers 401 without a session and 404 to a member of another workspace — the same answer
-    as a token that never existed, so a stranger learns nothing from trying one."""
-    r = q1("select * from reports where token=?", (token,))
+    as a token that never existed, so a stranger learns nothing from trying one.
+
+    A memo's copy for the project's consultants has a link of its own, which opens for whom the memo
+    opens and as long; a consultant who comes by the workspace's link is given the copy too (guest.py)."""
+    r = q1("select * from reports where token=? or guest_token=?", (token, token))
     if not r:
         raise HTTPException(404, "no such report")
     if r.get("expires") is not None and r["expires"] < now():
         raise HTTPException(410, "this share link has expired — ask the workspace that sent it for a new one")
+    theirs = token == r.get("guest_token")
     if (r.get("access") or "link") == "workspace":
         try:
             u = current(request)
@@ -5175,7 +5368,10 @@ def shared_report(request: Request, token: str) -> dict:
                 pid = (q1("select project_id from sites where id=?", (r["site_id"],)) or {}).get("project_id")
             if pid is None or pid not in _member_projects(u):
                 raise HTTPException(404, "no such report")
-    return r
+            if not r.get("guest_token"):
+                raise HTTPException(403, guest.MEMO)
+            theirs = True
+    return guest.copy(r) if theirs else r
 
 
 @app.patch("/api/reports/{rid}")
@@ -5196,21 +5392,15 @@ async def report_share_settings(request: Request, rid: int):
 
 @app.delete("/api/reports/{rid}")
 def report_revoke(request: Request, rid: int):
-    """Revoke a share link: the memo's row and its HTML, markdown and PDF go, and /r/{token} answers 404 from then on."""
+    """Revoke a share link: the memo's row and its HTML, markdown and PDF go, its copy's for the consultants too, and
+    /r/{token} answers 404 from then on."""
     u = current(request); require(u, "admin", "analyst")
     r = q1("select * from reports where id=? and workspace_id=?", (rid, u["workspace_id"]))
     if not r:
         raise HTTPException(404, "no such report")
     if r.get("project_id"):
         project_for(u, int(r["project_id"]))
-    base = (r.get("path") or "")
-    for f in ([base, base[:-5] + ".md", base[:-5] + ".pdf"] if base.endswith(".html") else [base]):
-        try:
-            if f and os.path.exists(f):
-                os.remove(f)
-        except OSError:
-            pass
-    x("delete from reports where id=?", (rid,))
+    _drop_memo(r)
     db.log(_dbcon, u["workspace_id"], u["id"], f"share link revoked: {r.get('title') or 'report ' + str(rid)}")
     return {"ok": True, "revoked": rid}
 
@@ -5218,8 +5408,9 @@ def report_revoke(request: Request, rid: int):
 @app.get("/api/reports")
 def reports(request: Request):
     u = current(request)
-    # a presentation's own two hundred, however many newer memos of the scoring there are
-    cut = "" if present.ON else " limit 200"
+    # a presentation's own two hundred, however many newer memos of the scoring there are, and a consultant's, however
+    # many are kept back
+    cut = "" if present.ON or u["role"] == "external" else " limit 200"
     if u["role"] == "external":
         ids = _member_projects(u) or [-1]
         ph = ",".join("?" * len(ids))
@@ -5229,8 +5420,17 @@ def reports(request: Request):
     else:
         rows = q("select r.*, u.name as author from reports r left join users u on u.id=r.created_by where "
                  f"r.workspace_id=? order by r.created desc{cut}", (u["workspace_id"],))
+    kept = {}
+    if u["role"] == "external":
+        rows, on_file = guest.memos(rows), len(rows)
+        if n := on_file - len(rows):
+            kept["kept_back"] = {"deal": guest.DEAL, "memos": n}
     told = present.told_memos(rows)
-    return {"reports": told[:200], "pdf": bool(CHROME), **({"not_shown": n} if (n := len(rows) - len(told)) else {})}
+    if n := len(rows) - len(told):
+        kept["not_shown"] = n
+    for r_ in rows:
+        r_.pop("path")                                   # where it lies on the server is nobody's to read
+    return {"reports": told[:200], "pdf": bool(CHROME), **kept}
 
 
 @app.post("/api/reports")
@@ -5251,30 +5451,30 @@ async def report_create(request: Request):
         project = project_for(u, site_row["project_id"])
     if project and project.get("target_json") and not d.get("use"):
         target = db.loads(project["target_json"]) or target
-    out = site_payload(county, apn, target, u["workspace_id"])
+    out = site_for(u, county, apn, target)
     # Written from a develop-and-sell-lots search: the memo leads with that score (readiness beside it).
     if d.get("strategy") == sts.STRATEGY and (out.get("strategy_scores") or {}).get(sts.STRATEGY, {}).get("score") is not None:
         out["strategy_context"] = sts.STRATEGY
-    rank = d.get("rank"); top_pct = d.get("top_pct"); funnel = d.get("funnel")
-    if present.ON:      # the fact memo: no score, verdict, rank or oil, gas and mineral subject (present.py)
-        _present_extras(out, county)
-        html = memo_mod.facts_html(out, u["workspace"], author=u.get("name") or u.get("email"), project=project)
-    else:
-        html = memo_mod.html(out, u["workspace"], author=u.get("name") or u.get("email"), project=project, rank=rank, top_pct=top_pct, funnel=funnel)
-    token = secrets.token_urlsafe(12)
-    os.makedirs(REPORTS_DIR, exist_ok=True)
-    path = os.path.join(REPORTS_DIR, f"{token}.html")
-    with open(path, "w", encoding="utf-8") as fh:
-        fh.write(html)
-    with open(path[:-5] + ".md", "w", encoding="utf-8") as fh:               # the markdown twin, scored against the SAME target as the HTML
-        fh.write(memo_mod.facts_markdown(out, u["workspace"]) if present.ON else memo_mod.markdown(out, u["workspace"]))
+    author = u.get("name") or u.get("email"); found = {k: d.get(k) for k in ("rank", "top_pct", "funnel")}
+    # a saved site's memo is read by the consultants of the site's project: their copy, at the project's own target and
+    # without the search that found the tract: what the client screens for is the client's own. (Written for another
+    # project than the site's, or for none, it has no copy: it names that one, or stands on the workspace's target)
+    theirs = None
+    if site_row and project and project["id"] == site_row["project_id"]:
+        of = db.loads(project.get("target_json")) or target_from(guest.workspace(u["workspace"]) or {}, {})
+        theirs = _for_guests(out if of == target else site_for(u, county, apn, of), u["workspace_id"], project["id"])
+        if "strategy_context" in out:
+            theirs["strategy_context"] = out["strategy_context"]
+    token, path = _kept_memo(*_tract_memo(out, u["workspace"], author, project, **found))
+    guests = _kept_memo(*_tract_memo(theirs, u["workspace"], author, project))[0] if theirs else None
     title = f"{out['county']} County {apn} — {out['verdict']} {out['readiness'] or '—'}/100"
     if present.ON:
         title = f"{out['county']} County {apn} — {present.FACT_MEMO}"
     elif out.get("strategy_context"):
         title = f"{out['county']} County {apn} — develop and sell lots {out['strategy_scores'][sts.STRATEGY]['score']:.1f}/100"
-    rid = x("insert into reports (workspace_id, site_id, county, apn, token, created_by, created, path, title, kind) values (?,?,?,?,?,?,?,?,?,'site')",
-            (u["workspace_id"], site_id, out["county"], apn, token, u["id"], now(), path, title))
+    rid = x("insert into reports (workspace_id, site_id, county, apn, token, created_by, created, path, title, kind, "
+            "guest_token) values (?,?,?,?,?,?,?,?,?,'site',?)",
+            (u["workspace_id"], site_id, out["county"], apn, token, u["id"], now(), path, title, guests))
     apply_share(rid, d)
     if site_id:
         x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (site_id, u["id"], now(), "report", f"memo generated (report {rid})"))
@@ -5310,37 +5510,32 @@ async def project_packet(request: Request, pid: int):
     _assignees(rows)
     note = _s(d.get("note"), 600)
     author = u.get("name") or u.get("email")
-    parts, missed = [], []
+    parts, theirs, missed = [], [], []                   # (theirs: of the copy for the project's consultants)
     for r_ in rows:
         r_["snapshot"] = db.loads(r_.pop("snapshot_json", None))
         try:
-            pay = site_payload(r_["county"], r_["apn"], target, u["workspace_id"])
+            pay = site_for(u, r_["county"], r_["apn"], target)
         except Exception:
             missed.append(f"{r_['county']} {r_['apn']}")        # a parcel no longer in the index is left out and said so
             continue
         r_["verdict"] = pay.get("verdict"); r_["readiness"] = pay.get("readiness")
-        if present.ON:                                              # each tract's fact memo, as its own memo is written
-            html_ = memo_mod.facts_html(_present_extras(pay, r_["county"]), u["workspace"], author=author, project=p)
-            parts.append({"site": r_, "html": html_, "md": memo_mod.facts_markdown(pay, u["workspace"])})
-            continue
-        parts.append({"site": r_, "html": memo_mod.html(pay, u["workspace"], author=author, project=p), "md": memo_mod.markdown(pay, u["workspace"])})
+        guests = _for_guests(pay, u["workspace_id"], pid)
+        for bound, site, of in ((parts, r_, pay), (theirs, guest.reasons([dict(r_)])[0], guests)):
+            html, md = _tract_memo(of, u["workspace"], author, p)
+            bound.append({"site": site, "html": html, "md": md})
     if not parts:
         raise HTTPException(400, "no site in the packet is still in the index")
     fn = _funnel(u["workspace_id"], [pid])
-    html = memo_mod.packet_html(p, parts, u["workspace"], author=author, funnel=fn, note=note, facts=present.ON)
-    md = memo_mod.packet_markdown(p, parts, u["workspace"], funnel=fn, note=note, facts=present.ON)
-    token = secrets.token_urlsafe(12)
-    os.makedirs(REPORTS_DIR, exist_ok=True)
-    path = os.path.join(REPORTS_DIR, f"{token}.html")
-    with open(path, "w", encoding="utf-8") as fh:
-        fh.write(html)
-    with open(path[:-5] + ".md", "w", encoding="utf-8") as fh:
-        fh.write(md)
+    def packet(of: list) -> tuple[str, str]:
+        return (memo_mod.packet_html(p, of, u["workspace"], author=author, funnel=fn, note=note, facts=present.ON),
+                memo_mod.packet_markdown(p, of, u["workspace"], funnel=fn, note=note, facts=present.ON))
+    token, path = _kept_memo(*packet(parts)); guests = _kept_memo(*packet(theirs))[0]
     sites_ = f"{len(parts)} site{'' if len(parts) == 1 else 's'}"
     title = (f"{p['name'][:120]} — {sites_} — {present.FACT_PACKET}" if present.ON
              else f"Packet: {p['name']} — {sites_}")
-    rid = x("insert into reports (workspace_id, site_id, county, apn, token, created_by, created, path, title, project_id, kind) values (?,?,?,?,?,?,?,?,?,?,'packet')",
-            (u["workspace_id"], None, None, None, token, u["id"], now(), path, title[:200], pid))
+    rid = x("insert into reports (workspace_id, site_id, county, apn, token, created_by, created, path, title, project_id, "
+            "kind, guest_token) values (?,?,?,?,?,?,?,?,?,?,'packet',?)",
+            (u["workspace_id"], None, None, None, token, u["id"], now(), path, title[:200], pid, guests))
     apply_share(rid, d)
     for pt in parts:
         x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (pt["site"]["id"], u["id"], now(), "report", f"packet sent (report {rid})"))
@@ -5440,30 +5635,30 @@ async def project_report(request: Request, pid: int):
         pay = None
         if i < PROJECT_MEMO_PAYLOADS and s_["stage"] in memo_mod.LIVE_STAGES:
             try:
-                pay = site_payload(s_["county"], s_["apn"], target, u["workspace_id"])
+                pay = site_for(u, s_["county"], s_["apn"], target)
             except Exception:
                 pay = None                                  # a parcel no longer in the index: the snapshot stands in, and the memo says so
         entries.append({"site": s_, "payload": pay})
-    tasks = q("select t.id, t.county, t.apn, t.kind, t.title, t.due_at, u.name as assignee from tasks t left join users u on u.id=t.assigned_to "
-              "where t.done_at is null and t.site_id in (select id from sites where project_id=?) order by t.due_at is null, t.due_at limit 40", (pid,))
-    for t_ in tasks:
-        t_["overdue"] = bool(t_.get("due_at") and t_["due_at"] < now())
     author = u.get("name") or u.get("email")
     fn = _funnel(u["workspace_id"], [pid])
-    html = memo_mod.project_html(p, entries, u["workspace"], author=author, tasks=tasks, funnel=fn)
-    md = memo_mod.project_markdown(p, entries, u["workspace"], tasks=tasks, funnel=fn)
-    token = secrets.token_urlsafe(12)
-    os.makedirs(REPORTS_DIR, exist_ok=True)
-    path = os.path.join(REPORTS_DIR, f"{token}.html")
-    with open(path, "w", encoding="utf-8") as fh:
-        fh.write(html)
-    with open(path[:-5] + ".md", "w", encoding="utf-8") as fh:
-        fh.write(md)
+
+    def pipeline(of: dict, sites: list, which: str = "") -> tuple[str, str]:
+        tasks = q("select t.id, t.county, t.apn, t.kind, t.title, t.due_at, u.name as assignee from tasks t left join users u on u.id=t.assigned_to "
+                  f"where t.done_at is null and t.site_id in (select id from sites where project_id=?){which} order by t.due_at is null, t.due_at limit 40", (pid,))
+        for t_ in tasks:
+            t_["overdue"] = bool(t_.get("due_at") and t_["due_at"] < now())
+        return (memo_mod.project_html(of, sites, u["workspace"], author=author, tasks=tasks, funnel=fn),
+                memo_mod.project_markdown(of, sites, u["workspace"], tasks=tasks, funnel=fn))
+    token, path = _kept_memo(*pipeline(p, entries))
+    theirs = [{"site": guest.reasons([dict(e["site"])])[0],
+               "payload": e["payload"] and _for_guests(e["payload"], u["workspace_id"], pid)} for e in entries]
+    guests = _kept_memo(*pipeline({**p, "kept_back": {"deal": guest.DEAL}}, theirs, " and t.offer_id is null"))[0]
     live = sum(1 for e in entries if e["site"]["stage"] in memo_mod.LIVE_STAGES)
     go = sum(1 for e in entries if e["site"]["stage"] in memo_mod.LIVE_STAGES and ((e["payload"] or {}).get("verdict") or e["site"].get("verdict")) == "LIKELY GO")
     title = f"{p['name']} — pipeline memo: {len(entries)} site{'s' if len(entries) != 1 else ''}, {live} live, {go} likely go"
-    rid = x("insert into reports (workspace_id, site_id, county, apn, token, created_by, created, path, title, project_id, kind) values (?,?,?,?,?,?,?,?,?,?,'pipeline')",
-            (u["workspace_id"], None, None, None, token, u["id"], now(), path, title, pid))
+    rid = x("insert into reports (workspace_id, site_id, county, apn, token, created_by, created, path, title, project_id, "
+            "kind, guest_token) values (?,?,?,?,?,?,?,?,?,?,'pipeline',?)",
+            (u["workspace_id"], None, None, None, token, u["id"], now(), path, title, pid, guests))
     apply_share(rid, await body(request))
     x("update projects set updated=? where id=?", (now(), pid))
     db.log(_dbcon, u["workspace_id"], u["id"], f"pipeline memo: {title}")
@@ -5489,7 +5684,7 @@ async def compare_report(request: Request):
     entries = []
     for county, apn in items:
         try:
-            pay = site_payload(county, apn, target, u["workspace_id"])
+            pay = site_for(u, county, apn, target)
         except HTTPException:
             continue
         pipes = [x_ for x_ in (pay.get("pipeline") or []) if x_.get("stage")]
@@ -6037,11 +6232,19 @@ def report_md(request: Request, token: str):
     if not r.get("apn"):                                                # a pipeline or comparison memo without its twin
         raise HTTPException(404, "no such report")
     # A site memo from before the twin was written: regenerated against the workspace default target,
-    # which is the only target this table records. The HTML and PDF are the memo of record.
+    # which is the only target this table records. The HTML and PDF are the memo of record. It tells what is on file
+    # today and not when the memo was sent, the negotiation too: that is for the workspace's own people alone.
     ws = q1("select * from workspaces where id=?", (r["workspace_id"],))
-    if not ws:
-        raise HTTPException(404, "no such report")
+    try:
+        u = current(request)
+    except HTTPException:                                               # (a share link opens without a session)
+        u = {}
+    if not ws or u.get("workspace_id") != r["workspace_id"] or u["role"] == "external":
+        raise HTTPException(404, "this memo was written before memos had a Markdown twin — open the memo itself")
     out = site_payload(r["county"], r["apn"], target_from(ws, {}), r["workspace_id"])
+    if "guest_token" not in r:                                          # (come by the link of the copy: guest.copy)
+        out = _for_guests(out, r["workspace_id"],
+                          (q1("select project_id from sites where id=?", (r["site_id"],)) or {}).get("project_id"))
     return PlainTextResponse(_site_markdown(out, r["county"], ws))
 
 
@@ -6058,8 +6261,9 @@ def report_share(request: Request, token: str):
         if e.status_code == 401:                     # a person with a browser, not a script: say what to do, keep the status
             return HTMLResponse(SHARE_PAGE.format(title="Shared with its workspace", text="This memo opens for members of the workspace that wrote it. Sign in to Acre AI, then open the link again.",
                                                   link="<p><a href='/'>Sign in</a></p>"), status_code=401)
-        if e.status_code == 410:
-            return HTMLResponse(SHARE_PAGE.format(title="This link has lapsed", text=e.detail, link=""), status_code=410)
+        if e.status_code == 410 or e.detail == guest.MEMO:
+            title = "This link has lapsed" if e.status_code == 410 else "Kept by the client"
+            return HTMLResponse(SHARE_PAGE.format(title=title, text=e.detail, link=""), status_code=e.status_code)
         raise
     if not os.path.exists(r["path"]):
         raise HTTPException(404, "no such report")
@@ -6170,10 +6374,7 @@ def data(request: Request):
     except (OSError, ValueError):
         st["passes"] = {}
     try:
-        import yaml
-        with open(os.path.join(ROOT, "county_rules.yaml"), encoding="utf-8") as fh:
-            spec = yaml.safe_load(fh)
-        st["rule_counties"] = len(spec.get("counties") or [])
+        st["rule_counties"] = len(_rules_spec().get("counties") or [])     # (kept: the file takes a second to parse)
     except Exception:
         st["rule_counties"] = None
     st["exports"] = ["csv", "geojson", "kml", "xlsx"]
@@ -6194,6 +6395,8 @@ def data(request: Request):
     st["api"]["docs"] = "platform/docs/api.md"
     st["api"]["scopes"] = "A key is made with a scope: write acts as an analyst of the workspace; read acts as a viewer — the search, the sites and the lists answer, every write is refused."
     st["monitor"] = monitor_status()
+    if u["role"] == "external":                          # (it counts the rows of every project, the deal's among them)
+        st["monitor"]["pass"] = None
     st["index_warm"] = {k: v for k, v in _index_warm.items() if k != "at"}
     st["stores_warm"] = {k: v for k, v in _stores_warm.items() if k != "at"}
     st["county_warm"] = {"counties": sum(1 for v in _county_warm.values() if v is not None), "pending": sum(1 for v in _county_warm.values() if v is None)}
@@ -6288,18 +6491,29 @@ async def team_invite(request: Request):
         raise HTTPException(400, "an email address")
     if q1("select id from users where email=?", (email,)):
         raise HTTPException(409, "that address already has a login")
+    # a consultant is put on ONE of this workspace's projects, never on a project id that happens to exist in somebody
+    # else's account; asked before the login is made, which would stand though the invitation was refused
+    on = client_project_id(u, d.get("project_id")) if role == "external" else None
     with _dblock:
         try:
             nu = db.create_user(_dbcon, u["workspace_id"], email, _s(d.get("name"), 120) or email.split("@")[0], role, None, must_change=True)
         except ValueError as e:
             raise HTTPException(400, str(e))
-    if d.get("project_id") is not None and role == "external":
-        # a consultant is put on ONE of this workspace's projects, never on a
-        # project id that happens to exist in somebody else's account
-        x("insert or ignore into project_members (project_id, user_id) values (?,?)",
-          (client_project_id(u, d.get("project_id")), nu["id"]))
+    if on is not None:
+        x("insert or ignore into project_members (project_id, user_id) values (?,?)", (on, nu["id"]))
     db.log(_dbcon, u["workspace_id"], u["id"], f"invited {email} as {role}")
     return nu
+
+
+def _go_on(ws_id: int, uid: int) -> dict:
+    """What a person set up as an admin and goes on telling whoever holds it, once they are no longer a colleague:
+    the keys that stand and the webhooks that are on. They are the workspace's, so none is ended unasked."""
+    keys = q("select k.id, k.name, k.prefix, k.scope from api_keys k where k.workspace_id=? and k.revoked=0 and exists "
+             "(select 1 from activity a where a.workspace_id=k.workspace_id and a.user_id=? "
+             "and a.text like 'API key created: ' || k.prefix || '%') order by k.id", (ws_id, uid))
+    hooked = q("select id, url from webhooks where workspace_id=? and created_by=? and active=1 order by id",
+               (ws_id, uid))
+    return {"go_on": {"keys": keys, "webhooks": hooked}} if keys or hooked else {}
 
 
 @app.patch("/api/team/{uid}")
@@ -6314,6 +6528,8 @@ async def team_patch(request: Request, uid: int):
         if t["id"] == u["id"] and d["role"] != "admin":
             raise HTTPException(400, "you cannot demote yourself")
         x("update users set role=? where id=?", (d["role"], uid))
+        if d["role"] == "external":                      # (a county is followed by the workspace's own people)
+            x("delete from county_watch where user_id=?", (uid,))
     if "name" in d:
         x("update users set name=? where id=?", (d["name"], uid))
     if d.get("reset_2fa"):
@@ -6334,7 +6550,7 @@ async def team_patch(request: Request, uid: int):
             _dbcon.execute("update users set must_change=1 where id=?", (uid,)); _dbcon.commit()
         x("delete from sessions where user_id=?", (uid,))                        # a reset signs the person out everywhere
         return {"ok": True, "temporary_password": pw}
-    return {"ok": True}
+    return {"ok": True, **(_go_on(u["workspace_id"], uid) if d.get("role") not in (None, "admin") else {})}
 
 
 @app.delete("/api/team/{uid}")
@@ -6362,7 +6578,7 @@ def team_remove(request: Request, uid: int):
         raise HTTPException(404, "no such person")            # the same answer for another account's id as for none
     x("delete from sessions where user_id=?", (uid,)); x("delete from project_members where user_id=?", (uid,))
     x("delete from users where id=? and workspace_id=?", (uid, u["workspace_id"]))
-    return {"ok": True}
+    return {"ok": True, **_go_on(u["workspace_id"], uid)}
 
 
 # ----------------------------------------------------------------- settings --
@@ -6475,7 +6691,7 @@ def calendar_state(request: Request):
     if u.get("api"):
         raise HTTPException(403, CAL_MSG)
     row = q1("select cal_token, cal_issued from users where id=?", (u["id"],)) or {}
-    return {"available": u["role"] in CAL_ROLES, "active": bool(row.get("cal_token")), "issued": row.get("cal_issued"), "ttl": ical.TTL}
+    return {"available": u["role"] in CAL_ROLES, "active": bool(row.get("cal_token")) and u["role"] in CAL_ROLES, "issued": row.get("cal_issued"), "ttl": ical.TTL}
 
 
 @app.post("/api/calendar")
@@ -6536,7 +6752,11 @@ def _digest_for(u: dict, days: float, project: int | None) -> dict:
     """The window's digest for the workspace, a consultant's projects, or one project (checked against the caller)."""
     p = project_for(u, int(project)) if project else None
     d = digest.build(q, u["workspace_id"], _digest_days(days), [p["id"]] if p else _digest_scope(u),
-                     user_id=u.get("id"), shown=present if present.ON else None)
+                     user_id=u.get("id"), shown=present if present.ON else None,
+                     guest=guest if u["role"] == "external" else None)
+    if u["role"] == "external":
+        d["kept_back"] = {"deal": guest.DEAL}
+        d["headline"] = d["headline"].replace("a quiet week —", "a quiet week in what is told to you —")
     if p:
         d["project"] = {"id": p["id"], "name": p["name"]}
     return present.scrub_dict(d) if present.ON else d      # the page's answer and the page to paste say the same
@@ -6787,11 +7007,12 @@ def health(response: Response):
 @app.get("/ready")
 def ready(response: Response):
     """Readiness alone, for an orchestrator that wants it separate from
-    liveness. Same answer, smaller body."""
+    liveness. Same answer, smaller body, without the index's place on the
+    server: anyone may ask."""
     st = index_ready()
     if not st["ready"]:
         response.status_code = 503
-    return st
+    return {k: v for k, v in st.items() if k != "index"}
 
 
 def _mountable(mount: str, d: str) -> bool:

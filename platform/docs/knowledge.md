@@ -54,11 +54,19 @@ Sharing is off by default and an admin turns it on in Settings. A
 workspace that shares contributes to the pooled network and reads it in
 return; one that does not sees only its own file. The pooled form is
 aggregates only: an authority enters at three answers or more with its
-counts, medians and ranges but without its stations; a county at three
-entries or more with its counts, medians and durations but without the
-parcel count, any reason's text, a price kind or a finding under three,
-or one deal's price. No workspace is named. A workspace that turns
-sharing off leaves the pool at once.
+counts, medians and ranges; a county at three entries or more with its
+counts, medians and durations but without the parcel count, any reason's
+text, a price kind or a finding under three, or one deal's price. Every
+count, median and range of an office or a county is of three entries or
+more (a smaller count is left out, and the page says "under 3"; so are
+the counties where an office gave fewer than three answers, and the day
+of its last one), and nothing that a person typed goes out: no station,
+year in service, process or permit. The name of the office that a letter
+went to is typed as well, and is told where two workspaces have it on
+file. (Until 2026-12-28 all of these but the stations went out, and a
+count or a range could be of one entry, which is another customer's own.)
+No workspace is named. A workspace that turns sharing off leaves the pool
+at once.
 
 ## Where it shows
 

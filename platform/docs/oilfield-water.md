@@ -3191,6 +3191,18 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
     was logged, drafted or sent.
   - *The Edwards Aquifer Authority's rain gauges,* asked for on 12-25: its portal listed its 85 gauges and answered
     HTTP 500 for the daily files of all seven that were asked for, so no gauge is read.
+- *2026-12-27 and 2026-12-28,* read together at 17:52 UTC on 12-28 (the session stood still from the afternoon of 12-27
+  until then): three slots had fallen since the last check-in, and each ran by its own schedule and passed: the
+  groundwater database at 09:37 on 12-27, run 156, which opened #367, and the earthquakes at 11:17 on 12-27, run 157,
+  and on 12-28, run 158, which updated #357. No slot was dropped, and nothing was dispatched. The nightly tests runs,
+  3849 and 3852, started at 09:25 on 12-27 and at 09:29 on 12-28 and passed. The merge of 12-29 has #354, #357, #358,
+  #359, #361 and #367 to take; #214 and #216 stay open on the question put to Ethan.
+  - *Freshness:* `water_freshness.py --check --as-of 2027-01-04` finds the same seven stores STALE as on 12-26, for the
+    same reasons. 25 are due and one is missing.
+  - *The mail:* every thread with mail since 12-26 was listed by its Gmail id, 73 of them, and none is among the
+    request and reply threads. The same 24 searches from 12-26 found nothing from an office; the word search found four
+    notices, and two narrower searches show that none speaks of groundwater, a district, TCEQ or a records request. A
+    control search found Lone Star's thread. Nothing was logged, drafted or sent.
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -6825,6 +6837,15 @@ record cites by hash is on `main`.
   The ETL suite took 9.5 minutes against 7.9, the presentation suite 41 seconds against 34, the portal suite 84 against
   72, the tenancy suite 30 against 25, the type check 70 against 60 and the checkout 67 against 46, most of it the
   runner's. The job ended 3.9 minutes inside its 30-minute limit, which is why the next change is the smoke's.
+- *2026-12-27, #368:* the browser smoke reads the two presentations side by side, `a976ece7`. `checks.sh` passed in
+  full, ending at 09:49 UTC. Its smoke job, tests run 3850 (id 52090560881), passed every step from 09:49 to 09:54
+  UTC, in 4.8 minutes, on its first attempt: its checkout took 48 seconds. #368 merged with a merge commit,
+  `ba956c83`, at 09:55 UTC. The push that merged it ran the full job, run 3851 (id 52091201736), from 09:55 to 10:14
+  UTC: every suite and the type check passed, in 19.0 minutes, against run 3848's 26.1. The portal's browser smoke
+  took 4.0 minutes against 9.8. The ETL suite took 8.4 minutes against 9.5, the presentation suite 34 seconds against
+  41, the portal suite 73 against 84, the tenancy suite 27 against 30, the type check 63 against 70 and the checkout
+  61 against 67, which is the runner's. The nightly run between the two, 3849 (id 52087839518), on the code of #366,
+  took 20.8 minutes, 8.5 of them the browser smoke. The job ended 11.0 minutes inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

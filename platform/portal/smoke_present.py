@@ -627,6 +627,17 @@ NOTE = r"""(async () => {
 })()"""
 
 
+# the runsheet as it is drawn for a viewer, who writes no note: of the box of one that is not shown, what it says
+VIEWED = r"""(async () => {
+  const role = ME.user.role, box = () => document.querySelector('.rec-note[data-id="S05"]'); ME.user.role = 'viewer';
+  document.querySelector('#view').innerHTML = ''; route();
+  for (let i = 0; i < 100 && !box(); i++) await new Promise(r => setTimeout(r, 100));
+  const all = [...document.querySelectorAll('.rec-note')], b = box(); ME.user.role = role;
+  return [all.length > 1 && all.every(x => x.readOnly), b.value, b.placeholder,
+    document.querySelector('#view').innerText.includes('type here') || all.some(x => /type here/.test(x.title + x.placeholder))];
+})()"""
+
+
 # a delivered archive's search and its review list, each as long as the page asks for, with some left out between
 CUT = r"""(async () => {
   const q = s => document.querySelector(s), said = s => [...document.querySelectorAll(s)].map(x => x.innerText);
@@ -1383,6 +1394,9 @@ class Room:
         self.held(got == ([kept] * 2 if dev else [["Note saved", False, ""], ["Note saved", False, NOT_SHOWN]])
                   + [["Note saved", False, own]],
                   f"the runsheet's page says of a note if it was saved, and that one is on file while it is ({got})")
+        api("POST", at + "/notes", {"id": "S05", "note": "Tier 1 on our own list"}); got = st.ev(VIEWED)
+        self.held(got == [True, "", "A note on file is not shown in this presentation.", False],
+                  f"for a viewer its boxes are read only, and none says that what they type replaces a note ({got})")
         papers = f"#/records/tract/{county}/{urllib.parse.quote(apn)}/documents"; got = st.ev(SCANS % (papers, papers))
         self.held(got == [True, True],
                   f"nor does the list of a tract's scans, come late, take the page that was opened since ({got})")
@@ -1955,7 +1969,7 @@ _LINES = {
 
 def in_both_modes(check) -> None:
     """What neither mode, or each in its own way, says of an offer, a tract's line, a figure's source and a memo."""
-    import memo, sitelines
+    import guest, memo, sitelines
     memos = [{"title": f"Bell County 1 — {end}"}
              for end in ("property fact memo", "oilfield fact memo", "LIKELY GO 71/100")]
     for mode in MODES:
@@ -2002,6 +2016,8 @@ def in_both_modes(check) -> None:
             got = [m["title"].split(" — ")[1] for m in p.told_memos(memos)]
             check(got == ["property fact memo", "oilfield fact memo"][:1 + p.OILFIELD],
                   f"{mode}: the memos listed are those that a presentation wrote, and not one that holds more ({got})")
+            cut = [t for t in (guest.FILE, guest.DEAL, guest.MEMO) if p.clean_text(t) != t]
+            check(not cut, f"{mode}: what a consultant is told of the part kept back stands whole ({cut})")
 
 
 def of_a_text(check) -> None:

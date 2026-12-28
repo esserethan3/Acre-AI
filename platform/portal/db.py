@@ -14,7 +14,8 @@ Roles, as an enterprise buyer expects them:
     admin      manages the workspace, its people and its keys
     analyst    searches, scores, builds projects, writes reports
     viewer     reads everything in the workspace
-    external   a consultant: reads and annotates only the projects they are on
+    external   a consultant: reads and annotates only the projects they are on,
+               and nothing of the negotiation there either (guest.py)
 
 The pipeline every recommended site moves through (the outcome dataset):
     identified → viewed → contacted → interested → loi → diligence → rejected | closed
@@ -27,6 +28,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 PATH = os.environ.get("ACRE_PORTAL_DB") or os.path.join(ROOT, "cad_local", "portal.sqlite")
 ROLES = ("admin", "analyst", "viewer", "external")
 STAGES = ("identified", "viewed", "contacted", "interested", "loi", "diligence", "rejected", "closed")
+# (_once, below, gives every one of these tables numbers that are never given again)
 SCHEMA = """
 create table if not exists workspaces (id integer primary key, name text not null, slug text unique not null, plan text default 'pilot',
     default_use text default 'data_center', default_load_mw real default 150, default_water_afy real default 1500, created real);
@@ -109,10 +111,54 @@ create table if not exists copy_requests (id integer primary key, workspace_id i
 """
 
 
+# The columns in which other tables name a row of this one by its number, and a deadline in the alert that it raised
+_NAMED_IN = {"users": ("user_id", "created_by", "added_by", "assigned_to", "uploaded_by", "by_user"),
+             "sites": ("site_id",), "projects": ("project_id",), "saved_searches": ("saved_search_id",),
+             "requests": ("request_id",), "contacts": ("contact_id",), "offers": ("offer_id", "parent_id"),
+             "tasks": ("task_id",), "webhooks": ("webhook_id",), "alerts": ("alert_id",)}
+
+
+def _once(con) -> None:
+    """Every number is given once. A plain "integer primary key" gives the number of the last row, once that is
+    deleted, to the next one, and what hung on it goes along: until 2026-12-28 the memo and the alerts of a deleted
+    site came to the project of the next site saved, and the deadlines, alerts and follows of a person removed to the
+    next one invited. Each table made so is made anew with its rows, and counts on from the highest number that stands
+    in it or in a row that names it."""
+    tables = re.findall(r"create table if not exists (\w+)", SCHEMA)      # (what an operator has added is left alone)
+
+    def plain() -> list:
+        return [r for r in con.execute("select name, sql from sqlite_master where type='table' "
+                                       "and sql like '%(id integer primary key,%'").fetchall() if r[0] in tables]
+    if not plain():
+        return
+    con.execute("begin immediate")               # all of it or none, and once: the portal and the monitor open together
+    con.execute("pragma legacy_alter_table=on")  # (a view or a trigger that names a table stays as it stands)
+    columns = {t: {r[1] for r in con.execute(f"pragma table_info({t})")} for t in tables}
+    for name, sql in plain():
+        top = [con.execute(f"select max(id) from {name}").fetchone()[0]]
+        top += [con.execute(f"select max({c}) from {t}").fetchone()[0]
+                for c in _NAMED_IN.get(name, ()) for t in tables if c in columns[t]]
+        if name == "tasks":
+            top.append(con.execute("select max(json_extract(data_json, '$.task_id')) from alerts").fetchone()[0])
+        hung = [r[0] for r in con.execute("select sql from sqlite_master where type in ('index', 'trigger') "
+                                          "and tbl_name=? and sql is not null", (name,))]
+        anew = sql.replace("(id integer primary key,", "(id integer primary key autoincrement,", 1)
+        con.execute(re.sub(r'^CREATE TABLE "?\w+"?', f"create table {name}_anew", anew))
+        held = ", ".join(f'"{c}"' for c in columns[name])       # (no generated column takes a value)
+        con.execute(f"insert into {name}_anew ({held}) select {held} from {name}")
+        con.execute(f"drop table {name}")
+        con.execute(f"alter table {name}_anew rename to {name}")
+        for made in hung:
+            con.execute(made)
+        con.execute("delete from sqlite_sequence where name=?", (name,))
+        con.execute("insert into sqlite_sequence (name, seq) values (?,?)", (name, max(n or 0 for n in top)))
+    con.commit(); con.execute("pragma legacy_alter_table=off")
+
+
 def connect(path: str | None = None) -> sqlite3.Connection:
     p = path or PATH
     os.makedirs(os.path.dirname(p), exist_ok=True)
-    con = sqlite3.connect(p, check_same_thread=False)
+    con = sqlite3.connect(p, check_same_thread=False, timeout=60)        # (while another process is in _once)
     con.row_factory = sqlite3.Row
     con.execute("pragma journal_mode=wal")
     con.executescript(SCHEMA)
@@ -139,6 +185,12 @@ def connect(path: str | None = None) -> sqlite3.Connection:
         con.execute("update reports set kind = case when apn is not null then 'site' when project_id is not null then 'pipeline' else 'comparison' end"); con.commit()
     if "access" not in {r[1] for r in con.execute("pragma table_info(reports)")}:    # who a share link opens for — 'link' (anyone holding it, as every link did before) or 'workspace' (its signed-in members) — and when it stops
         con.execute("alter table reports add column access text default 'link'"); con.execute("alter table reports add column expires real"); con.commit()
+    if "guest_token" not in {r[1] for r in con.execute("pragma table_info(reports)")}:
+        # the link of a memo's copy for the project's outside consultants (guest.py); null where none was written
+        con.execute("begin immediate")           # once: the portal and the monitor open together
+        if "guest_token" not in {r[1] for r in con.execute("pragma table_info(reports)")}:
+            con.execute("alter table reports add column guest_token text")
+        con.commit()
     if "area_json" not in {r[1] for r in con.execute("pragma table_info(saved_searches)")}:   # the map area a saved search is screened inside, if it was saved with one
         con.execute("alter table saved_searches add column area_json text"); con.commit()
     # a presentation's own last run of a search: its list is no Tier 1 (present.py), and kept in one place, each
@@ -165,6 +217,8 @@ def connect(path: str | None = None) -> sqlite3.Connection:
     plain = [r[0] for r in con.execute("select token from sessions") if not re.fullmatch(r"[0-9a-f]{64}", r[0] or "")]
     if plain:                                                            # sessions written before the store kept hashes: keep them, hashed
         con.executemany("update sessions set token=? where token=?", [(session_key(t), t) for t in plain]); con.commit()
+    _once(con)
+    con.execute("pragma busy_timeout=5000")      # (sqlite3's own)
     return con
 
 

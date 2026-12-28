@@ -19,7 +19,9 @@ change make it more. What a paper names and the room does not count is listed wi
 person sees it.
 """
 from __future__ import annotations
-import bisect, functools, re
+import bisect, functools
+
+import paper_patterns as re
 
 _AND = re.compile(r"(?:\b(?:nos?\.|vols?\.|a|an|the|of|or|and|nor|no|not|any|in|on|at|to|by|for|from|with|within"
                   r"|without|is|are|was|were|be|been|as|that|this|its|their|under|over|along|across|said|such|other"
@@ -40,12 +42,15 @@ _ANSWER = re.compile(r"(?:\.{3,}\s*(?:\d+|[ivx]+)|[\w)?\]]\s+(?-i:No)|[:?]\s*no|
                      r"|\b(?!(?:has|have|had|did|does|do)\b)\w+\W+not "
                      r"(?:observed|identified|found|noted|applicable))$", re.I)
 _SECTION = re.compile(r"\d{1,2}(?:\.\d{1,2}){1,3}\.?\s+(?:[A-Z][a-z]|[A-Z]{3})")      # "3.1 Potential Vertical Rise"
+# a section's heading, however long: "9.4 Controlled and Historical Recognized Environmental Conditions"
+_HEADED = re.compile(r"\d{1,2}(?:\.\d{1,2}){1,3}\.? (?:(?:[A-Z][\w/()'’-]*,?|and|or|of|in|the|for|to|on|with)"
+                     r" ?){2,14}")
 _WHOLE = re.compile(r"(?:^|[\s-])(?:non|on|off|pre|acre|shrink|will|lead|right|by|of|semi|self|low|high|above|below"
                     r"|water|gas|\w+-\w+)-$", re.I)
 # what stands between the halves of a sentence at a page's end: a blank line, the page's number, the name of the form
 # or of the report
 _FOOT = re.compile(r"(?<![.;:!?\s])\n(?:[ \t\f]*(?!.*\b(?:vol|volume|book|deed|records?|cabinet)\b)"
-                   r"(?:(?:\S[^\n]{0,59}[ \t|,–—-])?page ?\d+(?: ?of ?\d+)?"
+                   r"(?:(?:\S[^\n]{0,109}[ \t|,–—-])?page ?\d+(?: ?of ?\d+)?"
                    r"|(?:\S[^\n]{0,49})?\b(?:report|assessment|ESA|tract|survey|study|commitment)\b[^\n]{0,30}\| ?\d+"
                    r"|[–—-]? ?\d{1,3}(?: of \d+)? ?[–—-]?"
                    r"|(?:gf|commitment|file|order|job) (?:no\b|number\b|#)[^\n]{0,60}|form t-?\d+[^\n]{0,90}"
@@ -76,6 +81,10 @@ _CELL_APART = re.compile(rf"\n[ \t]*\n(?=[ \t]*{_CELL.pattern}[ \t]*(?:\n|$))", 
 # a form's box that is not ticked, and one that is; the dots of a table or of the contents, ". . . . ."
 _NOT_TICKED = re.compile(r"(?:[☐□\uf0a8]|[\[(]\s?[\])])\s*(?:yes|no|unknown|n/?a)\b", re.I)
 _TICKED = re.compile(r"(?:[☒☑■\uf0fd\uf0fe]|[\[(]\s?x\s?[\])])\s*(yes|no|unknown|n/?a)\b", re.I)
+# a form's blanks, the mark in one of them: "Yes  X   No ___", "___ Yes  _X_ No"
+_BLANK = r"((?:_*x_*|__+)(?![\w-]))"
+_BLANKS = re.compile(rf"\b(yes)[ \t:]*{_BLANK}[ \t]*(no)[ \t:]*{_BLANK}|(?<!\w){_BLANK}[ \t]*(yes)\b[ \t]*{_BLANK}"
+                     r"[ \t]*(no)\b", re.I)
 _DOTS = re.compile(r"\.(?:[ \t]{1,3}\.){3,}")
 _JOINS = re.compile(r"(?:OF|AND|OR|NOR|TO|BY|FROM|WITH|WITHIN|UPON|ALONG|ACROSS|OVER|WHICH|THAT|IS|ARE|WAS|WERE"
                     r"|AS)\s")
@@ -93,7 +102,9 @@ def _runs_on(last: str, line: str, full: float, wide: int) -> bool:
         return False                                         # rows of a form, each with its answer
     if _AND.search(last) or line[0].isdigit() and _COUNTED.search(last):
         return True
-    if last[-1] in ".;:!?" or re.search(r"\b(?:observed|found|noted|shown|required|provided)$", last, re.I):
+    if last[-1] in ".;:!?" or re.search(r"\b(?:observed|found|noted|shown|required|provided)$|\? yes\b", last, re.I):
+        return False
+    if _HEADED.fullmatch(last):
         return False
     if _AMOUNT.match(line) and re.search(r"\b(?:can|cannot|will|would|not)\b", last, re.I):
         return True
@@ -103,9 +114,15 @@ def _runs_on(last: str, line: str, full: float, wide: int) -> bool:
     return wide > 0 and len(last) >= 20 and len(last) + 1 + len(line.split()[0]) > wide
 
 
+def _marked(m: re.Match) -> str:
+    """The answer that has the mark in its blank."""
+    said = [a for a, x in ((m[1], m[2]), (m[3], m[4]), (m[6], m[5]), (m[8], m[7])) if x and "x" in x.lower()]
+    return said[0] if len(said) == 1 else " "
+
+
 def prose(text: str) -> str:
     """A paper's text with its lines' ends undone: a line of it is a sentence or several, a list's item, a heading."""
-    text = _TICKED.sub(r"\1", _DOTS.sub("....", _NOT_TICKED.sub(" ", text)))
+    text = _BLANKS.sub(_marked, _TICKED.sub(r"\1", _DOTS.sub("....", _NOT_TICKED.sub(" ", text))))
     text = "\n".join(x.rstrip(" \t") for x in re.split(r"\r\n?|\n", text))
     text = re.sub(r"(?<=[a-z])\ufffd(?=(?:t|s|re|ve|ll|d)\b)", "'", text)               # an apostrophe that was lost
     text = _FOOT.sub(_goes_on, re.sub("\u00ad\n[ \t]*", "", text).translate(_SIGNS))
@@ -138,11 +155,16 @@ _NAY = (r"(?!(?<=\w\s)(?-i:N[oO])\s#?\d[\d,]*(?:[\s.:;,)]|-\d|$)|(?-i:N[oO] \d{1
         r"(?![.:]| (?:more|less|fewer|greater|later|earlier|sooner) than\b| longer\b)")
 # a sentence ends at a full stop, but for those of "No. 5", "Vol. 3" and the like
 _ENDS = re.compile(r"(?<!\bvol)(?<!\bpg)(?<!\bnos)(?<!\binc)(?<!\bco)(?<!\bcorp)(?<!\bltd)(?<!\bst)(?<!\bapprox)"
-                   r"(?<!\bsec)(?<!\bsch)(?<!\bex)(?<!\brec)(?<!\be\.g)(?<!\bi\.e)(?<!\bu\.s)(?<!\bl\.p)"
-                   r"(?<!\bno(?=\.\s?#?\d))(?<!\.)(?:[.!?](?=[\s)”\"]|$)"
-                   r"|(?<=[a-z]{3})\.(?=\d{0,2} ?(?-i:[A-Z])[a-z]))|[;\n]", re.I)
-NO = (rf"{_NAY}|zero|unaware of|denied (?:any )?knowledge of|nor|neither|none of|nothing|without|absence of|devoid of"
-      rf"|lack(?:s|ing)?"
+                   r"(?<!\bsec)(?<!\bsch)(?<!\bex)(?<!\b(?-i:[Rr]ec))(?<!\byr)(?<!\brev)(?<!\be\.g)(?<!\bi\.e)"
+                   r"(?<!\bu\.s)(?<!\bl\.p)(?<!\brec(?=\.\s(?:in|vol|doc|no|at|\d)))(?<!\bno(?=\.\s?#?\d))"
+                   r"(?<!\b(?:gal|bbl)(?=\.\s(?-i:[a-z(])))(?<!\.)"
+                   r"(?:[.!?](?=[\s)”\"]|$)|(?<=[a-z]{3})\.(?=\d{0,2} ?(?-i:[A-Z])[a-z]))|[;\n]", re.I)
+# "none shows a", "no photograph shows a", "nobody we asked remembered a"
+_NOBODY = (r"(?:none|no(?: [\w-]+){1,2}|(?:nobody|no one)(?: [\w'’]+){0,4}) "
+           r"(?:shows?|showed|depict(?:s|ed)|mention(?:s|ed)|recall(?:s|ed)|remember(?:s|ed)|reported|saw|has seen"
+           r"|kn[eo]ws? of|contain(?:s|ed))|none ha[sd](?= an?\b)")
+NO = (rf"{_NOBODY}|{_NAY}|not (?:one(?! of)|a single)|negative for|zero|unaware of|denied (?:any )?knowledge of|nor"
+      rf"|neither|none of|nothing|without|absence of|devoid of|lack(?:s|ing)?"
        r"|(?:is |are |was |were )?free (?:and clear )?(?:of|from)")
 NOT = (r"not likely that|not|never|no longer|cannot|\w+n['’]t|unlikely(?: to| that)?"
        r"|fail(?:s|ed)? to(?! (?:disclose|report|mention|release|pay)\b)")
@@ -163,7 +185,7 @@ _NEW = re.compile(r"(?:,|\band|\bso)\s+(?:a|an|the|its|this|these|our|your|one|t
                   r"|we)\s", re.I)
 _SEEN = re.compile(r"\b(?:was|were|is|are|has been|have been|had been)\s+(?:also |readily |ever )?"
                    r"(?:observed|found|noted|identified|located(?= that\b)|seen|encountered|detected|discovered"
-                   r"|revealed|reported|known|apparent|visible|present)\b", re.I)
+                   r"|revealed|reported|known|apparent|visible|present|(?:looked|searched) for)\b", re.I)
 _PLACE = re.compile(r"\bin (?:effect|force|place)\b(?= that\b)|\b(?:in|on|at|within|along|across|from|during)\s+"
                     r"(?:the|this|our|said|any|available)\s+(?:[\w’'-]+\s+){1,5}?"
                     r"(?=(?:of|that would|indicating|suggesting)\b)", re.I)
@@ -178,8 +200,9 @@ _NEED = re.compile(r"\b(?:need|requirement|potential|provision|allowance|reason|
                    r"|action)s?\s+(?:for|to|(?<=action )on (?=an?\b))\b", re.I)
 _BEING = re.compile(r"\b(?:has|have|had|was|were|is|are)(?:\s+(?:ever|yet|currently))?(?:\s+(?:been|being))?\s*$",
                     re.I)
-_EVER = re.compile(r"\s*(?:evidence|indications?|information|records?|reason)\b[^.;:]{0,45}?\b"
+_EVER = re.compile(r"\s*(?:(?:evidence|indications?|information|records?|reason)\b[^.;:]{0,45}?\b)?"
                    r"(?:that|to (?:indicate|suggest)(?: that)?)\s+"
+                   r"(?:there (?:is|are|was|were|ha[sd] been|have been)\s+)?"
                    r"(?:(?:the|an?|any|this)\s+(?:[\w’'-]+\s+){1,3}?"
                    r"(?:(?:was|were|is|are|has|have|had|been|ever|currently|previously|formerly|used|operated"
                    r"|contain(?:s|ed)?|as|for)\s+)+)?(?:the presence of )?(?:an?\s+|any\s+)?"
@@ -200,7 +223,7 @@ _SEEK = re.compile(r"^(?:\s*(?:(?:also|yet|currently|presently|otherwise|directl
                    r"|plan(?:ned)?|intend|known|believed|appear|recorded|evidence|the presence|the existence|to|of|by"
                    r"|as|on|received|(?:written )?notice|an?y? party|the subject|involved|among|one of"
                    r"|placed (?:the|this) (?:\w+ )?(?:property|tract|site|land)(?= (?:under|in|within)\b)"
-                   r"|meet the definition)\b){0,6}", re.I)
+                   r"|meet the definition|recall|remember|mention|bring to light|turn(?:ed)? up)\b){0,6}", re.I)
 _TWICE = re.compile(r"\b(?:no|not|never|n['’]t)\s*$", re.I)
 _AGAIN = re.compile(r"^\s*(?:[\w’'-]+\s+){0,6}?(?:is|are|was|were|has|have|exists?|cross(?:es)?|lies?|runs?"
                     r"|affects?|burdens?|encumbers?|remains?|should be|may be used)\b", re.I)
@@ -211,10 +234,10 @@ _LIFTED = re.compile(r"\b(?:(?<!special )except\w*|other than|apart from|aside f
 _TRACT = (r"(?:(?:any (?:part|portion) of )?(?:the|this|our|your|said)\s+"
           r"(?:(?!adjoining|adjacent|other|remain|north|south|east|west)[\w-]+\s+){0,2}|subject\s+)?"
           r"(?:tract|property|land|site|premises|parcel|project|title)\b")
-_AFTER = re.compile(r"(?P<gap>[^:—–]{0,90}?)\b(?:not|never|no longer|\w+n['’]t|nowhere)\s+"
+_AFTER = re.compile(r"(?P<gap>[^:—–]{0,90}?)\b(?:not|never|neither|no longer|\w+n['’]t|nowhere)\s+"
                     r"(?:(?:been|be|to|known|believed|expected|appear|readily|directly|currently|otherwise"
-                    r"|anticipated|considered)\s+)*(?:observed|found|identified|noted|encountered|detected|present"
-                    r"|located|seen|reported|evident|apparent|visible|revealed|disclosed|discovered"
+                    r"|anticipated|considered|likely)\s+)*(?:observed|found|identified|noted|encountered|detected"
+                    r"|present|located|seen|reported|evident|apparent|visible|revealed|disclosed|discovered"
                     r"|(?:known|shown) to (?:exist|have been (?:used|present|installed|operated))|required|needed"
                     r"|necessary|anticipated|warranted|recommended|reached|penetrated|set|established|adopted|imposed"
                     r"|enacted|declared|renewed"
@@ -240,7 +263,7 @@ _REMARK = re.compile(r"(?P<gap>)(?:\s*(?:lines?\s+)?(?:easements?|rights?[- ]of[
                      rf"situated)\s+)?(?:(?:a\s+)?part\s+of|on|in|within|upon|applicable(?: to)?)|,\s*n/a"
                      r"|[,;(–—-]\s*(?:is |are |located )?off-?site"
                      rf"|[:–—-]\s*(?:hereby |intentionally )?deleted)(?=\s*(?:[.,;)\n]|$)|\s+{_TRACT})", re.I)
-_UNLIKELY = re.compile(r"[\w’' -]{0,60}?\b(?:is|are|was|were)\s+(?:considered\s+|very\s+|highly\s+)?"
+_UNLIKELY = re.compile(r"[\w’'() -]{0,60}?\b(?:is|are|was|were)\s+(?:considered\s+|very\s+|highly\s+)?"
                        r"(?:unlikely|absent|unnecessary|unneeded)\b"
                        r"(?!\s+to (?!(?:be (?:present|found)|exist|occur|affect)\b))", re.I)
 # "a release from the tank was not observed": what is not observed is the release
@@ -251,27 +274,27 @@ _OF_IT = re.compile(r"(?<!evidence )(?<!indications )(?<!signs )(?<!presence )(?
                     re.I)
 _HERE = re.compile(r"\b(?:on|at|in|within) (?:the|this) (?:(?:area|vicinity) of the )?(?:subject )?"
                    r"(?:property|site|tract|land)\b", re.I)
-NONE = re.compile(r"(?:[\w’'() -]{0,50}?(?:[:(—–…]|\s-|\.{3,}|\?)|,(?= there))?\s*"
-                  r"(?:none(?=\s*(?:[.,;)\n]|$)|\s+(?:(?:is|are|was|were|has been|have been|to be)\s+)?"
+NONE = re.compile(r"(?:[\w’'() -]{0,50}?(?:[:(—–…]|\s-|\.{3,}|\?)|,(?= there))?[\s“\"]*"
+                  r"(?:none(?=\s*(?:[.,;)\n]|$)| that\b|\s+(?:(?:is|are|was|were|has been|have been|to be)\s+)?"
                   r"(?:\w+ly\s+|now\s+)?(?:observed|found|identified|noted|known|reported|encountered|present|seen"
                   r"|detected|disclosed|revealed|recorded|filed|of record|adopted|enacted|imposed|pending"
                   r"|in (?:effect|force|place)|exists?|required|needed|applicable|anticipated|apparent|visible"
-                  r"|evident|shown|on|within|affect\w*|at this time|to (?:my|our|the))\b(?! file\b))|nil|n/a"
-                  r"|no(?!\.?\s*#?\d)(?=[\s.,;)]*$|\s+(?-i:[A-Z])[\w/ ()'’-]{2,50}[?:])"
+                  r"|evident|shown|on|within|affect\w*|at this time|to (?:my|our|the))\b(?! file\b))|nil|absent|n/a"
+                  r"|no(?!\.?\s*#?\d)(?=[\s.,;)]*$|\.?\s+(?-i:[A-Z])[\w/ ()'’-]{2,50}[?:])"
                    rf"|there (?:is|are) none|no(?=\s+(?:no|none|not|n/a)\b)"
                    rf"|not (?:applicable(?! to (?!{_TRACT}))|observed|found|identified|noted|encountered|present"
                    rf"|required)(?! (?:on|in) (?:the|an?) (?:ground|field|survey|plat|map)\b))\b"
-                   r"|(?:/\w{2,4})?(?:\s*\([^)]{1,20}\)|\)|\s+(?:identified|observed|found|sites?|lists?|listings?"
-                   r"|on file|equipment|in (?:effect|force|place)|required|needed|present|pending|known|noted"
-                   r"|reported|of record|on (?:the )?(?:site|property|tract))"
-                   r"|\s+(?:or|and(?:/or)?)\s+[\w /-]{3,40}?){0,2}[\s|:=]+"
+                   r"|(?:/\w{2,5}){0,2}(?:\s*\([^)]{1,20}\)|\)|\s+"
+                   r"(?:identified|observed|found|sites?|lists?|listings?|on file|equipment|in (?:effect|force|place)"
+                   r"|required|needed|present|pending|known|noted|reported|of record"
+                   r"|on (?:the )?(?:site|property|tract))|\s+(?:or|and(?:/or)?)\s+[\w /-]{3,40}?){0,2}[\s|:=]+"
                    r"(?:(?:\d*\.\d+|\d/\d|TP|(?:\w+ )?(?:property|site)(?: (?:and|&) adjoining(?: \w+)?)?)"
-                   r"(?: miles?)?[\s|]+)?(?:(?:0|NR|NA|none|no)(?:[\s|]+|$))+$", re.I)
+                   r"(?: miles?)?[\s|]+)?(?:(?:0|NR|NA|n/a|none|no)(?:[\s|]+|$))+$", re.I)
 # "a search was made for liens and leases, and none was found"
 _NONE_FOUND = re.compile(r"(?:(?!\b(?:but|except|recorded|volume|releas\w*|satisf\w*|paid|width|amend\w*"
-                         r"|plott\w*)\b)[^.\n]){0,140}?(?:\bfound none\b"
+                         r"|plott\w*)\b)[^.\n]){0,140}?(?:\b(?:found|reported|saw|shows?) none\b"
                          r"|[;,:(.]\s*(?:and\s+)?(?:none|nothing) (?:(?:was|were|has been|have been|is|are) )?"
-                         r"(?:found|observed|noted|identified|known|of record)\b)", re.I)
+                         r"(?:found|observed|noted|identified|known|seen|of record)\b)", re.I)
 _IF_ANY = re.compile(r"(?:(?!\b(?:plus|its|their|there(?:of|in|to)|and (?:the|all|any|unused|impacted|associated)"
                      r"|(?:penalt|amend|renew|exten|modif|assign)\w*|was|were|is|are|has|have)\b)[^:]){0,40}\b"
                      r"(?:if (?:any|encountered|present|found|needed|required|shown)"
@@ -303,8 +326,8 @@ THE = re.compile(rf"\b(?:the|this|these|those|said|its|their)\s+(?!following\b)"
 _SUBJECT = re.compile(r"\b(?:among|one of|subject to|(?:affected|burdened|encumbered|crossed) by|party to|under|in"
                       r"|within|inside|on)\s*$", re.I)
 # what a rule matched is a statement of its own, and no thing
-_SAYS = re.compile(r"(?:encroach(?:es|ing)?|can(?:not| not|['’]t)|unable|capacity|decline[sd]?|denied|suspended"
-                   r"|will|not|permitted|allowed)\b", re.I)
+_SAYS = re.compile(r"(?:encroach(?:es|ing)?|c(?:an|ould)(?:not| not|['’]t)|unable|capacity|decline[sd]?|denied"
+                   r"|suspended|will|not|permitted|allowed)\b", re.I)
 # "no pending or, to Seller's knowledge, threatened condemnation", "has not, as of the date of this letter, adopted"
 _AS_FAR = re.compile(r",?\s*\(?\bto (?:the )?(?:(?:best of )?[\w’']+(?: actual| best| current)? knowledge"
                      r"(?: and belief)?|(?:best |actual )?knowledge of (?:the )?\w+)\)?,?"
@@ -341,6 +364,20 @@ def _under(gap: str, no: str) -> bool:
     return not _STOP.search(gap) and (bool(listed) or not _NEW.search(gap + " "))
 
 
+# one of a list's things, each with its article: "not a pit, a dump, a well or a tank"
+_WORD = rf"(?!(?:{VERBS}|and|n?or|but|that|which|who)\b)[\w’'/()-]+"
+_LIST = re.compile(rf"\b(?:(?:an?|any)(?:\s+{_WORD}){{1,6}}(?:,|(?=\s+n?or\b))(?:\s+n?or)?\s+){{1,12}}"
+                   rf"(?=(?:an?|any)\s+(?:{_WORD}\s+){{0,4}}$)", re.I)
+_LAST = re.compile(rf"(?:,(?:\s+{_WORD}){{1,8}}){{0,12}},?\s+n?or\b", re.I)
+
+
+def alone(head: str, tail: str) -> str:
+    """The words before a thing without the others of its list, where they are told by "or"."""
+    m = "or " in head + tail and _LIST.search(head)
+    return head[:m.start()] + head[m.end():] if m and (re.search(r"\bn?or\b", m[0], re.I)
+            or _LAST.match(tail)) else head
+
+
 @functools.lru_cache(maxsize=2)
 def _ends(t: str) -> tuple[list[int], list[int]]:
     """Where the sentences of a paper end, and where the next ones begin: found once a paper."""
@@ -370,8 +407,9 @@ _ITS = re.compile(r"^(?: lines?)?\W*(?:record(?:ed)? )?easements?\b"
 _REPLY = re.compile(r"[^\n:?.;]{0,90}(?:\?\W*(?:(?:the )?(?:user|owner|seller|buyer|client|applicant|respondent)?"
                     r"(?:['’]s)? ?(?:a(?:nswer(?:ed|s)?)?|respon(?:se|ded|ds)|repl(?:y|ied)|indicated)[.:]?\W*)?"
                     r"(?:(?P<no>(?:no|none|n/a|not applicable)(?=\s*(?:[.,;)–—-]|\n|$)|\s+known"
-                    r"|\s+(?-i:[A-Z])[\w/ ()'’-]{2,50}[?:])|(?:the \w+|it|we|they) (?:do|does|is|are|has|have) not"
-                    r"(?=\s*(?:[.,;]|\n|$)))|\s*(?P<yes>yes)\b)|(?::|\s|\.{3,})\s*(?P<so>yes)\b)", re.I)
+                    r"|\s+(?-i:[A-Z])[\w/ ()'’-]{2,50}[?:])|(?:the \w+|it|we|they) "
+                    r"(?:do|does|did|is|are|has|have) not(?=\s*(?:[.,;]|\n|$)))|\s*(?P<yes>yes)\b)"
+                    r"|(?::|\s|\.{3,})\s*(?P<so>yes)\b)", re.I)
 _NOTES = re.compile(r"\b[Yy]es\b|\s(?:[-/]|[•●▪])\s+(?!(?:n?or|and|including|such as|whether|i\.e|e\.g"
                     r"|either)\b)")
 # "Tract 1 is not in Zone AE but Tract 2 is"
@@ -443,7 +481,7 @@ def _before(t: str, a: int, b: int, d: re.Match, head: str, tail: str, own: re.M
             or re.match(r"[\w ]{0,30}?\b(?:cannot|could not)\s+be\s+(?:confirmed|verified)\b", tail, re.I)):
         return False                                         # "not free of", "not without"
     if re.match(r"\W*(?:except(?:ing)?\b(?! as\b)|other than|apart from|aside from|with the exception|but for"
-                r"|save for)",
+                r"|save for)(?!.*\b(?:(?:controlled|historical) rec|(?-i:[CH]REC\b)))",
                 front, re.I):
         return False                                         # "except for the gas station, no conditions"
     also = re.search(r"(,?)\s+and\s+[\w’' -]*$", gap, re.I)
@@ -495,7 +533,7 @@ def denied(t: str, a: int, b: int, near: bool = False) -> bool:
     if said:
         return not (said["yes"] or said["so"] or _ITS.search(said[0]))
     s, e = bounds(t, a, b)
-    head, tail = t[s:a], t[b:e]
+    head, tail = alone(t[s:a], t[b:e]), t[b:e]
     if _CONTRAST.match(tail) or _taken_out(t, a, tail):
         return False
     own = _SAYS.match(t[a:b])
@@ -548,9 +586,12 @@ def leads(t: str, a: int, s: int, e: int, said: re.Pattern = _LEAD) -> str:
     while len(rows) > 1 and _own_row(rows[-1], marked):
         rows.pop()
     row = rows[-1] if s - len("\n".join(rows)) < s else ""
+    # ("The following restrictive covenants (…): Item No. 1 is hereby deleted" is one item of its own, over no list)
+    whole = row[-1:] != ":" and (DATA.search(row) or re.search(
+        r":(?:\s+\w|[a-z])", re.sub(r"\([^()]*\)", "", row), re.I))
     return row if (re.search(r":$|\bthe following\b|\bof$|^\W*(?:(?:features|items|conditions) )?not "
                              r"(?:observed|found|identified|noted|present|required)$", row, re.I)
-                   and said.search(row.rstrip(".:") + ":") and not _LIFTED.search(row)) else ""
+                   and not whole and said.search(row.rstrip(".:") + ":") and not _LIFTED.search(row)) else ""
 
 
 def named(t: str, a: int, b: int) -> bool:
@@ -562,15 +603,17 @@ def named(t: str, a: int, b: int) -> bool:
     own = re.match(r"can(?:not|\b)|unable|capacity|decline|will|not\b", t[a:b], re.I)
     if _IF_ANY.match(t[b:e]) and not own:
         return True
-    asked = [m for m in _ANY.finditer(t[s:a]) if not own or m[0].lower() == "whether"]
-    gap = t[s:a][asked[-1].end():] if asked else ""
+    head = alone(t[s:a], t[b:e])
+    asked = [m for m in _ANY.finditer(head) if not own or m[0].lower() == "whether"]
+    gap = head[asked[-1].end():] if asked else ""
     return bool(asked) and not (_STOP.search(gap) or _NEW.search(gap + " ") or THE.search(gap))
 
 
 SCOPE = re.compile(r"\b(?:(?:was|were|is|are)?\s*not (?:\w+ )?(?:engaged|retained|perform(?:ed)?|conducted|requested"
-                   r"|include|address|suspected|a concern|assessed|evaluated|surveyed|sampled|tested|included"
-                   r"|addressed|investigated|part of|within the scope)|(?:out(?:side)?|beyond)(?: of)?(?: the)? scope"
-                   r"|non-scope|excluded from)\b", re.I)
+                   r"|include|address|suspected|a concern|an issue|assessed|evaluated|surveyed|sampled|tested"
+                   r"|included|addressed|investigated|part of|within the scope)"
+                   r"|(?:out(?:side)?|beyond)(?: of)?(?: (?:the|its|our|this))? scope|non-scope"
+                   r"|excluded from)\b", re.I)
 _RECORDED = re.compile(r"(?! (?:was|were|is|are|has|have)\b|[^.;]{0,60}?\b(?:n?or|included)\b)[^.;:,]{0,50}?"
                        r"(?:,? (?:in |per |under )?\b(?:vol(?:ume)?|page|doc(?:ument)?|instrument|clerk|cabinet)\b"
                        r"|\b(?:recorded|reserved|filed|of record|(?:along|across) the))", re.I)
@@ -582,7 +625,7 @@ DATA = re.compile(r"\b(?:vol(?:ume)?|pages?|doc(?:ument)?|instrument|clerk|file(
 # "if the application is denied, ...", "should a moratorium be adopted, ...": what is told is what would follow
 _WOULD = re.compile(r"(?:(?:^\W*(?:[\d.]+\s+)?(?:\w+:\s*|[\w ]{3,30}\.\s+)?|[(;:,]\s*"
                     r"|\b(?:and|or|but|may|terminate|contract|agreement|appeal|advise|customer|that|you|us)\s+)"
-                    r"(?P<if>should|in case|in the event(?: that)?|when|where|upon)"
+                    r"(?P<if>(?<!you )should(?! (?:know|note)\b)|in case|in the event(?: that)?|when|where|upon)"
                     r"|(?<!you asked )(?<!asked us )(?<!letter asked )\b(?:whether|if|unless))\b"
                     r"(?:,? (?:at any time )?(?:prior to|before|at|after) [\w ]{3,25},)?"
                     r"(?P<gap>(?:(?!\b(?:and|but|so)\b)(?:[^.;,]|,(?=[^.;]*\bor\s+$)))*)$", re.I)
@@ -594,7 +637,7 @@ _MAY_BE = re.compile(r"\b(?:may|can|could|might)\s+be\s+(?:[\w-]+(?:,| or)\s+){0
 def supposed(t: str, a: int, b: int) -> bool:
     """Whether t[a:b] is only what a condition supposes, and not told as a fact."""
     s, e = bounds(t, a, b)
-    head, tail = t[s:a], t[b:e]
+    head, tail = alone(t[s:a], t[b:e]), t[b:e]
     c = _WOULD.search(head)
     if c and not (DATA.search(tail) and re.search(r"\d", tail)) and (
             _SAYS.match(t[a:b]) or not THE.search(c["gap"])) and (
@@ -605,10 +648,15 @@ def supposed(t: str, a: int, b: int) -> bool:
 
 
 # a heading's text that says there is none; a line of the contents
-_NOTHING = re.compile(r"\s*(?:(?:there (?:is|are|was|were)|[^.\n:]{0,40}?\b(?:has|have|found|identified)) none\b"
-                      r"(?! of)|not in effect\b|inactive\b|no (?:evidence|indications?|signs?)\b"
+_NOTHING = re.compile(r"\s*(?:(?:there (?:is|are|was|were)|[^.\n:]{0,40}?\b"
+                      r"(?:has|have|found|identified|revealed|saw)) none\b(?! of)"
+                      r"|[^.\n:]{0,40}?\bnot (?:reveal|identify|find) any\b(?! \w)|not in effect\b|inactive\b"
+                      r"|no (?:evidence|indications?|signs?|such)\b"
                       r"|the (?:subject )?(?:property|site|tract)(?: (?:and|or) adjoining \w+)? (?:is|was|were) not "
                       r"(?:listed|identified|found)\b)", re.I)
+# "None were identified other than the pit at the gin" tells of one
+_OTHER = re.compile(r"[^.;\n]{0,80}\b(?:other than|except(?: for)?|apart from) (?:an?|the) "
+                    r"(?!(?:\w+ )?(?:de minimis|historical|controlled|(?-i:[CH]REC)))", re.I)
 _CONTENTS = re.compile(r"\.{4,}[\s.]*(?:\d+|[ivx]+)?\s*$|^\d+\.\d[\d.]*\s[^.,;:]{5,80}\s\d{1,3}$", re.I)
 # a register's own account: "The TCEQ maintains a database of registered storage tanks"; and a place, or a number,
 # that makes it one of the tract
@@ -620,7 +668,7 @@ REGISTER = re.compile(r"\b(?:maintain|keep|compile|publishe)s?\b.*\b"
 PLACED = re.compile(r"\b(?:the|this|our) (?:\w+ )?(?:site|property|tract|land|owner|ranch|lease)\b"
                     r"|\b(?:adjoin\w*|one|two|three|four|five|six|several|north|south|east|west|feet|miles?)\b", re.I)
 _LISTS = re.compile(r"\s+(?:databases?|lists?|inventor|registr)")
-_TITLE = re.compile(r"(?:/\w+)?\)?(?: status)?(?:[.:]| [–—-](?= the\b))\s+", re.I)
+_TITLE = re.compile(r"(?:/\w+)?\)?(?: \((?-i:[A-Z]{2,5}s?)\))?(?: status)?(?:[.:]| [–—-](?= the\b))\s+", re.I)
 
 
 def _none_under(pat: str, t: str, a: int, b: int, at: int, inline: bool, end: int) -> bool:
@@ -639,6 +687,18 @@ def _none_under(pat: str, t: str, a: int, b: int, at: int, inline: bool, end: in
     return s <= at + 1 or not (inline or re.search(rf"\b{thing}", t[at:s], re.I))
 
 
+_SENTENCE = re.compile(rf"\b(?:{VERBS}|represents?|constitutes?|fail(?:s|ed)|discloses|indicates|reveals|confirms"
+                       r"|needs|encroach(?:es|ed)|cannot|\w+n['’]t)\b", re.I)
+
+
+_ANYTHING = re.compile(r"\W*(?:\w{1,3}[.)]\s+)?any\b", re.I)
+# a row with a thing of its own: "Oil and gas leases of record: none" is no answer to "Easement to Sample Coop."
+_ROW_OF = re.compile(r"\W*(?:\w{1,3}[.)]\s+)?[\w’'(),/ -]{0,40}?\b(leases?|liens?|easements?|covenants?|restrictions?"
+                     r"|tanks?|[ua]sts?|landfills?|wells?|moratori\w+|minerals?|encroachments?|fences?|gaps?|gores?"
+                     r"|pipe ?lines?|litigation|suits?|condemnation|judgments?|asbestos)\b"
+                     r"[\w’'(),/ -]{0,40}?(?::|\.{3,}|\?)", re.I)
+
+
 def heading(pat: str, t: str, a: int, b: int) -> str:
     """"none" where t[a:b] is a heading over words that say there is none; "name" in a line of the contents or of the
     acronyms; "" where it is neither."""
@@ -647,18 +707,25 @@ def heading(pat: str, t: str, a: int, b: int) -> str:
     if not top and a > 119 or end - b > 199:
         return ""
     if (_CONTENTS.search(t[top:end]) or t[a:b].isupper() and re.match(rf"[\s:=–—-]+(?:{pat})", t[b:b + 60], re.I)
-            or re.fullmatch(rf"\W*(?-i:C?REC|HREC|UST|AST|ACM|PVR)s?[\s:=–—-]+(?:{pat})"
+            or re.fullmatch(rf"\W*(?-i:C?REC|HREC|UST|AST|L?PST|ACM|PVR)s?[\s:=(–—-]+(?:{pat})"
                             rf"(?:[- ]containing (?:building )?materials?)?\W*", t[top:end], re.I)):
         return "name"
     here = _TITLE.match(t[b:b + 14])                         # "Moratorium. There is none."
     at = b + here.end() if here else end + 1
+    line = t[top:end] if not here and t[end - 1] == "." else ""      # a whole sentence is no heading over the next
+    if _SENTENCE.search(line or (t[top:b] if here else "")) or line.count(" ") > 5 and not (
+            _ANYTHING.match(line)):
+        return ""                                            # "This represents a recognized environmental condition."
     if at - top > 90 or _CLAUSE.search(t[top:a] + t[b:at - 1].rstrip(": ")) or DENIER.search(t[top:a]) or (
             DATA.search(t[top:at]) or re.search(r"\d|\b(?:yes|present|removed)\b", t[b:at], re.I)):
+        return ""
+    row = None if here else _ROW_OF.match(t[at:at + 90])
+    if row and row[1].lower().rstrip("s") not in t[top:end].lower():
         return ""
     while (said := t[at:bounds(t, at, at + 1)[1]]) and REGISTER.search(said) and not PLACED.search(said):
         at += len(said) + 2
     if _NOTHING.match(t[at:at + 80]) or NONE.match(t[at:at + 80].split("\n")[0]):
-        return "none"
+        return "" if _OTHER.match(t[at:at + 160]) else "none"
     if re.search(r"\b(?:observed|found|noted|reported)\b", t[b:at], re.I):
         return ""
     return "none" if _none_under(pat, t, a, b, at, bool(here), end) else ""

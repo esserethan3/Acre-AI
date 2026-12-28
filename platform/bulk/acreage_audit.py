@@ -153,8 +153,8 @@ def projection_check(path: str, ref: dict) -> dict | None:
     # So this reports "excess at least as large as the projection would
     # explain" and refuses to name the cause. The ratio genuinely cannot
     # separate a planar area field from overlapping mineral records; the .prj
-    # can, in a few KB, and stratmap_convert now reads it. This is a pointer to
-    # which counties to re-convert, never a diagnosis.
+    # can, in a few KB. This is a pointer to which counties to re-convert, never
+    # a diagnosis: since 2026-12-28 stratmap_convert measures the outlines.
     return {"county": name, "ratio": ratio, "predicted": k, "lat": lat,
             "dropped": dropped, "flagged": ratio >= k * 0.9}
 
@@ -187,16 +187,18 @@ def audit_county(path: str) -> dict | None:
 def probe_source(county: str, sample: int = 400) -> dict | None:
     """Measure a county's published GIS_AREA against true ground area.
 
-    THE ONLY THING THAT SETTLES IT. The ratio sections above raise an alarm and
-    deliberately refuse to name a cause, because a planar area field, a wrong
-    unit and duplicated records all inflate a county sum the same way. This
-    downloads the county's own shapefile and compares the published figure to
+    THE ONLY THING THAT SETTLES IT, for a county file whose acres were read from
+    that field (any written before 2026-12-28). The ratio sections above raise an
+    alarm and deliberately refuse to name a cause, because a planar area field, a
+    wrong unit and duplicated records all inflate a county sum the same way. This
+    downloads the county's own shapefiles and compares the published figure to
     the area its own geometry encloses, parcel by parcel.
 
     A CONSTANT ratio across hundreds of parcels of every size is never appraisal
     variance — it is a unit or projection error, and the constant names it:
 
         10.7639   square feet per acre over square metres per acre
+        4,047     the field is in square metres; 43,560, in square feet
         1/cos²(lat)  Web Mercator's area scale factor
         ~1.0      the field is fine and the excess is duplication
 
@@ -204,10 +206,10 @@ def probe_source(county: str, sample: int = 400) -> dict | None:
     """
     sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import io, zipfile
-    import shapefile                                               # noqa: E402
+    import zipfile
     from statewide_pull import catalogue, county_of, fetch          # noqa: E402
-    from landingest import normalise_lonlat, _ring_area_m2         # noqa: E402
+    from landingest import normalise_lonlat, outline_acres, shape_rings  # noqa: E402
+    from stratmap_convert import archive_rows                       # noqa: E402
 
     cat = {county_of(r): r for r in catalogue()}
     res = cat.get(county)
@@ -222,40 +224,19 @@ def probe_source(county: str, sample: int = 400) -> dict | None:
         z = zipfile.ZipFile(zp)
         prj = next((n for n in z.namelist() if n.endswith(".prj")), None)
         merc = bool(prj) and "Mercator" in z.read(prj).decode("utf-8", "replace")
-        shp = next(n for n in z.namelist() if n.endswith(".shp"))
-        stem = shp[:-4]
-        r = shapefile.Reader(shp=io.BytesIO(z.read(shp)),
-                             dbf=io.BytesIO(z.read(stem + ".dbf")),
-                             shx=io.BytesIO(z.read(stem + ".shx")))
-        names = [f[0] for f in r.fields[1:]]
-        ix = {n: i for i, n in enumerate(names)}
-        if "GIS_AREA" not in ix:
-            return {"county": county, "error": "no GIS_AREA field"}
         ratios, lats = [], []
-        for i, rec in enumerate(r.iterRecords()):
-            assert rec is not None
-            ga = rec[ix["GIS_AREA"]]
+        for r, i, said in archive_rows(z, {"GIS_AREA"}):
+            ga = said.get("GIS_AREA")
             if not (isinstance(ga, (int, float)) and ga > 0.5):
                 continue
-            sh = r.shape(i)
-            assert sh is not None
-            if not sh.points:
+            try:
+                rings = shape_rings(r.shape(i))
+            except Exception:                                   # a polygon written without a point: pyshp raises
                 continue
-            parts = list(sh.parts) or [0]
-            ring = sh.points[0:(parts[1] if len(parts) > 1 else len(sh.points))]
-            pts = []
-            for x, y in ring:  # pyright: ignore[reportAssignmentType]  (a 2-D file's points are pairs)
-                lon, lat = normalise_lonlat(x, y)
-                if lon is None:
-                    pts = []
-                    break
-                pts.append([lon, lat])
-            if len(pts) < 4:
-                continue
-            truth = _ring_area_m2([pts], pts[0][1]) / SQM_PER_ACRE
-            if truth > 0.01:
+            truth = outline_acres(rings)
+            if truth and truth > 0.01:
                 ratios.append(ga / truth)
-                lats.append(pts[0][1])
+                lats.append(normalise_lonlat(*rings[0][0])[1])
             if len(ratios) >= sample:
                 break
         if not ratios:
@@ -270,6 +251,10 @@ def probe_source(county: str, sample: int = 400) -> dict | None:
             cause = "varies parcel to parcel — not a single constant"
         elif abs(med - FT2_PER_M2) / FT2_PER_M2 < 0.02:
             cause = f"FT2/M2 — the field is in square feet ({FT2_PER_M2:.4f})"
+        elif abs(med / SQM_PER_ACRE - 1.0) < 0.02:
+            cause = "the field is in square metres"
+        elif abs(med / (SQM_PER_ACRE * FT2_PER_M2) - 1.0) < 0.02:
+            cause = "the field is in square feet, not divided into acres at all"
         elif merc and abs(med - mercator_factor(lat)) / mercator_factor(lat) < 0.06:
             cause = f"WEB MERCATOR planar area (1/cos^2({lat:.1f}) = {mercator_factor(lat):.3f})"
         elif abs(med - 1.0) < 0.06:
@@ -402,9 +387,9 @@ def main() -> None:
             if len(merc) > 12:
                 print(f"  ... and {len(merc)-12} more")
             print("\nThe .prj settles the projection question in a few KB and the "
-                  "ratio never will.\nstratmap_convert now reads it and takes "
-                  "LEGAL_AREA where the plane is Mercator,\nso re-converting a "
-                  "flagged county is what actually resolves this.")
+                  "ratio never will.\nstratmap_convert measures every outline on "
+                  "the ground since 2026-12-28,\nso re-converting a flagged "
+                  "county is what actually resolves this.")
         else:
             print("no county claims more excess than a projection error would explain")
 

@@ -68,7 +68,7 @@ python3 score_parcel.py            # gates, six sub-scores, band, every source
 **Pull and score a whole county for free:**
 
 ```bash
-pip install fiona
+pip install -r requirements.txt
 python3 txgio_pull.py Burnet                            # → cad_local/Burnet.json
 python3 platform/etl/export_scored.py --county Burnet --from-cad
 ```

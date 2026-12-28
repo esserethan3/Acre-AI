@@ -236,20 +236,26 @@ def confirmed(o: dict, roll_acres) -> str | None:
     parcels and the caveat it used to raise was noise on every one of them.
     A warning that fires on everything is read as decoration.
 
-    The area test is narrower and much stronger. parcel.gross_acres IS this
-    layer's GIS_AREA — stratmap_convert reads that field — so a GIS_AREA
-    equal to the roll acreage to the last bit means the polygon that came
-    back is the very record the parcel's acreage was read from. It cannot
-    be a neighbour's. It is sufficient, not necessary: the 51 counties
-    published in Web Mercator carry a cos^2(latitude) correction and a
-    parcel with no GIS_AREA falls back to LEGAL_AREA, so a miss here proves
-    nothing either way.
+    The area test is narrower and much stronger. parcel.gross_acres is this
+    polygon's own measure: stratmap_convert takes it from the outline's points,
+    and in a county file made before 2026-12-28 it is the layer's GIS_AREA to
+    the last bit. The polygon that came back under another number is the one
+    that the parcel's own point lies in; where its acres are the parcel's as
+    well, to one part in ten thousand, it is the very drawing the parcel was
+    read from and not a neighbour's. It is sufficient, not necessary: a tract
+    drawn anew between two editions fails it, and so does an older file of the
+    51 counties published in Web Mercator, which carries a cos^2(latitude)
+    correction. A miss here proves nothing either way.
     """
     if o.get("matched"):
         return "id"
-    gis = o.get("gis_acres")
-    if (gis is not None and isinstance(roll_acres, (int, float))
-            and roll_acres > 0 and abs(gis - roll_acres) <= 1e-9 * max(1.0, roll_acres)):
+    if not isinstance(roll_acres, (int, float)) or roll_acres <= 0:
+        return None
+    from landingest import outline_acres
+    drawn, gis = outline_acres(o.get("rings") or []), o.get("gis_acres")
+    if drawn is not None and abs(drawn - roll_acres) <= 1e-4 * roll_acres:
+        return "area"
+    if gis is not None and abs(gis - roll_acres) <= 1e-9 * max(1.0, roll_acres):
         return "area"
     return None
 
@@ -259,7 +265,7 @@ def facts(o: dict, roll_acres) -> list:
 
     THE ACREAGE CROSS-CHECK IS AGAINST LEGAL_AREA, NOT THE ROLL. Comparing
     the drawn polygon against parcel.gross_acres was circular — gross_acres
-    is this polygon's own published GIS_AREA, so the test compared the
+    is this polygon's own measure, so the test compared the
     shape to itself and could never fire, on any parcel in the state. The
     district's LEGAL_AREA is the one acreage on the record that was not
     derived from these rings: the district takes it from the recorded

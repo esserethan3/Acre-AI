@@ -124,6 +124,7 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
 sys.path.insert(0, BULK)
 
+from landingest import SQM_PER_ACRE, equal_area, money, normalise_lonlat, shapefiles  # noqa: E402
 from statewide_pull import catalogue, county_of, fetch            # noqa: E402
 
 CAD = os.path.join(ROOT, "cad_local")
@@ -131,7 +132,6 @@ SRC = os.path.join(CAD, "src")
 LEDGER = os.path.join(CAD, ".large_tracts.json")
 INVENTORY = os.path.join(ROOT, "data", "inventory", "statewide_large_tracts.csv.gz")
 MIN_ACRES = 500.0
-SQM_PER_ACRE = 4046.8564224
 # Outlines with a box of 20 acres or more whose middle lies further than this outside their county: 7,469 in the State.
 # 6,629 are Crockett's, drawn over again in Cottle's file; 62 lie in Donley, which files none of its own, and stay with
 # Carson; the others carry no value, no acreage and no description.
@@ -246,7 +246,6 @@ def _box(shp: bytes, shx: bytes, i: int) -> tuple | None:
 
 def _box_acres(box: tuple | None) -> float:
     """Acres of an outline's bounding box: never less than the outline's own, so it can select, and only select."""
-    from landingest import normalise_lonlat
     if box is None:
         return 0.0
     a, b = normalise_lonlat(box[0], box[1]), normalise_lonlat(box[2], box[3])
@@ -262,7 +261,6 @@ def lies_elsewhere(county: str, box: tuple | None, filed: frozenset | None = Non
     has a file of its own. (`filed`: the counties that have one; None for all.) Donley has none, and the outlines
     Carson's file draws there carry acres that fit them: they are Carson's district's accounts, and stay."""
     import county_shapes
-    from landingest import normalise_lonlat
     if box is None:
         return None
     lon, lat = normalise_lonlat((box[0] + box[2]) / 2, (box[1] + box[3]) / 2)
@@ -353,23 +351,14 @@ def _polygons(shape) -> list:
     return out
 
 
-# The ellipsoid of NAD 83 (GRS 80), on which the State's outlines are drawn.
-_AXIS_M, _E2 = 6_378_137.0, 0.00669438002290
-
-
 def _land(poly):
-    """One polygon ([exterior, hole, ...], lon/lat) on the ellipsoid's cylindrical equal-area plane, where an area is
-    the ground's own at any latitude and over any length. (111,320 and 110,540 m to a degree, used here before, read
-    every tract 0.3 to 0.5 percent small: 640 acres as 637.)"""
+    """One polygon ([exterior, hole, ...], lon/lat) on the ellipsoid's cylindrical equal-area plane (landingest).
+    (111,320 and 110,540 m to a degree, used here before, read every tract 0.3 to 0.5 percent small: 640 acres as
+    637.)"""
     import shapely
-    e = math.sqrt(_E2)
 
     def face(ring):
-        plane = []
-        for lon, lat in ring:
-            s = math.sin(math.radians(lat))
-            plane.append((_AXIS_M * math.radians(lon),
-                          _AXIS_M * (1 - _E2) / 2 * (s / (1 - _E2 * s * s) + math.atanh(e * s) / e)))
+        plane = [equal_area(lon, lat) for lon, lat in ring]
         f = shapely.Polygon(plane if len(plane) > 3 else None)
         return f if f.is_valid else shapely.make_valid(f, method="structure")
     out = face(poly[0])
@@ -434,11 +423,7 @@ READ = {"GEO_ID", "PROP_ID", "LEGAL_AREA", "LGL_AREA_U", "STAT_LAND_", "TAX_YEAR
 
 
 def _value(rec, ix, column: str) -> float:
-    try:                                                        # Bexar files "$1,234.00"
-        said = str(rec[ix[column]] or 0) if column in ix else "0"
-        return max(0.0, float(said.replace("$", "").replace(",", "")))
-    except (TypeError, ValueError):                             # a value that is no number is passed over
-        return 0.0
+    return money(rec[ix[column]]) if column in ix else 0.0
 
 
 def two_rolls(recs, ix, accounts) -> bool:
@@ -766,10 +751,11 @@ def list_row(county: str, apn: str, rec: dict, tax_year: str) -> dict:
 
 
 def _ours(path: str) -> bool:
-    """Whether a county file is this pull's own, every record of it."""
+    """Whether a county file is this pull's own, every record of it. (A key that begins with "_" is the file's mark.)"""
     import cadio
     return os.path.exists(path) and all(
-        isinstance(r, dict) and r.get("parcel.large_tract_source") for _, r in cadio.iter_records(path))
+        k.startswith("_") or isinstance(r, dict) and r.get("parcel.large_tract_source")
+        for k, r in cadio.iter_records(path))
 
 
 class Table:
@@ -778,7 +764,7 @@ class Table:
 
     def __init__(self, z: zipfile.ZipFile):
         import shapefile
-        self.stems = sorted(n[:-4] for n in z.namelist() if n.endswith(".shp"))
+        self.stems = shapefiles(z.namelist())
         self.drawn = [(z.read(stem + ".shp"), z.read(stem + ".shx")) for stem in self.stems]
         self.files = [shapefile.Reader(shp=io.BytesIO(shp), shx=io.BytesIO(shx), dbf=z.open(stem + ".dbf"))
                       for stem, (shp, shx) in zip(self.stems, self.drawn)]
@@ -833,9 +819,8 @@ def converted(county: str, z: zipfile.ZipFile, table: Table, accounts: list[tupl
             if accounts[i][1] and "GEO_ID" in at:               # the property number is the account: the converter
                 whole = str(rec[at["PROP_ID"]]).strip()         # takes the GEO_ID where there is one
                 rec[at["GEO_ID"]] = "" if accounts[i][0] == whole else accounts[i][0]
-            for f in ("GIS_AREA", "LEGAL_AREA"):                # and measures the outline where no acres are filed:
-                if f in at:                                     # its pieces are ranked by the land, whatever unit
-                    rec[at[f]] = ""                             # the file is in
+            if "LEGAL_AREA" in at:                              # an account's pieces are ranked by the land alone
+                rec[at["LEGAL_AREA"]] = ""
             w.record(*rec)
             w.shape(s)
             shapes[i] = _polygons(s)

@@ -23,11 +23,35 @@ That covers four of the five scoring components (motivation, developability,
 price, plus size bands). Sale date and flood zone aren't in it — tenure needs
 the CAD roll, and flood we add from our own FEMA connector.
 
-### `gis_area` is not acreage, and has been wrong three separate ways
+### `date_acq` is the day the State received the file
+
+TxGIO's schema says of `DATE_ACQ`: "The date TxGIO acquired this data."
+(<https://www.geographic.texas.gov/_uploads/TxGIO-land-parcel-schema.pdf>). In
+the 2026 edition it is one date for every row of a county, in all 253 of them
+(14,396,934 rows). Until 2026-12-28 two converters and two connectors read it
+as the day the owner bought, wherever a file held it as digits (`20250301`):
+each parcel of such a county was "held" for the age of its file, 1.6 years,
+which cost it twelve points of its acquisition score as "recently traded" and
+put a sentence in its memo. (The 2026 files hold a date, which none of the four
+could read, so a county pulled from them has no years held.) How long an owner
+has held is measured by comparing rolls (`bulk/roll_diff.py`:
+`ownership.tenure_min_years`, `ownership.tenure_max_years`), or read from a
+county's own deed dates where its service has them. A county file that carries
+the false figure keeps it until it is pulled anew, or until
+`bulk/acres_repair.py --apply` takes it out: one figure on every parcel of a
+county is no owner's, nor are the two or three of a file that was added to on
+a later day.
+
+### `gis_area` is not acreage, and has been wrong four separate ways
 
 This is the single least trustworthy field in the source, and every defect in
 it was found by something downstream making an impossible claim rather than by
-reading the data.
+reading the data. **Since 2026-12-28 it is not read.** `parcel.gross_acres` is
+measured on each outline (`landingest.outline_acres`), and the roll's
+`legal_area` stands in only where there is no outline to measure (every one of
+the 14,396,934 rows of 2026 has one). Parcel Assembly (`etl/assembly.py`)
+measures its outlines too. The Texas map (`bulk/build_tx_map.py`) does not yet:
+it still takes `gis_area` for acres.
 
 1. **Wrong unit (Travis).** The field arrived in ft² divided by m²/acre —
    off by exactly 10.7639 across all 380,870 parcels. Corrected per county in
@@ -47,6 +71,57 @@ reading the data.
    parcel, a King Ranch tract at 13.8% of Kenedy — keeps the claim in
    `_acres_impossible`, and `build_index` refuses the same value and every
    field measured over a window sized by it.
+4. **Another unit, county by county and edition by edition.** In the 2026 files
+   the field is not in acres in 51 of 253 counties. Eighteen say so (eleven
+   file square metres, seven square feet). Fifteen file another unit than they
+   say: square feet as "square meters" in six, areas of the Mercator plane in
+   seven, acres times 10.76 in two. Eighteen file nothing or wreckage. Travis,
+   Panola, Hansford and Hemphill, which the 2025 edition had wrong, are right,
+   so the table that corrected them would have made them 10.76 times too small.
+   Read as before, 37 of the 253 files give 2.83 million parcels acres that are
+   off by more than a tenth. A table of counties is out of date with the next
+   edition.
+
+**An outline is measured by the way its rings run**, as the shapefile format has
+it: land one way round, a hole the other. The 2026 files hold 163,990 outlines
+of more than one ring. In 163,989 of them the area is the same when it is worked
+out by which ring lies in which (the last, of over 400 parts, was not looked at).
+
+**A county file made before is put right record by record.**
+`bulk/acres_repair.py` corrects what was wrong when it was written and passes
+over the rest, since a file can hold both kinds: rows of the first conversion,
+and rows that `bulk/deficit_repair.py` added later. The converter has corrected
+the plane and the unit itself since 2026-08-28, and left the hash of the drawing
+on each record since 2026-09-12. A file made between those days shows no trace
+of it and is known by its town lots: in each of the eight counties of
+`STRATMAP_ACRE_FIX` at least 18 in 100 accounts are under half an acre, and at
+most 6 in 100 are where every figure is 10.76 times too large. Until 2026-12-28
+the repair went by a mark on the file alone, which the converter did not write,
+and would have divided right acres a second time.
+
+**The outlines are held to something they do not know: the county's own area.**
+Added up, the parcels of 204 of the 253 counties come to within a fifth of it;
+read as before they do in 175, and Lipscomb's come to 43,246 times the county.
+87,782 parcels were each larger than their county, and none is now.
+
+**What still adds up to more than the county is ground drawn more than once.**
+In 37 counties the parcels come to more than 1.2 times the county, in Frio to
+4.4 times. This was open until 2026-12-28 (one tract carried for the surface and
+again for each mineral interest was the guess). Laid over each other, so that
+each patch of ground counts once, the outlines cover 94 to 100 percent of 35 of
+those counties, 85 of Harris and 68 of Chambers on the coast; the middle of all
+253 is 98. The ground is drawn again for a further account, in the same outline
+or in one of its own; Cottle's file holds most of Crockett County's outlines as
+well. So a county's acres are not to be added up from its parcels.
+
+### A county can be filed in two shapefiles, and values as text
+
+Harris is: its east (542,330 rows) and its west (1,004,444). The converter read
+the first shapefile of an archive, and so did the outlines' reader, the audit
+and the county inventory; all of them go through one reader now
+(`stratmap_convert.archive_rows`), which takes every shapefile. Twenty-five
+counties file `mkt_value` as text ("$1,234.00"), and all of them `year_built`
+("1985,2003" for two buildings): both were passed over for not being numbers.
 
 ### One key can cover several parcels, and `out[apn] = row` kept one of them
 
@@ -145,15 +220,10 @@ index; nothing is deleted, nothing is reassigned on a centroid, and
 [`texas-map.md`](texas-map.md) for why the display county layer cannot answer
 this and `data/boundaries/` exists.
 
-`legal_area` is a **character** field — `'68.691 a'`, not `68.691` — so it
-needs parsing, and it is a different measurement (the district's stated legal
-acreage, not the geometry's). It agrees with truth about as well as the
-corrected `gis_area` and is the fallback where `gis_area` is absent.
-
-A fourth problem is open: a tail of counties still claims 2× to 15× their own
-area after all of the above, which is very likely one tract carried once for
-the surface and again per mineral or royalty interest. `bulk/acreage_audit.py`
-reports it and deliberately does not diagnose it.
+`legal_area` was a **character** field in the older editions — `'68.691 a'`, not
+`68.691` — and is a number in the 2026 one. It is a different measurement (the
+district's stated legal acreage, not the geometry's), and the fallback where a
+row has no outline.
 
 **Why the value screen barely moved when this was fixed.** Re-screening all 51
 corrected counties changed the lead count in exactly one (Montague, 1,243 →

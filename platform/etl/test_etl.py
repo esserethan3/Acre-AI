@@ -6367,7 +6367,7 @@ _sc.convert("Blank", _zp2, os.path.join(_tmp, "Blank.json"))
 _sc.convert("Blank", _zp2, os.path.join(_tmp, "BlankKept.json"), keep_unkeyed=True)
 _bk = json.load(open(os.path.join(_tmp, "BlankKept.json"), encoding="utf-8"))
 check(json.load(open(os.path.join(_tmp, "Blank.json"), encoding="utf-8")) == {} and set(_bk) == {"_row:0", "_row:1", "_row:2"}
-      and _bk["_row:2"].get("location.lat") is not None and _bk["_row:2"]["parcel.gross_acres"] == 2.5,
+      and _bk["_row:2"].get("location.lat") is not None and abs(_bk["_row:2"]["parcel.gross_acres"] - 264.284) < 0.001,
       "rows without a GEO_ID or Prop_ID are dropped from a county file and kept as _row:N for the roll diff — Denton's 2022 vintage has no id on any row")
 # ---- identity: several rows can share a key, and none of them may vanish
 #
@@ -6377,7 +6377,8 @@ check(json.load(open(os.path.join(_tmp, "Blank.json"), encoding="utf-8")) == {} 
 # each test states a PROPERTY of the identity model, so a future converter that
 # reintroduces silent deduplication fails here whatever the data looks like.
 def _idzip(path, rows, id_field="GEO_ID"):
-    """rows = [(id, owner, legal, acres, (dlon, dlat))] — one square each."""
+    """rows = [(id, owner, legal, GIS_AREA, (dlon, dlat))]: one square each, 264.284 acres on the ground at 30 degrees
+    north and 262.969 half a degree further up, whatever the field says of it."""
     ws, wx, wd = _io.BytesIO(), _io.BytesIO(), _io.BytesIO()
     with _shp.Writer(shp=ws, shx=wx, dbf=wd, shapeType=_shp.POLYGON) as w:
         w.field(id_field, "C", 24); w.field("OWNER_NAME", "C", 40)
@@ -6411,7 +6412,7 @@ check(len(_two) == 2 and set(_two) == {"A1", "A1~1"},
 check(all(v["parcel.source_apn"] == "A1" for v in _two.values()),
       "...and both still carry the county's own number, which is the only "
       "identifier the district ever issued")
-check(sum(v["parcel.gross_acres"] for v in _two.values()) == 6.0,
+check(abs(sum(v["parcel.gross_acres"] for v in _two.values()) - (264.284 + 262.969)) < 0.002,
       "...and the land is counted once each, not once in total")
 
 # 3. Same key, same ground, different owners: merged as accounts on one tract,
@@ -6426,7 +6427,7 @@ check("_owner" not in _acc["A1"] and "identity_note" in " ".join(_acc["A1"]),
       f"...and the owner is not silently taken from whichever row came last: "
       f"a disputed field is dropped and the record says why "
       f"({_acc['A1'].get('parcel.identity_note')})")
-check(_acc["A1"]["parcel.gross_acres"] == 2.5,
+check(abs(_acc["A1"]["parcel.gross_acres"] - 264.284) < 0.001,
       "...while what the rows agree on — the acreage, the tract — survives")
 
 # 4. A parcel drawn in several PARTS is one shapefile record and stays one
@@ -6443,9 +6444,9 @@ with _zf.ZipFile(_mzp, "w") as _z:
     _z.writestr("f.shp", _mp_ws.getvalue()); _z.writestr("f.shx", _mp_wx.getvalue()); _z.writestr("f.dbf", _mp_wd.getvalue())
 _sc.convert("Idmulti", _mzp, os.path.join(_tmp, "Idmulti.json"))
 _mp = json.load(open(os.path.join(_tmp, "Idmulti.json"), encoding="utf-8"))
-check(len(_mp) == 1 and set(_mp) == {"M1"} and _mp["M1"]["parcel.gross_acres"] == 5.0,
-      f"a tract drawn in two parts is one row and stays one parcel with its "
-      f"acreage once ({sorted(_mp)})")
+check(len(_mp) == 1 and set(_mp) == {"M1"} and abs(_mp["M1"]["parcel.gross_acres"] - (264.284 + 262.969)) < 0.002,
+      f"a tract drawn in two parts is one row and stays one parcel with the "
+      f"acreage of both ({sorted(_mp)})")
 
 # 5. Rows with no id at all do not collide into one another.
 _blank = _conv("Idblank", [("", "SMITH", "LOT 1", 2.5, (0, 0)),
@@ -7274,7 +7275,8 @@ print("the parcel outline, and how it is tied to the account")
 import outline as _ol
 # Bexar's PROP_ID is a six-digit internal id, so the digit comparison against
 # the account is False on all 703,258 of its parcels. The area identity is the
-# proof that survives: gross_acres IS this layer's GIS_AREA.
+# proof that survives: gross_acres is this polygon's own measure (and in a county
+# file made before 2026-12-28 the layer's GIS_AREA, to the last bit).
 _olb = {"prop_id": "157061", "matched": False, "gis_acres": 26.7790792782, "legal_acres": 26.93, "drawn_acres": 26.79,
         "tax_year": "2025", "source": "Bexar Appraisal District", "vertices": 8,
         "footprints": {"count": 0, "footprint_m2": 0, "largest_m2": 0}}
@@ -7288,7 +7290,7 @@ check(_ol.confirmed(dict(_olb, gis_acres=26.9), 26.7790792782) is None
       and any("may be a neighbour" in f for f in _ol.facts(dict(_olb, gis_acres=26.9), 26.7790792782)),
       "neither id nor area ties the polygon to the account — the caveat stands")
 # THE ACREAGE CROSS-CHECK MUST NOT BE THE ROLL. gross_acres is this polygon's
-# own GIS_AREA, so a roll comparison compares the shape to itself and passes
+# own measure, so a roll comparison compares the shape to itself and passes
 # on every parcel in the state, including one whose deed says something else.
 check(any("the roll's acreage and the drawn outline agree" in f and "no deed was read" in f for f in _olf),
       "26.79 drawn against 26.93 legal is under a percent — they agree, and the sentence calls it the roll's figure, not a deed")
@@ -61258,7 +61260,8 @@ try:
         ((800.0,), {**_two30k, "alike": False}, "more"), ((800.0, 73_000.0), {**_two30k, "alike": False}, ""),
         ((800.0, 70_000.0), {**_two30k, "alike": False}, "more"), ((800.0,), _two30k, ""),
         ((800.0,), _sum30k, "more"), ((700.0,), {**_sum30k, "alike": False}, ""), ((800.0, 73_000.0), _sum30k, ""),
-        ((300.0,), {**_two30k, "silent": 1}, "none"), ((300.0, 43_000.0), {**_two30k, "silent": 1}, ""),
+        ((300.0,), _two30k, ""), ((300.0,), {**_two30k, "silent": 1}, "none"),
+        ((300.0, 43_000.0), {**_two30k, "silent": 1}, ""),
         ((300.0, 45_000.0), {**_two30k, "silent": 1}, "none"), ((600.0,), {**_two30k, "silent": 1}, ""),
         ((9_000.0,), {}, ""), ((13_000.0,), {}, "unit"), ((13_000.0, 660_000.0), {}, ""),
         ((13_000.0, 640_000.0), {}, "unit"), ((13_000.0, 2_590_000.0), {}, ""), ((13_000.0, 2_610_000.0), {}, "unit"),
@@ -61273,6 +61276,27 @@ try:
     check(all(got == want for got, want in _stood30),
           f"  acres that go against the land stand where the land value is theirs, and those of one account that go "
           f"twenty times against it only where it is theirs within a half and twice ({_stood30})")
+
+    # what two accounts on one ground disagree on, the list's own pieces, and which acreages are no acreage
+    _split30 = _lt30.one_ground([_tract30(apn=n, rec={"_owner": _us30, "ownership.owner_is_entity": x,
+                                                      "ownership.owner_out_of_state": True})
+                                 for n, x in (("1", True), ("2", False))])[0]["rec"]
+    _pieces30 = [_lt30.list_row("Reagan", "1", x, "")["pieces"] for x in ({"parcel.pieces": 3}, {})]
+    _fills30 = [_lt30.placeholder_legal(x) for x in (99.0, 999.0, 9_999.2, 99_999.9, 10_000.0)]
+    check("ownership.owner_is_entity" not in _split30 and _split30["ownership.owner_out_of_state"] is True
+          and _pieces30 == [3, 1] and _fills30 == [False, False, True, True, False],
+          f"  what the owners of one ground disagree on is left out and what they share stays; the list tells a "
+          f"tract's pieces; and 999 acres are an acreage where 9,999 are a fill ({_split30}, {_pieces30}, {_fills30})")
+
+    # on one spot, tracts that record 640 acres: drawn whole, or hardly at all
+    def _parents30(*drawn):
+        return sorted(_lt30.parent_parts([_tract30(_at30(a, -101.5 + .0005 * k, 31.2), apn=str(k), legal=640.0,
+                                                   values={"parcel.land_value": 1_000.0 * k})
+                                          for k, a in enumerate(drawn)]))
+    _parents30b = [_parents30(*x) for x in ((640, 640, 4, 5), (640, 640, 4), (4, 5), (4,), (300, 340))]
+    check(_parents30b == [["2", "3"], [], ["0", "1"], [], ["0", "1"]],
+          f"  of tracts that record the same acres beside each other, two that are hardly drawn are parts of one, and "
+          f"neither the whole ones by them nor a single such one is ({_parents30b})")
 
     _x30b, _y30b = -101.5, 31.2
     _hollow30 = [_ring30(_x30b, _y30b, .02, .02), _ring30(_x30b + .005, _y30b + .005, .01, .01, 0, -1)]
@@ -61341,7 +61365,6 @@ try:
           f"with what they are worth there ({len(_lost30)} found; {_roll30}, {_worth30})")
 finally:
     _lt30.CAD, _lt30.SRC, _lt30.LEDGER, _lt30.INVENTORY, _lt30.fetch = _keep30
-
 
 print("the data room's reader: what a paper says is not there")
 import diligence as _dg32
@@ -61622,6 +61645,522 @@ check(_sorts32 == [".pdf", ".docx", ".txt", "", ".doc"] and _said_in32[1] == "do
       == ["No liens", "Pipeline easement Volume 3"],
       f"a paper is read by what it is, not by its name's ending; a table's row is a line, and what was struck out in "
       f"a Word file is not read ({_sorts32}, {_said_in32})")
+
+
+# ---- the State's parcel archives, read by one reader: outlines measured, every shapefile, values as they are filed
+#      (platform/etl/stratmap_convert.py and all that reads the same archives)
+print("the State's parcel archives: every outline measured, every shapefile read, no figure taken on its label")
+import contextlib as _ctx33, gzip as _gz33, io as _io33, math as _math33, shutil as _sh33, struct as _st33
+import tempfile as _tf33, zipfile as _zip33
+from datetime import date as _date33
+from unittest import mock as _mock33
+import shapefile as _shp33
+from pyproj import Geod as _Geod33
+import acreage_audit as _aa33, acres_repair as _ar33, county_inventory as _ci33, county_reconcile as _cr33
+import assembly as _as33, deficit_repair as _dr33, landingest as _li33, large_tracts as _lt33, outline as _ol33
+import rings_bulk as _rb33, roll_diff as _rdiff33, statewide_pull as _sp33, stratmap_convert as _sc33
+import txgio_pull as _tx33
+
+_dir33, _ground33 = _tf33.mkdtemp(), _Geod33(ellps="GRS80")
+_COLS33 = (("Prop_ID", "C", 12), ("GEO_ID", "C", 24), ("OWNER_NAME", "C", 40), ("LEGAL_DESC", "C", 60),
+           ("LEGAL_AREA", "C", 14), ("LGL_AREA_U", "C", 15), ("GIS_AREA", "F", 19, 8), ("GIS_AREA_U", "C", 15),
+           ("LAND_VALUE", "N", 14, 0),
+           ("MKT_VALUE", "C", 14), ("YEAR_BUILT", "C", 20), ("DATE_ACQ", "D"), ("MAIL_STAT", "C", 2))
+
+
+def _sq33(lon, lat, d=0.01):
+    """A square of d degrees with its corner at lon, lat, drawn clockwise as a shapefile's outlines are."""
+    return [[lon, lat], [lon, lat + d], [lon + d, lat + d], [lon + d, lat], [lon, lat]]
+
+
+def _merc33(ring):
+    """The same ring on the Web Mercator plane, in metres."""
+    return [[6378137.0 * _math33.radians(x),
+             6378137.0 * _math33.log(_math33.tan(_math33.pi / 4 + _math33.radians(y) / 2))] for x, y in ring]
+
+
+def _acres33(*rings):
+    """The rings' acres by another hand: pyproj's geodesic areas, an outline's added and a hole's taken off."""
+    return -sum(_ground33.polygon_area_perimeter([x for x, _ in r], [y for _, y in r])[0] for r in rings) / 4046.8564224
+
+
+def _archive33(name, *parts, gone=(), columns=_COLS33):
+    """An archive as the State publishes one: a shapefile for each of `parts`, a list of rows, each ({column: what it
+    says}, its rings or None). The rows of the first part numbered in `gone` are marked deleted in the table."""
+    path = os.path.join(_dir33, name + ".zip")
+    with _zip33.ZipFile(path, "w") as z:
+        for k, rows in enumerate(parts):
+            shp, shx, dbf = _io33.BytesIO(), _io33.BytesIO(), _io33.BytesIO()
+            with _shp33.Writer(shp=shp, shx=shx, dbf=dbf, shapeType=_shp33.POLYGON) as w:
+                for c in columns:
+                    w.field(*c)  # type: ignore[arg-type]
+                for said, rings in rows:
+                    w.poly(rings) if rings else w.null()
+                    w.record(*(said.get(c[0].upper(), "" if c[1] == "C" else None) for c in columns))
+            table = bytearray(dbf.getvalue())
+            head, width = _st33.unpack("<HH", table[8:12])
+            for i in gone if k == 0 else ():
+                table[head + i * width] = ord("*")
+            for ext, b in ((".shp", shp.getvalue()), (".shx", shx.getvalue()), (".dbf", bytes(table)), (".prj", b"")):
+                z.writestr(f"shp/part{k}{ext}", b)
+    return path
+
+
+def _convert33(name, *parts, **how):
+    """{number: record} of a county made of `parts`, and what the ledger says of it."""
+    dest = os.path.join(_dir33, name + ".json")
+    with _ctx33.redirect_stdout(_io33.StringIO()):
+        _sc33.convert(name, _archive33(name, *parts, **how), dest)
+    with open(dest, encoding="utf-8") as fh, open(os.path.join(_dir33, "conversion.json"), encoding="utf-8") as led:
+        return json.load(fh), json.load(led)["counties"][name]
+
+
+def _near33(a, b, share=2e-6):
+    return a is not None and abs(a - b) <= share * b
+
+
+# the acres are the outline's own, whatever the State's field holds of them and wherever the county lies
+_one33 = _acres33(_sq33(-98.0, 30.0))
+_labels33 = {"acres": (_one33, "ACRES"), "metres": (_one33 * 4046.8564224, "SQUARE METER"),
+             "feet": (_one33 * 43560.0, "SQUARE FOOT"), "feet said to be metres": (_one33 * 43560.0, "SQUARE METER"),
+             "the Mercator plane": (_one33 * 4046.8564224 / _math33.cos(_math33.radians(30.005)) ** 2, "SQUARE METER"),
+             "wreckage": (1e-8, "ACRES"), "nothing": (None, "")}
+_co33, _led33 = _convert33("Fake", [({"PROP_ID": f"P{i}", "GIS_AREA": v, "GIS_AREA_U": u, "LEGAL_AREA": "1.000 AC"},
+                                     [_sq33(-98.0, 30.0)]) for i, (v, u) in enumerate(_labels33.values())])
+check(len(_co33) == len(_labels33) == 7 and all(_near33(r["parcel.gross_acres"], _one33) for r in _co33.values()),
+      f"a tract's acres are its outline's, {_one33:,.3f} of them, whether the State's field holds acres, square "
+      f"metres, square feet, feet that it calls metres, the Mercator plane's metres, wreckage or nothing "
+      f"({sorted({round(r['parcel.gross_acres'], 3) for r in _co33.values()})})")
+_hole33 = [_sq33(-100.4, 36.3, 0.04), _sq33(-100.39, 36.31, 0.01)[::-1]]
+_shapes33 = {"SOUTH": [_sq33(-97.5, 26.0, 0.002)], "NORTH": [_sq33(-101.0, 36.4, 0.3)], "HOLE": _hole33,
+             "PARTS": [_sq33(-99.0, 31.0), _sq33(-98.0, 31.5, 0.02)],
+             "THIN": [[[-99.0, 31.0], [-99.0, 31.0002], [-98.9, 31.0002], [-98.9, 31.0], [-99.0, 31.0]]]}
+_dg33, _ = _convert33("Fake2", [({"PROP_ID": k}, r) for k, r in _shapes33.items()])
+_mc33, _ = _convert33("Fake3", [({"PROP_ID": k}, [_merc33(x) for x in r]) for k, r in _shapes33.items()])
+_rd33, _ = _convert33("Fake4", [({"PROP_ID": k}, [x[::-1] for x in r]) for k, r in _shapes33.items()])
+check(all(_near33(co[k]["parcel.gross_acres"], _acres33(*r), 3e-6) for k, r in _shapes33.items()
+          for co in (_dg33, _mc33, _rd33)),
+      "  a lot in the Valley, 220,000 acres in the Panhandle, a tract round another's (its hole comes off), one in two "
+      "parts and a strip nine miles long each measure what pyproj's geodesic does: drawn in degrees, on the Mercator "
+      f"plane, or the other way round ({[round(_dg33[k]['parcel.gross_acres'], 2) for k in _shapes33]})")
+check(all(abs(_mc33[k]["location.lon"] - _dg33[k]["location.lon"]) < 2e-6 and
+          abs(_mc33[k]["location.lat"] - _dg33[k]["location.lat"]) < 1e-3 for k in _shapes33),
+      "  and stand in the same place, a county filed in metres too")
+
+# where nothing is drawn, the district's own figure stands in; where neither says anything, nothing does
+_no33, _nl33 = _convert33("Fake5", [({"PROP_ID": "1", "LEGAL_AREA": "68.691 a", "GIS_AREA": 999.0}, None),
+                                    ({"PROP_ID": "2", "GIS_AREA": 999.0}, None),
+                                    ({"PROP_ID": "3", "LEGAL_AREA": "0"}, None),
+                                    ({"PROP_ID": "4", "LEGAL_AREA": "5"}, [[[4.2e7, 3.5e6]] * 5]),
+                                    ({"PROP_ID": "6"}, [_sq33(-98, 30, 0.000015)]),
+                                    ({"PROP_ID": "7", "LEGAL_AREA": "40,468.564", "LGL_AREA_U": "SQUARE METER"}, None),
+                                    ({"PROP_ID": "8", "LEGAL_AREA": "435600", "LGL_AREA_U": "SQFT"}, None),
+                                    ({"PROP_ID": "9", "LEGAL_AREA": "1,234.5 AC", "LGL_AREA_U": "ACRES"}, None),
+                                    ({"PROP_ID": "5", "LEGAL_AREA": 6.5},
+                                     [[*_sq33(-98, 30)[:2], [200.0, 95.0], *_sq33(-98, 30)[2:]]])])
+check(_no33["1"]["parcel.gross_acres"] == 68.691 and not any("parcel.gross_acres" in _no33[k] for k in "236")
+      and [round(_no33[k]["parcel.gross_acres"], 4) for k in "789"] == [10.0, 10.0, 1234.5]
+      and (_no33["4"]["parcel.gross_acres"], _no33["5"]["parcel.gross_acres"]) == (5.0, 6.5)
+      and not any("location.lon" in _no33[k] for k in "1234"),
+      f"  a row without an outline, or with one of which a corner is nowhere in Texas, has the acres that the district "
+      f"records, whatever unit it says that it records them in, or none, and a sliver of two square metres none "
+      f"({ {k: r.get('parcel.gross_acres') for k, r in _no33.items()} })")
+
+# of several tracts under one number, the one that the county's last row draws keeps the number bare
+_aba33 = {}
+for _k33 in ("ABA", "BAB", "AAB"):
+    _c33, _ = _convert33("Fake" + _k33, [({"PROP_ID": "7"}, [_sq33(-98 if x == "A" else -97.5, 30)]) for x in _k33])
+    _aba33[_k33] = {k: "AB"[r["location.lon"] > -97.8] * r.get("parcel.source_row_count", 1) for k, r in _c33.items()}
+check(_aba33 == {"ABA": {"7": "AA", "7~1": "B"}, "BAB": {"7": "BB", "7~1": "A"}, "AAB": {"7": "B", "7~1": "AA"}},
+      f"of two tracts under one number the one in the county's last row keeps it, wherever the rows stand ({_aba33})")
+
+# whose it is, as far as the roll says
+_who33 = [("MADE UP LAND LLC", "TX"), ("PAT EXAMPLE", "nm"), ("PAT EXAMPLE", ""), ("", "NM"), ("PAT EXAMPLE", "TEX")]
+_ow33, _ = _convert33("Fake11", [({"PROP_ID": str(i), "OWNER_NAME": o, "MAIL_STAT": s}, [_sq33(-98 + i / 50, 30)])
+                                 for i, (o, s) in enumerate(_who33)],
+                      columns=(*(c for c in _COLS33 if c[0] != "MAIL_STAT"), ("MAIL_STAT", "C", 4)))
+_told33 = [tuple(r.get("ownership." + k) for k in ("owner_is_entity", "owner_out_of_state", "owner_occupied"))
+           for r in _ow33.values()]
+check(_told33 == [(True, False, None), (False, True, False), (False, None, None), (None, True, False),
+                  (False, None, None)],
+      f"an owner is a firm or a person where one is named, and out of the State, and so not living there, where the "
+      f"mail goes to another State's two letters ({_told33})")
+
+# a drawing that lies in another county: said on the record, and held out of the index where it is nobody's
+_in33, _out33 = _sq33(-98.55, 31.95, 0.004), _sq33(-98.22, 32.24, 0.004)        # Comanche's middle, and Erath's
+_far33 = [({"PROP_ID": "1", "OWNER_NAME": "MADE UP LAND LLC"}, [_out33]), ({"PROP_ID": "2"}, [_out33]),
+          ({"PROP_ID": "3"}, [_in33]), ({"PROP_ID": "4", "LAND_VALUE": 5}, [_out33]),
+          ({"GEO_ID": "R-000123"}, [_out33]),
+          ({"PROP_ID": "", "LEGAL_DESC": "NUMBERLESS"}, [_in33]), ({"PROP_ID": "3"}, [_in33])]
+_cm33, _cl33 = _convert33("Comanche", _far33)
+_off33 = {k: (r.get("parcel.county_geom"), r.get("_quarantine")) for k, r in _cm33.items()}
+check(_off33 == {"1": ("Erath", None), "2": ("Erath", "county_shell"), "3": (None, None), "4": ("Erath", None),
+                 "R-000123": ("Erath", None)}
+      and all((r.get("parcel.county_offset_m") or 0) > 10_000 for k, r in _cm33.items() if k != "3")
+      and "parcel.county_offset_m" not in _cm33["3"] and _cm33["3"]["parcel.source_row_count"] == 2,
+      f"a drawing that lies in the next county says so and how far, and one that nothing else is known of is held out "
+      f"of the index ({_off33})")
+check({k: v for k, v in _cl33.items() if k != "converted"} ==
+      {"source_rows": 7, "keyed_rows": 6, "unkeyed_dropped": 1, "merged_into_shared_ground": 1, "parcels": 5,
+       "keys_with_several_grounds": 0, "misfiled": 4, "quarantined_shells": 1, "empty_geometry": 0, "shapefiles": 1,
+       "source": "Comanche.zip"} and _cl33["converted"] == _date33.today().isoformat(),
+      f"  and the ledger accounts for every row ({ {k: v for k, v in _cl33.items() if v} })")
+
+# every shapefile of an archive, each row with its own outline
+_two33, _tl33 = _convert33("Fake6", [({"PROP_ID": f"E{i}"}, [_sq33(-95.0 + i / 50, 29.0, 0.001 * (i + 1))])
+                                     for i in range(4)],
+                           [({"GEO_ID": f"W{i}"}, [_sq33(-96.0 + i / 50, 29.0, 0.001 * (i + 5))]) for i in range(3)],
+                           gone=(1,))
+_want33 = {**{f"E{i}": _acres33(_sq33(-95.0 + i / 50, 29.0, 0.001 * (i + 1))) for i in (0, 2, 3)},
+           **{f"W{i}": _acres33(_sq33(-96.0 + i / 50, 29.0, 0.001 * (i + 5))) for i in range(3)}}
+check(set(_two33) == set(_want33) and all(_near33(_two33[k]["parcel.gross_acres"], a, 1e-5) for k, a in _want33.items())
+      and all(abs(_two33[f"E{i}"]["location.lon"] - (-95.0 + i / 50 + 0.0005 * (i + 1))) < 1e-5 for i in (0, 2, 3))
+      and (_tl33["shapefiles"], _tl33["source_rows"], _tl33["parcels"]) == (2, 6, 6),
+      f"both halves of an archive are read (Harris County comes east and west), and past a deleted row each row keeps "
+      f"its own outline ({sorted(_two33)}; the ledger: {_tl33['shapefiles']} shapefiles, {_tl33['source_rows']} rows)")
+
+# what a column says is read as it is filed
+_said33 = {"$1,234.00": 1234.0, "1234": 1234.0, "$1,234,567.89": 1234567.89, "n/a": None, "": None, "0": None,
+           "-5": None, "inf": None, "1e999": None, "nan": None}
+_val33, _ = _convert33("Fake7", [({"PROP_ID": f"V{i}", "MKT_VALUE": s, "LAND_VALUE": 50 * i}, [_sq33(-98 + i / 50, 30)])
+                                 for i, s in enumerate(_said33)])
+check([_val33[f"V{i}"].get("_mkt_value") for i in range(10)] == list(_said33.values())
+      and [_val33[f"V{i}"].get("parcel.land_value") for i in range(3)] == [None, 50.0, 100.0],
+      f"a value filed as text is read, \"$1,234.00\" as 1,234, and a word or a nought is none "
+      f"({[_val33[f'V{i}'].get('_mkt_value') for i in range(10)]})")
+_years33 = {"1985": 1985, "1985,2003": 1985, "0": None, "": None, "1985.00000000": 1985, "0,1999": 1999,
+            "19850101": None, "1024": None, str(_date33.today().year + 5): None}
+_yr33, _ = _convert33("Fake8", [({"PROP_ID": f"Y{i}", "YEAR_BUILT": s}, [_sq33(-98 + i / 50, 30)])
+                                for i, s in enumerate(_years33)])
+check([_yr33[f"Y{i}"].get("_year_built") for i in range(len(_years33))] == list(_years33.values())
+      and _sc33.year_built(1985) == _sc33.year_built(1985.0) == 1985
+      and [_sc33.year_built(_date33.today().year + n) for n in (1, 2)] == [_date33.today().year + 1, None],
+      f"the year a building was put up is read out of the text that every county files it as, the first of several, "
+      f"and a number as before ({[_yr33[f'Y{i}'].get('_year_built') for i in range(len(_years33))]})")
+
+# the State's own date is no owner's
+_day33 = _date33(2026, 3, 1)
+_dt33, _ = _convert33("Fake9", [({"PROP_ID": "1", "DATE_ACQ": _day33}, [_sq33(-98, 30)])])
+_dx33, _ = _convert33("Fake10", [({"PROP_ID": "1", "DATE_ACQ": d}, [_sq33(-98, 30)]) for d in ("20190301", "201903")],
+                      columns=(*(c for c in _COLS33 if c[0] != "DATE_ACQ"), ("DATE_ACQ", "C", 10)))
+_ten33 = [({"GIS_AREA": 40468.564, "GIS_AREA_U": "SQUARE METERS"}, 10.0), ({"GIS_AREA": 12.5}, 12.5),
+          ({"LEGAL_AREA": 40468.564, "LGL_AREA_UNIT": "SQUARE METERS", "GIS_AREA": 3.0}, 10.0),
+          ({"LEGAL_AREA": 10.0, "LGL_AREA_U": "ACRES", "GIS_AREA_U": "SQUARE METERS"}, 10.0),
+          ({"LEGAL_AREA": "10 AC", "GIS_AREA": 435600.0, "GIS_AREA_UNIT": "SQUARE FOOT"}, 10.0),
+          ({"LEGAL_AREA": 435600.0}, 10.0), ({"LEGAL_AREA": 172331.0, "LGL_AREA_U": "ACRES"}, 172331.0)]
+with open(os.path.join(_dir33, "Raw.json"), "w", encoding="utf-8") as _fh33:
+    json.dump({"1": {"OWNER_NAME": "MADE UP LAND LLC", "MAIL_STAT": "NM", "DATE_ACQ": "20190301"},
+               "2": {"ownership.tenure_years": 12.5}, **{f"A{i}": r for i, (r, _) in enumerate(_ten33)}}, _fh33)
+with _mock33.patch.object(_li33.LocalCadConnector, "DIR", _dir33):
+    _raw33 = _li33.LocalCadConnector().fetch(_li33.ParcelRef(county="Raw", apn="1", lat=None, lon=None))
+    _own33 = _li33.LocalCadConnector().fetch(_li33.ParcelRef(county="Raw", apn="2", lat=None, lon=None))
+    _area33 = [_li33.LocalCadConnector().fetch(_li33.ParcelRef(county="Raw", apn=f"A{i}", lat=None, lon=None))
+               ["parcel.gross_acres"].value for i in range(len(_ten33))]
+check(_area33 == [acres for _, acres in _ten33],
+      f"a row of the State's file dropped in as it is gets its acres by the unit that it names beside the figure, "
+      f"square metres too ({_area33})")
+_hays33 = {"features": [{"attributes": {"LegalAcres": 10.0, "OWNER_NAME": "MADE UP LAND LLC", "MAIL_STAT": "TX",
+                                        "DATE_ACQ": 201903, "LAND_USE": "D1"}}]}
+_trav33 = {"features": [{"attributes": {"tcad_acres": 10.0, "deed_date": 1262304000000}}]}
+with _mock33.patch.object(_li33, "_http_get_json", side_effect=[_hays33, _trav33]) as _got33:
+    _hy33 = _li33.CountyCadConnector().fetch(_li33.ParcelRef(county="Hays", apn="1", lat=29.9, lon=-97.9))
+    _tv33 = _li33.CountyCadConnector().fetch(_li33.ParcelRef(county="Travis", apn="1", lat=30.3, lon=-97.7))
+check(not any("tenure" in k for r in (*_dt33.values(), *_dx33.values(), _raw33, _hy33) for k in r)
+      and "ownership.owner_is_entity" in _raw33 and "parcel.gross_acres" in _hy33
+      and "DATE_ACQ" not in _got33.call_args_list[0].args[1]["outFields"]
+      and _own33["ownership.tenure_years"].value == 12.5 and _tv33["ownership.tenure_years"].value > 15,
+      "the day on which the State received a county's roll is nobody's day of buying: no years held are read from it, "
+      "by the converter, from a file dropped in or from the county's service; a deed's own date is read as before "
+      f"({_tv33['ownership.tenure_years'].value} years at a deed of 2010)")
+_files33 = {"Aged": {str(i): {"ownership.tenure_years": 1.6, "parcel.gross_acres": 1.0} for i in range(30)},
+            "Twice": {str(i): {"ownership.tenure_years": 1.5 + 0.1 * (i > 20)} for i in range(30)},
+            "Five": {str(i): {"ownership.tenure_years": 1.5 + i % 5} for i in range(30)},
+            "Real": {str(i): {"ownership.tenure_years": i / 2, "parcel.gross_acres": 1.0} for i in range(30)},
+            "Few": {str(i): {"ownership.tenure_years": 1.6} for i in range(5)}}
+_cad33 = os.path.join(_dir33, "cad"); os.mkdir(_cad33)
+for _k33, _v33 in _files33.items():
+    with open(os.path.join(_cad33, _k33 + ".json"), "w", encoding="utf-8") as _fh33:
+        json.dump({**_v33, "_about": "a mark of the whole file"}, _fh33)
+
+
+def _repair33(*words):
+    with _mock33.patch.object(sys, "argv", ["acres_repair.py", "--cad-dir", _cad33, *words]), \
+            _ctx33.redirect_stdout(_io33.StringIO()) as said:
+        _ar33.main()
+    left = {}
+    for k in _files33:
+        with open(os.path.join(_cad33, k + ".json"), encoding="utf-8") as fh:
+            left[k] = sum("ownership.tenure_years" in r for r in json.load(fh).values() if isinstance(r, dict))
+    return left, said.getvalue()
+
+
+_dry33, _wet33, _more33 = _repair33(), _repair33("--apply"), _repair33("--apply")
+_dated33 = {"Five": 30, "Real": 30, "Few": 5}
+check(_dry33[0] == {"Aged": 30, "Twice": 30, **_dated33} and "60 parcels in 2 county(ies)\n" in _dry33[1]
+      and _wet33[0] == {"Aged": 0, "Twice": 0, **_dated33} and "60 parcels in 2 county(ies), taken out" in _wet33[1]
+      and _more33[0] == _wet33[0] and "the State's file" not in _more33[1],
+      f"  and acres_repair.py takes the one figure out of a county file made before, or the two of a file that was "
+      f"added to later, not out of one with real dates ({_wet33[0]})")
+
+# a county whose older file was put right by a division is not divided again when it is made anew
+_hm33, _ = _convert33("Hemphill", [({"PROP_ID": "1", "GIS_AREA": 1.0}, [_sq33(-100.3, 35.8)])])
+_sh33.copy(os.path.join(_dir33, "Hemphill.json"), _cad33)
+_repair33("--apply")
+with open(os.path.join(_cad33, "Hemphill.json"), encoding="utf-8") as _fh33:
+    _hr33 = json.load(_fh33)
+check(_hr33 == _hm33 and _hm33["_area_unit_corrected"] is True and "_area_unit_corrected" not in _co33
+      and _near33(_hr33["1"]["parcel.gross_acres"], _acres33(_sq33(-100.3, 35.8))),
+      f"the repair of the eight counties once filed in square feet leaves a file alone that was measured "
+      f"({_hr33['1']['parcel.gross_acres']:,.3f} acres before and after)")
+with open(os.path.join(_cad33, "Hemphill.json"), "w", encoding="utf-8") as _fh33:
+    json.dump({"9": {"parcel.gross_acres": 3.0}}, _fh33)
+_mg33 = _dr33.merge("Hemphill", os.path.join(_dir33, "Hemphill.json"), "made-up", cad_dir=_cad33)
+with open(os.path.join(_cad33, "Hemphill.json"), encoding="utf-8") as _fh33:
+    check(set(json.load(_fh33)) == {"9", "1"} and
+          (_mg33["source_yields"], _mg33["added"], _mg33["not_in_source"], _mg33["on_disk_after"]) == (1, 1, 1, 2),
+          "  and a file's mark is not taken for a parcel when the missing ones are added")
+
+# what was right when it was written is not put right a second time: by the record, in a file of any age
+_K33, _town33 = _li33.STRATMAP_ACRE_FIX["Potter"], [0.2] * 12 + [3.0, 12.0, 40.0, 80.0, 160.0, 640.0]
+
+
+def _aged33(times, trace, some=range(18)):
+    """Parcels of a town and the land round it, `times` too large, with the drawing's hash if the converter left it."""
+    return {str(i): {"parcel.gross_acres": round(_town33[i] * times, 6), "location.lat": 35.2,
+                     **({"_geom_id": f"h{i}"} if trace else {})} for i in some}
+
+
+_merc_33, _late33 = 1 / _math33.cos(_math33.radians(35.2)) ** 2, range(0, 18, 3)
+_ages33 = {"as it was first converted": (_aged33(_K33, False), 18), "measured": (_aged33(1, True), 0),
+           "divided when it was converted, before that left a trace": (_aged33(1, False), 0),
+           "as it was first converted, some added since": ({**_aged33(_K33, False), **_aged33(1, True, _late33)}, 12),
+           "divided, some added since": ({**_aged33(1, False), **_aged33(1, True, _late33)}, 0),
+           "of large tracts alone": (
+               {**{str(i): {"parcel.gross_acres": _town33[i], "parcel.gross_acres_method": "measured",
+                            "parcel.large_tract_source": "made up"} for i in (16, 17)},
+                "_impossible_acres_dropped": True}, 0),
+           "corrected before, the ranches alone": ({**_aged33(1, False, (16, 17)), "_area_unit_corrected": True}, 0),
+           "on the Mercator plane, some added since": (
+               {**_aged33(_merc_33, False), **_aged33(1, True, _late33), "nowhere": {"parcel.gross_acres": 3.0},
+                "_reprojected": True}, 12)}
+_marks33 = {"as it was": {"_area_unit_corrected"}, "on the Me": {"_reprojected", "_mercator_area_corrected"},
+            "corrected": {"_area_unit_corrected"}, "of large ": {"_impossible_acres_dropped"}}
+_put33 = {}
+for _k33, (_v33, _n33) in _ages33.items():
+    _v33 = {**_v33, "none": {"location.lat": 35.2, "parcel.gross_acres": None}}
+    for _z33 in (bytes, _gz33.compress):                         # plain, or gzipped at rest as a finished county is
+        _p33 = os.path.join(_cad33, "Potter.json")
+        with open(_p33, "wb") as _fh33:
+            _fh33.write(_z33(json.dumps(_v33).encode()))
+        _s33 = [_repair33(*w)[1] for w in ((), ("--apply",), ("--apply",))]
+        with open(_p33, "rb") as _fh33:
+            _b33 = _fh33.read()
+        _c33 = json.loads(_gz33.decompress(_b33) if _z33 is _gz33.compress else _b33)
+        _acr33 = {i: r["parcel.gross_acres"] for i, r in _c33.items() if isinstance(r, dict)}
+        _put33[_k33, _z33.__name__] = (
+            _acr33.pop("none") is None and _acr33.pop("nowhere", 3.0) == 3.0
+            and all(abs(a - _town33[int(i)]) < 0.002 for i, a in _acr33.items()),
+            [k for k in _c33 if k in _v33] == [*_v33]
+            and {k for k in _c33 if k[0] == "_"} == _marks33.get(_k33[:9], set()),
+            [bool(re.search(rf"Potter +{_n33 or ''}", s)) for s in _s33] == [_n33 > 0, _n33 > 0, False])
+        del _c33["none"]
+        with open(_p33, "wb") as _fh33:
+            _fh33.write(_z33(json.dumps(_c33).encode()))
+        _put33[_k33, _z33.__name__] += (_lt33._ours(_p33) == ("large tracts" in _k33),)
+_sum33 = [sum(_town33[i] for i in range(18) if i not in _late33) * x for x in (_merc_33, 1)]
+check(len(_put33) == 16 and all(all(v) for v in _put33.values())
+      and re.search(rf"Potter +12 +{_sum33[0]:,.0f} +{_sum33[1]:,.0f} +{1 / _merc_33:.4f}\n", _s33[0]) is not None
+      and "1 parcel(s) carry acreage but no latitude" in _s33[0],
+      f"a county of the eight whose State figure was 10.76 times too large, or one on the Mercator plane, comes out of "
+      f"acres_repair.py with its true acres whatever it held before, plain or gzipped, run once or twice, and says "
+      f"what it changed ({ {k: v for k, v in _put33.items() if not all(v)} or 'sixteen files' })")
+os.remove(_p33)
+
+# Harris County's files made before hold the first of its two shapefiles: what they lack is added, and nothing twice
+_ns33 = range(8)
+_east33 = [({"PROP_ID": f"T{n}"}, [_sq33(-95.0 - k / 10, 29.6 + n / 50, 0.004)]) for n in _ns33 for k in (0, 1)]
+_west33 = [({"PROP_ID": f"T{n}"}, [_sq33(-95.0 - k / 10, 29.6 + n / 50, 0.004)]) for n in _ns33 for k in (2, 0)]
+_half33, _ = _convert33("Harris", _east33 + [({"PROP_ID": "E"}, [_sq33(-95.4, 29.9)])])
+_sh33.copy(os.path.join(_dir33, "Harris.json"), _cad33)
+_whole33, _ = _convert33("Harris", _east33 + [({"PROP_ID": "E"}, [_sq33(-95.4, 29.9)])],
+                         _west33 + [({"PROP_ID": "W"}, [_sq33(-95.5, 29.9)])])
+_mh33 = _dr33.merge("Harris", os.path.join(_dir33, "Harris.json"), "made-up", cad_dir=_cad33)
+with open(os.path.join(_cad33, "Harris.json"), encoding="utf-8") as _fh33:
+    _hh33 = {k: r for k, r in json.load(_fh33).items() if isinstance(r, dict)}
+_where33 = {k: (r["location.lon"], r["location.lat"]) for k, r in _hh33.items()}
+check(all(_whole33[k]["_geom_id"] == r["_geom_id"] for k, r in _half33.items() if isinstance(r, dict))
+      and [round(-95 - _where33[k][0] + 0.002, 1) for k in ("T0", "T0~1", "T0~2")] == [0.1, 0.0, 0.2]
+      and _mh33["added"] == 9 and len(_hh33) == 26 == len(set(_where33.values()))
+      and _whole33["T0~1"]["parcel.source_row_count"] == 2,
+      f"a county read by its first shapefile alone keeps every number where it stood when the second is read too, and "
+      f"the {_mh33['added']} tracts it lacks are added, none twice ({len(_hh33)} parcels, each on ground of its own)")
+_loose33 = _archive33("Comal", [({"PROP_ID": "1"}, [_sq33(-98.3, 29.8)])])
+with _zip33.ZipFile(_loose33, "a") as _za33:
+    for _k33 in ("__MACOSX/shp/._part0", "shp/._part0", "._part0", "shp/half"):
+        for _e33 in (".shp", ".shx", ".dbf")[:1 if "half" in _k33 else 3]:
+            _za33.writestr(_k33 + _e33, b"")
+with _ctx33.redirect_stdout(_io33.StringIO()) as _saw33:
+    _sc33.convert("Comal", _loose33, os.path.join(_dir33, "Comal.json"))
+check("Comal: 1 parcels" in _saw33.getvalue() and ", 1 SHAPEFILE(S) WITHOUT THEIR TABLE NOT READ" in _saw33.getvalue(),
+      f"  and neither a shapefile without its table nor a Mac's shadow of one stops a county, and the first is told "
+      f"({_saw33.getvalue().strip()[-90:]})")
+
+# the outlines kept for a county: each drawing to the parcel that was made from it
+_plots33 = {"A": _sq33(-98.0, 30.0), "B": _sq33(-97.9, 30.0), "C": _sq33(-97.8, 30.0), "D": _sq33(-97.7, 30.0)}
+_rows33 = ([({"GEO_ID": "7"}, [_plots33["A"]]), ({"GEO_ID": "7"}, [_plots33["B"]]),
+            ({"PROP_ID": "8"}, [_plots33["C"]])],
+           [({"GEO_ID": "9"}, [_plots33["D"]]), ({"GEO_ID": "9"}, [_plots33["D"]])])
+_convert33("Ringed", *_rows33, columns=tuple((c[0].upper(), *c[1:]) for c in _COLS33))
+
+
+def _rings33(change=lambda county: county, force_all=True):
+    """Which plots each parcel of the county's file is given."""
+    root = _tf33.mkdtemp(dir=_dir33); os.mkdir(os.path.join(root, "cad_local"))
+    f = os.path.join(root, "cad_local", "Ringed.json")
+    with open(os.path.join(_dir33, "Ringed.json"), encoding="utf-8") as fh, open(f, "w", encoding="utf-8") as out:
+        json.dump(change(json.load(fh)), out)
+    with _mock33.patch.multiple(_rb33, ROOT=root, SRC=os.path.join(root, "src"),
+                                fetch=lambda url, to, expect=None: _sh33.copy(os.path.join(_dir33, "Ringed.zip"), to)):
+        told = _rb33.pull("Ringed", {"resource": "https://example.test/Ringed.zip"}, force_all=force_all)
+    with open(f, encoding="utf-8") as fh:
+        got = {k: ["".join(p for p, ring in _plots33.items() if ring[0] == [round(c, 5) for c in x[0]]) for x in
+                   r.get("rings") or []] for k, r in json.load(fh).items() if isinstance(r, dict)}
+    return told, got
+
+
+_now33 = _rings33()
+_unhashed33 = _rings33(lambda c: {k: {f: v for f, v in r.items() if f != "_geom_id"}
+                                  for k, r in c.items() if "~" not in k})
+with open(os.path.join(_dir33, "Ringed.json"), encoding="utf-8") as _fh33:
+    _at33 = {k: "A" if r["location.lon"] < -97.95 else "B" for k, r in json.load(_fh33).items() if k in ("7", "7~1")}
+check(_now33 == ((4, 4), {**{k: [p] for k, p in _at33.items()}, "8": ["C"], "9": ["D"]})
+      and set(_at33.values()) == {"A", "B"} and _unhashed33 == ((3, 3), {"7": ["A", "B"], "8": ["C"], "9": ["D"]}),
+      f"two tracts numbered alike each get their own outline, a parcel known by its property number alone gets one, "
+      f"and so does one of the second shapefile, once; a file from before the drawings were hashed has all of a "
+      f"number's ({_now33[1]}; {_unhashed33[1]})")
+_box33 = {p: [[*c] for c in ring] for p, ring in _plots33.items()}
+_anew33 = {"drawn anew since": lambda c: {k: {**r, "_geom_id": "another"} for k, r in c.items()},
+           "before the hashes": lambda c: {
+               "_about": "a mark of the file", **{k: {f: v for f, v in r.items() if f != "_geom_id"}
+                                                  for k, r in c.items()}},
+           "its places moved": lambda c: {k: {**r, "location.lon": -97.5} for k, r in c.items()}}
+_again33 = {k: _rings33(f) for k, f in _anew33.items()}
+_gone33 = [_rings33(lambda c: {k: {**r, "_geom_id": "another", **({"location.lon": lon} if k == "7~1" else {})}
+                               for k, r in c.items()}) for lon in (-97.5, None)]
+_mixed33 = _rings33(lambda c: {"7~2": {**c["9"], "parcel.source_apn": "7"},
+                               **{k: {**r, "rings": [_box33[p] for p in ("AB" if k == "7" else _at33.get(k, "D"))]}
+                                  for k, r in c.items() if k != "9"}}, force_all=False)
+check(all(v == _now33 for v in _again33.values()) and _gone33 == [((4, 3), {**_now33[1], "7~1": []})] * 2
+      and _mixed33 == ((1, 1), {"7~2": [], "7": [_at33["7"]], "7~1": [_at33["7~1"]], "8": ["D"]}),
+      f"  a county that the State has drawn anew since, or one from before the hashes, gives each of a number's tracts "
+      f"the outline that lies on it, a drawing that lies on none goes to none, and a number that was given the "
+      f"outlines of all its tracts is asked for anew ({_again33}; {_gone33[0][1]}; {_mixed33})")
+
+# a county's file may hold the State's own figure, and the older roll beside it is measured
+_acr33 = [5.0, 10.0, 20.0, 40.0, 80.0]
+_curr33 = {f"P{i}": {"_owner": "MADE UP LAND LLC", "parcel.gross_acres": a * 4046.8564224,
+                     "location.lon": -98.5 + i / 50, "location.lat": 30.5} for i, a in enumerate(_acr33)}
+_prev33 = {f"P{i}": (_rdiff33.norm_owner("MADE UP LAND LLC"), a * (2 if i == 4 else 1), -98.5 + i / 50, 30.5)
+           for i, a in enumerate(_acr33)}
+_pair33 = [_rdiff33.unit_by_number({k: _curr33[k] for k in list(_curr33)[:n]}, _prev33) for n in (2, 3)]
+_curr33 |= {"P5": {**_curr33["P0"], "parcel.gross_acres": None}, "P6": {**_curr33["P0"], "parcel.gross_acres": 0},
+            "P7": _curr33["P1"], "P8": _curr33["P1"], "NEW": {**_curr33["P0"], "location.lat": 31.0}}
+_prev33 |= {"P5": _prev33["P0"], "P6": _prev33["P0"], "P7": (_prev33["P1"][0], None, -98.48, 30.5),
+            "P8": (_prev33["P1"][0], 0, -98.48, 30.5)}
+with _ctx33.redirect_stdout(_io33.StringIO()):
+    _two_33, _ = _rdiff33.diff({k: dict(v) for k, v in _curr33.items()}, _prev33, "2024-02")
+_like33 = _rdiff33.unit_by_number(_curr33, {k: (o, a and a * 3930.0, x, y) for k, (o, a, x, y) in _prev33.items()})
+check({k: r["parcel.roll_acres_prev"] for k, r in _two_33.items() if "parcel.roll_acres_prev" in r}
+      == {"P4": round(160.0 * 4046.8564224, 3)} and _pair33 == [(1.0, 2), (4046.8564224, 3)] and _like33 == (1.0, 5),
+      "of a county whose file holds square metres, against an older roll that is measured, only the parcel that was "
+      "divided is said to have had other acres")
+
+# the tract next door: whether the polygon under a tract's point is the tract's is judged by its own measure
+_next33 = [_as33.build([{"county": "Llano", "apn": "7-1", "parcel.gross_acres": _one33 * f, "location.lon": -97.995,
+                         "location.lat": 30.005}],
+                       [{"county": "LLANO", "prop_id": "500", "rings": [_sq33(-98, 30)], "owner": ""}],
+                       -97.995, 30.005)[0][0]["_approx"] for f in (1.0, 0.6, 0.4, 2.1)]
+check(_next33 == [False, False, True, True],
+      f"a parcel under another number is taken for the tract where its outline measures between half and twice the "
+      f"tract's acres, whatever unit the State's service files ({_next33})")
+
+# the audit's probe names what the State's field holds
+_probe33 = {}
+for _k33, (_v33, _u33) in _labels33.items():
+    _archive33("Probe", [({"PROP_ID": str(i), "GIS_AREA": _v33 and _v33 * _acres33(_sq33(-98, 30, d)) / _one33},
+                          [_sq33(-98, 30, d)]) for i, d in enumerate((0.01, 0.02, 0.03))])
+    with _mock33.patch.multiple(_sp33, catalogue=lambda: [{"resource": "Probe.zip"}], county_of=lambda r: "Probe",
+                                fetch=lambda url, to, expect=None: _sh33.copy(os.path.join(_dir33, "Probe.zip"), to)), \
+            _mock33.patch.object(_aa33, "ROOT", _tf33.mkdtemp(dir=_dir33)):
+        _probe33[_k33] = _aa33.probe_source("Probe") or {}
+_real33, _hurt33 = _li33.shape_rings, iter([True])
+_archive33("Probe", [({"PROP_ID": str(i), "GIS_AREA": _one33}, [_sq33(-98, 30)]) for i in range(3)])
+with _mock33.patch.multiple(_sp33, catalogue=lambda: [{"resource": "Probe.zip"}], county_of=lambda r: "Probe",
+                            fetch=lambda url, to, expect=None: _sh33.copy(os.path.join(_dir33, "Probe.zip"), to)), \
+        _mock33.patch.object(_aa33, "ROOT", _tf33.mkdtemp(dir=_dir33)), \
+        _mock33.patch.object(_li33, "shape_rings", lambda s: [][0] if next(_hurt33, False) else _real33(s)):
+    _probe33["hurt"] = _aa33.probe_source("Probe") or {}
+check(_probe33["hurt"].get("n") == 2 and "agrees with geometry" in _probe33["acres"].get("cause", "")
+      and "square metres" in _probe33["metres"].get("cause", "")
+      and "square feet" in _probe33["feet"].get("cause", "") and "no measurable" in _probe33["nothing"].get("error", "")
+      and _probe33["acres"]["n"] == 3 and abs(_probe33["metres"]["median"] - 4046.856) < 0.01,
+      f"the audit's probe says what a county's own area field holds, past a polygon that cannot be read "
+      f"({ {k: p.get('cause') or p.get('error') for k, p in _probe33.items()} })")
+
+# the county inventory and the reconciliation read the same archive through the same reader
+_inv33 = _archive33("Inv", [({"PROP_ID": "1", "LEGAL_AREA": "10", "GIS_AREA": 5.0}, [_sq33(-98, 30)]),
+                            ({"PROP_ID": "1", "LEGAL_AREA": "12", "GIS_AREA": 5.0}, [_sq33(-98, 30)]),
+                            ({"PROP_ID": "0", "GEO_ID": "G1"}, [_sq33(-97.9, 30)]),
+                            ({"PROP_ID": "0"}, [_sq33(-97.8, 30)])],
+                    [({"PROP_ID": "1", "GEO_ID": "G9"}, [_merc33(_sq33(-97.7, 30, 0.02))]), ({"PROP_ID": "2"}, None)])
+_sm33, _n33 = _ci33.read_stratmap(_inv33)
+_far33 = _acres33(_sq33(-97.7, 30, 0.02))
+from pyproj import Transformer as _Tr33
+_alb33 = _Tr33.from_crs(4269, 5070, always_xy=True)
+_sg33 = _cr33.stratmap_shapes(_inv33, lambda x, y, z=None: _alb33.transform(x, y))
+check(_n33 == 6 and set(_sm33) == set(_sg33) == {"1", "geo:G1", "row:4", "2"} and _sm33["1"]["legal"] == 12.0
+      and _near33(_sm33["1"]["gis"], _one33 + _far33) and _sm33["1"]["gis_parts"] == 2
+      and _sm33["1"]["geo_ids"] == {"G9"}
+      and _sm33["2"]["gis"] is None and _sm33["row:4"]["gis_parts"] == 1
+      and _near33(_sg33["1"]["geom"].area / 4046.8564224, _one33 + _far33, 1e-4) and _sg33["1"]["rows"] == 3
+      and _sg33["2"]["geom"] is None and _sg33["geo:G1"]["placeholder"] is True,
+      f"the county inventory adds up a parcel's outlines over both shapefiles, each drawing once, and the "
+      f"reconciliation lays the same land out ({_sm33['1']['gis']:,.2f} acres in {_sm33['1']['gis_parts']} parts)")
+check((_ci33.to_acres(4046.8564224, "SQUARE METER"), _ci33.to_acres(43560, "SQUARE FOOT"),
+       _ci33.to_acres(43560, "sqft"), _ci33.to_acres(7, "ACRES"), _ci33.to_acres(0, "ACRES"))
+      == (1.0, 1.0, 1.0, 7.0, None) and [_li33.unit_acres(43560.0, u) for u in ("SF", "ft2", "Acres", None)]
+      == [1.0, 1.0, 43560.0, 43560.0],
+      "  and a recorded area said to be in square metres is not read as square feet")
+
+# one county by hand goes through the same converter
+_was33 = os.getcwd(); os.chdir(_tf33.mkdtemp(dir=_dir33))
+try:
+    with _mock33.patch.object(_tx33, "find_resource", lambda fips, year: f"https://example.test/{fips}_{year}.zip"), \
+            _mock33.patch.object(_tx33, "download",
+                                 lambda url, to: _sh33.copy(os.path.join(_dir33, "Fake6.zip"), to)), \
+            _mock33.patch.object(sys, "argv", ["txgio_pull.py", "comal", "--year", "2025"]), \
+            _ctx33.redirect_stdout(_io33.StringIO()):
+        _tx33.main()
+    with open(os.path.join("cad_local", "Comal.json"), encoding="utf-8") as _fh33:
+        _byhand33 = json.load(_fh33)
+finally:
+    os.chdir(_was33)
+check({k: r["parcel.gross_acres"] for k, r in _byhand33.items()} ==
+      {k: r["parcel.gross_acres"] for k, r in _two33.items()},
+      f"txgio_pull.py's one county and the whole State's go through one converter ({len(_byhand33)} parcels, both "
+      f"halves)")
+
+# the portal: is the outline that came back the tract's own?
+_drawn33 = {"prop_id": "157061", "matched": False, "rings": [_sq33(-98, 30)], "gis_acres": 1069520.3, "vertices": 5}
+_roll33 = _co33["P0"]["parcel.gross_acres"]
+check(_ol33.confirmed(_drawn33, _roll33) == "area" and _ol33.confirmed(_drawn33, _roll33 * 1.001) is None
+      and _ol33.confirmed(_drawn33, 1069520.3) == "area" and _ol33.confirmed(_drawn33, None) is None
+      and _ol33.confirmed({**_drawn33, "rings": []}, _roll33) is None
+      and _ol33.confirmed({**_drawn33, "matched": True}, None) == "id",
+      f"an outline under another number is the tract's own where it measures the tract's {_roll33:,.3f} acres, and may "
+      f"be a neighbour's where it is one part in a thousand off; a county file from before is known by the State's "
+      f"figure")
+_sh33.rmtree(_dir33, ignore_errors=True)
 
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates

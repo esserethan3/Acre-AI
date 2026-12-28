@@ -11,8 +11,8 @@ and the docstrings of the QA tools.
   because GDAL has no wheels on the operator's Python 3.14 machine (`stratmap_convert.py` uses pyshp; `landoverlay.py`
   and `tx_geom.py` need no GDAL or shapely).
 - **Optional** (`requirements-optional.txt`): duckdb, pyarrow (the index), fastapi, uvicorn, python-multipart, httpx2 (the
-  portal), fiona (`txgio_pull`), osmium (the OSM road build), construct/tabulate (the BRACS Access reader), brotli (some
-  districts' proxies), py7zr (GAM grids).
+  portal), fiona (counting a licensed export's formats in `county_inventory.py`), osmium (the OSM road build),
+  construct/tabulate (the BRACS Access reader), brotli (some districts' proxies), py7zr (GAM grids).
 - **Data stores**: files (`data/`, `cad_local/`), Parquet + DuckDB (the index), SQLite (the portal), PostGIS
   (`platform/docker-compose.yml`, `platform/db/schema.sql`: `parcels` + `parcel_scores`) for the older per-county path.
 - **Front ends**: the static MapLibre map (`platform/app/`, vendored, no remote style — degrades to a blank ground if

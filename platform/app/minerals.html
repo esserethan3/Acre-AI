@@ -482,7 +482,7 @@ const PRETTY = {
   OWNER_NAME: 'Owner', owner: 'Owner', SITUS_ADDR: 'Situs', address: 'Situs',
   GIS_AREA: 'Acres', acres: 'Acres', LEGAL_AREA: 'Legal acres', id: 'Prop ID',
   MKT_VALUE: 'Market value', LAND_VALUE: 'Land value', IMP_VALUE: 'Improvements',
-  LEGAL_DESC: 'Legal', MAIL_STAT: 'Mail state', DATE_ACQ: 'Acquired', COUNTY: 'County',
+  LEGAL_DESC: 'Legal', MAIL_STAT: 'Mail state', DATE_ACQ: 'Roll received by the State', COUNTY: 'County',
   Prop_ID: 'Prop ID', GEO_ID: 'Geo ID', LEASE_NO: 'Lease no.', LEASE_STATUS: 'Status',
   LESSEE: 'Lessee', LESSOR: 'Lessor', OPERATOR: 'Operator', ACRES: 'Acres',
   EFFECTIVE_DATE: 'Effective', EXPIRE_DATE: 'Expires', PRIMARY_TERM: 'Primary term',
@@ -508,8 +508,8 @@ const ACRE_FIELDS = new Set(['GIS_AREA', 'gis_area', 'acres', 'LEGAL_AREA', 'ACR
 const ID_FIELDS = new Set(['Prop_ID', 'PROP_ID', 'id', 'GEO_ID', 'FIPS', 'fips',
                            'LEASE_NO', 'LEASE_NUMBER', 'TRACT', 'OBJECTID']);
 
-/* StratMap ships DATE_ACQ as YYYYMMDD (occasionally YYYYMM) — the same format
-   txgio_pull.tenure_years parses. Rendered raw it reads as a serial number. */
+/* StratMap ships DATE_ACQ as YYYYMMDD (occasionally YYYYMM): the day the State
+   received the county's roll, not a deed's. Rendered raw it reads as a serial number. */
 function prettyDate(v) {
   const s = String(v).trim();
   if (/^\d{8}$/.test(s)) return `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6)}`;

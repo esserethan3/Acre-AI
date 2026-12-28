@@ -6876,6 +6876,11 @@ record cites by hash is on `main`.
   The check came with #369 and could have failed on any run since. The same job, run again on the same commit, passed
   from 21:51 to 22:11 UTC: every suite and the type check, in 19.4 minutes. The suite has sent nothing to a webhook
   since the change that brings this record.
+- *2026-12-28, #372:* the data room's reader knows more of the words that papers use, `03b2edf8`. `checks.sh` passed in
+  full, ending at 22:43 UTC. Its smoke job, tests run 3859 (id 52401559645), passed every step from 22:43 to 22:47 UTC,
+  in 3.8 minutes, on its first attempt: its checkout took 58 seconds. #372 merged with a merge commit, `3e221f05`, at
+  22:54 UTC. The push that merged it ran the full job, run 3860 (id 52403288651), from 22:54 to 23:13 UTC: every suite
+  and the type check passed, in 19.1 minutes, against the 19.4 of run 3858's second attempt.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

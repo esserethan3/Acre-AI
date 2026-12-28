@@ -4,7 +4,7 @@ The engine (repo root) produces free per-county parcel data; the platform (here)
 stores it in PostGIS and shows it on the map. End to end:
 
 ```bash
-# 1. Pull a county's parcels for free (repo root). Needs: pip install fiona
+# 1. Pull a county's parcels for free (repo root). Needs: pip install -r requirements.txt
 python3 txgio_pull.py Comal            # -> cad_local/Comal.json
 
 # 2. Bring up PostGIS (engine schema) + the map (in platform/)

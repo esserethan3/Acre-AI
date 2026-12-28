@@ -34,6 +34,15 @@ affected set: 51, matching the original count. A ratio cannot do this job —
 Motley claims 15x its own area and is NOT reprojected, because its inflation is
 the separate overlapping-records defect.
 
+WHAT ELSE IT PUTS RIGHT IN A COUNTY FILE MADE BEFORE 2026-12-28 (stratmap_convert
+reads each of these rightly since, so a file made since is passed over):
+
+  * eight counties whose GIS_AREA was square feet over square metres (fix_ft2);
+    the corrections go by the RECORD, since a file can hold both kinds: rows of
+    the first conversion, and beside them rows that deficit_repair added later;
+  * an acreage larger than a parcel can be in its county (drop_impossible);
+  * an owner's years that are the age of the State's file (drop_tenure).
+
 APPLIED ONCE. `_mercator_area_corrected` is stamped on write and refuses a
 second pass; a correction applied twice is worse than one never applied,
 because nothing downstream would ever look wrong enough to notice.
@@ -52,11 +61,31 @@ MARK = "_mercator_area_corrected"
 SRC_MARK = "_reprojected"
 IMPOSSIBLE_MARK = "_impossible_acres_dropped"
 FT2_MARK = "_area_unit_corrected"
+ONE_FIGURE = 20                 # this many parcels with one and the same tenure are no coincidence
+LOT_AC = 0.5                    # a town lot is under this: 19 to 86 % of the accounts in each county of fix_ft2 ...
+LOT_SHARE = 0.10                # ... and 0.2 to 6 % of them where every figure stands 10.76 times too high
 
 
 def factor(lat: float) -> float:
     """cos²(latitude) — the inverse of Web Mercator's area scale factor."""
     return math.cos(math.radians(lat)) ** 2
+
+
+def right_already(rec: dict) -> bool:
+    """Whether a record's acres were right when it was written: the converter has corrected the plane and the unit
+    itself since 2026-08-28, and written the hash of the drawing since 2026-09-12; the large tracts' acres are
+    measured."""
+    return bool(rec.get("_geom_id") or rec.get("parcel.gross_acres_method"))
+
+
+def undivided(data: dict) -> list[dict]:
+    """The records of a county file of STRATMAP_ACRE_FIX that hold square feet over square metres. None where a tenth of
+    the accounts are lots of under half an acre: those are acres, and such a file was made between the day the converter
+    began to divide and the day it began to leave a trace of itself. Divided once more they would be ten times too
+    small."""
+    left = [r for r in data.values() if isinstance(r, dict) and not right_already(r)
+            and isinstance(r.get("parcel.gross_acres"), (int, float)) and r["parcel.gross_acres"] > 0]
+    return left if sum(r["parcel.gross_acres"] < LOT_AC for r in left) <= LOT_SHARE * len(left) else []
 
 
 def plan(path: str) -> dict | None:
@@ -72,7 +101,7 @@ def plan(path: str) -> dict | None:
         return {"county": name, "already": True, "n": 0, "before": 0.0, "after": 0.0}
     n, before, after, skipped = 0, 0.0, 0.0, 0
     for r in d.values():
-        if not isinstance(r, dict):
+        if not isinstance(r, dict) or right_already(r):
             continue
         a, lat = r.get("parcel.gross_acres"), r.get("location.lat")
         if not isinstance(a, (int, float)) or not isinstance(lat, (int, float)):
@@ -92,7 +121,7 @@ def apply_to(path: str) -> tuple[int, int]:
         return (0, 0)
     n, skipped = 0, 0
     for r in data.values():
-        if not isinstance(r, dict):
+        if not isinstance(r, dict) or right_already(r):
             continue
         a, lat = r.get("parcel.gross_acres"), r.get("location.lat")
         if not isinstance(a, (int, float)):
@@ -110,26 +139,43 @@ def apply_to(path: str) -> tuple[int, int]:
 def fix_ft2(path: str, k: float) -> int:
     """Divide out the square-feet defect for a county that was measured to have it.
 
-    Driven by landingest.STRATMAP_ACRE_FIX, which is the same table the
-    converter reads, so a re-convert and a repair cannot disagree about who is
-    affected. Every entry there was measured against its own shapefile by
-    `acreage_audit.py --probe`; none was inferred from a county-level ratio,
-    because duplication inflates a county sum the same way a unit error does.
+    Driven by landingest.STRATMAP_ACRE_FIX. Every entry there was measured
+    against its own shapefile by `acreage_audit.py --probe`; none was inferred
+    from a county-level ratio, because duplication inflates a county sum the same
+    way a unit error does. The converter measures the outlines now and marks the
+    file of such a county, so that a new file is not divided; of a file without
+    the mark only the records are that hold the wrong unit (undivided), and a
+    file that has none is left as it is.
     """
     data, stamp = cadio.read(path)
-    if data.get(FT2_MARK):
+    wrong = [] if data.get(FT2_MARK) else undivided(data)
+    for r in wrong:
+        r["parcel.gross_acres"] = round(r["parcel.gross_acres"] / k, 3)
+    if wrong:
+        data[FT2_MARK] = True
+        cadio.write(path, data, stamp)
+    return len(wrong)
+
+
+def drop_tenure(path: str, apply: bool) -> int:
+    """Take out an `ownership.tenure_years` that is one figure for the whole county.
+
+    The State's DATE_ACQ was read as the day the owner took title, wherever a file
+    held it as digits (the 2026 files hold a date). Its schema says "the date TxGIO
+    acquired this data": one day for every row of a county. So every parcel of such
+    a county was "held 1.6 years" and lost twelve points of its acquisition score
+    as one unlikely to trade again. A file that was added to on a later day holds
+    two or three such figures ("held 1.5 years" on most). A file with real deed
+    dates has a spread of them (activity_bulk.TENURE_DISTINCT) and is left as it is."""
+    from activity_bulk import TENURE_DISTINCT
+    lite, stamp = cadio.read_lite(path, ("ownership.tenure_years",))
+    told = [r["ownership.tenure_years"] for r in lite.values()
+            if isinstance(r, dict) and r.get("ownership.tenure_years") is not None]
+    if len(told) < ONE_FIGURE or len(set(told)) >= TENURE_DISTINCT:
         return 0
-    n = 0
-    for r in data.values():
-        if not isinstance(r, dict):
-            continue
-        a = r.get("parcel.gross_acres")
-        if isinstance(a, (int, float)) and a > 0:
-            r["parcel.gross_acres"] = round(a / k, 3)
-            n += 1
-    data[FT2_MARK] = True
-    cadio.write(path, data, stamp)
-    return n
+    if apply:
+        cadio.stamp(path, {}, stamp, drop=("ownership.tenure_years",))
+    return len(told)
 
 
 def drop_impossible(path: str, area: float) -> int:
@@ -214,7 +260,7 @@ def main() -> None:
         ta = sum(x["after"] for x in todo)
         sk = sum(x["skipped"] for x in todo)
         print(f"\ntotal {tb:,.0f} -> {ta:,.0f} acres "
-              f"({(1-ta/tb)*100:.1f}% removed across {len(todo)} counties)")
+              f"({(1-ta/tb)*100 if tb else 0:.1f}% removed across {len(todo)} counties)")
         if sk:
             print(f"{sk:,} parcel(s) carry acreage but no latitude and are left "
                   f"as published — the correction needs the parcel's own latitude")
@@ -227,14 +273,11 @@ def main() -> None:
         if not os.path.exists(q):
             continue
         try:
-            with open(q, encoding="utf-8") as fh:
-                head = json.load(fh)
-        except (OSError, json.JSONDecodeError):
+            head = cadio.load(q)               # plain, or gzipped at rest: a finished county is
+        except (OSError, ValueError):
             continue
-        if not head.get(FT2_MARK):
-            ft2.append((c, k, sum(1 for v in head.values()
-                                  if isinstance(v, dict)
-                                  and isinstance(v.get("parcel.gross_acres"), (int, float)))))
+        if not head.get(FT2_MARK) and (wrong := undivided(head)):
+            ft2.append((c, k, len(wrong)))
     if ft2:
         print(f"\nsquare-feet defect: {len(ft2)} county(ies) not yet corrected")
         for c, k, n in ft2:
@@ -248,7 +291,22 @@ def main() -> None:
                 print(f"  {c}: {e}")
         print(f"  corrected {tot:,} parcels")
 
-    # Third pass: values no projection can explain.
+    # Third pass: the State's own date taken for every owner's deed.
+    told, aged = 0, []
+    for p in paths:
+        try:
+            n = drop_tenure(p, args.apply)
+        except (cadio.Clobbered, OSError, ValueError) as e:
+            print(f"  {os.path.basename(p)[:-5]}: {e}")
+            continue
+        if n:
+            told += n
+            aged.append(os.path.basename(p)[:-5])
+    if aged:
+        print(f"\nowners' years that are the age of the State's file: {told:,} parcels in {len(aged)} county(ies)"
+              + (", taken out" if args.apply else ""))
+
+    # Fourth pass: values no projection can explain.
     ref = {}
     try:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

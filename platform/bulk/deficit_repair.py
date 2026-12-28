@@ -28,11 +28,15 @@ unmeasured, so the product says "not measured" about it rather than borrowing a
 neighbour's numbers — until the intake chain re-stamps the county
 (`intake_chain.py --counties <C> --redo <passes>`).
 
-The enriched file is streamed, not loaded: one record in memory at a time,
-the scratch conversion held whole. The archive and the scratch file are
-deleted after the merge unless --keep. A county whose archive, scratch file and
-a copy of its enriched file would not fit in the free disk is skipped and
-named. Donley is not in TxGIO's collection and cannot be repaired from here.
+HARRIS, TOO, SINCE 2026-12-28. The State files that county in two shapefiles,
+and until then the first alone was read, 542,330 of 1,546,774 rows. Its west
+half comes the same way: `--county Harris --redo`, then the intake chain.
+
+Both files are streamed, not loaded: one record in memory at a time. The archive
+and the scratch file are deleted after the merge unless --keep. A county whose
+archive, scratch file and a copy of its enriched file would not fit in the free
+disk is skipped and named. Donley is not in TxGIO's collection and cannot be
+repaired from here.
 """
 from __future__ import annotations
 import argparse, json, os, shutil, sys, tempfile, time
@@ -49,7 +53,8 @@ CAD = os.path.join(ROOT, "cad_local")
 SCRATCH = os.path.join(SP.SRC, "repair")
 LEDGER = os.path.join(CAD, "deficit_repair.json")
 NOTE = ("added {day} by deficit_repair from {src}: a parcel the pre-ledger converter dropped "
-        "(a second ground under a shared key, or a key it lost); carries no pass fields until the county is re-stamped")
+        "(a second ground under a shared key, a key it lost or a shapefile it did not read); carries no pass fields "
+        "until the county is re-stamped")
 
 
 def ledger() -> dict:
@@ -78,10 +83,8 @@ def merge(county: str, scratch_json: str, src_name: str, cad_dir: str = CAD) -> 
     """Stream the enriched file to a temp copy, appending every scratch key it
     lacks. Returns the counts. Refuses a clobber the way cadio.write does."""
     path = os.path.join(cad_dir, f"{county}.json")
-    with open(scratch_json, encoding="utf-8") as fh:
-        fresh = json.load(fh)
     stamp = cadio.stamp_of(path)
-    have = set()
+    have, fresh = set(), set()
     on_disk = 0
     d = os.path.dirname(os.path.abspath(path))
     gz = cadio._keep_gz(path)
@@ -97,10 +100,12 @@ def merge(county: str, scratch_json: str, src_name: str, cad_dir: str = CAD) -> 
                 have.add(apn); on_disk += 1
                 fh.write(("" if first else ",") + json.dumps(apn) + ":" + json.dumps(rec, separators=(",", ":")))
                 first = False
-            for apn, rec in fresh.items():
+            for apn, rec in cadio.iter_records(scratch_json):
+                if not isinstance(rec, dict):                   # a mark of the whole file is no parcel
+                    continue
+                fresh.add(apn)
                 if apn in have:
                     continue
-                rec = dict(rec)
                 rec["parcel.repair_note"] = note
                 fh.write(("" if first else ",") + json.dumps(apn) + ":" + json.dumps(rec, separators=(",", ":")))
                 first = False

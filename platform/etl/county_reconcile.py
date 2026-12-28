@@ -30,7 +30,8 @@ not hold, and how big each is. Writes data/inventory/<county>_reconciliation.csv
 and a summary into <county>_inventory.json under "reconciliation".
 """
 from __future__ import annotations
-import argparse, csv, json, os, sys, tempfile, zipfile
+import argparse, csv, json, os, sys, zipfile
+from typing import Any
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 for _p in (ROOT, os.path.join(ROOT, "platform", "bulk"), os.path.dirname(os.path.abspath(__file__))):
@@ -61,38 +62,33 @@ def classify(area: float, inter_best: float, inter_total: float, best_area: floa
 def stratmap_shapes(zip_path: str, to_alb) -> dict:
     """{inventory key: (geometry in EPSG:5070, legal acres, gis acres, n rows)} keyed the way
     county_inventory keys StratMap."""
-    import fiona
     from shapely.geometry import shape
     from shapely.ops import transform, unary_union
-    groups, n = {}, 0
-    with tempfile.TemporaryDirectory() as tmp:
-        with zipfile.ZipFile(zip_path) as z:
-            shp = [m for m in z.namelist() if m.endswith(".shp")][0]
-            for ext in (".shp", ".shx", ".dbf", ".prj", ".cpg"):
-                if shp[:-4] + ext in z.namelist():
-                    z.extract(shp[:-4] + ext, tmp)
-        with fiona.open(os.path.join(tmp, shp)) as src:
-            for f in src:
-                n += 1
-                p = f["properties"]
-                pid = str(p.get("PROP_ID") or "").strip()
-                geo = str(p.get("GEO_ID") or "").strip()
-                if pid.lower() in ci.PLACEHOLDER_IDS:
-                    pid = ""
-                key = pid or (f"geo:{geo}" if geo else f"row:{n}")
-                g = groups.setdefault(key, {"geoms": [], "legal": None, "gis": 0.0, "rows": 0, "placeholder": not pid})
-                g["rows"] += 1
-                la = ci.to_acres(p.get("LEGAL_AREA"), p.get("LGL_AREA_U"))
-                if la is not None:
-                    g["legal"] = max(g["legal"] or 0.0, la)
-                if f["geometry"]:
-                    try:
-                        geom = transform(to_alb, shape(f["geometry"]))
-                        if not geom.is_valid:
-                            geom = geom.buffer(0)
-                        g["geoms"].append(geom)
-                    except Exception:
-                        pass
+    from landingest import normalise_lonlat
+
+    def degrees(x, y, _z=None):
+        lon, lat = normalise_lonlat(float(x), float(y))
+        return lon, lat
+
+    groups = {}
+    with zipfile.ZipFile(zip_path) as z:
+        for key, p, outline in ci.stratmap_rows(z):
+            g = groups.setdefault(key, {"geoms": [], "legal": None, "rows": 0, "placeholder": not p["PROP_ID"]})
+            g["rows"] += 1
+            la = ci.to_acres(p.get("LEGAL_AREA"), p.get("LGL_AREA_U"))
+            if la is not None:
+                g["legal"] = max(g["legal"] or 0.0, la)
+            if outline is None or not outline.points:
+                continue
+            try:
+                drawn: Any = outline.__geo_interface__
+                geom = shape(drawn)
+                if abs(outline.points[0][0]) > 180:             # a county filed on the Mercator plane, in metres
+                    geom = transform(degrees, geom)
+                geom = transform(to_alb, geom)
+                g["geoms"].append(geom if geom.is_valid else geom.buffer(0))
+            except Exception:                                   # an outline that is no polygon, or no place in Texas
+                pass
     out = {}
     for k, g in groups.items():
         geom = unary_union(g["geoms"]) if g["geoms"] else None

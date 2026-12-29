@@ -1,0 +1,84 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  LCRA Highland Lakes Watershed Ordinance, as amended, effective January 1, 2022
+Served at: https://www.lcra.org/download/highland-lakes-watershed-ordinance/?wpdmdl=11765
+Read on:   2026-12-29: 46 pages, 8,180,336 bytes
+sha256:    0f40df342573dff0a7fdea858d06d1727e147035f5b8c31d3165a85c5680baef
+Not here:  everything else: the definitions, the rules on quarries and mines, the application's contents, enforcement
+           and the Ordinance Map. The numbered headings above some lists are not in the text layer.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 1 ------------------------------------------------------------
+  LOWER COLORADO RIVER AUTHORITY
+HIGHLAND LAKES WATERSHED ORDINANCE
+       Effective Date: Jan. 1, 2022
+
+---- page 5 (1) ------------------------------------------------------------
+Section 1.    TITLE AND SCOPE
+This Ordinance shall be known and may be cited as the LCRA Highland Lakes Watershed
+Ordinance. This Ordinance shall apply to Development and Quarry/Mine Activities occurring above
+the Regulated Pool Elevation of the Highland Lakes, including the Lake Travis watershed in Travis
+County, the portions of Burnet County and Llano County in the Colorado River Watershed identified
+on the official Ordinance Map, adopted as part of the Ordinance. See Attachment 1 – Ordinance
+Map.
+
+---- page 11 (7) ------------------------------------------------------------
+Section 4.    PERMIT DETERMINATION
+
+4.1    Development Activity
+
+(a)    Exemptions.
+The following are exempt from the provisions of this Ordinance and are not required to file an
+application for or obtain a Permit pursuant to this Ordinance:
+
+(b)    Written Notification.
+Landowners or Land Users who conduct Development or Redevelopment within the area subject to
+the jurisdiction of this Ordinance shall be allowed to conduct such activities without obtaining a
+Permit provided that the Development or Redevelopment:
+
+---- page 12 (8) ------------------------------------------------------------
+a. Development or Redevelopment located on a property that obtained final plat approval
+   from a governmental entity prior to February 1, 1990, in the Lake Travis watershed in
+   Travis County, or June 1, 1992, in Llano County or Burnet County in the Colorado River
+   Watershed; provided that the subject property has not been replatted after February 1,
+   1990 in Travis County or June 1, 1992 in Burnet and Llano counties;
+b. Development, including a Single-family Residence that creates less than 10,000 square
+   feet of Impervious Cover and less than one acre of land is Disturbed;
+c. Development of a Single-family Residence that creates more than 10,000 square feet of
+   Impervious Cover, less than one acre of land is Disturbed and the Site complies with the
+   downstream buffer guidelines found in the LCRA Technical Manual;
+d. Existing Development; or
+e. Redevelopment that results in a cumulative increase in Impervious Cover of less than
+   10,000 square feet and less than one acre of land is Disturbed.
+
+---- page 15 (11) ------------------------------------------------------------
+All Development required to obtain a Development Permit shall achieve the following performance
+standards:
+
+(a)   Pre-development Planning.
+A pre-development/concept plan meeting attended by the Applicant and LCRA is required prior to
+permit application for all Single-family Development greater than 20 acres in area and all
+Commercial Development greater than three acres in area.
+
+[…]
+a. Having site gross Impervious Cover of 15 percent or less and cluster development
+
+---- page 16 (12) ------------------------------------------------------------
+               sections of 20 percent or less gross Impervious Cover; and
+            b. Having a street and draining network designed to preserve existing drainage patterns
+               and maintain sheet flow.
+
+            a. Having a developed area of less than three acres in area or site gross Impervious
+               Cover of 15 percent or less may achieve compliance with this section through the use
+               of vegetated filter strips and flow spreading methodologies as identified in the LCRA
+               Technical Manual.
+
+(c)   Buffer Zones.
+Buffer Zones are intended to protect waterways and aquatic resources from the short and long term
+impacts of Development activities. Buffer Zones shall remain free of construction, Development, or
+other alterations except for utility and roadway crossings, low impact park development, and
+stormwater detention structures designed in accordance with the Technical Manual. The number of
+crossings through Buffer Zones shall be minimized according to the guidance located in the
+Technical Manual. Stormwater treatment facilities, golf courses, septic systems or wastewater
+irrigation may not be located in the Buffer Zone. Stormwater discharge from the Development shall
+be dispersed into overland patterns before reaching the Buffer Zone.

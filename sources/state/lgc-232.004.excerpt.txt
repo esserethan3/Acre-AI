@@ -1,0 +1,33 @@
+EXCERPT. Two sections of the Texas Local Government Code, whole, copied from the State's own print of the code.
+
+Served at: https://tcss.legis.texas.gov/resources/LG/htm/LG.232.htm (the text behind https://statutes.capitol.texas.gov/Docs/LG/htm/LG.232.htm)
+Read on:   2026-12-29: 380,316 bytes
+sha256:    0708ec2aae2283f5ec800492547f5f3c875c10275165263183dd515a4bda404e (of the whole chapter as served that day)
+
+Sec. 232.004. BOND REQUIREMENTS. If the commissioners court requires the owner of the tract to execute a bond, the
+owner must do so before subdividing the tract unless an alternative financial guarantee is provided under Section
+232.0045. The bond must:
+(1) be payable to the county judge of the county in which the subdivision will be located or to the judge's successors
+in office;
+(2) be in an amount determined by the commissioners court to be adequate to ensure proper construction of the roads
+and streets in and drainage requirements for the subdivision, but not to exceed the estimated cost of construction of
+the roads, streets, and drainage requirements;
+(3) be executed with sureties as may be approved by the court;
+(4) be executed by a company authorized to do business as a surety in this state if the court requires a surety bond
+executed by a corporate surety; and
+(5) be conditioned that the roads and streets and the drainage requirements for the subdivision will be constructed:
+(A) in accordance with the specifications adopted by the court; and
+(B) within a reasonable time set by the court.
+Acts 1987, 70th Leg., ch. 149, Sec. 1, eff. Sept. 1, 1987. Amended by Acts 1989, 71st Leg., ch. 1, Sec. 54(b), eff.
+Aug. 28, 1989; Acts 1999, 76th Leg., ch. 129, Sec. 6, eff. Sept. 1, 1999.
+
+Sec. 232.0045. FINANCIAL GUARANTEE IN LIEU OF BOND.
+(a) In lieu of the bond an owner may deposit cash, a letter of credit issued by a federally insured financial
+institution, or other acceptable financial guarantee.
+(b) If a letter of credit is used, it must:
+(1) list as the sole beneficiary the county judge of the county in which the subdivision is located; and
+(2) be conditioned that the owner of the tract of land to be subdivided will construct any roads or streets in the
+subdivision:
+(A) in accordance with the specifications adopted by the commissioners court; and
+(B) within a reasonable time set by the court.
+Added by Acts 1989, 71st Leg., ch. 1, Sec. 54(b), eff. Aug. 28, 1989.

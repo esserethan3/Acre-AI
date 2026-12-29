@@ -1,0 +1,238 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Hood County Development Rules and Regulations, Section I, Development Permit Regulations, amended March 10,
+           2026
+Served at: https://hoodcounty.texas.gov/Section%201%20dev%20permit%20regs%20revised%202026-3-10.pdf?t=202604131230080
+Read on:   2026-12-29: 84 pages, 851,094 bytes
+sha256:    0652ab8c16810bee6de787059d96205c239b6aed5ac0637cc772832889d40d27
+Not here:  everything else, the rules on data centers, floodplains, roads, drainage and septic renewal among it.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 1 ------------------------------------------------------------
+        HOOD COUNTY
+        DEVELOPMENT
+
+    RULES AND REGULATIONS
+
+          SECTION I
+DEVELOPMENT PERMIT REGULATIONS
+
+     AMENDED MARCH 10, 2026
+
+---- page 5 (1) ------------------------------------------------------------
+Section 1.3   Applicability. The Hood County Development Permit Regulations apply to every new
+              development within the unincorporated portions of Hood County, including expressly
+              land located within the extraterritorial jurisdiction of the County’s municipalities as may
+              now exist or be expanded in the future, except to those applications for new
+              development that are expressly exempted herein.
+
+---- page 7 (3) ------------------------------------------------------------
+E.    Any division of land that is exempt pursuant to Section II, Subdivision Regulations,
+      Section 1.6 of the Hood County Subdivision Regulations, except divisions of land in
+      which the one new part is to be retained by the owner, and the other new part is
+      to be transferred to another person who will subdivide the tract; provided that
+      any exempt division shall become subject to these Regulations prior to or at the
+      time any development application is submitted for any part of the exempt land,
+      Although divisions of, or subdividing of land and transfers are exempt from the
+      platting requirements as described in Section 1.6, they are not exempt from the
+      density requirements as set out in Section I, the Development Permit Regulations
+      or from site development plans if the use of the property use will be changed to
+      commercial. Family to Family transfers are still required to meet the minimum
+
+---- page 8 (4) ------------------------------------------------------------
+minimum acreage required for well and on-site sewage facility permits as may be
+amended for all unincorporated areas of Hood County.
+Structures should be laid out in a way that they could be independently platted on
+their own lot that meet the density requirements and are able to obtain their own
+independent water and on-site sewage facility permits should they ever need to
+be conveyed and not meet the exemption.;
+
+---- page 9 (5) ------------------------------------------------------------
+2.    Acre –A unit of area equal to 43,560 square feet. When calculating the acreage of
+      any lot, the gross square footage within the lot shall be used, provided any that is
+      within a private roadway easement or an easement for a shared access driveway
+      shall be excluded. For the purpose of these regulations net acres is the minimum
+      lot size excluding dedicated roads, parks and other uses, and gross acre is
+      referring to the number of dwellings units or lots per gross usable area, including
+      streets, easements, and open spaces of a development.
+
+---- page 40 (36) ------------------------------------------------------------
+A.    Uniform Regulations. Hood County hereby is divided into three types of land use
+      districts for purposes of these Development Permit Regulations. The Hood county
+      Commissioners’ Court may further divide districts into sub-districts. Regulations
+      applicable within each district or sub-district shall be uniform. The boundaries of
+      each district shall be located on an official Land Use District Map to be maintained
+      in the offices of the Director of Development.
+
+B.    Water Quality District. There is hereby established a Water Quality District
+      (“WQD”) adjacent to each water body in Hood County hereinafter listed, in the
+      following particulars:
+
+      1.    Lake Granbury Water Quality District shall extend along the entire length of
+            Lake Granbury to be measured from the elevation of six hundred ninety-
+            three feet (693’) mean sea level and for a distance of one-half (.5) mile on
+            each side of the lake.
+
+---- page 41 (37) ------------------------------------------------------------
+D.    Rural District. All areas of Hood County not located within a Water Quality District
+      or a Road Corridor District hereby shall be deemed to be included within a Rural
+      District (“RD”), all such areas being hereby established.
+
+---- page 42 (38) ------------------------------------------------------------
+C.    Lots of record. Notwithstanding any other provision of this article, a single lot or
+      parcel that was in existence on March 31, 2000 and that is smaller in size than is
+      necessary to meet the maximum density established for the district may be used
+      for a single-family detached dwelling, provided that such lot or parcel meets
+      adequate facilities standards set forth in this article or in Article VI of these
+      development regulations.
+
+D.    Residential density computation. Residential density standards for land use
+      districts may be expressed as dwelling units per gross acre, or per net acre
+      depending on the availability of centralized water. A density standard limits the
+      number of dwelling units that can be developed on a particular tract of land.
+      Density standards in gross acreage shall not be interpreted as minimum lot size
+      requirements, but net acreage shall be interpreted as minimum lot size
+      requirements.
+
+---- page 43 (39) ------------------------------------------------------------
+B.    Residential density limitations, water districts. Within each water quality district,
+      the maximum residential density shall be as follows:
+
+      1.    Where centralized water and wastewater systems are provided, no
+            residential development shall exceed a density of:
+
+            a.    two (2) dwelling units per gross acre for single-family detached
+                  dwelling units; four (4) dwelling units are allowed when Urban
+                  Standard Roads are constructed.
+
+            b.    eight (8) dwelling units per gross acre for single-family attached
+                  dwelling units, patio homes, recreational vehicles, and two-family
+                  dwellings; and
+
+            c.    eighteen (18) dwelling units per gross acre for multi-family dwellings.
+
+      2.    Where centralized water systems only are provided, residential density shall
+            be one dwelling unit per gross one (1) acre.
+
+      3.    Where neither centralized water nor centralized wastewater systems are
+            provided, residential density shall be limited as follows:
+
+            a.    for single-family detached dwelling units, one unit per net two (2)
+                  acres.
+
+---- page 44 (40) ------------------------------------------------------------
+A.    Residential density limitations. Maximum residential density within each road
+      corridor district shall be as follows:
+
+      1.    Where centralized water and wastewater systems are provided, no
+            residential development shall exceed a density of:
+
+            a.    Two (2) dwelling units per gross acre for single-family detached
+                  dwelling units; four (4) dwelling units are allowed when Urban
+                  Standard Roads are constructed.
+
+            b.    Six (6) dwelling units per gross acre for recreational vehicles.
+
+            c.    Eighteen (18) dwelling units per gross acre for multi-family dwellings.
+
+      2.    Where centralized water systems only are provided, residential density shall
+            be limited as follows:
+
+            a.    One (1) dwelling unit per gross acre for all residential dwelling units.
+
+---- page 45 (41) ------------------------------------------------------------
+3.    For developments providing neither centralized water nor wastewater
+      systems, the maximum residential density shall be one (1) unit per two (2)
+      net acres.
+
+---- page 46 (42) ------------------------------------------------------------
+A.    Residential density limitations. Maximum residential density within each rural
+      district shall not exceed the following:
+
+      1.    Where centralized water and wastewater systems are to be provided, a
+            petition to amend district boundaries to a water quality district or a road
+            corridor district shall first be submitted and approved pursuant to Section
+            4.8 of these development permit regulations. Standards applicable to the
+            project thereafter shall be those for the district in which the land to be
+            developed is included by such approval.
+
+      2.    Where centralized water systems only are provided, residential density shall
+            be one-single family dwelling unit or six (6) recreational vehicles per gross
+            one (1) acre.
+
+      3.    Where neither centralized water nor centralized wastewater systems are
+            provided, single family residential density shall be one dwelling unit per net
+            two (2) acres.
+
+---- page 51 (47) ------------------------------------------------------------
+f. Only one single-family residence shall be located on a lot sized for a single-
+family residence when an on-site sewage facility is used and only one
+residence shall be connected to said facility unless the lot area is large
+
+---- page 63 (59) ------------------------------------------------------------
+C.    Ground water certification. Where the intended source of water to serve a new
+      development is ground water under the land to be developed, the Developer shall
+      submit, along with the Preliminary Plat, a statement regarding the plan for
+      providing water to the individual lots located within the subdivision.
+
+      In addition, the developer shall also submit a signed statement including, but not
+      limited to, the following:
+
+      The source of water to be provided to the lots located within the subdivision
+      should be submitted including the results of research performed by the owner or
+      developer to ensure the proposed water supply will meet and exceed the
+      anticipated demands based on projected population number and density. If water
+      service is to be provided by a public or private water purveyor, a letter of
+      agreement from said purveyor to provide water service to the proposed
+      subdivision shall accompany the Preliminary Plat submittal. Said letter shall
+      provide the name, address, and telephone number of said public or private water
+      purveyor. Should the source of water supply intended for the subdivision be
+      groundwater, the plat application shall have attached to it a statement in
+      accordance with TCEQ Title 30 TAC Chapter 230, that is prepared by an engineer
+      licensed to practice in the State of Texas, certifying that adequate groundwater
+      resources are available for the proposed subdivision in accordance with the
+      criteria set forth by the Texas Commission on Environmental Quality.
+      Groundwater certification, in accordance with TCEQ Title 30 TAC Chapter 230, is
+      not required to be submitted for developments with 10 lots or fewer. However,
+      developments with 10 lots or fewer are required to provide a letter agreement
+      from the water purveyor with the Preliminary Plat submittal. Regardless of the
+      intended source of water and the number of lots proposed, all developments
+      must comply with the requirements set forth by the Upper Trinity Groundwater
+      Conservation District (UTGCD). This includes, but is not limited to, proper
+      registration applications, tract sizes, spacing, fees, metering, etc. At a minimum,
+      the Plat shall contain a statement notifying potential lot owners that the
+      development lies within the UTGCD and all registration and permitting
+      requirements must be adhered to. All lots served by individual water wells must
+
+---- page 67 (63) ------------------------------------------------------------
+1.   Access to permitted streets. Except with respect to residential lots served
+     by shared access driveways, each lot shall have the minimum direct
+     frontage onto a permitted street as set forth below, and driveways shall be
+
+---- page 68 (64) ------------------------------------------------------------
+      spaced no closer than the intervals as set forth below, depending upon the
+      classification of road onto which the lot has frontage and/or the driveway
+      has access:
+
+      Road Classification             Lot Frontage            Driveway Spacing
+
+      Local Street                           60’                       None
+      Minor Collector                        60’                       15’
+      Major Collector                        60’                       15’
+      Minor Arterial                         60’                       30’
+      Major Arterial                         60’                       30’
+
+2.    Exemptions. Qualifying lots will be exempt from the minimum lot frontage
+      and driveway spacing requirements specified above if approved by the
+      County Road Administrator and Commissioners’ Court with due regard to
+      safety concerns. A qualifying lot is any lot that: (i) is an existing lot that has
+      direct access onto a permitted street; and (ii) satisfies the minimum lot size
+      requirements set forth in the rules of Hood County for on-site sewage
+      facilities.
+
+3.    Flag lots. Flag lots shall generally not be permitted, except if approved by
+      the Commissioners’ Court as consistent with the intent and spirit of these
+      Regulations. The County Road Administrator shall advise the
+      Commissioners’ Court if a proposed lot constitutes a “flag lot” and the
+      Commissioners’ Court shall, in reviewing all of the circumstances, make the
+      final determination whether such flag lot will be approved.

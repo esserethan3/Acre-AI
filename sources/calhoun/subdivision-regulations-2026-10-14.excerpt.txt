@@ -1,0 +1,105 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Calhoun County Subdivision Regulations, approved and accepted by the Commissioners Court on October 14,
+           2026
+Served at: https://www.calhouncotx.org/wp-content/uploads/2026/10/Subdivision-Regulations-10-14-26-signed.pdf
+Read on:   2026-12-29: 73 pages, 6,788,467 bytes
+sha256:    8c3265cfab76ab5025e7edbe1372f0d6e1aff9b56086bd662e545c5f0c313c70
+Not here:  everything else: the rules on roads, drainage and recreational vehicle parks, the forms, and the court's
+           order of adoption, which names persons.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 1 ------------------------------------------------------------
+     Approved and Accepted by
+Calhoun County Commissioners Court
+                On
+        October 14th, 2026
+
+---- page 8 ------------------------------------------------------------
+d.   A division of a tract of land into rural home tracts is exempt if:
+
+     1.      Per Section 232.0015 of the Local Government Code, these regulations
+             shall not apply to a division of land into parts greater than 10 acres, where
+             each part has access; and,
+
+     2.      The owner does not lay out a part of the tract as streets, alleys, squares,
+             parks, or other parts of the tract intended to be dedicated to public use as
+             described by Sec. 232.001(a)(3), Local Government Code.
+
+---- page 9 ------------------------------------------------------------
+c.    A second-tier development is any subdivision of land that involves not more than
+      four (4) lots or tracts, with each lot or tract being less than 10 acres and having
+      direct frontage or side-access to an existing, publicly maintained road or highway,
+      and the developer does not propose to lay out, as a portion of the subdivision, any
+      other internal streets, alleys, squares, parks, or other parts of the tract intended to
+      be dedicated to public use.
+
+---- page 10 ------------------------------------------------------------
+7.      If OSSF is proposed for the Tier 2 subdivision, a certificate from the
+        appropriate TCEQ designee stating that the subdivision plans comply with
+        all applicable TCEQ rules, including housing density requirements.
+
+[…]
+a.     These regulations supersede any prior regulations of subdivisions adopted by the
+       Commissioners Court.
+
+b.     If any other rule or regulation adopted under the authority of proper legal
+       jurisdiction is in conflict with these regulations, the most stringent rules will apply.
+
+---- page 14 ------------------------------------------------------------
+d.     Where individual wells or other non-public water systems are proposed for the
+       supply of drinking water to a subdivision, the developer must include in their plat
+       application a groundwater availability study that complies with the requirements of
+       Local Government Code Section 232.0032 and 30 TAC Chapter 230, or in such
+       other rules as may be published by TCEQ, and certifies the long-term quantity and
+       quality of available groundwater supplies relative to the ultimate needs of the
+       subdivision for a term of not less than 30 years. The water quality of the water
+
+---- page 15 ------------------------------------------------------------
+e.    The conveyance of drinking water by transport truck or other mobile device to
+      supply the domestic needs of the subdivision is not an acceptable method of
+      supplying drinking water, except on an emergency basis. Absence of a water system
+
+[…]
+a.    A subdivision must provide for adequate sewage and wastewater disposal, either
+      by connecting to a public sewage disposal system, connecting to a privately owned
+      sewage disposal system, or allowing purchasers to install OSSF which are
+      compliant with TCEQ rules and these regulations. If OSSF systems are to be
+      utilized, the Plat must bear a notation that all such systems must comply with TCEQ
+
+---- page 17 ------------------------------------------------------------
+       a.     If water is provided to a subdivision by a public water system with adequate water
+              capacity to support fire hydrants or filler plugs, and such fire hydrants or filler plugs
+              must have a proper hose connection every 750 feet, or in compliance to fit the
+              equipment of the fire department serving the jurisdiction.
+
+       b.     If fire hydrants or filler plugs are proposed to be installed in a subdivision in a plat
+              application, the application must include a certificate from the public utility serving
+              the subdivision to confirm sufficient water capacity is available to operate the fire
+              hydrants or filler plugs.
+
+2.7.   Housing density
+
+       a.     A subdivision that will rely upon OSSF and water wells must comply with TCEQ
+              regulations and state law regarding the density of housing units.
+
+       b.     If OSSF or water wells or both are included in a plat application, the developer
+              must provide with the application a statement that the subdivision complies with
+              TCEQ density requirements or limitations.
+
+[…]
+a.     A sixty-foot (60') right-of-way is required for all roads and streets, notwithstanding
+       any provisions of these regulations to the contrary.
+
+b.     A developer shall establish a set-back line of twenty feet (20’) from the edge of any
+       public road, or fifty feet (50’) from the edge of a major road. A “major road” is
+       understood to include all state or federal highways, and any county-maintained road
+       specifically designated by the Commissioners Court as a major road.
+
+---- page 29 ------------------------------------------------------------
+2.     Reasonably specified description of means and methods for providing on-
+       site sewage facilities in accordance with Chapter 366, Texas Health and
+       Safety Code, if estimated sewage flow does not exceed five thousand
+       (5,000) gallons per day (gpd). This description of means and methods must
+       meet minimum standards established under Chapter 285.4 of the OSSF
+       rules and the Calhoun County local order. Approval by the Calhoun County

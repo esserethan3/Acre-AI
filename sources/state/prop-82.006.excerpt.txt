@@ -1,0 +1,13 @@
+EXCERPT. A section of the Texas Property Code on condominiums, whole, copied from the State's own print of the code.
+
+Served at: https://tcss.legis.texas.gov/resources/PR/htm/PR.82.htm (the text behind https://statutes.capitol.texas.gov/Docs/PR/htm/PR.82.htm)
+Read on:   2026-12-29: 192,937 bytes
+sha256:    f35f2259a667bf2e05120868ab66a56e9f6c5797f7aea7eb98964a438751ebe8 (of the whole chapter as served that day)
+Not here:  the rest of the chapter, which carries the acts of 2025 that touched it (H.B. 2025, S.B. 711, S.B. 2629).
+
+Sec. 82.006. APPLICABILITY OF LOCAL ORDINANCES, REGULATIONS, AND BUILDING CODES. A zoning, subdivision, building code,
+or other real property use law, ordinance, or regulation may not prohibit the condominium form of ownership or impose
+any requirement on a condominium that it would not impose on a physically identical development under a different form
+of ownership. Otherwise, this chapter does not invalidate or modify any provision of any zoning, subdivision, building
+code, or other real property use law, ordinance, or regulation.
+Added by Acts 1993, 73rd Leg., ch. 244, Sec. 1, eff. Jan. 1, 1994.

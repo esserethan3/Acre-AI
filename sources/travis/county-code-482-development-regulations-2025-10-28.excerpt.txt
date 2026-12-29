@@ -1,0 +1,134 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Travis County Code, Chapter 482, Development Regulations, with the amendments through October 28, 2025
+Served at: https://www.traviscountytx.gov/images/commissioners_court/Doc/county-code/subtitle19/Ch.482_Development_Regulations.pdf
+Read on:   2026-12-29: 314 pages, 4,962,500 bytes
+sha256:    0c1913e753019aaa513dd174da9ee17590b03ae937f80fb71062fe22f38f5ea4
+Not here:  everything else in the 314 pages: definitions, procedures, roads, drainage, water quality, conservation
+           development and the exhibits.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 1 ------------------------------------------------------------
+Chapter 482.Travis County Development Regulations1
+
+---- page 49 ------------------------------------------------------------
+(o)       Lot Sizes
+          (1)    Within the ETJ, the minimum size of lots shall be in accordance with
+                 the applicable regulations of the municipality or the applicable
+                 regulations of the county for minimum lot sizes outside of the ETJ of
+                 any municipality, whichever are more stringent.
+          (2)    Outside the ETJ of any municipality, minimum lot area shall be
+                 determined by the applicable regulations for private on-site waste
+                 disposal systems and the requirements for driveway construction and
+                 intersection sight distance, where applicable.
+          (3)    In all cases, refer to the Austin Travis County Health Department
+                 and/or Lower Colorado River Authority (LCRA) requirements for lot
+                 size requirements for private on-site waste disposal systems.
+
+---- page 82 ------------------------------------------------------------
+482.212    Waiver of Requirement for Groundwater Availability Certification 13
+(a)        A proposed subdivision of ten or fewer lots for which a source of the water
+           supply intended for the subdivision is groundwater under the subdivided land
+           may be granted a waiver by the Commissioners Court, or the county authority
+           responsible for approving plats, from the groundwater certification
+           requirement in Section 482.214(b) if the Commissioners Court, or the county
+           authority responsible for approving plats, determines that sufficient
+           groundwater is available and will continue to be available to the subdivided
+           tract or tracts of land based on credible evidence, provided by the owner, of
+           groundwater availability in the vicinity of the proposed subdivision. The
+           applicant must provide credible evidence of sufficient groundwater, consisting
+           of at least the following:
+
+[…]
+482.213    Water and Wastewater Service Availability14
+(a)        A plat application for the subdivision of a tract of land for which the source of
+           the water supply intended for the subdivision is groundwater under that land
+           must have attached to the application a statement that:
+
+---- page 83 ------------------------------------------------------------
+(1)    is prepared by an engineer licensed to practice in this state or a
+       geoscientist licensed to practice in this state; and
+(2)    certifies that adequate groundwater is available for the subdivision.
+
+---- page 85 ------------------------------------------------------------
+482.214    Water Availability Special Requirements for Groundwater 15
+(a)        Water service to a subdivision may not be supplied by groundwater from an
+           aquifer underlying Travis County, except the Trinity or Edwards aquifers.
+           Subdivisions using groundwater from the Trinity or Edwards aquifers shall
+           comply with this section.
+
+---- page 87 ------------------------------------------------------------
+482.215    Water Availability Fire Protection 16
+(a)        Owners of residential subdivisions with 15 or more units supplied by a
+           centralized water system and owners of commercial subdivisions shall
+           provide the subdivision with a water supply, water storage facilities, water
+           lines, and hydrants on firefighting apparatus access roads meeting the
+           requirements of this section.
+
+[…]
+482.216    Water Availability Protection of Surface and Groundwater Quantity and
+           Quality 17
+(a)        Except for residential subdivisions governed by Subsection (b), subdivisions
+           over the part of the Trinity Aquifer in a Western Watershed or over the
+           Edwards Aquifer Recharge or Contributing Zone shall comply with this
+           subsection.
+           (1)     Impervious cover in a commercial subdivision shall not exceed 45%,
+                   except impervious cover shall not be limited if the subdivision:
+                   (A)   has its primary driveway access on a state road, or
+
+[…]
+17 482.216 amended 6/28/2016, Item 24. 482.216 was amended 8/29/2023, Item 40 (effective 9/1/2023)
+
+---- page 88 ------------------------------------------------------------
+                 (B)     complies with Section 482.944(b)(3), Alternate Standards.
+          (2)    Impervious cover in residential subdivisions shall not exceed 30%,
+                 except impervious cover shall not be limited if:
+                 (A)   the total number of lots in the subdivision does not exceed the
+                       number of acres in the subdivision; or
+                 (B)   the subdivision includes a conservation area meeting the
+                       conservation development requirements of Section 482.226,
+                       Conservation Area.
+(b)       A residential subdivision that is supplied by groundwater from the Trinity or
+          Edwards aquifers shall comply with this subsection in lieu of Subsection (a).
+          (1)    In subdivisions supplied by individual wells on lots, all lots shall be at
+                 least five acres in size.
+          (2)    In subdivisions supplied by a centralized groundwater system:
+                 (A)   all lots shall be at least three acres in size; or
+                 (B)   the total number of lots shall not exceed the number of acres in
+                       the subdivision divided by four.
+
+---- page 125 ------------------------------------------------------------
+482.401    Construction Fiscal Security 22
+(a)        Requirement of Security
+           (1)     Within 120 calendar days of Commissioners Court approval, or
+                   approval by the county authority responsible for approving plats, of a
+                   final plat for subdivision development when subdivision street and
+                   drainage improvements are proposed the owner shall file construction
+                   security (the “Security”), payable to the County Judge in an amount
+                   equaling 100% of the cost of construction based upon an itemized
+                   estimate sealed by a Texas Licensed Engineer. Failure to file
+                   construction security within this time will void approval of the
+                   Commissioners Court or the county authority responsible for approving
+                   plats of the final plat.
+
+---- page 127 ------------------------------------------------------------
+(9)    Period of Security. The Security instrument shall have a principal
+       period of three years or more. Bonds with no expiration date are
+       acceptable. Letters of Credit must include the following statement:
+
+---- page 128 ------------------------------------------------------------
+(10)   Construction Performance Period for Public Improvements. The
+       Owner is responsible for the construction of the public Improvements
+       during the Construction Performance Period, which begins upon the
+       acceptance of the construction of the public Improvements by the
+       County and ends a minimum of one year later, when, if the
+       Improvements are performing to County Standards, the County
+       releases the construction performance period security.
+
+---- page 131 ------------------------------------------------------------
+(d)       In order to obtain approval and filing of a plat, the Owner must post Security
+          in the amount of ten percent of the cost of the completed Improvements and
+          100% of the cost of the incomplete Improvements to secure the performance
+          of the construction of the Improvements for a minimum of one year from the
+          date of the approval of the plat and acceptance of the dedication by the
+          County.

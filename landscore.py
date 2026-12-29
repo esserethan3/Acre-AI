@@ -743,24 +743,17 @@ def score_physical(county: dict, parcel: Parcel) -> SubScore:
 
 
 def score_entitlement(county: dict, parcel: Parcel) -> SubScore:
-    """Friction. High score = LOW friction."""
+    """Friction. High score = LOW friction.
+
+    Only what sets one county or tract apart from another counts. The divisions that need no plat, the rules a filed
+    project keeps, and the bar on asking for a preliminary plat are State law and the same everywhere
+    (county_rules.yaml state_rules: county_platting_exemptions, vesting, development_plan_review). A county whose
+    record happens to print them is no easier to build in than its neighbour, so they earn no points here."""
     s, drivers, pens = 65.0, [], []
     plat = county.get("platting", {}) or {}
 
     if (plat.get("amendment_in_progress") or {}).get("value"):
         s -= 18; pens.append("rules actively being rewritten")
-    if plat.get("preliminary_plan_required", {}).get("value") is False:
-        s += 8; drivers.append("no preliminary plan prerequisite")
-    if plat.get("vesting"):
-        s += 6; drivers.append("ch. 245 vesting expressly honored")
-
-    exemptions = plat.get("exemptions_available") or []
-    ten_ac = [e for e in exemptions if "10" in str(e.get("exemption_id", ""))
-              or "TEN" in str(e.get("exemption_id", "")).upper()]
-    if ten_ac:
-        s += 12; drivers.append("10-acre platting exemption available")
-    if len(exemptions) >= 6:
-        s += 6; drivers.append(f"{len(exemptions)} platting exemptions catalogued")
 
     pp = county.get("public_process") or {}
     if pp.get("applicant_sponsored_public_meeting_required_if"):
@@ -771,9 +764,10 @@ def score_entitlement(county: dict, parcel: Parcel) -> SubScore:
     if parcel.over_edwards_recharge:
         s -= 12; pens.append("Edwards recharge zone — WPAP gate")
 
-    fiscal = county.get("fiscal_surety") or {}
-    if fiscal.get("construction_deadline"):
-        s -= 8; pens.append("12-month construction clock on surety")
+    from landcost import building_months
+    term = building_months(county.get("fiscal_surety") or {})
+    if term and term <= 12:
+        s -= 8; pens.append(f"{term}-month construction clock on surety")
 
     return SubScore("entitlement", clamp(s), drivers, pens)
 
@@ -867,6 +861,12 @@ def score_financial(county: dict, parcel: Parcel, yb: dict) -> SubScore:
     ul = yb.get("underwritable_lots")
     if ul == 0:                       # (until 2026-12-29 it took a rule of thumb's 48, over a one-lot tract's 25)
         pens.append("no new lot by right: the usable acres are under what the rule asks of one")
+    old = county.get("_lapsed")       # (score_to_db.county_for sets the county's own lot rules aside then)
+    if old:
+        pens.append(("no lot count" if ul is None
+                     else "the lots are counted by the groundwater district's minimum alone")
+                    + f": the county's own rules were last read on {old.get('as_of')}, and lots are not counted by a "
+                    f"reading older than {old.get('ttl_days', DEFAULT_TTL)} days")
     gross = parcel.gross_acres or 0.0
     if ul is not None and parcel.land_value and gross > 0:
         from landfinance import analyse_development
@@ -952,7 +952,8 @@ def score_financial(county: dict, parcel: Parcel, yb: dict) -> SubScore:
         # a minimum for every water source).
         s = FINANCIAL_NO_BASIS_BASE
         conf = 0.3
-        pens.append("no underwritable lot count — county minimum unknown")
+        if not old:
+            pens.append("no underwritable lot count — county minimum unknown")
     else:
         density = ul / parcel.gross_acres if parcel.gross_acres else 0
         if density >= 0.5:
@@ -966,7 +967,8 @@ def score_financial(county: dict, parcel: Parcel, yb: dict) -> SubScore:
     if fees.get("reduced_fees_if_covenants_qualify"):
         s += 8; drivers.append("fee reduction available for covenant package")
 
-    if (county.get("platting", {}).get("water_availability_testing_requirement")):
+    if ((county.get("platting") or {}).get("water_availability_testing_requirement")
+            and parcel.water_strategy != "public_water_ccn"):
         s -= 15; pens.append("test/monitor well program required pre-plat")
 
     return SubScore("financial", clamp(s), drivers, pens, conf, evid)

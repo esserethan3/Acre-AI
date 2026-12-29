@@ -1,0 +1,22 @@
+EXCERPT. Sections of the Texas Local Government Code on what a county may not ask for beside a plat, copied from the State's own print of the code.
+
+Served at: https://tcss.legis.texas.gov/resources/LG/htm/LG.232.htm (the text behind https://statutes.capitol.texas.gov/Docs/LG/htm/LG.232.htm)
+Read on:   2026-12-29: 380,316 bytes
+sha256:    0708ec2aae2283f5ec800492547f5f3c875c10275165263183dd515a4bda404e (of the whole chapter as served that day)
+Not here:  subsections (a) to (g) of 232.001 and the rest of the chapter.
+
+Sec. 232.00285. DEVELOPMENT PLAN REVIEW.
+(a) In this section, "development plan" includes a preliminary plat, preliminary subdivision plan, subdivision
+construction plan, site plan, general plan, land development application, or site development plan.
+(b) Unless explicitly authorized by another law of this state, a county may not require a person to submit a
+development plan during the plat approval process required by this subchapter. If a county is authorized under another
+law of this state to require approval of a development plan, the county must comply with the approval procedures under
+this subchapter during the approval process.
+Added by Acts 2019, 86th Leg., R.S., Ch. 951 (H.B. 3167), Sec. 11, eff. September 1, 2019.
+
+Sec. 232.001. PLAT REQUIRED.
+(h) The commissioners court or the county authority responsible for approving plats may not require an analysis,
+study, document, agreement, or similar requirement to be included in or as part of an application for a plat,
+development permit, or subdivision of land that is not explicitly required by state law.
+
+Amended by: Acts 2023, 88th Leg., R.S., Ch. 866 (H.B. 3697), Sec. 1, eff. September 1, 2023.

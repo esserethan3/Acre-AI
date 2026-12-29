@@ -21,10 +21,11 @@ unless `ACRE_TODAY` is set. If this ever shows a fixed date you did not ask for,
 nothing in the ruleset can expire.
 
 **`EXPIRING WITHIN 14 DAYS`** — BLOCKING facts approaching their TTL. A BLOCKING
-fact that lapses takes its county out of scoring on the day it does, so this
+fact that lapses ends the lot count in its county on the day it does, so this
 window is the time you have to re-verify it against the primary source. Reading
 about it after the fact is too late; that is why the audit reports forward as
-well as backward.
+well as backward. To look further ahead, set the day:
+`ACRE_TODAY=2027-03-01 python3 landspec.py` lists as stale what lapses by then.
 
 **`LIVE FEED COVERAGE`** — every `parser_id` declared in `county_rules.yaml`
 against the readings actually in `feed_state.json`:
@@ -339,6 +340,78 @@ no county moves. The overlay applies 18 district feeds.
 **A reading past its TTL** is no longer current to the water score either:
 since 2026-11-15 it scores no higher than as last read or as never read
 (section above).
+
+## The reading of 2026-12-29: the county rules that would have lapsed together
+
+Each of the first thirteen counties held a blocking fact read on July 21, 2026, and a blocking fact without a time of
+its own lasts 180 days. So on 2027-01-18 Travis, Hays, Blanco, Burnet, Gillespie, Kendall, Real, Bandera, Medina,
+Atascosa, Comal, Williamson and Guadalupe would have lost their lot counts in one day, and the other 241 counties
+theirs between 2027-02-23 and 2027-03-09. Their documents were read again instead.
+
+**What a lapse does.** The county's own lot rules are set aside until somebody reads them again. The vetting pass clears
+no tract there, the value screen marks its lot counts "floors, not law", and the published map no longer leaves out a
+tract that makes no lot. A tract's page keeps a score, but without a lot count or a required price: the money part falls
+back on its placeholder of 25, so the score can even rise by three points where the lots did not pay. A groundwater
+district's minimum tract still counts, and in Burnet the lots are then counted by that alone. The page and the API say
+which it is, and on what day the rules were last read.
+
+**What a renewal asks.** A fact gets a new `as_of` only where its document answered again, with the same bytes or as a
+newer edition that says the same, *and* the county's own page lists no newer document that nobody has read. That an
+address still answers shows only that the file is still there. Where the site refuses a program or the document is gone,
+nothing is renewed, and the fact lapses on its day.
+
+**What was read.** The regulations of nineteen counties in the edition their own pages list (Travis, Blanco, Burnet,
+Gillespie, Kendall, Bandera, Medina, Atascosa, Comal, Guadalupe, Wilson, Hill, Grayson, Hood, Brazoria, Cherokee,
+Calhoun, Midland, Ector); the rule books of the groundwater districts behind their figures; LCRA's watershed ordinance;
+and the State's law at the legislature's own site. 301 of the file's 1,066 facts carry that day. 133 of them are the
+certificate that groundwater suffices (Local Government Code 232.0032), a blocking fact in as many counties' records:
+127 now read in the statute itself, six in the county's own regulations.
+
+**The quotations are cut by program**, not typed. `sources/<county>/NAME.excerpt.txt` holds each passage under its
+page number, with the document's address, the day, its pages and its sha256. `test_etl.py` looks up every quotation of
+that day in those files. It compares the letters and leaves out the blanks, because a PDF's text layer sets blanks
+inside words now and then. A verified fact read on or after that day has to name its passage, or the suite refuses it.
+
+**What a new date alone would have hidden.** Five counties had a newer edition than the one on file: Blanco (October
+13, 2026), Calhoun (October 14, 2026), Kendall (amendments through November 10, 2026), Midland (September 21, 2026) and
+Wilson (April 13, 2026). For Travis the file had rested on a web page and not on the code, for Guadalupe on an address
+that serves an older edition, for Hill, Hood, Brazoria and Cherokee on no lot rule of the county's own. Lot minimums
+moved in six counties:
+
+| County | Until 2026-12-29 | Now | Rests on |
+|---|---|---|---|
+| Wilson | 2 acres on wells, 1 on public water | 1 and 0.5 | the State's floor: the edition of 2026 sets no lot size of its own, and asks for proof of water instead |
+| Hill | 2 on wells (its groundwater district), 0.5 on public water | 1 net acre for every lot; the district's 2 acres still hold for a well | the county's ordinance of 2019, which had not been found |
+| Grayson | 1 on wells | 1.5 (1 only where every septic system is of the drip kind) | its septic order of April 19, 2022 |
+| Hood | 0.5 on public water | 1 home an acre | its Section I of March 10, 2026 |
+| Calhoun | 0.498 on public water | 0.5 | the State's floor: the edition of 2026 sets no lot size of its own |
+| Travis | nothing on public water, and so no lot count | 1 with a septic system | County Code 448.032(b) |
+
+Rules that hold in every county had been entered in the few counties that print them, and scored there: the divisions
+that need no plat, the right to keep the rules in force on the first filing, no preliminary plat as a condition. They
+now stand once, in `state_rules`, and score nothing. Two ways around the plat that the file had held open were bills of
+2025 and never became law: a condominium declaration in place of a plat, and a wider rule on gifts among relatives in
+border counties. And 107 counties' notes on the groundwater certificate named the wrong paragraph of the statute.
+
+**What still lapses, and who can renew it:**
+
+| First day without a lot count | Counties | What it takes |
+|---|---|---|
+| 2027-01-18 | Hays | The county's site refuses programs (HTTP 403 for its robots.txt): a person opens its pages |
+| 2027-02-04 | Real, Williamson | Real's document is gone from its address; Williamson's site refuses programs as Hays' does |
+| 2027-02-23 to 2027-03-09 | 126 others | Their documents were fetched the same day: 55 counties' stand as they were, 71 have a newer or an unread document beside them. The renewals come in a second change, before 2027-02-23 |
+
+The other 125 run to June 2027 or later. A live drought stage has its own 30 days and takes no county out.
+
+A county whose rules lapse fails no test, since the calendar is no fault of the change under test: `test_etl.py` names
+it and goes on. `python3 landspec.py` lists what lapses within 14 days.
+
+**Sites that refused a program that day**, with 403 for the robots.txt or for the page, and are not asked again by one:
+the counties of Hays, Williamson, Johnson, McLennan, Erath, Brazos, Clay, Reeves, Galveston, Nueces, Orange, Delta,
+Parker, Kaufman and Dallam, and one page each of Wilson's, Guadalupe's, Fannin's, Freestone's, Trinity's and Van
+Zandt's. Closed to programs by their robots.txt: the document pages of Bell County's health department, of Bosque and
+Hale counties, of Harris County's engineering department and Hood County's `documents-on-demand` site. A person with a
+browser may open any of them.
 
 ## Pinning the date
 

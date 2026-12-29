@@ -1,0 +1,48 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  LCRA Highland Lakes Watershed Ordinance Technical Manual, as served
+Served at: https://www.lcra.org/download/watershed_technicalmanual-pdf/?wpdmdl=19934
+Read on:   2026-12-29: 360 pages, 5,394,279 bytes
+sha256:    4465a0abd1cac6c1f641a40b3b644bb573f8e9016422d7c408fb732f3ad1810d
+Not here:  everything else: the sizing of basins, strips and erosion controls, the forms and the maps.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 3 ------------------------------------------------------------
+LCRA Ordinance Jurisdictional Area
+
+Property located in the Lake Travis watershed in Travis County, the portion of the Colorado
+River watershed in Burnet County and a portion of Llano County as shown in Appendix 1.1.1 are
+subject to the Highland Lakes Watershed Ordinance. Property owners/developers/utilities may
+be required to obtain a permit(s) prior to the start of any work, including clearing of the property.
+
+---- page 48 (2-18) ------------------------------------------------------------
+2.4   Buffer Zones
+      Section 5(c) of the Highland Lakes Watershed Ordinance identifies the buffer zone
+      requirements. Buffer zones protect waterways and aquatic resources from the short and
+      long term impacts of development activities. Buffer zones shall remain free of
+      construction, development, or other alterations except for utility and roadway crossings.
+      The number of crossings through buffer zones should be minimized. No stormwater
+      treatment facilities, golf courses, or wastewater irrigation shall be located in the Buffer
+      Zone. Stormwater discharge from the development shall be dispersed into overland
+      patterns before reaching the buffer zone.
+
+      Buffer zones are located on creeks or swales that have more than five (5) acres of
+      contributing drainage area. To protect the creek buffer, stormwater discharged from
+      water quality basins must enter the buffer in a sheet flow manner. By-pass flows from
+      storms in excess of the basin design storm must be conveyed in a stable manner through
+      the buffer zone to the receiving water body. This can be accomplished through
+      application of the level spreader systems presented in Chapter 4. Some limited
+      vegetation management is allowed within the buffer zone to enhance the character of the
+      buffer, however, this effort must be approved by LCRA before commencement.
+      Additional information relating to the buffer zones can be found in Appendix 2.6.
+
+      As defined in the Highland Lakes Watershed Ordinance, a creek is a well-defined
+      channel that can convey running water. This definition will be used to determine the
+      beginning or upper-most headwater of the creek to initiate the application of the buffer
+      zones.
+
+          (1)     Buffer Zones in Burnet and Llano Counties Requirements: A buffer zone
+                  shall be established at a width of 25 feet from the top of the channel bank on
+                  both sides of the creek. The area between the top of banks (creek) is also
+                  considered part of the buffer zone. This applies to creeks or swales draining
+                  more than five acres of area, excluding roadside swales.

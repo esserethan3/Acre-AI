@@ -1,0 +1,43 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Prairielands Groundwater Conservation District, rules as amended and effective August 17, 2026
+Served at: https://www.prairielandsgcd.org/wp-content/uploads/2026/11/Prairielands-GCD-Rules-w-appendixes-as-Adopted-August-17-2026.pdf
+Read on:   2026-12-29: 166 pages, 1,799,671 bytes
+sha256:    57800095032bae036b577de3850430d2c5629e45e3fa2493584fcc498b5a0112
+Not here:  everything else in the rule book.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 8 (2) ------------------------------------------------------------
+(b)    If you want to drill a groundwater well on your property, you must:
+
+       •     have a minimum tract size of two (2) acres upon which to drill a well. There can only
+             be one (1) well, regardless of type, per two (2) acres. However, for a single domestic
+
+---- page 78 (72) ------------------------------------------------------------
+Rule 4.4    Minimum Tract Size Requirements
+
+(a)   All (1) wells drilled or completed in any aquifer in the District after May 15, 2017, and (2)
+      all wells that are substantially altered after May 15, 2017, shall be located on a minimum
+      tract size of two (2) acres. However, for such a single domestic well serving two (2) or
+      more residential households, the required minimum tract size for the well is calculated by
+      multiplying two (2) acres by the number of households served by the well.
+      Notwithstanding anything to the contrary in these rules, if the property where any existing
+      domestic well is located is subdivided on or after January 1, 2023, and the owner desires
+      to expand the number of residential households served by the domestic well on or after
+      that date, or if the owner of the well desires to expand the number of residential
+      households serviced by the domestic well without further subdividing the property, the
+      well must obtain a registration or amendment to a registration and comply with the two
+      (2) acre minimum tract size requirements of this rule for each household served.
+
+(b)   There shall be no more than one (1) well, regardless of type, per two (2) acres, unless an
+      exception has been granted by the District pursuant to Rule 4.6, in which case there shall
+      be no more than one (1) well per number of acres of tract size approved pursuant to the
+      exception.
+
+(c)   Subsection (a) of this rule shall not apply to:
+
+      (1)     a well that is substantially altered if the maximum amount of water the altered well
+              can actually produce as equipped is 17.36 gpm or less and the well is used solely
+              for domestic use, livestock use, or poultry use; or
+
+      (2)     a well for which an exception is granted under Rule 4.6.

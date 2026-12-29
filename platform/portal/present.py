@@ -1987,13 +1987,13 @@ def _lot_row(r: dict) -> dict:
 
     A cap stands in the record under two names, max_density_divisor and max_density_acres_per_lot, and until 2026-12-29
     only the first was read: Kendall's lots on wells were told as three acres without the county's one lot to every ten.
-    A smaller lot that the rule allows on conditions only (Wilson, Collin, Grayson: `stated_min_lot_size` without a cap)
-    is not the minimum, and was told as if it were."""
+    A smaller lot that the rule allows on conditions only (Collin, Grayson: `stated_min_lot_size` without a cap) is not
+    the minimum, and was told as if it were."""
     m = r.get("min_lot_acres") or {}
     pv, v = m.get("provenance") or {}, float(m["value"])
     divisor = m.get("max_density_divisor") or m.get("max_density_acres_per_lot")
     minimum = float(m.get("stated_min_lot_size") or v) if divisor else v
-    if divisor is None and r.get("density_formula"):           # Travis: a minimum OR a cap, read conservatively as both
+    if divisor is None and r.get("density_formula"):           # a minimum OR a cap, read conservatively as both
         divisor = max((int(x) for x in re.findall(r"gross_acres / (\d+)", str(r["density_formula"]))
                        if float(x) != minimum), default=None)
     divisor = float(divisor) if divisor and divisor > minimum else None
@@ -2083,6 +2083,7 @@ RULE_NAME = {
     "platting.last_amended": "Subdivision rules last amended",
     "platting.preliminary_plan_required": "Preliminary plat required",
     "platting.groundwater_cert_required": "Groundwater availability certification for the plat",
+    "platting.groundwater_district_approval": "The groundwater district's approval of the plat",
     "platting.road_frontage_min_ft": "Road or street frontage per lot, minimum (feet)",
     "platting.enforcement_hook": "Permits before the plat is recorded",
     "platting.version_ambiguity": "Which version of the rules is in force",

@@ -1,0 +1,260 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Kendall County, Texas, Development Rules: the county's own compiled copy, with the amendments of January 9,
+           2023 to November 10, 2026
+Served at: https://www.kendallcountytx.gov/DocumentCenter/View/450/Development-Regulations-11-14-22-With-Amendments-PDF
+Read on:   2026-12-29: 160 pages, 4,090,010 bytes
+sha256:    4f80a5152ba5071d7a04aa030997d93a41be7b71376ea4a0b8b3eb311ba141ef
+Not here:  everything else: the procedure for plats, the rules on roads, drainage, lighting and signs, rental
+           communities and cemeteries. Words that an amendment struck stand in the text layer beside the ones that
+           took their place.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 1 (cover) ------------------------------------------------------------
+with January 9, 2023 Amendments    with April 14, 2026 Amendments
+with August 31, 2023 Amendments    with October 27, 2026 Amendments
+with October 23, 2023 Amendments   with November 10, 2026 Amendments
+with October 28, 2024 Amendments
+with April 8, 2025 Amendments
+
+       This document is not approved by Kendall County
+       Commissioners Court and has been made available
+       for informational purposes only. Approved
+       Development Rules and all amendments are available
+       under Engineer -> Development -> Forms &
+       Documents on the Kendall County web page.
+
+---- page 18 (14) ------------------------------------------------------------
+115. Rural Project: A rural project is a project where the average size of all lots is 6 10 or
+     more acres, and no lot is smaller than 3 acres.
+
+---- page 19 (15) ------------------------------------------------------------
+138. Urban Project: An urban project is a project where the average size of all lots is less than
+     6 10 acres, or any lot is smaller than 3 acres.
+
+---- page 21 (17) ------------------------------------------------------------
+F.   EXCLUSIONS FROM PLATTING REQUIREMENTS
+     The following divisions of real property are not subject to the requirement that a plat be
+     submitted to Commissioners Court for approval.
+     In all instances in which a division of property is exempt from the requirement that the plat
+     be approved by the Commissioners Court, the owner shall prepare and submit to the County
+     Engineer an affidavit of fact establishing that the division complies with the requirements of
+     one of the exceptions.
+     All subdivisions created under an exclusion to platting shall register the division with the
+     County Clerk and shall include: (1) Deed of conveyance; (2) Metes and bounds description;
+     and (3) An affidavit stating the division meets the criteria of an exception to platting and
+     stating the owner/subdivider of the land acknowledges that any change in the exemption
+     status will require the property to be formally subdivided under this chapter. A copy of the
+     recorded registration shall be provided to the County Engineer’s office.
+
+---- page 22 (18) ------------------------------------------------------------
+c.   Relief from road frontage may be authorized by the County Engineer for a Family
+     Division provided:
+
+     i.     The property is at least twelve (12) twenty (20) acres before dividing, and the
+            average size of all parts after dividing is six (6) acres ten (10) acres and no
+            part is less than three (3) acres;
+
+[…]
+3.   Tracts Larger Than 10 Acres
+
+     The division of real property does not require a plat if
+
+     a.   The owner divides the tract into two or more parts; and
+     b.   does not lay out a part of the tract described by Section 232.001(a)(3), Local
+          Government Code;
+     c.   all of the lots of the subdivision are more than 10 acres in area; and
+     d.   each lot has at least 60 feet of fee simple road frontage on a state highway county,
+          road or a road constructed to county specifications.
+
+---- page 23 (19) ------------------------------------------------------------
+9.   Undivided Interest
+
+     The owner divides the tract into two or more parts; and the owner does not lay out a part
+     of the tract described by Section 232.001(a)(3), Local Government Code; and all parts
+     are transferred to persons who owned an undivided interest in the original tract; and a
+     plat is filed before any further development of any part of the tract occurs.
+
+     Relief from road frontage may be authorized by the County Engineer Undivided Interest
+     provided:
+
+     a.   The property is at least twelve (12) twenty (20) acres before dividing, and the
+          average size of all parts after dividing is six (6) acres ten (10) acres and no part is
+          less than three (3) acres;
+     b.   All other requirements of the Kendall County development rules and regulations
+          are satisfied; and
+     c.   Each resulting lot, tract, or parcel of land must have road frontage of at least sixty
+
+---- page 48 (43) ------------------------------------------------------------
+B.   FINANCIAL GUARANTEE
+
+     1.   Financial guarantees must be executed before a plat can be recorded. Financial
+          guarantees may be executed prior to plat approval, or as a condition of plat approval, to
+          be executed prior to plat recordation.
+     2.   Bond Requirements:
+
+          The owner of a tract shall execute a bond before subdividing the tract unless an
+          alternative financial guarantee of a type identified herein is provided.
+
+          The bond must:
+
+---- page 49 (44) ------------------------------------------------------------
+     a.   be payable to the County Judge or to the Judge's successors in office; and
+     b.   be in an amount determined by the Commissioners Court to be adequate to ensure
+          proper construction of the roads and streets in and drainage requirements for the
+          subdivision based on an estimate submitted by the developer's engineer and
+          approved by the County Engineer; and
+     c.   be executed with sureties as may be approved by the Court; and
+     d.   be executed by a company authorized to do business as a surety in this state; and
+     e.   be conditioned that the roads and streets and the drainage requirements for the
+          subdivision will be constructed:
+
+          i.     in accordance with the specifications (approved by the Commissioners Court;
+                 and
+          ii.    within the time set by the Court, but not to exceed two years (from the date of
+                 approval of the final plat.
+
+3.   Financial Guarantee in Lieu of Bond
+
+     In lieu of the bond, an owner may deposit cash, a letter of credit issued by a federally
+     insured financial institution, or another acceptable financial guarantee.
+
+---- page 74 (69) ------------------------------------------------------------
+4.6     Maintenance Bonds
+        Before the County will release the performance guarantee for the project, and to ensure that the
+        roads and drainage improvements are maintained to the satisfaction of the County, the developer
+        shall provide the County with a maintenance bond, executed by a surety company holding a
+        license to do business in the State of Texas, made payable to the County Judge, or his successor in
+        office, and acceptable to the County, in an amount equal to fifteen percent (15%) of the total cost
+        of the roads and drainage improvements constructed in the subdivision, as estimated by the
+        design engineer and approved by the County Engineer, conditioned that upon completion of the
+        improvements and approval of the improvements by the Commissioners Court, the developer
+        will maintain the streets and drainage improvements in good condition at the developer’s
+        expense for a period of at least one (1) year after the date of approval of the improvements by the
+        Commissioners Court. (Note: A maintenance bond is not required of private streets or roads not
+        to be maintained by the County.)
+
+---- page 76 (71) ------------------------------------------------------------
+5.2      Lots
+         A.    DIMENSIONAL REQUIREMENTS
+
+               1.   Summary of Lot Characteristics and Dimensional Requirements for Platted Lots and
+                    Tracts Created by an Affidavit of Land Location
+
+ Table 5-1 Dimensional Requirements for Platted Lots and Tracts Created by an Affidavit of
+                                     Land Location
+                                                                              Max.
+                                                                            Density     Front
+                         Type of Water and             Min.      Min. Rd     (acres    Setback    Rear       Side
+                         Waste Disposal               Lot Size   Frontage   per lot)     a,b     Setback    Setback
+      SINGLE-
+                         Well and OSSF c               3 ac.      250 ft      6 10      50 ft      10 ft      10 ft
+      FAMILY
+                         Public Water and OSSF
+    RESIDENTIAL          d                             1 ac.      100 ft       1        25 ft      10 ft     10 ft
+        LOTS
+                         Public Water and                                                         10 ft/     10 ft/
+                         Wastewater d                  N/A         50 ft      N/A       25 ft      5 ft f     5 ft f
+
+      ALL USES
+                         Well and OSSF d,e             3 ac.      250 ft      6 10      50 ft      25 ft      25 ft
+    OTHER THAN
+                         Public Water and OSSF
+    ONE SINGLE-
+       FAMILY
+                         d,e                           1 ac       100 ft       1        25 ft      25 ft      25 ft
+    RESIDENTIAL          Public Water and
+         LOT             Wastewater d,e                N/A         50 ft      N/A       25 ft      25 ft      25 ft
+
+               2.   Notes on Lot Characteristics and Dimensional Requirements
+
+                    a.         The setback from an existing or proposed County Road or State Roadway shall be
+                               50 feet.
+                    b.         For corner lots or dual frontage lots, minimum setback from any street frontage
+                               shall be 25 feet.
+                    c.         Roadway infrastructure may be maintained by the County. This does not include
+                               maintenance of detention facilities.
+                    d.         Infrastructure (roads, drainage, detention and other infrastructure) in such
+                               subdivisions shall be maintained by an entity other than the County.
+                    e.         Minimum lot size for commercial sites served by OSSF is 1 acre.
+                    f.         5 feet is allowed if there are no obstructions in the setback area. If there are any
+                               obstructions, a minimum side setback of 10 feet shall be maintained.
+
+               3.   No portion of a platted lot may be less than 60 feet in width except for lots served by
+                    central water and sewer, which shall not be narrower than 50 feet.
+
+---- page 82 (77) ------------------------------------------------------------
+d)      Kendall County is in a Priority Groundwater Management Area (“PGMA”) and has
+        determined that adoption of water availability requirements is necessary to prevent
+        current or projected water use in the County from exceeding the safe sustainable yield
+        of the Countyʹs water supply.
+
+e)      The Development Rules previously adopted by Commissioners Court shall be
+        incorporated into this Amendment. Any conflict between the Development Rules and
+        this Amendment shall be construed in favor of this Amendment. The Development
+        Rules may be amended at any time by a majority vote of Commissioners Court.
+
+---- page 85 (77C) ------------------------------------------------------------
+a)      Acre – A unit of area equal to 43,560 square feet. When calculation the acreage of any
+        Lot, the gross square footage within the Lot shall be used, provided any area within a
+        private roadway easement or an easement for a Shared Access Driveway shall be
+        excluded.
+
+---- page 88 (77F) ------------------------------------------------------------
+f)      if the anticipated method of water distribution for the proposed subdivision is from an
+        expansion of an existing public water supply system or from a proposed public water
+        supply system, evidence required under 30 Tex. Admin. Code § 290.39 (2020)(Tex.
+        Comm. Env. Qual., Rules and Regulations for Public Water Systems) which shall be
+        provided demonstrating that written application for service was made to the existing
+        water providers within a 1/2‐mile radius of the subdivision; and
+
+---- page 89 (77G) ------------------------------------------------------------
+a)      Test well and observation well(s)(collectively referred to as a well couple). At a
+        minimum, one test well (i.e., pumping well) and one observation well, shall be
+        required to conduct an adequate aquifer test under this section. Additional observation
+        wells shall be used for the aquifer test if it is practical or necessary to confirm the
+        results of the test. The observation well(s) shall be completed in the same aquifer or
+        aquifer production zone as the test well. The locations of the test and observation
+        well(s) shall be shown on the plat required by the municipal or county authority. The
+        number of test wells required shall be in accordance with the following requirements:
+        (i) Developments up to and including 50 aces shall require one well couple.
+        (ii) Developments greater than 50 acres and up to and including 100 acres shall
+              require a minimum of two well couples.
+        (iii) An additional well couple shall be required for each additional 100 acres or part
+              thereof.
+b)      Location of wells. The test and observation well(s) must be placed within the proposed
+        subdivision and shall be located by latitude and longitude. A well located outside of the
+        subdivision may be approved for use in the GAR upon approval of the County
+        Engineer, Commissioner of the Precinct the well and subdivision are located in, and
+        the County Judge. The observation well(s) shall be located at a radial distance such
+
+---- page 90 (77H) ------------------------------------------------------------
+f)      Duration of aquifer test and recovery. The duration of the aquifer test depends entirely
+        on local and geologic conditions. However, the test shall be of sufficient duration to
+        observe a straight‐line trend on a plot of water level versus the logarithm of time
+        pumped. Water pumped during the test shall not be allowed to influence the test
+        results. Aquifer testing shall not commence until water levels (after well development)
+        have completely recovered to their pre‐development level or at least to 90% of that
+        level.
+
+        (i)  At a minimum, a 7236‐hour uniform rate aquifer test shall be conducted. Testing
+             shall continue long enough to observe a straight‐line trend on a plot of water level
+             versus the logarithm of time pumped. If necessary, the duration of the test should
+             be extended beyond the 7236‐hour minimum limit until the straight‐line trend is
+             observed.
+
+---- page 91 (77I) ------------------------------------------------------------
+g)      Use of existing wells and aquifer test data.
+
+        (i)  An existing well may be utilized as an observation well under this section if
+             sufficient information is available for that well to demonstrate that it meets the
+             requirements of this section. The existing well may only be used if approved by
+             CCGCD and Kendall County.
+        (ii) The County may accept the results of a previous aquifer test in lieu of a new test if:
+             (A) the previous test was performed on a well located within a 1/4‐mile radius of
+                  the subdivision;
+             (B) the previous test fully meets all the requirements of this section;
+             (C) the previous test was conducted on an aquifer which is being considered as a
+                  source of water supply for the proposed subdivision; and
+             (D) aquifer conditions (e.g., water levels, gradients, etc.) during the previous test
+                  were approximately the same as they are presently.

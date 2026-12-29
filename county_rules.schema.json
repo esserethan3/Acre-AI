@@ -8,6 +8,8 @@
   "properties": {
     "spec_version": { "type": "string" },
     "generated_at": { "type": "string", "format": "date" },
+    "coverage": { "type": "string", "description": "How many counties stand on a rule somebody read, on a reported figure and on the State's floor alone; counted from the entries." },
+    "state_rules": { "type": "object", "description": "What State law gives or asks everywhere, entered once: the groundwater certificate, the 30 days to decide a plat, the bond a county may ask, the bar on a required preliminary plat, vesting, the platting exemptions. A county's own print of these is no rule of its own and scores nothing." },
 
     "jurisdiction_precedence": {
       "description": "Order of rule application. Later entries may only make a constraint MORE restrictive, never less. Engine asserts monotonicity at load time.",
@@ -29,8 +31,11 @@
             "description": "BLOCKING: engine will not emit a score. MATERIAL: score emitted with confidence penalty and flag. ADVISORY: informational."
           },
           "source_url": { "type": "string" },
-          "source_type": { "enum": ["primary_ordinance", "primary_agency", "statute", "news", "secondary", "none"] },
-          "as_of": { "type": "string", "format": "date" },
+          "corroborating_source_url": { "type": "string", "description": "A second document that says the same." },
+          "source_type": { "enum": ["primary_ordinance", "primary_agency", "statute", "state_rule", "research_report", "news", "secondary", "none"] },
+          "kind": { "enum": ["live_condition"], "description": "A reading of today's state, a drought stage for one: when it lapses, its own gate goes unknown and the county stays." },
+          "floor_basis": { "enum": ["assumed", "checked"], "description": "On a row at the State's floor: checked, the county's own order sets nothing stricter; assumed, nobody has read it." },
+          "as_of": { "type": "string", "format": "date", "description": "The day the source was read, not the day the rule was adopted." },
           "ttl_days": { "type": "integer", "default": 180 },
           "note": { "type": "string" }
         }
@@ -80,7 +85,7 @@
         "properties": {
           "water_source": { "enum": ["individual_well", "centralized_groundwater", "public_water_ccn", "surface_water", "rainwater_only", "any"] },
           "sewer_source": { "enum": ["ossf_septic", "public_sewer", "centralized_wwtp", "any"] },
-          "overlay": { "type": "string", "description": "A part of the county in words that no code asks of a tract, e.g. trinity_or_edwards_aquifer_supplied. The four marks below are asked." },
+          "overlay": { "type": "string", "description": "A part of the county in words that no code asks of a tract; no row has carried one since 2026-12-29. The four marks below are asked." },
           "edwards_zone": { "type": "boolean", "description": "true: the rule holds in TCEQ's Edwards Aquifer recharge or contributing zone; false: outside both." },
           "zone": { "enum": ["edwards_recharge", "edwards_contributing", "other"], "description": "The rule holds in this zone alone; other = in neither." },
           "pgma": { "const": true, "description": "The rule holds in a Priority Groundwater Management Area alone." },
@@ -148,6 +153,7 @@
           "amendment_in_progress": { "$ref": "#/$defs/Fact" },
           "groundwater_cert_required": { "$ref": "#/$defs/Fact" },
           "exemptions_available": {
+            "description": "The county's own print of what it frees from platting. State law's exemptions hold in every county (state_rules.county_platting_exemptions), so these score nothing.",
             "type": "array",
             "items": {
               "type": "object",
@@ -159,7 +165,52 @@
               }
             }
           },
-          "shot_clock_days": { "$ref": "#/$defs/Fact", "description": "Statutory plat approval deadline, LGC 232.0025" },
+          "shot_clock_days": { "$ref": "#/$defs/Fact", "description": "A county's own shorter time for deciding a plat. The State's 30 days, LGC 232.0025, stand in state_rules.plat_decision_deadline." },
+          "groundwater_district_approval": { "$ref": "#/$defs/Fact", "description": "true: the county asks the groundwater district's approval of the plat." },
+          "water_availability_testing_requirement": {
+            "description": "Wells the county wants drilled and pumped before a plat (landcost.test_well_pairs charges them).",
+            "type": "object",
+            "properties": {
+              "pairs_per": {
+                "description": "How many pairs of wells, one pumped and one watched, for each water source; a source left out owes none. Without this key one pair is charged.",
+                "type": "object",
+                "propertyNames": { "enum": ["individual_well", "centralized_groundwater"] },
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "flat": { "type": "integer", "description": "The same number whatever the tract's size." },
+                    "steps": { "type": "array", "items": { "type": "number" }, "description": "Sizes up to which one pair, two pairs ... are enough." },
+                    "count": { "type": "number", "description": "One more pair for every begun count, past the last step where there are steps." },
+                    "of": { "enum": ["acres", "lots"] }
+                  }
+                }
+              },
+              "provenance": { "$ref": "#/$defs/Provenance" }
+            }
+          },
+          "provenance": { "$ref": "#/$defs/Provenance" }
+        }
+      },
+
+      "FiscalSurety": {
+        "description": "The bond for the roads and the drainage as the county's own regulations ask it (landcost.surety_costs, landscore.score_entitlement). What State law lets any county ask stands in state_rules.subdivision_bond.",
+        "type": "object",
+        "properties": {
+          "instruments": { "type": "array", "items": { "type": "string" } },
+          "amount": { "type": "string" },
+          "filing_days_after_approval": { "type": "integer" },
+          "construction_start_days": { "type": "integer" },
+          "construction_term_months": { "type": "integer", "description": "The time to build, from the plat's approval. Twelve months or less costs entitlement points; less than one building phase adds to the cost." },
+          "initial_term_months": { "type": "integer", "description": "The same time where the county sets it by the life of the first bond (Comal)." },
+          "construction_deadline": { "type": "string", "description": "The time to build in the county's own words." },
+          "drainage_surety": { "type": "string" },
+          "release": { "type": "string", "description": "When the bond is given back." },
+          "security_term_months": { "type": "integer", "description": "How long the bond itself must run." },
+          "maintenance_bond_pct": { "type": "number", "description": "The upkeep bond after the county accepts the work, in percent of what the work cost." },
+          "maintenance_bond": { "type": "string", "description": "The upkeep bond in words, where the county sets no percentage." },
+          "maintenance_term_months": { "type": "integer" },
+          "maintenance_note": { "type": "string" },
+          "engine_directive": { "type": "string" },
           "provenance": { "$ref": "#/$defs/Provenance" }
         }
       },
@@ -175,6 +226,7 @@
           "groundwater_districts": { "type": "array", "items": { "$ref": "#/$defs/GroundwaterDistrict" } },
           "special_district_overlays": { "type": "array", "items": { "type": "string" } },
           "platting": { "$ref": "#/$defs/PlattingRegime" },
+          "fiscal_surety": { "$ref": "#/$defs/FiscalSurety" },
           "lot_size_rules": { "type": "array", "items": { "$ref": "#/$defs/LotSizeRule" } },
           "gcd_lot_rules": { "type": "array", "items": { "$ref": "#/$defs/DistrictLotRule" } },
           "impervious_cover_rules": { "type": "array", "items": { "$ref": "#/$defs/ImperviousCoverRule" } },

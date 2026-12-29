@@ -1,0 +1,18 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Texas Real Estate Research Center, Texas Rural Land Markets, third quarter 2026 (published December 3,
+           2026), the figures for its Region 7
+Served at: https://trerc.tamu.edu/reports/texas-rural-land-markets-third-quarter-2026/
+Read on:   2026-12-29: 1 page, 484,197 bytes
+sha256:    54ebb2696ff916bbac7d584cdd10cf02d55f48dbd62c018607d31712a4c3ce6f
+Not here:  the rest of the report: the other regions, the method and the outlook.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 1 ------------------------------------------------------------
+Reaching another new record high, the price per acre in this region rose 6.67 percent YoY to $8,145. The number of
+sales slipped 3.04 percent YoY to 1,053, and typical tract size was steady but down 1.29 percent to 199 acres. Total
+dollar volume grew 9.34 percent to $436.87 million, and total acres sold rose 2.51 percent YoY. Despite high price
+
+[…]
+This report contains an analysis of Texas land markets. The reported sales consist of a sample of verified
+transactions through third quarter 2026. The report does not include all Texas land sales. The statistics reflect a

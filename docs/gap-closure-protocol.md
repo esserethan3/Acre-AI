@@ -10,6 +10,9 @@
 > (Travis conjunctive/disjunctive — written interpretation), C.6 + the boundary
 > polygons (spatial layers, phase 6). Field note #1 proved out twice more:
 > Blanco AND Llano both migrated domains since the URLs were recorded.
+>
+> **2026-12-29:** Blanco is closed (its adopted rules, now of October 13, 2026, are read), and so is C.4: the Travis
+> County Code itself sets the two limits side by side with an "or" (482.216(b)(2)).
 
 **Target:** every county reaches `completeness.ready_to_score: true`
 **Method:** batched by acquisition channel, not by county. Working county-by-county is the slow way — you re-learn the same procedure 13 times. Working gap-type-by-gap-type, you learn it once and run it 13 times.
@@ -103,8 +106,13 @@ Once the PDF is in hand, extract in this order. These are the fields the engine 
 3. **How lot area is measured** — gross, net of easements, or net of ROW. Kendall measures on gross with specific easement treatment. This single definition can swing yield 10–15% on an irregular tract.
 4. **Road standards** — ROW width, pavement width, base/surface spec, cul-de-sac radius, max grade. This is the largest single line item in your horizontal cost stack.
 5. **Drainage / detention requirements.**
-6. **Fiscal surety** — bond, LOC, or cash deposit, and the construction deadline. Comal requires improvements built within one year of approval. That's a carry-cost constraint, not a formality.
-7. **Exemptions the county actually recognizes**, and how they classify divisions under §232.0015(a).
+6. **Fiscal surety** — bond, LOC, or cash deposit; the time to build, and whether it runs from the approval or from
+   the start of the work; how long the security must last; the bond for the upkeep afterwards, its share of the cost and
+   its months. Comal requires improvements built within one year of approval. That's a carry-cost constraint, not a
+   formality. State law caps the building bond at the estimated cost (§232.004, `state_rules.subdivision_bond`).
+7. **What the county exempts from platting beyond State law**, and how it classifies divisions under §232.0015(a). The
+   exemptions of §232.0015 itself hold in every county (`state_rules.county_platting_exemptions`), as vesting does
+   (ch. 245): a county that prints them has given nothing of its own, so do not enter them in its record.
 8. **Fee schedule.**
 
 ### A.3 — Write-back
@@ -215,7 +223,10 @@ Phases 1–2 are pure desk work and should be done before any calls. Half the ph
 
 **Never infer one county's rule from another's.** Travis's 5-acre floor tells you nothing about Hays. The temptation to fill a gap by analogy is the single most likely way bad data enters this system.
 
-**Counsel sign-off before capital.** Items still marked UNVERIFIED at the statutory level — SB 1708's enrolled text, the condominium platting carveout — open alternative entitlement paths that bypass platting. Both are high-value and both need a land-use attorney's read before you rely on them. Aggressive use of condominium regimes to avoid subdivision review draws scrutiny.
+**Counsel sign-off before capital.** Anything at the statutory level that opens a way around platting needs a land-use
+attorney's read before you rely on it. The two that stood here until December 29, 2026, SB 1708 and a condominium
+carve-out from platting, were bills of 2025 that never became law (`state_rules.failed_legislation_89R`,
+`state_rules.condominium_carveout`).
 
 ---
 
@@ -223,7 +234,8 @@ Phases 1–2 are pure desk work and should be done before any calls. Half the ph
 
 1. `county_rules.yaml` — updated in place, every field with provenance
 2. `research_log.csv` — every call and document retrieval, timestamped
-3. `/sources/<county>/` — archived PDFs of every primary document, because county websites reorganize and links rot
+3. `/sources/<county>/` — archived PDFs of every primary document, or since December 29, 2026 the passages used
+   (`NAME.excerpt.txt`, with the file's address, day and sha256), because county websites reorganize and links rot
 4. an open-questions note — anything a staffer couldn't answer, routed to counsel
 
 The archive in (3) matters more than it looks. When a county reorganizes its site in eighteen months, your `source_url` fields all break, and the archived PDF is the only thing standing between you and re-doing this entire exercise.

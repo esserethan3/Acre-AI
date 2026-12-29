@@ -1,0 +1,44 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Texas Association of Counties, County Subdivision Handbook, January 2026
+Served at: https://countyorgprodblob2023.blob.core.usgovcloudapi.net/cms/tac/media/default/member-services/legal/legal-publications/county-subdivision-handbook.pdf
+Read on:   2026-12-29: 61 pages, 1,801,653 bytes
+sha256:    c0a8e6a56bfad3519c3a9f3be5da2edf19086ed5db0ac5c5444caba36ce60bed
+Not here:  the rest of its 60 or so pages: history, plats, regulations, flood plains, rental communities, procedure
+           and forms.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 10 ------------------------------------------------------------
+Though counties have broad authority to require platting, exceptions may apply. The
+county may exempt certain subdivisions of land via its authority to “define and classify
+the divisions”, creating discretionary exceptions. 7 For example, a county may define a
+“lot“, or a ”subdivision, including an addition“ in its regulations, and may structure
+regulations differently in relation to divisions based on tract size, density, and/or overall
+volume of tracts. This is commonly known as a “tiered approach”, whereby large and
+intricate master-planned communities with numerous lots of small size face more
+regulation than a more modest division creating a few homesites on larger tracts. A
+complex subdivision with a large footprint could significantly impact county drainage
+and road infrastructure and require more rigorous regulation, whereas a basic sale of a
+few lots may require less planning scrutiny.
+
+---- page 11 ------------------------------------------------------------
+Greater than 10 acres and no parts laid out for public use 12
+Platting is not required if all lots of the subdivision are more than 10 acres, and the owner
+does not lay out parts of the tract for public use (lot, street, alley, square, park accessible
+to the public or lot owners) 13.
+
+---- page 32 ------------------------------------------------------------
+Notably, the legislature amended Local Government Code § 232.001 in 2023 61 to state that
+“[t]he commissioners court or the county authority responsible for approving plats may
+not require an analysis, study, document, agreement, or similar requirement to be
+included in or as part of an application for a plat, development permit, or subdivision of
+land that is not explicitly required by state law”. This change makes it advisable for
+county planners to thoroughly review existing regulations to ensure that each and every
+regulation is supported explicitly by some state law.
+
+---- page 46 ------------------------------------------------------------
+Unless explicitly authorized by other law, a county may not require a person to submit a
+development plan 104 during the plat approval process required by Chapter 232,
+Subchapter A. If a county is authorized under another law of this state to require approval
+of a development plan, the county must comply with the approval procedures under
+Chapter 232, Subchapter A during the approval process.

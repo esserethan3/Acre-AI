@@ -1,0 +1,93 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Brazoria County Subdivision Regulations, effective August 28, 2023
+Served at: https://www.brazoriacountytx.gov/Documents/Departments/Engineering/Development/Brazoria%20County%20Subdivision%20Regulations%202023.pdf?t=202606190927290
+Read on:   2026-12-29: 72 pages, 1,938,273 bytes
+sha256:    642405dc47b88bd6b8d001d35b2d2a8b6a4af06c1f0c68d8ad59314b71b3bd0b
+Not here:  everything else; and the county's own septic order, which is another document and was not read.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 2 ------------------------------------------------------------
+Subdivision Regulations
+   Brazoria County, Texas
+
+    EFFECTIVE DATE: August 28, 2023
+
+---- page 5 (2) ------------------------------------------------------------
+4.      Many of the municipalities’ ETJs are governed by the Subdivision regulations of the
+        individual Municipality. It is the Applicant’s responsibility to determine if the Tract
+        lies within a Municipality’s ETJ and to determine if that Municipality enforces its
+        authority for subdividing/platting within its ETJ. A Municipality may require that
+
+---- page 6 (3) ------------------------------------------------------------
+B.      Effective Date
+        These Subdivision Regulations and any provisions herein contained shall supersede all
+        previous applicable resolutions and policies and shall take effect and be enforced from and
+        after the adoption by the Commissioners Court on August 22, 2023, Court Order No. 8.O.5
+
+---- page 14 (11) ------------------------------------------------------------
+1.17. On-Site Sewage Facility Planning
+          A.      Land Planning and Site Evaluation
+                  If a development is going to utilize OSSFs in any portion of the development, it is
+                  recommended that the Plat conform to the Onsite Sewage Facilities Rules and Regulations
+                  (“OSSF Rules and Regulations”) contained within Title 30 Texas Administrative Code,
+                  Chapter 285. It is further recommended that the Applicant confer with the Brazoria County
+
+---- page 20 (17) ------------------------------------------------------------
+3.     No more than four (4) parts result from the Subdivision of a Tract of land including
+       the parent Tract and each part is at least one (1) acre in area;
+
+[…]
+5.     Each Parcel has adequate, separate (not shared) access to a publicly-maintained
+       road, with at least sixty (60) feet of Lot Frontage along such road and adequate Lot
+       Frontage to meet minimum driveway spacing requirements;
+
+---- page 23 (20) ------------------------------------------------------------
+d) More than Ten (10) Acres
+     i.     The Applicant divides Tract of land into two (2) or more parts and all of
+            the Lots of the Subdivision are more than ten (10) acres in area.
+
+---- page 34 (31) ------------------------------------------------------------
+18.    Groundwater Certification
+       Provide certificate from an Engineer or geoscientist certifying that adequate
+       Groundwater is available for the Subdivision. The TCEQ Groundwater Availability
+       Certification Form may be used.
+19.    Groundwater Conservation District Permit or Letter of No Objection
+       Attach either a permit or letter of no objection from the Brazoria County
+       Groundwater Conservation District.
+
+---- page 40 (37) ------------------------------------------------------------
+E.      Minimum Lot Sizes
+        1.        The minimum Lot area for Lots not serviced by sanitary sewer and public water shall
+                  be determined by the Engineering Department after approval from the
+                  Environmental Health Department, and in no case shall be less than one (1) acre in
+                  size, as outlined in the OSSF Rules and Regulations. The one (1) acre minimum size
+                  must be clear, free from any Easements, roads, ponds or lakes.
+                       a) Subdivisions of single-family Dwellings served by a public water supply and
+                          using individual OSSFs for sewage disposal, shall have Lots of at least one-half
+                          (½) acre.
+                       b) Subdivision of single-family Dwellings not served by a public water supply and
+                          using individual OSSFs shall have Lots of at least one (1) acre.
+
+---- page 41 (38) ------------------------------------------------------------
+The County minimum Lot frontage on a County maintained road or a road to be accepted as
+a County road is eighty (80) feet.
+
+---- page 44 (41) ------------------------------------------------------------
+OSSF permits are required through the Texas Health and Safety Code and the County’s Rules
+and Regulations for all properties that are less than ten (10) acres and do not have access to
+a public wastewater treatment facility or are larger than ten (10) acres but have more than
+one (1) structure requiring a septic system. To determine if a Person must have an OSSF
+
+[…]
+G.      Groundwater Conservation District
+        Brazoria County has a Groundwater Conservation District. The Applicant shall consult with
+        the District to determine if permitting will be required as it pertains to use of Groundwater.
+
+---- page 52 (49) ------------------------------------------------------------
+59. Rural Subdivision
+    Subdivisions in which the minimum Lot size is one-half (1/2) acre or greater.
+
+---- page 54 (51) ------------------------------------------------------------
+70. Urban Subdivision
+    Subdivisions in which the Lot size is less than one-half (1/2) acre.

@@ -1,0 +1,180 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Brazos Valley Groundwater Conservation District, rules as last amended July 15, 2026
+Served at: https://brazosvalleygcd.org/files/?upf=dl&id=28594
+Read on:   2026-12-29: 80 pages, 877,422 bytes
+sha256:    86bbaa65672a763d1bf274545eaccb9e35bf006b3db790cfbc6373b36f99984e
+Not here:  everything else in the rule book.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 6 (2) ------------------------------------------------------------
+(4)    “Average annual production rate or capacity” means the permitted annual production
+       amount in acre feet multiplied by 0.62 to equal gallons per minute of production on an
+       average annual basis.
+
+---- page 14 (10) ------------------------------------------------------------
+(a)  To minimize as far as practicable the drawdown of the water table and the reduction of
+      artesian pressure, to control subsidence, to prevent interference between wells, to
+      prevent degradation of water quality, and to prevent waste, the District will enforce
+      spacing requirements on all new wells in the District for which the registration or permit
+      was approved by the District after September 14, 2023. Wells permitted or registered on
+      or before September 14, 2023, are regulated by the spacing requirements of the District
+      Rules that were in effect prior to September 14, 2023.
+
+---- page 15 (11) ------------------------------------------------------------
+                                                                 Last Amended July 15, 2026
+
+(b)   Spacing in Wells, Except in the Brazos River Alluvium
+
+      As stated below, there are two types of spacing requirements, both of which apply to
+      all new non-exempt wells and wells registered to provide water for oil and gas drilling,
+      completion, or production in the District, other than those in the Brazos River Alluvium
+      Aquifer. The first spacing rule is the distance that the well site must be from the perimeter
+      of the property legally assigned to a well under Rule 7 .1. The second spacing rule is the
+      distance that the well site must be from all permitted nonexempt wells and all registered
+      exempt wells.
+
+      (1) Spacing of all new non-exempt wells completed in the District, other than the Brazos
+          River Alluvium Aquifer, shall be one foot per gallon per minute (1 ft/gpm) of average
+          annual production rate or capacity from the perimeter of the property that is legally
+          assigned to that well under Rule 7.1.
+
+          A new well may not be drilled within a minimum of 50 feet from the perimeter of
+          the property that is legally assigned to that well.
+
+      (2) Spacing of all new non-exempt wells completed in the District, other than the Brazos
+          River Alluvium Aquifer, shall be two feet per gallon per minute (2 ft / gpm) of
+          av erag e annual production rate or capacity from a permitted or registered well
+          in the same aquifer formation that is in the District or is being applied for to the
+          District by the applicant.
+
+[…]
+RULE 6.2.    EXCEPTIONS TO SPACING REQUIREMENTS
+
+      Well spacing of new non-exempt wells completed in the District are exempted from
+      complying with Rule 6.1(b)(3),(4) from permitted wells completed in the same aquifer,
+      to the extent that the spacing does not allow the new well owner to produce their
+      Production Based Acreage under Rule 7.1(c).
+
+---- page 16 (12) ------------------------------------------------------------
+(c)    Production Based Acreage
+       A permit holder’s groundwater production for a new non-exempt well drilled in all
+       aquifers within the District, except the Brazos River Alluvium, is limited by the number
+       of contiguous acres that are legally assigned to the well site. The contiguous acreage
+       assigned to the well bears a reasonable reflection of the cone of depression impact near
+       the pumped well, as based on the best available science and the required production based
+       acreage. The assigned contiguous acreage will be a circle based on the amount of
+       groundwater production determined by the following formula:
+
+---- page 17 (13) ------------------------------------------------------------
+(1)   The average annual production capacity or rate is defined as the permitted annual
+      production amount in acre-feet multiplied by 0.62 to equal gallons per minute of
+      production on an average annual basis. The assigned contiguous acreage circle
+      footprints under this formula for a new well registered or permitted by the District
+      after September 14, 2023, shall not overlap between wells in the same aquifer.
+
+[…]
+(d)   3300 gpm Production Limit
+      All new wells within the District that are drilled in the Simsboro Formation, must be
+      designed and equipped to not exceed a maximum production limit of 3300 gpm under
+      normal operating conditions. The District will also adopt production limits for other
+      aquifer formations within the District, as supported by the best available science.
+
+---- page 18 (14) ------------------------------------------------------------
+ (f)    Minimum Tract Size for Platted Tracts
+        For a permit application submitted after October 9, 2025, the minimum tract size of two
+        (2) acres is required in order to be able to drill a water well on a tract of land within a
+        subdivision for which a required plat under Chapter 232, Local Government Code, was
+        approved after October 9, 2025.
+
+(g)     Instantaneous Production Limits for Smaller Tracts
+        If an administratively complete permit application for a well is submitted to the District
+        after October 9, 2025, on a tract of land that is less than ten (10) acres, then the applicant
+        is limited to one well with a pump capability not to exceed twelve (12) gallons per minute
+        (GPM). The capability of the pump installed on the well shall be verified by the District.
+        The well is not required to be metered.
+
+---- page 19 (15) ------------------------------------------------------------
+(7) Monitor aquifer water levels. As of July 15, 2026, any new permit application(s) or
+    permit amendment application(s) to increase the permitted production that is required to
+    submit a hydrogeologic study with its permit application, under Rule 8.4(b)(7)(B), shall
+    install one (1) monitoring well for every 800 acre-feet/year of permitted groundwater, at
+    permittee’s expense. This monitoring well requirement applies to all operating and
+    transport permit applications that require a hydrogeologic study. The number of
+    monitoring wells required to be installed and operational may be reduced and adjusted
+    by the Board, as determined to be reasonable. The monitoring well(s) shall be equipped
+    with automated pressure transducers that utilize cellular and/or satellite telemetry to
+    transmit water level measurement data directly to the District. The pressure transducer(s)
+    shall be calibrated for accuracy at least annually, with a calibration verification submitted
+    to the District. The monitoring well(s) may also be required for water quality testing.
+
+[…]
+(d)   The District shall initially adopt three threshold average aquifer drawdown levels to act as
+      triggers to provide for increased levels of District regulatory responses based on the change
+      in three (3) consecutive years average aquifer drawdown levels across the District for an
+      aquifer. The District shall monitor how rapidly each threshold is achieved and amend or add
+      new thresholds as better hydrological assessment data becomes available. The initial DFC
+      threshold levels are: Level 1, Level 2, and Level 3. Each level will be based on an average
+      of three (3) consecutive years immediately prior to reaching the trigger. The District-
+      approved methodology to calculate the District-wide average aquifer drawdown and the
+      protocol to measure static water levels shall be adopted through the District’s rulemaking
+      procedures in Section 14 of the District’s Rules.
+
+       (1) DFC Threshold Level 1. If Threshold Level 1 is reached, additional study and
+           monitoring may be undertaken as appropriate at such time as the average aquifer
+           drawdown on a District-wide basis, calculated with a District-approved methodology
+           for an aquifer, is greater than 65 percent of the average aquifer drawdown amounts
+           adopted as a DFC for that aquifer in Section 5 of the Management Plan. The following
+           District actions shall occur to enforce the Desired Future Conditions of the aquifers and
+           to conserve and preserve groundwater availability and protect property rights of
+           landowners and groundwater users:
+
+---- page 20 (16) ------------------------------------------------------------
+(H) All new use production permits issued after July 15, 2026.
+    In order to preserve historic and existing use and to achieve the adopted Desired
+    Future Conditions, as authorized and required by Chapter 36 of the Texas Water
+    Code, operating and transport permits subject to subsection DFC Curtailment
+    Category 3 that are non-historic production permits first issued after July 15, 2026,
+    shall also contain the following conditions:
+      If at any time the District monitoring in the applicable aquifer falls below 65% of
+      the average aquifer drawdown level adopted as a desired future condition for that
+      aquifer, pumping shall be curtailed until such time that the District monitoring
+      indicates water levels recover back to or above the applicable average aquifer
+      drawdown level of the desired future condition. The permittee shall not be
+      curtailed below one acre-foot/acre/year of the contiguous acreage associated with
+      the permit(s) while in DFC Threshold Level 1.
+
+[…]
+(2) DFC Threshold Level 2. If DFC Threshold Level 2 is reached, a District review of
+    the Management Plan, Rules and Regulations may be initiated at such time as the
+    average aquifer drawdown over the district calculated with a district approved
+    methodology for an aquifer is greater than 80 percent of the average aquifer drawdown
+    amounts adopted as a DFC for that aquifer in Section 5 of the Management Plan. The
+    following District actions shall occur to enforce the Desired Future Conditions of the
+    aquifers and to conserve and preserve groundwater availability and protect
+    groundwater users and groundwater ownership and rights:
+
+---- page 21 (17) ------------------------------------------------------------
+(3) DFC Threshold Level 3. If DFC Threshold Level 3 is reached, the Board shall
+    consider amendments to the Management Plan, Rules and Regulations at such time as
+    the average aquifer drawdown over the District for an aquifer, calculated with a district
+    approved methodology, is greater than 90 percent of the average aquifer drawdown
+    amounts adopted as a DFC for that aquifer in Section 5 of the Management Plan. The
+    following District actions shall occur to enforce the Desired Future Conditions of the
+    aquifers and to conserve and preserve groundwater availability and protect
+    groundwater users and groundwater ownership and rights:
+
+---- page 23 (19) ------------------------------------------------------------
+RULE 8.1. EXCLUSIONS AND EXEMPTIONS
+The permit requirements in Section 8 do not apply to:
+
+(a)    All groundwater wells in Brazos and Robertson counties used solely for domestic use
+       or for providing water for livestock or poultry that are either drilled, completed, or
+       equipped so that they are incapable of producing more than 50,000 gallons of groundwater
+       per day (35 gallons per minute). Additionally, after October 9, 2025, a new exempt well may
+       only be allowed on a tract of land that is ten (10) acres are larger, with only one exempt well
+
+---- page 24 (20) ------------------------------------------------------------
+of groundwater per day (17 gallons per minute). Additionally, after October 9, 2025, a new
+exempt well may only be allowed on a tract of land that is ten (10) acres are larger, with only
+one exempt well for every ten (10) acres.

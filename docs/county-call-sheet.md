@@ -1,9 +1,9 @@
 # County call sheet — closing the spec gaps
 
-**11 of 14 counties are verified.** Only Blanco still needs closing — its
-published document self-labels DRAFT. (Hays is moot: a verified groundwater
-permit moratorium excludes every parcel regardless of lot size.) This is that
-call.
+Written in August 2026 for the last of the first 14 counties; all of them have
+been read since. The questions are the same for any county whose order nobody
+has read: `platform/docs/ordinance-queue.md` lists those, the ones with the most
+leads first.
 
 **Why this is the bottleneck:** a county scoring on statutory floors carries
 ±40-point confidence bands. A verified spec tightens the band *and* unlocks real
@@ -48,8 +48,12 @@ shelf. That is how you end up with a draft. Ask them for *detail*; ask the Clerk
    posted?"** Always get the document; the citation is the provenance.
 
 Optional, if they're willing (each one is a field the engine already models):
-- Is a **preliminary plat** required before the final plat?
-- What **fiscal surety** is required — amount, instrument, and for how long?
+- Does the county still ask for a **preliminary plat**? (State law has barred a
+  county from requiring one since September 1, 2019, unless another law of the
+  State lets it: Local Government Code 232.00285. Many rule books still print it.)
+- What **fiscal surety** is required — amount, instrument, how long the developer
+  has to build, and what bond for the upkeep follows, for how long?
+- On wells: how many **test wells** does the plat need, by the acre or by the lot?
 - Minimum **road frontage** per lot?
 
 ## What to bring back

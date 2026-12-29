@@ -1,0 +1,61 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Edwards Aquifer Authority Rules, effective September 22, 2023, the edition that the Authority's page offers
+Served at: https://edwardsaquifer.org/wp-content/uploads/2024/07/EAA-Rules.pdf
+Read on:   2026-12-29: 239 pages, 1,986,712 bytes
+sha256:    adc4c78b8d5e298977d3a31118c03329445907d10312248be5248f40f1197cff
+Not here:  the rest of the rules.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 23 (702-10) ------------------------------------------------------------
+        (69)    Exempt well - A well that produces 25,000 gallons of water a day or less for
+domestic or livestock use that is not within or serving a subdivision requiring platting, or a well
+classified as exempt in § 711.20(4).
+
+---- page 101 (711-10) ------------------------------------------------------------
+§ 711.20        Eligibility for Exempt Well Status
+
+        (a)     A well qualifies for exempt well status if it is:
+
+                (1)     capable of producing no more than 25,000 gallons of water a day;
+
+                (2)     used solely for domestic or livestock use; and
+
+                (3)     not serving a subdivision requiring platting; or
+
+                 (4)     located on and operated by, or for the benefit of, a federal facility, and prior
+to September 1, 2003, the Authority has not approved the transfer of ownership of an application
+for an initial regular permit related to the well from the federal facility to another person.
+
+---- page 103 (711-12) ------------------------------------------------------------
+§ 711.34       Platting of Subdivisions
+
+       All subdivisions of land are classified as requiring platting unless the subdivision of land
+meets an exception to plat requirements contained in Chapter 212 or 232 of the Texas Local
+Government Code.
+
+§ 711.38       Wells Serving a Subdivision Requiring Platting
+
+       A well serves a subdivision requiring platting if the well:
+
+       (1)     is located within the Authority’s boundaries; and
+
+       (2)    provides, or is constructed and equipped to be capable of providing, piped water for
+any use to more than three service connections located within a subdivision requiring platting
+under § 711.34.
+
+---- page 122 (711-31) ------------------------------------------------------------
+§ 711.164      Groundwater Available for Initial Regular Permits
+
+       The amount of groundwater from the Aquifer that the Board may permit to be withdrawn
+pursuant to initial regular permits beginning January 1, 2008, shall not exceed, nor be less than,
+572,000 acre-feet for each calendar year.
+
+---- page 226 ------------------------------------------------------------
+§ 715.202       Applicability
+
+         (a)    This subchapter applies to holders of initial regular permits, or their contract
+users.
+
+        (b)    This subchapter does not apply to persons authorized to withdraw equal to or less
+than three acre-feet of groundwater annually.

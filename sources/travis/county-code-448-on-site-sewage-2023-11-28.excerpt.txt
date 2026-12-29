@@ -1,0 +1,45 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Travis County Code, Chapter 448, Rules of Travis County, Texas for On-Site Sewage Facilities, amended
+           November 28, 2023, effective July 16, 2024
+Served at: https://www.traviscountytx.gov/images/commissioners_court/Doc/county-code/subtitle19/Ch448_Rules_On-Site_Sewage_Facilities.pdf
+Read on:   2026-12-29: 24 pages, 260,970 bytes
+sha256:    09fe69d50c2c478786329c0cde0921d4ed0a22f2b0e4dc21efb91863b6401651
+Not here:  everything else in the 24 pages.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 1 ------------------------------------------------------------
+Chapter 448. Rules of Travis County, Texas,
+      for On-Site Sewage Facilities1
+
+[…]
+1 Chapter 48 was replaced by Travis County Commissioners Court on 12/30/2014, Item #21R.
+
+Effective date was February 23, 2015, the date the Texas Commission on Environmental Quality
+approved the rules. Chapter 48 was renumbered as Chapter 448 on June 1, 2018. Chapter 448 amended
+
+---- page 5 ------------------------------------------------------------
+448.005    Jurisdictional Area/Applicability 2
+This chapter applies to:
+           (1)     the unincorporated areas of Travis County, Texas except:
+                   (A)   the areas regulated under an order adopted by a local
+                         governmental entity other than Travis County; and
+                   (B)   the areas have been annexed by the City of Austin for the
+                         limited purpose of public health;
+
+---- page 9 ------------------------------------------------------------
+448.031   Travis County's More Stringent Rules
+This subchapter sets forth the more stringent rules adopted by Travis County, Texas.
+
+448.032   Facility Planning [285.4]
+(a)       All property that will use an on-site sewage facility for sewage disposal must
+          be evaluated for overall site suitability.
+(b)       Unless the lot or tract is exempted under 30 Texas Administrative Code
+          Section 285.4(b)(1), the minimum lot size for a residential structure served by
+          an OSSF, regardless of whether the lot or tract is served by a public water
+          supply, is one acre.
+(c)       Residential Structures Served by OSSFs.
+          (1)     Each residential unit served by an OSSF is considered a separate
+                  structure. Except as provided in Paragraph (2), multiple residential
+                  units may be on a single lot or site only if the lot or site contains at
+                  least one acre of land for each residential unit.

@@ -200,6 +200,8 @@ def develop_lots(county: str, apn: str, rec: dict) -> dict:
             "supported_sellout_months": fin.get("supported_sellout_months"),
             "products": fin.get("products") or [], "chosen": (fin.get("chosen") or {}).get("product"),
             "legal_lot_ceiling": (r.get("yield") or {}).get("underwritable_lots"),
+            # the day the county's own rules were last read, where that is too long ago to count lots by them
+            "rules_lapsed": (cty.get("_lapsed") or {}).get("as_of"),
             # the groundwater districts' minimum tracts for a new lot's well here, whatever water the count assumed
             "well_minimums": landspec.well_minimums(cty, parcel),
             # the lot rules that hold at the tract, for a page that lists them. None where that is not known: a county
@@ -336,8 +338,10 @@ def next_steps(p: dict) -> list:
     mn = _ev(p, "active mineral lease")
     if mn and mn.get("status") == "unknown":
         out.append("Check the mineral estate and any active lease.")
-    fs = (p.get("lots") or {}).get("financial_status")
-    if fs == "insufficient_evidence":
+    fs, read = ((p.get("lots") or {}).get(k) for k in ("financial_status", "rules_lapsed"))
+    if read:
+        out.append(f"Read the county's rules again before counting lots: they were last read on {read}.")
+    if fs == "insufficient_evidence" or fs == "heuristic" and read:
         out.append("Commission a market absorption study before relying on any lot economics.")
     elif fs == "heuristic":
         out.append("Confirm the county's minimum lot size for this water source and the land basis, then run the lot test and a market absorption study.")

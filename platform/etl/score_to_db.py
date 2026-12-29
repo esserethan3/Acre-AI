@@ -21,7 +21,7 @@ import os, sys, copy, argparse
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 from landspec import (Parcel, Ownership,                      # noqa: E402
-                      recompute_readiness, walk_provenance)
+                      lapsed, recompute_readiness, walk_provenance)
 from landscore import score, STRATEGIES               # noqa: E402
 from landlocation import LocationInputs               # noqa: E402
 from landfeeds import load_live                       # noqa: E402
@@ -53,6 +53,7 @@ def degrade_county(entry: dict) -> dict:
     d = copy.deepcopy(entry)
     d["lot_size_rules"] = []                 # unverified -> fall back to the state floor
     d["_provisional"] = True                 # see provisional_county
+    d["_lapsed"] = lapsed(entry)             # rules on file, read too long ago: the score says so
     for _path, prov in walk_provenance(d):
         if prov.get("severity") == "BLOCKING" and prov.get("status") == "UNVERIFIED":
             prov["severity"] = "ADVISORY"    # triage-only; the real spec is untouched

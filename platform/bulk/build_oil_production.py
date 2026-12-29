@@ -621,6 +621,9 @@ def main(argv: list[str] | None = None) -> int:
                     help="mark each entity's sole producer in the held index, from the held months and the Full "
                          "Wellbore file")
     a = ap.parse_args(argv)
+    if not a.no_wellbore and os.path.exists(a.wellbore):
+        from build_protection_depths import whole                           # noqa: PLC0415 — the file's own reader
+        whole(a.wellbore)
     if a.sole_producers:
         mark_sole_producers(a.out, a.wellbore)
         return 0

@@ -83,7 +83,7 @@ The round-3 plan (`oilfield-water-next-steps-3`) takes Google out of this work. 
 | orphan wells (`orphan_wells`) | `platform/etl/orphanwells.py` | the wells on the Railroad Commission's monthly orphan list (`data/water/orphan_wells.json.gz`, `build_orphan_wells.py`, round 4): the nearest by API number with RRC's count of months and any W-3 plugging report on file for it, how many lie within 1, 2 and 5 mi, how many the list places in the county, and the list's own definition; a listed well is not one found leaking or scheduled for plugging | never: an absence within 5 mi is said as one, so only without a point or the store |
 | usable-water bound (`usable_water_bound`) | `platform/etl/surfacecasing.py` | the surface-casing shoes of the oil and gas wells completed since 2014 within 2 mi (`data/water/surface_casing.json.gz`): how many and when, the median shoe with the middle 80% and the range, the nearest, and Statewide Rule 13's reading — the protection depth between shoe − 200 ft and the shoe for the median well, no deeper than the shallowest shoe where it stands, and a note when the shoes span more than the rule's 200 ft; worded as "a bound from Statewide Rule 13, not a Groundwater Advisory Unit determination" | no well completed since 2014 with a readable surface string lies within 2 mi |
 | produced-water chemistry (`produced_water_chemistry`) | `platform/etl/producedwater.py` | the USGS produced-water samples within 10 mi by formation: count, median TDS and chloride as published, the sampled interval, the years sampled (mostly decades ago), how many fall in the 1,000–9,999 mg/L band; the nearest sample's formation, interval, TDS and how the TDS was obtained; the county's samples USGS placed only at its centroid, counted and not measured from | nothing measurable within 10 mi and none at the county's centroid |
-| produced-water discharge applications (`produced_water_permits`) | `platform/etl/producedwaterpermits.py` | the pending TPDES applications to discharge treated produced water within 50 mi, nearest first, each with its status dates and the discharge route in the notice's words; one whose application states no coordinate is counted in its county | none within 50 mi and none in the county |
+| produced-water discharge applications (`produced_water_permits`) | `platform/etl/producedwaterpermits.py` | the pending TPDES applications to discharge treated produced water within 50 mi, nearest first, each with its status dates, any public meeting noticed, and the discharge route in the words of TCEQ's technical summary where there is one, else of the notice; one whose application states no coordinate is counted in its county | none within 50 mi and none in the county |
 | seismic response area (`seismic_response_area`) | `platform/etl/seismicity.py` | inside which of RRC's three Seismic Response Areas and which ring, or how far outside the nearest one's outermost ring | more than 25 km outside every area |
 | disposal-site screen (`swd_screen`) | `platform/etl/swdscreen.py` | what review a new disposal well here would meet under RRC's 2025 Permian guidelines (`data/water/rrc_swd_rules.yaml`): the county's RRC district, a Seismic Response Area ring, the earthquakes within 25 km against the guidelines' 9.08–25 km seismic-review band, what nearby disposal wells reported, and the half-mile and two-mile wellbore counts with the records each well has on file (`wellbores.py`), and that whether a well penetrates the injection interval is not answered | outside RRC Districts 7C, 8 and 8A |
 
@@ -142,7 +142,7 @@ Three more, found while working the next steps:
 | 7 | RRC wells, permits and completions (bulk) | **wellbores built** from the open-data portal (§1); **permits, spud dates and the bulk files reachable, not yet built** (diagnosed 2026-10-29): `mft.rrc.texas.gov` is not refused by the proxy. A session's first connection can reset during the TLS handshake, and a retry connects with a valid Entrust certificate. Each "link" is a GoAnywhere web client (JSF/PrimeFaces) that lists files 250 to a page, oldest first, and opens a file by a form post, not a plain URL, so a build has to drive that client; headless Chromium renders the listing |
 | 8 | Produced-water chemistry (USGS PWGD v3.0) | **built** — `build_produced_water_chem.py` → `data/water/produced_water_chem.json.gz`: 18,844 Texas samples from the ScienceBase workbook (no query service). Each sample with its own coordinate is tested against the county USGS gives it, in EPSG:3083; 1,640 lie more than a mile outside it (a median 23.8 mi, nearly all marked approximate) and, like the 2,797 centroid placements, are kept and counted but never measured from — 14,402 are. The release carries no censoring flag in these columns, so values are kept as published. Rendered on the `produced_water_chemistry` row |
 | 9 | Groundwater protection depths | **built** (2026-11-08): RRC's own protection depth for 456,974 wells from the Full Wellbore file, `build_protection_depths.py` → `data/water/protection_depths.json.gz`, read by `protectiondepths.py` first on the `usable_water_bound` row ("The protection depths from RRC's Full Wellbore file", below); and the bound from casing after it — `build_surface_casing.py` → `data/water/surface_casing.json.gz`, read by `surfacecasing.py` on the `usable_water_bound` row. 16 TAC §3.13, read 2026-10-29 as Cornell LII publishes it: surface casing must "protect all usable-quality water strata, as defined by the Groundwater Advisory Unit", and "In no case, however, is surface casing to be set deeper than 200 feet below the specified depth without prior approval from the district director" ((b)(1)(B)(i)). **The rule names no 25-ft margin**: the plan's 25 ft is cited to a Natural Gas Intelligence article, not the rule, so a shoe puts the protection depth between shoe − 200 ft and the shoe, not shoe − 25 ft. The district director can approve more casing for well control by field or area and less only well by well ((b)(1)(H)(i)), and the protection depth "may include zones that contain brackish or saltwater" tied to usable-quality water ((a)(2)(C)); the line says so and calls itself a bound. The casing table names no string's purpose, so the surface string is read as the shallowest string set 100 ft or deeper that is wider than the next, not reported with cement topping out more than 50 ft down, above total depth and no deeper than 5,000 ft; wells completed since 2014 stand in for wells spudded since then (the rule's start), since the table holds no spud date. Each well left out is counted by reason in the store's meta, and each shoe is placed at the surface hole from layer 9 of the RRC GIS viewer (horizontal and directional wells) or at a vertical well's bottom spot. Near Stanton and Gardendale the shoes fall in two groups (about 300–550 ft and 1,300–1,800 ft), which the line reports as a spread wider than the rule's 200 ft rather than as one depth. **The determination is read** since 2026-11-08: segment 11 of the Full Wellbore file, WBFRESH, "Well Bore Usable Quality Water Protection" (WBA091, last updated May 20, 2019), gives each well's protection depth and the date of the letter that set it, and the line now leads with it. The bound stays after it, tested well by well against those depths: it holds at 54 percent of the 119,440 wells with both. The plugging and H-15 segments' base of usable water are not read. The Surface Casing Estimator is interactive only |
-| 10 | Produced-water discharge and land-application permits | **built for pending discharge applications** — `build_produced_water_permits.py` → `data/water/produced_water_permits.json`: of TCEQ's 1,314 pending TPDES applications, the 91 industrial ones west of the 98th meridian or named with an oilfield word had their notice packages read, and 7 are confirmed as produced water by their own words: the four in Reeves the plan named, one in Culberson County the plan did not (WQ0005474000), a desalination plant in Midland County (WQ0005505000), and one in Maverick County (WQ0005372000, technically complete, its outfalls under 40 CFR 435 Subpart E). A desalination plant on Harbor Island was a candidate and is not: its 'produced water' is desalinated seawater. No applicant or facility name is kept, here or in the store. Land application (moving to TCEQ under SB 1145, rules targeted for 2027) has no list to read yet; issued oil and gas discharge permits reach the water-quality row through the O&G-coded outfalls |
+| 10 | Produced-water discharge and land-application permits | **built for pending discharge applications** — `build_produced_water_permits.py` → `data/water/produced_water_permits.json`: of TCEQ's 1,342 pending TPDES applications (2026-12-28), the 93 industrial ones west of the 98th meridian or named with an oilfield word had their notice packages read, and 7 are confirmed as produced water by their own words: the four in Reeves the plan named, one in Culberson County the plan did not (WQ0005474000), a desalination plant in Midland County (WQ0005505000), and one in Maverick County (WQ0005372000, technically complete, its outfalls under 40 CFR 435 Subpart E). A desalination plant on Harbor Island was a candidate and is not: its 'produced water' is desalinated seawater. No applicant or facility name is kept, here or in the store. Land application (moving to TCEQ under SB 1145, rules targeted for 2027) has no list to read yet; issued oil and gas discharge permits reach the water-quality row through the O&G-coded outfalls |
 | 11 | Regional context | **written** as a memo, never a parcel row — `produced-water-context.md`, read 2026-10-29 at the sources themselves where they answered: the consortium's 2024 report to the Legislature (12 million bbl a day from horizontal wells in the Texas Permian, split roughly 50/50 between the basins; 15 million in 2042 in its base case), GWPC's 2021 volumes (8,107,645,550 bbl for Texas, approximated from injection reports because RRC requires no produced-water reporting), and the BEG paper's abstract as the publisher deposited it with Crossref (about 5 billion bbl from unconventional wells in 2022, 70% Delaware; Delaware water 3.6 times its frac demand, the Midland's about equal to it). One correction to the plan: the 8.1 million bbl a day it calls current oil and gas water use, taken from Texas Tech's newsletter, matches to the digit the report's forecast peak for fracturing (381,000 acre-feet a year), and the report's text gives no current figure of that size; the two 8.1s in §11 (a day there, a year from GWPC) are unrelated. Frac water is reported job by job under Statewide Rule 29 (16 TAC §3.29(c)(2)(A)(viii)), which is what FracFocus holds |
 | 12 | Produced-water ownership: join to the title tracer | **paused, not built**: the title tracer is paused until Ethan says otherwise (Martin County's other work resumed for the proof of concept on 2026-11-11), and the plan names Martin and Midland County records first. The flags stay as the plan lists them; *Cactus Water Services v. COG Operating* is cited in the memo's closing section only as why a basin's produced water is not a supply on offer |
 
@@ -3202,6 +3202,22 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
   - *The mail:* every thread with mail since 12-26 was listed by its Gmail id, 73 of them, and none is among the
     request and reply threads. The same 24 searches from 12-26 found nothing from an office; the word search found four
     notices, and two narrower searches show that none speaks of groundwater, a district, TCEQ or a records request. A
+    control search found Lone Star's thread. Nothing was logged, drafted or sent.
+- *2026-12-29, a Tuesday:* two slots had fallen since the last check-in, and each ran by its own schedule and passed:
+  the earthquakes at 11:17, run 159, which updated #357, and TCEQ's at 14:53, run 160, which updated #354. No slot was
+  dropped, and nothing was dispatched. The nightly tests run, 3865, started at 09:26 and passed. Tuesday's merge took
+  #354, #357, #358, #359, #361 and #367 (its own entry, under the weekly merges); #214 and #216 stay open on the
+  question put to Ethan.
+  - *Freshness:* `water_freshness.py --check --as-of 2027-01-05`, after the merge, finds four stores STALE:
+    `fracfocus_tx.json.gz`, which waits on Ethan's download in a browser; `npdes_sics.json`, from 01-01, which waits
+    with #214 (the entries of 12-25 to 12-28 give it to #359, and that is wrong); `plan_reviews.json`, whose slot falls
+    on 01-02 at 13:31 and whose pull request is to be landed by hand before 01-05; and `nfip_communities.json`, whose
+    builder reads a map service that the question of 2026-11-12 covers. `flash_flood_risk.json` joins them on 01-06,
+    for the same reason. 27 are due and one is missing.
+  - *The mail:* every thread with mail since 12-28 was listed by its Gmail id, 66 of them, and none is among the
+    request and reply threads. The same 24 searches from 12-28 found nothing from an office; the word search found four
+    notices and one county clerk's answer in the deed-records campaign, which was reported to Ethan and is Ethan's to
+    answer. A narrower search shows that no other thread speaks of groundwater, a district, TCEQ or a records request. A
     control search found Lone Star's thread. Nothing was logged, drafted or sent.
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
@@ -6902,6 +6918,11 @@ record cites by hash is on `main`.
   minutes, against the 25.5 of run 3864, whose runner was a slower one. The portal's browser smoke, which holds the
   pages' new checks, took 4.8 minutes, the ETL suite 8.3 and the tenancy suite 83 seconds. The job ended 10.5 minutes
   inside its 30-minute limit.
+- *2026-12-29, #376:* the lots a tract may really be cut into, `21ec3c96`. `checks.sh` passed in full, ending at 15:09
+  UTC, in 25.3 minutes and with 12,288 checks. Its smoke job, tests run 3868 (id 52549113984), passed every step from
+  15:10 to 15:13 UTC, in 3.7 minutes, on its first attempt. #376 merged with a merge commit, `26a018d2`, at 15:14 UTC.
+  The push that merged it ran the full job, run 3869 (id 52549963471), from 15:14 to 15:36 UTC: every suite and the type
+  check passed, in 22.0 minutes, against the 19.5 of run 3867, 8 minutes inside the job's limit of 30.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 
@@ -9457,7 +9478,8 @@ line that needs another of the parcel's fields stays silent there, which is not 
   data hosts the question to Ethan of 2026-11-12 covers. Until Ethan answers, the two wait and their stores age:
   the EPA industry codes are due, and stale from 2027-01-01. RRC's UIC table now gives 78 wells it typed as brine
   mining as type 4, miscellaneous, 4 of them active with no plugging date: the storage line reads types 5 to 8 and
-  no longer counts them, and whether it should read type 4, and in what words, is Ethan's to say. TWDB's
+  no longer counts them, and whether it should read type 4, and in what words, is Ethan's to say (settled 2026-12-29:
+  RRC typed 76 of the 78 back, and the line counts them again). TWDB's
   WellReports map service reset this session's connections on 12-12, so the demand rows' count of rig and fracking
   supply reports was not re-read. (Weekly refresh merges, below.) Northern Trinity GCD's rulebook address, 404 on
   11-18, was read the same day: the rules as amended 10-27 sit under a new name (its section at the end of this
@@ -10107,6 +10129,99 @@ that count them, and 6 daily-injection rows, whose window rolled three months.
 Ethan's to make (2026-12-13, above). 27 are due.
 
 **Checks:** `checks.sh` passed before the push.
+
+### 2026-12-29: Tuesday's merge
+
+**Merged (6):** #354 tceq, #357 earthquakes, #358 rrc, #359 npdes, #361 conditions and #367 gwdb, oldest first, each as
+a merge commit (`86e4f5db`, `fafd5ae2`, `6e7f87b7`, `90b783ad`, `afec71e0` and `4577e5d7`), into `main` through the
+session's branch and one pull request. Each pull request's stores were held against `main`'s copy first, and none had
+been built without its inputs (round 5, step 41). The four generated files were kept from `main`'s side and regenerated
+after the last merge: the county coverage, the gap inventory (carried from the committed one), then the freshness page.
+A second pass changed nothing. #214 and #216 stay open on the question put to Ethan.
+- *#354 tceq:* run 160's store of 12-29, on TCEQ's list of pending applications as its page was changed on 12-28
+  (11-16): 1,342 applications (1,314), 316 of them industrial (313), 93 candidates (91), 97 packages read (92) and the
+  same 7 confirmed. TCEQ has posted the second notice of three of the seven, and the store as the run built it had lost
+  facts by that: its builder was mended, and the store built again here at 18:38 UTC from the same page (below).
+- *#357 earthquakes:* run 159's store, read 11:21:52 to 11:22:25 UTC: 44,122 events (44,102), 42,658 of them TexNet's
+  (42,638), 1,463 of M3 or more (1,462). Re-read at ComCat as of that read, all eight seismicity rows agree, with the
+  six SWD-screen rows the same reader checks (14 of 14). No event near a parcel was posted or revised after the read.
+  The latest at Tilden is now an M1.7 of 12-23 and at Stanton an M2.6 of 12-26; at the other places it is the same.
+- *#358 rrc:* run 149's stores of 12-23. From RRC's tables of 12-16 (12-01): 1,381,973 wellbores (1,381,321), 423,460
+  with a W-3 (422,912) and 647,172 with casing (646,799), the counts run 147 had printed; and 126,909 UIC wells
+  (126,837), their H-10 window a month on, October 2024 to September 2025. From RRC's map: surface casing at 127,559
+  wells (127,129) from layer 9's 173,254 features (173,094), 48,979 disposal points (48,614), 2,312 of them commercial
+  (1,922), and 995 API positions (1,001). From RRC's December list (page updated 12-21): 12,545 orphan wells (12,470),
+  12,343 of them placed (12,270). The UIC tests and the waste sites are the same, their read date new.
+- *#359 npdes:* run 152's store of 12-24: 6,449 permits (6,447), 3,629 with a design flow (3,622), 366 pending (374) and
+  499 continued administratively (491). It brings no other store. The check-ins of 12-25 to 12-28 say that it brings
+  `npdes_sics.json`, and that is wrong: the EPA industry codes are #214's, and wait with it.
+- *#361 conditions:* run 154's stores of 12-25: the drought map of 12-22 (12-15), the reservoirs, and the gauge
+  conditions with their rows: 509 gauges with a reading within 7 days (507), 75 of them much below normal (81), 117
+  below (102), 253 normal (289), 51 above (31) and 15 much above (8). No golden row reads them.
+- *#367 gwdb:* run 156's store of 12-27, on TWDB's zip of 12-26 (83,611,236 bytes, sha256 `4bd777fc…`). TWDB now
+  serves one of 12-29, 03:02 GMT (83,611,268 bytes, sha256 `c3c70c12…`), and the GWDB tables on this machine were
+  built from that one. They hold 2,412,898 levels, the count of #367 (2,412,559). The salinity store moves in its dates
+  alone, and `salinity_check.py` agrees 8 of 8 on the later zip. The county coverage finds 143,381 GWDB wells, as on
+  12-22.
+
+**Settled at the source: what TCEQ's second notice changes.** Once TCEQ posts an application's second notice, its page
+lists the technical package in place of the first notice's, and that package words the same facts otherwise. The builder
+read only the first notice's wording. So run 160's store had lost the discharge route and the day of receipt of two
+applications, WQ0005445000 and WQ0005471000, and the first-notice date of a third, WQ0005454000, which the page prints
+as 4/22/2024. Two of its confirming passages had also carried a company's name. `pw_permits_check.py` agreed at 7 of the
+8 rows. With the builder and that reader mended, all 8 agree, and no confirming passage holds a name.
+- *How the builder reads now:* the route from the technical summary where there is one, and `route_from` says which
+  document it is from; the day of receipt in both wordings; and every date, one-digit months and days with it (149 of
+  the page's 2,062 dates were missed before). A passage ends with its sentence, and each capitalised word that is not
+  TCEQ's, the permit's or the trade's is taken out of it. The frozen copy that the ETL suite reads held names in four of
+  its passages; they are out of it too, and a check now holds the store and the copy to the rule.
+- *What it found:* the draft permit of WQ0005445000 sends the water to an unnamed tributary of Salt Creek, then Salt
+  Creek and the Upper Pecos River (Segment No. 2311), where the first notice had said Red Bluff Reservoir. The site of
+  WQ0005454000 stands on the application's form, 31.850231, -104.011788; `main`'s store had it as not stated, since a
+  degree sign had hidden it. So Orla's row now counts 5 applications within 50 mi (3, with 2 that stated no coordinate).
+- *The line* says whose point a distance is measured to, whose words the route is in, and a public meeting beside the
+  stage an application has reached, never in its place. Three meetings were noticed on 12-04. Their notices are scans,
+  which are not read here, so the day and the place of each are for a person to open.
+
+**RRC's Full Wellbore file of 2026-12-24 is cut short at RRC.** Read for the usable-water rows' check, the file RRC
+lists (`dbf900.txt.gz`, 298,147,338 bytes, 12-24 06:00, sha256 `c527d127…`) arrives whole, its size the listed one and
+its gzip stream sound, and ends after API county code 417: 933,710 well bores in 209 counties, where the file of 12-12
+held 1,214,822. Tarrant, Travis, Ward, Winkler and Yoakum are among the 45 counties it lacks. No store was built on it.
+- Three builders read that file, `build_protection_depths.py`, `build_oil_wells.py` and `build_oil_production.py`, and
+  only the second would have stopped, on its count. Now each refuses a file with no well bore for one of Texas's 254
+  counties, says which, and leaves the store on disk (`build_protection_depths.whole`). The refresh of the protection
+  depths, due by hand, waits until RRC's file is whole again.
+- The two readers that open it differ from the usable-water rows by the file alone. The rows' store read RRC's file of
+  2026-11-07, and no pull request moves it. `casing_depths_check.py` agrees at six of the eight, and
+  `usable_water_check.py` at the same six, once the day of its own read is set aside. Sandy Land's county is not in the
+  file. Near Orla four wells (API 42-389-41687, -41691, -41692 and -41693) are in the later file and not in the store,
+  so the readers count 121 wells with a protection depth where the row has 117, and 65 tested ones where it has 61.
+
+**RRC has typed the brine mining wells back.** 76 of the 78 wells that RRC's UIC table had moved to type 4 by 12-12
+(above) are of type 8 again, and two more are new: 349 of type 8 (271) and 12 of type 4 (88). Within 5 mi the storage
+line counts 7 brine mining wells at Orla (6), 3 at Gardendale (2) and 7 at Stanton (4), 2 of them within a mile, and
+the one plugged in 2023 is Sandy Land's nearest again, at 0.8 mi. Whether the line should read type 4 needs no answer.
+
+**Golden rows:** 95 stale after the merges, all re-read: the 8 rows each of the seismicity, SWD-screen, disposal,
+enhanced recovery, wellbore, waste-site, orphan-well, storage, usable-water, salinity and produced-water-permit kinds,
+and 7 of the supply wells'. Every one agrees with its source but the two usable-water rows above. The words of 69 moved.
+- 67 hand-checked facts moved with them: 33 of enhanced recovery, 12 of disposal, 7 of storage, 6 of orphan wells, 4 of
+  usable water, 2 each of the seismicity and the SWD screen, and 1 of the permits. Each was rewritten with a dated note
+  of the re-read (`golden_moved.py`), its new wording inside a phrase a reader found.
+- `golden_coverage.py` over the fourteen readers' results: 273 of the 296 hand-checked facts of the rows asked lie
+  inside a phrase a reader found (207 before the rewriting). Of the other 23, 21 are Sandy Land's usable water and 2
+  Orla's, by RRC's file (above). None of the 23 moved in the merge.
+- The 7 supply-well rows were stale by `district_rules.yaml` alone, which #376 changed at 12 of its 97 districts, none
+  of them one that a row names. Their words are the same to the character.
+- The readers of the kinds no refresh moved were not run: their rows are not stale.
+- `goldenparcels.py --write`, then `--check`: 296 rows as checked by hand, none stale.
+
+**Freshness:** `water_freshness.py --check --as-of 2027-01-05` finds four stores STALE: FracFocus, whose download is
+Ethan's to make; the EPA industry codes, with #214; TCEQ's plan reviews, whose slot falls on 01-02; and the NFIP
+communities, whose map service the question put to Ethan covers (2026-11-12). 27 are due.
+
+**Checks:** the ETL suite passed in full once before the land, 9,875 checks on this machine, and `checks.sh` passed
+before the push.
 
 ## The easement schedule for fiscal year 2027 (2026-11-10)
 

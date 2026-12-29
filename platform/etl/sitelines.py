@@ -4657,10 +4657,11 @@ def produced_water_permits_line(r: dict) -> str | None:
     read at render time from location.lat, location.lon; the county from
     parcel.county): the TPDES applications on TCEQ's pending list whose own
     notice packages describe oil and gas produced water, within 50 mi, nearest
-    first, with each one's status dates and the discharge route in the notice's
-    words; an application stating no coordinate is counted in its county. An
-    application is not a permit and never a volume of water available. Silent
-    where none is near or in the county."""
+    first, with each one's status dates, any public meeting noticed, and the
+    discharge route in the words of TCEQ's technical summary where there is one,
+    else of the notice; an application stating no coordinate is counted in its
+    county. An application is not a permit and never a volume of water available.
+    Silent where none is near or in the county."""
     return producedwaterpermits.clause(r.get("location.lat"), r.get("location.lon"), county=r.get("parcel.county"))
 
 

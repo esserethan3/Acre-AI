@@ -6,9 +6,11 @@ the checks that pin them read these frozen copies instead: they test the readers
 not against this month's. The live stores are still checked, against their sources, by the golden set
 (`platform/etl/goldenparcels.py`) and the re-reads at source.
 
-Each copy is the store as committed on 2026-10-30 (oilfield-water round 5, step 41), byte for byte. `gauges.json` and
-`spring_flow.json.gz` were added in round 6, step 52, as committed before the move to USGS's Water Data APIs (built
-2026-09-18 and 2026-09-22): the move rewrote both stores, and the checks that pin their figures read these.
+Each copy is the store as committed on 2026-10-30 (oilfield-water round 5, step 41), byte for byte, but for the names
+taken out of four confirming passages of `produced_water_permits.json` on 2026-12-29, by the rule its builder now has.
+`gauges.json` and `spring_flow.json.gz` were added in round 6, step 52, as committed before the move to USGS's Water
+Data APIs (built 2026-09-18 and 2026-09-22): the move rewrote both stores, and the checks that pin their figures read
+these.
 `flow_stats.json` was added in round 7, step 63, as committed before the switch to the computed day-of-year statistics
 (built 2026-09-16 on WaterServices' tables): the frozen conditions copy's percentile series are that store's. In the suite,
 `_frozen(name, module)` opens a copy and points the store's reader module at it, and `_thaw()` points the module back

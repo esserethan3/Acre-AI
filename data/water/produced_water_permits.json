@@ -4,7 +4,7 @@
   "source": "TCEQ, Pending TPDES Applications (the page's one table), and each confirmed application's notice packages",
   "source_url": "https://www.tceq.texas.gov/permitting/wastewater/pending-permits/tpdes-applications",
   "retrieved": "2026-12-29",
-  "page_sha256": "90198c9ca4c194487215a454667f8797d3db13fa01a8915f59e3a54e1e965044",
+  "page_sha256": "c241d8e1cc2a1c4432e1071f197725ec3d780634ca469dd66ecb61970fa5d7d5",
   "page_modified": "2026-12-28",
   "applications_listed": 1342,
   "industrial": 316,
@@ -15,6 +15,7 @@
   "confirmed": 7,
   "confirm_rule": "the application's own package says 'produced water' or 'produced wastewater' within 300 characters of an oil and gas word, a disposal word or 40 CFR Part 435, and not of 'seawater'",
   "status_dates": "first_notice is TCEQ's administrative completeness, second_notice its technical completeness, as the page prints them",
+  "route_rule": "the discharge route as TCEQ's technical summary words it, where the packages hold one, else as the notice does; route_from says which",
   "not_kept": "the applicant, the facility name and every address: no operator is carried",
   "documents_kept_as": "each package by its kind, bytes and sha256; it is found again beside its authorization number on the pending-applications page, and its URL is not kept because TCEQ's file name carries the applicant's and facility's names",
   "is_not": "an application is not a permit, a pending permit is not a discharge, and neither is a volume of water available to anyone; issued oil and gas discharge permits reach the oilfield water quality line through the O&G-coded outfalls"
@@ -32,7 +33,7 @@
      "sha256": "9b478a0e17236e4ed752188c8147d1d18fc475d1b8d81e2d37c6a4556ad3e66c"
     }
    ],
-   "confirmed_by": "produced wastewater from [named], a crude oil production facility (SIC 1311) located approximately 15 miles southeast of the intersection of State Highway Loop 480 and East U.S. Highway 277, near the C",
+   "confirmed_by": "produced wastewater from [named], a crude oil production facility (SIC 1311)",
    "outfalls": [
     [
      "001",
@@ -81,13 +82,14 @@
     ]
    ],
    "route": "via Outfalls 001, 002, 003, 004, and 007 to an unnamed tributary, thence to Comanche Creek, thence to Nueces River Above Holland Dam; via Outfalls 005 and 006 to Comanche Creek, thence to a reservoir, thence to Comanche Creek, thence to Nueces River Above Holland Dam, or via Outfall 005-Alternate to a reservoir, thence to Comanche Creek, thence to Nueces River Above Holland Dam; and via Outfall 008 to an unnamed tributary, thence to Cuevas Creek, thence to Saus Creek, thence to Rio Grande Below Amistad Reservoir",
+   "route_from": "notice",
    "received": "2023-06-20"
   },
   "WQ0005445000": {
    "county": "Reeves",
    "first_notice": "2023-12-12",
    "second_notice": "2026-11-24",
-   "public_meeting": null,
+   "public_meeting": "2026-12-04",
    "documents": [
     {
      "package": "technicalpackage",
@@ -100,20 +102,23 @@
      "sha256": "3b046da968c1da9e9ad52606ae6bad0afcab0e6f646271c38cd8c4b2cac954db"
     }
    ],
-   "confirmed_by": "produced wastewater from NGL Orla Facility, a produced wastewater treatment facility that exclusively treats third-party produced wastewater from oil and gas extraction operations located in the vicinity of the treatmen",
+   "confirmed_by": "produced wastewater from [named] Facility, a produced wastewater treatment facility that exclusively treats third-party produced wastewater from oil and gas extraction operations",
    "outfalls": [
     [
      "001",
      31.8764,
      -103.9487
     ]
-   ]
+   ],
+   "route": "from the treatment facility via pipe at Outfall 001 to an unnamed tributary of Salt Creek, thence to Salt Creek, thence to the Upper Pecos River in Segment No. 2311 of the Rio Grande Basin",
+   "route_from": "technical summary",
+   "received": "2023-10-26"
   },
   "WQ0005454000": {
    "county": "Reeves",
-   "first_notice": null,
+   "first_notice": "2024-04-22",
    "second_notice": "2026-12-18",
-   "public_meeting": null,
+   "public_meeting": "2026-12-04",
    "documents": [
     {
      "package": "technicalpackage",
@@ -126,7 +131,11 @@
      "sha256": "08c6edb50855cdbf57101621801478c4afa14d76fbaf790ceec3e905894e6452"
     }
    ],
-   "confirmed_by": "produced water treatment facility that can generate treated effluent for discharge to surface water. The facility will be located approximately 2.10 miles north of the intersection of County Road 446 and Farm-to-Ma",
+   "confirmed_by": "produced water treatment facility that can generate treated effluent for discharge to surface water",
+   "site": [
+    31.850231,
+    -104.011788
+   ],
    "outfalls": [
     [
      "001",
@@ -134,14 +143,15 @@
      -104.010181
     ]
    ],
-   "route": "from the plant site via a pipe to the tributary of Salt Creek; thence to Salt Creek; thence to Upper Pecos River",
+   "route": "from the treatement facility site via pipe to an unnamed tributary of Salt Creek, thence to Salt Creek, thence to Upper Pecos River in Segment No. 2311 of the Rio Grande Basin",
+   "route_from": "technical summary",
    "received": "2024-02-16"
   },
   "WQ0005471000": {
    "county": "Reeves",
    "first_notice": "2024-12-11",
    "second_notice": "2026-11-23",
-   "public_meeting": null,
+   "public_meeting": "2026-12-04",
    "documents": [
     {
      "package": "techpckg",
@@ -154,7 +164,7 @@
      "sha256": "ac9103c2a21d54cc767988cbbada37b873c7695e08aee81934ee34a9d4777638"
     }
    ],
-   "confirmed_by": "Produced Water Treatment Facility Application for New Industrial Texas Pollutant Discharge Elimination System (TPDES) Permit To Whom It May Concern: On behalf of [named], Plummer Associates, In",
+   "confirmed_by": "Produced Water Treatment Facility Application for New Industrial Texas Pollutant Discharge Elimination System (TPDES) Permit",
    "site": [
     31.992286,
     -104.002289
@@ -165,7 +175,10 @@
      31.9941,
      -103.994425
     ]
-   ]
+   ],
+   "route": "from the treatment facility via pipe at Outfall 001 directly to Red Bluff Reservoir in Segment No. 2312 of the Rio Grande Basin",
+   "route_from": "technical summary",
+   "received": "2024-11-22"
   },
   "WQ0005474000": {
    "county": "Culberson",
@@ -185,6 +198,7 @@
     -104.057078
    ],
    "route": "from the plant site directly to Red Bluff Reservoir",
+   "route_from": "notice",
    "received": "2024-12-23"
   },
   "WQ0005495000": {
@@ -205,6 +219,7 @@
     -103.930667
    ],
    "route": "from the plant site to an unnamed tributary of Salt Creek; thence to Salt Creek; thence to Upper Pecos River",
+   "route_from": "notice",
    "received": "2025-07-14"
   },
   "WQ0005505000": {
@@ -219,12 +234,13 @@
      "sha256": "00d0738b73c34f15f2b9d604e8dddd538114b73fbfc3b5a15fc1aaac1ce3c96f"
     }
    ],
-   "confirmed_by": "produced water treatment facility that can generate treated effluent for beneficial use discharge to surface water supporting the surrounding wildlife. The facility will be located at the Hutt Ranch, located approx",
+   "confirmed_by": "produced water treatment facility that can generate treated effluent for beneficial use discharge to surface water supporting the surrounding wildlife",
    "site": [
     31.783869,
     -101.950844
    ],
    "route": "from the plant site to Johnson Draw; thence to Mustang Draw; thence to Beals Creek; thence to Colorado River Below Lake J. B. Thomas",
+   "route_from": "notice",
    "received": "2025-11-21"
   }
  }

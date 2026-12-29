@@ -3,7 +3,7 @@
 import functools
 import itertools
 
-import paper_patterns as re
+import kept_patterns as re
 from denials import DENIER, VERBS
 from paper_mentions import MOST, NO_ACCESS, Mention, access, encroachments, ended, suits, taking
 

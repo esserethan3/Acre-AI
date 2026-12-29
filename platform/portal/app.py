@@ -1109,6 +1109,8 @@ SCENARIO_KEYS = {                                   # what a scenario may change
     "transmission_max_mi": ("transmission within", "mi", 0.1, 100), "transmission_min_kv": ("transmission of at least", "kV", 12, 765), "substation_max_mi": ("substation within", "mi", 0.1, 100),
     "interstate_max_mi": ("interstate within", "mi", 0.1, 200), "exit_max_mi": ("freeway exit within", "mi", 0.1, 200), "rail_max_mi": ("rail within", "mi", 0.1, 100), "pipeline_max_mi": ("pipeline within", "mi", 0.1, 100), "hospital_max_mi": ("hospital within", "mi", 0.1, 200),
     "flood_max_pct": ("floodplain at most", "%", 0, 100), "floodway_max_pct": ("floodway at most", "%", 0, 100), "slope_max_pct": ("slope at most", "%", 0, 100), "min_readiness": ("readiness at least", "", 0, 100), "fiber_max_mi": ("fiber within", "mi", 0.1, 100)}
+SCENARIO_KEYS |= {f"{thing}_min_mi": (f"{'freeway exit' if thing == 'exit' else thing} no closer than", "mi", 0.1, 200)
+                  for thing in cr.THINGS}
 
 
 def scenario_overrides(d) -> dict:
@@ -1140,17 +1142,22 @@ def scenario_label(ov: dict) -> str:
     return "; ".join(bits) or "as asked"
 
 
+def _own_use(p: dict, use: str | None) -> dict:
+    """A sentence as read, with the workspace's own use where it names none, and saying so."""
+    if not p.get("use_stated"):
+        p["use"] = use or "data_center"
+        p["understood"] = [u for u in p["understood"] if not u.startswith("use not stated")]
+        p["understood"].insert(0, f"use: {rd.TARGETS[p['use']]['label']} (the workspace default — say 'data center', 'industrial', 'residential' or 'land' to change it)")
+    return p
+
+
 def run_search(text: str, ws: dict, limit: int = SEARCH_LIMIT, project_id: int | None = None,
                overrides: dict | None = None, area: dict | None = None, cached: bool = True) -> dict:
     # Callers validate the project id against the caller (client_project_id);
     # the pipeline read below ALSO scopes to this workspace, so a caller that
     # forgets cannot reach across accounts. Two locks on one door, because the
     # first one was missing for the whole life of this route.
-    p = cr.parse(text)
-    if not p.get("use_stated"):
-        p["use"] = ws.get("default_use") or "data_center"
-        p["understood"] = [u for u in p["understood"] if not u.startswith("use not stated")]
-        p["understood"].insert(0, f"use: {rd.TARGETS[p['use']]['label']} (the workspace default — say 'data center', 'industrial', 'residential' or 'land' to change it)")
+    p = _own_use(cr.parse(text), ws.get("default_use"))
     if p["use"] == ws.get("default_use"):
         p["load_mw"] = p["load_mw"] or ws.get("default_load_mw"); p["water_afy"] = p["water_afy"] or ws.get("default_water_afy")
     if overrides:
@@ -4569,9 +4576,7 @@ async def project_create(request: Request):
     if not name:
         raise HTTPException(400, "a project needs a name")
     text = _s(d.get("criteria_text"))
-    p = cr.parse(text) if text else None
-    if p and not p.get("use_stated"):
-        p["use"] = u["workspace"].get("default_use") or "data_center"
+    p = _own_use(cr.parse(text), u["workspace"].get("default_use")) if text else None
     target = cr.target_of(p) if p else target_from(u["workspace"], {"use": d.get("use")})
     pid = x("insert into projects (workspace_id, name, description, criteria_text, profile_json, use, target_json, created_by, created, updated) values (?,?,?,?,?,?,?,?,?,?)",
             (u["workspace_id"], name, _s(d.get("description")) or None, text or None, json.dumps(p) if p else None, target["use"], json.dumps(target), u["id"], now(), now()))
@@ -4634,9 +4639,7 @@ async def project_patch(request: Request, pid: int):
                 raise HTTPException(400, "a project needs a name")
             sets.append(f"{k}=?"); args.append(d[k] or None if k != "name" else d[k])
     if "criteria_text" in d and d["criteria_text"]:
-        p = cr.parse(d["criteria_text"])
-        if not p.get("use_stated"):
-            p["use"] = u["workspace"].get("default_use") or "data_center"
+        p = _own_use(cr.parse(d["criteria_text"]), u["workspace"].get("default_use"))
         sets += ["profile_json=?", "use=?", "target_json=?"]; args += [json.dumps(p), p["use"], json.dumps(cr.target_of(p))]
     if "archived" in d:
         sets.append("archived=?"); args.append(1 if d["archived"] else 0)
@@ -5154,19 +5157,42 @@ def search_run(request: Request, sid: int):
     return f
 
 
+def _read_anew(s: dict) -> str:
+    """A saved search is its sentence, and asks for what that says to the reader of the day. Where an older reader took
+    it otherwise, the team is told once and the runs kept so far are put aside: what entered or left since the last one
+    would be the reader's doing, not the tracts'. Answers what it no longer asks for and what it does, or nothing."""
+    kept, p = s.get("profile_json"), cr.parse(s["text"])
+    line = cr.read_otherwise(db.loads(kept), p)
+    if not line:
+        return ""
+    with _dblock:                                            # (the monitor and a press of "Run" may both be at it)
+        mine = _dbcon.execute("update saved_searches set profile_json=?, last_run=null, last_counts_json=null, "
+                              "last_keys_json=null, list_run=null, list_counts_json=null, list_keys_json=null "
+                              "where id=? and profile_json=?", (json.dumps(p), s["id"], kept)).rowcount
+        _dbcon.commit()
+    if not mine:
+        return ""
+    alert(s["workspace_id"], "search_read", f"“{s['name']}” is read differently now: {line}. What enters or leaves "
+          "it is told from the next run on", {}, saved_search_id=s["id"])
+    return line
+
+
 def record_run(s: dict, f: dict, user_id: int | None) -> int:
     """Store the run's counts and keys; a Tier 1 site that was not there last
     time, or one that left, becomes an alert."""
+    anew = _read_anew(s)
     # the last run as it stands now: a monitor's pass reads its searches before it starts, and a person may have pressed
     # Run on one of them since
     s = {**s, **(q1("select last_run, last_keys_json, list_run, list_counts_json, list_keys_json "
                     "from saved_searches where id=?", (s["id"],)) or {})}
     if present.ON:                                       # the presentation has no Tier 1: it watches the unranked list itself
-        return _record_run_list(s, f)
+        n = _record_run_list(s, f) + bool(anew)
+        f["since"].update({"read_anew": present.typed(anew) or present.NOT_SHOWN} if anew else {})
+        return n
     keys = [f"{r['county']}|{r['apn']}" for r in f["tier1"]]
     prev = set(db.loads(s.get("last_keys_json")) or [])
     counts = {"analysed": f["analysed"], "matched": f["matched"], "qualified": f["qualified"], "tier1": len(f["tier1"])}
-    n = 0
+    n = int(bool(anew))
     # what changed since the last run rides on the answer: each Tier 1 row says whether it is new, and `since` lists the entrants and the leavers
     ran_before = bool(s.get("last_run"))
     entered = [k for k in keys if k not in prev] if ran_before else []
@@ -5174,6 +5200,7 @@ def record_run(s: dict, f: dict, user_id: int | None) -> int:
     for r in f["tier1"]:
         r["new"] = ran_before and f"{r['county']}|{r['apn']}" not in prev
     f["since"] = {"search_id": s["id"], "name": s["name"], "last_run": s.get("last_run"), "first": not ran_before,
+                  **({"read_anew": anew} if anew else {}),
                   "entered": [{"county": k.split("|", 1)[0], "apn": k.split("|", 1)[1]} for k in entered],
                   "left": [{"county": k.split("|", 1)[0], "apn": k.split("|", 1)[1]} for k in left]}
     if ran_before:
@@ -5262,7 +5289,8 @@ def _alerts_sql(u: dict) -> tuple[str, tuple]:
     the negotiation (guest.py). Read marks are per person (alert_reads); the alerts table's own read flag is the mark
     every earlier reader left, kept as read for all."""
     frm = ("from alerts a left join saved_searches s on s.id=a.saved_search_id left join sites t on t.id=a.site_id "
-           "left join projects p on p.id=coalesce(t.project_id, s.project_id) left join alert_reads r on r.alert_id=a.id and r.user_id=?")
+           "left join projects p on p.id=coalesce(t.project_id, s.project_id, "
+           "json_extract(a.data_json, '$.project_id')) left join alert_reads r on r.alert_id=a.id and r.user_id=?")
     # a personal alert is its person's alone; a key sees the workspace's only; a presentation, none of the scoring's
     mine = "and (a.user_id is null or a.user_id=?)" + _told("a.kind")
     if u["role"] == "external":
@@ -5274,8 +5302,8 @@ def _alerts_sql(u: dict) -> tuple[str, tuple]:
 
 # the kinds an alert row carries (the digest is a webhook event alone; the last two are a presentation's searches':
 # _record_run_list)
-ALERT_KINDS = ("new_tier1", "left_tier1", "site_changed", "number_gone", "deadline", "diligence", "assigned", "mention",
-               "watched", "rules", "list_entered", "list_left")
+ALERT_KINDS = ("new_tier1", "left_tier1", "search_read", "site_changed", "number_gone", "deadline", "diligence",
+               "assigned", "mention", "watched", "rules", "list_entered", "list_left")
 MENTION = re.compile(r"(?<![\w.])@([\w.+-]+@[\w-]+(?:\.[\w-]+)+|[A-Za-z][\w.'-]*)")
 
 
@@ -5324,7 +5352,7 @@ def alerts(request: Request, kind: str = "", unread: int = 0, q_: str = Query(""
     kw = base_where + (" and a.kind=?" if kind else ""); kargs = (*args, *wargs, *([kind] if kind else []))
     total = int((q1(f"select count(*) as n {frm}{kw}", kargs) or {}).get("n") or 0)
     rows = q(f"select a.id, a.workspace_id, a.saved_search_id, a.site_id, a.at, a.kind, a.text, a.data_json, s.name as search, "
-             f"t.county as site_county, t.apn as site_apn, t.stage as site_stage, coalesce(t.project_id, s.project_id) as project_id, p.name as project, "
+             f"t.county as site_county, t.apn as site_apn, t.stage as site_stage, p.id as project_id, p.name as project, "
              f"case when a.read=1 or r.user_id is not null then 1 else 0 end as read {frm}{kw} order by a.at desc, a.id desc limit ? offset ?", (*kargs, limit, offset))
     for a in present.alerts_told(guest.alerts(rows) if u["role"] == "external" else rows):
         a["data"] = db.loads(a.pop("data_json", None))
@@ -5635,14 +5663,46 @@ async def project_packet(request: Request, pid: int):
 RESCORE_MOVE = 5.0
 
 
+def criteria_again(project_id: int | None = None, workspace_id: int | None = None) -> int:
+    """The live projects whose criteria an older reader took otherwise, read again before their tracts are scored at
+    the target that the sentence sets: of one project, of a workspace, or all. The team is told of each once; where the
+    sentence asks for the same, what the page says of it is renewed without a word. Answers how many were told."""
+    where, args = ["p.archived=0 and p.criteria_text is not null and p.profile_json is not null"], []
+    if project_id is not None:
+        where.append("p.id=?"); args.append(project_id)
+    if workspace_id is not None:
+        where.append("p.workspace_id=?"); args.append(workspace_id)
+    n = 0
+    for r in q("select p.id, p.workspace_id, p.name, p.criteria_text, p.profile_json, p.use, w.default_use from "
+               "projects p join workspaces w on w.id=p.workspace_id where " + " and ".join(where) + " order by p.id",
+               tuple(args)):
+        was, p = db.loads(r["profile_json"]) or {}, cr.parse(r["criteria_text"])
+        line = cr.read_otherwise(was, p)
+        _own_use(p, r["default_use"] if line and was.get("use_stated") else r["use"])
+        if not line and all(was.get(k) == p[k] for k in ("understood", "ignored")):
+            continue
+        new = {"profile_json": json.dumps(p),
+               **({"use": p["use"], "target_json": json.dumps(cr.target_of(p))} if line else {})}
+        with _dblock:
+            mine = _dbcon.execute(f"update projects set {', '.join(k + '=?' for k in new)} "
+                                  "where id=? and profile_json=?",
+                                  (*new.values(), r["id"], r["profile_json"])).rowcount
+            _dbcon.commit()
+        if mine and line:
+            n += 1
+            alert(r["workspace_id"], "search_read", f"The criteria of the project “{r['name']}” are read "
+                  f"differently now: {line}. Its sites are held to that from now on", {"project_id": r["id"]})
+    return n
+
+
 def rescore_live(project_id: int | None = None, workspace_id: int | None = None) -> dict:
     """Every live pipeline site re-scored against its project's target with the
     verified answers, the measurement and the room's findings laid over the
     record; a verdict change or a move of five points or more becomes an alert
     and a site event. The monitor runs it every six hours over every workspace;
     the project page runs it for one project on demand. The room's papers that an
-    older reader read are read again first."""
-    papers = read_again(project_id, workspace_id)
+    older reader read, and the criteria that one took otherwise, are read again first."""
+    papers = read_again(project_id, workspace_id); criteria_again(project_id, workspace_id)
     where = ["s.stage in (%s)" % ",".join("'%s'" % st for st in ("identified", "viewed", "contacted", "interested", "loi", "diligence"))]
     args: list = []
     if project_id is not None:
@@ -6165,7 +6225,8 @@ async def search_report(request: Request):
     lead = [f"{f['analysed']:,} Texas parcels analysed; {f['matched']:,} met the hard requirements; {f['qualified']:,} qualified; the {len(entries)} below are Tier 1.",
             "The ask was read as: " + "; ".join(p_.get("understood") or ["no screen read"]) + "."]
     if p_.get("ignored"):
-        lead.append("Not read, because no stamped layer answers it: " + ", ".join(p_["ignored"]) + ".")
+        lead.append("Not read (no stamped layer answers it, or it may mean more than one thing): "
+                    + ", ".join(p_["ignored"]) + ".")
     if f.get("in_pipeline"):
         lead.append(f"{f['in_pipeline']} of the results are already in one of this workspace's pipelines, at the stage the table names.")
     project = {"name": "Shortlist — " + text[:80], "criteria_text": text, "target": f.get("target"), "lead_lines": lead}

@@ -697,7 +697,7 @@ def scrub(v, key: str | None = None) -> Any:
             if k == "dataroom":
                 out[k] = x                     # the room's lines, made of the findings as the mode shows them (room)
                 continue
-            if k == "text" and isinstance(x, str) and v.get("kind") in ("list_entered", "list_left", "diligence"):
+            if k == "text" and isinstance(x, str) and v.get("kind") in (*NAMES_A_SEARCH, "diligence"):
                 out[k] = alert_told(v)         # an alert that is read by its parts
                 continue
             if (k == "moved" and isinstance(x, (dict, list))) or (k == "tier" and isinstance(x, int)):
@@ -836,14 +836,15 @@ def marked(rows: list[dict], *fields: str) -> list[dict]:
 
 
 _QUOTED = re.compile(r"“.*”", re.S)
+NAMES_A_SEARCH = ("list_entered", "list_left", "search_read")            # (or the project of a search_read)
 
 
 def alert_told(a: dict) -> str:
     """An alert's sentence as the mode shows it: whole, or said to be not shown. Two are read by their parts: the name a
-    person gave a saved search is a name there, as the list of the searches shows it, and of a document's findings each
-    is told by itself and the rest are counted."""
+    person gave a saved search (or a project) is a name there, as the list of them shows it, and of a document's
+    findings each is told by itself and the rest are counted."""
     t = str(a.get("text") or "")
-    if a.get("kind") in ("list_entered", "list_left") and not withheld(_QUOTED.sub("“”", t), "text"):
+    if a.get("kind") in NAMES_A_SEARCH and not withheld(_QUOTED.sub("“”", t), "text"):
         return t
     head, dash, said = t.partition(" — ")
     if a.get("kind") == "diligence" and dash and not withheld(head, "text"):

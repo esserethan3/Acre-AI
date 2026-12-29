@@ -1,7 +1,7 @@
 """Phase I reports: the rules that find what they tell, and what tells a finding from a mention (diligence.py)."""
 import functools
 
-import paper_patterns as re
+import kept_patterns as re
 from denials import (DENIER, NO, NONE, NOT, PLACED, REGISTER, SCOPE, THE, VERBS, alone, bounds, denied, heading,
     leads)
 from paper_mentions import Mention, ended, given, is_so, suits, taking, wanted

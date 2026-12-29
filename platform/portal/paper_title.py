@@ -1,7 +1,7 @@
 """Papers of title: the rules that find what they tell, and what tells a finding from a mention (diligence.py)."""
 import functools
 
-import paper_patterns as re
+import kept_patterns as re
 from denials import DATA, DENIER, NO, NOT, THE, bounds, leads, supposed
 from paper_mentions import NEAR, NO_ACCESS, STRUCK, Mention, access, encroachments, given, wanted
 

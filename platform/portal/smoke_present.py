@@ -1953,6 +1953,8 @@ _ALERTS = (
      _PAPER + f"a pipeline easement; an encroachment; 1 more {NOT_SHOWN}", None),
     ("diligence", _PAPER + "an oil and gas lease of record", _PAPER + "1 " + NOT_SHOWN, None),
     ("diligence", "Title commitment on Bell 1: read", None, None),
+    ("search_read", "“Tier 1 ranch land” is read differently now: asked now: 300+ acres", None, None),
+    ("search_read", "“Ranches” is read differently now: no longer asked: pipeline within 5 mi", NOT_SHOWN, None),
     ("watched", "Bell 1: a note: Tier 1 on our own list", NOT_SHOWN, NOT_SHOWN), ("rules", "", None, None))
 # A tract's lines (made up in the words of their sources), by key: what each mode says of it.
 _LINES = {

@@ -12,11 +12,12 @@ Two halves. PARSE turns the sentence into a structured profile (acreage
 range, voltage and distance, floodplain cap, interstate and rail distance,
 grade, city limits, water and sewer, the target load and water, a region:
 counties, "between San Antonio and Austin", "within 40 miles of Dallas",
-"DFW"). It is a rule-based reader of the vocabulary acquisition teams
-actually use; an API-backed reader can be plugged in by setting
-ACRE_PARSER=api and ANTHROPIC_API_KEY, and the rule reader is always the
-fallback so the product works with no key. The parsed profile is shown back
-to the user — what the engine understood is never hidden.
+"DFW"). What it says with a "no" is read for what it is ("no rail line within
+2 miles", "not in Travis County") or named as not read, never as asked for:
+sentence.py, which says how far that goes. It is a rule-based reader of the
+vocabulary acquisition teams actually use, so the product works with no key.
+The parsed profile is shown back to the user — what the engine understood is
+never hidden.
 
 FUNNEL runs the hard requirements as one DuckDB query over the Parquet
 index (cad_local/index), then reads the matching parcels against the
@@ -28,79 +29,30 @@ readiness, so a line like "this property ranks in the top 0.08% of Texas
 parcels meeting Acme's criteria" is arithmetic, not marketing.
 """
 from __future__ import annotations
-import argparse, functools, json, math, os, re, sys, types
+import argparse, json, math, os, sys
 from typing import NamedTuple
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
+import kept_patterns as re                                          # noqa: E402
 import readiness as rd                                              # noqa: E402
+from sentence import (LEAST, MOST, NUM as _NUM, OR_LESS, REGIONS, THINGS, USES, Sentence, berth_label,  # noqa: E402
+                      cities as _cities, county_names as _county_names, number as _n, reach_label)
 
 INDEX = os.path.join(ROOT, "cad_local", "index")
-CITIES = os.path.join(ROOT, "data", "overlays", "cities.geojson")
-COUNTIES = os.path.join(ROOT, "platform", "app", "tx", "counties.geojson")
 MI = 1609.344
 TENURE_MAX = 7.5      # the tenure bracket reaches back to the 2019 StratMap roll; a longer hold is not measurable yet
-REGIONS = {
-    "dfw": ["Dallas", "Tarrant", "Collin", "Denton", "Rockwall", "Kaufman", "Ellis", "Johnson", "Parker", "Wise", "Hunt"],
-    "dallas-fort worth": ["Dallas", "Tarrant", "Collin", "Denton", "Rockwall", "Kaufman", "Ellis", "Johnson", "Parker", "Wise", "Hunt"],
-    "houston": ["Harris", "Fort Bend", "Montgomery", "Brazoria", "Galveston", "Liberty", "Waller", "Chambers", "Austin"],
-    "central texas": ["Travis", "Williamson", "Hays", "Bell", "Bastrop", "Caldwell", "Burnet", "Comal", "Guadalupe", "McLennan", "Milam", "Lee"],
-    "austin": ["Travis", "Williamson", "Hays", "Bastrop", "Caldwell", "Burnet"],
-    "san antonio": ["Bexar", "Comal", "Guadalupe", "Kendall", "Medina", "Wilson", "Atascosa"],
-    "permian": ["Midland", "Ector", "Martin", "Howard", "Andrews", "Reeves", "Ward", "Pecos", "Loving", "Winkler", "Glasscock", "Upton"],
-    "panhandle": ["Potter", "Randall", "Carson", "Moore", "Hutchinson", "Gray", "Deaf Smith", "Hale", "Lubbock"],
-    "rio grande valley": ["Hidalgo", "Cameron", "Willacy", "Starr"],
-    "east texas": ["Smith", "Gregg", "Harrison", "Rusk", "Cherokee", "Anderson", "Henderson", "Nacogdoches", "Angelina", "Wood", "Upshur"],
-    "gulf coast": ["Harris", "Brazoria", "Galveston", "Chambers", "Jefferson", "Matagorda", "Calhoun", "Nueces", "San Patricio", "Victoria"],
-    "hill country": ["Bandera", "Blanco", "Burnet", "Comal", "Edwards", "Gillespie", "Hays", "Kendall", "Kerr", "Kimble", "Llano", "Mason", "Medina", "Real", "Travis", "Uvalde"],
-    "i-35 corridor": ["Bexar", "Comal", "Hays", "Travis", "Williamson", "Bell", "McLennan", "Hill", "Ellis", "Dallas", "Denton", "Cooke"],
-}
-_NUM = r"(\d[\d,]*(?:\.\d+)?)"
 
 
-def _n(s) -> float:
-    return float(str(s).replace(",", ""))
-
-
-@functools.lru_cache(maxsize=1)
-def _cities() -> types.MappingProxyType:
-    """{name: (lon, lat, population)} of the places of 5,000 or more, read once a process (parse() asks on every sentence,
-    and the file is 16 MB), and read-only, since every caller shares it."""
-    out = {}
-    try:
-        with open(CITIES, encoding="utf-8") as fh:
-            for f in json.load(fh)["features"]:
-                p = f.get("properties") or {}
-                try:
-                    pop = float(p.get("POP2022") or p.get("POP2020") or 0)
-                except (TypeError, ValueError):
-                    pop = 0
-                if pop < 5000:
-                    continue
-                g = f["geometry"]; rings = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
-                pts = [q for poly in rings for q in poly[0]]
-                name = str(p.get("NAME") or "").strip().lower()
-                if name and (name not in out or pop > out[name][2]):
-                    out[name] = (sum(q[0] for q in pts) / len(pts), sum(q[1] for q in pts) / len(pts), pop)
-    except OSError:
-        pass
-    return types.MappingProxyType(out)
-
-
-@functools.lru_cache(maxsize=1)
-def _county_names() -> tuple:
-    """The counties' names, read once a process, as a tuple, since every caller shares it."""
-    try:
-        with open(COUNTIES, encoding="utf-8") as fh:
-            return tuple(f["properties"]["name"] for f in json.load(fh)["features"])
-    except OSError:
-        return ()
+def _ac(v: float) -> str:
+    """Acres as they were said: "300", "2.5"."""
+    return f"{v:,.2f}".rstrip("0").rstrip(".")
 
 
 def parse(text: str) -> dict:
     """The sentence → a profile. Every key the funnel reads, with None where
     the sentence said nothing; `understood` lists what was read, `ignored`
     what looked like a requirement but was not understood."""
-    t = " " + re.sub(r"\s+", " ", text.lower()).replace("–", "-").replace("—", "-") + " "
+    s = Sentence(text); t, reach, asks, denies, rid = s.t, s.far.reach, s.asks, s.denies, s.rid
     p = {"text": text, "use": None, "load_mw": None, "water_afy": None, "acres_min": None, "acres_max": None,
          "transmission_max_mi": None, "transmission_min_kv": None, "substation_max_mi": None, "flood_max_pct": None, "floodway_max_pct": None, "exclude_floodway": True,
          "interstate_max_mi": None, "highway_max_mi": None, "exit_max_mi": None, "rail_max_mi": None, "airport_max_mi": None,
@@ -108,13 +60,14 @@ def parse(text: str) -> dict:
          "fiber_max_mi": None, "strong_water": False, "min_readiness": None, "counties": [], "bbox": None, "circle": None, "region_label": None,
          "single_owner": False, "min_tenure_years": None, "exclude_recent_buyers": False, "max_price_per_acre": None,
          "special_appraisal": None, "homestead": None, "structures": None,
-         "strategy": None, "min_strategy_score": None, "strategy_strict": True, "understood": [], "ignored": []}
+         "strategy": None, "min_strategy_score": None, "strategy_strict": True, "understood": [], "ignored": [],
+         **{f"{thing}_min_mi": None for thing in THINGS}, "away_from": None, "not_counties": []}
     # the use
-    for key, words in (("data_center", ("data center", "datacenter", "data-center", "hyperscale")), ("industrial", ("industrial", "manufacturing", "plant", "warehouse", "distribution", "logistics", "factory")),
-                       ("residential", ("residential", "master-planned", "master planned", "subdivision", "homes", "housing", "community")), ("land", ("investment", "land bank", "hold", "appreciation"))):
-        if any(w in re.sub(r"homesteads?", " ", t) for w in words):      # "not a homestead" is the roll's term, not a housing use
-            p["use"] = key; p["understood"].append(f"use: {rd.TARGETS[key]['label']}"); break
-    m = re.search(_NUM + r"\s*\+?\s*mw\b", t)
+    for key, words in USES.items():                          # (all are asked, so that one said with a "no" is named)
+        m = asks(rf"\b(?:{words})(?:\s+(?:is |are )?allowed\b)?")
+        if m and not s.beside(m) and not p["use"]:
+            p["use"] = key; p["understood"].append(f"use: {rd.TARGETS[key]['label']}")
+    m = asks(_NUM + r"\s*\+?\s*mw\b")
     if m:
         p["load_mw"] = _n(m.group(1)); p["understood"].append(f"load {p['load_mw']:,.0f} MW")
     m = re.search(_NUM + r"\s*(?:acre-?\s?f(?:ee)?t|af)\s*(?:/|per|a)?\s*(?:yr|year)?", t)
@@ -134,201 +87,271 @@ def parse(text: str) -> dict:
     # appear on both numbers ("40 acres to 80 acres").
     _AC = r"(?:acre(?!-?\s?f(?:ee)?t)s?|ac\b)"
     m = (re.search(r"between\s+" + _NUM + r"\s*" + _AC + r"?\s*and\s*" + _NUM + r"\s*" + _AC, t)
-         or re.search(_NUM + r"\s*" + _AC + r"?\s*(?:-|–|—|to)\s*" + _NUM + r"\s*" + _AC, t))
+         or re.search(_NUM + r"\s*" + _AC + r"?\s*(?:-|–|—|to)\s*" + _NUM + r"\s*" + _AC, t)
+         or re.search(rf"{LEAST}\s*{_NUM}\s*{_AC}?\s*(?:,\s*)?(?:(?:and|but)\s+)?{MOST}\s*{_NUM}\s*{_AC}", t))
     if m:
-        p["acres_min"], p["acres_max"] = _n(m.group(1)), _n(m.group(2)); p["understood"].append(f"{p['acres_min']:,.0f}-{p['acres_max']:,.0f} acres")
+        p["acres_min"], p["acres_max"] = _n(m.group(1)), _n(m.group(2)); p["understood"].append(f"{_ac(p['acres_min'])}-{_ac(p['acres_max'])} acres")
     else:
-        m2 = re.search(r"(?:under|less than|up to|max(?:imum)?(?: of)?|at most|no more than|below|not (?:over|more than))\s*" + _NUM + r"\s*(?:acre(?!-?\s?f(?:ee)?t)|ac\b)", t)
+        m2 = re.search(rf"{MOST}\s*{_NUM}\s*-?{_AC}", t) or re.search(rf"{_NUM}\s*-?{_AC}{OR_LESS}", t)
         if m2:
-            p["acres_max"] = _n(m2.group(1)); p["understood"].append(f"up to {p['acres_max']:,.0f} acres")
+            p["acres_max"] = _n(m2.group(1)); p["understood"].append(f"up to {_ac(p['acres_max'])} acres")
         t_min = t[:m2.start()] + " " + t[m2.end():] if m2 else t          # a ceiling's number is not also a floor
-        m = re.search(r"(?:over|at least|minimum|min\.?|more than|\bof)?\s*" + _NUM + r"\s*\+?\s*(?:acre(?!-?\s?f(?:ee)?t)|ac\b)", t_min)
+        m = re.search(rf"(?:{LEAST}|\bof)?\s*{_NUM}\s*\+?\s*-?{_AC}", t_min)
         if m:
-            p["acres_min"] = _n(m.group(1)); p["understood"].append(f"{p['acres_min']:,.0f}+ acres")
+            p["acres_min"] = _n(m.group(1)); p["understood"].append(f"{_ac(p['acres_min'])}+ acres")
     # A BOUND ASKED FOR AND NOT READ IS SAID OUT LOUD. "at least 300 and no
-    # more than 600 acres" states its ceiling in a form the fallback reads and
-    # its floor in one it does not, so the screen ran from nothing to 600 acres
+    # more than 600 acres" stated its ceiling in a form the fallback read and
+    # its floor in one it did not, so the screen ran from nothing to 600 acres
     # and the understood line simply omitted the floor — a reader has to notice
     # an absence to catch it. The cue must sit in the same clause as the word
     # "acre", or "300 acres, under 5% floodplain" would report a phantom.
-    for _clause in re.split(r"[;,]", t):
+    for _clause in re.split(r"[;,]", s.left):
         if "acre" not in _clause and " ac " not in f" {_clause} ":
             continue
         # "no more than 50 acres" contains "more than", so the first version of
         # this line reported a missing FLOOR on a sentence that asked for a
         # ceiling — the same substring trap as "\b0 acres" inside "5.0 acres".
-        if p["acres_min"] is None and re.search(
-                r"at least|minimum|\bmin\b|(?<!no )(?<!not )more than|or more|\bover\b", _clause):
+        # (and the cue has to be the acreage's: "300 acres under contract", "300 acres with under 5% floodplain")
+        _its = r"\s*(?:-?\s*ac|(?:size|of|is|:)?\s*[\d,.]+\s*(?:-?\s*ac|and\b|to\b|-|$))"
+        if p["acres_min"] is None and re.search(rf"(?:{LEAST}){_its}|or more\b", _clause):
             p["understood"].append("a lower acreage bound was asked for and not read — "
                                    "say it as a range (\"300 to 600 acres\")")
-        if p["acres_max"] is None and re.search(r"no more than|maximum|\bmax\b|up to|at most|less than|\bunder\b", _clause):
+        if p["acres_max"] is None and re.search(rf"(?:{MOST}){_its}", _clause):
             p["understood"].append("an upper acreage bound was asked for and not read — "
                                    "say it as a range (\"300 to 600 acres\")")
     # power
-    m = re.search(_NUM + r"\s*-?\s*kv", t)
-    if m:
+    m = asks(_NUM + r"\s*-?\s*kv(?:\s+(?:transmission )?lines?)?")
+    if m and (re.search(MOST + r"\s*$", t[:m.start()]) or re.match(OR_LESS, t[m.end():])):
+        p["ignored"].append(" ".join(t[max(0, t.rfind(",", 0, m.start()) + 1):m.end()].split()[-4:]))
+    elif m:
         p["transmission_min_kv"] = _n(m.group(1)); p["understood"].append(f"{p['transmission_min_kv']:,.0f} kV transmission")
-    m = (re.search(r"(?:within|<|under|less than)\s*" + _NUM + r"\s*(?:mi(?:les?)?|mi\.)\s*(?:of|from|to)\s*(?:a |the )?(?:\d+\s*-?\s*kv|transmission|high-voltage|hv line|power line|the grid)", t)
-         or re.search(r"(?:kv|transmission|high-voltage|hv line|power line)\s*(?:line |lines )?(?:is |are )?(?:within|<|under|less than|inside)\s*" + _NUM + r"\s*(?:mi(?:les?)?|mi\.)", t))
-    if m:
-        p["transmission_max_mi"] = _n(m.group(1)); p["understood"].append(f"transmission within {p['transmission_max_mi']:g} mi")
-    m = re.search(r"(?:within|<|under|less than)\s*" + _NUM + r"\s*(?:mi(?:les?)?|mi\.)\s*(?:of|from|to)\s*(?:a |the )?substation", t)
-    if m:
-        p["substation_max_mi"] = _n(m.group(1)); p["understood"].append(f"substation within {p['substation_max_mi']:g} mi")
-    if re.search(r"three-?phase|3-?phase", t):
+    for thing in ("transmission", "substation"):
+        if thing in reach:
+            p[f"{thing}_max_mi"] = reach[thing]; p["understood"].append(reach_label(thing, reach[thing]))
+    if asks(r"(?:three|3)[- ]?phase(?: power)?"):
         p["understood"].append("three-phase power (any parcel with a line within reach; not a screen)")
     # flood and terrain
-    m = re.search(r"(?:<|under|less than|below|max(?:imum)?|no more than)\s*" + _NUM + r"\s*%\s*(?:in the |of the |of |inside the )?(?:flood(?!way)|sfha|floodplain)", t)
-    if m:
-        p["flood_max_pct"] = _n(m.group(1)); p["understood"].append(f"under {p['flood_max_pct']:g}% floodplain")
-    elif re.search(r"(?:no|zero|not in(?: a| the)?|outside(?: of)?(?: the)?|out of the|free of(?: the)?)\s*(?:100-?\s?year |1% |fema |mapped |special )?flood(?!way)", t):      # "no floodway" is the floodway rule below, not a floodplain cap
+    of = r"\s*(?:in the |of the |of |inside the )?"
+    m = (re.search(rf"{MOST}\s*{_NUM}\s*%{of}(?:flood(?!way)|sfha)", t)
+         or re.search(rf"flood(?!way)\w*(?: \w+)?\s*(?:of |share )?{MOST}\s*{_NUM}\s*%(?!\s*(?:tree|canopy|wooded"
+                      r"|slope|grade))", t)
+         or re.search(rf"{_NUM}\s*%{OR_LESS}{of}(?:flood(?!way)|sfha)", t))
+    dry = re.search(rf"(?:{_NUM}\s*%|\b(?:most(?:ly)?|largely|mainly|(?:the )?majority|half))"
+                    r"(?: of (?:it|the (?:tract|land|site|property|acreage)))?\s+"
+                    r"(?:is |are |lies )?(?:outside(?: of)?|out of|off|free of|above|not in)\s+(?:the |a |any )?"
+                    r"(?:100-?\s?year )?flood(?!way)", s.left)
+    out = _n(dry[1] or 50) if dry else 100.0                 # ("90% out of the floodplain" is 10% in it)
+    if m or out < 100:
+        p["flood_max_pct"] = _n(m.group(1)) if m else 100 - out
+        p["understood"].append(f"under {p['flood_max_pct']:g}% floodplain")
+    elif rid("flood"):                                       # ("no floodway" is the floodway rule below)
         p["flood_max_pct"] = 1.0; p["understood"].append("no floodplain (under 1%)")
     # the regulatory floodway: every search screens a tract more than a quarter in the floodway out (the
     # default below); a sentence that says "no floodway" means none, and one that names a share takes it
-    m = re.search(r"(?:<|under|less than|below|max(?:imum)?|no more than)\s*" + _NUM + r"\s*%\s*(?:regulatory )?floodway", t)
+    m = re.search(rf"{MOST}\s*{_NUM}\s*%{of}(?:regulatory )?floodway", t)
     if m:
         p["floodway_max_pct"] = _n(m.group(1)); p["understood"].append(f"under {p['floodway_max_pct']:g}% floodway")
-    elif re.search(r"(?:no|zero|without a|not in(?: a| the)?|outside(?: of)?(?: the)?|out of the|free of(?: the)?)\s*(?:regulatory )?floodway", t):
+    elif rid("floodway"):
         p["floodway_max_pct"] = 1.0; p["understood"].append("no regulatory floodway (under 1% of the tract)")
-    if re.search(r"\bflat\b|level ground|level terrain", t):
+    if asks(r"\bflat\b|\bkeep it level\b|\blevel (?:ground|terrain|land|tract|site|lot|parcel|acreage|as a )"
+            r"|(?:\b(?:be|is|are|very|fairly|pretty|mostly|nearly|relatively|reasonably|perfectly|completely|nice and)"
+            r"|[,;]) level(?=\s*(?:$|[,;.]"
+            r"|(?:and|or|but|with|enough|in|near)\b))"):
         p["slope_max_pct"] = 3.0; p["understood"].append("flat (mean grade under 3%)")
-    m = (re.search(r"(?:<|under|less than|max(?:imum)?)\s*" + _NUM + r"\s*%\s*(?:slope|grade)", t)
-         or re.search(r"(?:slope|grade)s?\s*(?:of )?(?:under|<|less than|below|at most|max(?:imum)?(?: of)?|no more than)\s*" + _NUM + r"\s*%", t))
+    m = (re.search(rf"{MOST}\s*{_NUM}\s*%\s*(?:slope|grade)", t)
+         or re.search(rf"(?:slope|grade)s?\s*(?:of |is |are )?{MOST}\s*{_NUM}\s*%", t)
+         or re.search(rf"(?:slope|grade)s?\s*(?:of |is |are )?{_NUM}\s*%{OR_LESS}", t)
+         or re.search(rf"{_NUM}\s*%{OR_LESS}\s*(?:slope|grade)", t))
     if m:
         p["slope_max_pct"] = _n(m.group(1)); p["understood"].append(f"grade under {p['slope_max_pct']:g}%")
     # roads and rail
-    # "an interstate exit" is the exit rule alone, not the interstate rule as well
-    for key, pat, label in (("interstate_max_mi", r"(?:interstate|freeway|ih-?\d{1,3}|i-\d{1,3})(?!\s+(?:exit|interchange))", "interstate"), ("exit_max_mi", r"(?:freeway |interstate )?(?:exit|interchange)", "freeway exit"),
-                            ("highway_max_mi", r"(?:state |us |u\.s\. )?highway", "highway"), ("rail_max_mi", r"rail(?:road| line| spur)?", "rail"),
-                            ("airport_max_mi", r"airport", "airport"), ("fiber_max_mi", r"fiber", "fiber"), ("pipeline_max_mi", r"(?:gas |natural[- ]gas |crude |product |oil )?pipeline", "pipeline"), ("hospital_max_mi", r"hospital", "hospital")):
-        m = (re.search(r"(?:within|<|under|less than)\s*" + _NUM + r"\s*(?:mi(?:les?)?|mi\.)\s*(?:of|from|to)\s*(?:a |an |the )?(?:" + pat + r")", t)
-             or re.search(r"(?:an? |the )?(?:" + pat + r")\s*(?:is |access )?(?:within|<|under|less than|inside)\s*" + _NUM + r"\s*(?:mi(?:les?)?|mi\.)", t))
-        if m:
-            p[key] = _n(m.group(1)); p["understood"].append(f"{label} within {p[key]:g} mi"
-                                                             + (" (by drive time where the exit distance is not stamped)" if key == "exit_max_mi" else ""))
-    if p["interstate_max_mi"] is None and re.search(r"interstate access|on the interstate|interstate frontage|(?:along|on|near|off|beside)\s+(?:the )?(?:i-\d{1,3}|ih-?\d{1,3}|interstate \d{1,3})\b", t):
+    for thing in ("interstate", "exit", "highway", "rail", "airport", "fiber", "pipeline", "hospital"):
+        if thing in reach:
+            p[f"{thing}_max_mi"] = reach[thing]
+            p["understood"].append(reach_label(thing, reach[thing])
+                                   + " (by drive time where the exit distance is not stamped)" * (thing == "exit"))
+    for thing, miles in s.far.berth.items():
+        p[f"{thing}_min_mi"] = miles; p["understood"].append(berth_label(thing, miles, "mi"))
+    if p["interstate_max_mi"] is None and asks(
+            r"interstate access|on the interstate|interstate frontage|(?:along|on|near|off|beside)\s+(?:the )?"
+            r"(?:i-\d{1,3}|ih-?\d{1,3}|interstate \d{1,3})[cew]?\b"):
         p["interstate_max_mi"] = 5.0; p["understood"].append("interstate within 5 mi (the index measures the nearest interstate, not which one)")
-    if p["rail_max_mi"] is None and re.search(r"rail (?:spur|siding)|spur track|on the railroad", t):
+    spur = asks(r"rail (?:spur|siding)|spur track|on the railroad")
+    served = asks(r"rail (?:access|served|service)|rail-served")
+    if p["rail_max_mi"] is None and spur:
         p["rail_max_mi"] = 0.5; p["understood"].append("a rail spur (rail within 0.5 mi)")
-    elif p["rail_max_mi"] is None and re.search(r"rail (?:access|served|service)|rail-served", t):
+    elif p["rail_max_mi"] is None and served:
         p["rail_max_mi"] = 2.0; p["understood"].append("rail access (within 2 mi)")
-    if p["highway_max_mi"] is None and re.search(r"(?:on|fronting|frontage on|along)\s*(?:a |the )?(?:state |us |u\.s\. |farm[- ]to[- ]market )?highway|highway frontage", t):
+    if p["highway_max_mi"] is None and asks(
+            r"\b(?:on|fronting|frontage on|along)\s*(?:a |the )?(?:state |us |u\.s\. |farm[- ]to[- ]market )?highway"
+            r"|highway frontage"):
         p["highway_max_mi"] = 0.25; p["understood"].append("highway frontage (within a quarter mile of a state highway)")
-    if p["fiber_max_mi"] is None and re.search(r"fiber(?:-| )?(?:served|available|service|to the block|on the block|lit)|(?:lit|dark) fiber", t):
+    if p["fiber_max_mi"] is None and asks(
+            r"fiber(?:-| )?(?:served|available|service|to the block|on the block|lit)|(?:lit|dark) fiber"):
         p["fiber_max_mi"] = 0.5; p["understood"].append("a fiber-served block within 0.5 mi (FCC Form 477, June 2021)")
     # exclusions on the mapped layers; an unstamped parcel passes each, and the chip says so
-    if re.search(r"(?:no|without|free of|not in(?: a| the)?|outside(?: of)?(?: the)?)\s*(?:mapped )?wetlands?", t):
+    if rid("wetlands"):
         p["exclude_wetlands"] = True; p["understood"].append("no mapped wetland on the parcel or within 500 m of the centroid (NWI; unstamped parcels pass)")
-    if re.search(r"(?:no|outside(?: of)?(?: the)?|not in(?: a| the)?|free of|without)\s*(?:designated |mapped )?critical habitat", t):
+    if rid("habitat"):
         p["exclude_critical_habitat"] = True; p["understood"].append("no designated critical habitat on the parcel (USFWS; unstamped parcels pass)")
-    if re.search(r"(?:outside(?: of)?|not (?:in|over|on)|off|no)\s*(?:the )?edwards(?: aquifer)?(?: recharge| contributing| transition)?(?: zone)?", t):
+    if rid("edwards"):
         p["exclude_edwards"] = True; p["understood"].append("outside the Edwards Aquifer recharge, contributing and transition zones (TCEQ)")
-    if re.search(r"(?:no|not (?:in|inside|on)|outside(?: of)?|free of)\s*(?:a |the |any )?(?:protected|public|conservation|park)\s*(?:land|area|ground)s?\b|not (?:a |in a )?park\b", t):
+    if rid("protected"):
         p["exclude_protected"] = True; p["understood"].append("not inside a protected area (PAD-US; a park next door passes)")
-    if p["pipeline_max_mi"] is None and re.search(r"(?:no|without|free of|not crossed by|clear of)\s*(?:a |any )?(?:gas |natural[- ]gas |crude |oil )?pipelines?", t):
+    if p["pipeline_max_mi"]:
+        asks(r"\bpipelines?")                                # (the distance wins, and a "no pipelines" is told)
+    elif rid("pipelines"):
         p["exclude_pipelines"] = True; p["understood"].append("no mapped pipeline within a quarter mile of the centroid (RRC; unstamped parcels pass)")
     # entitlement, utilities, water
-    if re.search(r"(?:exclude|outside|not (?:in|inside)|no)\s*(?:the )?(?:municipal|city)\s*limits|unincorporated", t):
+    if rid("city limits") or asks(r"\bunincorporated|\bnot incorporated"):
         p["exclude_city_limits"] = True; p["understood"].append("outside city limits")
-    if re.search(r"(?<!not )(?<!outside )(?<!exclude )(?<!no )(?:inside|within|in)\s*(?:the )?(?:city limits|an? etj|etj)", t):
+    if asks(r"\b(?:inside|within|in)\s*(?:the )?(?:city limits|an? etj|etj)"):
         p["require_city_or_etj"] = True; p["understood"].append("inside a city or an ETJ")
-    if re.search(r"(?:outside(?: of)?|not in(?: a| the| any)?|no|beyond|free of)\s*(?:a |the |any |a city's |the city's )?etj\b", t):
+    if rid("etj"):
         p["exclude_etj"] = True; p["understood"].append("outside every city's ETJ (the statutory ETJ; unstamped parcels pass)")
-    if re.search(r"(?<!not )(?<!outside )(?<!no )(?:in|inside|within)\s*(?:an? |the )?(?:qualified )?opportunity zone|\bqoz\b", t):
+    if asks(r"\b(?:in|inside|within)\s*(?:an? |the )?(?:qualified )?opportunity zone|\bqoz\b"):
         p["require_oz"] = True; p["understood"].append("inside a Qualified Opportunity Zone (the Treasury designation)")
-    if re.search(r"(?:no|not in(?: a| an| the)?|outside(?: of)?(?: a| an| the)?|in attainment|attainment area)\s*(?:epa )?non-?attainment|\bin attainment\b", t):
+    if rid("nonattainment") or asks(r"\bin (?:an )?attainment\b"):
         p["exclude_nonattainment"] = True; p["understood"].append("outside every EPA nonattainment area (ozone and PM10)")
-    m = re.search(r"(?:school(?:s| district)?\s*(?:rated|rating|grade[d]?)(?: of)?|(?:rated|grade[d]?)\s*(?:school(?: district)?)?)\s*(?:an? |the )?([abcd])\b", t)
+    m = asks(r"\b(?:school(?:s| district)?\s*(?:rated|rating|grade[d]?)(?: of)?"
+             r"|(?:rated|grade[d]?)\s*(?:school(?: district)?)?)"
+             r"\s*(?:at least |no (?:lower|less|worse) than |not (?:below|under|lower than|worse than) )?"
+             r"(?:an? |the )?([abcd])\b")
     if m:
         p["min_school_rating"] = m.group(1).upper(); p["understood"].append(f"school district rated {p['min_school_rating']} or better (TEA 2024-25 accountability; unstamped parcels pass)")
-    if re.search(r"(?:no|without|free of|not crossed by|clear of)\s*(?:a |an |any )?(?:transmission|power|hv|high-voltage|overhead)\s*(?:transmission )?lines?(?: crossing)?", t):
+    if rid("line"):
         p["exclude_line"] = True; p["understood"].append("no HV transmission line within 100 m of the centroid (HIFLD; a crossing is measured on the outline on the site page; unstamped parcels pass)")
-    if re.search(r"sewer|wastewater", t):
+    if asks(r"\bsewer(?!less)|wastewater"):
         p["sewer_ccn_required"] = True; p["understood"].append("sewer service area (CCN)")
-    if re.search(r"(?:public|municipal|utility|city)\s*water|water (?:ccn|service)", t):
+    if asks(r"\b(?:public|municipal|utility|city|community)\s*water|\bwater (?:ccn|service)"
+            r"|\bwater(?= (?:and|&) (?:sewer|wastewater)\b)|(?<=\bsewer and )water\b|(?<=\bsewer, )water\b"):
         p["water_ccn_required"] = True; p["understood"].append("water service area (CCN)")
-    if re.search(r"strong (?:ground)?water|good (?:ground)?water|water potential|productive aquifer", t):
+    if asks(r"strong (?:ground)?water|good (?:ground)?water|water potential|productive aquifer"):
         p["strong_water"] = True; p["understood"].append("strong water (water readiness 60+)")
-    if re.search(r"single owner|one owner", t):
+    if asks(r"single owner|(?<!than )\bone owner\b(?! or )"):
         p["single_owner"] = True; p["understood"].append("single owner preferred (every index row is one account; assemblage is not screened)")
-    m = re.search(r"held (?:for )?(?:at least |over |more than )?" + _NUM + r"\s*(?:\+\s*)?years|" + _NUM + r"\s*\+\s*years? (?:of )?(?:ownership|tenure)", t)
-    if m:
+    held = r"(?:held|owned)(?: by the same (?:owners?|family|people|folks))? (?:for )?"
+    m = asks(rf"{held}(?:{LEAST}\s*)?{_NUM}\s*(?:\+\s*)?years|{_NUM}\s*\+\s*years? (?:of )?(?:ownership|tenure)")
+    short = re.search(rf"{held}{MOST}\s*{_NUM}\s*years?", t)
+    if short:                                                # ("held less than 5 years": the rolls tell only a floor)
+        p["ignored"].append(short[0])
+    elif m:
         p["min_tenure_years"] = _n(m.group(1) or m.group(2))
         p["understood"].append(f"held {p['min_tenure_years']:g}+ years" + (f" (the roll history on hand reaches {TENURE_MAX:g} years: screened as the same owner on every StratMap roll on hand, "
                                                                           "back to 2019 in most counties and the county's oldest comparable roll elsewhere)"
                                                                           if p["min_tenure_years"] > TENURE_MAX else " (the same owner on the StratMap rolls that far back)"))
     if re.search(r"no recent (?:buyers|sales|purchases)|not recently sold|exclude recent", t):
         p["exclude_recent_buyers"] = True; p["understood"].append("no recent buyers (the roll's fact)")
-    if re.search(r"(?:no|not|without|non-?)\s*(?:an? )?(?:ag(?:ricultural)?[ -](?:exempt(?:ion)?|valuation|appraisal|use)|open[ -]space|1-d-1|rollback)", t):
+    ag = (r"ag(?:ricultural)?[ -](?:exempt(?:ion)?|valuation|appraisal|use)|open[ -]space appraisal|1-d-1"
+          r"|productivity (?:value|appraisal)")
+    under = asks(ag)
+    if rid("ag") or not under and denies(ag):                # ("no ag exemption", and "not under ag valuation")
         p["special_appraisal"] = "none"; p["understood"].append("no open-space (1-d-1) appraisal, so no rollback tax on a change of use (the district's roll where its export is on hand; unstamped parcels pass)")
-    elif re.search(r"ag(?:ricultural)?[ -](?:exempt(?:ion)?|valuation|appraisal|use)|open[ -]space appraisal|1-d-1|productivity (?:value|appraisal)", t):
+    elif under:
         p["special_appraisal"] = "open-space"; p["understood"].append("under open-space (1-d-1) appraisal — the \"ag exemption\" (the district's roll where its export is on hand)")
-    if re.search(r"(?:no|not|without|non-?)\s*(?:an? )?homestead", t):
+    # (the tax status; "land for a homestead" is a wish to live there)
+    homestead = asks(r"homestead(?:ed\b| (?:tax )?exempt)|\bresidence homesteads?\b"
+                     r"|(?:^ ?|(?<=[,;.] )|(?<=\bwith )|(?<=\band )|(?<=\bbut )|(?<=\bor ))(?:an? |the )?homesteads?"
+                     r"(?=\s*(?:$|[,;.]|(?:and|or|but|on)\b))")
+    if rid("homestead") or not homestead and denies(r"homestead"):
         p["homestead"] = False; p["understood"].append("no residence homestead on the account (the district's roll where its export is on hand; unstamped parcels pass)")
-    elif re.search(r"homestead", t):
+    elif homestead:
         p["homestead"] = True; p["understood"].append("a residence homestead on the account (the district's roll where its export is on hand)")
-    if re.search(r"\bvacant\b|unimproved|\bno (?:existing )?(?:buildings?|structures?|improvements?)\b|without (?:a )?(?:building|structure)|nothing built", t):
+    bare = (r"\bvacant\b|\bunimproved|nothing built|\braw land\b|\bundeveloped\b|\bnot (?:yet )?developed\b"
+            r"|\bgreenfield\b|\bempty (?:land|lots?|parcels?|tracts?|ground|acreage|property)\b")
+    built = (r"\bimproved\b(?! (?:(?:and|native|coastal|bermuda|hay) ){0,2}(?:pastures?|grass(?:es)?|roads?|access)\b)"
+             r"|existing (?:buildings?|structures?|improvements?)"
+             r"|with (?:a |an )?(?:building|structure|warehouse|plant|house)|built on")
+    vacant, improved = asks(bare), asks(built)
+    if vacant and improved:
+        s.vague.append(f"{vacant[0]} or {improved[0]}")
+    elif vacant or rid("structures") or not improved and denies(built):
+        denies(built)                                        # ("vacant, no existing buildings" says it twice)
         p["structures"] = False; p["understood"].append("no mapped building footprint within a parcel-sized circle of the centroid (Overture footprints where the pass has run; unstamped parcels pass)")
-    elif re.search(r"\bimproved\b|existing (?:buildings?|structures?|improvements?)|with (?:a |an )?(?:building|structure|warehouse|plant|house)|built on", t):
+    elif improved or denies(rf"(?:{bare})(?!\s+(?:building|house|home|lot|structure|road))"):
+        denies(bare)                                         # ("existing buildings, not vacant"; "no vacant buildings")
         p["structures"] = True; p["understood"].append("a mapped building footprint within a parcel-sized circle of the centroid (Overture footprints where the pass has run)")
-    m = re.search(r"(?:under|<|less than|max(?:imum)?)\s*\$?" + _NUM + r"\s*(?:k|,000)?\s*(?:/|per)\s*(?:acre(?!-?\s?f(?:ee)?t)|ac\b)", t)
+    each = rf"{_NUM}\s*(?:k|,000)?\s*(?:/|per|an)\s*{_AC}"
+    m = re.search(rf"{MOST}\s*\$?{each}", t) or re.search(rf"\${each}{OR_LESS}", t)
     if m:
         v = _n(m.group(1)); v = v * 1000 if "k" in m.group(0) else v
         p["max_price_per_acre"] = v; p["understood"].append(f"assessed land under ${v:,.0f}/acre")
-    else:
-        m = (re.search(r"(?:under|below|less than|up to|at most|budget(?: of)?|for)\s*\$" + _NUM + r"\s*(m{1,2}\b|million|k\b)?(?!\s*(?:/|per)\s*ac)", t)
-             or re.search(r"\$" + _NUM + r"\s*(m{1,2}\b|million|k\b)?\s*budget", t))
-        if m:
-            v = _n(m.group(1)); unit = (m.group(2) or "").lower(); v = v * (1e6 if unit in ("m", "mm", "million") else 1e3 if unit == "k" else 1)
-            p["max_land_value"] = v; p["understood"].append(f"assessed land value under ${v:,.0f} (the roll's figure; the asking price is the owner's)")
+    money = t[:m.start()] + " , " + t[m.end():] if m else t  # (a price in all may stand beside one an acre)
+    total = (rf"\${_NUM}\s*(m{{1,2}}\b|mil(?:lion)?\b|k\b|thousand)?"
+             r"(?!\s*(?:(?:/|per|an)\s*(?:ac|sq|sf|f)|psf)|[\d,.]*\d|\w)")
+    m = (re.search(rf"(?:{MOST}|budget(?: of)?|for)\s*{total}", money)
+         or re.search(rf"{total}(?:{OR_LESS}|\s*budget)", money))
+    if m:
+        p["max_land_value"] = v = _n(m.group(1)) * {"": 1, "k": 1e3, "thousand": 1e3}.get(m.group(2) or "", 1e6)
+        p["understood"].append(f"assessed land value under ${v:,.0f} (the roll's figure; the asking price is the "
+                               "owner's)")
+        money = money[:m.start()] + " , " + money[m.end():]
+    for m in re.finditer(rf"(?:{LEAST}\s*)?\${_NUM}(?:\s*(?:-|to)\s*\$?{_NUM})?(?:\s*(?:m{{1,2}}\b|mil(?:lion)?\b|k\b"
+                         r"|thousand))?(?:\s*(?:/|per|an)\s*(?:ac(?:re)?|sq\.? ?f\w+|sf|f\w+)\b|\s*psf)?", money):
+        p["ignored"].append(m[0].strip())
     # where — a "between A and B" or "within N miles of X" phrase is consumed before
     # the region words are read, so "between San Antonio and Austin" is a band, not
-    # also the Austin counties
-    cities = _cities(); counties = _county_names(); rest = t
-    m = re.search(r"between\s+([a-z .'-]+?)\s+and\s+([a-z .'-]+?)(?:[,.]| for| with| that| within| under| in\b|$)", t)
-    if m and m.group(1).strip() in cities and m.group(2).strip() in cities:
-        a, b = cities[m.group(1).strip()], cities[m.group(2).strip()]
+    # also the Austin counties; and so is a place to be kept out of ("not in Travis County")
+    cities = _cities()
+    if s.between:
+        a, b = (cities[name] for name in s.between)
         pad = 25 * MI / 111320.0
         p["bbox"] = [min(a[0], b[0]) - pad, min(a[1], b[1]) - pad, max(a[0], b[0]) + pad, max(a[1], b[1]) + pad]
-        p["region_label"] = f"between {m.group(1).strip().title()} and {m.group(2).strip().title()} (a 25-mile band)"; p["understood"].append(p["region_label"])
-        rest = rest.replace(m.group(0), " ")
-    m = re.search(r"within\s*" + _NUM + r"\s*(?:mi(?:les?)?)\s*of\s+([a-z .'-]+?)(?:[,.]| for| with| that| within| under|$)", t)
-    if m and m.group(2).strip() in cities and not p["bbox"]:
-        c = cities[m.group(2).strip()]
-        p["circle"] = [c[0], c[1], _n(m.group(1))]; p["region_label"] = f"within {_n(m.group(1)):g} miles of {m.group(2).strip().title()}"; p["understood"].append(p["region_label"])
-        rest = rest.replace(m.group(0), " ")
-    t = rest
-    for key, cs in REGIONS.items():
-        if re.search(r"\b" + re.escape(key) + r"\b", t) and not p["counties"] and not p["bbox"] and not p["circle"]:
-            p["counties"] = list(cs); p["region_label"] = key.upper() if key == "dfw" else key.title(); p["understood"].append(f"region: {p['region_label']} ({len(cs)} counties)")
-    for c in counties:
-        # "Travis County", and "Travis, Hays or Williamson County" — a name a few words ahead of the word
-        if (re.search(r"\b" + re.escape(c.lower()) + r" count(?:y|ies)\b", t) or re.search(r"\b" + re.escape(c.lower()) + r"\b(?=(?:\s*,\s*|\s+(?:or|and)\s+)(?:[a-z.]+\s+){0,6}?count(?:y|ies)\b)", t)) and c not in p["counties"]:
-            p["counties"].append(c); p["understood"].append(f"{c} County")
-    # a longer list ending in the word ("Erath, Comanche, Hamilton, ... Blanco and Bell counties"): the rule above
-    # reaches six words ahead, so only a list's last names were read. Each item of a comma/and/or list that runs
-    # up to "counties" is taken when it is, or ends in, a county's name; the list is read in its own order
-    names = {c.lower(): c for c in counties}
-    for m in re.finditer(r"((?:[a-z][a-z.' -]*?\s*,\s*)+[a-z][a-z.' ,-]*?)\s+counties\b", t):
-        for part in re.split(r"\s*,\s*(?:(?:and|or)\s+)?|\s+(?:and|or)\s+", m.group(1)):
-            part = part.strip()
-            hit = names.get(part) or next((v for k, v in names.items() if part.endswith(" " + k)), None)
-            if hit and hit not in p["counties"]:
-                p["counties"].append(hit); p["understood"].append(f"{hit} County")
+        p["region_label"] = f"between {s.between[0].title()} and {s.between[1].title()} (a 25-mile band)"
+        p["understood"].append(p["region_label"])
+    if s.far.near:
+        name, miles = s.far.near; said = f"within {miles:g} miles of {name.title()}"
+        if p["bbox"]:
+            p["ignored"].append(said)
+        else:
+            p["circle"] = [*cities[name][:2], miles]; p["region_label"] = said; p["understood"].append(said)
+    if s.far.away:
+        p["away_from"] = [[*cities[name][:2], miles] for name, miles in s.far.away]
+        p["understood"] += [f"at least {miles:g} miles from {name.title()}" for name, miles in s.far.away]
+    p["counties"] = list(dict.fromkeys([*s.counties, *(c for key in s.regions for c in REGIONS[key])]))
+    p["understood"] += [f"{c} County" for c in dict.fromkeys(s.counties)]
+    label = [key.upper() if key == "dfw" else key.title() for key in s.regions]
+    p["understood"] += [f"region: {name} ({len(REGIONS[key])} counties)" for name, key in zip(label, s.regions)]
+    p["region_label"] = " or ".join(label) or p["region_label"]
+    for said, names in s.kept_out:
+        if p["counties"] and set(p["counties"]) <= set(names):
+            p["ignored"].append(said)                        # "in Travis County, not in Austin": it would find nothing
+        else:
+            p["not_counties"] += [c for c in names if c not in p["not_counties"]]; p["understood"].append(said)
     # tree cover: "wooded" and "cleared" on NLCD's tree share in a parcel-sized window
-    if re.search(r"\bwooded\b|\btimbered\b|\bforested\b|heavily treed|tree cover(?:ed)?\b|\btimberland\b", t):
+    wood = r"\bwooded\b|\btimbered\b|\bforested\b|heavily treed|(?<!no )tree cover(?:ed)?\b(?!\s*\d)|\btimberland\b"
+    clear = (r"\bcleared\b|\bopen (?:land|ground|pasture|fields?|prairie)\b|\bpasture(?:land)?\b|\bcropland\b"
+             r"|\bfarmland\b|\btreeless\b|\bno (?:trees|tree cover)\b(?! needed| required)|\bfew trees\b")
+    either = re.search(rf"(?:{wood}) or (?:{clear})|(?:{clear}) or (?:{wood})", t)
+    share, cover = rf"\s*{_NUM}\s*%", r"\s*(?:of the land |of it )?(?:tree|canopy|wooded|timber|forest)"
+    trees = r"(?:trees?|canopy|wooded)(?: cover)? (?:of |is )?"
+    most = re.search(rf"{MOST}{share}{cover}|{trees}{MOST}{share}", t)
+    least = re.search(rf"(?:{LEAST})?{share}{cover}|{trees}{LEAST}{share}", t)
+    if most:
+        p["max_tree_pct"] = _n(most[1] or most[2])
+        p["understood"].append(f"no more than {p['max_tree_pct']:g}% tree cover")
+    elif least:
+        p["min_tree_pct"] = _n(least[1] or least[2])
+        p["understood"].append(f"at least {p['min_tree_pct']:g}% tree cover")
+    elif either:
+        s.vague.append(either[0])
+    elif asks(wood):
         p["min_tree_pct"] = 50.0; p["understood"].append("wooded (tree cover 50%+ in a parcel-sized window, NLCD 2021; unstamped parcels pass)")
-    elif re.search(r"\bcleared\b|\bopen (?:land|ground|pasture|fields?|prairie)\b|\bpasture(?:land)?\b|\bcropland\b|\bfarmland\b|\btreeless\b|\bno trees\b|\bfew trees\b", t):
+    elif asks(clear):
+        denies(wood)                                         # ("cleared, not wooded" says it twice)
         p["max_tree_pct"] = 20.0; p["understood"].append("open ground (tree cover under 20% in a parcel-sized window, NLCD 2021; unstamped parcels pass)")
-    # what looked like a requirement and was not read: no stamped layer answers it, and the chip says so
-    for word in ("shape", "contiguous", "easement", "mortgage", "zoned", "zoning", "for sale", "listed", "asking", "mineral", "hoa", "helipad", "airstrip", "elevation",
-                 "paved", "gravel", "deed restriction", "covenant", "survey", "title", "view", "fence", "barn", "irrigat", "crop", "hunting", "lease", "rent", "cap rate", "owner financ", "seller financ"):
-        if re.search(r"\b" + re.escape(word), t) and not any(word in u for u in p["understood"]):
-            p["ignored"].append(word)
+    elif denies(wood + r"|\b(?:woods|timber|(?<!national )(?<!state )forests?)\b"):
+        p["max_tree_pct"] = 50.0; p["understood"].append("not wooded (tree cover 50% or less in a parcel-sized window, "
+                                                         "NLCD 2021; unstamped parcels pass)")
+    # (which may be a few acres of them)
+    elif few := asks(r"\b(?:woods|timber|(?<!national )(?<!state )forests?|(?:live )?oaks|pines|cedars|hardwoods?"
+                     r"|pecans|mesquite)\b"):
+        s.vague.append(few[0])
     # the develop-and-sell-lots strategy and its score (strategyscore.py): a land
     # developer's question, ranked on the lot-yield engine's score rather than on
     # readiness. "above 85" is strict — 85.0 does not pass — and "at least" is not.
-    if re.search(r"develop(?:ing)?\s*(?:and|&)\s*sell(?:ing)?\s*(?:the\s*)?lots|lot development|subdivide and sell|sell(?:ing)? lots|develop[- ]and[- ]sell", t):
+    if asks(r"develop(?:ing)?\s*(?:and|&)\s*sell(?:ing)?\s*(?:the\s*)?lots|lot development|subdivide and sell"
+            r"|sell(?:ing)? lots|develop[- ]and[- ]sell"):
         p["strategy"] = "develop_and_sell_lots"; p["understood"].append("strategy: develop and sell lots (ranked by its score)")
     m = (re.search(r"(?:score[sd]?|scoring|rated)\s*(?:is\s*|of\s*)?(strictly above|above|over|greater than|more than|higher than|>=|>|at least|no less than|minimum(?: of)?)\s*" + _NUM, t)
          or re.search(r"(strictly above|above|over|at least|more than)\s*" + _NUM + r"\s*(?:/\s*100\s*)?(?:on the |for |in the )?(?:develop|lot|strategy)", t))
@@ -345,10 +368,61 @@ def parse(text: str) -> dict:
         p["exclude_floodway"] = False
     if p["strategy"] and not p["use"]:
         p["use"] = "residential"; p["understood"].append("use: master-planned residential (readiness shown beside the strategy score)")
+    # what looked like a requirement and was not read: no stamped layer answers it, or the sentence says it with a "no"
+    # that no rule can read, and the chip says so
+    p["ignored"] += s.unread()
+    p["ignored"] += s.named(p)
+    p["ignored"] += s.unknown(p["ignored"] + p["understood"])
+    p["ignored"] += s.figures(p)
+    power = ("transmission_max_mi", "transmission_min_mi", "transmission_min_kv", "substation_max_mi",
+             "substation_min_mi", "load_mw", "exclude_line")
+    begun = [m.start() for m in re.finditer(r"\b(?=\w)", t)]    # (one pattern a word would crowd out re's 512)
+    for word in ("shape", "contiguous", "easement", "mortgage", "zoned", "zoning", "for sale", "listed", "asking",
+                 "mineral", "hoa", "helipad", "airstrip", "elevation", "paved", "gravel", "deed restriction",
+                 "covenant", "survey", "title", "view", "fence", "barn", "irrigat", "crop", "hunting", "lease", "rent",
+                 "cap rate", "owner financ", "seller financ", "opportunity zone", "restriction", "flood", "wetland",
+                 "habitat", "edwards", "attainment", "protected", "school", "score", "recent", "same owner", "years",
+                 "wells", "encumbr", "tenant", "annex", "unrestricted", "neighbor", "off market", "off-market",
+                 "unsewered", "unzoned", "natural gas", "gas supply", "groundwater", "creek", "river", "lake", "pond",
+                 "soil", "road frontage",
+                 "utilities", "corner lot", "phase power", "trade zone", "subdivid",
+                 *(() if p["homestead"] is not None else ("homestead",)),
+                 *(() if p["highway_max_mi"] else ("frontage",)),
+                 *(() if p["min_tenure_years"] else ("long held", "long-held", "long time own", "long-time own",
+                                                     "longtime own", "long term own", "long-term own", "long owner",
+                                                     "held since", "same family")),
+                 *(() if p["water_ccn_required"] or p["water_afy"] else ("water",)),
+                 *(() if p["require_city_or_etj"] else ("etj", "city limits")),
+                 *(() if p["slope_max_pct"] else ("slope", "steep")),
+                 *(() if p["slope_max_pct"] or p["min_school_rating"] else ("grade",)),
+                 *(() if any(p[k] for k in power) else ("power", "electric")),
+                 *(() if p["min_tree_pct"] or p["max_tree_pct"] else ("wooded", "tree")),
+                 *(() if p["structures"] is not None else ("house", "building", "structure", "improvement"))):
+        if any(t.startswith(word, at) for at in begun) and not any(
+                word in u.lower() for u in p["understood"] + p["ignored"]):
+            p["ignored"].append(word)
+    where = s.nowhere(p); p["ignored"] = [x for x in p["ignored"] if not any(x in y for y in where)] + where
     p["use_stated"] = bool(p["use"])
     if not p["use"]:
         p["use"] = "industrial"; p["understood"].append("use not stated — screened as industrial")
     return p
+
+
+def read_otherwise(was: dict | None, now: dict) -> str:
+    """Whether a sentence asks for something else by `now` than by `was`, the reading of it that a saved search or a
+    project keeps and that an older reader may have made: what it no longer asks for and what it does, in a line."""
+    unasked = parse("") if was else {}
+    def asked(p):
+        return {k: sorted(v) if k in ("counties", "not_counties") else v
+                for k in unasked if k not in ("text", "understood", "ignored", "region_label", "use")
+                for v in [p.get(k, unasked[k])]} | {"use": p.get("use") if p.get("use_stated") else None}
+    if not was or asked(was) == asked(json.loads(json.dumps(now))):
+        return ""
+    before, after = ([x for x in p.get("understood") or [] if not re.search("not stated|not read|workspace default", x)]
+                     for p in (was, now))
+    told = (("no longer asked: ", [x for x in before if x not in after]),
+            ("asked now: ", [x for x in after if x not in before]))
+    return "; ".join(head + ", ".join(said) for head, said in told if said)
 
 
 def target_of(p: dict) -> dict:
@@ -365,7 +439,7 @@ def target_of(p: dict) -> dict:
 NUMERIC_TERMS = ("acres_min", "acres_max", "transmission_max_mi", "transmission_min_kv", "substation_max_mi", "flood_max_pct", "floodway_max_pct",
                  "interstate_max_mi", "highway_max_mi", "rail_max_mi", "airport_max_mi", "fiber_max_mi", "exit_max_mi",
                  "slope_max_pct", "min_tenure_years", "max_price_per_acre", "pipeline_max_mi", "hospital_max_mi", "max_land_value", "min_tree_pct", "max_tree_pct",
-                 "min_strategy_score")
+                 "min_strategy_score", *(f"{thing}_min_mi" for thing in THINGS))
 STRATEGIES = {"develop_and_sell_lots": ("score.dsl", "develop-and-sell-lots score")}
 # ONE ACREAGE FOR EVERY SCREEN. The acquisition acreage county_inventory stamps
 # (the district's legal acreage where recorded, else the mapped polygon); where
@@ -405,7 +479,11 @@ def _numeric_profile(p: dict) -> dict:
             if len(vals) != n:
                 raise ValueError(f"profile term {k} needs {n} numbers")
             out[k] = tuple(float(v) for v in vals)
-    for k in ("counties",):
+    if out.get("away_from"):
+        if any(len(c) != 3 for c in out["away_from"]):
+            raise ValueError("each city of the profile's away_from needs 3 numbers")
+        out["away_from"] = [tuple(float(v) for v in c) for c in out["away_from"]]
+    for k in ("counties", "not_counties"):
         if out.get(k):
             out[k] = [str(c) for c in out[k]]
     return out
@@ -427,6 +505,13 @@ class Term(NamedTuple):
     scale: float = 0.0
 
 
+def _in_circle(cx: float, cy: float, r: float) -> str:
+    """The predicate of a tract within r miles of a point."""
+    ky = 110540.0; kx = 111320.0 * math.cos(math.radians(cy))
+    return (f'(("location.lon" - {cx}) * {kx}) * (("location.lon" - {cx}) * {kx}) '
+            f'+ (("location.lat" - {cy}) * {ky}) * (("location.lat" - {cy}) * {ky}) <= {(r * MI) ** 2}')
+
+
 def terms(p: dict) -> list:
     """The hard requirements one at a time: a plain-language label, the SQL that decides it, and
     (where there is one) the parcel's own figure to print beside it. `where_sql` joins them; the
@@ -439,10 +524,10 @@ def terms(p: dict) -> list:
     p = _numeric_profile(p)
     t: list = [("the parcel has a location in the index", '"location.lon" is not null', None)]
     if p.get("acres_min"):
-        t.append((f'at least {p["acres_min"]:,.0f} acres{on}', f'{A} >= {p["acres_min"]}', A,
+        t.append((f'at least {_ac(p["acres_min"])} acres{on}', f'{A} >= {p["acres_min"]}', A,
                   f'{p["acres_min"]} - {A}', "acres", p["acres_min"]))
     if p.get("acres_max"):
-        t.append((f'no more than {p["acres_max"]:,.0f} acres{on}', f'{A} <= {p["acres_max"]}', A,
+        t.append((f'no more than {_ac(p["acres_max"])} acres{on}', f'{A} <= {p["acres_max"]}', A,
                   f'{A} - {p["acres_max"]}', "acres", p["acres_max"]))
     if p.get("transmission_max_mi"):
         t.append((f'high-voltage transmission within {p["transmission_max_mi"]:g} miles', f'"parcel.grid_hv_m" <= {p["transmission_max_mi"] * MI}', f'"parcel.grid_hv_m" / {MI}',
@@ -557,13 +642,24 @@ def terms(p: dict) -> list:
     if p.get("counties"):
         t.append(("in " + ", ".join(p["counties"][:6]) + (" and others" if len(p["counties"]) > 6 else ""),
                   "county in (" + ",".join("'" + c.replace("'", "''") + "'" for c in p["counties"]) + ")", None))
+    if p.get("not_counties"):
+        outs = ",".join("'" + c.replace("'", "''") + "'" for c in p["not_counties"])
+        t.append(("not in " + ", ".join(p["not_counties"][:6]) + (" and others" if len(p["not_counties"]) > 6 else ""),
+                  f"county not in ({outs})", None))
     if p.get("bbox"):
         x0, y0, x1, y1 = p["bbox"]
         t.append(("inside the area on the map", f'"location.lon" between {x0} and {x1} and "location.lat" between {y0} and {y1}', None))
     if p.get("circle"):
-        cx, cy, r = p["circle"]; ky = 110540.0; kx = 111320.0 * math.cos(math.radians(cy))
-        t.append((f'within {r:g} miles of the point on the map',
-                  f'(("location.lon" - {cx}) * {kx}) * (("location.lon" - {cx}) * {kx}) + (("location.lat" - {cy}) * {ky}) * (("location.lat" - {cy}) * {ky}) <= {(r * MI) ** 2}', None))
+        cx, cy, r = p["circle"]
+        t.append((f'within {r:g} miles of the point on the map', _in_circle(cx, cy, r), None))
+    for thing, (_, column, _, _) in THINGS.items():
+        n = p.get(f"{thing}_min_mi")
+        if n:
+            t.append((berth_label(thing, n, "miles"), f'("{column}" is null or "{column}" >= {n * MI})',
+                      f'"{column}" / {MI}', f'{n} - "{column}" / {MI}', "miles", n))
+    for cx, cy, r in p.get("away_from") or ():
+        town = next((name.title() for name, at in _cities().items() if (at[0], at[1]) == (cx, cy)), "a city")
+        t.append((f"at least {r:g} miles from the middle of {town}", f"not ({_in_circle(cx, cy, r)})", None))
     # a value screen never rescues a parcel the roll says is public or protected land
     t.append(("not public or protected land held in fee", 'coalesce("parcel.protected_area_kind", \'\') not in (\'fee\')', None))
     return [x if isinstance(x, Term) else Term(*x) for x in t]

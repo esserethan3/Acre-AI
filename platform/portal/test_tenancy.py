@@ -1283,6 +1283,7 @@ def main() -> None:
     check(c.post("/api/searches", json={"text": "300 acres in Bell", "name": "A's search", "project_id": apid}).status_code == 200,
           "A can still save a search against A's own project")
     a_number_that_is_gone(A, c, a_ws, apid)
+    a_sentence_read_anew(A, c, a_ws, apid)
 
     # ------------------------------------------------------ B reads B's own --
     d = TestClient(A.app)
@@ -1371,6 +1372,116 @@ def main() -> None:
 
     print("\nall tenancy tests passed" if not _fails else f"\n{_fails} tenancy test(s) failed")
     sys.exit(1 if _fails else 0)
+
+
+def a_sentence_read_anew(A, c, ws_id: int, project_id: int) -> None:
+    """A saved search and a project keep their sentence. Where an earlier version took it otherwise, the team is told
+    once what it asks for now, and no tract is told as new or as gone for that."""
+    import criteria, digest, monitor
+    print("\na sentence that an earlier version took otherwise")
+    asks, older = "300 acres, no highway within 2 miles", "300 acres, highway within 2 miles"     # (until 2026-12-29)
+    now_, was = criteria.parse(asks), {**criteria.parse(older), "text": asks}
+    del was["highway_min_mi"]                                              # a key that the earlier version did not know
+    line = f"no longer asked: highway within 2 mi; asked now: {now_['understood'][-2]}"
+    made: dict[str, list[int]] = {"saved_searches": [], "projects": []}
+
+    def saved(name: str, profile: dict) -> int:
+        row = {"workspace_id": ws_id, "project_id": project_id, "name": name, "text": asks, "created": A.now(),
+               "monitor": 0, "profile_json": json.dumps(profile), "last_run": 1.0, "list_run": 2.0,
+               "last_keys_json": '["Bell|GONE-9"]', "list_keys_json": '["Bell|GONE-8"]'}
+        made["saved_searches"].append(A.x(f"insert into saved_searches ({', '.join(row)}) values "
+                                          f"({', '.join('?' * len(row))})", tuple(row.values())))
+        return made["saved_searches"][-1]
+
+    def told(sid: int) -> list[tuple]:
+        return [(a["kind"], a["text"])
+                for a in A.q("select kind, text from alerts where saved_search_id=? order by id", (sid,))]
+    def run(sid: int) -> dict:
+        return c.post(f"/api/searches/{sid}/run").json()
+    def left(f: dict) -> list:
+        since = f["since"]
+        return [since["first"], [x["apn"] for x in since["left"]], since.get("read_anew"), f["new_alerts"]]
+    try:
+        kept = json.loads(json.dumps(now_)), None, {**now_, "ignored": ["something else"], "understood": []}
+        here = {**criteria.parse("in Bell or Hays County"), "counties": ["Hays", "Bell"]}
+        check("at least 2 mi from a" in line and criteria.read_otherwise(was, now_) == line
+              and not any(criteria.read_otherwise(x, now_) for x in kept)
+              and not criteria.read_otherwise(here, criteria.parse("in Hays or Bell County")),
+              f"two readings of a sentence are told apart by what they ask for, not by its order or by what was not "
+              f"read ({line})")
+        sid, same = saved("Quiet “land”", was), saved("As ever", now_)
+        first = run(sid)
+        row = A.q("select * from saved_searches where id=?", (sid,))[0]
+        news = ("search_read", f"“Quiet “land”” is read differently now: {line}. What enters or leaves it is "
+                               "told from the next run on")
+        check(left(first) == [True, [], line, 1] and told(sid) == [news] and row["last_run"] > 1
+              and db.loads(row["profile_json"]) == kept[0] and not row["list_run"] and not row["list_keys_json"],
+              f"a saved search is told once, and what left since the runs of before is not ({left(first)}, "
+              f"{told(sid)})")
+        A.x("update saved_searches set last_keys_json=? where id=?", ('["Bell|GONE-7"]', sid))
+        check(left(run(sid)) == [False, ["GONE-7"], None, 1]
+              and [k for k, _ in told(sid)] == ["search_read", "left_tier1"],
+              f"from then on its runs are compared as before ({told(sid)})")
+        check(left(run(same)) == [False, ["GONE-9"], None, 1] and [k for k, _ in told(same)] == ["left_tier1"],
+              f"and so are those of a search that reads as ever ({told(same)})")
+        # (the monitor reads its searches before it starts: one that a person has run since is not told again)
+        late = saved("Run meanwhile", was)
+        before = A.q("select * from saved_searches where id=?", (late,))[0]
+        run(late)
+        n = A.record_run(before, {"tier1": [], "analysed": 5, "matched": 0, "qualified": 0}, None)
+        check(n == 0 and [k for k, _ in told(late)] == ["search_read"],
+              f"told once by two at a time ({n}, {told(late)})")
+
+        def project(name: str, text: str, read_as: str, use: str) -> int:
+            p = {**criteria.parse(read_as), "text": text, "use": use}
+            made["projects"].append(A.x(
+                "insert into projects (workspace_id, name, criteria_text, profile_json, use, target_json, created, "
+                "updated) values (?,?,?,?,?,?,?,?)",
+                (ws_id, name, text, json.dumps(p), use, json.dumps(criteria.target_of(p)), A.now(), A.now())))
+            return made["projects"][-1]
+        plant = project("Plant", "not residential, no less than 300 acres", "residential, up to 300 acres",
+                        "residential")
+        ranch = project("Ranch", "no less than 400 acres", "up to 400 acres", "land")   # (a use of its own, not named)
+        done = project("Done", "no less than 400 acres", "up to 400 acres", "land")
+        A.x("update projects set archived=1 where id=?", (done,))
+        plain = project("Plain", "300 acres, no sewer needed", "300 acres", "land")     # (asks for the same; "sewer"
+        A.x("update projects set target_json='{}' where id=?", (plain,))                # not told as not read)
+        for _ in range(2):
+            monitor.rescore_sites()
+        news = [(a["text"], db.loads(a["data_json"])) for a in A.q(
+            "select * from alerts where kind='search_read' and saved_search_id is null order by id")]
+        a, b = (c.get(f"/api/projects/{n}").json() for n in (plant, ranch))
+        homes = rd.TARGETS["residential"]["label"]
+        check(news == [(f"The criteria of the project “{name}” are read differently now: no longer asked: {said}. "
+                        "Its sites are held to that from now on", {"project_id": n}) for name, n, said in (
+            ("Plant", plant, f"use: {homes}, up to 300 acres; asked now: 300+ acres"),
+            ("Ranch", ranch, "up to 400 acres; asked now: 400+ acres"))],
+              f"a project's criteria are read again before its sites are scored, and told once ({news})")
+        shown = [a for a in c.get("/api/alerts?kind=search_read").json()["alerts"] if not a["saved_search_id"]]
+        check([(a["project_id"], a["project"]) for a in shown] == [(ranch, "Ranch"), (plant, "Plant")],
+              "and the alert leads to the project")
+        check([a["use"], a["target"]["use"], a["target"]["acres"][0], a["profile"]["ignored"]] == [
+            "data_center", "data_center", 300, ["not residential"]]
+            and "the workspace default" in a["profile"]["understood"][0]
+            and [b["use"], b["target"]["use"], b["target"]["acres"][0]] == ["land", "land", 400],
+            f"its target is what the sentence sets, and a use that it never named stays ({a['use']}, {a['target']}, "
+            f"{b['target']})")
+        rows = [A.q("select use, target_json, profile_json from projects where id=?", (n,))[0] for n in (plain, done)]
+        chips = [{k: json.loads(r["profile_json"])[k] for k in ("understood", "ignored")} for r in rows]
+        check(chips[0]["understood"][0].startswith("use: land") and chips[0]["ignored"] == ["no sewer"]
+              and (rows[0]["use"], rows[0]["target_json"]) == ("land", "{}")
+              and "up to 400 acres" in chips[1]["understood"],
+              "one that asks for the same says what is read of it today and no more, and one set aside is left alone "
+              f"({chips})")
+        check("search_read" in A.ALERT_KINDS and digest.ALERT_LABEL["search_read"],
+              "the alerts page and the digest know the kind")
+    finally:
+        for n in made["saved_searches"]:
+            A.x("delete from alerts where saved_search_id=?", (n,))
+        A.x("delete from alerts where kind='search_read' and workspace_id=?", (ws_id,))
+        for table, ids in made.items():
+            for n in ids:
+                A.x(f"delete from {table} where id=?", (n,))
 
 
 def a_number_that_is_gone(A, c, ws_id: int, project_id: int) -> None:

@@ -338,7 +338,7 @@ def export_from_cad(county: str, strategy: str, limit: int, cad_dir: str,
               "on them CANNOT FIRE for this export")
     from landfeeds import load_live
     import score_to_db as s2d
-    from landspec import yield_bound
+    from landspec import places_for, yield_bound
     spec = load_live(os.path.join(cad_dir, "..", "county_rules.yaml"))
     path = os.path.join(cad_dir, f"{county}.json")
     data = _cad_load(path)                     # plain or gzipped at rest
@@ -373,6 +373,8 @@ def export_from_cad(county: str, strategy: str, limit: int, cad_dir: str,
         if row["lon"] is None or row["lat"] is None:
             d["no centroid"] = d.get("no centroid", 0) + 1
             continue                                   # nothing to map
+        # The reservoir bands, Edwards zones and management area that six counties' lot rules turn on.
+        row["places"] = places_for(s2d.county_for(spec, county)[0], row["lat"], row["lon"], ov and ov.hits)
         sc = s2d.score_row(spec, row, strategy)
         if not _passes(sc):
             if sc.get("conduct") == "SENSITIVE":

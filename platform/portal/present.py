@@ -1793,17 +1793,22 @@ RECORDS_NOTE = RECORDS_PLAN
 LOT_SIZES = (("5ac", 5.0), ("10ac", 10.0))   # the products the engine's asking-price bands are about (landfinance.LOT_PRODUCTS)
 
 
-def _lots_on(net: float, lot_ac: float, row_ft: float) -> dict | None:
+def _lots_on(net: float, lot_ac: float, row_ft: float, most: int | None = None) -> dict | None:
     """landfinance.analyse_development's lot arithmetic on a net acreage: lots before the street, the street's centreline
     by landcost.road_geometry's rule (180 ft x the square root of the acres per lot, per lot), its right-of-way at the
-    stated width, and the lots left after it. None when no lot fits."""
+    stated width, and the lots left after it. None when no lot fits. `most`: the most lots of this size that the
+    county's rule lets a plat have; where more would fit, the count and the street are those of that many."""
+    def street(lots: int) -> float:
+        return 180.0 * math.sqrt(max(net / lots, 0.25)) * lots
     n0 = int(net // lot_ac)
-    if n0 < 1:
+    if n0 < 1 or (most is not None and most < 1):
         return None
-    lf = 180.0 * math.sqrt(max(net / n0, 0.25)) * n0
-    row_ac = lf * row_ft / 43_560.0
-    n = int(max(net - row_ac, 0.0) // lot_ac)
-    return {"lot_acres": lot_ac, "lots": n, "street_row_acres": round(row_ac, 1), "row_width_ft": row_ft, "street_centreline_lf": round(lf)} if n else None
+    lf = street(n0)
+    n = int(max(net - lf * row_ft / 43_560.0, 0.0) // lot_ac)
+    if most is not None and n > most:
+        n, lf = most, street(most)
+    return {"lot_acres": lot_ac, "lots": n, "street_row_acres": round(lf * row_ft / 43_560.0, 1),
+            "row_width_ft": row_ft, "street_centreline_lf": round(lf)} if n else None
 
 
 def lot_scenarios(site: dict) -> dict | None:
@@ -1825,13 +1830,15 @@ def lot_scenarios(site: dict) -> dict | None:
             return None
         return {"gross_acres": lots.get("gross_acres"), "net_acres": lots.get("net_acres"), "basis": "the engine's lot test",
                 "products": [{k: p.get(k) for k in keep} for p in made], "note": note}
-    set_aside = {p.get("product"): str(p["skipped"]) for p in prods if p.get("skipped") and "minimum" in str(p.get("skipped"))}
+    set_aside = {p.get("product"): str(p["skipped"]) for p in prods
+                 if re.search(r"minimum|rule lets no", str(p.get("skipped") or ""))}
+    most = lots.get("most_lots") or {}
     row_ft = next((float(p["row_width_ft"]) for p in prods if p.get("row_width_ft")), 60.0)
     out = []
     for key, ac in LOT_SIZES:
         if key in set_aside:
             continue
-        r = _lots_on(float(net), ac, row_ft)
+        r = _lots_on(float(net), ac, row_ft, most.get(key))
         if not r:
             continue
         r.update(product=key)
@@ -1854,64 +1861,217 @@ WATER_LABEL = {"individual_well": "individual wells", "public_water_ccn": "a pub
 SEWER_LABEL = {"ossf_septic": "on-site septic (OSSF)", "public_sewer": "public sewer", "any": "any wastewater method"}
 SCENARIO_SIZES = (2.0, 5.0, 10.0)
 DISCREPANCY_HOLD_PCT = 10.0            # the roll and the drawn outline this far apart: no lot count until the acreage is settled
+# what a rule measures its acre on (`measured_on`), where the record's own word does not read as a phrase
+MEASURED = {"net_undefined_by_instrument": "net, which the rule does not define",
+            "net_developable": "of net developable land",
+            "suitable_ossf_area": "of ground that suits a septic system",
+            "net_excluding_creeks_and_row": "net of creeks and right-of-way",
+            "net_useable_for_ossf": "net, usable for a septic system",
+            "net_useable_for_septic_defined": "net, usable for a septic system"}
+
+
+def _where(r: dict) -> str | None:
+    """The part of its county that a lot rule is written for, in words; None for one that holds in all of it."""
+    if not any(r.get(k) is not None for k in ("edwards_zone", "zone", "pgma", "lake_band", "overlay")):
+        return None
+    import landspec                                       # (the engine's own words; no other rule here asks for them)
+    return landspec.rule_place(r)
+
+
+def _measured(r: dict) -> str | None:
+    """What a rule measures its acre on, in words, where that is not the whole lot."""
+    on = str(r.get("measured_on") or "gross")
+    return None if on.startswith("gross") else MEASURED.get(on) or on.replace("_", " ").replace(" row", " right-of-way")
 
 
 def _lot_path(r: dict) -> str:
-    """The water and the wastewater that one of a county's lot rules is for, in words."""
-    water, sewer = str(r.get("water_source")), str(r.get("sewer_source"))
+    """The water and the wastewater that one of a county's lot rules is for, in words, and where it holds."""
+    water, sewer, where = str(r.get("water_source")), str(r.get("sewer_source")), _where(r)
     return (f"{WATER_LABEL.get(water, water.replace('_', ' '))} and "
-            f"{SEWER_LABEL.get(sewer, sewer.replace('_', ' '))}")
+            f"{SEWER_LABEL.get(sewer, sewer.replace('_', ' '))}" + (f", {where}" if where else ""))
 
 
 def named_lots(gates: list[dict], rules: dict | None) -> list[dict]:
     """A county's rule items, each lot rule named by the water and the wastewater it is for (`rule`): by the last word
-    of their keys two of them asked the same question."""
-    lots, out = (rules or {}).get("lot_size_rules") or [], []
+    of their keys two of them asked the same question. A groundwater district's minimum tract is named by the
+    district."""
+    out = []
     for g in gates:
-        m = re.match(r"lot_size_rules\[(\d+)\]", str(g.get("path") or ""))
-        r = lots[int(m[1])] if m and int(m[1]) < len(lots) else None
-        out.append({**g, "rule": f"Minimum lot in acres, {_lot_path(r)}"} if r else g)
+        m = re.match(r"(lot_size_rules|gcd_lot_rules)\[(\d+)\]", str(g.get("path") or ""))
+        rows = (rules or {}).get(m[1]) or [] if m else []
+        r = rows[int(m[2])] if m and int(m[2]) < len(rows) else None
+        out.append(g if r is None else {**g, "rule": (
+            f"Minimum tract in acres for a new lot's well, {r['district']}" if r.get("district")
+            else f"Minimum lot in acres, {_lot_path(r)}")})
     return out
 
 
-def _passage(note) -> str | None:
-    """The rule as the note quotes it: the citation and the quoted words, without the reader's own commentary after them.
-    None where the note quotes nothing: a reader's paraphrase or working note is never shown as the rule's own words."""
-    t = " ".join(str(note or "").split())
-    if not t:
+_ONES = ("one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen "
+         "eighteen nineteen twenty").split()
+_PARTS = {0.25: "quarter|fourth|1/4|¼", 0.5: "half|1/2|½", 0.75: "three[- ](?:quarter|fourth)s|3/4|¾"}
+_ACRES = r"(?:acres?|acreage|ac|square[- ]f(?:ee|oo)t|sq\.? ?f(?:ee)?t)\b"
+
+
+def _written(v: float) -> str:
+    """How a rule writes a figure, as a pattern: in digits, in words, with its half or quarter, or in square feet."""
+    whole, part = int(v), round(v - int(v), 3)
+    word = _ONES[whole - 1] if 0 < whole <= len(_ONES) else None
+    forms = [re.escape(f"{v:g}") + ("" if part else r"(?:\.0+)?")]
+    if v < 1:
+        forms.append(re.escape(f"{v:g}"[1:]))
+    if word and not part:
+        forms.append(word)
+    if part in _PARTS:
+        forms.append((rf"(?:{word}|{whole})[- ]?(?:and[- ])?" if whole else "")
+                     + rf"(?:(?:one|a|1)[- ])?(?:{_PARTS[part]})")
+    feet = 43_560 * v
+    forms += [f"{n:,.0f}|{n:.0f}" for n in {round(feet), round(feet, -3)} if abs(n - feet) < 0.001 * feet]
+    return r"(?<![\w.,/])(?:" + "|".join(forms) + ")"
+
+
+@functools.lru_cache(maxsize=512)
+def _states(figures: tuple) -> tuple[re.Pattern, re.Pattern]:
+    """A rule's figures said of acres, or as what an acreage is divided by; and the figures alone, as a table's cell."""
+    any_of, ends = "(?:" + "|".join(_written(v) for v in figures) + ")", r"(?![\w/]|[.,]\d)"
+    return (re.compile(any_of + r"(?:\s*\([^)]{1,14}\))?[- ]*(?:of an? |or (?:fewer|less|more|larger) )?"
+                       r"(?:(?:net|gross|usable|useable|surface)[- ])*" + _ACRES + "|divided by " + any_of + ends,
+                       re.I),
+            re.compile(any_of + ends, re.I))
+
+
+# where a sentence of a note ends (not after "Sec." or "p."), a citation, and the note-taker's own talk
+_SENTENCE = re.compile(r"(?<!\bSec)(?<!\bArt)(?<!\bNo)(?<!\bMin)(?<!\bMax)(?<!\beff)(?<!\bvs)(?<!\bCh)(?<!\bEx)"
+                       r"(?<!\bApp)(?<!\bTex)(?<!\b[A-Za-z])[.!?][\"')]?\s+(?=[\"(§]?[A-Z])")
+_CITES = re.compile(r"§|\d|\b(?:Section|Article|Rule|Table|Appendix|Exhibit|Chapter|Part|Order|Regulations|Rules|"
+                    r"Manual|Criteria|Standards)\b")
+_TALK = re.compile(r"(?:\b[A-Z]{2,}\b[ ,;:—-]+){3}|(?i:\b(?:same|swept|confirm\w*|corroborat\w*|reason|row|encod\w*|"
+                   r"equals|beats|note|vet|not|never|rather|arithmetic|divisor|in terms|directly|fees?)\b)")
+
+
+def _passage(note, figures) -> str | None:
+    """The rule in its own words, as the note quotes them: the first quotation that states one of `figures` (the minimum
+    or the divisor shown beside it), behind the beginning of its sentence where that only says where the words stand.
+    None where the note quotes no such words: the page then names the source, and a reader's paraphrase or working note
+    is never shown as the rule's own words.
+
+    Until 2026-12-29 it was the note from its first word to the end of its first quotation, whatever that quoted: of the
+    251 rows with one, 148 gave a buyer the note-taker's remarks, the heading of a table or a word that was searched for
+    as the county's rule."""
+    t, stated = " ".join(str(note or "").split()), tuple(sorted({float(v) for v in figures if v}))
+    if not stated:
         return None
-    a = t.find('"')
-    b = t.find('"', a + 1) if a >= 0 else -1
-    if a >= 0 and b > a:
-        return t[:b + 1].rstrip(" ,;") + ("." if not t[:b + 1].rstrip().endswith((".", '."')) else "")
+    of_acres, alone = _states(stated)
+    marks = [i for i, c in enumerate(t) if c == '"']
+    for a, b in zip(marks[::2], marks[1::2]):
+        words = t[a + 1:b]
+        lead = t[max((m.end() for m in _SENTENCE.finditer(t, 0, a)), default=0):a]
+        table = bool("(in Acres)" in lead and alone.search(words))
+        if not table and (len(words.split()) < 6 or not of_acres.search(words)
+                          or re.search(r"^in which\b|\bin excess of\b", words)
+                          or re.search(r"\b(?:not|never)\s+(?:(?:say|state|read|mean|ask|require)\s+)?$", lead)):
+            continue
+        if not table and (len(lead) > 160 or not _CITES.search(lead) or _TALK.search(re.sub(r'"[^"]*"', "", lead))):
+            lead = ""
+        said = (lead + t[a:b + 1]).rstrip(" ,;")
+        return said if said.endswith((".", '."')) else said + "."
     return None
 
 
-def lot_rules(rules: dict | None) -> list[dict]:
-    """The county's encoded lot rules (county_rules.yaml lot_size_rules), one per water and wastewater path: the stated
-    minimum lot, the density divisor where the rule caps lots at the subdivision's acreage divided by it, the passage and
-    its source as recorded there."""
-    out = []
-    for r in (rules or {}).get("lot_size_rules") or []:
-        m = r.get("min_lot_acres") or {}
-        pv = m.get("provenance") or {}
-        v = m.get("value")
-        if v is None:
-            continue
-        stated = m.get("stated_min_lot_size")
-        minimum = stated if stated is not None else v
-        divisor = m.get("max_density_divisor")
-        if divisor is None and r.get("density_formula"):            # Travis: a minimum OR a cap, read conservatively as both
-            import re as _re
-            ds = [int(x) for x in _re.findall(r"gross_acres / (\d+)", str(r["density_formula"])) if float(x) != float(minimum)]
-            divisor = max(ds) if ds else None
-        out.append({"water": r.get("water_source"), "sewer": r.get("sewer_source"),
-                    "path": _lot_path(r),
-                    "min_lot_acres": float(minimum), "density_divisor": float(divisor) if divisor else None,
-                    "passage": _passage(pv.get("note") or r.get("note")),
-                    "source": pv.get("source_url"), "as_of": pv.get("as_of"), "status": pv.get("status"),
-                    "reading_open": bool(r.get("density_formula") and "Confirm" in str(r.get("note") or ""))})
+def _acres(a: float) -> str:
+    return f"{a:g} acre{'' if a == 1 else 's'}"
+
+
+def _lot_row(r: dict) -> dict:
+    """One of a county's lot rules as a page tells it: the least that a lot by right may be, and the number of acres to
+    a lot where the rule caps the lots of a plat besides (`density_divisor`). `says`: what else it asks, in sentences.
+
+    A cap stands in the record under two names, max_density_divisor and max_density_acres_per_lot, and until 2026-12-29
+    only the first was read: Kendall's lots on wells were told as three acres without the county's one lot to every ten.
+    A smaller lot that the rule allows on conditions only (Wilson, Collin, Grayson: `stated_min_lot_size` without a cap)
+    is not the minimum, and was told as if it were."""
+    m = r.get("min_lot_acres") or {}
+    pv, v = m.get("provenance") or {}, float(m["value"])
+    divisor = m.get("max_density_divisor") or m.get("max_density_acres_per_lot")
+    minimum = float(m.get("stated_min_lot_size") or v) if divisor else v
+    if divisor is None and r.get("density_formula"):           # Travis: a minimum OR a cap, read conservatively as both
+        divisor = max((int(x) for x in re.findall(r"gross_acres / (\d+)", str(r["density_formula"]))
+                       if float(x) != minimum), default=None)
+    divisor = float(divisor) if divisor and divisor > minimum else None
+    says = []
+    if m.get("basis") == "minimum_average":
+        least = (f", and no lot may be under {_acres(round(v * m['absolute_floor_fraction'], 2))}"
+                 if m.get("absolute_floor_fraction") else "")
+        says.append(f"That minimum is an average over the lots of a plat{least}.")
+    return {"water": r.get("water_source"), "sewer": r.get("sewer_source"), "path": _lot_path(r), "place": _where(r),
+            "min_lot_acres": minimum, "density_divisor": divisor, "measured": _measured(r),
+            "passage": _passage(pv.get("note") or r.get("note"), (minimum, divisor)),
+            "source": pv.get("source_url"), "as_of": pv.get("as_of"), "status": pv.get("status"), "says": says,
+            "reading_open": bool(r.get("density_formula") and "Confirm" in str(r.get("note") or "")),
+            "spares": r.get("spares_plats_up_to")}
+
+
+def _one_path(rows: list[dict]) -> dict:
+    """The rules that hold at one place for one water and wastewater path, as the one path they make: held to the
+    strictest of them, with what the others ask on top (Fayette's two acres, one of them clear of the floodplain) and
+    the plat of so few lots that the strictest spares it (Hays)."""
+    def counts_by(r: dict) -> float:
+        return max(r["min_lot_acres"], r["density_divisor"] or 0.0)
+    lead = max(rows, key=counts_by)                       # (of two alike, the first)
+    out = {**lead, "min_lot_acres": max(r["min_lot_acres"] for r in rows), "says": list(lead["says"])}
+    divisor = max(r["density_divisor"] or 0.0 for r in rows)
+    out["density_divisor"] = divisor if divisor > out["min_lot_acres"] else None
+    out["says"] += [f"Each lot also needs {_acres(r['min_lot_acres'])} {r['measured']}."
+                    for r in rows if r is not lead and r["measured"] and r["measured"] != lead["measured"]]
+    others = [r for r in rows if not r["spares"]]
+    if lead["spares"] and others:
+        small = max(others, key=counts_by)
+        out["small_plat"] = {"most": lead["spares"], "min_lot_acres": small["min_lot_acres"]}
+        out["says"].append(f"A plat of up to {lead['spares']} lots is held to {_acres(small['min_lot_acres'])} a lot, "
+                           f"not {out['min_lot_acres']:g}.")
     return out
+
+
+def lot_rules(rules: dict | None, wells: list[dict] | None = None, here: list[str] | None = None) -> list[dict]:
+    """The county's encoded lot rules (county_rules.yaml lot_size_rules), one per water and wastewater path: the
+    minimum lot, the density divisor where the rule caps lots at the subdivision's acreage divided by it, the passage
+    and its source as recorded there.
+
+    `here`: the rules that hold at the tract (landspec.rows_here). Rules for another part of the county are left out,
+    and several for one path are the one path they make (_one_path). Without it each rule stands by itself, under the
+    place it is written for.
+
+    `wells`: the groundwater districts' minimum tracts for a new lot's well at the tract, largest first
+    (landspec.well_minimums). A lot on a well of its own is held to both, so the larger figure is the path's minimum;
+    the county's own stays beside it (`county_min_lot_acres`) and `says` tells whose rule it is. A county whose record
+    lists the district's figure as a row of its own beside its smaller one (Parker) has that path once."""
+    rows = [_lot_row(r) for i, r in enumerate((rules or {}).get("lot_size_rules") or [])
+            if (r.get("min_lot_acres") or {}).get("value") is not None
+            and (here is None or f"lot_size_rules[{i}]" in here)]
+    if wells:
+        smaller = {r["path"] for r in rows
+                   if r["water"] == "individual_well" and r["min_lot_acres"] < wells[0]["acres"]}
+        rows = [r for r in rows if not (r["path"] in smaller and r["min_lot_acres"] == wells[0]["acres"])]
+    if here is not None:
+        paths: dict[tuple, list[dict]] = {}
+        for r in rows:
+            paths.setdefault((r["water"], r["sewer"]), []).append(r)
+        rows = [_one_path(p) for p in paths.values()]
+    for r in rows:
+        spares = r.pop("spares")
+        if spares and not r.get("small_plat"):
+            r["says"].append(f"A plat of up to {spares} lots is not held to it.")
+        if wells and r["water"] == "individual_well":
+            w, own = wells[0], r["min_lot_acres"]
+            asks, county = _acres(w["acres"]), _acres(own) + (f" {r['measured']}" if r["measured"] else "")
+            r.update(min_lot_acres=max(w["acres"], own), county_min_lot_acres=own, county_measured=r["measured"],
+                     district=w["district"], measured=None if w["acres"] > own else r["measured"])
+            r["says"].insert(0, (f"As read on {w['as_of']}, the" if w.get("as_of") else "The")
+                             + f" groundwater district asks {w['said']}. "
+                             + (f"So the minimum here is the district's {asks}, and not the county's {county}."
+                                if w["acres"] > own
+                                else f"So the minimum here is {asks}." if w["acres"] == own
+                                else f"The county's own minimum, {county}, is larger and is the one given here."))
+    return rows
 
 
 # The county's cited rule items as a reader would name them. The rule file's keys (platting.enforcement_hook,
@@ -1947,21 +2107,26 @@ def rule_label(path) -> str:
     return RULE_NAME.get(key) or key.split(".")[-1].replace("_", " ").capitalize()
 
 
-def rule_rows(gates: dict | None, lots: list | None) -> list[dict]:
+def rule_rows(gates: dict | None, lots: list | None, wells: list[dict] | None = None) -> list[dict]:
     """The load-bearing rule items in words: {rule, value, status, as_of}. Items without a value of their own (a heading
-    such as "platting", a screening gate) are left out; the lot rules come from lot_rules, one per water and wastewater path."""
+    such as "platting", a screening gate) are left out; the lot rules come from lot_rules, one per water and wastewater
+    path with the county's own figure, and the groundwater districts' minimum tracts for a new lot's well from
+    `wells`."""
     rows = []
     for g in (gates or {}).get("load_bearing") or []:
         path = str(g.get("path") or "")
         v = g.get("value")
-        if v is None or path.startswith("lot_size_rules") or path.startswith("gates"):
+        if v is None or path.startswith(("lot_size_rules", "gcd_lot_rules", "gates")):
             continue
         rows.append({"rule": rule_label(path), "value": _rule_value(v), "status": g.get("status"), "as_of": g.get("as_of")})
     for r in lots or []:
-        a = r["min_lot_acres"]
-        val = f"{a:g} acre{'' if a == 1 else 's'}" + (f"; lots no more than the acreage ÷ {r['density_divisor']:g}" if r.get("density_divisor") else "")
+        few, on = r.get("small_plat"), r.get("county_measured", r.get("measured"))
+        val = (_acres(r.get("county_min_lot_acres", r["min_lot_acres"])) + (f" {on}" if on else "")
+               + (f"; lots no more than the acreage ÷ {r['density_divisor']:g}" if r.get("density_divisor") else "")
+               + (f"; in a plat of up to {few['most']} lots, {_acres(few['min_lot_acres'])}" if few else ""))
         rows.append({"rule": f"Minimum lot, {r['path']}", "value": val, "status": r.get("status"), "as_of": r.get("as_of")})
-    return rows
+    return rows + [{"rule": "The groundwater district's minimum tract for a new lot's well", "value": w["said"],
+                    "status": w.get("status"), "as_of": w.get("as_of")} for w in wells or []]
 
 
 def _holds(v, kind: str) -> str:
@@ -2036,20 +2201,27 @@ def scenario_yield(site: dict, net: float, row_ft: float) -> dict:
         ok, why = _path_open(r, o)
         row = {**r, "computed": bool(ok and not held), "why": why, "products": []}
         if ok and not held:
-            sizes = sorted({sz for sz in SCENARIO_SIZES if sz >= r["min_lot_acres"]}
-                           | ({r["min_lot_acres"]} if SCENARIO_SIZES[0] < r["min_lot_acres"] < SCENARIO_SIZES[-1] else set()))
+            # a lot under the minimum goes only into a plat so small that the rule spares it (`small_plat`)
+            few, whole = r.get("small_plat"), r["min_lot_acres"]
+            least = min(few["min_lot_acres"], whole) if few else whole
+            sizes = sorted({sz for sz in SCENARIO_SIZES if sz >= least}
+                           | {sz for sz in (least, whole) if SCENARIO_SIZES[0] < sz < SCENARIO_SIZES[-1]})
             for sz in sizes:
-                lt = _lots_on(net, sz, row_ft)
-                if not lt:
+                fits = _lots_on(net, sz, row_ft)
+                cap = (few["most"] if few and sz < whole else
+                       int(float(sub_acres) // r["density_divisor"])
+                       if (r.get("density_divisor") and sub_acres) else None)
+                lt = _lots_on(net, sz, row_ft, cap)
+                if not fits or not lt:
                     continue
-                cap = int(float(sub_acres) // r["density_divisor"]) if (r.get("density_divisor") and sub_acres) else None
-                n = min(lt["lots"], cap) if cap is not None else lt["lots"]
-                row["products"].append({"lot_acres": sz, "lots": n, "arithmetic_lots": lt["lots"], "density_cap": cap,
-                                        "cap_binds": cap is not None and cap < lt["lots"], "street_row_acres": lt["street_row_acres"],
+                row["products"].append({"lot_acres": sz, "lots": lt["lots"], "arithmetic_lots": fits["lots"],
+                                        "density_cap": cap, "cap_binds": lt["lots"] < fits["lots"],
+                                        "street_row_acres": lt["street_row_acres"],
                                         "street_centreline_lf": lt["street_centreline_lf"]})
-            below = [sz for sz in SCENARIO_SIZES if sz < r["min_lot_acres"]]
+            below = [sz for sz in SCENARIO_SIZES if sz < least]
             if below:
-                row["below_minimum"] = [f"{sz:g}-acre lots fall below this path's {r['min_lot_acres']:g}-acre minimum" for sz in below]
+                row["below_minimum"] = [f"{sz:g}-acre lots fall below this path's {least:g}-acre minimum"
+                                        for sz in below]
         paths.append(row)
     conditions = [{"item": c["item"], "status": c["status"], "evidence": c["evidence"]} for c in (site.get("checklist") or [])
                   if c.get("status") in (CONFIRM, MISSING) and c.get("item") in

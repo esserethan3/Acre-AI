@@ -103,8 +103,9 @@ the Acre AI knowledge pack, built from the Acre-AI repository; start from 01-sta
 1. **Gate, then score** — a parcel that fails a legal gate gets no score.
 2. **Unknown stays unknown** — missing data widens the confidence band; it is never a zero or a guess.
 3. **Fact / estimate / confirm** on every figure, with its source and date.
-4. **County rules are the moat** — the same 40 acres yields 4 lots or 40 depending on the county; 145 counties are read
-   from their own instrument, 109 sit at the state floor (upper bounds).
+4. **County rules are the moat** — the same 40 acres yields 4 lots or 40 depending on the county, and in some on the
+   part of it; 151 counties stand on a county's or a groundwater district's own document, 6 on a reported figure and 97
+   on the state floor alone (upper bounds).
 5. **No groundwater district is not water availability**, and **a CCN is an obligation to serve, not a pipe**.
 6. **Texas is a non-disclosure state** — revenue (comps) is the weakest input; assessed is not asking.
 7. **Owner names never leave the county files**; distress signals never enter a buy list.

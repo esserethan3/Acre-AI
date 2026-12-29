@@ -181,6 +181,12 @@ def county_matrix(stamp: str) -> str:
     tracker = {r["county"].strip(): r for r in csv.DictReader(open(os.path.join(ROOT, "records_requests/deeds/clerk_replies_tracker.csv"), encoding="utf-8"))}
 
     def lot(c: dict, ws: str) -> str:
+        rows = [r for r in c.get("lot_size_rules") or []
+                if r.get("water_source") == ws and r.get("sewer_source") == "ossf_septic"]
+        by_place = sorted({r["min_lot_acres"]["value"] for r in rows}
+                          if any(landspec.rule_place(r) for r in rows) else set())
+        if len(by_place) > 1:
+            return f"{by_place[0]:g} to {by_place[-1]:g} ac by place"
         p = landspec.Parcel(county=c["name"], gross_acres=40.0, water_strategy=ws, sewer_strategy="ossf_septic")
         yb = landspec.yield_bound(spec, c, p)
         v, src = (yb["county_floor_ac"], "") if yb.get("county_floor_ac") is not None else (yb["state_floor_ac"], " (state)")
@@ -226,7 +232,10 @@ comes from; a blank means the registry holds nothing for that county, not that t
   at 30 TAC 285.4 on 2026-09-09 whose own order is still unread (every yield there is an upper bound).
 - **Min lot, well / public water** — what the engine's `landspec.yield_bound` binds for a 40-acre tract on septic: on a
   private well, and on a public water supply (CCN). "(state)" = no county figure, the state floor governs; "net" = the
-  county measures lots net of creeks and right of way.
+  county measures lots net of creeks and right of way; "by place" = the figure hangs on where in the county the tract
+  lies (the Edwards zones, a groundwater management area, a reservoir's band). A groundwater district's own minimum
+  tract for a new lot's well is counted where it is larger; a district that asks still more in a part of the county
+  that no layer here draws is named in the county's record.
 - **Tax roll** — `data/taxroll/sources.yaml` (an appraisal district export the sweep reads) or a drafted Public
   Information Act letter under `records_requests/taxroll/`.
 - **Delinquency** — `research_status` in `data/tax_delinquency/sources.yaml` (see the delinquency guide for the scale).

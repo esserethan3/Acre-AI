@@ -280,7 +280,9 @@ class Parcel:
     gross_acres: float
     water_strategy: str = "individual_well"     # individual_well | public_water_ccn | centralized_groundwater
     sewer_strategy: str = "ossf_septic"
-    over_trinity_or_edwards: bool = False
+    # None = not looked up: Travis's floor is then not asserted, as before, and a groundwater district's rule for
+    # Trinity wells stays in force (binding_lot_rule), since a lot count may be too low but not too high.
+    over_trinity_or_edwards: bool | None = None
     over_edwards_recharge: bool = False
     # TCEQ Priority Groundwater Management Area. A COUNTY-level pgma_status
     # exists in the spec, but a PGMA is sub-county geography — Wimberley is
@@ -349,6 +351,10 @@ class Parcel:
     # connector from the parcel centroid. None = not in any band, or not
     # measured; a lot rule qualified with `lake_band:` matches only the id.
     lake_band: str | None = None
+    # Where the tract lies, for the lot rules written for a part of their county (rule_holds): what the maps say of its
+    # point, by places_at; an empty set where they were read and it lies in none of them. None = not looked up, and the
+    # flags above speak alone.
+    places: frozenset[str] | None = None
     # Appraisal-district LAND value (not total, not improvements), in dollars.
     # The land basis the financial sub-score underwrites against: a real number
     # per parcel beats one assumed county-wide rate for everybody.
@@ -473,8 +479,139 @@ def _stated_min_lot(mla: dict) -> float | None:
         round(mla["value"] * frac, 2) if frac else mla["value"])
 
 
-def binding_lot_rule(county: dict, parcel: Parcel) -> tuple[dict | None, str]:
-    """(the winning min_lot_acres node, a human source label).
+# The marks of a lot rule that is written for a part of its county. Three layers of data/overlays draw the parts:
+# edwards_zones, pgma and lake_bands (places_at).
+PLACE_MARKS = ("edwards_zone", "zone", "pgma", "lake_band")
+_BANDS = {"TRWD_RICHLAND_CHAMBERS": "Richland-Chambers Reservoir", "TRWD_CEDAR_CREEK": "Cedar Creek Reservoir",
+          "TRWD_EAGLE_MOUNTAIN": "Eagle Mountain Lake"}
+
+
+def asks_where(county: dict) -> bool:
+    """Do any of the county's lot rules hold in a part of it only? Six counties' do: for the others no map is read."""
+    return any(r.get(k) is not None for r in county.get("lot_size_rules") or [] for k in PLACE_MARKS)
+
+
+def places_at(hits) -> frozenset[str]:
+    """The parts of a county that a point lies in, by the names its lot rules use. `hits(layer)` gives the properties of
+    each drawing of that layer over the point (landoverlay.Overlays.hits). TCEQ's contributing zone within the
+    transition zone is taken for a contributing zone; the transition zone itself is neither of the two."""
+    out = {str(h["BAND"]) for h in hits("lake_bands") if h.get("BAND")}
+    for h in hits("edwards_zones"):
+        kind = str(h.get("TYPE") or "")
+        if "Recharge" in kind:
+            out.add("edwards_recharge")
+        elif "Contributing" in kind:
+            out.add("edwards_contributing")
+    if hits("pgma"):
+        out.add("pgma")
+    return frozenset(out)
+
+
+def places_for(county: dict, lat: float | None, lon: float | None, hits) -> frozenset[str] | None:
+    """places_at a tract's point, `hits(lat, lon, layer)` answering as landoverlay.Overlays.hits does. None where
+    nothing is to be looked up: no layers (hits None), a tract without a point, or a county whose rules all hold
+    everywhere."""
+    if hits is None or lat is None or lon is None or not asks_where(county):
+        return None
+    return places_at(lambda layer: hits(lat, lon, layer))
+
+
+def rule_holds(rule: dict, parcel: Parcel) -> bool:
+    """Does one of the county's lot rules hold at this tract? One without a mark holds in the whole county.
+
+      edwards_zone: true | false   in TCEQ's recharge or contributing zone, or in neither (Medina's two tables)
+      zone: edwards_recharge | edwards_contributing | other   (Hays' Table 10-1 prices the two zones apart)
+      pgma: true                   in a priority groundwater management area (note 8 of the same table)
+      lake_band: ID                in a reservoir's band, where an authority and not the county permits the septic
+                                   system (TRWD's two acres on a well within 2,000 feet of Richland-Chambers). The
+                                   county still approves the plat, so its unmarked rows hold there too and the
+                                   stricter of them wins.
+
+    Where the maps were read at the tract (parcel.places) they decide. Where they were not, the older flags do: a tract
+    not known to lie on the recharge zone then matches Hays' contributing row and its "other" row alike, and the
+    stricter wins. Until 2026-12-29 the maps were read by the vetting pass and the value screen alone, so the portal
+    counted a tract in Navarro's band at one acre a lot, and one in Medina's contributing zone at three, not five."""
+    here = parcel.places
+    recharge = bool(parcel.over_edwards_recharge) if here is None else "edwards_recharge" in here
+    contributing = here is not None and "edwards_contributing" in here
+    ez = rule.get("edwards_zone")
+    if ez is not None and bool(ez) != (recharge or contributing):
+        return False
+    zone = rule.get("zone")
+    if zone is not None and (recharge or here is not None):
+        if zone != ("edwards_recharge" if recharge else "edwards_contributing" if contributing else "other"):
+            return False
+    elif zone == "edwards_recharge":
+        return False
+    if rule.get("pgma") and not (parcel.in_pgma if here is None else "pgma" in here):
+        return False
+    band = rule.get("lake_band")
+    return band is None or (band == parcel.lake_band if here is None else band in here)
+
+
+def rule_place(rule: dict) -> str | None:
+    """Where a rule that is written for a part of its county holds, in words; None for one that holds everywhere."""
+    ez, zone, band = rule.get("edwards_zone"), rule.get("zone"), rule.get("lake_band")
+    neither = "outside the Edwards Aquifer's recharge and contributing zones"
+    words = []
+    if ez is not None:
+        words.append("over the Edwards Aquifer's recharge or contributing zone" if ez else neither)
+    if zone is not None:
+        words.append({"edwards_recharge": "over the Edwards Aquifer's recharge zone",
+                      "edwards_contributing": "over the Edwards Aquifer's contributing zone"}.get(zone, neither))
+    if rule.get("pgma"):
+        words.append("in the Priority Groundwater Management Area")
+    if band is not None:
+        words.append(f"within 2,000 feet of {_BANDS.get(band, band)}")
+    if rule.get("overlay") == "trinity_or_edwards_aquifer_supplied":     # Travis; asked of no tract (see its record)
+        words.append("where the Trinity or Edwards Aquifer supplies the water")
+    return " and ".join(words) or None
+
+
+def lot_rules_at(county: dict, parcel: Parcel) -> list[dict]:
+    """The rules a NEW lot is held to: the county's own, then its groundwater districts' minimum tracts for a lot's well
+    (gcd_lot_rules) that reach this parcel: by the districts at the parcel where they are known, else county-wide
+    (_reaches), and one for wells into the Trinity (`aquifer: trinity`) wherever the parcel is not known to lie off it.
+    A district's row binds a lot platted since its `platted_since`: whether a small tract conforms as it stands is
+    asked of the county's own rows alone (value_screen.py).
+
+    The spec's directive has always been MAX(state floor, county rule, district rule, city rule), and the district's
+    part had no place in the file: it counted only where a county's own well row happened to hold the district's figure
+    (Bell, Hill, Parker, Kerr). Burnet, Bosque, Coryell, Brazos and Robertson did not, so 40 acres on wells were told as
+    40 lots where the district lets a well be drilled on 20 or 8 of them."""
+    return [*(r for r in county.get("lot_size_rules") or [] if rule_holds(r, parcel)),
+            *(r for r in county.get("gcd_lot_rules") or []
+              if _reaches(r.get("district") or "", parcel)
+              and not (r.get("aquifer") == "trinity" and parcel.over_trinity_or_edwards is False))]
+
+
+def well_minimums(county: dict, parcel: Parcel | None = None) -> list[dict]:
+    """The groundwater districts' minimum tracts for a new lot's well, largest first, as rows a page can tell: those
+    that reach the parcel (lot_rules_at), or all of the county's record where no parcel is given. `said` is the row in
+    words. `undrawn`, part of it, is where the district asks for more than this and no layer here draws the place: the
+    count cannot know it, so whoever reads the count is told."""
+    rows = [r for r in (county.get("gcd_lot_rules") or [] if parcel is None else lot_rules_at(county, parcel))
+            if r.get("district")]
+    out = []
+    for r in rows:
+        m = r.get("min_lot_acres") or {}
+        if m.get("value") is None:
+            continue
+        pv, acres, since = m.get("provenance") or {}, float(m["value"]), r.get("platted_since")
+        undrawn = " ".join(str(r.get("undrawn") or "").split()) or None
+        out.append({"district": r["district"], "acres": acres, "aquifer": r.get("aquifer"), "since": since,
+                    "undrawn": undrawn,
+                    "status": pv.get("status"), "as_of": pv.get("as_of"), "source": pv.get("source_url"),
+                    "said": (f"{acres:g} acre{'' if acres == 1 else 's'} for a well"
+                             + (f" into the {str(r['aquifer']).capitalize()} Aquifer" if r.get("aquifer") else "")
+                             + (f" on a lot platted since {since}" if since else " on a new lot")
+                             + f" ({r['district']})" + (f"; {undrawn}" if undrawn else ""))})
+    return sorted(out, key=lambda w: -w["acres"])
+
+
+def binding_lot_rule(county: dict, parcel: Parcel, *, small_plat: bool = False) -> tuple[dict | None, str]:
+    """(the winning min_lot_acres node, a human source label). `small_plat`: the rule of a plat of so few lots that a
+    row marked `spares_plats_up_to` leaves it alone.
 
     One place decides WHICH rule governs a parcel. It used to be inlined in
     county_floor_detail, and every caller that needed one more field off the
@@ -482,7 +619,7 @@ def binding_lot_rule(county: dict, parcel: Parcel) -> tuple[dict | None, str]:
     the second being how two copies of a selection rule drift apart.
     """
     best_node, best, src = None, None, ""
-    for rule in county.get("lot_size_rules", []) or []:
+    for rule in lot_rules_at(county, parcel):
         ws = rule.get("water_source")
         if ws not in ("any", parcel.water_strategy):
             continue
@@ -491,48 +628,18 @@ def binding_lot_rule(county: dict, parcel: Parcel) -> tuple[dict | None, str]:
         ss = rule.get("sewer_source")
         if ss not in (None, "any", parcel.sewer_strategy):
             continue
-        # Optional Edwards-zone qualifier, two spellings for two shapes of rule:
-        #   edwards_zone: true/false   — Medina's binary (in the zones / not)
-        #   zone: edwards_recharge | edwards_contributing | other
-        #                              — Hays' three-way (Table 10-1 prices the
-        #                                recharge and contributing zones apart)
-        # The parcel knows over_edwards_recharge (the overlay connector fills it
-        # from TCEQ's ch. 213 map) but carries no contributing-zone flag yet, so
-        # a non-recharge parcel matches BOTH the contributing and 'other' rows
-        # and the max-across-rules picks the stricter contributing floor. That
-        # overstates the floor on genuinely-outside parcels — the conservative
-        # direction, and the note names the cure (a contributing-zone field).
-        ez = rule.get("edwards_zone")
-        if ez is not None and bool(ez) != bool(parcel.over_edwards_recharge):
-            continue
-        z3 = rule.get("zone")
-        if z3 is not None:
-            recharge = bool(parcel.over_edwards_recharge)
-            applies = (recharge if z3 == "edwards_recharge" else not recharge)
-            if not applies:
-                continue
-        # Optional reservoir-band qualifier: the rule is the AUTHORITY's lot
-        # minimum inside its OSSF jurisdiction band (TRWD's 2.0 acres on a
-        # well within 2,000 ft of Richland-Chambers) and applies only to a
-        # parcel the overlay connector placed in that band. Unqualified county
-        # rules still apply inside the band, and the max-across-rules below
-        # picks whichever is stricter — the authority permits the septic, the
-        # county still approves the plat, and a lot must satisfy both.
-        lb = rule.get("lake_band")
-        if lb is not None and lb != parcel.lake_band:
+        if small_plat and rule.get("spares_plats_up_to"):
             continue
         mla = rule.get("min_lot_acres") or {}
         val = mla.get("value")
         if val is None:
             continue
         if best is None or val > best:
-            zone = ""
+            zone, ez = "", rule.get("edwards_zone")
             if ez is not None:
                 zone = " Edwards zone" if ez else " outside Edwards"
-            elif z3 is not None:
-                zone = f" [{z3}]"
-            if lb is not None:
-                zone += f" [{lb}]"
+            for mark in (rule.get("zone"), "pgma" if rule.get("pgma") else None, rule.get("lake_band")):
+                zone += f" [{mark}]" if mark else ""
             # A COPY, carrying the one field that lives on the RULE rather than
             # on min_lot_acres. `measured_on` says whether the county's acre is
             # gross or net of roads and easements, and every caller here gets
@@ -543,9 +650,12 @@ def binding_lot_rule(county: dict, parcel: Parcel) -> tuple[dict | None, str]:
             # Copied rather than mutated: the spec dict is loaded once and
             # shared, and writing into it would make the answer depend on which
             # county was scored first.
-            best, src = val, f"{county['name']} {ws}{zone}"
+            best, src = val, f"{rule.get('district') or county['name']} {ws}{zone}"
             best_node = dict(mla)
             best_node["_measured_on"] = rule.get("measured_on") or "gross"
+            best_node["_district"] = rule.get("district")      # whose rule it is, where it is not the county's
+            best_node["_place"] = rule_place(rule)             # the part of the county it holds in, in words
+            best_node["_spares"] = rule.get("spares_plats_up_to")
     return best_node, src
 
 
@@ -739,6 +849,41 @@ def run_gates(spec: dict, county: dict, parcel: Parcel) -> list[GateResult]:
     return out
 
 
+def rows_here(county: dict, parcel: Parcel) -> list[str]:
+    """The lot rules that hold at this tract, by their place in the record ("lot_size_rules[2]", "gcd_lot_rules[0]"): a
+    page that lists the rules of a tract leaves out those written for another part of the county."""
+    here = lot_rules_at(county, parcel)
+    return [f"{key}[{i}]" for key in ("lot_size_rules", "gcd_lot_rules") for i, r in enumerate(county.get(key) or [])
+            if any(r is x for x in here)]
+
+
+def _small_plat(county: dict, parcel: Parcel, node: dict | None, usable: float, sf: float) -> dict | None:
+    """What a plat of so few lots that the binding rule leaves it alone may hold: {most, acres, smallest, lots}, or None
+    where the rule spares none. Hays asks six acres for each well in the management area, but not of a plat of five lots
+    or fewer averaging two acres or more, which need not show its water. A tract can be cut either way, so the count is
+    the larger of the two."""
+    most = (node or {}).get("_spares")
+    if not most:
+        return None
+    small, _ = binding_lot_rule(county, parcel, small_plat=True)
+    acres = max((small or {}).get("value") or 0.0, sf)
+    if not acres:
+        return None
+    return {"most": most, "acres": acres, "smallest": max(_stated_min_lot(small) or 0.0, sf) if small else sf,
+            "lots": min(most, math.floor(usable / acres))}
+
+
+def most_lots(yb: dict, lot_acres: float) -> int | None:
+    """The most lots of this size that the rule behind a yield_bound lets one plat of the tract have, or None where only
+    their area sets how many. That is so of every size from the floor up. A smaller lot is either one that a cap on the
+    number of lots allows for (Kendall's three acres, one lot to every ten), or goes into a plat so small that the floor
+    spares it (Hays, five lots)."""
+    floor, small = yb.get("county_floor_ac"), yb.get("small_plat")
+    if floor is None or lot_acres >= floor:
+        return None
+    return small["lots"] if small else yb.get("underwritable_lots")
+
+
 def yield_bound(spec: dict, county: dict, parcel: Parcel) -> dict:
     """
     Returns a BOUND, not a point estimate.
@@ -750,14 +895,16 @@ def yield_bound(spec: dict, county: dict, parcel: Parcel) -> dict:
     cf = node["value"] if node else None
     # MAX(state, county) — the spec has said so from the beginning
     # ("min_lot_acres = MAX(state_floor_285_4, county_rule, gcd_rule,
-    # city_etj_rule)") and the code took the county figure on its own. A county
+    # city_etj_rule)") and the code took the county figure on its own. (The
+    # district's part comes in by binding_lot_rule, from gcd_lot_rules.) A county
     # cannot go below state law, so this is a no-op almost everywhere; the
     # exception is the Edwards recharge zone, where 285.40(c)(1) requires an
     # acre with no water qualifier and several counties' public-water rule
     # reads 0.5. There the county number is not a lower floor, it is an
     # inapplicable one.
+    district, place = (node or {}).get("_district"), (node or {}).get("_place")
     if cf is not None and sf and sf > cf:
-        cf, src = sf, f"30 TAC state floor ({sf} ac) over {src} ({cf} ac)"
+        cf, src, district, place = sf, f"30 TAC state floor ({sf} ac) over {src} ({cf} ac)", None, None
     min_lot = _stated_min_lot(node) if node else None
     if min_lot is not None and sf and sf > min_lot:
         min_lot = sf
@@ -792,6 +939,9 @@ def yield_bound(spec: dict, county: dict, parcel: Parcel) -> dict:
         underwritable = min(legal, physical)
         basis_note = (f"density cap on total acres ({legal}) vs {min_lot} ac/lot "
                       f"outside the floodplain ({physical})")
+    small = _small_plat(county, parcel, node, usable, sf)
+    if small and underwritable is not None and min_lot is not None:
+        underwritable, min_lot = max(underwritable, small["lots"]), min(min_lot, small["smallest"])
     # THE WATER STRATEGY IS AN ASSUMPTION, NOT A MEASUREMENT, and it moves the
     # answer by 2x. Every bulk-scored parcel in Texas is built with
     # individual_well because nothing in the parcel data says which lots are on
@@ -817,7 +967,8 @@ def yield_bound(spec: dict, county: dict, parcel: Parcel) -> dict:
             # 0.5 ac public-water rule would have this row promising twice the
             # lots state law permits, on the ground the state guards hardest.
             alt_ac = max(alt_node["value"], state_floor(alt_parcel))
-            alt_lots = math.floor(usable / alt_ac)
+            alt_small = _small_plat(county, alt_parcel, alt_node, usable, state_floor(alt_parcel))
+            alt_lots = max(math.floor(usable / alt_ac), alt_small["lots"] if alt_small else 0)
             # Where the ALTERNATIVE row rests on the bare state floor rather
             # than a county instrument, say so. Hill is the case: its well row
             # comes from Prairielands' two-acre minimum tract, but the county
@@ -846,6 +997,12 @@ def yield_bound(spec: dict, county: dict, parcel: Parcel) -> dict:
         "state_floor_ac": sf,
         "county_floor_ac": cf,
         "county_floor_source": src,
+        "floor_district": district,          # the groundwater district whose minimum tract the floor is, or None
+        "floor_place": place,                # the part of the county the floor holds in, in words, where not all of it
+        "small_plat": small,                # what a plat of so few lots that the floor spares it may hold (_small_plat)
+        # where a district here asks for more than the floor and no layer draws the place, in words
+        "floor_undrawn": next((w["undrawn"] for w in well_minimums(county, parcel) if w["undrawn"]), None)
+                         if parcel.water_strategy == "individual_well" and county.get("gcd_lot_rules") else None,
         "floor_measured_on": basis,
         "gross_basis_overstates": basis != "gross" or None,
         # What the same tract yields under the OTHER water assumption, where
@@ -867,8 +1024,10 @@ def yield_bound(spec: dict, county: dict, parcel: Parcel) -> dict:
         "note": ("county minimum unknown — ceiling only, DO NOT BID"
                  if cf is None else f"binding constraint: {src} @ {cf} ac"),
     }
-    if min_lot is not None and cf is not None and min_lot < cf:
+    if min_lot is not None and cf is not None and min_lot < cf and not small:
         out["note"] += f"; smallest approvable single lot {min_lot} ac"
+    if small:
+        out["note"] += f"; a plat of up to {small['most']} lots is held to {small['acres']} ac a lot"
     if basis_note:
         out["note"] += f"; {basis_note}"
         out["basis_split"] = basis_note

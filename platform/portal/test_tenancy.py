@@ -28,10 +28,11 @@ and the copy of each memo that is written for them (`copies`). `numbers` holds
 that no row takes the number of a deleted one, and with it what hung on that;
 `papers`, what the data room keeps of a paper and reads again after an upgrade.
 
-And its end (`papers_and_days`, `letters_and_looks`) is hardly a wall at all:
-what is filed comes out again whole, a day is a day in Texas, a letter asks for
-what the page shows. It stands here because this suite has the whole portal in
-one process, with a clock that can be set.
+And its end (`papers_and_days`, `letters_and_looks`, `rules_by_place`) is
+hardly a wall at all: what is filed comes out again whole, a day is a day in
+Texas, a letter asks for what the page shows, a lot rule is told with the part
+of the county it holds in. It stands here because this suite has the whole
+portal in one process, with a clock that can be set.
 
 Skips (exit 0, one line) when the optional stack is not installed, like the
 portal suite, so the pinned CI run is not held to it.
@@ -1496,6 +1497,69 @@ def letters_and_looks(A) -> None:
           f"nor is the hour at which somebody first opened an instrument ({[r.status_code for r in first]})")
 
 
+def rules_by_place(A) -> None:
+    """A county's lot rules can differ from one part of it to the next, and a groundwater district can ask a larger
+    tract of a new lot's well than the county does: who follows a county, reads its brief or opens a tract there is
+    told which rule holds where (2026-12-29)."""
+    print("\na county's lot rules are told with the part of the county that each holds in")
+    import monitor
+    hays, burnet = (A.county_rules_standing(x) for x in ("Hays", "Burnet"))
+    wells = {r["place"]: r["acres"] for r in hays["lot_rules"] if r["water"] == "individual_well"}
+    district = "Central Texas Groundwater Conservation District"
+    check(len(wells) == 5 and sorted(wells.values()) == [2.0, 3.0, 5.0, 6.0, 6.0] and all(wells)
+          and all(r["place"] for r in hays["lot_rules"]) and not hays["well_minimums"]
+          and not any(r["place"] for r in burnet["lot_rules"])
+          and [(w["district"], w["acres"]) for w in burnet["well_minimums"]] == [(district, 2.0)],
+          f"a county's standing names the part that each rule is written for, and a district's own minimum ({wells})")
+
+    # -------------------------------------------------- who follows a county --
+    prints = {x: A.county_rules_fingerprint(x) for x in ("Bell", "Hays", "Burnet")}
+    check(json.loads(prints["Bell"]["print"]).keys() == {"s", "l", "n", "v"}
+          and "w" in json.loads(prints["Burnet"]["print"])
+          and prints["Hays"]["said"][0] == "individual well 2 to 6 acres by where the tract lies",
+          f"only a county whose record holds a district's minimum reads as changed by it ({prints['Hays']['said']})")
+    c = signed_in(A, A.DEMO_EMAIL, "a-password")
+    user = A.q1("select id, workspace_id from users where email=?", (A.DEMO_EMAIL,))
+    for x in ("Hays", "Burnet"):
+        A.x("insert or replace into county_watch (workspace_id, county, user_id, at) values (?,?,?,?)",
+            (user["workspace_id"], x, user["id"], A.now()))
+        A.x("insert or replace into county_rules_seen (county, fingerprint, standing, at) values (?,?,?,?)",
+            (x, '{"s": "own", "l": [], "n": 0, "v": 0}', "own", A.now()))
+    monitor.county_rules_watch()
+    told = {a["data"]["county"]: a["text"] for a in ok(c.get("/api/alerts?kind=rules&limit=50"))["alerts"]}
+    A.x("delete from county_watch where county in ('Hays', 'Burnet')")
+    check("individual well 2 to 6 acres by where the tract lies" in told["Hays"] and " 3.0 acres" not in told["Hays"]
+          and f"; a new lot's well 2 acres by the {district}" in told["Burnet"],
+          f"a follower is told the range where the figure hangs on the place, and the district's ({told})")
+
+    # ------------------------------------------------------ a tract's own page --
+    gates, here = A._gates("Hays"), ["lot_size_rules[1]", "lot_size_rules[2]"]
+    at, all_of_it = (A._rules_at(gates, "Hays", x) for x in (here, None))
+    lots = [[g for g in x if g["path"].startswith("lot_size_rules")] for x in (at, all_of_it, gates)]
+    check(sorted({g["path"].split(".")[0] for g in lots[0]}) == here
+          and all(g.get("place") for x in lots[:2] for g in x)
+          and len(lots[1]) == len(lots[2]) and len(gates) - len(at) == len(lots[2]) - len(lots[0])
+          and not any(g.get("place") for g in A._rules_at(A._gates("Bell"), "Bell", None)),
+          f"a tract's page leaves out the lot rules of another part of its county, and names the part of those it "
+          f"lists ({len(lots[0])} of {len(lots[2])})")
+    page = ok(c.get("/api/site/Bell/DEMO-1"))
+    rows = page["strategy_scores"]["develop_and_sell_lots"]["lots"]
+    bell = [f"lot_size_rules[{i}]" for i in range(len(A._county_rules("Bell")["lot_size_rules"]))]
+    listed = {g["path"].split(".")[0] for g in page["gates"]["load_bearing"] if g["path"].startswith("lot_size")}
+    check(rows["rows_here"] == bell and listed <= set(bell) and not (rows["floor_place"] or rows["small_plat"]),
+          f"and where the rules hold in the whole county every one of them is listed ({sorted(listed)})")
+
+    # -------------------------------------------------------- the county brief --
+    brief = {"facts": A.county_facts("Bell"), "coverage": {}, "gates": [], "ask": None}
+    papers = [unescape(write({**brief, "rules": x}, {"name": "W"})) for x in (hays, burnet)
+              for write in (A.memo_mod.county_html, A.memo_mod.county_markdown)]
+    area = "outside the Edwards Aquifer's recharge and contributing zones and in the Priority Groundwater Management"
+    asks = "groundwater district asks 2 acres for a well into the Trinity Aquifer on a lot platted since"
+    check(all(area in x and "over the Edwards Aquifer's recharge zone" in x for x in papers[:2])
+          and [asks in x for x in papers] == [False, False, True, True],
+          "the county brief, as a page and as text, says where each rule holds and what the district asks")
+
+
 def main() -> None:
     numbers()
     make_index()
@@ -1727,6 +1791,7 @@ def main() -> None:
     papers(A)
     papers_and_days(A)
     letters_and_looks(A)
+    rules_by_place(A)
 
     print("\nall tenancy tests passed" if not _fails else f"\n{_fails} tenancy test(s) failed")
     sys.exit(1 if _fails else 0)

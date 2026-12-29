@@ -97,10 +97,11 @@ def county_rules_watch() -> dict:
         moved = (f"read from the county's own order" if new_st == "own" and old_st != "own"
                  else "no longer read from the county's own order" if old_st == "own" and new_st != "own"
                  else "changed")
-        mins = ", ".join(f"{w.replace('_', ' ')} {v} acres" for w, v, _ in fp["lot"] if v is not None) or "no lot minimum"
+        mins = ", ".join(fp["said"]) or "no lot minimum"
+        mins += "".join(f"; a new lot's well {ac:g} acres by the {district}" for district, ac, _ in fp["wells"])
         text = f"{county} County's rules {moved}: {mins} ({fp['verified']} of {fp['nodes']} cited nodes verified)"
         data = {"county": county, "was": {"standing": old_st},
-                "now": {"standing": new_st, "lot": fp["lot"], "nodes": fp["nodes"], "verified": fp["verified"]}}
+                "now": {"standing": new_st, "lot": fp["lot"], "wells": fp["wells"], "nodes": fp["nodes"], "verified": fp["verified"]}}
         told = set()
         for ws_id in sorted({r["workspace_id"] for r in rows if r["county"] == county}):
             for site in A.q("select s.id from sites s left join projects p on p.id=s.project_id where s.workspace_id=? and s.county=? "

@@ -219,13 +219,16 @@
   };
   // a fiber distance of nought is a provider in the census block at the tract's centre, where it read "0.0 mi away"
   const CENTRE_BLOCK = "in the census block at the tract's centre";
+  // a lot's acres as the rule gives them: 1.5 and 4.5 read 2 and 5, and Comal's 5.01 read 5 (2026-12-29)
+  const lotAc = a => a == null ? '—' : Number(a).toLocaleString('en-US', {maximumFractionDigits: 3});
   const lotCard = lot => {
     if (!lot) return '<p class="small mute">No lot arithmetic for this tract.</p>';
     const walk = (lot.walk || []).map(w => `<tr><td>${esc(w.step)}</td><td class="n">${w.pct != null ? fmt(w.pct, 1) + '%' : ac(w.acres)}${w.pieces ? `<div class="mute">${fmt(w.pieces)} pieces</div>` : ''}</td><td class="mute">${esc(w.basis || '')}</td></tr>`).join('');
-    const paths = (lot.paths || []).map(p => `<div class="path" style="margin-top:10px"><div><b>${esc(p.path)}</b> <span class="mute">— minimum lot ${fmt(p.min_lot_acres, p.min_lot_acres < 1 ? 2 : 0)} ac${p.density_divisor ? `; lots no more than the acreage ÷ ${fmt(p.density_divisor)}` : ''}${p.reading_open ? '; the rule\'s reading is still open' : ''}</span></div>
+    const paths = (lot.paths || []).map(p => `<div class="path" style="margin-top:10px"><div><b>${esc(p.path)}</b> <span class="mute">— minimum lot ${lotAc(p.min_lot_acres)} ac${p.measured ? ` ${esc(p.measured)}` : ''}${p.density_divisor ? `; lots no more than the acreage ÷ ${fmt(p.density_divisor)}` : ''}${p.reading_open ? '; the rule\'s reading is still open' : ''}</span></div>
+        ${(p.says || []).map(x => `<div class="small" style="margin:2px 0">${esc(x)}</div>`).join('')}
         ${p.passage ? `<div class="small mute" style="margin:2px 0 4px">${esc(p.passage)}${p.as_of ? ` <span class="nowrap">(read ${esc(p.as_of)})</span>` : ''}</div>`
           : p.source ? `<div class="small mute" style="margin:2px 0 4px">The rule's wording is not quoted on file: read it at <a class="ul" href="${esc(p.source)}" target="_blank" rel="noopener">its source</a>${p.as_of ? ` <span class="nowrap">(read ${esc(p.as_of)})</span>` : ''}.</div>` : ''}
-        ${p.computed && (p.products || []).length ? `<div class="tbl"><table class="small"><thead><tr><th>Lot</th><th class="n">Lots</th><th class="n">Street ROW ac</th><th class="n">Street ft</th></tr></thead><tbody>${p.products.map(x => `<tr><td>${fmt(x.lot_acres, 0)} ac</td><td class="n">${fmt(x.lots)}${x.cap_binds ? `<div class="mute">capped by the rule (${fmt(x.arithmetic_lots)} by area)</div>` : ''}</td><td class="n">${fmt(x.street_row_acres, 1)}</td><td class="n">${fmt(x.street_centreline_lf)}</td></tr>`).join('')}</tbody></table></div>${(p.below_minimum || []).map(b => `<div class="small mute">${esc(b)}.</div>`).join('')}<div class="small">Holds only if: ${esc(p.why || '')}.</div>`
+        ${p.computed && (p.products || []).length ? `<div class="tbl"><table class="small"><thead><tr><th>Lot</th><th class="n">Lots</th><th class="n">Street ROW ac</th><th class="n">Street ft</th></tr></thead><tbody>${p.products.map(x => `<tr><td>${lotAc(x.lot_acres)} ac</td><td class="n">${fmt(x.lots)}${x.cap_binds ? `<div class="mute">capped by the rule (${fmt(x.arithmetic_lots)} by area)</div>` : ''}</td><td class="n">${fmt(x.street_row_acres, 1)}</td><td class="n">${fmt(x.street_centreline_lf)}</td></tr>`).join('')}</tbody></table></div>${(p.below_minimum || []).map(b => `<div class="small mute">${esc(b)}.</div>`).join('')}<div class="small">Holds only if: ${esc(p.why || '')}.</div>`
           : `<div class="small"><span class="tier conf">Not computed<span class="sr">: </span></span>${esc(p.why || '')}.</div>`}</div>`).join('');
     const cond = (lot.conditions || []).map(c => `<li><b>${esc(c.item)}</b> <span class="pill ${CHECK[c.status] || 'stage'}">${esc(c.status)}</span> ${esc(c.evidence)}</li>`).join('');
     return `<p class="small"><span class="tier est">${esc(lot.label || 'Preliminary scenario yield')}<span class="sr">: </span></span>${esc(lot.caveat || '')}</p>
@@ -364,7 +367,7 @@
     const scen = s => { const l = s.lot_scenarios; if (!l) return 'no lot arithmetic';
       if (l.held) return 'held: the roll and the outline disagree on the acreage';
       const ps = l.paths || []; const c = ps.find(p => p.computed && (p.products || []).length);
-      const out = c ? `${c.path}, ${fmt(c.min_lot_acres)} ac minimum: ` + c.products.map(x => `${fmt(x.lot_acres)} ac ${fmt(x.lots)}`).join(' · ') : 'no path computed';
+      const out = c ? `${c.path}, ${lotAc(c.min_lot_acres)} ac minimum: ` + c.products.map(x => `${lotAc(x.lot_acres)} ac ${fmt(x.lots)}`).join(' · ') : 'no path computed';
       const nc = ps.filter(p => !p.computed).length; return out + (nc ? ` (${nc} path${nc > 1 ? 's' : ''} not computed: no provider on record)` : ''); };
     const R = [
       ['Acres', s => fmt((s.overview || {}).acres, 1)],

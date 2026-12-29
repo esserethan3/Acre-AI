@@ -49,7 +49,7 @@ from datetime import date
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 
-from landspec import (load, county_floor_detail, yield_bound, Parcel,  # noqa: E402
+from landspec import (load, county_floor_detail, yield_bound, places_for, Parcel,  # noqa: E402
                       recompute_readiness,
                       PUBLIC_OWNER)
 from landoverlay import Overlays                                     # noqa: E402
@@ -293,8 +293,10 @@ def screen_county(county: str, spec: dict, min_acres: float = 2.0,
                 "Recharge" in str(h.get("TYPE") or "")
                 for h in _ov.hits(_la, _lo, "edwards_zones")))
             # Travis's lot rules are qualified to the Trinity/Edwards aquifer,
-            # so the floor is only theirs to set where the aquifer is.
-            over_aq = bool(_ov is not None and _la is not None and _lo is not None and any(
+            # so the floor is only theirs to set where the aquifer is. None
+            # where nothing was looked up, which is not "off the aquifer": a
+            # groundwater district's rule for Trinity wells stays in force then.
+            over_aq = (None if _ov is None or _la is None or _lo is None else any(
                 "TRINITY" in str(h.get("AQ_NAME") or "").upper()
                 or "EDWARDS" in str(h.get("AQ_NAME") or "").upper()
                 for h in _ov.hits(_la, _lo, "aquifers")))
@@ -322,13 +324,17 @@ def screen_county(county: str, spec: dict, min_acres: float = 2.0,
                        sewer_strategy="ossf_septic",
                        over_edwards_recharge=in_recharge,
                        over_trinity_or_edwards=over_aq,
-                       lake_band=lake_band)
+                       lake_band=lake_band, places=places_for(cty, _la, _lo, _ov and _ov.hits))
             # A flood measurement, where the terrain pass has made one, takes
             # land out of the buildable pool — see landspec.yield_bound.
             sfha = r.get("parcel.sfha_fraction")
             if sfha is not None:
                 p.sfha_fraction = sfha
-            floor_ac, _src, min_lot = county_floor_detail(cty, p)
+            # The smallest lot that conforms AS IT STANDS: the county's own rule.
+            # A groundwater district's minimum tract (gcd_lot_rules) binds the
+            # lots a plat would make now, so it takes lots off the yield below
+            # and does not turn a lot platted years ago into a sub-minimum one.
+            _floor, _src, min_lot = county_floor_detail({**cty, "gcd_lot_rules": None}, p)
             # The engine owns this arithmetic. The screen used to repeat it as
             # `acres // floor_ac`, which is how it kept counting lots on ground
             # inside a floodplain long after the flood pass had measured it.

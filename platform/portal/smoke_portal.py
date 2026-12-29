@@ -1093,6 +1093,16 @@ def main() -> None:
               and ev("document.querySelectorAll('#covOut tbody tr').length >= 8") is True, "picking a county lists every read with its share")
         check(ev("!!document.querySelector('#covRules') && /own order|state floor/.test(document.querySelector('#covRules').textContent) && /\\d+ of \\d+ cited nodes verified/.test(document.querySelector('#covRules').textContent)") is True,
               "the county's lot rules say whether they are its own or the state's floor, with the cited nodes counted")
+        told = json.dumps({"encoded": True, "standing": "the county's own order", "lot_rules": [{
+            "water": "individual_well", "sewer": "ossf_septic", "acres": 2.0, "place": "beside the lake"}],
+            "well_minimums": [{"said": "3 acres for a well (Sample District)"}]})
+        ev("(() => { const ask = api; api = async (p, o) => { const r = await ask(p, o); "
+           "if (p.startsWith('/api/coverage?county=')) { api = ask; r.rules = " + told + "; } return r; }; "
+           "document.querySelector('#covSel').dispatchEvent(new Event('change')); return true; })()")
+        check(until("(document.querySelector('#covRules') || {textContent: ''}).textContent.includes("
+                    "'individual well 2.00 ac beside the lake · the groundwater district asks 3 acres for a well "
+                    "(Sample District)')", 30),
+              "a rule written for a part of the county is told with the place, and the district's minimum beside it")
         # the county brief: the same county on one shareable page
         ev("window.__brief = null; window.open = u => { window.__brief = u; return null; }; true")
         check(until("!!document.querySelector('#covBrief') && !document.querySelector('#covBrief').disabled", 20), "the brief is offered once a county is picked")

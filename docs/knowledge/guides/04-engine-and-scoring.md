@@ -74,10 +74,23 @@ water, and 1 acre either way on the Edwards recharge zone (30 TAC 285.40(c)(1)).
 two numbers apart: the yield divisor (Kendall: 1 lot per 10 acres on a well) and the smallest individual lot the rule
 permits (Kendall will approve a 3-acre lot). Some counties measure lots net of creeks and right of way (Williamson).
 
-What verification buys — the same 40-acre tract on a well, lots by right: Burnet and Guadalupe 1.0 ac → **40 lots**;
-Williamson 2.0 → 20; Atascosa 2.5 → 16; Medina (outside Edwards) 3.0 → 13; Travis 5.0 → 8; Comal 5.01 → 7; Gillespie
-8.0 → 5; Bandera, Kendall, Real 10.0 → **4**. A tenfold swing on identical land, invisible until the ordinance is
-read. Every county's well and public-water floor is in `30-county-status-matrix.md`.
+**A rule holds where it was written for.** Six counties price parts of themselves apart: Hays and Medina by the
+Edwards Aquifer's zones, Hays also by the Priority Groundwater Management Area, and Freestone, Navarro, Henderson and
+Tarrant within 2,000 feet of a water authority's reservoir. `landspec.places_for` reads three layers at the tract
+(`edwards_zones`, `pgma`, `lake_bands`), `rule_holds` keeps the rows that hold there and `rule_place` says where, so 40
+acres on wells in Hays are 20, 13, 8 or 6 lots. Where no map was read, the stricter row wins. A plat of up to five lots
+is spared Hays' six acres: `small_plat` is what it may hold, and the larger of the two counts is told.
+
+**A groundwater district's own minimum tract is in the count.** Where a district asks a smallest tract for a new lot's
+own well and the county's rule asks less or does not say, the district's row (`gcd_lot_rules`, eleven counties) stands
+beside the county's and the stricter wins: 40 acres in Burnet are 20 lots over the Trinity Aquifer and 40 off it, in
+Bosque 8. Where a district asks for more in a place that no layer here draws, `floor_undrawn` says so in words. The pro
+forma sells no more lots of a size below the floor than the rule lets one plat have (`most_lots`).
+
+What verification buys — the same 40-acre tract on a well, lots by right: Guadalupe 1.0 ac → **40 lots**; Williamson
+2.0 → 20; Atascosa 2.5 → 16; Medina (outside Edwards) 3.0 → 13; Travis and Bosque 5.0 → 8; Comal 5.01 → 7;
+Gillespie 8.0 → 5; Bandera, Kendall, Real 10.0 → **4**. A tenfold swing on identical land, invisible until the
+ordinance is read. Every county's well and public-water floor is in `30-county-status-matrix.md`.
 
 ## The model versions: develop and sell lots (dsl-2)
 
@@ -181,7 +194,8 @@ license or a live connector carries restricted data.
   confidence. Real closed prices need an MLS/IDX feed, title-company data or a licensed deed index.
 - **Discovery** — the engine scores parcels; it does not know what is for sale.
 - **Minerals** — the GLO connector sees state-owned minerals only; privately severed minerals live in county clerk records.
-- **Ordinances** — 109 counties are encoded at the state floor with their own order unread; every yield there is an upper bound.
+- **Ordinances** — 97 counties are encoded at the state floor with their own order unread; every yield there is an
+  upper bound.
 - `landcost` unit costs are 2026 Hill Country planning estimates to be replaced with real bid history.
 
 ## Run it

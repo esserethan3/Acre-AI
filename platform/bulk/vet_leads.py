@@ -38,7 +38,7 @@ from datetime import date
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 
-from landspec import load, run_gates, Parcel, Ownership, GateResult   # noqa: E402
+from landspec import load, places_for, run_gates, Parcel, Ownership, GateResult   # noqa: E402
 from landscore import _terrain_class, holders, holders_said     # noqa: E402
 from landfeeds import apply_overlay, load_state                  # noqa: E402
 from landoverlay import Overlays                                 # noqa: E402
@@ -193,11 +193,11 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
                    over_edwards_recharge=recharge,
                    over_trinity_or_edwards=(any("TRINITY" in n or "EDWARDS" in n
                                                 for n in (aquifer or []))
-                                            if aquifer is not None else recharge),
+                                            if aquifer is not None else recharge or None),
                    gcd=gcd, gcds=gcds,
                    within_lcra_water_quality_zone=lcra,
                    in_pgma=bool(pgma),
-                   lake_band=lake_band,
+                   lake_band=lake_band, places=places_for(cty, lat, lon, ov.hits),
                    road_frontage_ft=frontage or 0.0,
                    land_value=r.get("parcel.land_value") or r.get("_mkt_value"),
                    ownership=own)

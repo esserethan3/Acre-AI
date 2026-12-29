@@ -181,12 +181,18 @@ def build_parcel(row: dict) -> Parcel:
                   # reverted precisely because nothing supplied a real value.
                   # The caller supplies one now, from the same overlays
                   # vet_leads uses; absent, this is exactly the old behaviour
-                  # and the caller says so out loud.
-                  over_trinity_or_edwards=bool(row.get("over_trinity_or_edwards")),
+                  # and the caller says so out loud. (None, not False: a
+                  # district's rule for Trinity wells holds till a tract is
+                  # known to lie off that aquifer.)
+                  over_trinity_or_edwards=(None if row.get("over_trinity_or_edwards") is None
+                                           else bool(row["over_trinity_or_edwards"])),
                   over_edwards_recharge=bool(row.get("over_edwards_recharge")),
                   # Reservoir OSSF band id, where the caller stamped one from
                   # the lake_bands overlay; absent, no band-qualified rule fires.
                   lake_band=(str(row.get("lake_band")) if row.get("lake_band") else None),
+                  # The parts of its county the tract lies in, for the lot rules that hold in a part only
+                  # (landspec.places_at); absent, not looked up, and the two flags above speak alone.
+                  places=row.get("places"),
                   # Every district at the parcel, as overlay_bulk read TCEQ's layer. Where it is known the water
                   # score and the moratorium gate read only the record's districts that reach the parcel; absent,
                   # the record county-wide, as before. Never the site's "gcd": designations_bulk writes the layer's

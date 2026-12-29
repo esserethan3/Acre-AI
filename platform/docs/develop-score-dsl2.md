@@ -354,6 +354,25 @@ it, and 100 of 101 within 1 (the square degrees came within 1 per cent for
 27). No district's counties moved, nor any share at three decimals; of the
 figures above only Guadalupe's confidence moved, to 0.707 from 0.708.
 
+## The rule of the place a tract lies in (2026-12-29)
+
+The legal minimum that steps 2 and 3 of the financial test rest on is the rule
+of the place where the tract lies: the county's own row for its aquifer zone,
+lake band or management area, held together with the groundwater district's
+minimum tract for a new lot's well (`landspec.lot_rules_at`,
+`landspec.yield_bound`; `docs/knowledge/guides/04-engine-and-scoring.md`). A cap
+on the number of lots (Kendall's one lot to ten acres) holds every product's
+count, and the evidence row names the rule that binds.
+
+**A tract that may hold no lot.** A tract smaller than the least the rule asks
+of a lot used to be scored by a rule of thumb on lots to the acre, "large-lot
+economics", at 48 with full confidence, while a tract that may hold one lot took
+the no-evidence prior of 25. Both now go through the same test. No product fits,
+so the sub-score is `None` with its rows shown, 25 is held in its place, the
+band widens, and the page says "no new lot by right". Without a land value such
+a tract takes the anchor of 25 less 12 for its lots an acre, at a quarter of the
+confidence.
+
 ## Reproduce
 
 The Burnet run below was built on the Regrid export. That export and everything derived from it were

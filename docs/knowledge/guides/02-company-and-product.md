@@ -75,5 +75,5 @@ surfaced × a finder's-fee equivalent. **Never talk past a missing row — the h
 | Paying customers | 0 (demo workspace) | 5 design partners → 10 | 20 |
 | ARR | — | $0.5–1.0M | $2.0M+ |
 | Recorded outcomes | 0 | 200 (the model fits) | 1,000+ |
-| Counties with rules read from an instrument | 145 of 254 | 200 | 254 |
+| Counties with rules read from an instrument | 151 of 254 | 200 | 254 |
 | Memos generated | — | 2,000 | 10,000 |

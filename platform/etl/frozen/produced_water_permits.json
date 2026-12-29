@@ -32,7 +32,7 @@
      "sha256": "9b478a0e17236e4ed752188c8147d1d18fc475d1b8d81e2d37c6a4556ad3e66c"
     }
    ],
-   "confirmed_by": "produced wastewater from [named], a crude oil production facility (SIC 1311) located approximately 15 miles southeast of the intersection of State Highway Loop 480 and East U.S. Highway 277, near the C",
+   "confirmed_by": "produced wastewater from [named], a crude oil production facility (SIC 1311)",
    "outfalls": [
     [
      "001",
@@ -95,7 +95,7 @@
      "sha256": "549893ce2788ee67a9be197fd2d69aa8a0c3d946d66dd2af66cf1612db71aefe"
     }
    ],
-   "confirmed_by": "produced water treatment facility that can generate treated effluent for either beneficial reuse or discharge to surface water. The facility is located approximately 0.84 miles southeast of the intersection of U.S.",
+   "confirmed_by": "produced water treatment facility that can generate treated effluent for either beneficial reuse or discharge to surface water",
    "route": "from the plant site via pipe directly to Red Bluff Reservoir",
    "received": "2023-10-26"
   },
@@ -111,7 +111,7 @@
      "sha256": "917df016df976eca20568f97ffc2a591332a5ed2d20200b6078f89d16bfad72d"
     }
    ],
-   "confirmed_by": "produced water treatment facility that can generate treated effluent for discharge to surface water. The facility will be located approximately 2.10 miles north of the intersection of County Road 446 and Farm-to-Ma",
+   "confirmed_by": "produced water treatment facility that can generate treated effluent for discharge to surface water",
    "route": "from the plant site via pipe to a tributary of Salt Creek; thence to Salt Creek; thence to Upper Pecos River",
    "received": "2024-02-16"
   },
@@ -187,7 +187,7 @@
      "sha256": "00d0738b73c34f15f2b9d604e8dddd538114b73fbfc3b5a15fc1aaac1ce3c96f"
     }
    ],
-   "confirmed_by": "produced water treatment facility that can generate treated effluent for beneficial use discharge to surface water supporting the surrounding wildlife. The facility will be located at the Hutt Ranch, located approx",
+   "confirmed_by": "produced water treatment facility that can generate treated effluent for beneficial use discharge to surface water supporting the surrounding wildlife",
    "site": [
     31.783869,
     -101.950844

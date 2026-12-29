@@ -25,7 +25,8 @@ streams from the page's own form. Its stated length must arrive and the gzip str
 replaces the last download; a 403 or 407 is never retried. The page also lists an uncompressed dbf900.txt dated
 2022-04-23, which is not this week's file and is not read. A file placed by hand under data/water/raw/rrc_wellbore/
 (git-ignored) is read as is, a .zip or .gz unpacked. A file that does not read as the manual says — no root record
-first, or interval fields that are not digits — is refused with its counts, never misread.
+first, or interval fields that are not digits — is refused with its counts, never misread. So is one that stops short
+of the state (whole, below): RRC's file of 2026-12-24 ended after county 417.
 
 WHAT THE FILE OF 2026-11-07 HELD (downloaded 2026-11-08): 30,010,580 records, 1,214,063 well bores and 817,947 WBFRESH
 records, every one 22 bytes and every interval's top 0, so each runs from the surface to its bottom. 239,119 have a bottom
@@ -189,6 +190,9 @@ UA = "ACRE AI (reading the Railroad Commission's open data)"
 EARLIEST_LETTER = "1919-01-01"
 # A share of the interval records this large that will not read as digits means the layout is not the manual's.
 UNREADABLE_LIMIT = 0.2
+# The county code an API number opens with, for Texas's 254 counties: the odd numbers from 001 to 507 in the alphabet's
+# order. Every one has a well bore on file.
+COUNTY_CODES = frozenset(f"{n:03d}" for n in range(1, 508, 2))
 
 
 def _open(path: str):
@@ -339,6 +343,19 @@ def _zones(rec: str, counts: Counter) -> list:
         counts["w3s_listing_a_zone"] += 1
         counts["w3_zones"] += len(out)
     return out
+
+
+def whole(path: str) -> None:
+    """Stops where the Full Wellbore file holds no well bore for some of Texas's counties, before anything is built on
+    it. RRC writes the file in the order of the API numbers, and the one it listed on 2026-12-24 ended after county 417,
+    933,710 well bores of about 1,215,000, its gzip stream whole and its size the one listed: a store built on it would
+    have lost forty-five counties without a word, Tarrant, Travis, Ward, Winkler and Yoakum among them."""
+    held = {rec[2:5] for rec in records(path, Counter()) if rec[:2] == ROOT_ID}
+    missing = sorted(COUNTY_CODES - held)
+    if missing:
+        raise SystemExit(f"{path}: no well bore for {len(missing)} of Texas's {len(COUNTY_CODES)} counties (the first "
+                         f"of them API county code {missing[0]}, the last {missing[-1]}), so the file stops short of "
+                         "the state. Nothing is written; the store on disk is kept until RRC's file is whole again")
 
 
 def read(path: str, latest: str | None = None, plugged: dict | None = None,
@@ -812,6 +829,7 @@ def main(argv=None) -> int:
         print(f"no Full Wellbore file under {os.path.relpath(RAW, ROOT)}/: download it from {SOURCE_PAGE} (Full Wellbore, ASCII) "
               "and place it there")
         return 1
+    whole(path)
     doc = build(path, a.downloaded)
     tmp = a.out + ".tmp"
     with gzip.open(tmp, "wt", encoding="utf-8", compresslevel=9) as fh:

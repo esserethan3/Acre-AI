@@ -19,10 +19,19 @@ is CONFIRMED only where its own package describes oil and gas produced water: "p
 wastewater") within 300 characters of an oil and gas word, a disposal word or 40 CFR Part 435 — a desalination plant's
 "produced water (desalinated seawater)" is not. The words that confirmed it are kept with the row.
 
-WHAT IS KEPT, per confirmed application: the authorization number, the county, the status dates as TCEQ prints them,
-the discharge route in the notice's own words, the site coordinate and outfall coordinates where the package states
-them, the date TCEQ received the application, each package's URL and sha256, and the confirming passage. The applicant,
-the facility name and every address are not kept: no operator is carried.
+WHAT IS KEPT, per confirmed application: the authorization number, the county, the status dates as TCEQ prints them
+(some with a one-digit month or day), the discharge route in the package's own words and which document says it, the
+site coordinate and outfall coordinates where the package states them, the date TCEQ received the application, each
+package's URL and sha256, and the confirming passage. The applicant, the facility name and every address are not kept:
+no operator is carried.
+
+WHEN AN APPLICATION MOVES ON. Once TCEQ posts the second notice it takes the first notice's package down and lists the
+technical one in its place, which words the same facts in other ways: the route in the technical summary's sentence
+("The effluent is discharged … Basin"), the day of receipt as "Application received on". Both are read, and the route
+is the technical summary's where there is one, since a draft permit can send the water elsewhere than the first notice
+said (WQ0005445000: Red Bluff Reservoir in the first notice, Salt Creek and the Upper Pecos River in the draft permit).
+The refresh of 2026-12-29 read only the first notice's wording and lost the route and the day of receipt of two
+applications, and the first-notice date TCEQ prints as 4/22/2024 of a third.
 
 WHAT IT IS NOT. An application is not a permit, a pending permit is not a discharge, and neither is a volume of water
 available to anyone. An issued oil and gas discharge permit reaches the oilfield water quality line through the
@@ -113,8 +122,15 @@ def west_counties() -> set:
 
 
 def _date(cell: str) -> str | None:
-    m = re.search(r"(\d{2})/(\d{2})/(\d{4})", cell or "")
-    return f"{m.group(3)}-{m.group(1)}-{m.group(2)}" if m else None
+    """The cell's date. TCEQ prints most as 04/22/2024 and some as 4/22/2024 or 12/4/2026; a day that is on no calendar
+    is no date."""
+    m = re.search(r"(?<!\d)(\d{1,2})/(\d{1,2})/(\d{4})(?!\d)", cell or "")
+    if not m:
+        return None
+    try:
+        return _dt.date(int(m.group(3)), int(m.group(1)), int(m.group(2))).isoformat()
+    except ValueError:
+        return None
 
 
 def package_kind(url: str) -> str:
@@ -158,18 +174,38 @@ def package_text(url: str, pause: float) -> tuple[str, dict]:
     return text, info
 
 
+# Where a confirming passage ends: with its sentence, or before it goes on to say where the plant stands or who writes.
+PASSAGE_END = re.compile(r"(?<=[a-z)])\.(?= |$)|,? (?:is |are |will be )?located |,? near the |"
+                         r":? To Whom |:? On behalf of ")
+# The capitalised words a passage may keep: TCEQ's, the permit's and the trade's. Any other is taken for a name, since a
+# package names its plant and its consultant in forms the page's table does not.
+PLAIN = set("""produced water waters wastewater treatment treated facility facilities application applications new
+industrial permit permits texas state commission on environmental quality tceq pollutant discharge discharges
+elimination system tpdes npdes epa sic outfall outfalls phase subpart part cfr mgd the this a an it its applicant for
+of from to and or in by at oil gas swd disposal saltwater salt extraction operations exploration production recycling
+reuse""".split())
+
+
+def _nameless(passage: str) -> str:
+    """The passage with every capitalised word that is not plain taken out, a run of them as one "[named]"."""
+    out = re.sub(r"\b[A-Z][\w'’&-]*", lambda m: m.group(0) if m.group(0).lower() in PLAIN else "[named]", passage)
+    return re.sub(r"\[named\](?:[ ,&]+\[named\])+", "[named]", out)
+
+
 def confirming(text: str, names=()) -> str | None:
     """The first passage where the package describes oil and gas produced water, or None. It starts at the words
-    themselves, and the row's own applicant and facility names and TCEQ's customer and entity numbers are taken out,
-    so no operator travels with the evidence."""
+    themselves and ends with their sentence, or before it says where the plant stands or who writes. The row's own
+    applicant and facility names, TCEQ's customer and entity numbers and every other name are taken out, so no operator
+    travels with the evidence."""
     flat = re.sub(r"\s+", " ", text)
     for m in PW.finditer(flat):
         w = flat[max(0, m.start() - WINDOW): m.end() + WINDOW]
         if CONTEXT.search(w) and not NOT_OILFIELD.search(w):
-            ev = flat[m.start(): m.end() + 200].strip()
+            end = PASSAGE_END.search(flat, m.end(), m.end() + 200)
+            ev = flat[m.start(): end.start() if end else m.end() + 200].strip()
             for n in sorted((x for x in names if x and len(x) > 3), key=len, reverse=True):
                 ev = re.sub(re.escape(n), "[named]", ev, flags=re.I)
-            return re.sub(r"\b(?:CN|RN)\s?\d{9}\b", "[number]", ev)
+            return _nameless(re.sub(r"\b(?:CN|RN)\s?\d{9}\b", "[number]", ev))
     return None
 
 
@@ -177,7 +213,8 @@ def facts(text: str) -> dict:
     flat = re.sub(r"\s+", " ", text)
     out = {}
     # the forms print "Latitude" with a ligature the text layer sometimes loses ("La tude", "LaƟtude")
-    m = re.search(r"La\S{0,2}\s?tude \(N\) In Decimal: *(-?\d{2}\.\d+) *28\. *Longitude \(W\) In Decimal: *(-?\d{2,3}\.\d+)", flat)
+    m = re.search(r"La\S{0,2}\s?tude \(N\) In Decimal: *(-?\d{2}\.\d+) *°? *28\. *"
+                  r"Longitude \(W\) In Decimal: *(-?\d{2,3}\.\d+)", flat)
     if m:
         out["site"] = [float(m.group(1)), -abs(float(m.group(2)))]
     outs = []
@@ -188,11 +225,16 @@ def facts(text: str) -> dict:
             outs.append([oid, float(o.group(3)), -float(o.group(4))])
     if outs:
         out["outfalls"] = outs
-    m = re.search(r"The discharge route (?:will be|is) (.{20,700}?)\. (?=TCEQ received|The |This |Discharges |Legal |"
-                  r"ALTERNATIVE|INFORMATION|PUBLIC)", flat) or re.search(r"(?i)discharge route is (via .{20,900}?)\. ", flat)
+    m = re.search(r"The effluent (?:is|will be) discharged (.{20,700}? Basin)\b", flat)
     if m:
-        out["route"] = m.group(1).strip()
-    m = re.search(r"TCEQ received this application on ([A-Z][a-z]+ \d{1,2}, \d{4})", flat)
+        out["route"], out["route_from"] = m.group(1).strip(), "technical summary"
+    else:
+        m = (re.search(r"The discharge route (?:will be|is) (.{20,700}?)\. "
+                       r"(?=TCEQ received|The |This |Discharges |Legal |ALTERNATIVE|INFORMATION|PUBLIC)", flat)
+             or re.search(r"(?i)discharge route is (via .{20,900}?)\. ", flat))
+        if m:
+            out["route"], out["route_from"] = m.group(1).strip(), "notice"
+    m = re.search(r"(?:TCEQ received this application|Application received) on ([A-Z][a-z]+ \d{1,2}, \d{4})", flat)
     if m:
         out["received"] = _dt.datetime.strptime(m.group(1), "%B %d, %Y").date().isoformat()
     return out
@@ -262,6 +304,8 @@ def build(pause: float = 0.5, out_path: str = OUT) -> dict:
         "confirm_rule": (f"the application's own package says 'produced water' or 'produced wastewater' within {WINDOW} characters "
                          "of an oil and gas word, a disposal word or 40 CFR Part 435, and not of 'seawater'"),
         "status_dates": "first_notice is TCEQ's administrative completeness, second_notice its technical completeness, as the page prints them",
+        "route_rule": ("the discharge route as TCEQ's technical summary words it, where the packages hold one, else as "
+                       "the notice does; route_from says which"),
         "not_kept": "the applicant, the facility name and every address: no operator is carried",
         # Written by hand into the store in step 8 and dropped by the first refresh (2026-11-01), which the checks caught:
         # the builder writes it now, so every rebuild keeps it.

@@ -85,8 +85,9 @@ bond numbers on a 14(b)(2) record, FracFocus trade names, suppliers and ingredie
 number joins a well bore to its production in memory and is never written. RRC's field names are kept as RRC publishes
 them; a field is often named for a place, a ranch or a family, as a road is.
 
-STOPS THE BUILD. A download missing or not the file its note names; fewer well bores than MIN_WELLS; a store written
-short of the wells counted for it; a 403 or 407 on a fetch, never retried.
+STOPS THE BUILD. A download missing or not the file its note names; a Full Wellbore file with no well bore for one of
+Texas's counties (build_protection_depths.whole) or fewer in all than MIN_WELLS; a store written short of the wells
+counted for it; a 403 or 407 on a fetch, never retried.
 """
 from __future__ import annotations
 
@@ -103,6 +104,7 @@ from typing import Any, cast
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "etl"))
 from build_oil_production import sole_producer, sole_window, wellbore_links  # noqa: E402 — the index's own rules
+from build_protection_depths import whole                               # noqa: E402 — the file's own reader
 import oil_sources as src                                           # noqa: E402
 from oildesign import play_of                                       # noqa: E402 — the reader's own play rule
 from positions import keep                                          # noqa: E402
@@ -484,6 +486,7 @@ def build(log=print) -> dict:
     notes = {k: _note(p) for k, p in (("wellbore", WELLBORE), ("pdq", PDQ), ("daf318", DAF318))}
     if not os.path.exists(FRACFOCUS):
         raise SystemExit(f"{FRACFOCUS}: the FracFocus download is not held")
+    whole(WELLBORE)
     log("reading the Full Wellbore file's links and plugging facts")
     plugs: dict = {}                      # {API: plugging facts}, from the same pass as the links
     filed = wellbore_links(WELLBORE, log=log, plugs=plugs)

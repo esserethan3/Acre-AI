@@ -3,10 +3,10 @@
  "source_url": "https://www.twdb.texas.gov/groundwater/data/GWDBDownload.zip",
  "source_page": "https://www.twdb.texas.gov/groundwater/data/data-well-reports.asp",
  "update_cadence": "nightly (the page's own statement)",
- "retrieved": "2026-12-20T09:42Z",
- "zip_last_modified": "Sat, 19 Dec 2026 03:02:47 GMT",
- "zip_sha256": "98ad3c0f76cda76de03e65dddf3746e94d7b26ca16219d3e6df153fb8e1ebd9d",
- "zip_bytes": 83608281,
+ "retrieved": "2026-12-27T09:41Z",
+ "zip_last_modified": "Sat, 26 Dec 2026 03:02:46 GMT",
+ "zip_sha256": "4bd777fc7088c6c4d89ada08b1a1a598a637ab143f59d0f593eee188fb207dfe",
+ "zip_bytes": 83611236,
  "transformation_version": "gwdb-2",
  "disclaimer": "TWDB: most well locations are not verified by state staff and may be inaccurate; users are responsible for checking accuracy, completeness and currency.",
  "not_kept": [
@@ -102,12 +102,12 @@
    }
   },
   "levels": {
-   "rows": 2412559,
-   "source_lines": 2412559,
+   "rows": 2412898,
+   "source_lines": 2412898,
    "date_min": "1895-01-01",
    "date_max": "2026-12-17",
    "status": {
-    "Publishable": 2315178,
+    "Publishable": 2315517,
     "No Measurement": 53369,
     "Questionable": 44012
    },
@@ -137,5 +137,5 @@
    "yield_units": "gallons per minute as reported; a trailing + in the source becomes yield_at_least"
   }
  },
- "seconds": 63
+ "seconds": 42
 }

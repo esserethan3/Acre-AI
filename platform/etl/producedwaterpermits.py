@@ -3,7 +3,8 @@
     applications   data/water/produced_water_permits.json (build_produced_water_permits.py): the TPDES applications on
                    TCEQ's pending list whose own notice packages describe oil and gas produced water, each with its
                    authorization number, county, the dates of its first and second notices and any public meeting, the
-                   discharge route in the notice's own words, and the site or outfall coordinates the package states
+                   discharge route in the package's own words (TCEQ's technical summary where there is one, else the
+                   notice), and the site or outfall coordinates the package states
     near           the confirmed applications within 50 mi of the centroid, nearest first, measured to the nearest point
                    the application states; one that states none is counted in its county and never measured from
 
@@ -47,7 +48,9 @@ def permits() -> dict:
 
 
 def _points(p: dict) -> list:
-    return ([p["site"]] if p.get("site") else []) + [[o[1], o[2]] for o in p.get("outfalls") or []]
+    """[(lat, lon, whose point it is)]: the site the application form gives, then each outfall of the draft permit."""
+    return ([(*p["site"], "its site as the application states it")] if p.get("site") else []) + [
+        (o[1], o[2], f"its outfall {o[0]} as TCEQ's draft permit states it") for o in p.get("outfalls") or []]
 
 
 def _ckey(c) -> str:
@@ -55,16 +58,17 @@ def _ckey(c) -> str:
 
 
 def nearby(lat, lon, radius_m: float = RADIUS_M) -> list:
-    """[(authorization number, record, metres to its nearest stated point)] within the radius, nearest first."""
+    """[(authorization number, record, metres to its nearest stated point, whose point that is)] within the radius,
+    nearest first."""
     try:
         la, lo = float(lat), float(lon)
     except (TypeError, ValueError):
         return []
     out = []
     for k, p in permits().items():
-        ds = [distance_m(la, lo, a, b) for a, b in _points(p)]
-        if ds and min(ds) < radius_m:
-            out.append((k, p, min(ds)))
+        ds = [(distance_m(la, lo, a, b), what) for a, b, what in _points(p)]
+        if ds and min(ds)[0] < radius_m:
+            out.append((k, p, *min(ds, key=lambda t: t[0])))
     return sorted(out, key=lambda t: t[2])
 
 
@@ -75,13 +79,19 @@ def unplaced_in(county) -> list:
 
 
 def _status(p: dict) -> str:
-    if p.get("public_meeting"):
-        return f"a public meeting noticed {p['public_meeting']}"
+    """How far it has come, and beside it any public meeting TCEQ has noticed: a meeting is noticed before the second
+    notice or after it, so it never stands in place of either."""
     if p.get("second_notice"):
-        return f"technically complete {p['second_notice']}"
-    if p.get("first_notice"):
-        return f"administratively complete {p['first_notice']}, not yet technically complete"
-    return "listed as pending"
+        s = f"technically complete {p['second_notice']}"
+    elif p.get("first_notice"):
+        s = f"administratively complete {p['first_notice']}, not yet technically complete"
+    else:
+        s = "listed as pending"
+    return s + (f", a public meeting noticed {p['public_meeting']}" if p.get("public_meeting") else "")
+
+
+# Whose words a stored route is in; a store written before 2026-12-29 does not say, and held the notice's alone.
+ROUTE_WORDS = {"technical summary": "TCEQ's technical summary's words", "notice": "the notice's words"}
 
 
 def clause(lat, lon, county=None) -> str | None:
@@ -94,15 +104,15 @@ def clause(lat, lon, county=None) -> str | None:
         return None
     bits = []
     if near:
-        k, p, m = near[0]
-        what = "its site" if p.get("site") else "its nearest outfall"
+        k, p, m, what = near[0]
         bits.append(f"{len(near):,} pending application{'s' if len(near) != 1 else ''} to discharge treated produced water "
                     f"within 50 mi of the centroid; the nearest, {k} in {p['county']} County, is {m / MILE_M:.1f} mi away "
-                    f"({what} as the application states it): {_status(p)}"
-                    + (f"; discharge route, in the notice's words: \"{p['route']}\"" if p.get("route") else ""))
+                    f"({what}): {_status(p)}"
+                    + (f"; discharge route, in {ROUTE_WORDS[p.get('route_from') or 'notice']}: \"{p['route']}\""
+                       if p.get("route") else ""))
         if len(near) > 1:
             bits.append("then " + ", ".join(f"{k2} in {p2['county']} County {m2 / MILE_M:.1f} mi ({_status(p2)})"
-                                            for k2, p2, m2 in near[1:]))
+                                            for k2, p2, m2, _what in near[1:]))
     if loose:
         bits.append(f"{len(loose):,} more in {cty} County ({', '.join(n for n, _p in loose)}) state no coordinate in their "
                     "application and are counted, not measured from")

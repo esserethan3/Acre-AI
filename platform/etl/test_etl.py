@@ -31409,6 +31409,31 @@ check(_pdwfail[0][0].startswith("Refused") and _pdwfail[0][1] == 1
       and open(_pdwgot, "rb").read() == _pdwgz and not os.path.exists(_pdwgot + ".part"),
       f"  a 403 is never retried, an answer that is not the file and a body that is not whole are refused, and the last "
       f"download stays ({[f[0][:60] for f in _pdwfail]})")
+# RRC's file of 2026-12-24 ended after county 417 with its gzip stream whole and its size the listed one, so nothing in
+# the download told it apart from a whole one; built on, it would have emptied forty-five counties (2026-12-29).
+_whw, _whr = {}, []
+for _whn, _whc in (("whole", range(1, 508, 2)), ("short", range(1, 418, 2)),
+                   ("gap", [n for n in range(1, 508, 2) if n != 439])):
+    with _pdgz.open(os.path.join(_pdwd, _whn + ".txt.gz"), "wt", encoding="latin-1") as fh:
+        fh.write("".join(f"01{n:03d}00001\n02X\n" for n in _whc))
+    try:
+        _whw[_whn] = _bpd.whole(os.path.join(_pdwd, _whn + ".txt.gz"))
+    except SystemExit as _whe:
+        _whw[_whn] = str(_whe)
+import build_oil_production as _whp                                        # noqa: E402
+_whs, _who = os.path.join(_pdwd, "short.txt.gz"), os.path.join(_pdwd, "never.gz")
+for _whm, _wha in ((_bpd.main, ["--file", _whs, "--out", _who]),
+                   (_whp.main, ["--sole-producers", "--wellbore", _whs, "--out", _pdwd])):
+    try:
+        _whr.append(str(_whm(_wha)))
+    except SystemExit as _whe:
+        _whr.append(str(_whe))
+check(_whw["whole"] is None and "no well bore for 1 of Texas's 254 counties" in _whw["gap"]
+      and "(the first of them API county code 439, the last 439)" in _whw["gap"]
+      and all("no well bore for 45 of Texas's 254 counties (the first of them API county code 419, the last 507)" in x
+              and "Nothing is written" in x for x in (_whw["short"], *_whr)) and not os.path.exists(_who),
+      "  a file with no well bore for one of Texas's counties is refused, by its county codes, before a store or the "
+      f"production index is built on it ({_whr[0][-150:]})")
 # The reader: a well's depth is its latest letter's; the line reads the wells within 2 mi and tests the casing bound by them.
 check(_pdr.depth_of([[0, 600, "1990-01-24", 0], [0, 450, "2017-11-21", 0], [0, 600, None, 0]]) == 450
       and _pdr.depth_of([[0, 400, None, 0], [0, 650, None, 1]]) == 650
@@ -32217,6 +32242,14 @@ _bpw_doc = _bpw.document({"url": "https://www.tceq.texas.gov/downloads/x/wq00012
 check(_bpw_doc == {"package": "adminpackage", "bytes": 10, "sha256": "0" * 64}
       and _bpw.package_kind("https://x/y/abc-technicalpackage.pdf?v=2") == "technicalpackage",
       "  and the builder drops the URL the same way, keeping the package's kind from the last word of its file name")
+# A passage names a plant or a consultant in forms the page's table does not (a company's name in a sentence): the
+# builder takes out every capitalised word that is not plain, and the frozen copy was cut by the same rule.
+with open(os.path.join(_REPO, "data", "water", "produced_water_permits.json"), encoding="utf-8") as _fh:
+    _pp_live = json.load(_fh)["permits"]
+check(len(_pp_live) >= 7 and all(_bpw._nameless(v["confirmed_by"]) == v["confirmed_by"]
+                                 for v in (*_pp_live.values(), *_ppp.values())),
+      "  and no confirming passage holds a capitalised word but TCEQ's, the permit's and the trade's, in the store or "
+      "in its frozen copy")
 # The first scheduled run had no pdftotext on GitHub's runner: all 91 candidates' packages went into `unreadable`, none was
 # confirmed, and the store was written with no applications over a page unchanged since 2026-10-21 (the check-in of
 # 2026-11-01). The builder now stops before fetching when the reader is missing, and stops when a package is not read.
@@ -32270,6 +32303,104 @@ check(_slg.LINES["produced_water_permits"]({"location.lat": 30.27, "location.lon
       "  and is silent where none is near or in the county")
 check("produced_water_permits" in _pso.OILGAS_KEYS and _pso.clean_text(_ppl) is None,
       "  and leaves the developer presentation, by key and by sentence ('produced water' is an oil and gas word there)")
+# An application that moves on (the refresh of 2026-12-29): when TCEQ posts the second notice it takes the first one's
+# package down, and the technical package in its place words the same facts in other ways. The builder read only the
+# first notice's wording and lost the route and the day of receipt of two applications, and it read no date TCEQ prints
+# with a one-digit month or day, 149 of the page's 2,062. The letters standing for names below are nobody's.
+_tpd1 = ("The facility will treat produced water of oil and gas wells. The discharge route will be from the plant site "
+         "via pipe\ndirectly to Red Bluff Reservoir. TCEQ received this application on October 26, 2023. The ...")
+_tpd2 = ("27. Latitude (N) In Decimal:   31.850231°     28. Longitude (W) In Decimal:   -104.011788°\n"
+         "The draft permit authorizes the discharge of produced wastewater from QWZ Vqx Facility, a produced\n"
+         "wastewater treatment facility that treats third-party water from oil and gas extraction operations located\n"
+         "in the vicinity.\n"
+         "Discharge Route and Designated Uses\nThe effluent is discharged from the treatment facility via pipe at "
+         "Outfall 001 to an unnamed\ntributary of Salt Creek, thence to Salt Creek, thence to the Upper Pecos River in "
+         "Segment No. 2311\nof the Rio Grande Basin. The designated uses for Segment No. 2311 are contact recreation.\n"
+         "OUTFALL LOCATIONS\n  Outfall            Latitude                     Longitude\n"
+         "   001             31.876400 N                  103.948700 W\n   002-\n"
+         "                 31.869808 N                103.927050 W\n Alternate\n\n"
+         "Technology-Based Effluent Limitations\nRegulations in Title 40 require that limits be placed in permits.\n"
+         "   9    31.000000 N   103.000000 W\n"
+         "1.    Application received on October 26, 2023, and additional information received on June 27, 2024.\n")
+_tpda, _tpdb = _bpw.facts(_tpd1), _bpw.facts(_tpd1 + _tpd2)
+_tpdr = ("from the treatment facility via pipe at Outfall 001 to an unnamed tributary of Salt Creek, thence to Salt "
+         "Creek, thence to the Upper Pecos River in Segment No. 2311 of the Rio Grande Basin")
+check(_bpw._date("4/22/2024") == "2024-04-22" and _bpw._date("12/4/2026 Public Meeting Notice") == "2026-12-04"
+      and _bpw._date("07/22/2025 Admin Package") == "2025-07-22"
+      and [_bpw._date(x) for x in ("2/30/2026", "", "112/4/2026", "12/4/20261", None)] == [None] * 5,
+      "  the builder reads the page's dates with one digit or two, and a day on no calendar is none")
+check((_tpda.get("route"), _tpda.get("route_from")) == ("from the plant site via pipe directly to Red Bluff Reservoir",
+                                                        "notice")
+      and (_tpdb.get("route"), _tpdb.get("route_from")) == (_tpdr, "technical summary")
+      and _tpda["received"] == _bpw.facts(_tpd2)["received"] == "2023-10-26"
+      and _tpdb["site"] == [31.850231, -104.011788] and _tpdb["outfalls"][0] == ["001", 31.8764, -103.9487],
+      "  the route is the technical summary's where the packages hold one, since a draft permit can send the water "
+      "elsewhere than the first notice said, else the notice's, and the day of receipt is read in both wordings "
+      f"({_tpdb})")
+_tpde = [_bpw.confirming(x, ("QWK Midstream, LLC", "QWZ Plant 7")) for x in (
+    _tpd2,
+    "Produced Water Treatment Facility Application for New Industrial Permit To Whom It May Concern: On behalf of "
+    "QWK Midstream, LLC, ZRX Vqx, Inc. files this for an oil field",
+    "produced water from QWK Midstream, LLC, ZRX & Vqx and Texas oil and gas wells. The plant is at Zrx Ranch")]
+check(_tpde == ["produced wastewater from [named] Facility, a produced wastewater treatment facility that treats "
+                "third-party water from oil and gas extraction operations",
+                "Produced Water Treatment Facility Application for New Industrial Permit",
+                "produced water from [named] and Texas oil and gas wells"],
+      "  and the passage that confirms it ends before it says where the plant stands or who writes, with every name "
+      f"out of it, the forms TCEQ's table does not carry too ({_tpde})")
+_tpdkeep = _pwp.PATH
+_pwp.PATH = os.path.join(_tf_bpw.mkdtemp(), "produced_water_permits.json")
+with open(_pwp.PATH, "w", encoding="utf-8") as _fh:
+    json.dump({"meta": {"page_modified": "2026-12-28", "retrieved": "2026-12-29"}, "permits": {
+        "WQ0009999001": {"county": "Reeves", "first_notice": "2023-12-12", "second_notice": "2026-11-24",
+                         "public_meeting": "2026-12-04", **_tpdb},
+        "WQ0009999002": {"county": "Culberson", "first_notice": "2025-01-17", "second_notice": None,
+                         "public_meeting": "2026-12-04", "site": [31.985078, -104.057078]}}}, _fh)
+_pwp.reload()
+try:
+    _tpdl = _pwp.clause(31.8766, -103.9489, "Reeves") or ""
+finally:
+    _pwp.PATH = _tpdkeep
+    _pwp.reload()
+check("2 pending applications" in _tpdl
+      and "the nearest, WQ0009999001 in Reeves County, is 0.0 mi away (its outfall 001 as TCEQ's draft permit states "
+          "it): technically complete 2026-11-24, a public meeting noticed 2026-12-04; discharge route, in TCEQ's "
+          f"technical summary's words: \"{_tpdr}\"; then WQ0009999002 in Culberson County " in _tpdl
+      and "mi (administratively complete 2025-01-17, not yet technically complete, a public meeting noticed "
+          "2026-12-04)" in _tpdl,
+      "  the line measures to the nearest point an application gives and says whose point it is, tells a noticed "
+      "public meeting beside how far the application has come, never in its place, and says whose words the route is "
+      f"in ({_tpdl[:160]}…)")
+_tpdp = list(sys.path)
+sys.path.insert(0, os.path.join(_REPO, "platform", "qa"))
+import pw_permits_check as _tpdq                                           # noqa: E402
+sys.path[:] = _tpdp
+_tpdd = _tf_bpw.mkdtemp()
+_tpdg = {"a": {"record": {"location.lat": 31.8766, "location.lon": -103.9489, "parcel.county": "Reeves"},
+               "lines": {"produced_water_permits": _tpdl}}}
+with open(os.path.join(_tpdd, "g.json"), "w", encoding="utf-8") as _fh:
+    json.dump({"parcels": _tpdg}, _fh)
+_tpdh = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in (
+    ("-", "-", "WQ0009999001", "Reeves", "12/12/2023", '<a href="/x/1-techpackage.pdf">11/24/2026</a>', "12/4/2026"),
+    ("-", "-", "WQ0009999002", "Culberson", '<a href="/x/2-adminpackage.pdf">1/17/2025</a>', "", "12/4/2026 Notice")))
+_tpds = (_tpdq.qa.get, _tpdq.pdf_text, sys.argv, sys.stdout)
+_tpdq.qa.get = lambda url, **kw: _tpdh.encode("utf-8")
+_tpdq.pdf_text = lambda url, tmp: _tpd2 if "1-tech" in url else (
+    "produced water of oil and gas wells 27. Latitude (N) In Decimal: 31.985078 28. Longitude (W) In Decimal: "
+    "-104.057078 ")
+sys.argv = ["x", os.path.join(_tpdd, "g.json"), os.path.join(_REPO, "data", "boundaries", "tx_counties.geojson"),
+            os.path.join(_tpdd, "out.json")]
+sys.stdout = io.StringIO()
+try:
+    _tpdq.main()
+finally:
+    _tpdq.qa.get, _tpdq.pdf_text, sys.argv, sys.stdout = _tpds
+with open(os.path.join(_tpdd, "out.json"), encoding="utf-8") as _fh:
+    _tpdo = json.load(_fh)
+check(_tpdo[0]["agrees"] and len(_tpdo[0]["found"]) == 5
+      and _tpdq.outfalls(_tpd2) == [(31.8764, -103.9487), (31.869808, -103.92705)],
+      "  the reader (platform/qa/pw_permits_check.py) finds the same points, dates, meeting and route in the packages "
+      f"by its own rules, and stops at the end of the outfall table ({_tpdo[0]})")
 
 _thaw()
 

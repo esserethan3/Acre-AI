@@ -1,8 +1,8 @@
 {
  "source": "earthquakes",
  "version": "refresh-inputs-1",
- "built": "2026-12-22",
- "commit": "6df90e613ee955089dfcfe5f9f9a7b60c347dd35",
+ "built": "2026-12-29",
+ "commit": "b9c16c2ca57d4df60ed199c00e959c27e3fe1a57",
  "where": "GitHub's runner",
  "rule": "each path under the repository that the source's builders read, by builder: tracked (the checkout's own), made (written in the run), untracked (present and never written: on a runner, a restored cache), missing (looked for and never found); each program started, and each module the code lacked. A missing input not declared optional fails the run, and the stores are kept as they were",
  "stores": {
@@ -10,7 +10,7 @@
    "written_by": [
     "platform/bulk/build_seismicity.py"
    ],
-   "sha256": "b6966ddc32b3061f"
+   "sha256": "ae1a04da53b9be7f"
   }
  },
  "builders": {
@@ -150,7 +150,7 @@
    "untracked": [
     {
      "path": "data/gwdb/wells.parquet",
-     "sha256": "28efc9050438c896"
+     "sha256": "dbced6594175172f"
     }
    ],
    "missing_optional": [],
@@ -175,6 +175,8 @@
     "data/oil/dispositions/meta.json",
     "data/oil/dossier_cases/317.json",
     "data/oil/glo_lease_bids.json",
+    "data/oil/glo_state_leases.json.gz",
+    "data/oil/glo_units.json.gz",
     "data/oil/operators.meta.json",
     "data/oil/production/meta.json",
     "data/oil/university_lands_surface.json",

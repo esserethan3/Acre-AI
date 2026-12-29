@@ -6,6 +6,8 @@ const money = v => (v === null || v === undefined) ? '—' : '$' + fmt(v);
 const mi = m => (m === null || m === undefined) ? '—' : (m / 1609.344).toFixed(1) + ' mi';
 const when = t => t ? new Date(t * 1000).toLocaleString('en-US', {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}) : '—';
 const day = t => t ? new Date(t * 1000).toLocaleDateString('en-US', {year: 'numeric', month: 'short', day: 'numeric'}) : '—';
+const dueDay = t => new Date(t * 1000).toLocaleDateString('en-US', {year: 'numeric', month: 'short', day: 'numeric', timeZone: 'America/Chicago'});   // a deadline is a day in Texas, wherever it is read
+const texasDay = t => new Date(t * 1000).toLocaleDateString('sv-SE', {timeZone: 'America/Chicago'});          // the same as 2026-12-27
 const pct = v => (v === null || v === undefined) ? '—' : (v >= 1 ? v.toFixed(1) : Number(v.toPrecision(2)).toString()) + '%';
 const vcls = v => v === 'LIKELY GO' ? 'go' : v === 'LIKELY NO-GO' ? 'nogo' : 'inv';
 const pill = v => `<span class="pill ${vcls(v)}">${esc(v || '—')}</span>`;
@@ -104,14 +106,18 @@ function toast(msg, ms = 2600) { const t = $('#toast'); t.textContent = msg; t.c
 let NAV = 0;                                                           // bumped on every route change; a read started under an older page never lands on the new one
 const STALE = new Promise(() => {});                                   // a promise that never settles: the view that awaited it stops where it is
 async function api(path, opts = {}) {
-  const o = {method: opts.method || (opts.body ? 'POST' : 'GET'), headers: {}, credentials: 'same-origin'};
+  const o = {method: opts.method || (opts.body ? 'POST' : 'GET'), headers: {}, credentials: 'same-origin'}; const write = o.method !== 'GET' && !opts.read;
   if (opts.body !== undefined) { o.headers['content-type'] = 'application/json'; o.body = JSON.stringify(opts.body); }
   if (ME) o.headers['x-acre-presentation'] = ME.presentation || 'none';   // the mode this page was drawn in: a portal started again in another one answers nothing of it, and saves nothing
   const nav = NAV;
   // the page moved on while this read was out, its head, its body or the failure of either: a slow site page must not paint over the Reports page, nor a search (`read`: it is asked by POST)
   const here = x => { if ((o.method === 'GET' || opts.read) && nav !== NAV && !opts.any) return STALE; return x; };
-  const r = await fetch(path, o).then(here, async e => { await here(); throw e; });
-  if (r.status === 401 && !opts.quiet) { showLogin(); throw new Error('sign in'); }
+  const r = await fetch(path, o).then(here, async e => { await here(); if (!write && !opts.lost) throw e instanceof TypeError ? new Error('The portal did not answer. Try again in a moment.') : e;     // ("Failed to fetch", as a browser has it)
+    const m = opts.lost || 'No answer came from the portal, so this may not have been saved. Open the page again to see what is on file.';   // (perhaps only the answer was lost)
+    if (!opts.quiet) toast(m, 8000); const err = new Error(m); err.toasted = true; throw err; });
+  if (r.status === 401 && !opts.quiet) { showLogin(write || !$('#drawer').hidden || typed($('#view')));
+    if (!LEFT || !LEFT.back) { if (write) LEFT = {saving: true}; throw new Error('sign in'); }     // (a read of another page was refused first: it is told once they are back)
+    if (write) LEFT.saving = true; await LEFT.back; return api(path, opts); }     // the same person is back where they stood: what they were saving is sent now
   if (opts.raw) return r;
   const j = await here(await r.json().catch(() => ({})));
   if (!r.ok) { const m = j.detail || r.statusText; if (!opts.quiet) toast(m, 4000); const err = new Error(m); err.toasted = true; throw err; }
@@ -120,25 +126,36 @@ async function api(path, opts = {}) {
 // and so does a link to a file of the portal's, which sends no header: its address says it
 document.addEventListener('click', e => { const a = ME && e.target.closest && e.target.closest('a[href^="/api/"]'); if (a) { const u = new URL(a.href); u.searchParams.set('drawn', ME.presentation || 'none'); a.href = u.pathname + u.search; } }, true);
 async function download(path, body, name) {
-  const r = await api(path, {body, raw: true, any: true});            // (a file asked for comes, whatever page is open by then)
+  const r = await api(path, {body, raw: true, any: true, lost: 'No answer came from the portal, so there is no file.'});   // (a file asked for comes, whatever page is open by then)
   if (!r.ok) { const j = await r.json().catch(() => ({})); toast(j.detail || 'export failed', 4000); return; }
-  const cd = r.headers.get('content-disposition') || ''; const m = cd.match(/filename="([^"]+)"/);
+  const cd = r.headers.get('content-disposition') || ''; const own = cd.match(/filename\*=UTF-8''([^;]+)/i), m = own ? ['', decodeURIComponent(own[1])] : cd.match(/filename="([^"]+)"/);
   const blob = await r.blob(); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = (m && m[1]) || name; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 
 /* ---------------------------------------------------------------- auth --- */
-function showLogin() { ME = null; $('#shell').hidden = true; $('#login').hidden = false; $('#email').focus(); }
+/* The login runs out under a person, in a form that is typed into or at the press that saves it. The page is only hidden then, its drawer too (on a phone
+   it would cover the login form), and once the same person has signed in again it is shown as it stood. Anyone else gets a page of their own. */
+let LEFT = null, WHO = null;                                           // where they stood; and whose page this is
+function showLogin(keep = false) {
+  if (ME) { LEFT = null; if (keep) { LEFT = {mode: ME.presentation, at: location.hash, form: !$('#drawer').hidden}; LEFT.back = new Promise(ok => { LEFT.again = ok; }); } }
+  ME = null; $('#shell').hidden = true; $('#drawer').hidden = true; $('#login').hidden = false; $('#email').focus(); }
+// What was searched, compared and opened is kept by the browser, whoever signs in next: it goes with the person. How people's names are shown (records.js) is the machine's own setting, and stays.
+function forget() {
+  try { Object.keys(localStorage).filter(k => k.startsWith('acre.') && k !== 'acre.privacy').forEach(k => localStorage.removeItem(k)); } catch (e) { /* it keeps nothing */ }
+  location.replace(location.pathname + location.search); }
 $('#loginForm').addEventListener('submit', async e => {
-  e.preventDefault(); $('#loginErr').textContent = '';
+  e.preventDefault(); const b = e.target.querySelector('button[type=submit]'); if (b.disabled) return; b.disabled = true; $('#loginErr').textContent = '';
   const body = {email: $('#email').value, password: $('#pw').value}; if (!$('#codeRow').hidden) body.code = $('#code').value;
-  try { await api('/api/login', {body, quiet: true}); $('#codeRow').hidden = true; $('#code').value = ''; await boot(); }
+  try { await api('/api/login', {body, quiet: true, lost: 'The portal did not answer. Try again in a moment.'}); $('#codeRow').hidden = true; $('#code').value = $('#pw').value = ''; await boot(); }
   catch (err) { if (/^second factor/.test(err.message)) { $('#codeRow').hidden = false; $('#code').focus(); $('#loginErr').textContent = 'Enter the six-digit code from your authenticator app.'; } else $('#loginErr').textContent = err.message; }
+  finally { b.disabled = false; }
 });
 $('.skip').addEventListener('click', e => { e.preventDefault(); $('#view').focus(); });   // its address, #view, is no page's: the router took the reader off the page they were on
-$('#logout').addEventListener('click', async e => { e.preventDefault(); await api('/api/logout', {method: 'POST'}); showLogin(); });
+$('#logout').addEventListener('click', async e => { e.preventDefault(); await api('/api/logout', {method: 'POST', lost: 'No answer came from the portal: you may still be signed in.'}); forget(); });
 async function boot() {
   try { ME = await api('/api/me', {quiet: true}); } catch (e) { showLogin(); return; }
+  const last = WHO || store.get('user', ME.user.id); WHO = ME.user.id; if (last !== WHO) { forget(); return; } store.set('user', WHO);
   $('#login').hidden = true; $('#shell').hidden = false;
   $('#wsName').textContent = ME.workspace.name; $('#whoami').textContent = `${ME.user.name || ME.user.email} · ${ME.user.role}`;
   const ext = ME.user.role === 'external';                       // a consultant sees their projects, not the workspace's search, team or keys
@@ -146,35 +163,43 @@ async function boot() {
   $('#topSearch').hidden = ext;
   ['external', 'viewer'].forEach(r => document.body.classList.toggle('is-' + r, ME.user.role === r));      // app.css: what the server always refuses this role is not offered
   $('#indexLine').textContent = `${fmt(ME.index.parcels)} parcels · ${ME.index.counties} counties`;
-  badge(ME.unread_alerts);
+  badge(ME.unread_alerts); const left = LEFT; LEFT = null;
   if (ME.user.must_change) { location.hash = '#/settings'; toast('Set a password of your own before you go on', 5000); }
   else if (ME.workspace.require_2fa && !ME.user.totp_enabled) { location.hash = '#/settings'; toast('Your workspace requires a second factor — set it up before you go on', 6000); }
+  else if (left && left.mode === ME.presentation && left.at === location.hash) { $('#drawer').hidden = !left.form; left.again(); return; }
   else if (!location.hash || location.hash === '#/' || (ext && location.hash === '#/home')) location.hash = ext ? '#/projects' : '#/home';
+  if (left && left.saving) toast('Signed in. What you were saving when the login ran out was not saved.', 6000);
   route();
 }
 function badge(n) { const b = $('#alertBadge'); b.hidden = !n; b.textContent = n || ''; }
 // a pair of coordinates, or a line that starts with a house number and names Texas or a zip and asks for no acres, load or miles, is a place to find — not a screen to run
 function looksLikePlace(q) { return /^\s*-?\d{1,3}(\.\d+)?\s*[,;\s]\s*-?\d{1,3}(\.\d+)?\s*$/.test(q) || (/^\d{1,6}\s+\S/.test(q) && /\b(TX|Texas|\d{5})\b/i.test(q) && !/\b(acres?|acre-feet|MW|kV|miles?|mi|sites?|parcels?|within)\b/i.test(q)); }
-$('#topSearch').addEventListener('submit', e => { e.preventDefault(); const q = $('#topQ').value.trim(); if (q) location.hash = (looksLikePlace(q) ? '#/locate/' : '#/search/') + encodeURIComponent(q); });
+$('#topSearch').addEventListener('submit', e => { e.preventDefault(); const q = $('#topQ').value.trim(); if (q) goTo((looksLikePlace(q) ? '#/locate/' : '#/search/') + encodeURIComponent(q)); });
+// the page that is open is asked for again by its own link and by the same search: the address stays, so the browser tells no one
+const goTo = hash => { if (location.hash !== hash) location.hash = hash; else if (!typed($('#drawer'))) route(); };     // (not over a form that is typed into)
+$('#rail').addEventListener('click', e => { const a = e.target.closest('a[data-nav]'); if (a && a.getAttribute('href') === location.hash && !e.ctrlKey && !e.metaKey && !e.shiftKey) goTo(location.hash); });
 
 /* -------------------------------------------------------------- router --- */
 const VIEWS = {home, map: mapView, assemble: assembleView, search: searchView, locate: locateView, projects, project, searches, sites, site, reports, alerts, data, team, settings, compare, knowledge: knowledgeView, tasks: tasksView, digest: digestView};
 window.addEventListener('hashchange', route);
 const failed = e => { $('#view').innerHTML = `<div class="card bad">${esc(e && e.message || e && e.detail || String(e))}</div>`; };   // never "[object Object]"
 // a page drawn again by one of its own buttons, at the same address: its failure is told as the router tells one
-const again = draw => { const own = ROUTED; draw().catch(e => { if (own === ROUTED) failed(e); }); };
+const again = draw => { const own = ROUTED, back = KEPT = KEPT || standing($('#view'));
+  draw().then(() => { if (own === ROUTED) { KEPT = null; back(); } }).catch(e => { if (own === ROUTED) failed(e); }); };
+let KEPT = null;                                                       // what stood typed in a page that is still being drawn again
 let ROUTED = 0;                                                        // which opening of a page this is; NAV moves on within one too, where a search draws its page again
 function route() {
   if (!ME) return;
-  NAV++; const own = ++ROUTED;
+  NAV++; const own = ++ROUTED; DUE = null;
   const parts = location.hash.replace(/^#\//, '').split('/'); const name = parts[0] || 'home';
   document.querySelectorAll('#rail a[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === name || (name === 'project' && a.dataset.nav === 'projects') || (name === 'site' && a.dataset.nav === 'sites')));
   closeDrawer(); if (name !== 'map' && MAP) { MAP.remove(); MAP = null; }
-  const fn = VIEWS[name] || VIEWS.home; const view = $('#view'); view.innerHTML = '<p class="mute">Loading…</p>';
+  const fn = VIEWS[name] || VIEWS.home; const view = $('#view'); const back = KEPT = DRAWN === location.hash ? KEPT || standing(view) : () => {}; DRAWN = location.hash; view.innerHTML = '<p class="mute">Loading…</p>';
   const TITLES = {home: 'Home', map: 'Map', assemble: 'Parcel Assembly', search: 'AI Search', locate: 'Find a parcel', projects: 'Projects', project: 'Project', searches: 'Saved Searches', sites: 'Sites', reports: 'Reports', alerts: 'Alerts', tasks: 'Tasks', digest: 'Digest', knowledge: 'Knowledge network', data: 'Data / Exports', team: 'Team', settings: 'Settings', site: 'Site Intelligence', compare: 'Compare sites', records: 'Land records'};
   document.title = `${TITLES[name] || 'Home'} · Acre AI`;                         // 2.4.2: the tab names the view
-  Promise.resolve(fn(...parts.slice(1).map(decodeURIComponent)))
-    .then(() => { if (own !== ROUTED) return; labelControls(view); if (!location.hash.includes('#view')) view.focus({preventScroll: true}); })   // 2.4.3: a route change lands keyboard and screen-reader users on the new view, not on nothing
+  const plain = x => { try { return decodeURIComponent(x); } catch (e) { return x; } };   // (an address typed by hand may hold a bare %)
+  Promise.resolve(fn(...parts.slice(1).map(plain)))
+    .then(() => { if (own !== ROUTED) return; KEPT = null; labelControls(view); back(); if (!location.hash.includes('#view') && !view.contains(document.activeElement)) view.focus({preventScroll: true}); })   // 2.4.3: a route change lands keyboard and screen-reader users on the new view, not on nothing
     .catch(e => { if (own === ROUTED) failed(e); });
 }
 // 1.3.1 / 4.1.2: the views write "<label>Name</label><input id=…>" — tie each such label to the control that follows it, so the
@@ -194,8 +219,67 @@ function labelControls(root) {
   root.querySelectorAll('label:not([for])').forEach(l => { if (l.querySelector('input,select,textarea')) return;
     const n = l.nextElementSibling; if (n && /^(INPUT|SELECT|TEXTAREA)$/.test(n.tagName) && n.id) l.htmlFor = n.id; });
 }
-function closeDrawer() { $('#drawer').hidden = true; $('#drawer').innerHTML = ''; }
-function openDrawer(html) { const d = $('#drawer'); d.innerHTML = `<div class="row" style="margin-bottom:10px"><button class="sm right" id="drawerClose">Close</button></div>` + html; d.hidden = false; labelControls(d); $('#drawerClose').onclick = closeDrawer; }
+function closeDrawer() { SHEETS++; $('#drawer').hidden = true; $('#drawer').innerHTML = ''; }
+let SHEETS = 0;                                                        // counts what the drawer was opened for: an older press that is answered later opens nothing over it
+const nextSheet = () => { const own = ++SHEETS, at = location.hash; return () => own === SHEETS && at === location.hash; };
+function openDrawer(html, same = false) { const d = $('#drawer'); SHEETS++;
+  html = `<div class="row" style="margin-bottom:10px"><button class="sm right" id="drawerClose">Close</button></div>` + html; if (same) rewrite(d, html); else d.innerHTML = html;
+  d.hidden = false; labelControls(d); $('#drawerClose').onclick = () => { closeDrawer(); if (DUE === location.hash && !typed($('#view'))) route(); }; }
+
+/* ------------------------------------------------- typed, and pressed --- */
+// what a person changed since a control was drawn
+const changed = i => /^(checkbox|radio)$/.test(i.type) ? i.checked !== i.defaultChecked : i.type === 'file' ? i.files.length > 0
+  : i.tagName === 'SELECT' ? i.options.length > 0 && i.selectedIndex !== Math.max(0, [...i.options].findIndex(o => o.defaultSelected)) : i.value !== i.defaultValue;
+const typed = box => [...box.querySelectorAll('input,textarea,select:not([aria-label$="export format" i])')].some(changed);     // (a file's format is picked, not typed)
+// what stands typed in a card or a page that is about to be written anew: call the answer afterwards to have it given back, and the cursor
+function standing(box) {
+  const own = [...box.querySelectorAll('input[id],textarea[id],select[id]')], at = document.activeElement, cur = own.includes(at) ? [at.selectionStart, at.selectionEnd] : null;
+  const told = [...box.querySelectorAll('.once[id]')];                    // and what was shown once
+  return () => { told.forEach(was => { const i = was.isConnected ? null : box.querySelector('#' + CSS.escape(was.id)); if (i && !i.innerHTML) { i.innerHTML = was.innerHTML; i.classList.add('once'); } });
+    own.forEach(was => { const i = was.isConnected ? null : box.querySelector('#' + CSS.escape(was.id)); if (!i || i.type !== was.type || i.oninput || i.onchange) return;     // (a filter, or a list that acts at once, is the page's own)
+    if (changed(was)) { if (/^(checkbox|radio)$/.test(i.type)) i.checked = was.checked; else if (i.type === 'file') i.files = was.files; else if (i.tagName !== 'SELECT' || [...i.options].some(o => o.value === was.value)) i.value = was.value; }
+    if (cur && was === at) { i.focus({preventScroll: true}); try { i.setSelectionRange(...cur); } catch (e) { /* a date, a list */ } } }); }; }
+function rewrite(box, html) { const back = standing(box); box.innerHTML = html; back(); }
+// of several reads for one card the last one asked for draws it
+const turnOf = card => { const own = card.turn = (card.turn || 0) + 1; return () => card.turn === own; };
+/* What comes of a press once the portal has answered belongs to where it was pressed. The form it stood in is closed, and no other that was opened since.
+   The card or the page is drawn again while its address is the one open: a reader who went on is left alone. And a page is not drawn over another form that
+   stands open, nor a tract's over what is typed in one of its cards (then the card alone is): it is drawn once that form is closed. */
+let DUE = null, DRAWN = null;                                          // the address of a page that waits to be drawn again; the address of the one that is drawn
+const pressed = el => {
+  const at = location.hash, d = $('#drawer'), sheet = d.contains(el) ? d.firstElementChild : null, form = el.closest('form');
+  const held = f => JSON.stringify([...f.elements].map(i => [i.value, i.checked])), sent = form && held(form);     // the form as it was sent
+  return {
+    here: () => location.hash === at && (!sheet || sheet.isConnected),
+    shut() { if (sheet) { if (sheet.isConnected) closeDrawer(); return; }
+      const f = form && (form.isConnected ? form : document.getElementById(form.id)); if (f && held(f) === sent) f.reset(); },     // what was typed into it since is not on file, and stays
+    go(hash, said) { const here = this.here(); this.shut(); if (here) goTo(hash); else toast(said); },     // on to what was made, for one who waited; another is told
+    done(card = null, page = !card) {
+      this.shut(); if (location.hash !== at) return;
+      if ((page || DUE === at) && d.hidden && !(card && typed($('#view')))) { route(); return; }
+      if (page) DUE = at;
+      if (card) card(); }}; };
+// a list or a box shows what is on file: where the save failed it is put back
+const settle = (i, ok) => { if (i.tagName === 'SELECT') [...i.options].forEach(o => { if (ok) o.defaultSelected = o.selected; else o.selected = o.defaultSelected; });
+  else if (i.type === 'checkbox') { if (ok) i.defaultChecked = i.checked; else i.checked = i.defaultChecked; } };
+// and the boxes of a card that only works something out: once that is asked, nothing in them waits to be filed
+const worked = form => [...form.elements].forEach(i => { if (i.tagName === 'SELECT') settle(i, true); else i.defaultValue = i.value; });
+// boxes that stand in no form of their own, once what was in them is on file
+const clear = (...ids) => ids.map(id => $(id)).forEach(i => { if (i) { settle(i, false); if (i.tagName !== 'SELECT' && i.type !== 'checkbox') i.value = i.defaultValue; } });
+// the handler of a button, a list, a box or a form that has the portal do something: one press at a time, and its failure is told
+const press = fn => async function (e) {
+  const el = this, b = el.tagName === 'FORM' ? el.querySelector('button:not([type=button])') || el : el; if (e && e.type === 'submit') e.preventDefault();
+  if (b.disabled) return;
+  const own = pressed(el), held = document.activeElement === b; b.disabled = true;
+  try { await fn(own, el); settle(el, true); }
+  catch (err) { settle(el, false); if (!err.toasted && err.message !== 'sign in') toast(err.message || String(err), 5000); }
+  finally { b.disabled = !!own.over; if (held && b.isConnected && document.activeElement === document.body) b.focus({preventScroll: true}); }
+};
+// what is shown once (a password, a key, a secret) is shown where it was asked for, or beside the page that is open by then
+const once = (place, html) => { const before = b => b && b.classList.contains('once') ? b.innerHTML : '';     // (what stands there was shown once too)
+  if (place && place.isConnected) { place.innerHTML = html + before(place); place.classList.add('once'); return; } if (!typed($('#drawer'))) { openDrawer(`<div class="once">${html}${before($('#drawer .once'))}</div>`); return; }
+  const d = document.createElement('div'); d.innerHTML = html; toast(d.textContent, 60000); };
+const base64Of = f => new Promise((ok, no) => { const rd = new FileReader(); rd.onload = () => ok(String(rd.result).split(',')[1] || ''); rd.onerror = () => no(new Error('The file could not be read')); rd.readAsDataURL(f); });
 
 /* ---------------------------------------------------------------- home --- */
 async function home() {
@@ -217,7 +301,7 @@ async function home() {
       <div class="card"><div class="up">Pipeline</div>${Object.keys(counts).length ? Object.entries(counts).map(([k, v]) => `<div class="row"><span>${STAGE_LABEL[k] || k}</span><b class="n right">${v}</b></div>`).join('') : '<p class="mute small">No sites in a project yet — run a search and add its Tier 1 list.</p>'}
         <p><a href="#/projects">Projects →</a></p></div>
       <div class="card"><div class="up">Alerts</div>${unread.length ? unread.map(a => `<p class="small">${esc(a.text)}</p>`).join('') : '<p class="mute small">Nothing new. Saved searches with monitoring on will alert you here.</p>'}<p><a href="#/alerts">Alerts →</a></p></div>
-      ${ext ? '' : `<div class="card"><div class="up">Deadlines this week</div>${tk.tasks.length ? tk.tasks.slice(0, 5).map(k => `<p class="small${k.overdue ? ' overdue' : ''}"><span class="mute">${k.due_at ? day(k.due_at) : 'no date'}</span> ${esc(k.title)} — <a class="ul" href="#/site/${encodeURIComponent(k.county)}/${encodeURIComponent(k.apn)}">${esc(k.county)} ${esc(k.apn)}</a></p>`).join('') : '<p class="mute small">Nothing due this week. A sent letter, a counter and an investigation set their own.</p>'}<p><a href="#/tasks">Tasks →</a></p></div>
+      ${ext ? '' : `<div class="card"><div class="up">Deadlines this week</div>${tk.tasks.length ? tk.tasks.slice(0, 5).map(k => `<p class="small${k.overdue ? ' overdue' : ''}"><span class="mute">${k.due_at ? dueDay(k.due_at) : 'no date'}</span> ${esc(k.title)} — <a class="ul" href="#/site/${encodeURIComponent(k.county)}/${encodeURIComponent(k.apn)}">${esc(k.county)} ${esc(k.apn)}</a></p>`).join('') : '<p class="mute small">Nothing due this week. A sent letter, a counter and an investigation set their own.</p>'}<p><a href="#/tasks">Tasks →</a></p></div>
       ${ext ? '' : `<div class="card"><div class="up">Assigned to me</div>${ms.sites.length ? ms.sites.slice(0, 5).map(s => `<p class="small"><a class="ul" href="#/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}">${esc(s.county)} ${esc(s.apn)}</a> <span class="mute">· ${esc(STAGE_LABEL[s.stage] || s.stage)}</span></p>`).join('') : '<p class="mute small">Nothing is assigned to you. A site is assigned from its card on the board.</p>'}<p><a href="#/sites/all/mine">Sites assigned to me →</a></p></div>`}
       ${ext ? '' : `<div class="card"><div class="up">Waiting the longest</div>${sl.sites.length ? sl.sites.slice(0, 5).map(s => `<p class="small"><a class="ul" href="#/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}">${esc(s.county)} ${esc(s.apn)}</a> <span class="warn">${s.days_in_stage} d</span> <span class="mute">at ${esc(STAGE_LABEL[s.stage] || s.stage)}${s.project ? ' · ' + esc(s.project) : ''}</span></p>`).join('') : '<p class="mute small">No live site has sat at its stage for thirty days.</p>'}<p><a href="#/sites">Every site, with its days at its stage →</a></p></div>`}
       <div class="card"><div class="up">What the network knows</div>${kn && kn.n ? `<p class="small">${kn.n} entr${kn.n === 1 ? 'y' : 'ies'}: ${Object.entries(kn.own.kinds).slice(0, 4).map(([k, n]) => `${esc(kn.kinds[k] || k)} ${n}`).join(' · ')}${Object.keys(kn.own.by_authority).length ? ` · ${Object.keys(kn.own.by_authority).length} authorit${Object.keys(kn.own.by_authority).length === 1 ? 'y' : 'ies'} answered` : ''}</p>` : '<p class="mute small">Nothing yet. A verified answer, a decided offer, a closed or rejected site, a market fact or a document read becomes an entry.</p>'}<p><a href="#/knowledge">Knowledge network →</a></p></div>`}
@@ -291,6 +375,8 @@ function builtCell(r) { if (r.bldg_count === null || r.bldg_count === undefined)
 function bindRows(el) { el.querySelectorAll('tr.click').forEach(tr => tr.onclick = () => location.hash = siteHash(tr.dataset.c, tr.dataset.a)); }
 let SCENARIO = null;                                   // the search-page scenario in force (profile overrides), or null
 const areaOf = a => a ? (a.bbox ? {bbox: a.bbox} : {circle: a.circle}) : null;       // an area as the server takes it
+// the search that a page shows, as the routes take it: its words, the map area it was asked inside, its what-if
+const askOf = p => ({text: p.text, ...(p.area ? {area: areaOf(p.area)} : {}), ...(p.scenario ? {overrides: p.scenario} : {})});
 let AREA = null;                                       // the map area the search is screened inside ({bbox|circle, label, for: the ask it was drawn for}), or null
 async function searchView(q, overrides) {                // (an address that only sends the reader on is replaced: Back would only come to it again)
   if (!q) { location.replace('#/home'); return; }
@@ -353,9 +439,9 @@ async function searchView(q, overrides) {                // (an address that onl
     $('#selExp').onclick = () => { const rows = picked(); if (rows.length) download('/api/export', {format: $('#expFmt').value, rows}, 'acre-selected'); };
   }
   const scRead = () => { const o = {}; document.querySelectorAll('#scForm .sc').forEach(i => { const base = p[i.dataset.k]; const val = i.value === '' ? null : +i.value; if (val !== (base ?? null)) o[i.dataset.k] = val; }); return o; };
-  $('#scForm').onsubmit = async e => { e.preventDefault(); const ov = scRead(); const out = $('#scOut'); if (!Object.keys(ov).length) { out.innerHTML = '<p class="small mute">Nothing changed yet — move a number.</p>'; return; }
+  $('#scForm').onsubmit = async e => { e.preventDefault(); const ov = scRead(), out = $('#scOut'), own = turnOf(out); if (!Object.keys(ov).length) { out.innerHTML = '<p class="small mute">Nothing changed yet — move a number.</p>'; return; }
     out.innerHTML = '<p class="small mute">Re-running the funnel…</p>';
-    try { const r = await api('/api/search/scenarios', {body: {text: q, base: SCENARIO || undefined, variants: [{overrides: ov}], ...(areaBody ? {area: areaBody} : {})}}); renderScenario(out, r); } catch (err) { out.innerHTML = `<p class="small warn">${esc(err.message)}</p>`; } };
+    try { const r = await api('/api/search/scenarios', {body: {text: q, base: SCENARIO || undefined, variants: [{overrides: ov}], ...(areaBody ? {area: areaBody} : {})}, read: true}); if (own()) renderScenario(out, r); } catch (err) { if (own()) out.innerHTML = `<p class="small warn">${esc(err.message)}</p>`; } };
   $('#scApply').onclick = () => { const ov = {...(SCENARIO || {}), ...scRead()}; again(() => searchView(q, Object.keys(ov).length ? ov : null)); };
   if ($('#scClear')) $('#scClear').onclick = () => again(() => searchView(q, null));
   // where to look: one group-by over the same screen, opened on demand so a search that is never asked costs nothing
@@ -380,24 +466,24 @@ async function searchView(q, overrides) {                // (an address that onl
       document.querySelectorAll('#whereOut .csel').forEach(i => { i.onchange = cmpRefresh; });
       if ($('#whereOwn')) $('#whereOwn').onchange = () => { const on = $('#whereOwn').checked;
         w.counties.forEach((c, i) => { const tr = document.querySelectorAll('#whereOut tbody tr')[i]; if (tr) tr.hidden = on && c.rules !== 'own'; }); };
-      if ($('#cmpGo')) $('#cmpGo').onclick = async () => { const b = $('#cmpGo'); const t = ticked(); b.disabled = true; b.textContent = 'Writing…';
-        try { const r = await api('/api/reports/counties', {body: {counties: t, text: q}});
+      if ($('#cmpGo')) $('#cmpGo').onclick = press(async (own, b) => { const t = ticked(); if (t.length < 2 || t.length > 4) return; b.textContent = 'Writing…';
+        try { const r = await api('/api/reports/counties', {body: {counties: t, ...body}});
           toast(`${t.length} counties compared in ${r.seconds}s`); window.open(r.url, '_blank'); }
-        catch (e) { if (!e.toasted) toast(e.message, 5000); } finally { b.textContent = 'Compare the ticked counties'; cmpRefresh(); } }; }
-    catch (e) { $('#whereOut').innerHTML = `<p class="bad small">${esc(e.message || e)}</p>`; } });
+        finally { b.textContent = 'Compare the ticked counties'; } }); }
+    catch (e) { box.dataset.done = ''; $('#whereOut').innerHTML = `<p class="bad small">${esc(e.message || e)}</p>`; } });         // (opened again, it is asked again)
   // why not this parcel: the same hard requirements, asked about one account
-  $('#whyForm').onsubmit = async e => { e.preventDefault(); const out = $('#whyOut');
+  $('#whyForm').onsubmit = async e => { e.preventDefault(); const out = $('#whyOut'), own = turnOf(out);
     out.innerHTML = '<p class="mute small">Asking the index…</p>';
     try { const b = {text: q, county: $('#whyCounty').value.trim().replace(/\s+County$/i, ''), apn: $('#whyApn').value.trim()};
       if (SCENARIO) b.overrides = SCENARIO; if (areaBody) b.area = areaBody;
-      const w = await api('/api/search/explain', {body: b, read: true});
+      const w = await api('/api/search/explain', {body: b, read: true}); if (!own()) return;
       if (!w.found) { out.innerHTML = `<p class="warn small">${esc(w.note)}</p>`; return; }
       const site = `#/site/${encodeURIComponent(w.county)}/${encodeURIComponent(w.apn)}`;
       out.innerHTML = `<p class="small"><b>${esc(w.county)} County ${esc(w.apn)}</b>${w.acres != null ? ` — ${fmt(w.acres, 1)} acres` : ''} · <b class="${w.meets_all ? 'ok' : 'bad'}">${w.met} of ${w.requirements}</b> hard requirements met · <a class="ul" href="${site}">Site Intelligence →</a></p>
         <div class="tbl"><table><caption class="sr">Every hard requirement of the ask, against this parcel</caption><thead><tr><th><span class="sr">Met</span></th><th>The ask requires</th><th class="n">This parcel</th></tr></thead><tbody>`
         + w.terms.map(t => `<tr><td>${t.met ? '<span class="ok">met</span>' : '<span class="bad">not met</span>'}</td><td>${esc(t.requirement)}</td><td class="n">${t.value == null ? '<span class="mute">—</span>' : esc(String(t.value))}</td></tr>`).join('')
         + `</tbody></table></div><p class="small mute">${esc(w.note)}</p>`; }
-    catch (err) { out.innerHTML = `<p class="bad small">${esc(err.message || err)}</p>`; } };
+    catch (err) { if (own()) out.innerHTML = `<p class="bad small">${esc(err.message || err)}</p>`; } };
   api('/api/coverage', {quiet: true}).then(cv => { const dl = $('#whyCounties'); if (dl) dl.innerHTML = cv.counties.map(c => `<option value="${esc(c.county)}">`).join(''); }).catch(() => {});
   // the edge of the ask: asked once, when the card is opened — it reads every requirement of every
   // parcel rather than screening on them, so it is not work to do before anyone has asked for it
@@ -417,10 +503,10 @@ async function searchView(q, overrides) {                // (an address that onl
   if ($('#areaClear')) $('#areaClear').onclick = () => { AREA = null; again(() => searchView(q, SCENARIO)); };
   $('#saveSearch').onclick = () => saveSearchDialog(q, f);
   // the shortlist on one page for whoever asked: a share link, a PDF and a markdown twin, like every other memo
-  if ($('#listMemo')) $('#listMemo').onclick = async () => { const b = $('#listMemo'); b.disabled = true; b.textContent = 'Writing…';
+  if ($('#listMemo')) $('#listMemo').onclick = press(async (own, b) => { b.textContent = 'Writing…';
     try { const body = {text: q}; if (SCENARIO) body.overrides = SCENARIO; if (areaBody) body.area = areaBody;
       const r = await api('/api/reports/search', {body}); toast(`Shortlist memo ready in ${r.seconds}s — ${r.sites} sites, ${r.likely_go} likely go`); window.open(r.url, '_blank'); }
-    catch (e) { if (!e.toasted) toast(e.message, 5000); } finally { b.disabled = false; b.textContent = 'Shortlist memo'; } };
+    finally { b.textContent = 'Shortlist memo'; } });
   $('#addAll').onclick = () => pickProject(async pid => { const r = await api(`/api/projects/${pid}/sites`, {body: {sites: f.tier1.map(x => ({county: x.county, apn: x.apn, tier: 1, how: 'search'}))}}); toast(`${r.added} added, ${r.skipped} already there`); }, f);
   $('#exp').onclick = () => download('/api/export', {format: $('#expFmt').value, rows: f.tier1}, 'acre-search');
   $('#expAll').onclick = () => download('/api/export', {format: $('#expFmt').value, text: q, all: true, ...(areaBody ? {area: areaBody} : {}), ...(SCENARIO ? {overrides: SCENARIO} : {})}, 'acre-search');
@@ -429,19 +515,23 @@ function saveSearchDialog(q, f) {
   openDrawer(`<h2 style="margin-top:0">Save this search</h2><label class="small mute">Name</label><input id="ssName" style="width:100%" value="${esc(q.slice(0, 60))}"><label class="small mute" style="display:block;margin-top:10px">Project (optional)</label><select id="ssProj" style="width:100%"><option value="">—</option></select>
     ${f.profile && f.profile.area ? `<p class="small mute" style="margin:10px 0 0">Saved with the area: <b>${esc(f.profile.area.label)}</b> — every re-run screens inside it.</p>` : ''}${f.profile && f.profile.scenario ? '<p class="small mute" style="margin:10px 0 0">The scenario is not saved with it: the search is kept as you asked it, and its first run says what it finds that way.</p>' : ''}<label class="row" style="margin-top:10px"><input type="checkbox" id="ssMon" checked> Monitor: re-run on a schedule and alert me when Tier 1 changes</label><div style="margin-top:14px"><button class="pri" id="ssGo">Save</button></div>`);
   const sel = $('#ssProj'); api('/api/projects').then(pl => { sel.innerHTML += pl.projects.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join(''); });
-  $('#ssGo').onclick = async () => {
+  $('#ssGo').onclick = press(async own => {
     const a_ = f.profile && f.profile.area;
     await api('/api/searches', {body: {text: q, name: $('#ssName').value, project_id: $('#ssProj').value ? +$('#ssProj').value : null, monitor: $('#ssMon').checked,
       area: areaOf(a_),
       ...(f.profile && f.profile.scenario ? {} : {counts: {analysed: f.analysed, matched: f.matched, qualified: f.qualified, tier1: f.tier1.length}, keys: f.tier1.map(r => `${r.county}|${r.apn}`)})}});
-    toast('Saved'); closeDrawer();
-  };
+    toast('Saved'); own.shut();
+  });
 }
-function pickProject(cb, f) {
+// into which project: `add` puts the tracts in and says so, and `after` is what is drawn then
+function pickProject(add, f, after = own => own.shut()) {
   openDrawer(`<h2 style="margin-top:0">Which project?</h2><div id="pp"><p class="mute">Loading…</p></div><h3>Or a new one</h3><input id="npName" placeholder="Project name" style="width:100%"><div style="margin-top:8px"><button class="pri" id="npGo">Create and add</button></div>`);
-  api('/api/projects').then(pl => { $('#pp').innerHTML = pl.projects.length ? pl.projects.map(p => `<button style="display:block;width:100%;text-align:left;margin-bottom:6px" data-id="${p.id}"><b>${esc(p.name)}</b> <span class="mute small">· ${p.sites} sites · ${esc(USE_LABEL[p.use] || p.use || '')}</span></button>`).join('') : '<p class="mute small">No projects yet.</p>';
-    $('#pp').querySelectorAll('button').forEach(b => b.onclick = async () => { await cb(+b.dataset.id); closeDrawer(); }); });
-  $('#npGo').onclick = async () => { const n = $('#npName').value.trim(); if (!n) return; const r = await api('/api/projects', {body: {name: n, criteria_text: f?.profile?.text || ''}}); await cb(r.id); closeDrawer(); };
+  const pp = $('#pp'); api('/api/projects').then(pl => { pp.innerHTML = pl.projects.length ? pl.projects.map(p => `<button style="display:block;width:100%;text-align:left;margin-bottom:6px" data-id="${p.id}"><b>${esc(p.name)}</b> <span class="mute small">· ${p.sites} sites · ${esc(USE_LABEL[p.use] || p.use || '')}</span></button>`).join('') : '<p class="mute small">No projects yet.</p>';
+    pp.querySelectorAll('button').forEach(b => b.onclick = press(async own => { await add(+b.dataset.id); after(own); })); })
+    .catch(e => { pp.innerHTML = `<p class="small warn">${esc(e.message)}</p>`; });
+  const made = {};                                                     // by name: where the tracts did not get in, the next press adds them to the same project and makes no second
+  $('#npGo').onclick = press(async own => { const n = $('#npName').value.trim(); if (!n) return;
+    made[n] = made[n] || (await api('/api/projects', {body: {name: n, criteria_text: f?.profile?.text || ''}})).id; await add(made[n]); after(own); });
 }
 
 /* ----------------------------------------------------------------- map --- */
@@ -532,7 +622,7 @@ async function mapView() {
     sel.disabled = false; leg.hidden = false;
     if (!ASKC) {
       leg.innerHTML = '<p class="small mute">Counting the ask county by county…</p>';
-      try { ASKC = await api('/api/search/counties', {body: {text: LAST.profile.text}}); }
+      try { ASKC = await api('/api/search/counties', {body: askOf(LAST.profile), read: true}); }
       catch (e) { leg.innerHTML = `<p class="bad small">${esc(e.message || e)}</p>`; cb.checked = false; sel.disabled = true; return; }
       if (CG) { const by = {}; ASKC.counties.forEach(c => { by[c.county] = c; });
         MAP.getSource('counties').setData({type: 'FeatureCollection', features: CG.features.map(f => ({...f,
@@ -575,8 +665,8 @@ async function mapView() {
     location.hash = '#/search/' + encodeURIComponent(LAST.profile.text);
   };
   const pl = await api('/api/projects'); $('#mapProj').innerHTML += pl.projects.map(p => `<option value="${p.id}">${esc(p.name)} (${p.sites})</option>`).join('');
-  $('#mapProj').onchange = async () => { const id = $('#mapProj').value; if (!MAP || !MAP.getSource('psites')) return; if (!id) { MAP.getSource('psites').setData(fc([])); return; }
-    const p = await api(`/api/projects/${id}`); MAP.getSource('psites').setData(fc(p.sites)); listSites(LAST ? [...LAST.qualified_rows, ...LAST.tier1] : [], p.sites); if (p.sites.length) { const b = new maplibregl.LngLatBounds(); p.sites.forEach(r => r.lon != null && b.extend([r.lon, r.lat])); MAP.fitBounds(b, {padding: 40, maxZoom: 10}); } };
+  $('#mapProj').onchange = async () => { const own = turnOf($('#mapProj')), id = $('#mapProj').value; if (!MAP || !MAP.getSource('psites')) return; if (!id) { MAP.getSource('psites').setData(fc([])); return; }
+    const p = await api(`/api/projects/${id}`); if (!own()) return; MAP.getSource('psites').setData(fc(p.sites)); listSites(LAST ? [...LAST.qualified_rows, ...LAST.tier1] : [], p.sites); if (p.sites.length) { const b = new maplibregl.LngLatBounds(); p.sites.forEach(r => r.lon != null && b.extend([r.lon, r.lat])); MAP.fitBounds(b, {padding: 40, maxZoom: 10}); } };
 }
 /* The map's non-visual equivalent: what is plotted, and what the parcel tiles are drawing in the current view, as tables a screen reader can walk. */
 function listSites(rows, psites) {
@@ -628,12 +718,12 @@ async function assembleView(ask) {
   <div id="asmOut" aria-live="polite"></div>`;
   labelControls(v);
   const run = async () => {
-    const out = $('#asmOut'); out.innerHTML = '<p class="mute">Reading the parcel outlines around the centre and growing assemblages — about a minute the first time…</p>';
+    const out = $('#asmOut'), own = turnOf(out); out.innerHTML = '<p class="mute">Reading the parcel outlines around the centre and growing assemblages — about a minute the first time…</p>';
     const bodyReq = {text: $('#asmText').value, substation: $('#asmSub').value, county: $('#asmCounty').value, apn: $('#asmApn').value,
       lat: $('#asmLat').value, lon: $('#asmLon').value, radius_mi: $('#asmR').value, acres_min: $('#asmLo').value, acres_max: $('#asmHi').value};
     let r;
-    try { r = await api('/api/assemble', {body: bodyReq}); } catch (e) { out.innerHTML = `<p class="warn">${esc(e && e.message || e && e.detail || String(e))}</p>`; return; }
-    renderAssemblages(out, r);
+    try { r = await api('/api/assemble', {body: bodyReq, read: true}); } catch (e) { if (own()) out.innerHTML = `<p class="warn">${esc(e && e.message || e && e.detail || String(e))}</p>`; return; }
+    if (own()) renderAssemblages(out, r);                              // of two asked for the last one is shown
   };
   $('#asmForm').onsubmit = e => { e.preventDefault(); run(); };
   if (qs.get('q') || qs.get('substation') || qs.get('apn') || qs.get('lat')) run();
@@ -774,10 +864,10 @@ async function site(county, apn) {
       <section class="card" id="scenCard" aria-labelledby="scenH"><h2 id="scenH" style="margin:0 0 6px">Scenario</h2><form id="scenForm" class="row" aria-label="Scenarios for this site"><label class="small">MW (comma list) <input id="scMw" value="${t.load_mw ? [t.load_mw, Math.round(t.load_mw * 2)].join(', ') : ''}" style="width:130px"></label><label class="small">AF/yr (comma list) <input id="scAf" value="${t.water_afy ? [t.water_afy, Math.round(t.water_afy / 3)].join(', ') : ''}" style="width:130px"></label><button class="pri sm" type="submit">Compare</button><span class="small mute">the engine, the budget and the residual re-run against each target</span></form><div id="scenOut"></div></section>
       <section class="card" id="feasCard" aria-labelledby="feasH"><h2 id="feasH" style="margin:0 0 6px">Financial feasibility</h2>
         <form id="feasForm" class="row" aria-label="Underwrite this site"><label class="small">Deal <select id="fDeal"><option value="land">Land play — buy, entitle, sell the served site</option><option value="develop">Develop and hold — build, lease, sell stabilised</option></select></label>
-          <label class="small">Offer $ <input id="fOffer" type="number" min="1" step="1000" placeholder="${esc(String(s.price?.estimated_acquisition?.value || ''))}" style="width:130px"></label>
+          <label class="small">Offer $ <input id="fOffer" type="number" min="1" step="any" placeholder="${esc(String(s.price?.estimated_acquisition?.value || ''))}" style="width:130px"></label>
           <label class="small">Hold (months) <input id="fHold" type="number" min="1" max="240" value="24" style="width:80px"></label>
-          <label class="small">Loan-to-cost <input id="fLtc" type="number" min="0" max="0.9" step="0.05" value="0" style="width:70px"></label>
-          <label class="small">Rate <input id="fRate" type="number" min="0" max="0.3" step="0.005" value="0.09" style="width:70px"></label>
+          <label class="small">Loan-to-cost <input id="fLtc" type="number" min="0" max="0.9" step="any" value="0" style="width:70px"></label>
+          <label class="small">Rate <input id="fRate" type="number" min="0" max="0.3" step="any" value="0.09" style="width:70px"></label>
           <button class="pri sm" type="submit">Run</button></form>
         <div id="feasBody">${s.feasibility ? `<p class="small"><span class="tier est">Saved model<span class="sr">: </span></span>${esc(s.feasibility.name)} — ${esc(s.feasibility.verdict || '')}</p>` : '<p class="small mute">Run the model: a low, base and high case with a sensitivity table, from the budget, the price card and the assumptions file — planning ranges, never a quote.</p>'}</div></section>
       <div class="card"><h2 style="margin:0 0 6px">Price</h2>${s.price?.tier ? `<div class="kv"><div>Evidence</div><div>${esc(s.price.tier)}</div><div>Acquisition</div><div>${money(s.price.estimated_acquisition?.value)} <span class="mute small">${esc(s.price.estimated_acquisition?.basis || '')}</span></div><div>Implied</div><div>${money(s.price.comparable_implied_value?.value)}</div>${s.price.spread != null ? `<div>Spread</div><div>${money(s.price.spread)} (${s.price.spread_pct > 0 ? '+' : ''}${fmt(s.price.spread_pct)}%)</div>` : ''}${s.price.acquisition_score != null ? `<div>Acquisition score</div><div>${sc(s.price.acquisition_score)}/100 — ${esc(s.price.label)}</div>` : ''}</div>${s.price.provenance ? `<p class="small mute">${esc(s.price.provenance)}</p>` : ''}${s.price.usda_floor ? `<p class="small mute">${esc(s.price.usda_floor)}</p>` : ''}` : `<p class="mute small">${esc(s.price?.why_none || (s.kept_back?.file ? 'This roll states no assessed value, and whether the client has a price on file is not shown to you.' : 'No price evidence on file: assessed value is absent from this roll and no licensed listing or comps feed has been imported.'))}</p>`}
@@ -796,15 +886,16 @@ async function site(county, apn) {
     loadRoom(s);
     loadMarket(s);
   }
-  $('#fDeal').onchange = () => { const dev = $('#fDeal').value === 'develop'; $('#fHold').value = dev ? 3 : 24; $('#fHold').previousSibling.textContent = dev ? 'Hold after stabilisation (years) ' : 'Hold (months) '; $('#fLtc').value = dev ? 0.55 : 0; $('#fRate').value = dev ? 0.085 : 0.09; };
-  $('#feasForm').onsubmit = e => { e.preventDefault(); runFeasibility(s, t); };
-  $('#scenForm').onsubmit = e => { e.preventDefault(); loadSiteScenarios(s, t); };
+  $('#fDeal').onchange = () => { const dev = $('#fDeal').value === 'develop'; $('#fHold').value = dev ? 3 : 24; $('#fHold').previousSibling.textContent = dev ? 'Hold after stabilisation (years) ' : 'Hold (months) '; $('#fLtc').value = dev ? 0.55 : 0; $('#fRate').value = dev ? 0.085 : 0.09;
+    for (const i of [$('#fHold'), $('#fLtc'), $('#fRate')]) i.defaultValue = i.value; };     // (nobody typed those)
+  $('#feasForm').onsubmit = e => { e.preventDefault(); worked(e.target); runFeasibility(s, t); };
+  $('#scenForm').onsubmit = e => { e.preventDefault(); worked(e.target); loadSiteScenarios(s, t); };
   $('#useSel').onchange = () => { location.hash = siteHash(s.county, s.apn, {use: $('#useSel').value}); };
-  $('#btnReport').onclick = async () => { const b = $('#btnReport'); b.disabled = true; b.textContent = 'Writing the memo…';
+  $('#btnReport').onclick = press(async (own, b) => { b.textContent = 'Writing the memo…';
     try { const r = await api('/api/reports', {body: {county: s.county, apn: s.apn, strategy: strat ? 'develop_and_sell_lots' : undefined, use: t.use, load_mw: t.load_mw, water_afy: t.water_afy, acres_min: t.acres ? t.acres[0] : undefined, acres_max: t.acres ? t.acres[1] : undefined, site_id: (s.pipeline || [])[0]?.id, project_id: (s.pipeline || [])[0]?.project_id,
       rank: LAST?.tier1.find(x => x.county === s.county && x.apn === s.apn)?.rank, top_pct: LAST?.tier1.find(x => x.county === s.county && x.apn === s.apn)?.top_pct, funnel: LAST ? {analysed: LAST.analysed} : null}});
-      toast(`Memo ready in ${r.seconds}s`); window.open(r.url, '_blank'); } finally { b.disabled = false; b.textContent = 'Generate Report'; } };
-  const add = () => pickProject(async pid => { const r = await api(`/api/projects/${pid}/sites`, {body: {sites: [{county: s.county, apn: s.apn, how: 'site page'}]}}); toast(r.added ? 'Added to the project' : 'Already in that project'); route(); });
+      toast(`Memo ready in ${r.seconds}s`); window.open(r.url, '_blank'); } finally { b.textContent = 'Generate Report'; } });
+  const add = () => pickProject(async pid => { const r = await api(`/api/projects/${pid}/sites`, {body: {sites: [{county: s.county, apn: s.apn, how: 'site page'}]}}); toast(r.added ? 'Added to the project' : 'Already in that project'); }, null, own => own.done(() => {}, true));
   $('#btnSave').onclick = add; $('#btnProject').onclick = add;
   // a note from the page people actually read, not only from the board's card drawer
   if ($('#noteCard')) {
@@ -812,8 +903,8 @@ async function site(county, apn) {
     const notes = async () => { try { const r = await api(`/api/sites/${sidNote}`, {quiet: true}); const ns = (r.events || []).filter(e => e.kind === 'note').slice(0, 5);
         $('#sNoteList').innerHTML = ns.length ? `<h3 style="margin:0 0 4px">Lately</h3>` + ns.map(e => `<p class="small" style="margin:2px 0"><span class="mute">${when(e.at)} ${esc(e.user || '')}</span> — ${esc(e.text)}</p>`).join('') : '<p class="mute small" style="margin:0">No note on this parcel yet.</p>'; } catch (e) { /* the card still takes a note */ } };
     $('#noteCard').addEventListener('toggle', () => { if ($('#noteCard').open && !$('#noteCard').dataset.loaded) { $('#noteCard').dataset.loaded = '1'; notes(); } });
-    $('#sNoteGo').onclick = async () => { const n = $('#sNote').value.trim(); if (!n) { toast('Say what you learned first.'); return; }
-      try { await api(`/api/sites/${sidNote}`, {method: 'PATCH', body: {note: n}}); $('#sNote').value = ''; toast('Note added'); notes(); } catch (e) { if (!e.toasted) toast(e.message, 5000); } };
+    $('#sNoteGo').onclick = press(async () => { const box = $('#sNote'), n = box.value.trim(); if (!n) { toast('Say what you learned first.'); return; }
+      await api(`/api/sites/${sidNote}`, {method: 'PATCH', body: {note: n}}); toast('Note added'); if (box.value.trim() === n) box.value = ''; if (box.isConnected) notes(); });
   }
   $('#btnCompare').onclick = () => { const l = store.get('compare', []); if (!l.some(x => x.county === s.county && x.apn === s.apn)) l.push({county: s.county, apn: s.apn, ...targetOf(t), strategy: strat ? 'develop_and_sell_lots' : undefined}); store.set('compare', l.slice(-6)); location.hash = '#/compare'; };
   $('#btnGis').onclick = () => download('/api/export', {format: $('#gisFmt').value, rows: [{county: s.county, apn: s.apn, lon: s.lon, lat: s.lat, acres: s.acres, readiness: s.readiness, verdict: s.verdict, components: s.components, reasons: s.reasons, highlights: s.facts.slice(0, 6), penalties: s.penalties}]}, `acre-${s.county}-${s.apn}`);
@@ -870,9 +961,9 @@ async function knowledgeView() {
 const RSTATE = {unknown: 'stage', requested: 'inv', received: 'inv', verified: 'go'};
 const rpill = st => `<span class="pill ${RSTATE[st] || 'stage'}">${esc(st)}</span>`;
 async function loadResearch(s, t) {
-  const card = $('#researchCard'); if (!card) return;
-  let r; try { r = await api(apath(s) + '/research' + tq(t)); } catch (e) { card.innerHTML = `<h2 id="researchH" style="margin:0 0 6px">Investigate</h2><p class="small mute">${esc(e.message)}</p>`; return; }
-  if (!document.contains(card)) return;
+  const card = $('#researchCard'); if (!card) return; const own = turnOf(card);
+  let r; try { r = await api(apath(s) + '/research' + tq(t)); } catch (e) { if (own()) card.innerHTML = `<h2 id="researchH" style="margin:0 0 6px">Investigate</h2><p class="small mute">${esc(e.message)}</p>`; return; }
+  if (!own()) return;
   const canEdit = ['admin', 'analyst'].includes(ME.user.role); const p = r.progress; const showAll = !!card.dataset.all;
   const rows = r.plan.filter(q => showAll || q.status !== 'verified');
   const row = q => `<tr data-key="${esc(q.key)}"><td>${rpill(q.status)}${q.basis ? `<div class="mute">${esc(q.basis)}</div>` : ''}</td><td><span class="up mute">${esc(q.component)}</span><div>${esc(q.question)}</div>${onFile(q, 'answer') ? `<div class="mute">Answer: ${esc(String(q.answer || NOT_SHOWN).slice(0, 200))}${q.source ? ` — ${esc(q.source)}` : onFile(q, 'source') ? ` — its source ${NOT_SHOWN}` : ''}</div>` : ''}</td><td>${esc(q.authority)}</td><td><span class="chip static">${esc(r.methods[q.method] || q.method)}</span><div class="mute">${esc(q.how || '')}</div></td>
@@ -887,9 +978,9 @@ async function loadResearch(s, t) {
   card.querySelectorAll('.rverify').forEach(b => b.onclick = () => { const v = $('#verifyCard'); if (v) { v.scrollIntoView({behavior: 'smooth', block: 'start'}); v.querySelector('h2')?.focus?.(); } });
   if (!canEdit) return;
   const reload = () => loadResearch(s, t);
-  $('#invGo').onclick = async () => { const b = $('#invGo'); b.disabled = true; b.textContent = 'Investigating…'; try { const x = await api(apath(s) + '/investigate', {body: {use: t.use}});
-    toast(`${x.questions} questions: ${x.letters_drafted.length} letter${x.letters_drafted.length === 1 ? '' : 's'} drafted, ${x.tasks_set} task${x.tasks_set === 1 ? '' : 's'} set${x.already ? `, ${x.already} already in hand` : ''}`, 6000); route(); } catch (e) { toast(e.message, 5000); b.disabled = false; b.textContent = 'Investigate site'; } };
-  card.querySelectorAll('.rgo').forEach(b => b.onclick = async () => { try { await api(`/api/research/${b.dataset.id}`, {method: 'PATCH', body: {status: b.dataset.st, was: r.plan.find(x => x.research_id === +b.dataset.id)?.row_status}}); reload(); } catch (e) { toast(e.message, 5000); } });
+  $('#invGo').onclick = press(async (own, b) => { b.textContent = 'Investigating…'; try { const x = await api(apath(s) + '/investigate' + tq(t), {body: {use: t.use}});
+    toast(`${x.questions} questions: ${x.letters_drafted.length} letter${x.letters_drafted.length === 1 ? '' : 's'} drafted, ${x.tasks_set} task${x.tasks_set === 1 ? '' : 's'} set${x.already ? `, ${x.already} already in hand` : ''}`, 6000); own.done(() => { reload(); loadVerify(s, t); loadAcquisition(s, t); }, true); } finally { b.textContent = 'Investigate site'; } });
+  card.querySelectorAll('.rgo').forEach(b => b.onclick = press(async own => { await api(`/api/research/${b.dataset.id}`, {method: 'PATCH', body: {status: b.dataset.st, was: r.plan.find(x => x.research_id === +b.dataset.id)?.row_status}}); own.done(reload); }));
   card.querySelectorAll('.rans').forEach(b => b.onclick = () => {
     const q = r.plan.find(x => x.research_id === +b.dataset.id);
     openDrawer(`<h2 style="margin-top:0">Record the answer</h2><p class="small">${esc(q.question)}</p><p class="small mute">${esc(q.authority)} — ${esc(q.how || '')}</p>
@@ -897,24 +988,23 @@ async function loadResearch(s, t) {
       <label class="small mute" style="display:block;margin-top:8px">The source (the document, the office, the person, the date) — needed to verify</label><input id="rsrc" value="${esc(q.source || '')}" style="width:100%">${keptNote(q, 'source')}
       <label class="small" style="display:block;margin-top:8px"><input type="checkbox" id="rver" ${q.status === 'received' && (q.source || (q.left_out || []).includes('source')) ? 'checked' : ''}> Verified — the source is on file</label>
       <div style="margin-top:10px"><button class="pri sm" id="rsave">Save</button></div>`);
-    $('#rsave').onclick = async () => { const verify = $('#rver').checked, send = x => api(`/api/research/${q.research_id}`, {method: 'PATCH', body: {...x, ...(verify ? {seen: q.updated} : {})}}); try {
+    $('#rsave').onclick = press(async own => { const verify = $('#rver').checked, send = x => api(`/api/research/${q.research_id}`, {method: 'PATCH', body: {...x, ...(verify ? {seen: q.updated} : {})}});
       const body = {answer: unlessLeft(q, 'answer', $('#ra').value), source: unlessLeft(q, 'source', $('#rsrc').value)};
       if (q.row_status !== 'received' && q.row_status !== 'verified') { body.status = 'received'; }
       if (anySent(body)) asFiled(q, await send(body), 'row_status');                 // (the second save may be refused, for want of a source, and pressed again)
       if (verify) await send({status: 'verified'});
-      toast(verify ? 'Verified' : 'Answer recorded'); closeDrawer(); route(); } catch (e) { toast(e.message, 5000); } }; });
+      toast(verify ? 'Verified' : 'Answer recorded'); own.done(reload, true); }); });
 }
 
 /* ----------------------------------------------------------- acquisition --- */
 const OSTATE = {draft: 'stage', sent: 'inv', countered: 'inv', accepted: 'go', rejected: 'nogo', expired: 'stage', withdrawn: 'stage'};
 const opill = st => `<span class="pill ${OSTATE[st] || 'stage'}">${esc(st)}</span>`;
 const apath = s => `/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}`;
-const dateIn = ts => ts ? new Date(ts * 1000).toISOString().slice(0, 10) : '';
 async function loadAcquisition(s, t) {
-  const card = $('#acqCard'); if (!card) return;
+  const card = $('#acqCard'); if (!card) return; const own = turnOf(card);
   if (ME.user.role === 'external') { card.innerHTML = `<h2 id="acqH" style="margin:0 0 6px">Acquisition</h2><p class="small mute">The negotiation is the client's; the pipeline stage above is what a consultant sees.</p>`; return; }
-  let a; try { a = await api(apath(s) + '/acquisition' + tq(t), {quiet: true}); } catch (e) { card.innerHTML = `<h2 id="acqH" style="margin:0 0 6px">Acquisition</h2><p class="small mute">${esc(e.message)}${ME.user.role === 'external' ? ' — the negotiation is the client\'s; the pipeline stage above is what a consultant sees.' : ''}</p>`; return; }
-  if (!document.contains(card)) return;
+  let a; try { a = await api(apath(s) + '/acquisition' + tq(t), {quiet: true}); } catch (e) { if (!own()) return; if (typed(card)) { toast(e.message, 5000); return; } card.innerHTML = `<h2 id="acqH" style="margin:0 0 6px">Acquisition</h2><p class="small mute">${esc(e.message)}${ME.user.role === 'external' ? ' — the negotiation is the client\'s; the pipeline stage above is what a consultant sees.' : ''}</p>`; return; }
+  if (!own()) return;
   const canEdit = ['admin', 'analyst'].includes(ME.user.role); const h = a.history; const sg = a.suggested; const byId = {}; a.offers.forEach(o => byId[o.id] = o);
   const cname = id => { const c = a.contacts.find(x => x.id === id); return c ? c.name : ''; };
   const row = o => `<tr data-id="${o.id}"><td class="n">${h.rounds.find(r => r.id === o.id)?.round || ''}</td><td>${esc(a.kinds[o.kind] || o.kind)}<div class="mute small">${o.direction === 'out' ? 'ours' : 'theirs'}${o.contact_id ? ' · ' + esc(cname(o.contact_id)) : ''}${o.parent_id ? ` · answers #${byId[o.parent_id] ? h.rounds.find(r => r.id === o.parent_id)?.round : o.parent_id}` : ''}</div></td><td class="n"><b>${money(o.price)}</b>${o.per_acre ? `<div class="mute small">${money(o.per_acre)}/ac</div>` : ''}</td><td>${opill(o.status)}</td><td class="small">${o.sent_at ? day(o.sent_at) : day(o.created)}${o.expires_at && ['sent', 'countered'].includes(o.status) ? `<div class="mute">expires ${day(o.expires_at)}</div>` : ''}${o.responded_at ? `<div class="mute">answered ${day(o.responded_at)}</div>` : ''}</td>
@@ -926,9 +1016,9 @@ async function loadAcquisition(s, t) {
       accepted: `<button class="sm ogo" data-id="${o.id}" data-st="withdrawn">Withdraw</button>`,
       rejected: `<button class="sm ogo" data-id="${o.id}" data-st="draft">Reopen</button>`, expired: `<button class="sm ogo" data-id="${o.id}" data-st="draft">Reopen</button>`, withdrawn: `<button class="sm ogo" data-id="${o.id}" data-st="draft">Reopen</button>`}[o.status] || '') : ''}</td></tr>`;
   const live = a.offers.filter(o => o.status !== 'withdrawn'); const gone = a.offers.length - live.length;
-  const tRow = k => `<li class="${k.overdue ? 'overdue' : ''}${k.done_at ? ' done' : ''}"><label class="row small"><input type="checkbox" class="tdone" data-id="${k.id}" ${k.done_at ? 'checked' : ''} ${canEdit ? '' : 'disabled'}> <span>${esc(k.title)}</span><span class="mute">${k.due_at ? (k.overdue ? 'overdue · ' : 'due ') + day(k.due_at) : 'no date'}${k.assignee ? ' · ' + esc(k.assignee) : ''}</span>${canEdit ? `<button class="sm tdel right" data-id="${k.id}" aria-label="Remove task ${esc(k.title)}">×</button>` : ''}</label></li>`;
+  const tRow = k => `<li class="${k.overdue ? 'overdue' : ''}${k.done_at ? ' done' : ''}"><label class="row small"><input type="checkbox" class="tdone" data-id="${k.id}" ${k.done_at ? 'checked' : ''} ${canEdit ? '' : 'disabled'}> <span>${esc(k.title)}</span><span class="mute">${k.due_at ? (k.overdue ? 'overdue · ' : 'due ') + dueDay(k.due_at) : 'no date'}${k.assignee ? ' · ' + esc(k.assignee) : ''}</span>${canEdit ? `<button class="sm tdel right" data-id="${k.id}" aria-label="Remove task ${esc(k.title)}">×</button>` : ''}</label></li>`;
   const openT = a.tasks.filter(k => !k.done_at); const doneT = a.tasks.filter(k => k.done_at);
-  card.innerHTML = `<h2 id="acqH" style="margin:0 0 6px">Acquisition</h2>
+  rewrite(card, `<h2 id="acqH" style="margin:0 0 6px">Acquisition</h2>
     <p class="small mute">The deal on this parcel: the letters, the counters, the people, the calls and the deadlines. Names and addresses stay in this workspace — the memo and every export carry the figures and the dates only.</p>
     ${h.n ? `<p class="small">${h.our_last ? `<b>Ours:</b> ${money(h.our_last.price)}${h.our_last.per_acre ? ` (${money(h.our_last.per_acre)}/ac)` : ''} ${opill(h.our_last.status)} ${esc(h.our_last.date)}` : ''}${h.their_last ? ` · <b>Theirs:</b> ${money(h.their_last.price)} ${esc(h.their_last.date)}` : ''}${h.gap != null ? ` · <b>gap</b> ${money(h.gap)} (${h.gap_pct > 0 ? '+' : ''}${Math.round(h.gap_pct * 100)}%)` : ''} · ${h.n} round${h.n === 1 ? '' : 's'} over ${h.days || 0} day${h.days === 1 ? '' : 's'}${h.accepted ? ` · <span class="pill go">accepted at ${money(h.accepted.price)}</span>` : ''}</p>
     <div class="tbl"><table class="small"><caption class="sr">Offers and counters on this parcel</caption><thead><tr><th class="n">#</th><th>Letter</th><th class="n">Price</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead><tbody>${live.map(row).join('')}</tbody></table></div>${gone ? `<p class="small mute">${gone} withdrawn</p>` : ''}` : '<p class="small mute">No offer on file for this parcel yet.</p>'}
@@ -942,13 +1032,12 @@ async function loadAcquisition(s, t) {
     ${canEdit ? `<form id="ctForm" class="row" aria-label="Add a contact"><select id="ctRole" aria-label="Role">${Object.entries(a.roles).map(([k, l]) => `<option value="${k}">${esc(l)}</option>`).join('')}</select><input id="ctName" placeholder="Name" required style="width:150px"><input id="ctOrg" placeholder="Organisation" style="width:140px"><input id="ctEmail" placeholder="Email" type="email" style="width:160px"><input id="ctPhone" placeholder="Phone" style="width:110px"><button class="sm" type="submit">Add</button></form>` : ''}
     <h3 style="margin:10px 0 4px">Communications${a.comms.length ? ` <span class="mute small">${a.comms.length}</span>` : ''}</h3>
     ${a.comms.length ? `<ul class="t small" id="cmList">${a.comms.slice(0, 12).map(c => `<li data-id="${c.id}"><span class="mute">${day(c.at)}</span> <b>${esc(c.kind)}${c.direction ? ' ' + c.direction : ''}</b>${c.contact_id ? ' · ' + esc(cname(c.contact_id)) : ''} — ${esc(c.summary)}${c.user ? ` <span class="mute">(${esc(c.user)})</span>` : ''}${canEdit ? ` <button class="sm cmdel" data-id="${c.id}" aria-label="Remove entry">×</button>` : ''}</li>`).join('')}</ul>` : '<p class="small mute">Nothing logged yet.</p>'}
-    ${canEdit ? `<form id="cmForm" class="row" aria-label="Log a communication"><select id="cmKind" aria-label="Kind">${a.comm_kinds.map(k => `<option value="${k}">${k}</option>`).join('')}</select><select id="cmDir" aria-label="Direction"><option value="out">out</option><option value="in">in</option><option value="">—</option></select><select id="cmWho" aria-label="With whom"><option value="">anyone</option>${a.contacts.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><input id="cmSum" placeholder="What was said, in a line" style="flex:1;min-width:180px" required><button class="sm" type="submit">Log</button></form>` : ''}`;
+    ${canEdit ? `<form id="cmForm" class="row" aria-label="Log a communication"><select id="cmKind" aria-label="Kind">${a.comm_kinds.map(k => `<option value="${k}">${k}</option>`).join('')}</select><select id="cmDir" aria-label="Direction"><option value="out">out</option><option value="in">in</option><option value="">—</option></select><select id="cmWho" aria-label="With whom"><option value="">anyone</option>${a.contacts.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><input id="cmSum" placeholder="What was said, in a line" style="flex:1;min-width:180px" required><button class="sm" type="submit">Log</button></form>` : ''}`);
   labelControls(card);
-  card.querySelectorAll('.tdone').forEach(b => b.onchange = async () => { try { await api(`/api/tasks/${b.dataset.id}`, {method: 'PATCH', body: {done: b.checked}}); loadAcquisition(s, t); } catch (e) { toast(e.message, 5000); } });
-  if (!canEdit) return;
   const reload = () => loadAcquisition(s, t);
-  const move = async (id, st) => { try { await api(`/api/offers/${id}`, {method: 'PATCH', body: {status: st}}); toast(`Now ${st}`); closeDrawer(); if (['sent', 'accepted'].includes(st)) route(); else reload(); } catch (e) { toast(e.message, 5000); } };
-  card.querySelectorAll('.ogo').forEach(b => b.onclick = () => move(b.dataset.id, b.dataset.st));
+  card.querySelectorAll('.tdone').forEach(b => b.onchange = press(async own => { await api(`/api/tasks/${b.dataset.id}`, {method: 'PATCH', body: {done: b.checked}}); own.done(reload); }));
+  if (!canEdit) return;
+  card.querySelectorAll('.ogo').forEach(b => b.onclick = press(async own => { const st = b.dataset.st; await api(`/api/offers/${b.dataset.id}`, {method: 'PATCH', body: {status: st}}); toast(`Now ${st}`); own.done(reload, ['sent', 'accepted'].includes(st)); }));
   const conOpts = (chosen) => sg.contingencies.map(c => `<label class="small" style="display:block"><input type="checkbox" class="ocon" value="${esc(c.key)}" ${chosen.includes(c.key) ? 'checked' : ''}> <b>${esc(c.label)}</b> — ${esc(c.why)}</label>`).join('');
   const whoOpts = (sel) => `<option value="">— no contact yet —</option>` + a.contacts.map(c => `<option value="${c.id}" ${c.id === sel ? 'selected' : ''}>${esc(c.name)} (${esc(a.roles[c.role] || c.role)})</option>`).join('');
   const drawerForm = (title, o, fields) => openDrawer(`<h2 style="margin-top:0">${esc(title)}</h2><form id="oForm" class="grid" style="gap:8px">${fields}<div class="row"><button class="pri sm" type="submit">Save</button></div></form>`);
@@ -960,35 +1049,36 @@ async function loadAcquisition(s, t) {
        <div class="row">${numField('oFeas', 'Feasibility (days)', sg.feasibility_days, 1)}${numField('oClose', 'Closing after (days)', sg.closing_days, 1)}${numField('oExp', 'Open for (business days)', sg.expires_days, 1)}</div>
        <label class="small">To (the contact the letter addresses)<select id="oWho">${whoOpts(null)}</select></label><label class="small">Buyer, as signed<input id="oBuyer" value="${esc(a.buyer)}" style="width:100%"></label>
        <div class="small"><b>Conditions</b> — from the site's facts; untick what the contract will not carry</div>${conOpts(sg.contingencies.map(c => c.key))}<label class="small">Note (carried into the response letters)<input id="oNote" style="width:100%"></label>`);
-    $('#oForm').onsubmit = async e => { e.preventDefault(); try {
-      const r = await api(apath(s) + '/offers', {body: {kind, direction: 'out', price: +$('#oPrice').value, acres: +$('#oAcres').value || null, earnest: +$('#oEarnest').value, option_fee: +$('#oOption').value, feasibility_days: +$('#oFeas').value, closing_days: +$('#oClose').value, expires_days: +$('#oExp').value,
+    $('#oForm').onsubmit = press(async own => {
+      const r = await api(apath(s) + '/offers' + tq(t), {body: {kind, direction: 'out', price: +$('#oPrice').value, acres: +$('#oAcres').value || null, earnest: +$('#oEarnest').value, option_fee: +$('#oOption').value, feasibility_days: +$('#oFeas').value, closing_days: +$('#oClose').value, expires_days: +$('#oExp').value,
         contact_id: $('#oWho').value ? +$('#oWho').value : null, buyer: $('#oBuyer').value, note: $('#oNote').value, contingencies: [...document.querySelectorAll('.ocon:checked')].map(x => x.value), use: t.use}});
-      toast(`Draft saved at ${money(r.price)}`); closeDrawer(); reload(); } catch (e2) { toast(e2.message, 5000); } }; });
-  card.querySelectorAll('.oedit').forEach(b => b.onclick = async () => {
-    const o = byId[+b.dataset.id]; let letter; try { const l = await api(`/api/offers/${o.id}/letter`, {raw: true}); if (!l.ok) throw l; letter = await l.text(); } catch (e) { toast('The letter could not be read: open the form again', 5000); return; }   // (the form saves the letter it holds: opened without it, it would save an empty one)
+      toast(`Draft saved at ${money(r.price)}`); own.done(reload); }); });
+  card.querySelectorAll('.oedit').forEach(b => b.onclick = press(async () => {
+    const o = byId[+b.dataset.id], mine = nextSheet(); let letter; try { const l = await api(`/api/offers/${o.id}/letter`, {raw: true}); if (!l.ok) throw l; letter = await l.text(); } catch (e) { toast('The letter could not be read: open the form again', 5000); return; }   // (the form saves the letter it holds: opened without it, it would save an empty one)
+    if (!mine()) return;
     drawerForm(`Edit ${(a.kinds[o.kind] || o.kind).toLowerCase()} #${h.rounds.find(r => r.id === o.id)?.round || ''}`, o,
       `${numField('oPrice', 'Price $', o.price)}${numField('oAcres', 'Acres', o.acres, 0.1)}${numField('oEarnest', 'Earnest money $', o.earnest)}${numField('oOption', 'Termination-option fee $', o.option_fee, 500)}
        <div class="row">${numField('oFeas', 'Feasibility (days)', o.feasibility_days, 1)}${numField('oClose', 'Closing after (days)', o.closing_days, 1)}${numField('oExp', 'Open for (business days)', o.expires_days, 1)}</div>
        <label class="small">To<select id="oWho">${whoOpts(o.contact_id)}</select></label><label class="small">Note<input id="oNote" value="${esc(o.note || '')}" style="width:100%"></label>
        <label class="small">The letter (edit freely; the terms above are the record)<textarea id="oLetter" style="width:100%;min-height:260px;font-family:ui-monospace,monospace">${esc(letter)}</textarea></label>`);
-    $('#oForm').onsubmit = async e => { e.preventDefault(); try {
+    $('#oForm').onsubmit = press(async own => {
       await api(`/api/offers/${o.id}`, {method: 'PATCH', body: {price: +$('#oPrice').value, acres: +$('#oAcres').value || null, earnest: +$('#oEarnest').value, option_fee: +$('#oOption').value, feasibility_days: +$('#oFeas').value, closing_days: +$('#oClose').value, expires_days: +$('#oExp').value,
         contact_id: $('#oWho').value ? +$('#oWho').value : null, note: $('#oNote').value, letter: $('#oLetter').value}});
-      toast('Draft saved'); closeDrawer(); reload(); } catch (e2) { toast(e2.message, 5000); } }; });
+      toast('Draft saved'); own.done(reload); }); }));
   const counterDrawer = (parent, direction) => {
     drawerForm(direction === 'in' ? `Record their counter to ${money(parent.price)}` : `Respond to their ${money(parent.price)}`, parent,
       `${numField('oPrice', direction === 'in' ? 'Their price $' : 'Our price $', direction === 'in' ? '' : (h.our_last ? h.our_last.price : sg.price))}<label class="small">${direction === 'in' ? 'From' : 'To'}<select id="oWho">${whoOpts(parent.contact_id)}</select></label><label class="small">Note (${direction === 'in' ? 'their other terms' : 'what else changed'})<input id="oNote" style="width:100%"></label>`);
-    $('#oForm').onsubmit = async e => { e.preventDefault(); try {
-      const r = await api(apath(s) + '/offers', {body: {kind: 'counter', direction, parent_id: parent.id, price: +$('#oPrice').value, contact_id: $('#oWho').value ? +$('#oWho').value : null, note: $('#oNote').value, buyer: a.buyer, use: t.use}});
-      toast(direction === 'in' ? `Counter recorded at ${money(r.price)}` : `Response drafted at ${money(r.price)} — mark it sent when it goes`); closeDrawer(); reload(); } catch (e2) { toast(e2.message, 5000); } }; };
+    $('#oForm').onsubmit = press(async own => {
+      const r = await api(apath(s) + '/offers' + tq(t), {body: {kind: 'counter', direction, parent_id: parent.id, price: +$('#oPrice').value, contact_id: $('#oWho').value ? +$('#oWho').value : null, note: $('#oNote').value, buyer: a.buyer, use: t.use}});
+      toast(direction === 'in' ? `Counter recorded at ${money(r.price)}` : `Response drafted at ${money(r.price)} — mark it sent when it goes`); own.done(reload); }); };
   card.querySelectorAll('.ocounter').forEach(b => b.onclick = () => counterDrawer(byId[+b.dataset.id], 'in'));
   card.querySelectorAll('.orespond').forEach(b => b.onclick = () => counterDrawer(byId[+b.dataset.id], 'out'));
-  $('#taskForm').onsubmit = async e => { e.preventDefault(); try { await api(apath(s) + '/tasks', {body: {title: $('#tkTitle').value, due_at: $('#tkDue').value || null, kind: $('#tkKind').value}}); reload(); } catch (e2) { toast(e2.message, 5000); } };
-  card.querySelectorAll('.tdel').forEach(b => b.onclick = async () => { await api(`/api/tasks/${b.dataset.id}`, {method: 'DELETE'}); reload(); });
-  $('#ctForm').onsubmit = async e => { e.preventDefault(); try { await api(apath(s) + '/contacts', {body: {role: $('#ctRole').value, name: $('#ctName').value, org: $('#ctOrg').value, email: $('#ctEmail').value, phone: $('#ctPhone').value}}); reload(); } catch (e2) { toast(e2.message, 5000); } };
-  card.querySelectorAll('.cdel').forEach(b => b.onclick = async () => { await api(`/api/contacts/${b.dataset.id}`, {method: 'DELETE'}); reload(); });
-  $('#cmForm').onsubmit = async e => { e.preventDefault(); try { await api(apath(s) + '/comms', {body: {kind: $('#cmKind').value, direction: $('#cmDir').value, contact_id: $('#cmWho').value ? +$('#cmWho').value : null, summary: $('#cmSum').value}}); toast('Logged'); if ($('#cmDir').value === 'out') route(); else reload(); } catch (e2) { toast(e2.message, 5000); } };
-  card.querySelectorAll('.cmdel').forEach(b => b.onclick = async () => { await api(`/api/comms/${b.dataset.id}`, {method: 'DELETE'}); reload(); });
+  $('#taskForm').onsubmit = press(async own => { await api(apath(s) + '/tasks', {body: {title: $('#tkTitle').value, due_at: $('#tkDue').value || null, kind: $('#tkKind').value}}); own.done(reload); });
+  card.querySelectorAll('.tdel').forEach(b => b.onclick = press(async own => { await api(`/api/tasks/${b.dataset.id}`, {method: 'DELETE'}); own.done(reload); }));
+  $('#ctForm').onsubmit = press(async own => { await api(apath(s) + '/contacts', {body: {role: $('#ctRole').value, name: $('#ctName').value, org: $('#ctOrg').value, email: $('#ctEmail').value, phone: $('#ctPhone').value}}); own.done(reload); });
+  card.querySelectorAll('.cdel').forEach(b => b.onclick = press(async own => { await api(`/api/contacts/${b.dataset.id}`, {method: 'DELETE'}); own.done(reload); }));
+  $('#cmForm').onsubmit = press(async own => { const direction = $('#cmDir').value; await api(apath(s) + '/comms', {body: {kind: $('#cmKind').value, direction, contact_id: $('#cmWho').value ? +$('#cmWho').value : null, summary: $('#cmSum').value}}); toast('Logged'); own.done(reload, direction === 'out'); });
+  card.querySelectorAll('.cmdel').forEach(b => b.onclick = press(async own => { await api(`/api/comms/${b.dataset.id}`, {method: 'DELETE'}); own.done(reload); }));
 }
 
 /* ------------------------------------------------------------ data room --- */
@@ -996,23 +1086,21 @@ const SEV = {blocking: 'nogo', material: 'inv', minor: 'stage', good: 'go'};
 // what a paper names and the reader did not count: each with its sentence, since a reader can take one the wrong way
 const namedOnly = d => (d.passed || []).length ? `<details class="small passed"><summary>Named, and not counted as a finding (${d.passed.length})</summary><p class="mute" style="margin:4px 0">The reader takes it that the paper denies these, or only says what was looked for. Read each sentence before you rely on that.</p><ul class="t small">${d.passed.map(f => `<li>${esc(f.label)}${f.count > 1 ? ` <span class="mute">×${f.count}</span>` : ''}<div class="mute" style="margin-left:8px">“${esc(f.excerpt)}”</div></li>`).join('')}</ul></details>` : '';
 async function loadRoom(s) {
-  const card = $('#roomCard'); if (!card) return;
-  let r; try { r = await api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/documents`); } catch (e) { card.innerHTML = `<h2 id="roomH" style="margin:0 0 6px">Data room</h2><p class="small mute">${esc(e.message)}</p>`; return; }
+  const card = $('#roomCard'); if (!card) return; const own = turnOf(card);
+  let r; try { r = await api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/documents`); } catch (e) { if (!own()) return; if (typed(card)) { toast(e.message, 5000); return; } card.innerHTML = `<h2 id="roomH" style="margin:0 0 6px">Data room</h2><p class="small mute">${esc(e.message)}</p>`; return; }
+  if (!own()) return;
   const canEdit = ['admin', 'analyst'].includes(ME.user.role); const K = r.kinds;
-  card.innerHTML = `<h2 id="roomH" style="margin:0 0 6px">Data room</h2>
-    <p class="small mute">The papers a deal produces — the title commitment, the survey, the Phase I, the geotechnical, the letters — read for the easements, the reservations, the liens, the conditions and the refusals in them. A finding moves the score and alerts the team; the excerpts stay in the room. ${r.summary ? '<b>' + esc(r.summary) + '</b>' : ''}</p>
+  rewrite(card, `<h2 id="roomH" style="margin:0 0 6px">Data room</h2>
+    <p class="small mute">The papers a deal produces — the title commitment, the survey, the Phase I, the geotechnical, the letters — read for the easements, the reservations, the liens, the conditions and the refusals in them. ${pres() ? 'A finding alerts the team' : 'A finding moves the score and alerts the team'}; the excerpts stay in the room. ${r.summary ? '<b>' + esc(r.summary) + '</b>' : ''}</p>
     ${r.documents.length ? `<ul class="t" id="docList">${r.documents.map(d => `<li><div class="row"><b>${esc(K[d.kind] || d.kind)}</b><a class="small" href="/api/documents/${d.id}">${esc(d.name)}</a><span class="small mute">${fmt(d.size / 1024)} KB · ${when(d.uploaded)} · ${d.text_chars < 50 ? 'no text layer read' : fmt(d.text_chars) + ' characters read (' + esc(d.method) + ')'}</span></div>
       ${(d.findings || []).length ? `<ul class="t small">${d.findings.map(f => `<li><span class="pill ${SEV[f.severity] || 'stage'}">${esc(f.severity)}</span> ${esc(f.label)}${f.count > 1 ? ` <span class="mute">×${f.count}</span>` : ''}${f.excerpt ? `<div class="mute" style="margin-left:8px">${f.excerpt === NOT_SHOWN ? `its words ${NOT_SHOWN}` : `…${esc(f.excerpt)}…`}</div>` : ''}</li>`).join('')}</ul>` : d.not_shown ? '' : '<p class="small mute" style="margin:4px 0">nothing the reader flags</p>'}${d.not_shown ? `<p class="small mute" style="margin:4px 0">${d.not_shown} ${(d.findings || []).length ? 'more ' : ''}finding${d.not_shown === 1 ? '' : 's'} ${NOT_SHOWN}</p>` : ''}${namedOnly(d)}</li>`).join('')}</ul>` : '<p class="small mute">No document on file for this parcel yet.</p>'}
-    ${canEdit ? `<form id="docForm" class="row" style="margin-top:8px" aria-label="Add a document"><label class="small">Kind <select id="docKind">${Object.entries(K).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}</select></label><label class="small"><span class="sr">File</span><input type="file" id="docFile" accept=".pdf,.txt,.docx,.md"></label><button class="pri sm" type="submit">Add to the room</button><span class="small mute">PDF, Word or text, up to 20 MB; read for its text, never rendered</span></form>` : ''}`;
+    ${canEdit ? `<form id="docForm" class="row" style="margin-top:8px" aria-label="Add a document"><label class="small">Kind <select id="docKind">${Object.entries(K).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}</select></label><label class="small"><span class="sr">File</span><input type="file" id="docFile" accept=".pdf,.txt,.docx,.md"></label><button class="pri sm" type="submit">Add to the room</button><span class="small mute">PDF, Word or text, up to 20 MB; read for its text, never rendered</span></form>` : ''}`);
   labelControls(card);
   if (!canEdit) return;
-  if (!document.contains(card)) return;
-  $('#docForm').onsubmit = e => { e.preventDefault(); const f = $('#docFile').files[0]; if (!f) { toast('Pick a file'); return; }
+  $('#docForm').onsubmit = press(async own => { const f = $('#docFile').files[0], kind = $('#docKind').value; if (!f) { toast('Pick a file'); return; }
     if (f.size > 20 * 1024 * 1024) { toast('Files up to 20 MB', 4000); return; }
-    const rd = new FileReader();
-    rd.onload = async () => { try { const out = await api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/documents`, {body: {kind: $('#docKind').value, name: f.name, content_b64: String(rd.result).split(',')[1] || ''}});
-        toast(out.findings.length || out.not_shown ? `Read: ${out.summary}` : 'Added — nothing the reader flags'); route(); } catch (err) { toast(err.message, 5000); } };
-    rd.readAsDataURL(f); };
+    const out = await api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/documents`, {body: {kind, name: f.name, content_b64: await base64Of(f)}});
+    toast(out.findings.length || out.not_shown ? `Read: ${out.summary}` : 'Added — nothing the reader flags'); own.done(() => loadRoom(s), true); });
 }
 
 /* ------------------------------------------------------------ scenarios --- */
@@ -1029,9 +1117,10 @@ function renderScenario(out, r) {
     <p class="small mute">${v.shared} of the base Tier 1 stay. ${v.note ? esc(v.note) : ''} Press Apply to work in this scenario: the tables, the memo and the exports then carry it, and a search saved from there is kept as you asked it.</p>`;
 }
 async function loadSiteScenarios(s, t) {
-  const box = $('#scenOut'); box.innerHTML = '<p class="small mute">Running the engine against each target…</p>';
+  const box = $('#scenOut'), own = turnOf(box); box.innerHTML = '<p class="small mute">Running the engine against each target…</p>';     // of two runs the last one asked for is shown
   const q = new URLSearchParams({use: t.use || ''}); if ($('#scMw').value.trim()) q.set('load_mw', $('#scMw').value); if ($('#scAf').value.trim()) q.set('water_afy', $('#scAf').value); if (t.acres) { q.set('acres_min', t.acres[0]); q.set('acres_max', t.acres[1]); }
-  let r; try { r = await api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/scenarios.json?${q}`); } catch (e) { box.innerHTML = `<p class="small warn">${esc(e.message)}</p>`; return; }
+  let r; try { r = await api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/scenarios.json?${q}`); } catch (e) { if (own()) box.innerHTML = `<p class="small warn">${esc(e.message)}</p>`; return; }
+  if (!own()) return;
   const b = r.base_row || r.rows[0];
   box.innerHTML = `<div class="tbl"><table><thead><tr><th class="n">MW</th><th class="n">AF/yr</th><th class="n">Acre score</th><th>Verdict</th><th class="n">Power</th><th class="n">Water</th><th class="n">Dev.</th><th class="n">Budget</th><th class="n">Residual</th><th class="n">Open questions</th></tr></thead><tbody>
     ${r.rows.map(x => `<tr${x === b ? ' style="font-weight:600"' : ''}><td class="n">${fmt(x.load_mw)}</td><td class="n">${fmt(x.water_afy)}</td><td class="n">${sc(x.readiness)}${b && x !== b && x.readiness != null && b.readiness != null ? ` <span class="small ${x.readiness >= b.readiness ? 'ok' : 'warn'}">(${x.readiness - b.readiness >= 0 ? '+' : ''}${fmt(x.readiness - b.readiness, 1)})</span>` : ''}</td><td>${pill(x.verdict)}</td><td class="n">${sc(x.components.power)}</td><td class="n">${sc(x.components.water)}</td><td class="n">${sc(x.components.development)}</td><td class="n">${x.budget_total ? money(x.budget_total[0]) + '–' + money(x.budget_total[1]) : '—'}</td><td class="n">${x.residual ? money(x.residual[1]) : '—'}</td><td class="n">${x.confirm}${x.water_penalty ? ' <span class="small warn" title="' + esc(x.water_penalty) + '">water short</span>' : ''}</td></tr>`).join('')}</tbody></table></div>
@@ -1041,11 +1130,12 @@ async function loadSiteScenarios(s, t) {
 /* --------------------------------------------------------- feasibility --- */
 const pctf = v => (v === null || v === undefined) ? '—' : (v * 100).toFixed(1) + '%';
 async function runFeasibility(s, t) {
-  const body = $('#feasBody'); body.innerHTML = '<p class="small mute">Running the cases…</p>';
+  const body = $('#feasBody'), own = turnOf(body); body.innerHTML = '<p class="small mute">Running the cases…</p>';
   const deal = $('#fDeal').value; const q = new URLSearchParams({deal, use: t.use || ''}); if (t.load_mw) q.set('load_mw', t.load_mw); if (t.water_afy) q.set('water_afy', t.water_afy); if (t.acres) { q.set('acres_min', t.acres[0]); q.set('acres_max', t.acres[1]); }
   if ($('#fOffer').value) q.set('offer', $('#fOffer').value); if (deal === 'land') q.set('hold_months', $('#fHold').value); else q.set('hold_years', $('#fHold').value);
   q.set('ltc', $('#fLtc').value || 0); q.set('rate', $('#fRate').value || 0.09);
-  let r; try { r = await api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/underwrite.json?${q}`); } catch (e) { body.innerHTML = `<p class="small warn">${esc(e.message)}</p>`; return; }
+  let r; try { r = await api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/underwrite.json?${q}`); } catch (e) { if (own()) body.innerHTML = `<p class="small warn">${esc(e.message)}</p>`; return; }
+  if (!own()) return;
   if (!r || !r.underwriting) { body.innerHTML = `<p class="small mute">${esc(r?.why || 'No model.')}</p>`; return; }
   const u = r.underwriting; const C = u.cases; const canEdit = ['admin', 'analyst'].includes(ME.user.role);
   const row = (label, f) => `<tr><td>${label}</td>${['low', 'base', 'high'].map(k => `<td class="n">${f(C[k])}</td>`).join('')}</tr>`;
@@ -1059,7 +1149,7 @@ async function runFeasibility(s, t) {
     ${(u.text || []).slice(1).map(x => `<p class="small">${esc(x)}</p>`).join('')}${(u.notes || []).map(n => `<p class="small mute">${esc(n)}</p>`).join('')}
     ${canEdit ? `<div class="row"><input id="fName" placeholder="Name this model" style="width:220px"><button class="sm" id="fSave">Save to the site</button><span class="small mute">the memo and the pipeline carry the saved model</span></div>` : ''}`;
   labelControls(body);
-  if (canEdit) $('#fSave').onclick = async () => { try { const sv = await api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/models`, {body: {name: $('#fName').value, inputs: u.inputs, outputs: u}}); toast(`Saved: ${sv.name}`); } catch (e) { toast(e.message, 5000); } };
+  if (canEdit) $('#fSave').onclick = press(async () => { const sv = await api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/models`, {body: {name: $('#fName').value, inputs: u.inputs, outputs: u}}); toast(`Saved: ${sv.name}`); clear('#fName'); });
 }
 
 /* ------------------------------------------------------------ geometry --- */
@@ -1119,18 +1209,18 @@ function valuesHtml(s) {
 }
 
 async function loadMarket(s) {
-  const box = $('#marketBox'); if (!box) return;
+  const box = $('#marketBox'); if (!box) return; const own = turnOf(box);
   let r; try { r = await api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/market`); } catch (e) { return; }
-  if (!document.contains(box)) return;
+  if (!own()) return;
   const canEdit = ['admin', 'analyst'].includes(ME.user.role); const K = r.kinds || {};
   const feedBits = [r.feed && r.feed.asking ? 'an asking price' : '', r.feed && r.feed.last_sale ? 'a last sale' : '', r.feed && (r.feed.comps || []).length ? `${r.feed.comps.length} comps` : ''].filter(Boolean);
-  box.innerHTML = `${(r.facts || []).length ? `<h3 style="margin:12px 0 4px">Market facts on file</h3><ul class="t small" id="marketList">${r.facts.map(f => `<li>${esc(K[f.kind] || f.kind)}: ${money(f.price)}${f.per_acre ? ` (${money(f.per_acre)}/ac)` : ''}${f.date ? ` · ${esc(f.date)}` : ''} · ${f.source === NOT_SHOWN ? 'source ' : ''}${esc(f.source)}${f.licence ? ` · ${f.licence === NOT_SHOWN ? 'licence ' : ''}${esc(f.licence)}` : ''}${canEdit ? ` <button type="button" class="small" data-del="${f.id}" aria-label="Remove this market fact">remove</button>` : ''}</li>`).join('')}</ul>` : ''}
+  rewrite(box, `${(r.facts || []).length ? `<h3 style="margin:12px 0 4px">Market facts on file</h3><ul class="t small" id="marketList">${r.facts.map(f => `<li>${esc(K[f.kind] || f.kind)}: ${money(f.price)}${f.per_acre ? ` (${money(f.per_acre)}/ac)` : ''}${f.date ? ` · ${esc(f.date)}` : ''} · ${f.source === NOT_SHOWN ? 'source ' : ''}${esc(f.source)}${f.licence ? ` · ${f.licence === NOT_SHOWN ? 'licence ' : ''}${esc(f.licence)}` : ''}${canEdit ? ` <button type="button" class="small" data-del="${f.id}" aria-label="Remove this market fact">remove</button>` : ''}</li>`).join('')}</ul>` : ''}
     ${feedBits.length ? `<p class="small mute">The operator's feed file also carries ${feedBits.join(', ')} for this parcel.</p>` : ''}
-    ${canEdit ? `<form id="marketForm" class="small" style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-top:8px" aria-label="Add a market fact"><label>Kind <select id="mkKind">${Object.entries(K).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}</select></label><label>Price $ <input id="mkPrice" type="number" min="1" step="1" style="width:120px"></label><label>$ an acre <input id="mkPpa" type="number" min="1" step="1" style="width:100px"></label><label>Acres <input id="mkAcres" type="number" min="0.1" step="0.1" style="width:90px"></label><label>Date <input id="mkDate" type="date"></label><label>Miles away <input id="mkDist" type="number" min="0" step="0.1" style="width:80px"></label><label>Source <input id="mkSource" placeholder="e.g. title company closing statement" style="width:220px" required></label><label>Licence <input id="mkLicence" placeholder="e.g. licensed:brokerage-2026" style="width:180px"></label><button type="submit">Add the fact</button></form><p class="small mute">A fact needs its source; a sale needs its date. Facts stay in this workspace and reach ${pres() ? 'the value ledger and the memo' : "the price card, the ledger, the budget's land line and the residual"}.</p>` : ''}`;
+    ${canEdit ? `<form id="marketForm" class="small" style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-top:8px" aria-label="Add a market fact"><label>Kind <select id="mkKind">${Object.entries(K).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}</select></label><label>Price $ <input id="mkPrice" type="number" min="1" step="1" style="width:120px"></label><label>$ an acre <input id="mkPpa" type="number" min="1" step="1" style="width:100px"></label><label>Acres <input id="mkAcres" type="number" min="0.1" step="0.1" style="width:90px"></label><label>Date <input id="mkDate" type="date"></label><label>Miles away <input id="mkDist" type="number" min="0" step="0.1" style="width:80px"></label><label>Source <input id="mkSource" placeholder="e.g. title company closing statement" style="width:220px" required></label><label>Licence <input id="mkLicence" placeholder="e.g. licensed:brokerage-2026" style="width:180px"></label><button type="submit">Add the fact</button></form><p class="small mute">A fact needs its source; a sale needs its date. Facts stay in this workspace and reach ${pres() ? 'the value ledger and the memo' : "the price card, the ledger, the budget's land line and the residual"}.</p>` : ''}`);
   labelControls(box);
   if (!canEdit) return;
-  box.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { try { await api(`/api/market/${b.dataset.del}`, {method: 'DELETE'}); toast('Removed'); route(); } catch (e) { toast(e.message, 5000); } });
-  box.querySelector('#marketForm').onsubmit = async e => { e.preventDefault(); try { const out = await api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/market`, {body: {kind: $('#mkKind').value, price: $('#mkPrice').value, price_per_acre: $('#mkPpa').value, acres: $('#mkAcres').value, date: $('#mkDate').value, distance_mi: $('#mkDist').value, source: $('#mkSource').value, licence: $('#mkLicence').value}}); toast(pres() ? 'Added' : `Added — the card's evidence is now ${out.tier || 'unchanged'}`); route(); } catch (err) { toast(err.message, 5000); } };
+  box.querySelectorAll('[data-del]').forEach(b => b.onclick = press(async own => { await api(`/api/market/${b.dataset.del}`, {method: 'DELETE'}); toast('Removed'); own.done(() => loadMarket(s), true); }));
+  box.querySelector('#marketForm').onsubmit = press(async own => { const out = await api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/market`, {body: {kind: $('#mkKind').value, price: $('#mkPrice').value, price_per_acre: $('#mkPpa').value, acres: $('#mkAcres').value, date: $('#mkDate').value, distance_mi: $('#mkDist').value, source: $('#mkSource').value, licence: $('#mkLicence').value}}); toast(pres() ? 'Added' : `Added — the card's evidence is now ${out.tier || 'unchanged'}`); own.done(() => loadMarket(s), true); });
 }
 
 async function loadChanges(s, years) {
@@ -1231,8 +1321,9 @@ function verifyFields(kind, kinds, r) {
   return (kinds[kind]?.result_fields || []).map(([k, label, type]) => `<label class="small mute" style="display:block;margin-top:8px">${esc(label)}<input class="vres" data-k="${esc(k)}" type="${type === 'number' ? 'number' : 'text'}" ${type === 'number' ? 'step="any"' : ''} value="${esc(r?.result?.[k] ?? '')}" style="width:100%"></label>`).join('');
 }
 async function loadVerify(s, t) {
-  const card = $('#verifyCard'); if (!card) return;
-  let v; try { v = await api(vpath(s)); } catch (e) { card.innerHTML = `<h2 id="verifyH" style="margin:0 0 6px">Verification</h2><p class="small mute">${esc(e.message)}</p>`; return; }
+  const card = $('#verifyCard'); if (!card) return; const own = turnOf(card);
+  let v; try { v = await api(vpath(s)); } catch (e) { if (own()) card.innerHTML = `<h2 id="verifyH" style="margin:0 0 6px">Verification</h2><p class="small mute">${esc(e.message)}</p>`; return; }
+  if (!own()) return;
   const canEdit = ['admin', 'analyst'].includes(ME.user.role);
   const kinds = v.kinds; const open = v.requests.filter(r => r.status !== 'withdrawn'); const gone = v.requests.filter(r => r.status === 'withdrawn');
   const row = r => `<li data-id="${r.id}"><div class="row">${vpill(r.status)}<b>${esc(kinds[r.kind]?.label || r.kind)}</b><span class="small mute">${esc(bothSaid(r.authority, '|') || 'authority not named')}${r.sent_at ? ' · sent ' + when(r.sent_at) : ''}${r.response_at ? ' · answered ' + when(r.response_at) : ''}</span></div>
@@ -1254,38 +1345,37 @@ async function loadVerify(s, t) {
   if (!canEdit) return;
   const reload = () => loadVerify(s, t);
   // a move says the state it was made from (`was`): one that a colleague has moved on meanwhile is not taken back
-  const move = async (id, st, extra = {}) => { try { await api(`/api/requests/${id}`, {method: 'PATCH', body: {status: st, was: v.requests.find(x => x.id === +id)?.status, ...extra}}); toast(`Now ${st}`); closeDrawer(); if (st === 'verified' || st === 'received') route(); else reload(); } catch (e) { toast(e.message, 5000); } };
-  card.querySelectorAll('.vgo').forEach(b => b.onclick = () => move(b.dataset.id, b.dataset.st));
+  const move = async (own, id, st, extra = {}) => { await api(`/api/requests/${id}`, {method: 'PATCH', body: {status: st, was: v.requests.find(x => x.id === +id)?.status, ...extra}}); toast(`Now ${st}`); own.done(reload, st === 'verified' || st === 'received'); };
+  card.querySelectorAll('.vgo').forEach(b => b.onclick = press(own => move(own, b.dataset.id, b.dataset.st)));
   card.querySelectorAll('.vdraft').forEach(b => b.onclick = () => {
     const p = v.suggested[+b.dataset.i];
     openDrawer(`<h2 style="margin-top:0">${esc(p.label)}</h2><label class="small mute">To (the authority)</label><input id="va" value="${esc(p.authority)}" style="width:100%"><label class="small mute" style="display:block;margin-top:8px">Recipient (name, email or address — never in the memo)</label><input id="vr" style="width:100%"><label class="small mute" style="display:block;margin-top:8px">The question</label><input id="vq" value="${esc(p.question || '')}" style="width:100%">${(p.left_out || []).includes('question') ? '<p class="small mute kept" style="margin:4px 0 0">The question, as the letter asks it, says more than this presentation shows. Left as it is, it is filed whole; what you type here replaces it.</p>' : ''}<label class="small mute" style="display:block;margin-top:8px">The letter</label><textarea id="vb" style="width:100%;min-height:260px;font-family:ui-monospace,monospace;font-size:12px">${esc(p.body)}</textarea><div class="row" style="margin-top:12px"><button class="pri" id="vsave">Save the draft</button><span class="small mute">A draft; mark it requested once it has gone out.</span></div>`);
-    $('#vsave').onclick = async () => { try { await api(vpath(s), {body: {kind: p.kind, authority: $('#va').value, recipient: $('#vr').value, question: $('#vq').value, body: $('#vb').value, use: t.use}}); toast('Draft saved'); closeDrawer(); reload(); } catch (e) { toast(e.message, 5000); } }; });
+    $('#vsave').onclick = press(async own => { await api(vpath(s), {body: {kind: p.kind, authority: $('#va').value, recipient: $('#vr').value, question: $('#vq').value, body: $('#vb').value, use: t.use}}); toast('Draft saved'); own.done(reload); }); });
   card.querySelectorAll('.vedit').forEach(b => b.onclick = () => {
     const r = v.requests.find(x => x.id === +b.dataset.id);
     openDrawer(`<h2 style="margin-top:0">${esc(kinds[r.kind]?.label || r.kind)}</h2><label class="small mute">To (the authority)</label><input id="va" value="${esc(r.authority || '')}" style="width:100%">${keptNote(r, 'authority')}<label class="small mute" style="display:block;margin-top:8px">Recipient</label><input id="vr" value="${esc(r.recipient || '')}" style="width:100%">${keptNote(r, 'recipient')}<label class="small mute" style="display:block;margin-top:8px">The question</label><input id="vq" value="${esc(r.question || '')}" style="width:100%">${keptNote(r, 'question')}<label class="small mute" style="display:block;margin-top:8px">The letter</label><textarea id="vb" style="width:100%;min-height:260px;font-family:ui-monospace,monospace;font-size:12px">${esc(r.body || '')}</textarea><div class="row" style="margin-top:12px"><button class="pri" id="vsave">Save</button><button id="vsend">Save and mark requested</button></div>`);
-    const save = async st => { try {
+    const save = st => press(async own => {
       const body = {authority: unlessLeft(r, 'authority', $('#va').value), recipient: unlessLeft(r, 'recipient', $('#vr').value), question: unlessLeft(r, 'question', $('#vq').value), body: unlessLeft(r, 'body', $('#vb').value), ...(st ? {status: st} : {})};
       if (anySent(body)) await api(`/api/requests/${r.id}`, {method: 'PATCH', body: {...body, was: r.status}});
-      toast('Saved'); closeDrawer(); reload(); } catch (e) { toast(e.message, 5000); } };
-    $('#vsave').onclick = () => save(null); $('#vsend').onclick = () => save('requested'); });
+      toast('Saved'); own.done(reload); });
+    $('#vsave').onclick = save(null); $('#vsend').onclick = save('requested'); });
   card.querySelectorAll('.vresp').forEach(b => b.onclick = () => {
     const r = v.requests.find(x => x.id === +b.dataset.id);
     openDrawer(`<h2 style="margin-top:0">${esc(kinds[r.kind]?.label || r.kind)} — the response</h2><p class="small mute">${esc(bothSaid(r.authority, '|') || '')}</p><label class="small mute">What they said (paste the letter or the email)</label><textarea id="vt" style="width:100%;min-height:140px">${esc(r.response || '')}</textarea>${keptNote(r, 'response')}<label class="small mute" style="display:block;margin-top:8px">Who answered (name and title; kept in the workspace, not in the memo)</label><input id="vw" value="${esc(r.responded_by || '')}" style="width:100%">${keptNote(r, 'responded_by')}<h3 style="margin:14px 0 2px">The answer, structured</h3><p class="small mute">The engine reads these as a confirmed fact with provenance.</p>${verifyFields(r.kind, kinds, r)}${keptNote(r, 'result')}<div class="row" style="margin-top:12px"><button id="vrec">Save as received</button><button class="pri" id="vver">Save and verify</button></div>`);
     const boxes = [...document.querySelectorAll('#drawer .vres')]; const was = boxes.map(i => i.value);
     const result = () => { const o = {}; boxes.forEach(i => { if (i.value !== '') o[i.dataset.k] = i.type === 'number' ? +i.value : i.value; }); return o; };
     const base = () => ({response: unlessLeft(r, 'response', $('#vt').value), responded_by: unlessLeft(r, 'responded_by', $('#vw').value), result: result(), result_left: boxes.filter((i, n) => i.value === was[n]).map(i => i.dataset.k)});
-    $('#vrec').onclick = () => move(r.id, 'received', base());
+    $('#vrec').onclick = press(own => move(own, r.id, 'received', base()));
     // what is verified is the answer that was read here (`seen`), not one that a colleague has put in its place since
-    $('#vver').onclick = async () => { const said = base(), send = x => api(`/api/requests/${r.id}`, {method: 'PATCH', body: {...said, was: r.status, seen: r.updated, ...x}}); try {
+    $('#vver').onclick = press(async own => { const said = base(), send = x => api(`/api/requests/${r.id}`, {method: 'PATCH', body: {...said, was: r.status, seen: r.updated, ...x}});
       if (r.status === 'requested') asFiled(r, await send({status: 'received'}));
       await send(r.status === 'verified' ? {} : {status: 'verified'});
-      toast('Verified — the site page and the memo now carry it as a fact'); closeDrawer(); route(); } catch (e) { toast(e.message, 5000); } }; });
-  card.querySelectorAll('.vfile').forEach(inp => inp.onchange = () => {
+      toast('Verified — the site page and the memo now carry it as a fact'); own.done(reload, true); }); });
+  card.querySelectorAll('.vfile').forEach(inp => inp.onchange = press(async own => {
     const f = inp.files[0]; if (!f) return;
     if (f.size > 8 * 1024 * 1024) { toast('Files up to 8 MB', 4000); inp.value = ''; return; }
-    const rd = new FileReader();
-    rd.onload = async () => { try { await api(`/api/requests/${inp.dataset.id}/files`, {body: {name: f.name, content_b64: String(rd.result).split(',')[1] || ''}}); toast(`Attached ${f.name}`); reload(); } catch (e) { toast(e.message, 5000); } };
-    rd.readAsDataURL(f); });
+    try { await api(`/api/requests/${inp.dataset.id}/files`, {body: {name: f.name, content_b64: await base64Of(f)}}); toast(`Attached ${f.name}`); own.done(reload); }
+    finally { inp.value = ''; } }));                                   // (the same file can be picked again where it did not get there)
 }
 
 /* ------------------------------------------------------------- compare --- */
@@ -1365,9 +1455,9 @@ async function compare() {
   v.innerHTML = `<div class="row"><h1 style="margin:0">Compare sites</h1>${hasDsl ? '<span class="small mute">screened for develop and sell lots; readiness detail below</span>' : ''}${t0 && !hasDsl ? `<span class="small mute">scored for ${esc(t0.label || USE_LABEL[t0.use] || t0.use)} · ${fmt(t0.load_mw)} MW · ${fmt(t0.water_afy)} acre-ft/yr · ${fmt(t0.acres[0])}–${fmt(t0.acres[1])} acres</span>` : ''}${canEdit && ss.filter(Boolean).length >= 2 ? `<button class="right sm pri" id="cmpMemo">Comparison memo</button>` : '<span class="right"></span>'}<button class="sm" id="clearCmp">Clear tray</button></div>${s0.weights && !hasDsl ? `<p class="small mute" style="margin:6px 0 0">Every column is scored against the same target; the rows follow its weights — ${esc(weightsLine(s0))}. A dash is an input not measured, never a finding of none.</p>` : ''}${hasDsl ? `<h2 style="margin:14px 0 6px">Develop and sell lots — screening comparison</h2><div class="tbl" id="dslCompare"><table><thead><tr><th></th>${ss.map(s => `<th>${s ? esc(s.county) + ' ' + esc(s.apn) : '—'}</th>`).join('')}</tr></thead><tbody>${dslRows.map(([k, f]) => `<tr><th>${k}</th>${ss.map(s => `<td>${s ? f(s) : '—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div><h2 style="margin:18px 0 6px">Readiness detail</h2>` : ''}<div class="tbl" style="margin-top:12px"><table><thead><tr><th><span class="sr">Actions</span></th>${ss.map((s, i) => `<th>${s ? `<a href="#/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}">${esc(s.county)} ${esc(s.apn)}</a>` : esc(l[i].county + ' ' + l[i].apn)}</th>`).join('')}</tr></thead><tbody>
     ${rows.map(([k, f]) => `<tr><th>${k}</th>${ss.map(s => `<td>${s ? f(s) : '—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   $('#clearCmp').onclick = () => { store.set('compare', []); route(); };
-  if ($('#cmpMemo')) $('#cmpMemo').onclick = async () => { const b = $('#cmpMemo'); b.disabled = true; b.textContent = 'Writing…';
+  if ($('#cmpMemo')) $('#cmpMemo').onclick = press(async (own, b) => { b.textContent = 'Writing…';
     try { const r = await api('/api/reports/compare', {body: {sites: l.map(x => ({county: x.county, apn: x.apn})), ...(ct || {})}}); toast(`Comparison memo ready in ${r.seconds}s — ${r.sites} sites, ${r.likely_go} likely go`); window.open(r.url, '_blank'); }
-    catch (e) { toast(e.message, 5000); } finally { b.disabled = false; b.textContent = 'Comparison memo'; } };
+    finally { b.textContent = 'Comparison memo'; } });
 }
 
 /* ------------------------------------------------------------ projects --- */
@@ -1385,7 +1475,7 @@ async function projects(which = '') {
   <div class="grid g2" style="margin-top:14px">${pl.projects.map(p => `<a class="card" href="#/project/${p.id}" style="color:inherit"><div class="row"><b>${esc(p.name)}</b><span class="mute small right">${esc(USE_LABEL[p.use] || p.use || '')}</span></div><p class="small mute">${ownText(p, 'description') || ownText(p, 'criteria_text')}</p>
     <div class="row small">${Object.entries(p.counts || {}).map(([k, v]) => `<span class="pill stage">${esc(STAGE_LABEL[k] || k)} ${v}</span>`).join('') || '<span class="mute">no sites yet</span>'}</div><div class="small mute" style="margin-top:6px">${p.members.length} member${p.members.length === 1 ? '' : 's'} · updated ${day(p.updated)}</div></a>`).join('') || '<p class="mute">No projects yet.</p>'}</div>`;
   if (canEdit && !archived) $('#newProj').onclick = () => { openDrawer(`<h2 style="margin-top:0">New project</h2><label class="small mute">Name</label><input id="pn" style="width:100%"><label class="small mute" style="display:block;margin-top:10px">Acquisition criteria, in plain language</label><textarea id="pc" placeholder="e.g. ${esc('Industrial site 50 to 300 acres within 10 miles of an interstate exit in the DFW region, rail within 2 miles')}"></textarea><label class="small mute" style="display:block;margin-top:10px">Description</label><input id="pd" style="width:100%"><div style="margin-top:12px"><button class="pri" id="pgo">Create</button></div>`);
-    $('#pgo').onclick = async () => { const r = await api('/api/projects', {body: {name: $('#pn').value, criteria_text: $('#pc').value, description: $('#pd').value}}); closeDrawer(); location.hash = '#/project/' + r.id; }; };
+    $('#pgo').onclick = press(async own => { const r = await api('/api/projects', {body: {name: $('#pn').value, criteria_text: $('#pc').value, description: $('#pd').value}}); own.go('#/project/' + r.id, 'Project created'); }); };
 }
 async function project(id) {
   const p = await api(`/api/projects/${id}`); const canEdit = ['admin', 'analyst'].includes(ME.user.role); const byStage = {}; p.sites.forEach(s => (byStage[s.stage] = byStage[s.stage] || []).push(s));
@@ -1398,7 +1488,7 @@ async function project(id) {
   <div class="board" tabindex="0" aria-label="Pipeline board, scrolls sideways">${ME.stages.map(st => `<div class="col"><h2 class="colh">${esc(STAGE_LABEL[st])} <span>${(byStage[st] || []).length}</span></h2>${(byStage[st] || []).map(s => `<div class="scard" data-id="${s.id}">${canEdit ? `<input type="checkbox" class="sel" data-id="${s.id}" aria-label="Select ${esc(s.county)} ${esc(s.apn)}" style="float:right;margin:0 0 0 6px">` : ''}<b>${esc(s.county)} ${esc(s.apn)}</b><br>${fmt(s.acres)} ac · <b>${sc(s.readiness)}</b> ${pill(s.verdict)}${s.days_in_stage != null ? ` <span class="small ${s.stale ? 'warn' : 'mute'}" title="Days at this stage">${s.days_in_stage} d${s.stale ? ' · stale' : ''}</span>` : ''}${s.assignee ? `<div class="small">→ ${esc(s.assignee)}</div>` : ''}${s.stage_reason ? `<div class="mute small">${esc(s.stage_reason)}</div>` : ''}</div>`).join('')}</div>`).join('')}</div>
   <div class="grid g3" style="margin-top:18px">
     <div class="card"><h2 style="margin:0 0 6px">Saved searches</h2>${p.searches.map(s => `<p class="small"><a class="ul" href="#/searches">${esc(s.name)}</a> · ${s.last_counts ? `${fmt(s.last_counts.qualified)} qualified, ${s.last_counts.tier1} Tier 1` : 'not run yet'} · ${s.monitor ? 'monitored' : 'not monitored'}</p>`).join('') || '<p class="mute small">None. Save a search into this project from AI Search.</p>'}</div>
-    <div class="card"><h2 style="margin:0 0 6px">Deadlines</h2>${(p.tasks || []).length ? `<ul class="t small">${p.tasks.slice(0, 12).map(k => `<li class="${k.overdue ? 'overdue' : ''}"><span class="mute">${k.due_at ? (k.overdue ? 'overdue · ' : '') + day(k.due_at) : 'no date'}</span> ${esc(k.title)} — <a class="ul" href="#/site/${encodeURIComponent(k.county)}/${encodeURIComponent(k.apn)}">${esc(k.county)} ${esc(k.apn)}</a>${k.assignee ? ` <span class="mute">${esc(k.assignee)}</span>` : ''}</li>`).join('')}</ul>` : `<p class="mute small">No open deadline${p.kept_back ? ' that is told to you' : ''} on this project's sites.</p>`}${p.kept_back ? `<p class="mute small">Not told here: ${esc(p.kept_back.deal)}.</p>` : ''}
+    <div class="card"><h2 style="margin:0 0 6px">Deadlines</h2>${(p.tasks || []).length ? `<ul class="t small">${p.tasks.slice(0, 12).map(k => `<li class="${k.overdue ? 'overdue' : ''}"><span class="mute">${k.due_at ? (k.overdue ? 'overdue · ' : '') + dueDay(k.due_at) : 'no date'}</span> ${esc(k.title)} — <a class="ul" href="#/site/${encodeURIComponent(k.county)}/${encodeURIComponent(k.apn)}">${esc(k.county)} ${esc(k.apn)}</a>${k.assignee ? ` <span class="mute">${esc(k.assignee)}</span>` : ''}</li>`).join('')}</ul>` : `<p class="mute small">No open deadline${p.kept_back ? ' that is told to you' : ''} on this project's sites.</p>`}${p.kept_back ? `<p class="mute small">Not told here: ${esc(p.kept_back.deal)}.</p>` : ''}
       <h2 style="margin:12px 0 6px">Reports</h2>${p.reports.map(r => `<p class="small"><a class="ul" href="/r/${esc(r.token)}" target="_blank">${esc(r.title)}</a> <span class="mute">${day(r.created)}</span></p>`).join('') || (p.kept_back?.memos ? '' : '<p class="mute small">None yet.</p>')}${keptMemos(p.kept_back)}
       <h2 style="margin:12px 0 6px">People</h2>${p.members.map(m => `<p class="small">${esc(m.name || m.email)} · ${esc(m.role)}</p>`).join('') || '<p class="mute small">Everyone in the workspace (no external consultants assigned).</p>'}</div>
     <div class="card"><h2 style="margin:0 0 6px">Activity</h2>${p.activity.slice(0, 20).map(a => `<p class="small"><span class="mute">${when(a.at)}</span> ${esc(a.user || '')} · ${esc(a.kind)}: ${esc(a.text)}</p>`).join('') || '<p class="mute small">Nothing yet.</p>'}</div>
@@ -1406,7 +1496,7 @@ async function project(id) {
   api(`/api/digest?days=7&project=${id}`).then(d => { const el = $('#pjWeek'); if (!el) return;
     el.innerHTML = `<div class="up">This week</div><p class="small">${esc(d.headline)}.</p><p class="small mute">${d.sites.added} joined · ${d.moves.n} stage move${d.moves.n === 1 ? '' : 's'} · ${d.kept_back ? '' : `${d.offers.n} offer${d.offers.n === 1 ? '' : 's'} · `}${d.documents.n} document${d.documents.n === 1 ? '' : 's'} read · ${d.answers.answered + d.answers.verified} question${d.answers.answered + d.answers.verified === 1 ? '' : 's'} answered · <span class="${d.tasks.overdue ? 'overdue' : ''}">${d.tasks.overdue} overdue</span>${d.kept_back && !d.reports.n ? '' : ` · ${d.reports.n} memo${d.reports.n === 1 ? '' : 's'}`}</p><p class="small"><a href="#/digest/7/${id}">Digest for this project →</a></p>`; }).catch(() => { const el = $('#pjWeek'); if (el) el.hidden = true; });
   v.querySelectorAll('.scard').forEach(c => c.onclick = e => { if (e.target.classList.contains('sel')) return; siteDrawer(+c.dataset.id, p); });
-  if (p.archived && canEdit) $('#reopenProj').onclick = async () => { await api(`/api/projects/${p.id}`, {method: 'PATCH', body: {archived: false}}); toast('Reopened'); route(); };
+  if (p.archived && canEdit) $('#reopenProj').onclick = press(async own => { await api(`/api/projects/${p.id}`, {method: 'PATCH', body: {archived: false}}); toast('Reopened'); own.done(); });
   if (canEdit) {
     const bar = document.createElement('div'); bar.id = 'bulkBar'; bar.className = 'card row'; bar.hidden = true; bar.setAttribute('aria-live', 'polite');
     bar.style.cssText = 'position:sticky;bottom:8px;margin-top:10px;gap:8px;flex-wrap:wrap;align-items:center';
@@ -1416,20 +1506,19 @@ async function project(id) {
     const refresh = () => { const n = picked().length; bar.hidden = !n; $('#bulkN').textContent = `${n} selected`; };
     v.querySelectorAll('.sel').forEach(i => i.onchange = refresh);
     $('#bulkClear').onclick = () => { v.querySelectorAll('.sel:checked').forEach(i => { i.checked = false; }); refresh(); };
-    $('#bulkGo').onclick = async () => { const ids = picked(); if (!ids.length) return;
-      try { const r = await api(`/api/projects/${p.id}/move`, {body: {ids, stage: $('#bulkStage').value, reason: $('#bulkWhy').value}}); toast(`${r.moved} moved to ${STAGE_LABEL[r.stage]}${r.skipped ? `, ${r.skipped} already there` : ''}`); route(); }
-      catch (e) { if (!e.toasted) toast(e.message, 6000); } };
+    $('#bulkGo').onclick = press(async own => { const ids = picked(); if (!ids.length) return;
+      const r = await api(`/api/projects/${p.id}/move`, {body: {ids, stage: $('#bulkStage').value, reason: $('#bulkWhy').value}}); toast(`${r.moved} moved to ${STAGE_LABEL[r.stage]}${r.skipped ? `, ${r.skipped} already there` : ''}`); if (own.here()) clear('#bulkStage', '#bulkWhy'); own.done(); });
   }
   $('#pexpGo').onclick = () => download('/api/export', {format: $('#pexp').value, project_id: p.id}, 'acre-project');
   if (canEdit) {
     $('#runCrit').onclick = () => location.hash = '#/search/' + encodeURIComponent(p.criteria_text);
-    $('#rescoreNow').onclick = async () => { const b = $('#rescoreNow'); b.disabled = true; b.textContent = 'Scoring…';
+    $('#rescoreNow').onclick = press(async (own, b) => { b.textContent = 'Scoring…';
       try { const r = await api(`/api/projects/${p.id}/rescore`, {body: {}}); const gone = r.gone ? `; ${r.gone} saved under a number that no tract has any more, see Alerts` : '';
-        toast((r.alerts ? `${r.sites} sites re-scored in ${r.seconds}s — ${r.alerts} moved: ${r.moved.map(m => `${m.county} ${m.apn} ${m.from == null ? '—' : Math.round(m.from)} → ${m.to == null ? '—' : Math.round(m.to)}`).join('; ')}` : `${r.sites} sites re-scored in ${r.seconds}s — nothing moved`) + gone, 6000); route(); }
-      catch (e) { toast(e.message, 5000); b.disabled = false; b.textContent = 'Re-score now'; } };
-    $('#pipeMemo').onclick = async () => { const b = $('#pipeMemo'); b.disabled = true; b.textContent = 'Writing…';
-      try { const r = await api(`/api/projects/${p.id}/report`, {body: {}}); toast(`Pipeline memo ready in ${r.seconds}s — ${r.sites} sites, ${r.likely_go} likely go`); window.open(r.url, '_blank'); route(); }
-      catch (e) { toast(e.message, 5000); b.disabled = false; b.textContent = 'Pipeline memo'; } };
+        toast((r.alerts ? `${r.sites} sites re-scored in ${r.seconds}s — ${r.alerts} moved: ${r.moved.map(m => `${m.county} ${m.apn} ${m.from == null ? '—' : Math.round(m.from)} → ${m.to == null ? '—' : Math.round(m.to)}`).join('; ')}` : `${r.sites} sites re-scored in ${r.seconds}s — nothing moved`) + gone, 6000); own.done(); }
+      finally { b.textContent = 'Re-score now'; } });
+    $('#pipeMemo').onclick = press(async (own, b) => { b.textContent = 'Writing…';
+      try { const r = await api(`/api/projects/${p.id}/report`, {body: {}}); toast(`Pipeline memo ready in ${r.seconds}s — ${r.sites} sites, ${r.likely_go} likely go`); window.open(r.url, '_blank'); own.done(); }
+      finally { b.textContent = 'Pipeline memo'; } });
     // the packet: what the client is sent — each live site's memo in full, bound behind one cover
     $('#pktGo').onclick = () => { const live = p.sites.filter(s_ => !DEAD_STAGES.includes(s_.stage));
       openDrawer(`<h2 style="margin-top:0">Send a packet</h2>
@@ -1442,11 +1531,11 @@ async function project(id) {
       const count = () => [...document.querySelectorAll('.pksel:checked')].map(i => +i.value);
       document.querySelectorAll('.pksel').forEach(i => { i.onchange = () => { const n = count().length;
         $('#pkMake').disabled = !n || n > 12; $('#pkMsg').textContent = n > 12 ? 'Twelve at most' : n ? `${n} site${n === 1 ? '' : 's'}` : 'Tick at least one'; }; });
-      $('#pkMake').onclick = async () => { const b = $('#pkMake'); const ids = count(); b.disabled = true; b.textContent = 'Writing…';
+      $('#pkMake').onclick = press(async (own, b) => { const ids = count(); b.textContent = 'Writing…';
         try { const r = await api(`/api/projects/${p.id}/packet`, {body: {sites: ids, note: $('#pkNote').value || null}});
           toast(`Packet ready in ${r.seconds}s — ${r.sites} site${r.sites === 1 ? '' : 's'}${r.left_out.length ? `, ${r.left_out.length} left out (no longer in the index)` : ''}`, 6000);
-          closeDrawer(); window.open(r.url, '_blank'); route(); }
-        catch (e) { if (!e.toasted) toast(e.message, 5000); b.disabled = false; b.textContent = 'Write the packet'; } }; };
+          window.open(r.url, '_blank'); own.done(); }
+        finally { b.textContent = 'Write the packet'; } }); };
     $('#impList').onclick = () => { openDrawer(`<h2 style="margin-top:0">Import a parcel list</h2>
       <p class="small mute">A broker's sheet, a client's target list, a county's surplus list: a CSV with a county and an account per line (a header naming them is read; without one the columns are county, account, note). Every account the index holds joins this pipeline at <i>identified</i>, scored against the project's target; every other line is answered by name.</p>
       <label class="small mute">File <input type="file" id="ilFile" accept=".csv,text/csv,.txt"></label>
@@ -1457,20 +1546,20 @@ async function project(id) {
           (bad.length ? `<div class="tbl"><table><thead><tr><th>Line</th><th>County</th><th>Account</th><th>Why</th></tr></thead><tbody>${bad.slice(0, 60).map(r => `<tr><td class="n">${r.line}</td><td>${esc(r.county)}</td><td>${esc(r.asked || r.apn)}</td><td>${r.status === 'added' ? 'added: ' : ''}${esc(r.why || r.status)}</td></tr>`).join('')}</tbody></table></div>` : '') +
           (out.added ? `<p><button class="sm" id="ilDone">Show the pipeline</button></p>` : '');
         if ($('#ilDone')) $('#ilDone').onclick = () => { closeDrawer(); route(); }; };
-      const send = async body => { try { show(await api(`/api/projects/${p.id}/import`, {body})); } catch (e) { toast(e.message, 5000); } };
-      $('#ilGo').onclick = () => { const f = $('#ilFile').files[0]; if (f) { const rd = new FileReader(); rd.onload = () => send({content_b64: String(rd.result).split(',')[1] || ''}); rd.readAsDataURL(f); }
-        else if ($('#ilText').value.trim()) send({text: $('#ilText').value}); else toast('Pick a CSV or paste the lines'); }; };
+      $('#ilGo').onclick = press(async own => { const f = $('#ilFile').files[0], text = $('#ilText').value; if (!f && !text.trim()) { toast('Pick a CSV or paste the lines'); return; }
+        const out = await api(`/api/projects/${p.id}/import`, {body: f ? {content_b64: await base64Of(f)} : {text}});
+        if (!own.here()) { toast(`${out.added} added to ${p.name}`); return; } show(out); if (out.added) DUE = location.hash; }); };
     $('#copyProj').onclick = () => { openDrawer(`<h2 style="margin-top:0">Copy project</h2><p class="small mute">The criteria, the target, the description and the consultants on it come along, and each site with its score and holder; the tasks, offers, contacts, documents, questions, memos and saved searches stay with this one.</p><label class="small mute">Name</label><input id="cpName" style="width:100%" value="${esc(p.name)} (copy)" aria-label="Name of the copy"><label class="small" style="display:block;margin-top:10px"><input type="checkbox" id="cpSites" checked ${p.sites.length ? '' : 'disabled'}> Bring the ${p.sites.length} site${p.sites.length === 1 ? '' : 's'} along</label><label class="small" style="display:block;margin-top:6px"><input type="checkbox" id="cpKeep"> Keep each site where it stands (otherwise every site starts at Identified)</label><div style="margin-top:12px"><button class="pri" id="cpGo">Copy</button></div>`);
-      $('#cpGo').onclick = async () => { try { const r = await api(`/api/projects/${p.id}/copy`, {body: {name: $('#cpName').value, sites: $('#cpSites').checked, stage: $('#cpKeep').checked ? 'keep' : 'reset'}}); closeDrawer(); toast(`Copied — ${r.sites} site${r.sites === 1 ? '' : 's'}`); location.hash = `#/project/${r.id}`; } catch (e) { if (!e.toasted) toast(e.message, 5000); } }; };
-    $('#editProj').onclick = () => { api('/api/team').then(tm => { openDrawer(`<h2 style="margin-top:0">Edit project</h2><label class="small mute">Name</label><input id="en" style="width:100%" value="${esc(p.name)}"><label class="small mute" style="display:block;margin-top:10px">Criteria</label><textarea id="ec">${esc(p.criteria_text || '')}</textarea><label class="small mute" style="display:block;margin-top:10px">Description</label><input id="ed" style="width:100%" value="${esc(p.description || '')}">
+      $('#cpGo').onclick = press(async own => { const r = await api(`/api/projects/${p.id}/copy`, {body: {name: $('#cpName').value, sites: $('#cpSites').checked, stage: $('#cpKeep').checked ? 'keep' : 'reset'}}); toast(`Copied — ${r.sites} site${r.sites === 1 ? '' : 's'}`); own.go(`#/project/${r.id}`, `${r.name || 'The copy'} is on the Projects page`); }); };
+    $('#editProj').onclick = press(async () => { const mine = nextSheet(), tm = await api('/api/team'); if (!mine()) return; openDrawer(`<h2 style="margin-top:0">Edit project</h2><label class="small mute">Name</label><input id="en" style="width:100%" value="${esc(p.name)}"><label class="small mute" style="display:block;margin-top:10px">Criteria</label><textarea id="ec">${esc(p.criteria_text || '')}</textarea><label class="small mute" style="display:block;margin-top:10px">Description</label><input id="ed" style="width:100%" value="${esc(p.description || '')}">
       <h3>External consultants on this project</h3>${tm.users.filter(u => u.role === 'external').map(u => `<label class="row small"><input type="checkbox" class="mem" value="${u.id}" ${p.members.some(m => m.id === u.id) ? 'checked' : ''}> ${esc(u.name || u.email)}</label>`).join('') || '<p class="mute small">Invite an external consultant from Team first.</p>'}
       <div class="row" style="margin-top:12px"><button class="pri" id="ego">Save</button><button id="earch" class="right">Archive project</button></div>`);
-      $('#ego').onclick = async () => { await api(`/api/projects/${p.id}`, {method: 'PATCH', body: {name: $('#en').value, criteria_text: $('#ec').value, description: $('#ed').value, members: [...document.querySelectorAll('.mem:checked')].map(x => +x.value)}}); closeDrawer(); route(); };
-      $('#earch').onclick = async () => { await api(`/api/projects/${p.id}`, {method: 'PATCH', body: {archived: true}}); location.hash = '#/projects'; }; }); };
+      $('#ego').onclick = press(async own => { await api(`/api/projects/${p.id}`, {method: 'PATCH', body: {name: $('#en').value, criteria_text: $('#ec').value, description: $('#ed').value, members: [...document.querySelectorAll('.mem:checked')].map(x => +x.value)}}); own.done(); });
+      $('#earch').onclick = press(async own => { await api(`/api/projects/${p.id}`, {method: 'PATCH', body: {archived: true}}); own.go('#/projects', `${p.name} is archived`); }); });
   }
 }
-async function siteDrawer(id, p) {
-  const s = await api(`/api/sites/${id}`); const canEdit = ['admin', 'analyst'].includes(ME.user.role);
+async function siteDrawer(id, p, same = false) {
+  const mine = nextSheet(), s = await api(`/api/sites/${id}`); if (!mine()) return; const canEdit = ['admin', 'analyst'].includes(ME.user.role);
   openDrawer(`<div class="up">${esc(p?.name || '')}</div><h2 style="margin:4px 0"><a href="#/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}">${esc(s.county)} ${esc(s.apn)} →</a></h2>
     <p>${fmt(s.acres)} acres · readiness <b>${sc(s.readiness)}</b> ${pill(s.verdict)} · added ${day(s.added)}</p>
     ${(s.snapshot?.highlights || []).slice(0, 4).map(h => `<p class="small">· ${esc(h)}</p>`).join('')}
@@ -1481,16 +1570,20 @@ async function siteDrawer(id, p) {
     <div class="row" style="margin-top:8px">${ME.user.id ? `<button class="sm" id="watchBtn" aria-pressed="${s.watching ? 'true' : 'false'}">${s.watching ? 'Following ✓' : 'Follow'}</button>` : ''}<span class="small mute" id="watchN">${s.watchers ? `${s.watchers} following` : 'nobody following yet'} — a follower gets an alert of their own when the site moves, gets a note${ME.user.role === 'external' ? '' : ', an offer'} or a verified answer</span></div>
     <h3>Note</h3><textarea id="note" placeholder="What you learned — a call, a document, a number. @name or @email tells a colleague" aria-describedby="noteHint"></textarea><p class="mute small" id="noteHint" style="margin:4px 0 0">@ a colleague's first name or email to send them an alert.</p><div style="margin-top:6px"><button class="sm" id="noteGo">Add note</button> ${canEdit ? '<button class="sm" id="memoGo">Generate memo</button>' : ''}</div>
     <h3>History</h3>${s.events.map(e => `<p class="small"><span class="mute">${when(e.at)}</span> ${esc(e.user || '')} · <b>${esc(e.kind)}</b> ${esc(e.text)}</p>`).join('')}
-    ${canEdit ? '<p style="margin-top:14px"><button class="sm" id="delSite">Remove from project</button></p>' : ''}`);
-  api('/api/team', {quiet: true}).then(t => { const sel = $('#asgSel'); if (!sel) return; sel.innerHTML = '<option value="">Nobody</option>' + t.users.map(u => `<option value="${u.id}" ${u.id === s.assigned_to ? 'selected' : ''}>${esc(u.name || u.email)}</option>`).join(''); }).catch(() => {});
-  if ($('#watchBtn')) $('#watchBtn').onclick = async () => { try { const r = await api(`/api/sites/${id}/watch`, {method: s.watching ? 'DELETE' : 'POST'}); toast(r.watching ? `Following ${r.county} ${r.apn}` : `No longer following ${r.county} ${r.apn}`); siteDrawer(id, p); } catch (e) { if (!e.toasted) toast(e.message, 5000); } };
+    ${canEdit ? '<p style="margin-top:14px"><button class="sm" id="delSite">Remove from project</button></p>' : ''}`, same);
+  // one thing of the drawer is on file: where another stands typed in it, a note perhaps, it stays open, and the board behind is drawn once it is closed
+  const done = own => { if (own.here() && typed($('#drawer'))) { DUE = location.hash; return siteDrawer(id, p, true); } own.done(); };
+  const sel = $('#asgSel'); api('/api/team', {quiet: true}).then(t => { sel.innerHTML = '<option value="">Nobody</option>' + t.users.map(u => `<option value="${u.id}" ${u.id === s.assigned_to ? 'selected' : ''}>${esc(u.name || u.email)}</option>`).join(''); }).catch(() => {});
+  if ($('#watchBtn')) $('#watchBtn').onclick = press(async own => { const r = await api(`/api/sites/${id}/watch`, {method: s.watching ? 'DELETE' : 'POST'}); toast(r.watching ? `Following ${r.county} ${r.apn}` : `No longer following ${r.county} ${r.apn}`); if (own.here()) await siteDrawer(id, p, true); });
   if (canEdit) {
-    $('#asgSel').onchange = async () => { try { await api(`/api/sites/${id}`, {method: 'PATCH', body: {assigned_to: $('#asgSel').value || null}}); toast($('#asgSel').value ? 'Assigned' : 'Unassigned'); route(); } catch (e) { if (!e.toasted) toast(e.message, 5000); } };
-    $('#stGo').onclick = async () => { await api(`/api/sites/${id}`, {method: 'PATCH', body: {stage: $('#stSel').value, reason: $('#stWhy').value}}); toast('Moved'); route(); };
-    $('#memoGo').onclick = async () => { const r = await api('/api/reports', {body: {county: s.county, apn: s.apn, site_id: s.id, project_id: s.project_id}}); toast(`Memo ready in ${r.seconds}s`); window.open(r.url, '_blank'); };
-    $('#delSite').onclick = async () => { await api(`/api/sites/${id}`, {method: 'DELETE'}); closeDrawer(); route(); };
+    sel.onchange = press(async own => { await api(`/api/sites/${id}`, {method: 'PATCH', body: {assigned_to: sel.value || null}}); toast(sel.value ? 'Assigned' : 'Unassigned'); settle(sel, true); await done(own); });
+    $('#stGo').onclick = press(async own => { const st = $('#stSel'), why = $('#stWhy'), there = st.value === s.stage; if (there && !why.value.trim()) { toast(`It is at ${STAGE_LABEL[s.stage]} already`); return; }
+      await api(`/api/sites/${id}`, {method: 'PATCH', body: {stage: st.value, reason: why.value}}); toast(there ? 'The reason is on file' : 'Moved'); settle(st, true); why.value = ''; await done(own); });
+    $('#memoGo').onclick = press(async () => { const r = await api('/api/reports', {body: {county: s.county, apn: s.apn, site_id: s.id, project_id: s.project_id}}); toast(`Memo ready in ${r.seconds}s`); window.open(r.url, '_blank'); });
+    $('#delSite').onclick = press(async own => { await api(`/api/sites/${id}`, {method: 'DELETE'}); own.done(); });
   }
-  $('#noteGo').onclick = async () => { const n = $('#note').value.trim(); if (!n) return; await api(`/api/sites/${id}`, {method: 'PATCH', body: {note: n}}); siteDrawer(id, p); };
+  $('#noteGo').onclick = press(async own => { const box = $('#note'), n = box.value.trim(); if (!n) return; await api(`/api/sites/${id}`, {method: 'PATCH', body: {note: n}});
+    if (box.value.trim() === n) box.value = ''; if (own.here()) await siteDrawer(id, p, true); else toast('Note added'); });
 }
 
 /* ------------------------------------------------------ saved searches --- */
@@ -1502,11 +1595,11 @@ async function searches() {
     <td>${canEdit ? `<input type="checkbox" class="mon" aria-label="Monitor ${esc(s.name)}" data-id="${s.id}" ${s.monitor ? 'checked' : ''}>` : (s.monitor ? 'on' : 'off')}</td><td class="row"><button class="sm run" data-id="${s.id}">Run</button>${pres() && !s.text ? '' : `<a class="chip ssOpen" data-id="${s.id}" href="#/search/${encodeURIComponent(s.text)}">Open</a>`}${canEdit ? `<button class="sm del" data-id="${s.id}">Delete</button>` : ''}</td></tr>`).join('') || `<tr><td colspan="8" class="mute">None yet${pres() ? '.' : ' — save one from AI Search.'}</td></tr>`}</tbody></table></div>`;
   const inside = p => { AREA = p && p.area && p.text ? {...p.area, for: p.text} : null; };      // the map area the page that opens is to screen inside
   document.querySelectorAll('.ssOpen').forEach(a => a.onclick = () => inside(r.searches.find(s => s.id === +a.dataset.id)));
-  document.querySelectorAll('.run').forEach(b => b.onclick = async () => { b.disabled = true; try { const f = await api(`/api/searches/${b.dataset.id}/run`, {method: 'POST'}); const since = `${f.since && f.since.read_anew ? ', its sentence read differently than at its last run' : f.since && !f.since.first ? `, ${f.since.entered.length} entered and ${f.since.left.length} left since the last run${f.since.cut_in ? ` in the counties before ${f.since.cut_in}: the list is cut there, and the rest was not compared` : ''}` : ''}${f.new_alerts ? `, ${f.new_alerts} new alert(s)` : ''}`;
-    if (pres()) { toast(`${fmt(f.matched)} meet it, ${fmt((f.rows || []).length)} listed${since}`, f.since && f.since.cut_in ? 8000 : 2600); inside(f.profile); if (f.profile && f.profile.text && ME.user.role !== 'external') location.hash = '#/search/' + encodeURIComponent(f.profile.text); else route(); return; }
-    LAST = f; AREA = null; toast(`${fmt(f.qualified)} qualified, ${f.tier1.length} Tier 1${since}`); location.hash = '#/search/' + encodeURIComponent(f.profile.text); } catch (e) { b.disabled = false; if (!e.toasted) toast(e.message, 5000); } });
-  document.querySelectorAll('.mon').forEach(c => c.onchange = () => api(`/api/searches/${c.dataset.id}`, {method: 'PATCH', body: {monitor: c.checked ? 1 : 0}}));
-  document.querySelectorAll('.del').forEach(b => b.onclick = async () => { await api(`/api/searches/${b.dataset.id}`, {method: 'DELETE'}); route(); });
+  document.querySelectorAll('.run').forEach(b => b.onclick = press(async own => { const last = turnOf($('#view')), f = await api(`/api/searches/${b.dataset.id}/run`, {method: 'POST'}); const since = `${f.since && f.since.read_anew ? ', its sentence read differently than at its last run' : f.since && !f.since.first ? `, ${f.since.entered.length} entered and ${f.since.left.length} left since the last run${f.since.cut_in ? ` in the counties before ${f.since.cut_in}: the list is cut there, and the rest was not compared` : ''}` : ''}${f.new_alerts ? `, ${f.new_alerts} new alert(s)` : ''}`;
+    if (pres()) { toast(`${fmt(f.matched)} meet it, ${fmt((f.rows || []).length)} listed${since}`, f.since && f.since.cut_in ? 8000 : 2600); if (!own.here() || !last()) return; inside(f.profile); if (f.profile && f.profile.text && ME.user.role !== 'external') location.hash = '#/search/' + encodeURIComponent(f.profile.text); else route(); return; }
+    toast(`${fmt(f.qualified)} qualified, ${f.tier1.length} Tier 1${since}`); if (!own.here() || !last()) return; LAST = f; AREA = null; location.hash = '#/search/' + encodeURIComponent(f.profile.text); }));
+  document.querySelectorAll('.mon').forEach(c => c.onchange = press(() => api(`/api/searches/${c.dataset.id}`, {method: 'PATCH', body: {monitor: c.checked ? 1 : 0}})));
+  document.querySelectorAll('.del').forEach(b => b.onclick = press(async own => { await api(`/api/searches/${b.dataset.id}`, {method: 'DELETE'}); own.done(); }));
 }
 
 /* --------------------------------------------------------------- sites --- */
@@ -1538,7 +1631,7 @@ async function sites(stage, who) {
   $('#stWatch').onchange = () => { if ($('#stWatch').checked) $('#stMine').checked = false; go(); };
   $('#stF').onchange = go; $('#stMine').onchange = () => { if ($('#stMine').checked) $('#stWatch').checked = false; go(); }; $('#stQ').oninput = draw; $('#stSort').onchange = draw;
   $('#sexpGo').onclick = () => { const rows = shown(); if (!rows.length) { toast('Nothing to export'); return; }
-    download('/api/export', {format: $('#sexp').value, rows: rows.map(s => ({county: s.county, apn: s.apn, lon: s.lon, lat: s.lat, acres: s.acres, readiness: s.readiness, verdict: s.verdict, stage: s.stage, stage_reason: s.stage_reason || '', assigned_to: s.assignee || '', project: s.project || '', updated: s.updated ? new Date(s.updated * 1000).toISOString().slice(0, 10) : ''}))}, 'acre-sites'); };
+    download('/api/export', {format: $('#sexp').value, rows: rows.map(s => ({county: s.county, apn: s.apn, lon: s.lon, lat: s.lat, acres: s.acres, readiness: s.readiness, verdict: s.verdict, stage: s.stage, stage_reason: s.stage_reason || '', assigned_to: s.assignee || '', project: s.project || '', updated: s.updated ? texasDay(s.updated) : ''}))}, 'acre-sites'); };
   if (canEdit) {
     // several sites to one person at once: tick the rows, pick the person, Assign — the same rules as the card's own choice
     const bar = document.createElement('div'); bar.id = 'asgBar'; bar.className = 'card row'; bar.hidden = true; bar.setAttribute('aria-live', 'polite');
@@ -1548,9 +1641,8 @@ async function sites(stage, who) {
     api('/api/team').then(t => { const sel = $('#asgWho'); if (!sel) return; sel.innerHTML = '<option value="">Nobody</option>' + t.users.map(u => `<option value="${u.id}" ${u.id === ME.user.id ? 'selected' : ''}>${esc(u.name || u.email)}</option>`).join(''); }).catch(() => {});
     refresh = () => { const n = picked.size; bar.hidden = !n; $('#asgN').textContent = `${n} selected`; };
     $('#asgClear').onclick = () => { picked.clear(); v.querySelectorAll('.ssel:checked').forEach(i => { i.checked = false; }); refresh(); };
-    $('#asgGo').onclick = async () => { const ids = [...picked]; if (!ids.length) return;
-      try { const r = await api('/api/sites/assign', {body: {ids, assigned_to: $('#asgWho').value || null}}); toast(r.assignee ? `${r.assigned} assigned to ${r.assignee}${r.skipped ? `, ${r.skipped} already theirs` : ''}` : `${r.assigned} unassigned`); route(); }
-      catch (e) { if (!e.toasted) toast(e.message, 6000); } };
+    $('#asgGo').onclick = press(async own => { const ids = [...picked]; if (!ids.length) return;
+      const r = await api('/api/sites/assign', {body: {ids, assigned_to: $('#asgWho').value || null}}); toast(r.assignee ? `${r.assigned} assigned to ${r.assignee}${r.skipped ? `, ${r.skipped} already theirs` : ''}` : `${r.assigned} unassigned`); if (own.here()) clear('#asgWho'); own.done(); });
   }
   draw();
 }
@@ -1567,19 +1659,19 @@ async function reports() {
   ${r.not_shown ? `<p class="small mute">${r.not_shown} ${r.reports.length ? 'more ' : ''}memo${r.not_shown === 1 ? '' : 's'} on file, ${NOT_SHOWN}</p>` : ''}${keptMemos(r.kept_back)}`;
   const row = x => `<tr><td><a href="/r/${esc(x.token)}" target="_blank">${esc(x.title)}</a></td><td class="small">${KIND[kindOf(x)]}</td><td>${esc(x.author || '')}</td><td class="small">${when(x.created)}</td><td class="small">${canRevoke
       ? `<select class="sm acc" data-id="${x.id}" aria-label="Who can open ${esc(x.title)}"><option value="link" ${(x.access || 'link') === 'link' ? 'selected' : ''}>Anyone with the link</option><option value="workspace" ${x.access === 'workspace' ? 'selected' : ''}>This workspace only</option></select>
-         <select class="sm exp" data-id="${x.id}" aria-label="When the link for ${esc(x.title)} lapses"><option value="">${x.expires ? 'lapses ' + esc(new Date(x.expires * 1000).toISOString().slice(0, 10)) : 'No expiry'}</option><option value="none">No expiry</option><option value="7">Lapse in 7 days</option><option value="30">Lapse in 30 days</option></select>`
-      : `${x.access === 'workspace' ? 'This workspace only' : 'Anyone with the link'}${x.expires ? ' · lapses ' + esc(new Date(x.expires * 1000).toISOString().slice(0, 10)) : ''}`}</td><td class="row"><a class="chip" href="/r/${esc(x.token)}" target="_blank">Open</a>${r.pdf ? `<a class="chip" href="/r/${esc(x.token)}.pdf" target="_blank">PDF</a>` : ''}<a class="chip" href="/r/${esc(x.token)}.md" target="_blank">Markdown</a>${x.guest_token ? `<a class="chip" href="/r/${esc(x.guest_token)}" target="_blank" aria-label="The copy of ${esc(x.title)} for outside consultants">Consultants' copy</a>` : ''}${x.apn ? `<a class="chip" href="#/site/${encodeURIComponent(x.county)}/${encodeURIComponent(x.apn)}">Site</a>` : x.project_id ? `<a class="chip" href="#/project/${x.project_id}">Project</a>` : ''}<button class="sm cp" data-u="${esc(location.origin + '/r/' + x.token)}">Copy link</button>${canRevoke ? `<button class="sm rv" data-id="${x.id}" data-t="${esc(x.title || '')}">Revoke</button>` : ''}</td></tr>`;
+         <select class="sm exp" data-id="${x.id}" aria-label="When the link for ${esc(x.title)} lapses"><option value="">${x.expires ? 'lapses ' + texasDay(x.expires) : 'No expiry'}</option><option value="none">No expiry</option><option value="7">Lapse in 7 days</option><option value="30">Lapse in 30 days</option></select>`
+      : `${x.access === 'workspace' ? 'This workspace only' : 'Anyone with the link'}${x.expires ? ' · lapses ' + texasDay(x.expires) : ''}`}</td><td class="row"><a class="chip" href="/r/${esc(x.token)}" target="_blank">Open</a>${r.pdf ? `<a class="chip" href="/r/${esc(x.token)}.pdf" target="_blank">PDF</a>` : ''}<a class="chip" href="/r/${esc(x.token)}.md" target="_blank">Markdown</a>${x.guest_token ? `<a class="chip" href="/r/${esc(x.guest_token)}" target="_blank" aria-label="The copy of ${esc(x.title)} for outside consultants">Consultants' copy</a>` : ''}${x.apn ? `<a class="chip" href="#/site/${encodeURIComponent(x.county)}/${encodeURIComponent(x.apn)}">Site</a>` : x.project_id ? `<a class="chip" href="#/project/${x.project_id}">Project</a>` : ''}<button class="sm cp" data-u="${esc(location.origin + '/r/' + x.token)}">Copy link</button>${canRevoke ? `<button class="sm rv" data-id="${x.id}" data-t="${esc(x.title || '')}">Revoke</button>` : ''}</td></tr>`;
   const draw = () => {
     const k = $('#rpKind').value, qq = $('#rpQ').value.trim().toLowerCase();
     const rows = r.reports.filter(x => (!k || kindOf(x) === k) && (!qq || (x.title || '').toLowerCase().includes(qq)));
     $('#rpN').textContent = rows.length === r.reports.length ? '' : `${rows.length} of ${r.reports.length}`;
     $('#rpBody').innerHTML = rows.map(row).join('') || `<tr><td colspan="6" class="mute">${r.reports.length ? 'No memo matches the filter.' : ext ? 'None yet.' : pres() ? 'No fact memo yet — open a tract and press Fact memo.' : 'None yet — open a site and press Generate Report.'}</td></tr>`;
     document.querySelectorAll('.cp').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.u); toast('Copied'); } catch (e) { toast(b.dataset.u); } });
-    const share = async (id, body, msg) => { try { await api(`/api/reports/${id}`, {method: 'PATCH', body}); toast(msg); route(); } catch (e) { if (!e.toasted) toast(e.message, 5000); } };
-    document.querySelectorAll('.acc').forEach(el => el.onchange = () => share(el.dataset.id, {access: el.value}, el.value === 'workspace' ? 'Only signed-in members of this workspace can open it now' : 'Anyone holding the link can open it now'));
-    document.querySelectorAll('.exp').forEach(el => el.onchange = () => { if (!el.value) return; const x = r.reports.find(y => String(y.id) === el.dataset.id) || {};
-      share(el.dataset.id, {access: x.access || 'link', expires_days: el.value === 'none' ? null : Number(el.value)}, el.value === 'none' ? 'The link no longer lapses' : `The link lapses in ${el.value} days`); });
-    document.querySelectorAll('.rv').forEach(b => b.onclick = async () => { if (!confirm(`Revoke the share link for “${b.dataset.t}”? Anyone holding the link loses it, and the PDF and markdown go with it.`)) return; try { await api(`/api/reports/${b.dataset.id}`, {method: 'DELETE'}); toast('Share link revoked'); route(); } catch (e) { if (!e.toasted) toast(e.message, 5000); } });
+    const share = async (own, id, body, msg) => { await api(`/api/reports/${id}`, {method: 'PATCH', body}); toast(msg); own.done(); };
+    document.querySelectorAll('.acc').forEach(el => el.onchange = press(own => share(own, el.dataset.id, {access: el.value}, el.value === 'workspace' ? 'Only signed-in members of this workspace can open it now' : 'Anyone holding the link can open it now')));
+    document.querySelectorAll('.exp').forEach(el => el.onchange = press(async own => { if (!el.value) return; const x = r.reports.find(y => String(y.id) === el.dataset.id) || {};
+      await share(own, el.dataset.id, {access: x.access || 'link', expires_days: el.value === 'none' ? null : Number(el.value)}, el.value === 'none' ? 'The link no longer lapses' : `The link lapses in ${el.value} days`); }));
+    document.querySelectorAll('.rv').forEach(b => b.onclick = press(async own => { if (!confirm(`Revoke the share link for “${b.dataset.t}”? Anyone holding the link loses it, and the PDF and markdown go with it.`)) return; await api(`/api/reports/${b.dataset.id}`, {method: 'DELETE'}); toast('Share link revoked'); own.done(); }));
   };
   $('#rpKind').onchange = draw; $('#rpQ').oninput = draw; draw();
 }
@@ -1605,21 +1697,21 @@ async function alerts(kind = 'all', flag = '') {
   const chips = () => { const all = Object.values(st.kinds).reduce((a, b) => a + b, 0);
     return [['all', 'All', all], ...Object.entries(KINDS).filter(([k]) => pres() || !LISTED[k] || st.kinds[k] || k === kind).map(([k, l]) => [k, l, st.kinds[k] || 0])].map(([k, l, n]) => `<a class="chip${k === kind ? ' on' : ''}" href="${hash(k, unreadOnly)}" ${k === kind ? 'aria-current="page"' : ''}>${l} <span class="mute">${n}</span></a>`).join(''); };
   const load = async (more = false) => {
-    const r = await api(qs()); st.rows = more ? st.rows.concat(r.alerts) : r.alerts; st.total = r.total; st.kinds = r.kinds || {}; st.unread = r.unread;
+    const own = turnOf($('#alList')), r = await api(qs()); if (!own()) return; st.rows = more ? st.rows.concat(r.alerts) : r.alerts; st.total = r.total; st.kinds = r.kinds || {}; st.unread = r.unread;
     $('#alChips').innerHTML = chips(); $('#alSum').textContent = summary();
     $('#alList').innerHTML = st.rows.length ? st.rows.map(card).join('') + (st.rows.length < st.total ? `<p><button class="sm" id="alMore">Show ${Math.min(PAGE, st.total - st.rows.length)} more</button> <span class="mute small">${st.rows.length} of ${st.total}</span></p>` : '') : `<p class="mute">${empty()}</p>`;
-    const m = $('#alMore'); if (m) m.onclick = () => { st.offset += PAGE; load(true); };
-    document.querySelectorAll('.alTask').forEach(b => b.onclick = () => { const a = st.rows.find(x => x.id === Number(b.dataset.id)); if (!a) return; const d = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+    const m = $('#alMore'); if (m) m.onclick = () => { st.offset = st.rows.length; load(true); };
+    document.querySelectorAll('.alTask').forEach(b => b.onclick = () => { const a = st.rows.find(x => x.id === Number(b.dataset.id)); if (!a) return; const d = texasDay(Date.now() / 1000 + 7 * 86400);
       const KINDS_T = {follow_up: 'Follow up', send: 'Send', respond: 'Respond', earnest: 'Earnest money', feasibility: 'Feasibility', title: 'Title', survey: 'Survey', closing: 'Closing', custom: 'Other'};
       openDrawer(`<h2 style="margin-top:0">A task from this alert</h2><p class="small mute">${esc(b.dataset.c)} ${esc(b.dataset.a)} — the alert's words become the task's title; change them if you like.</p><label class="small mute">Title</label><input id="atTitle" style="width:100%" value="${esc(a.text === NOT_SHOWN ? '' : a.text.slice(0, 200))}">${(a.left_out || []).includes('text') ? '<p class="small mute kept" style="margin:4px 0 0">The alert says more than this presentation shows. The task takes the words in this box and no others.</p>' : ''}<div class="grid g2" style="margin-top:8px"><div><label class="small mute">Due</label><input id="atDue" type="date" value="${d}" style="width:100%"></div><div><label class="small mute">Kind</label><select id="atKind" style="width:100%">${Object.entries(KINDS_T).map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select></div></div><label class="small" style="display:block;margin-top:8px"><input type="checkbox" id="atMine" checked> Assign it to me</label><div style="margin-top:12px"><button class="pri" id="atGo">Set the task</button></div>`);
-      $('#atGo').onclick = async () => { try { const r = await api(`/api/site/${encodeURIComponent(b.dataset.c)}/${encodeURIComponent(b.dataset.a)}/tasks`, {body: {title: $('#atTitle').value, due_at: $('#atDue').value || null, kind: $('#atKind').value, assigned_to: $('#atMine').checked ? ME.user.id : null}});
-        closeDrawer(); toast(`Task set${r.due_at ? ' for ' + day(r.due_at) : ''} — on the Tasks page`); if (!a.read && canMark) { const r2 = await api('/api/alerts/read', {body: {ids: [a.id]}}); badge(r2.unread); st.unread = r2.unread; a.read = 1; const c = b.closest('.al'); if (c) { c.classList.remove('un'); c.classList.add('rd'); const n = c.querySelector('.pill.new'); if (n) n.remove(); const mr = c.querySelector('.alRead'); if (mr) mr.remove(); } $('#alSum').textContent = summary(); } } catch (e) { if (!e.toasted) toast(e.message, 5000); } }; });
-    document.querySelectorAll('.alRead').forEach(b => b.onclick = async () => { const r2 = await api('/api/alerts/read', {body: {ids: [Number(b.dataset.id)]}}); badge(r2.unread); st.unread = r2.unread;
-      const id = Number(b.dataset.id); const c = b.closest('.al');
+      $('#atGo').onclick = press(async own => { const r = await api(`/api/site/${encodeURIComponent(b.dataset.c)}/${encodeURIComponent(b.dataset.a)}/tasks`, {body: {title: $('#atTitle').value, due_at: $('#atDue').value || null, kind: $('#atKind').value, assigned_to: $('#atMine').checked ? ME.user.id : null}});
+        own.shut(); toast(`Task set${r.due_at ? ' for ' + dueDay(r.due_at) : ''} — on the Tasks page`); if (!a.read && canMark) { const r2 = await api('/api/alerts/read', {body: {ids: [a.id]}}); badge(r2.unread); st.unread = r2.unread; a.read = 1; if (!b.isConnected) return; const c = b.closest('.al'); if (c) { c.classList.remove('un'); c.classList.add('rd'); const n = c.querySelector('.pill.new'); if (n) n.remove(); const mr = c.querySelector('.alRead'); if (mr) mr.remove(); } $('#alSum').textContent = summary(); } }); });
+    document.querySelectorAll('.alRead').forEach(b => b.onclick = press(async () => { const r2 = await api('/api/alerts/read', {body: {ids: [Number(b.dataset.id)]}}); badge(r2.unread); st.unread = r2.unread;
+      if (!b.isConnected) return; const id = Number(b.dataset.id); const c = b.closest('.al');
       if (unreadOnly) { const a0 = st.rows.find(a => a.id === id); c.remove(); st.total -= 1; st.rows = st.rows.filter(a => a.id !== id); if (a0 && st.kinds[a0.kind]) st.kinds[a0.kind] -= 1; $('#alChips').innerHTML = chips(); $('#alSum').textContent = summary(); if (!st.rows.length) $('#alList').innerHTML = `<p class="mute">${empty()}</p>`; }
-      else { c.classList.remove('un'); c.classList.add('rd'); b.remove(); const p = c.querySelector('.pill.new'); if (p) p.remove(); } });
+      else { c.classList.remove('un'); c.classList.add('rd'); b.remove(); const p = c.querySelector('.pill.new'); if (p) p.remove(); } }));
     // opening the page reads what it shows — for the person, not the workspace; with "unread only" on, nothing is marked until asked, so the list stays what it says it is
-    if (!more && !unreadOnly && canMark) { const ids = r.alerts.filter(a => !a.read).map(a => a.id); if (ids.length) { const r3 = await api('/api/alerts/read', {body: {ids}}); badge(r3.unread); } }
+    if (!more && !unreadOnly && canMark) { const ids = r.alerts.filter(a => !a.read).map(a => a.id); if (ids.length) await api('/api/alerts/read', {body: {ids}, quiet: true}).then(r3 => badge(r3.unread), () => {}); }
   };
   $('#view').innerHTML = `<div class="row"><h1 style="margin:0">Alerts</h1><span class="mute small" id="alSum"></span>${canMark ? '<button class="right sm" id="readAll">Mark all read</button>' : ''}</div>
   <p class="mute small">What the monitor found — ${pres() ? "a tract that came onto a saved search's list or left it," : "a parcel entering or leaving a saved search's Tier 1, a live site whose score moved,"} a deadline within two days, a serious finding in a data room — and what was addressed to you: a site assigned to you, a note that named you with @. Read marks are your own; an alert addressed to you is yours alone.</p>
@@ -1628,7 +1720,7 @@ async function alerts(kind = 'all', flag = '') {
   <div id="alList"><p class="mute">Loading…</p></div>`;
   $('#alUnread').onchange = () => location.hash = hash(kind, $('#alUnread').checked);
   let tm = 0; $('#alQ').oninput = () => { clearTimeout(tm); tm = setTimeout(() => { st.q = $('#alQ').value.trim(); st.offset = 0; load(); }, 250); };
-  const ra = $('#readAll'); if (ra) ra.onclick = async () => { const r = await api('/api/alerts/read', {body: {}}); badge(r.unread); toast('All read'); st.offset = 0; load(); };
+  const ra = $('#readAll'); if (ra) ra.onclick = press(async () => { const r = await api('/api/alerts/read', {body: {}}); badge(r.unread); toast('All read'); if (!ra.isConnected) return; st.offset = 0; await load(); });
   await load();
 }
 
@@ -1660,10 +1752,10 @@ async function tasksView(scope = 'open', who = '') {
   $('#view').innerHTML = `<div class="row"><h1 style="margin:0">Tasks</h1><span class="mute small">${r.tasks.length} ${word}${mine ? ', assigned to you' : ''}</span><label class="small right"><input type="checkbox" id="tkMine" ${mine ? 'checked' : ''}> Assigned to me</label></div>
   <p class="mute small">Every deadline across the workspace's sites. A sent letter, a counter and an investigation set their own; a deadline within two days becomes an alert. Tick one off here${pres() ? '' : " or on its site's Acquisition card"}.</p>
   <nav class="row" aria-label="Task scopes" style="margin:10px 0">${tabs.map(([k, l]) => `<a class="chip${k === scope ? ' on' : ''}" href="#/tasks/${k}${mine ? '/mine' : ''}" ${k === scope ? 'aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
-  ${r.tasks.length ? `<div class="tbl"><table><caption class="sr">Tasks — ${word}</caption><thead><tr>${canEdit ? '<th><span class="sr">Select</span></th><th><span class="sr">Done</span></th>' : ''}<th>Due</th><th>Task</th><th>Site</th><th>Project</th><th>Stage</th><th>Assignee</th><th>Kind</th></tr></thead><tbody>${r.tasks.map(t => `<tr class="${t.overdue ? 'overdue' : ''}">${canEdit ? `<td><input type="checkbox" class="tsel" data-id="${t.id}" aria-label="Select: ${esc(t.title)}"></td><td><input type="checkbox" class="tdone" data-id="${t.id}" aria-label="Done: ${esc(t.title)}" ${t.done_at ? 'checked' : ''}></td>` : ''}<td class="small">${t.done_at ? `done ${day(t.done_at)}` : t.due_at ? day(t.due_at) : '<span class="mute">no date</span>'}</td><td>${esc(t.title)}</td><td><a href="#/site/${encodeURIComponent(t.county)}/${encodeURIComponent(t.apn)}">${esc(t.county)} ${esc(t.apn)}</a></td><td class="small">${t.project_id ? `<a href="#/project/${t.project_id}">${esc(t.project || '')}</a>` : '<span class="mute">—</span>'}</td><td class="small">${t.stage ? esc(STAGE_LABEL[t.stage] || t.stage) : '<span class="mute">—</span>'}</td><td class="small">${t.assignee ? esc(t.assignee) : '<span class="mute">unassigned</span>'}</td><td class="small">${esc(t.kind || '')}</td></tr>`).join('')}</tbody></table></div>`
+  ${r.tasks.length ? `<div class="tbl"><table><caption class="sr">Tasks — ${word}</caption><thead><tr>${canEdit ? '<th><span class="sr">Select</span></th><th><span class="sr">Done</span></th>' : ''}<th>Due</th><th>Task</th><th>Site</th><th>Project</th><th>Stage</th><th>Assignee</th><th>Kind</th></tr></thead><tbody>${r.tasks.map(t => `<tr class="${t.overdue ? 'overdue' : ''}">${canEdit ? `<td><input type="checkbox" class="tsel" data-id="${t.id}" aria-label="Select: ${esc(t.title)}"></td><td><input type="checkbox" class="tdone" data-id="${t.id}" aria-label="Done: ${esc(t.title)}" ${t.done_at ? 'checked' : ''}></td>` : ''}<td class="small">${t.done_at ? `done ${day(t.done_at)}` : t.due_at ? dueDay(t.due_at) : '<span class="mute">no date</span>'}</td><td>${esc(t.title)}</td><td><a href="#/site/${encodeURIComponent(t.county)}/${encodeURIComponent(t.apn)}">${esc(t.county)} ${esc(t.apn)}</a></td><td class="small">${t.project_id ? `<a href="#/project/${t.project_id}">${esc(t.project || '')}</a>` : '<span class="mute">—</span>'}</td><td class="small">${t.stage ? esc(STAGE_LABEL[t.stage] || t.stage) : '<span class="mute">—</span>'}</td><td class="small">${t.assignee ? esc(t.assignee) : '<span class="mute">unassigned</span>'}</td><td class="small">${esc(t.kind || '')}</td></tr>`).join('')}</tbody></table></div>`
     : `<p class="mute">${scope === 'done' ? 'Nothing finished yet.' : scope === 'overdue' ? 'Nothing overdue.' : 'Nothing due. A sent letter, a counter and an investigation set their own deadlines.'}</p>`}`;
   $('#tkMine').onchange = () => location.hash = `#/tasks/${scope}${$('#tkMine').checked ? '/mine' : ''}`;
-  document.querySelectorAll('.tdone').forEach(b => b.onchange = async () => { try { await api(`/api/tasks/${b.dataset.id}`, {method: 'PATCH', body: {done: b.checked}}); toast(b.checked ? 'Done' : 'Reopened'); tasksView(scope, who); } catch (e) { if (!e.toasted) toast(e.message, 5000); } });
+  document.querySelectorAll('.tdone').forEach(b => b.onchange = press(async own => { await api(`/api/tasks/${b.dataset.id}`, {method: 'PATCH', body: {done: b.checked}}); toast(b.checked ? 'Done' : 'Reopened'); own.done(); }));
   if (canEdit && r.tasks.length) {
     // several deadlines at once: tick them, then mark them done (or reopen them), hand them to a person, or clear the ticks
     const v = $('#view'); const bar = document.createElement('div'); bar.id = 'tkBar'; bar.className = 'card row'; bar.hidden = true; bar.setAttribute('aria-live', 'polite');
@@ -1674,11 +1766,11 @@ async function tasksView(scope = 'open', who = '') {
     const picked = () => [...v.querySelectorAll('.tsel:checked')].map(i => +i.dataset.id);
     const refresh = () => { const n = picked().length; bar.hidden = !n; $('#tkN').textContent = `${n} selected`; };
     v.querySelectorAll('.tsel').forEach(i => i.onchange = refresh);
-    const run = async (body, said) => { const ids = picked(); if (!ids.length) return; try { const x = await api('/api/tasks/bulk', {body: {ids, ...body}}); toast(said(x)); tasksView(scope, who); } catch (e) { if (!e.toasted) toast(e.message, 6000); } };
+    const run = async (own, body, said) => { const ids = picked(); if (!ids.length) return; const x = await api('/api/tasks/bulk', {body: {ids, ...body}}); toast(said(x)); if (own.here()) clear('#tkDue', '#tkWho'); own.done(); };
     $('#tkClear').onclick = () => { v.querySelectorAll('.tsel:checked').forEach(i => { i.checked = false; }); refresh(); };
-    $('#tkDone').onclick = () => run({done: scope !== 'done'}, x => `${x.changed} ${scope === 'done' ? 'reopened' : 'done'}${x.skipped ? `, ${x.skipped} already` : ''}`);
-    $('#tkDueGo').onclick = () => { const d = $('#tkDue').value; run({due_at: d || ''}, x => `${x.changed} ${d ? 'due ' + d : 'date cleared'}${x.skipped ? `, ${x.skipped} already` : ''}`); };
-    $('#tkAsg').onclick = () => run({assigned_to: $('#tkWho').value ? +$('#tkWho').value : null}, x => x.assignee ? `${x.changed} assigned to ${x.assignee}${x.skipped ? `, ${x.skipped} already theirs` : ''}` : `${x.changed} unassigned`);
+    $('#tkDone').onclick = press(own => run(own, {done: scope !== 'done'}, x => `${x.changed} ${scope === 'done' ? 'reopened' : 'done'}${x.skipped ? `, ${x.skipped} already` : ''}`));
+    $('#tkDueGo').onclick = press(own => { const d = $('#tkDue').value; return run(own, {due_at: d || ''}, x => `${x.changed} ${d ? 'due ' + d : 'date cleared'}${x.skipped ? `, ${x.skipped} already` : ''}`); });
+    $('#tkAsg').onclick = press(own => run(own, {assigned_to: $('#tkWho').value ? +$('#tkWho').value : null}, x => x.assignee ? `${x.changed} assigned to ${x.assignee}${x.skipped ? `, ${x.skipped} already theirs` : ''}` : `${x.changed} unassigned`));
   }
 }
 
@@ -1732,9 +1824,9 @@ async function data() {
   <h2>Intake passes · counties complete</h2><div class="tbl"><table><thead><tr><th>Pass</th><th class="n">Counties</th><th>Coverage</th></tr></thead><tbody>${passes.map(([k, n]) => `<tr><td>${esc(k)}</td><td class="n">${n}</td><td><div class="bar" style="height:6px;background:var(--line2);border-radius:3px;width:200px"><i style="display:block;height:100%;width:${Math.round(100 * n / (d.county_files || 254))}%;background:var(--acc)"></i></div></td></tr>`).join('')}</tbody></table></div>`;
   api('/api/coverage', {quiet: true}).then(cv => { const sel = $('#covSel'); if (!sel) return;
     sel.innerHTML += cv.counties.map(c => `<option value="${esc(c.county)}">${esc(c.county)} (${fmt(c.parcels)})</option>`).join('');
-    sel.onchange = async () => { const out = $('#covOut'); if (!sel.value) { out.innerHTML = ''; return; }
+    sel.onchange = async () => { const out = $('#covOut'), own = turnOf(out); if (!sel.value) { out.innerHTML = ''; return; }
       out.innerHTML = '<p class="mute small">Reading the index…</p>';
-      try { const r = await api('/api/coverage?county=' + encodeURIComponent(sel.value));
+      try { const r = await api('/api/coverage?county=' + encodeURIComponent(sel.value)); if (!own()) return;     // (another county was picked meanwhile)
         const res = (r.terrain_res_m || []).map(x => `${x.metres} m on ${fmt(x.parcels)}`).join(', ');
         const st = r.rules || {};
         out.innerHTML = `<p class="small"><b>${esc(r.county)}</b> — ${fmt(r.parcels)} parcels indexed${r.indexed ? `, last ${esc(r.indexed)}` : ''}${res ? ` · terrain read at ${esc(res)}` : ''}</p>
@@ -1742,30 +1834,28 @@ async function data() {
           <div class="tbl"><table><caption class="sr">Reads stamped in ${esc(r.county)}</caption><thead><tr><th>Read</th><th>Source</th><th class="n">Parcels</th><th class="n">Share</th><th>A blank means</th></tr></thead><tbody>`
           + r.reads.map(x => `<tr><td>${esc(x.label)}</td><td class="small mute">${esc(x.source)}</td><td class="n">${fmt(x.stamped)}</td><td class="n"><b class="${x.share >= 0.99 ? '' : x.share >= 0.5 ? 'warn' : 'bad'}">${x.share == null ? '—' : pct(100 * x.share)}</b></td><td class="small mute">${esc(x.blank)}</td></tr>`).join('')
           + '</tbody></table></div>'; }
-      catch (e) { out.innerHTML = `<p class="bad small">${esc(e.message || e)}</p>`; }
+      catch (e) { if (!own()) return; out.innerHTML = `<p class="bad small">${esc(e.message || e)}</p>`; }
       const fb = $('#covFollow'); if (fb) { fb.disabled = !sel.value;
         const mark = on => { fb.textContent = on ? 'Following' : 'Follow this county'; fb.classList.toggle('pri', !!on); fb.dataset.on = on ? '1' : ''; };
         api('/api/counties/watching').then(w => mark((w.counties || []).some(x => x.county === sel.value))).catch(() => {});
-        fb.onclick = async () => { const on = fb.dataset.on === '1'; fb.disabled = true;
-          try { const r = await api(`/api/counties/${encodeURIComponent(sel.value)}/watch`, {method: on ? 'DELETE' : 'POST'});
-            mark(r.watching); toast(r.watching ? `Following ${esc(r.county)} — its rules changing will reach you` : `No longer following ${esc(r.county)}`); }
-          catch (e) { if (!e.toasted) toast(e.message, 5000); } finally { fb.disabled = false; } }; }
+        fb.onclick = press(async () => { const on = fb.dataset.on === '1', of = sel.value;
+          const r = await api(`/api/counties/${encodeURIComponent(sel.value)}/watch`, {method: on ? 'DELETE' : 'POST'});
+            if (sel.value === of) mark(r.watching); toast(r.watching ? `Following ${esc(r.county)} — its rules changing will reach you` : `No longer following ${esc(r.county)}`); }); }
       const b = $('#covBrief'); if (b) { b.disabled = !sel.value;
-        b.onclick = async () => { b.disabled = true; b.textContent = 'Writing…';
-          try { const r = await api('/api/reports/county', {body: {county: sel.value, text: LAST && LAST.profile ? LAST.profile.text : null}});
+        b.onclick = press(async () => { b.textContent = 'Writing…';
+          try { const r = await api('/api/reports/county', {body: {county: sel.value, ...(LAST && LAST.profile ? askOf(LAST.profile) : {})}});
             toast(`County brief ready in ${r.seconds}s — ${fmt(r.parcels)} parcels, ${r.gates} rules${r.matched == null ? '' : `, ${fmt(r.matched)} meet the ask`}`); window.open(r.url, '_blank'); }
-          catch (e) { if (!e.toasted) toast(e.message, 5000); } finally { b.disabled = false; b.textContent = 'County brief'; } }; } }; }).catch(() => {});
-  if ($('#dxGo')) $('#dxGo').onclick = () => download('/api/export', {format: $('#dx').value, text: LAST.profile.text, all: true}, 'acre-search');
-  if ($('#mkImport')) $('#mkImport').onsubmit = e => { e.preventDefault(); const f = $('#miFile').files[0]; if (!f) { toast('Pick a CSV'); return; } const rd = new FileReader();
-    rd.onload = async () => { try { const out = await api('/api/market/import', {body: {county: $('#miCounty').value, kind: $('#miKind').value, source: $('#miSource').value, licence: $('#miLicence').value, content_b64: String(rd.result).split(',')[1] || ''}});
-      $('#miOut').textContent = `${out.parcels} parcels, ${out.facts} facts imported for ${out.county}; ${out.rejected.length} rows rejected${out.rejected.length ? ' (' + out.rejected.map(r => 'row ' + r[0] + ': ' + r[1]).join('; ') + ')' : ''}.`; } catch (err) { toast(err.message, 5000); } };
-    rd.readAsDataURL(f); };
+          finally { b.textContent = 'County brief'; } }); } }; }).catch(() => {});
+  if ($('#dxGo')) $('#dxGo').onclick = () => download('/api/export', {format: $('#dx').value, ...askOf(LAST.profile), all: true}, 'acre-search');
+  if ($('#mkImport')) $('#mkImport').onsubmit = press(async own => { const f = $('#miFile').files[0], said = $('#miOut'); if (!f) { toast('Pick a CSV'); return; }
+    const out = await api('/api/market/import', {body: {county: $('#miCounty').value, kind: $('#miKind').value, source: $('#miSource').value, licence: $('#miLicence').value, content_b64: await base64Of(f)}});
+      own.shut(); if (!said.isConnected) toast(`${out.facts} market facts imported for ${out.county}`); said.textContent = `${out.parcels} parcels, ${out.facts} facts imported for ${out.county}; ${out.rejected.length} rows rejected${out.rejected.length ? ' (' + out.rejected.map(r => 'row ' + r[0] + ': ' + r[1]).join('; ') + ')' : ''}.`; });
 }
 
 /* ---------------------------------------------------------------- team --- */
 // The keys and webhooks that an admin made are the workspace's and go on when that person is no longer one: which, and where to end them.
 function goesOn(who, on) {
-  openDrawer(`<h2 style="margin-top:0">What ${esc(who)} set up goes on</h2><p class="small">Whoever holds one of these keys still reads the whole workspace, and each webhook is still sent its alerts. End those that should not go on.</p>
+  once(null, `<h2 style="margin-top:0">What ${esc(who)} set up goes on</h2><p class="small">Whoever holds one of these keys still reads the whole workspace, and each webhook is still sent its alerts. End those that should not go on.</p>
     <ul class="small">${on.keys.map(k => `<li>API key <b>${esc(k.name || '')}</b> <span class="mono">${esc(k.prefix)}…</span>, ${k.scope === 'read' ? 'read only' : 'read and write'}</li>`).join('')}${on.webhooks.map(h => `<li>Webhook to <span class="mono">${esc(h.url)}</span></li>`).join('')}</ul>
     <p><a class="ul" href="#/settings">Settings →</a></p>`);
 }
@@ -1776,26 +1866,27 @@ async function team() {
   <p class="mute small">Admin manages the workspace; Analyst searches, ${pres() ? 'builds projects and writes memos' : 'scores, builds projects and writes reports'}; Viewer reads everything; External consultant reads and annotates only the projects they are on.</p>
   <div class="tbl"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Last sign-in</th><th>Signed in</th><th class="n">Sites</th><th class="n">Deadlines</th>${admin ? '<th><span class="sr">Actions</span></th>' : ''}</tr></thead><tbody>${t.users.map(u => `<tr><td>${esc(u.name || '')}</td><td>${esc(u.email)}</td><td>${admin ? `<select class="role" data-id="${u.id}" aria-label="Role of ${esc(u.name || u.email)}">${ME.roles.map(r => `<option ${r === u.role ? 'selected' : ''}>${r}</option>`).join('')}</select>` : esc(u.role)}${u.must_change ? ' <span class="small warn">temporary password</span>' : ''}</td><td class="small">${when(u.last_login)}</td><td class="small">${u.sessions ? `${u.sessions} device${u.sessions === 1 ? '' : 's'}` : '<span class="mute">nowhere</span>'}</td><td class="n">${u.sites ? `<a class="ul" href="#/sites">${u.sites}</a>` : '<span class="mute">0</span>'}</td><td class="n">${u.open_tasks ? `<a class="ul" href="#/tasks">${u.open_tasks}</a>${u.overdue_tasks ? ` <span class="warn small">${u.overdue_tasks} overdue</span>` : ''}` : '<span class="mute">0</span>'}</td>${admin ? `<td class="row"><button class="sm rp" data-id="${u.id}">Reset password</button>${u.totp_enabled ? `<button class="sm r2" data-id="${u.id}">Reset 2FA</button>` : ''}${u.id !== ME.user.id && u.sessions ? `<button class="sm so" data-id="${u.id}" aria-label="Sign ${esc(u.name || u.email)} out everywhere">Sign out</button>` : ''}${u.id !== ME.user.id ? `<button class="sm rm" data-id="${u.id}">Remove</button>` : ''}</td>` : ''}</tr>`).join('')}</tbody></table></div>
   <h2 id="acH">Activity</h2><p class="mute small">The audit log: every line the portal wrote about this workspace — sign-ins, invitations, stage moves, exports, endings — newest first.</p>
-  <div class="row small" style="margin:8px 0" role="search" aria-labelledby="acH"><label for="acFrom" class="sr">From</label><input id="acFrom" type="date" aria-label="From"><label for="acTo" class="sr">To</label><input id="acTo" type="date" aria-label="To"><select id="acWho" aria-label="Person"><option value="">Anyone</option>${t.users.map(u => `<option value="${u.id}">${esc(u.name || u.email)}</option>`).join('')}</select><input id="acQ" type="search" placeholder="Filter by words or a person" aria-label="Filter the activity" style="max-width:260px"><span class="mute" id="acSum"></span>${admin ? '<a class="chip" id="acCsv" href="/api/activity?format=csv" download>Download CSV</a>' : ''}</div>
+  <div class="row small" style="margin:8px 0" role="search" aria-labelledby="acH"><label for="acFrom" class="sr">From</label><input id="acFrom" type="date" aria-label="From" title="The log goes by days of universal time: one begins at 6 or 7 in the evening in Texas"><label for="acTo" class="sr">To</label><input id="acTo" type="date" aria-label="To" title="The log goes by days of universal time: one ends at 6 or 7 in the evening in Texas"><select id="acWho" aria-label="Person"><option value="">Anyone</option>${t.users.map(u => `<option value="${u.id}">${esc(u.name || u.email)}</option>`).join('')}</select><input id="acQ" type="search" placeholder="Filter by words or a person" aria-label="Filter the activity" style="max-width:260px"><span class="mute" id="acSum"></span>${admin ? '<a class="chip" id="acCsv" href="/api/activity?format=csv" download>Download CSV</a>' : ''}</div>
   <div id="acList"><p class="mute">Loading…</p></div>`;
   const ac = {offset: 0, rows: [], total: 0}; const PAGE = 100;
   const acParams = () => { const p = new URLSearchParams(); if ($('#acFrom').value) p.set('from', $('#acFrom').value); if ($('#acTo').value) p.set('to', $('#acTo').value); if ($('#acWho').value) p.set('user', $('#acWho').value); if ($('#acQ').value.trim()) p.set('q', $('#acQ').value.trim()); return p; };
   const acQs = () => { const p = acParams(); p.set('limit', PAGE); p.set('offset', ac.offset); return p.toString(); };
-  const acLoad = async (more = false) => { const r = await api('/api/activity?' + acQs()); ac.rows = more ? ac.rows.concat(r.activity) : r.activity; ac.total = r.total;
+  const acLoad = async (more = false) => { const own = turnOf($('#acList')), r = await api('/api/activity?' + acQs()); if (!own()) return; ac.rows = more ? ac.rows.concat(r.activity) : r.activity; ac.total = r.total;
     $('#acSum').textContent = `${r.total} line${r.total === 1 ? '' : 's'}`; const csv = $('#acCsv'); if (csv) { const p = acParams(); p.set('format', 'csv'); csv.href = '/api/activity?' + p.toString(); }
     $('#acList').innerHTML = (ac.rows.map(a => `<p class="small"><span class="mute">${when(a.at)}</span> ${esc(a.user || '')} · ${esc(a.text)}</p>`).join('') || '<p class="mute">Nothing matches.</p>') + (ac.rows.length < ac.total ? `<p><button class="sm" id="acMore">Show ${Math.min(PAGE, ac.total - ac.rows.length)} more</button></p>` : '');
-    const m = $('#acMore'); if (m) m.onclick = () => { ac.offset += PAGE; acLoad(true); }; };
+    const m = $('#acMore'); if (m) m.onclick = () => { ac.offset = ac.rows.length; acLoad(true); }; };
   let acT = 0; const acKick = () => { clearTimeout(acT); acT = setTimeout(() => { ac.offset = 0; acLoad(); }, 250); };
   ['#acFrom', '#acTo', '#acWho'].forEach(s => $(s).onchange = acKick); $('#acQ').oninput = acKick;
   await acLoad();
   if (!admin) return;
   $('#inv').onclick = () => { openDrawer(`<h2 style="margin-top:0">Invite someone</h2><label class="small mute">Email</label><input id="ie" type="email" style="width:100%"><label class="small mute" style="display:block;margin-top:8px">Name</label><input id="in" style="width:100%"><label class="small mute" style="display:block;margin-top:8px">Role</label><select id="ir" aria-label="Role" style="width:100%">${ME.roles.map(r => `<option value="${r}" ${r === 'analyst' ? 'selected' : ''}>${r}</option>`).join('')}</select><div style="margin-top:12px"><button class="pri" id="igo">Invite</button></div><div id="ires" style="margin-top:12px"></div>`);
-    $('#igo').onclick = async () => { const r = await api('/api/team', {body: {email: $('#ie').value, name: $('#in').value, role: $('#ir').value}}); $('#ires').innerHTML = `<p>Invited. Temporary password (shown once): <b class="mono">${esc(r.temporary_password)}</b></p>`; }; };
-document.querySelectorAll('.role').forEach(s => s.onchange = () => api(`/api/team/${s.dataset.id}`, {method: 'PATCH', body: {role: s.value}}).then(r => { toast('Role updated'); if (r.go_on) goesOn(called(s.dataset.id), r.go_on); }).catch(route));
-  document.querySelectorAll('.rp').forEach(b => b.onclick = async () => { const r = await api(`/api/team/${b.dataset.id}`, {method: 'PATCH', body: {reset_password: true}}); openDrawer(`<h2 style="margin-top:0">Temporary password</h2><p class="mono">${esc(r.temporary_password)}</p><p class="small mute">Shown once. They will be asked to set their own.</p>`); });
-  document.querySelectorAll('.r2').forEach(b => b.onclick = async () => { if (!confirm('Turn off this person\'s second factor? They sign in with their password alone until they set it up again.')) return; await api(`/api/team/${b.dataset.id}`, {method: 'PATCH', body: {reset_2fa: true}}); toast('Second factor reset'); route(); });
-  document.querySelectorAll('.so').forEach(b => b.onclick = async () => { if (!confirm('Sign this person out of every device? They sign in again with their password.')) return; const r = await api(`/api/team/${b.dataset.id}`, {method: 'PATCH', body: {sign_out: true}}); toast(`Signed out of ${r.signed_out} device${r.signed_out === 1 ? '' : 's'}`); route(); });
-  document.querySelectorAll('.rm').forEach(b => b.onclick = async () => { const r = await api(`/api/team/${b.dataset.id}`, {method: 'DELETE'}); await route(); if (r.go_on) goesOn(called(b.dataset.id), r.go_on); });
+    const res = $('#ires'); $('#igo').onclick = press(async () => { const email = $('#ie').value; const r = await api('/api/team', {body: {email, name: $('#in').value, role: $('#ir').value}});
+      once(res, `<p>${esc(email)} is invited. Temporary password (shown once): <b class="mono">${esc(r.temporary_password)}</b></p>`); if (res.isConnected) DUE = location.hash; }); };
+  document.querySelectorAll('.role').forEach(s => s.onchange = press(async () => { const r = await api(`/api/team/${s.dataset.id}`, {method: 'PATCH', body: {role: s.value}}); toast('Role updated'); if (r.go_on) goesOn(called(s.dataset.id), r.go_on); }));
+  document.querySelectorAll('.rp').forEach(b => b.onclick = press(async () => { const r = await api(`/api/team/${b.dataset.id}`, {method: 'PATCH', body: {reset_password: true}}); once(null, `<h2 style="margin-top:0">Temporary password of ${esc(called(b.dataset.id))}</h2><p class="mono">${esc(r.temporary_password)}</p><p class="small mute">Shown once. They will be asked to set their own.</p>`); }));
+  document.querySelectorAll('.r2').forEach(b => b.onclick = press(async own => { if (!confirm('Turn off this person\'s second factor? They sign in with their password alone until they set it up again.')) return; await api(`/api/team/${b.dataset.id}`, {method: 'PATCH', body: {reset_2fa: true}}); toast('Second factor reset'); own.done(); }));
+  document.querySelectorAll('.so').forEach(b => b.onclick = press(async own => { if (!confirm('Sign this person out of every device? They sign in again with their password.')) return; const r = await api(`/api/team/${b.dataset.id}`, {method: 'PATCH', body: {sign_out: true}}); toast(`Signed out of ${r.signed_out} device${r.signed_out === 1 ? '' : 's'}`); own.done(); }));
+  document.querySelectorAll('.rm').forEach(b => b.onclick = press(async own => { const r = await api(`/api/team/${b.dataset.id}`, {method: 'DELETE'}); own.done(); if (r.go_on) goesOn(called(b.dataset.id), r.go_on); }));
 }
 
 /* ------------------------------------------------------------ settings --- */
@@ -1824,39 +1915,40 @@ async function settings() {
     <div class="card"><h2 style="margin:0 0 8px">Webhooks</h2><p class="small mute">An alert — ${pres() ? "a tract that comes onto a saved search's list or leaves it" : "a parcel entering or leaving a saved search's Tier 1, a live site whose score moved"}, a deadline, a document finding — is posted to each endpoint as JSON signed with its secret (<span class="mono">X-Acre-Signature</span>, HMAC-SHA256). Three attempts; ten failures in a row pause an endpoint.</p><div id="whList"><p class="small mute">${admin ? 'Loading…' : 'An admin manages the endpoints.'}</p></div>
       ${admin ? '<label class="small mute" style="display:block;margin-top:10px" for="whUrl">Endpoint URL</label><input id="whUrl" placeholder="https://hooks.example.com/acre" style="width:100%"><div id="whKinds" class="small" style="margin-top:6px"></div><div class="row" style="margin-top:8px"><button id="whGo">Add endpoint</button></div><div id="whRes" aria-live="polite"></div>' : ''}</div>
   </div>`;
-  $('#pwgo').onclick = async () => { await api('/api/password', {body: {password: $('#pw1').value}}); toast('Password changed'); ME.user.must_change = 0; };
-  if ($('#tfaOn')) $('#tfaOn').onclick = async () => { const s = await api('/api/2fa/setup', {body: {}}); $('#tfaBox').innerHTML = `<p class="small" style="margin-top:8px">Add this key to your authenticator app — type it in, or open the link on the phone that holds the app:</p><p class="mono" style="word-break:break-all">${esc(s.secret)}</p><p class="small"><a class="ul" href="${esc(s.uri)}">otpauth link</a> · ${s.digits} digits every ${s.period} seconds</p><div class="row"><input id="tfaCode" inputmode="numeric" maxlength="6" placeholder="Code from the app" aria-label="Code from the app"><button class="pri" id="tfaGo">Turn on</button></div>`;
-    $('#tfaGo').onclick = async () => { try { await api('/api/2fa/enable', {body: {code: $('#tfaCode').value}}); ME.user.totp_enabled = 1; toast('Second factor on'); route(); } catch (e) { if (!e.toasted) toast(e.message, 5000); } }; };
-  if ($('#tfaOff')) $('#tfaOff').onclick = async () => { try { await api('/api/2fa/disable', {body: {password: $('#tfaPw').value}}); ME.user.totp_enabled = 0; toast('Second factor off'); route(); } catch (e) { if (!e.toasted) toast(e.message, 5000); } };
-  document.querySelectorAll('.sEnd').forEach(b => b.onclick = async () => { await api(`/api/sessions/${b.dataset.id}`, {method: 'DELETE'}); toast('Session ended'); route(); });
-  if ($('#calGo')) $('#calGo').onclick = async () => { try { const r = await api('/api/calendar', {body: {}}); const full = p => location.origin + p;
-    $('#calRes').innerHTML = `<p class="small" style="margin-top:8px">${r.rotated ? 'New link — the old one no longer answers.' : 'Your link'} (shown once): add it to your calendar app as a subscription by URL.</p><p class="small">Every open deadline of the workspace:</p><p class="mono small" style="overflow-wrap:anywhere"><b>${esc(full(r.url))}</b></p><p class="small">Only the ones assigned to you:</p><p class="mono small" style="overflow-wrap:anywhere"><b>${esc(full(r.mine_url))}</b></p>`;
-    $('#calState').textContent = 'A link is issued (just now). Calendar apps re-read it about hourly.'; $('#calGo').textContent = 'Issue a new link'; if (!$('#calOff')) { const b = document.createElement('button'); b.id = 'calOff'; b.textContent = 'Remove the link'; $('#calGo').after(b); b.onclick = calOff; } } catch (e) { if (!e.toasted) toast(e.message, 5000); } };
-  const calOff = async () => { try { await api('/api/calendar', {method: 'DELETE'}); toast('Calendar link removed'); route(); } catch (e) { if (!e.toasted) toast(e.message, 5000); } };
+  $('#pwgo').onclick = press(async () => { await api('/api/password', {body: {password: $('#pw1').value}}); toast('Password changed'); ME.user.must_change = 0; clear('#pw1'); });
+  if ($('#tfaOn')) $('#tfaOn').onclick = press(async () => { const box = $('#tfaBox'), s = await api('/api/2fa/setup', {body: {}}); if (!box.isConnected) return; box.innerHTML = `<p class="small" style="margin-top:8px">Add this key to your authenticator app — type it in, or open the link on the phone that holds the app:</p><p class="mono" style="word-break:break-all">${esc(s.secret)}</p><p class="small"><a class="ul" href="${esc(s.uri)}">otpauth link</a> · ${s.digits} digits every ${s.period} seconds</p><div class="row"><input id="tfaCode" inputmode="numeric" maxlength="6" placeholder="Code from the app" aria-label="Code from the app"><button class="pri" id="tfaGo">Turn on</button></div>`;
+    $('#tfaGo').onclick = press(async own => { await api('/api/2fa/enable', {body: {code: $('#tfaCode').value}}); ME.user.totp_enabled = 1; toast('Second factor on'); own.done(); }); });
+  if ($('#tfaOff')) $('#tfaOff').onclick = press(async own => { await api('/api/2fa/disable', {body: {password: $('#tfaPw').value}}); ME.user.totp_enabled = 0; toast('Second factor off'); own.done(); });
+  document.querySelectorAll('.sEnd').forEach(b => b.onclick = press(async own => { await api(`/api/sessions/${b.dataset.id}`, {method: 'DELETE'}); toast('Session ended'); own.done(); }));
+  if ($('#calGo')) $('#calGo').onclick = press(async () => { const res = $('#calRes'), r = await api('/api/calendar', {body: {}}); const full = p => location.origin + p;
+    res.innerHTML = ''; once(res, `<p class="small" style="margin-top:8px">${r.rotated ? 'New link — the old one no longer answers.' : 'Your link'} (shown once): add it to your calendar app as a subscription by URL.</p><p class="small">Every open deadline of the workspace:</p><p class="mono small" style="overflow-wrap:anywhere"><b>${esc(full(r.url))}</b></p><p class="small">Only the ones assigned to you:</p><p class="mono small" style="overflow-wrap:anywhere"><b>${esc(full(r.mine_url))}</b></p>`); if (!res.isConnected) return;
+    $('#calState').textContent = 'A link is issued (just now). Calendar apps re-read it about hourly.'; $('#calGo').textContent = 'Issue a new link'; if (!$('#calOff')) { const b = document.createElement('button'); b.id = 'calOff'; b.textContent = 'Remove the link'; $('#calGo').after(b); b.onclick = calOff; } });
+  const calOff = press(async own => { await api('/api/calendar', {method: 'DELETE'}); toast('Calendar link removed'); if ($('#calRes')) $('#calRes').innerHTML = ''; own.done(); });
   if ($('#calOff')) $('#calOff').onclick = calOff;
-  if ($('#sessOthers')) $('#sessOthers').onclick = async () => { const r = await api('/api/sessions/end_others', {body: {}}); toast(`Signed out of ${r.ended} other device${r.ended === 1 ? '' : 's'}`); route(); };
+  if ($('#sessOthers')) $('#sessOthers').onclick = press(async own => { const r = await api('/api/sessions/end_others', {body: {}}); toast(`Signed out of ${r.ended} other device${r.ended === 1 ? '' : 's'}`); own.done(); });
   if (!admin) return;
-  $('#wgo').onclick = async () => { await api('/api/workspace', {method: 'PATCH', body: {name: $('#wn').value, default_use: $('#wu').value, default_load_mw: +$('#wl').value || null, default_water_afy: +$('#ww').value || null, share_knowledge: $('#wshare').checked, require_2fa: $('#wreq').checked}}); toast('Saved'); ME = await api('/api/me'); $('#wsName').textContent = ME.workspace.name; };
-  $('#kgo').onclick = async () => { const r = await api('/api/keys', {body: {name: $('#kn').value, scope: $('#ks').value}}); $('#kres').innerHTML = `<p class="small">Your ${r.scope === 'read' ? 'read-only' : 'read-and-write'} key (shown once): <b class="mono">${esc(r.key)}</b></p>`; };
-  document.querySelectorAll('.rk').forEach(b => b.onclick = async () => { await api(`/api/keys/${b.dataset.id}`, {method: 'DELETE'}); route(); });
+  $('#wgo').onclick = press(async () => { await api('/api/workspace', {method: 'PATCH', body: {name: $('#wn').value, default_use: $('#wu').value, default_load_mw: +$('#wl').value || null, default_water_afy: +$('#ww').value || null, share_knowledge: $('#wshare').checked, require_2fa: $('#wreq').checked}}); toast('Saved'); ME = await api('/api/me', {any: true}); $('#wsName').textContent = ME.workspace.name; });
+  $('#kgo').onclick = press(async () => { const res = $('#kres'), name = $('#kn').value, r = await api('/api/keys', {body: {name, scope: $('#ks').value}}); once(res, `<p class="small">Your ${r.scope === 'read' ? 'read-only' : 'read-and-write'} key ${name ? `“${esc(name)}” ` : ''}(shown once): <b class="mono">${esc(r.key)}</b></p>`); });
+  document.querySelectorAll('.rk').forEach(b => b.onclick = press(async own => { await api(`/api/keys/${b.dataset.id}`, {method: 'DELETE'}); own.done(); }));
   loadWebhooks();
 }
 
 async function loadWebhooks() {
-  const r = await api('/api/webhooks'); const box = $('#whList'); if (!box) return;
+  const box = $('#whList'); if (!box) return; const own = turnOf(box), r = await api('/api/webhooks'); if (!own()) return;
   // a presentation says an event by what it is; one of the scoring's, chosen before, stays chosen and is only counted
   const word = k => !pres() ? k : r.events[k] || {ping: 'test', rules: "a county's rules were read again", watched: 'something moved on a site that a person follows'}[k] || NOT_SHOWN;
   const chosen = ks => { const told = ks.filter(k => !pres() || r.events[k]); const more = ks.length - told.length; return [...told.map(k => esc(word(k))), ...(more ? [`${more} ${NOT_SHOWN}`] : [])].join(pres() ? '; ' : ', '); };
   box.innerHTML = r.webhooks.length ? `<div class="tbl"><table class="small"><caption class="sr">Webhook endpoints</caption><thead><tr><th>Endpoint</th><th>Events</th><th>State</th><th>Deliveries</th><th><span class="sr">Actions</span></th></tr></thead><tbody>${r.webhooks.map(h => `<tr><td class="mono" style="word-break:break-all">${esc(h.url)}</td><td>${h.kinds.length ? chosen(h.kinds) : 'every event'}</td><td>${h.active ? 'active' : `<span class="warn">${h.failures ? `paused after ${h.failures} failures` : 'paused'}</span>`}</td><td>${h.delivered} delivered · ${h.failed} failed${h.last_status ? ` · last ${esc(h.last_status)} ${when(h.last_at)}` : ''}</td><td><div class="row" style="flex-wrap:wrap;gap:4px"><button class="sm wht" data-id="${h.id}">Test</button><button class="sm whp" data-id="${h.id}" data-active="${h.active ? 1 : 0}">${h.active ? 'Pause' : 'Resume'}</button><button class="sm whd" data-id="${h.id}">Log</button><button class="sm whr" data-id="${h.id}">Rotate secret</button><button class="sm whx" data-id="${h.id}">Remove</button></div></td></tr>`).join('')}</tbody></table></div>` : '<p class="small mute">No endpoints yet.</p>';
-  $('#whKinds').innerHTML = '<span class="mute">Events: </span>' + Object.entries(r.events).map(([k, l]) => `<label title="${esc(l)}" style="margin-right:10px"><input type="checkbox" class="whk" value="${k}" checked> ${esc(word(k))}</label>`).join('');
-  $('#whGo').onclick = async () => { const kinds = [...document.querySelectorAll('.whk:checked')].map(i => i.value); const all = kinds.length === Object.keys(r.events).length;
-    try { const o = await api('/api/webhooks', {body: {url: $('#whUrl').value, kinds: all ? [] : kinds}}); $('#whRes').innerHTML = `<p class="small">Endpoint added. Its secret (shown once): <b class="mono">${esc(o.secret)}</b></p>`; $('#whUrl').value = ''; loadWebhooks(); } catch (e) { if (!e.toasted) toast(e.message, 6000); } };
-  const on = (cls, fn) => document.querySelectorAll(cls).forEach(b => b.onclick = () => fn(b).catch(e => { if (!e.toasted) toast(e.message, 6000); }));
+  rewrite($('#whKinds'), '<span class="mute">Events: </span>' + Object.entries(r.events).map(([k, l]) => `<label title="${esc(l)}" style="margin-right:10px"><input type="checkbox" class="whk" id="whk_${esc(k)}" value="${k}" checked> ${esc(word(k))}</label>`).join(''));
+  const res = $('#whRes'); $('#whGo').onclick = press(async () => { const kinds = [...document.querySelectorAll('.whk:checked')].map(i => i.value); const all = kinds.length === Object.keys(r.events).length;
+    if (!kinds.length) { toast('Tick the events that it is to be told.'); return; }                                  // (an endpoint on file without a kind is told of every one)
+    const url = $('#whUrl').value, o = await api('/api/webhooks', {body: {url, kinds: all ? [] : kinds}}); once(res, `<p class="small">Endpoint added. Its secret (shown once): <b class="mono">${esc(o.secret)}</b></p>`); if (!res.isConnected) return; if ($('#whUrl').value === url) $('#whUrl').value = ''; loadWebhooks(); });
+  const on = (cls, fn) => document.querySelectorAll(cls).forEach(b => b.onclick = press((own, b) => fn(b)));
   on('.wht', async b => { const o = await api(`/api/webhooks/${b.dataset.id}/test`, {body: {}}); toast(o.status === 'delivered' ? `Delivered — HTTP ${o.http} in ${o.ms} ms` : `Failed — ${o.error || 'no answer'}${o.paused ? '; the endpoint is paused' : ''}`, 6000); loadWebhooks(); });
   on('.whp', async b => { await api(`/api/webhooks/${b.dataset.id}`, {method: 'PATCH', body: {active: b.dataset.active !== '1'}}); loadWebhooks(); });
-  on('.whr', async b => { const o = await api(`/api/webhooks/${b.dataset.id}/rotate`, {body: {}}); $('#whRes').innerHTML = `<p class="small">New secret (shown once): <b class="mono">${esc(o.secret)}</b></p>`; });
+  on('.whr', async b => { const o = await api(`/api/webhooks/${b.dataset.id}/rotate`, {body: {}}); once(res, `<p class="small">New secret of <span class="mono">${esc((r.webhooks.find(h => String(h.id) === b.dataset.id) || {}).url || '')}</span> (shown once): <b class="mono">${esc(o.secret)}</b></p>`); });
   on('.whx', async b => { await api(`/api/webhooks/${b.dataset.id}`, {method: 'DELETE'}); loadWebhooks(); });
-  on('.whd', async b => { const o = await api(`/api/webhooks/${b.dataset.id}/deliveries`); openDrawer(`<h2 style="margin-top:0">Deliveries</h2>${o.deliveries.length ? `<div class="tbl"><table class="small"><caption class="sr">Recent deliveries</caption><thead><tr><th>When</th><th>Event</th><th>Status</th><th class="n">Tries</th><th class="n">HTTP</th><th>Error</th></tr></thead><tbody>${o.deliveries.map(d => `<tr><td>${when(d.at)}</td><td>${esc(word(d.event))}</td><td>${esc(d.status)}</td><td class="n">${d.attempts}</td><td class="n">${d.http ?? '—'}</td><td class="small">${esc(d.error || '')}</td></tr>`).join('')}</tbody></table></div>` : '<p class="small mute">Nothing delivered yet — press Test.</p>'}`); });
+  on('.whd', async b => { const mine = nextSheet(), o = await api(`/api/webhooks/${b.dataset.id}/deliveries`); if (mine()) openDrawer(`<h2 style="margin-top:0">Deliveries</h2>${o.deliveries.length ? `<div class="tbl"><table class="small"><caption class="sr">Recent deliveries</caption><thead><tr><th>When</th><th>Event</th><th>Status</th><th class="n">Tries</th><th class="n">HTTP</th><th>Error</th></tr></thead><tbody>${o.deliveries.map(d => `<tr><td>${when(d.at)}</td><td>${esc(word(d.event))}</td><td>${esc(d.status)}</td><td class="n">${d.attempts}</td><td class="n">${d.http ?? '—'}</td><td class="small">${esc(d.error || '')}</td></tr>`).join('')}</tbody></table></div>` : '<p class="small mute">Nothing delivered yet — press Test.</p>'}`); });
 }
 
 boot();

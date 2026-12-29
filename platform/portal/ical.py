@@ -12,6 +12,7 @@ routes hand the rows in.
 """
 from __future__ import annotations
 import time
+import texasday
 
 PRODID = "-//Acre//Portal//EN"
 FOLD_AT = 75                      # octets per physical line, RFC 5545 §3.1
@@ -40,8 +41,8 @@ def fold(line: str) -> str:
 
 
 def date(ts: float) -> str:
-    """The calendar day of an epoch time, in UTC, as the format's DATE (a due date is the end of that day, UTC)."""
-    return time.strftime("%Y%m%d", time.gmtime(ts))
+    """The day of an epoch time in Texas, as the format's DATE."""
+    return texasday.day(ts).replace("-", "")
 
 
 def stamp(ts: float) -> str:

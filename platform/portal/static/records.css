@@ -81,5 +81,7 @@ main#view:focus-visible{outline:none}   /* the view takes focus on every route c
 .rs-sec{background:rgba(232,176,64,.35);padding:0 3px;border-radius:2px}
 /* privacy for recordings: individuals' names blurred */
 .pv{filter:blur(6px);user-select:none}
+input.pv{filter:none;user-select:auto;color:transparent;text-shadow:0 0 9px var(--ink)}     /* the words of a box, not the box */
+input.pv:focus{color:inherit;text-shadow:none}
 .pvbox{position:absolute;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:#dcd9cf;border-radius:2px;pointer-events:none}
 tr.rs-on td{background:color-mix(in srgb,#e3a21a 18%,transparent)}

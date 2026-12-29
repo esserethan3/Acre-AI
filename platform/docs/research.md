@@ -62,22 +62,23 @@ verified question closes its task.
 
 ## Investigate
 
-`POST /api/site/{county}/{apn}/investigate` reads the plan and turns
-every unknown into work: one letter drafted for each kind the workflow
-writes and not yet on file (the suggestion's authority and question, the
-letter from the site's facts — the Verification card carries it from
-there), a task due in fourteen days and a plan row for every lookup,
-order and call, a plan row for every pass to run. It is idempotent: a
-second run adds nothing and says so. `GET /api/site/{county}/{apn}/research`
-returns the plan with each question's status, basis, answer and source,
-the progress (the counts by state, the share verified, the next three
-unknowns, each read's tally) and the states, methods and transitions;
-`PATCH /api/research/{id}` moves a lookup, an order or a call along with
-its answer and source — a jump to verified is refused, an answer received
-needs its text, verification its source, and a letter's state is refused
-here with a pointer to the Verification card. Admins and analysts
-investigate and record; viewers read, and an external consultant for the
-tracts of their own live projects.
+`POST /api/site/{county}/{apn}/investigate` reads the plan and turns every
+unknown into work: one letter drafted for each kind the workflow writes
+and not yet on file (the suggestion's authority and question, the letter
+from the site's facts and at the target on the address, which is the
+page's — the Verification card carries it from there), a task due in
+fourteen days and a plan row for every lookup, order and call, a plan row
+for every pass to run. It is idempotent: a second run adds nothing and
+says so. `GET /api/site/{county}/{apn}/research` returns the plan with
+each question's status, basis, answer and source, the progress (the counts
+by state, the share verified, the next three unknowns, each read's tally)
+and the states, methods and transitions; `PATCH /api/research/{id}` moves
+a lookup, an order or a call along with its answer and source — a jump to
+verified is refused, an answer received needs its text, verification its
+source (so neither is emptied where it stands on file), and a letter's
+state is refused here with a pointer to the Verification card. Admins and
+analysts investigate and record; viewers read, and an external consultant
+for the tracts of their own live projects.
 
 ## Where it shows
 

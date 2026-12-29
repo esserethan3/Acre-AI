@@ -40,6 +40,7 @@ for p in (HERE, os.path.join(ROOT, "platform", "bulk")):
     if p not in sys.path:
         sys.path.insert(0, p)
 import landrecords                                                   # noqa: E402
+import texasday                                                      # noqa: E402
 
 PAGES = os.path.join(landrecords.CACHE, "pages")
 READS = os.path.join(landrecords.CACHE, "reads")
@@ -306,12 +307,17 @@ def for_tract(county: str, apn: str, use_sample: bool = False) -> dict:
 
 
 def for_tract_live(county: str, apn: str, use_sample: bool = False) -> dict:
-    sv = surveys_cached(county, apn)
-    surveys = sv.get("surveys") or []
     rows = clerk_rows(county)
     source = "clerk"
     if not rows and use_sample and sample_available(county, apn):
         rows, source = sample_rows(county, apn), "sample"
+    try:
+        surveys = surveys_cached(county, apn).get("surveys") or []
+    except landrecords.NoAnswer:
+        if rows:                                 # they are matched to the tract by its surveys: none would seem its own
+            raise
+        surveys = None
+    silent, surveys = surveys is None, surveys or []
     keys = _survey_keys(surveys)
     first = [(r, match(r, surveys, set(), keys)) for r in rows]
     # the tract's chain: the parties on the conveyances and probate matched EXACT (the owners), not the
@@ -333,7 +339,7 @@ def for_tract_live(county: str, apn: str, use_sample: bool = False) -> dict:
     for i, r in enumerate(out, 1):
         r["no"] = i
     probate, court = court_records_for(county, chain) if source == "clerk" else ([], [])
-    return {"instruments": out, "source": source if rows else None, "surveys": surveys,
+    return {"instruments": out, "source": source if rows else None, "surveys": surveys, "surveys_silent": silent,
             "sample_available": sample_available(county, apn) and not clerk_rows(county),
             "clerk_loaded": bool(clerk_rows(county)), "probate": probate, "court": court, "owner_names": sorted(own)}
 
@@ -448,7 +454,7 @@ def property_file(county: str, apn: str) -> dict | None:
 def write_property_file(county: str, apn: str, t: dict) -> str:
     p = property_file_path(county, apn); os.makedirs(os.path.dirname(p), exist_ok=True)
     clean = {**t, "instruments": [{k: v for k, v in r.items() if not k.startswith("_")} for r in t["instruments"]],
-             "county": county, "apn": str(apn), "stamp": property_stamp(county), "built": time.strftime("%Y-%m-%d %H:%M")}
+             "county": county, "apn": str(apn), "stamp": property_stamp(county), "built": texasday.minute()}
     with open(p + ".tmp", "w") as fh:
         json.dump(clean, fh, separators=(",", ":"), default=list)
     os.replace(p + ".tmp", p)
@@ -934,7 +940,7 @@ def analysis(county: str, apn: str, use_sample: bool, wells: dict | None = None)
                        "pooled_by": [x["no"] for x in pol]})
     flags = []
     on = (wells or {}).get("counts") or {}
-    today = time.strftime("%Y-%m-%d")
+    today = texasday.day()
     for L in leases:
         if L["status"] == "no release found" and L["primary_term_ends"] and L["primary_term_ends"] < today:
             flags.append({"severity": "material", "title": f"Possible unreleased {L['dated'][:4]} lease (#{L['no']})",
@@ -976,8 +982,9 @@ def analysis(county: str, apn: str, use_sample: bool, wells: dict | None = None)
     unread = [r["no"] for r in rows if r["id"] not in reads]
     quality = [reads[k]["quality"] for k in reads if reads[k].get("quality") is not None]
     looks = sum(len(reads[k]["needs_look"]) for k in reads)
-    return {"instruments": rows, "reads": {k: {kk: v for kk, v in rd.items() if kk not in ("text", "highlights")} for k, rd in reads.items()},
+    return {"instruments": rows, "reads": {k: {kk: v for kk, v in rd.items() if kk not in ("text", "highlights", "read_at")} for k, rd in reads.items()},
             "chain": chain, "leases": leases, "flags": flags, "source": a["source"], "surveys": a["surveys"],
+            "surveys_silent": a.get("surveys_silent"),
             "sample_available": a["sample_available"], "clerk_loaded": a["clerk_loaded"],
             "counts": {"documents": len(rows), "read": len(reads), "unread": unread, "leases": len(leases),
                        "wells_on_tract": on.get("on_tract"), "wells_on_tract_active": on.get("on_tract_active"),
@@ -991,9 +998,18 @@ def analysis(county: str, apn: str, use_sample: bool, wells: dict | None = None)
 COLUMNS = ["No.", "Instrument", "Dated", "Filed", "Vol/Pg or Inst.", "Grantor", "Grantee", "Effect on title", "Match", "Your notes"]
 
 
+_NOT_IN_A_CELL = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]")     # (Word pastes a line break as \x0b)
+
+
 def _cell(v):
-    """A cell that would start a spreadsheet formula is quoted, as in every Acre export: a note is free text."""
-    return "'" + v if isinstance(v, str) and v[:1] in ("=", "+", "-", "@", "\t", "\r") else v
+    """What every table that leaves the portal holds in a cell (memo.py's exports take it from here). It never starts
+    a formula: = + - @ and the tab and return variants are quoted, so that a county's name or a note cannot execute in
+    Excel. Nor does it hold a control character, which no Excel file can: one pasted into a note stopped the whole
+    export."""
+    if not isinstance(v, str):
+        return v
+    v = _NOT_IN_A_CELL.sub(" ", v)
+    return "'" + v if v[:1] in ("=", "+", "-", "@", "\t", "\r") else v
 
 
 def runsheet_rows(an: dict, notes: dict) -> list[list]:
@@ -1007,8 +1023,9 @@ def runsheet_rows(an: dict, notes: dict) -> list[list]:
 def runsheet_head(county: str, apn: str, an: dict) -> list[str]:
     s = (an.get("surveys") or [{}])[0]
     years = ", {first_year}–{last_year}".format(**an["counts"]) if an["counts"]["first_year"] else ""
-    head = [f"Runsheet — {county} County, account {apn}", landrecords.survey_label(s) if s else "",
-            f"{an['counts']['documents']} instruments{years}; prepared {time.strftime('%Y-%m-%d')} by Acre AI",
+    unread = "The map of the original surveys did not answer, so none is named here" if an.get("surveys_silent") else ""
+    head = [f"Runsheet — {county} County, account {apn}", landrecords.survey_label(s) if s else unread,
+            f"{an['counts']['documents']} instruments{years}; prepared {texasday.day()} by Acre AI",
             "A working list for a landman or attorney, not a title opinion."]
     if an.get("source") == "sample":
         head.insert(1, "SAMPLE INSTRUMENTS — fictitious parties, shown to demonstrate the desk; not this tract's record")

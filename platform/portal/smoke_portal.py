@@ -17,8 +17,9 @@ uvicorn), a Chromium or a node runtime — the pinned CI suite is not held to it
 the CI step installs the stack and the runner carries both browsers.
 """
 from __future__ import annotations
-import glob, http.cookiejar, io, json, os, shutil, signal, socket, sqlite3, subprocess, sys, tempfile, time
-import urllib.parse, urllib.request
+import glob, http.cookiejar, io, json, os, re, shutil, signal, socket, sqlite3, subprocess, sys, tempfile, time
+import urllib.error, urllib.parse, urllib.request
+from typing import Any
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, "platform", "bulk")); sys.path.insert(0, HERE); sys.path.insert(0, ROOT)
@@ -170,7 +171,7 @@ class Stage:
             check(False, "Chromium exposed no debug target within 90 seconds")
         return bool(self.ws)
 
-    def ev(self, expr: str):
+    def ev(self, expr: str) -> Any:
         """What the page answers an expression with (DRIVER)."""
         if self.driver is None or self.driver.poll() is not None:
             self.driver = subprocess.Popen([NODE, "-e", DRIVER, self.ws], stdin=subprocess.PIPE, stderr=self.log,
@@ -214,14 +215,28 @@ class Stage:
         return (self.until("window.__late", 30)
                 and self.ev(f"new Promise(r => setTimeout(r, 400)).then(() => {expr})"))
 
-    def sign_in(self, email: str, password: str) -> None:
-        """The sign-in form filled and sent, with every script error from here on collected."""
-        self.ev("window.__errs = []; addEventListener('error', e => __errs.push('error: ' + e.message)); "
-                "addEventListener('unhandledrejection', e => __errs.push("
-                "'rejection: ' + (e.reason && e.reason.message || e.reason))); true")
+    def tap(self) -> None:
+        """The page's requests written down from here on, and answered as the test has it (TAP)."""
+        self.ev(TAP)
+
+    def on_its_way(self, whats: list[str], press: str) -> bool:
+        """Something pressed on the page, and the answers to what it sends on their way until free()."""
+        self.ev("".join(f"next({json.dumps(w)}, 'held'); " for w in whats) + press + "; true")
+        return self.until(f"__held === {len(whats)}", 30)
+
+    def listen(self) -> None:
+        """Every script error from here on is collected, until the page is loaded anew."""
+        self.ev("if (!window.__errs) { window.__errs = []; "
+                "addEventListener('error', e => __errs.push('error: ' + e.message)); "
+                "addEventListener('unhandledrejection', e => { if (!e.defaultPrevented) __errs.push("
+                "'rejection: ' + (e.reason && e.reason.message || e.reason)); }); } true")
+
+    def sign_in(self, email: str, password: str, presses: int = 1) -> None:
+        """The sign-in form filled and sent, with every script error from the page's first sign-in on collected."""
+        self.listen()
         self.ev(f"document.querySelector('#email').value = {json.dumps(email)}; "
                 f"document.querySelector('#pw').value = {json.dumps(password)}; "
-                "document.querySelector('#loginForm button[type=submit]').click(); true")
+                + "document.querySelector('#loginForm button[type=submit]').click(); " * presses + "true")
 
     def close(self) -> None:
         for p in (self.driver, self.chrome, self.server):
@@ -236,6 +251,30 @@ class Stage:
         self.log.close()
 
 
+# The page's requests from here on are written down in `__asked`, each as [its method and address, its body]. next(re,
+# how) says what comes of the next one that the pattern fits: "held" until free() is called, "broken" on its way, or an
+# answer of the test's own, {status, body, wait}. What free() and idle() promise is a page whose requests are all in.
+TAP = r"""(() => { if (window.idle) return; const f = window.fetch, rules = []; let out = 0, frees = [];
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  window.__asked = []; window.__held = 0;
+  window.idle = async () => { for (let n = 0; n < 3;) { await wait(100); n = out ? 0 : n + 1; } return true; };
+  window.free = () => { frees.forEach(ok => ok()); frees = []; __held = 0; return idle(); };
+  window.next = (re, how) => { const rule = {re: new RegExp(re), how}; rules.push(rule);
+    if (how === 'held') rule.until = new Promise(ok => frees.push(ok)); };
+  window.fetch = async (u, o = {}) => { const asked = (o.method || 'GET') + ' ' + u; out++;
+    __asked.push([asked, o.body ? JSON.parse(o.body) : null]);
+    const at = rules.findIndex(r => r.re.test(asked)), own = at < 0 ? null : rules.splice(at, 1)[0];
+    try {
+      if (!own) return await f(u, o);
+      if (own.how === 'held') { const r = await f(u, o); __held++; out--; await own.until; out++; return r; }
+      if (own.how === 'broken') throw new TypeError('Failed to fetch');
+      await wait(own.how.wait || 0);
+      return new Response(JSON.stringify(own.how.body || {detail: 'no'}), {status: own.how.status || 200});
+    } finally { out--; } }; })(); true"""
+DEMO = ("demo@acreai.com", "portal-test-pw")
+LETTER = "SAMPLE LETTER, typed while another answer was on its way"
+
+
 def stoppable() -> None:
     """A run that is stopped (a job past its time) closes its portals and its browsers on the way out, and every check
     that it came to stands in the log."""
@@ -246,10 +285,10 @@ def stoppable() -> None:
 
 # what the pages send from here on, kept in window.__sent (a file asked for is not downloaded)
 SENT = """window.__sent = []; (() => {
-  const ask = api;
+  const ask = api, load = download;
   api = (path, o) => { __sent.push([path, (o || {}).body || null]); return ask(path, o); };
   download = (path, body) => { __sent.push([path, body]); };
-  window.__plain = () => { api = ask; };
+  window.__plain = () => { api = ask; download = load; };
 })(); true"""
 
 
@@ -411,6 +450,433 @@ def a_paper_with_a_no(st: Stage) -> None:
           and [x.split("\n") for x in told[3]] == [["a lien, judgment or lis pendens",
                                                     "“We find no federal tax lien of record against the seller.”"]],
           f"a paper's finding is told, and what the paper denies stands in a fold under it with its sentence ({told})")
+
+
+def where_it_was_pressed(st: Stage) -> None:
+    """What is typed stays, and what comes of a press belongs to where it was pressed. (Until 2026-12-27 a late answer
+    closed the letter that was being typed since, drew one tract's letters under another's title, or took the reader
+    off the page opened since; and a login that ran out took the typed letter with it.)"""
+    ev, until, go, call = st.ev, st.until, st.go, st.api.call; tract = "/api/site/Bell/DEMO-1"
+    call("POST", tract + "/investigate", {})                                    # (its plan's questions get their rows)
+    one, two, three = (call("POST", tract + "/requests", {"kind": k})["id"] for k in ("zoning", "access", "title"))
+
+    def of(kind: str, rid: int, state: str = "") -> str:
+        return f"document.querySelector('.{kind}[data-id=\"{rid}\"]" + (f"[data-st={state}]" if state else "") + "')"
+
+    def typing(rid: int, text: str) -> str:
+        return of("vedit", rid) + f".click(); document.querySelector('#vb').value = {json.dumps(text)}; "
+
+    drawer = "!document.querySelector('#drawer').hidden"; letter = "(document.querySelector('#vb') || {}).value"
+    title = "(document.querySelector('#view h1') || {}).textContent"
+    toast = "document.querySelector('#toast').textContent"
+    out = "!document.querySelector('#login').hidden && !document.querySelector('#drawer').getClientRects().length"
+    drawn = f"!!{of('vgo', one)} && !!document.querySelector('.rgo') && !!document.querySelector('#cmForm')"
+    st.tap(); go("#/home", "!!document.querySelector('#homeForm')"); ok = go("#/site/Bell/DEMO-1", drawn, 90)
+    check(ok and ev("idle().then(() => typed(document.querySelector('#view')))") is False,
+          "nothing on a page that was just drawn counts as typed")
+
+    ok = st.on_its_way([f"^PATCH /api/requests/{one}$"], of("vgo", one, "requested") + ".click()")
+    ev(typing(two, LETTER) + "free()"); got = ev(f"[!!{of('vresp', one)}, {drawer}, {letter}]")
+    check(ok and got == [True, True, LETTER], f"an answer that comes late leaves open the letter being typed ({got})")
+    ok = st.on_its_way([f"^PATCH /api/requests/{three}$"],
+                       typing(three, "SAMPLE ONE") + "document.querySelector('#vsave').click()")
+    ev(typing(two, LETTER) + "free()"); got = ev(f"[{letter}, {toast}]")
+    check(ok and got == [LETTER, "Saved"], f"and one opened in the place of a form that was saved ({got})")
+
+    ev(f"next('^PATCH /api/requests/{two}$', {{status: 401}}); document.querySelector('#vsave').click(); true")
+    ok = until(out, 20); st.sign_in(*DEMO); ok = ok and until(f"{toast} === 'Saved'", 20)
+    got = [r["body"] for r in call("GET", tract + "/requests")["requests"] if r["id"] == two]
+    check(ok and got == [LETTER], "a letter that is saved when the login has run out is hidden, and saved once the "
+                                  f"same person has signed in again ({ev(toast)})")
+    ok = until(f"!!{of('vedit', two)} && !({drawer})", 20)
+    ev(typing(two, "SAMPLE ENDING") + "next('^GET /api/alerts', {status: 401}); api('/api/alerts').catch(() => 0); 1")
+    ok = ok and until(out, 20); st.sign_in(*DEMO, presses=2); ok = ok and until(drawer, 20)
+    got = ev(f"idle().then(() => [{letter}, location.hash])")
+    check(ok and got == ["SAMPLE ENDING", "#/site/Bell/DEMO-1"], "and one that is only being typed when the login runs "
+          f"out stands there again, though “Sign in” is pressed twice ({got})")
+    ev("closeDrawer(); document.querySelector('#cmSum').value = 'half a line'; "
+       "next('^GET /api/alerts', {status: 401}); api('/api/alerts').catch(() => 0); true")
+    ok = until(out, 20); st.sign_in(*DEMO); ok = ok and until("!document.querySelector('#shell').hidden", 20)
+    got = ev("document.querySelector('#cmSum').value")
+    check(ok and got == "half a line", f"and so does what is typed in a card of the page ({got})")
+
+    ev("document.querySelector('#tkTitle').value = 'Call the city'; "
+       "document.querySelector('#taskForm button').click(); true")
+    ok = until("document.querySelector('#acqCard').textContent.includes('Call the city')", 20)
+    got = ev("idle().then(() => ['#cmSum', '#tkTitle'].map(x => document.querySelector(x).value))")
+    check(ok and got == ["half a line", ""], f"a card that is drawn again keeps what stands typed in its forms ({got})")
+
+    # a page that is to be drawn again waits until the form that stands open is closed
+    ev("document.querySelector('#verifyCard').dataset.was = 1; "
+       "document.querySelector('#cmSum').value = 'Called them'; true")
+    ok = st.on_its_way(["^POST /api/site/Bell/DEMO-1/comms$"], "document.querySelector('#cmForm button').click()")
+    ev(typing(three, LETTER) + "free()"); was = "document.querySelector('#verifyCard').dataset.was"
+    got = ev(f"[{letter}, document.querySelector('#acqCard').textContent.includes('Called them'), {was}]")
+    ev("document.querySelector('#drawerClose').click(); idle()"); ok = ok and until(f"!!{of('vedit', three)}", 60)
+    check(ok and got == [LETTER, True, "1"] and ev(f"{was} === undefined") is True,
+          f"a page is not drawn again over the form that stands open, but once that is closed ({got})")
+
+    ok = st.on_its_way(["^GET /api/site/Bell/DEMO-1/requests"], of("vgo", three, "withdrawn") + ".click()")
+    ev(of("vgo", one, "withdrawn") + ".click(); idle()"); here = f"[!!{of('vresp', one)}, !!{of('vedit', three)}]"
+    was = ev(here); got = ev(f"free().then(() => {here})")
+    check(ok and was == got == [False, False], f"an older answer is not drawn over a newer one ({was}, {got})")
+
+    # three presses on one tract that are answered on another's page
+    ok = st.on_its_way([f"^PATCH /api/requests/{two}$", "^PATCH /api/research/", "^POST /api/site/Bell/DEMO-1/tasks$"],
+                       of("vgo", two, "requested") + ".click(); document.querySelector('.rgo').click(); document"
+                       ".querySelector('#tkTitle').value = 'x'; document.querySelector('#taskForm button').click()")
+    cards = "['verifyCard', 'researchCard', 'acqCard'].map(x => document.getElementById(x).textContent)"
+    ok = ok and go("#/site/Bell/FLOOD-1", "['cmForm', 'invGo'].every(x => !!document.getElementById(x))", 90)
+    was = ev(f"idle().then(() => {cards})"); now = ev(f"free().then(() => {cards})")
+    check(ok and isinstance(was, list) and was == now and "No request on file" in was[0],
+          "letters, questions and deadlines of one tract are not drawn on another's page")
+    got = ev("document.querySelector('#cmSum').value")
+    check(got == "", f"nor is what was typed on it ({got})")
+
+    # the page is another by the time that the same person has signed in again
+    ev(f"next('^PATCH /api/tasks/', {{status: 401}}); location.hash = '#/tasks'; {toast} = ''; true")
+    ok = until("!!document.querySelector('.tdone')", 20); ev("document.querySelector('.tdone').click(); true")
+    ok = ok and until(out, 20); ev("location.hash = '#/reports'; true"); st.sign_in(*DEMO)
+    ok = ok and until(f"{title} === 'Reports'", 20); got = ev(toast)
+    check(ok and got.endswith("was not saved."), f"what was not saved when the login ran out is told ({got})")
+    ok = go("#/tasks", "!!document.querySelector('.tdone')")
+    ev(f"next('^PATCH /api/tasks/', {{status: 401, wait: 500}}); next('^GET /api/reports$', {{status: 401}}); {toast} "
+       "= ''; document.querySelector('.tdone').click(); location.hash = '#/reports'; true")
+    ok = ok and until(out, 20); ev("idle()"); st.sign_in(*DEMO); ok = ok and until(f"{title} === 'Reports'", 20)
+    got = ev(toast); check(ok and got.endswith("was not saved."),
+                           f"also where the next page's own read was the first to be refused ({got})")
+
+    for page, what, press in (("tasks", "^PATCH /api/tasks/", "tdone"),
+                              ("searches", "^POST /api/searches/[0-9]+/run$", "run")):
+        ok = go(f"#/{page}", f"!!document.querySelector('.{press}')")
+        ok = ok and st.on_its_way([what], f"document.querySelector('.{press}').click()")
+        ok = ok and go("#/reports", f"{title} === 'Reports'"); got = ev(f"free().then(() => [location.hash, {title}])")
+        check(ok and got == ["#/reports", "Reports"],
+              f"what was pressed on the {page} page does not take the reader off the page opened since ({got})")
+    go("#/searches", "!!document.querySelector('.mon')")
+    got = ev("(async () => { const box = document.querySelector('.mon'), was = box.checked; box.click(); await idle(); "
+             "const on = box.checked; next('^PATCH /api/searches/', 'broken'); box.click(); await idle(); "
+             "return [on !== was, box.checked === on, document.querySelector('#toast').textContent]; })()")
+    check(got[:2] == [True, True] and "may not have been saved" in got[2],
+          f"a box whose save fails shows what is on file again, and the reader is told ({got})")
+    ev("document.querySelector('.mon').click(); idle()")
+
+
+def pressed_twice(st: Stage, q: str) -> None:
+    """One press at a time, of two questions the last one's answer, and an address that is asked for again."""
+    ev, until, go = st.ev, st.until, st.go; title = "(document.querySelector('#view h1') || {}).textContent"
+    go("#/site/Bell/DEMO-1", "!!document.querySelector('#sNoteGo')", 90)
+    got = ev("(async () => { const b = document.querySelector('#sNoteGo'); document.querySelector('#sNote').value = "
+             "'Pressed twice'; b.click(); b.click(); await idle(); return [__asked.filter(x => x[1] && x[1].note === "
+             "'Pressed twice').length, document.querySelector('#sNote').value]; })()")
+    check(got == [1, ""], f"two presses file one note, and its box is empty after ({got})")
+    go("#/assemble", "!!document.querySelector('#asmForm')")
+    made = [json.dumps({"assemblages": [], "radius_mi": mi, "acres": [400, 700], "candidates": 1, "polygons": 1})
+            for mi in (5, 3)]
+    got = ev(f"next('^POST /api/assemble$', {{wait: 900, body: {made[0]}}}); "
+             f"next('^POST /api/assemble$', {{body: {made[1]}}}); "
+             "[5, 3].forEach(mi => { document.querySelector('#asmR').value = mi; "
+             "document.querySelector('#asmForm').requestSubmit(); }); "
+             "idle().then(() => document.querySelector('#asmOut').textContent)")
+    check("3.0 mi" in str(got) and "5.0 mi" not in str(got), f"of two assemblies asked for the last is shown ({got})")
+    ev("next('^GET /api/reports$', 'broken'); true"); ok = go("#/reports", "!!document.querySelector('#view > .bad')")
+    got = ev("document.querySelector('#view').textContent")
+    ev("document.querySelector('#rail a[data-nav=reports]').click(); true")
+    ok = ok and until(f"{title} === 'Reports'", 20)
+    check(ok and got == "The portal did not answer. Try again in a moment.",
+          f"a page that failed says so in words, and is asked for again by its own link ({got})")
+    ev("next('^POST /api/search$', {status: 500}); true")
+    ok = go("#/search/" + urllib.parse.quote(q), "!!document.querySelector('#view .bad')")
+    ev(f"document.querySelector('#topQ').value = {json.dumps(q)}; "
+       "document.querySelector('#topSearch').requestSubmit(); true")
+    check(ok and until("document.querySelectorAll('#view tbody tr').length > 0", 60), "and a search by the same words")
+    ev("(() => { const i = document.querySelector('#whyApn'); i.value = 'typed'; i.dataset.was = 1; })(); true")
+    ok = go("#/search/" + urllib.parse.quote("300 acres in Bell County"),
+            "!!document.querySelector('#whyApn') && !document.querySelector('#whyApn').dataset.was", 90)
+    got = ev("idle().then(() => document.querySelector('#whyApn').value)")
+    check(ok and got == "", f"what is typed on one search's page does not stand on another's ({got})")
+    go("#/tasks", f"{title} === 'Tasks'"); ev("location.hash = '#/site/Bell/50%'; idle()")
+    got = ev("document.querySelector('#view').textContent.trim()")
+    check("malformed" not in str(got) and "Loading" not in str(got), f"an address with a bare % opens its page ({got})")
+    got = ev("(async () => { const b = document.createElement('button'); document.querySelector('#view').append(b); "
+             "b.onclick = press(async () => { throw new Error('made up'); }); b.click(); await idle(); "
+             "return [document.querySelector('#toast').textContent, b.disabled]; })()")
+    check(got == ["made up", False], f"a press that fails in the page itself is told, and can be made again ({got})")
+
+
+def one_after_another(st: Stage, q: str) -> None:
+    """A second thing typed or asked before the first is answered. What is filed leaves its box and what was typed
+    since stays in it; of two questions the last one's answer is shown, and no row of a list is left out."""
+    ev, go, call = st.ev, st.go, st.api.call; quoted = urllib.parse.quote(q)
+    box = "document.querySelector('#tkTitle').value"; press = "document.querySelector('#taskForm button').click()"
+    go("#/site/Bell/DEMO-1", "!!document.querySelector('#acqCard .tdone') && !!document.querySelector('#feasForm')", 90)
+    filed = ["^POST /api/site/Bell/DEMO-1/tasks$"]; got = []
+    ok = st.on_its_way(filed, f"{box} = 'One in the post'; {press}")
+    ev("document.querySelector('#acqCard .tdone').click(); idle()"); got.append(ev(box))    # (the card is drawn again)
+    got.append(ev(f"free().then(() => {box})"))
+    ok = ok and st.on_its_way(filed, f"{box} = 'Two in the post'; {press}")
+    got.append(ev(f"{box} = 'Three, typed since'; free().then(() => {box})"))
+    ev(f"document.querySelector('#acqCard .tdone').click(); {press}; idle()")
+    told = [t["title"] for t in call("GET", "/api/site/Bell/DEMO-1/acquisition")["tasks"]]
+    check(ok and got == ["One in the post", "", "Three, typed since"] and all(told.count(t) == 1 for t in (
+        "One in the post", "Two in the post", "Three, typed since")),
+          f"what is typed after a press stays in its box until it is filed itself, and nothing is filed twice ({got})")
+    got = ev("(async () => { const el = x => document.querySelector(x), put = (x, v) => { el(x).value = v; }; "
+             "const deal = () => { put('#fOffer', '3000000'); put('#fDeal', 'develop'); "
+             "el('#fDeal').dispatchEvent(new Event('change')); }; deal(); goTo(location.hash); await idle(); "
+             "const kept = ['#fOffer', '#fDeal', '#fHold'].map(x => el(x).value).join(' '); deal(); "
+             "put('#scMw', '100, 200'); el('#scenForm').requestSubmit(); put('#gisFmt', 'kml'); "
+             "put('#fRate', '0.0875'); const takes = el('#feasForm').checkValidity(); "
+             "el('#feasForm').requestSubmit(); await idle(); "
+             "const drawn = !!el('#feasBody table') && !!el('#scenOut table'); put('#fName', 'SAMPLE MODEL'); "
+             "el('#fSave').click(); await idle(); return [kept, takes, drawn, typed(el('#view'))]; })()")
+    check(got == ["3000000 land 24", True, True, False], "a round offer is reckoned with and kept, though not what "
+          f"picking a deal had set; and what was only worked out, or is filed, does not count as typed ({got})")
+
+    go(f"#/search/{quoted}", "!!document.querySelector('#whyForm') && !!document.querySelector('#scForm')", 90)
+    got = ev("(async () => { const el = x => document.querySelector(x), out = []; "
+             "const twice = async (path, form, put, first, second, at) => { next(path, 'held'); "
+             "for (const v of [first, second]) { put(v); el(form).requestSubmit(); } await idle(); await free(); "
+             "out.push(el(at).textContent); }; el('#whyCounty').value = 'Bell'; "
+             "await twice('^POST /api/search/explain$', '#whyForm', v => { el('#whyApn').value = v; }, 'DEMO-1', "
+             "'FLOOD-1', '#whyOut'); "
+             "await twice('^POST /api/search/scenarios$', '#scForm', v => { el('.sc[data-k=load_mw]').value = v; }, "
+             "200, 300, '#scOut'); "
+             "el('#scApply').click(); await idle(); return [...out, el('#whyApn').value]; })()")
+    check("FLOOD-1" in got[0] and "DEMO-1" not in got[0] and "300 MW" in got[1] and "200 MW" not in got[1],
+          f"of two parcels and of two scenarios asked about, the last one's answer is shown ({[x[:60] for x in got]})")
+    check(got[2] == "FLOOD-1", f"and a page that is drawn again under a scenario keeps what is typed on it ({got[2]})")
+
+    page = ("(n => ({alerts: Array.from({length: 50}, (_, i) => ({id: 9000 + n + i, kind: 'deadline', at: 1, read: 1, "
+            "data: {}, text: 'SAMPLE ' + (n + i)})), total: 160, unread: 0, kinds: {deadline: 160}}))")
+    ev(f"next('^GET /api/alerts.limit=50&offset=0$', {{body: {page}(0)}}); true")
+    go("#/alerts", "!!document.querySelector('#alMore')")
+    got = ev(f"(async () => {{ for (let i = 0; i < 2; i++) next('^GET /api/alerts.limit=50', {{body: {page}(50)}}); "
+             "const b = document.querySelector('#alMore'), n = __asked.length; b.click(); b.click(); await idle(); "
+             "return [__asked.slice(n).map(x => x[0].match(/offset=([0-9]+)/)[1]), "
+             "document.querySelectorAll('#alList .al').length]; })()")
+    check(got == [["50", "50"], 100], f"more of a list that is asked for twice leaves none of it out ({got})")
+
+    two = [call("POST", "/api/searches", {"text": t, "name": t, "counts": {}, "keys": []})["id"]
+           for t in ("310 acres in Bell County", "320 acres in Bell County")]
+    go("#/searches", f"!!document.querySelector('.run[data-id=\"{two[1]}\"]')")
+    ok = st.on_its_way(["^POST /api/searches/[0-9]+/run$"] * 2,
+                       "; ".join(f"document.querySelector('.run[data-id=\"{i}\"]').click()" for i in two))
+    got = ev("free().then(() => decodeURIComponent(location.hash))")
+    check(ok and got == "#/search/320 acres in Bell County", f"of two saved searches run, the last one opens ({got})")
+    go("#/alerts", "!!document.querySelector('#alList')")
+
+
+def asked_inside(st: Stage, q: str) -> None:
+    """What is made of a result is asked inside its map area and under its what-if. (Until 2026-12-27 the county brief
+    and the map's shading were asked over the whole State, and with the plain search's figures.)"""
+    ev, until, go = st.ev, st.until, st.go; circle = [-97.45, 31.05, 3]
+    ev(f"AREA = {{circle: {json.dumps(circle)}, for: {json.dumps(q)}}}; true")
+    ok = go("#/search/" + urllib.parse.quote(q), "!!document.querySelector('#areaClear')", 90)
+    ev(f"searchView({json.dumps(q)}, {{substation_max_mi: 30}}); true")
+    ok = ok and until("!!document.querySelector('#scClear') && !!document.querySelector('#whereCard')", 60)
+    two = [{"county": c, "matched": 1, "acres_median": 9, "acres_max": 9, "rules": "own"} for c in ("Bell", "Coryell")]
+    roll = {"counties": two, "matched": 2, "counties_all": 2, "rules_own": 2, "asked_counties": [], "note": ""}
+    ev(f"next('^POST /api/search/counties$', {{body: {json.dumps(roll)}}}); "
+       "document.querySelector('#whereCard').open = true; idle()")
+    ev("document.querySelectorAll('.csel').forEach(i => i.click()); "
+       "next('^POST /api/reports/counties$', {status: 400}); document.querySelector('#cmpGo').click(); idle()")
+    ok = ok and go("#/data", "document.querySelectorAll('#covSel option').length > 1")
+    ev("(() => { const s = document.querySelector('#covSel'); s.value = 'Bell'; s.dispatchEvent(new Event('change')); "
+       "})(); idle()")
+    ev("next('^POST /api/reports/county$', {status: 400}); document.querySelector('#covBrief').click(); idle()")
+    ev("next('^POST /api/export$', {status: 400}); document.querySelector('#dxGo').click(); idle()")
+    ok = ok and go("#/map", "!!document.querySelector('#mapAsk')", 90) and until("!!MAP && !!MAP.getSource('counties')")
+    ev("next('^POST /api/search/counties$', {status: 400}); document.querySelector('#mapAsk').click(); idle()")
+    asked = ev("__asked.filter(x => x[1] && x[1].area && x[1].overrides)"
+               ".map(x => [x[0], x[1].area.circle, x[1].overrides])")
+    want = ["search/counties", "reports/counties", "reports/county", "export", "search/counties"]
+    check(ok and [a[0] for a in asked][-5:] == [f"POST /api/{x}" for x in want]
+          and all(a[1:] == [circle, {"substation_max_mi": 30}] for a in asked[-5:]),
+          "counties compared, a county's brief, the export and the map's shading are asked as the result was "
+          f"({asked})")
+
+
+def on_the_board(st: Stage, pid: int) -> None:
+    """A site's drawer files one thing and keeps what else is typed in it; the board is drawn once it is closed."""
+    ev, until, go = st.ev, st.until, st.go
+    go(f"#/project/{pid}", "document.querySelectorAll('.scard').length >= 2")
+    ev("document.querySelector('.scard').dataset.was = 1; document.querySelector('.scard b').click(); true")
+    ok = until("!!document.querySelector('#stGo') && document.querySelectorAll('#asgSel option').length > 1", 20)
+    got = ev("(async () => { const el = x => document.querySelector(x), was = el('#stSel').value; el('#stGo').click(); "
+             "await idle(); const said = el('#toast').textContent; el('#note').value = 'half a note'; "
+             "el('#stSel').value = was === 'contacted' ? 'interested' : 'contacted'; "
+             "el('#stWhy').value = 'smoke: they called'; el('#stGo').click(); await idle(); "
+             "return [said.endsWith(' already'), el('#note').value, el('#stWhy').value, "
+             "el('#drawer').textContent.includes('smoke: they called'), !!el('.scard').dataset.was]; })()")
+    check(ok and got == [True, "half a note", "", True, True],
+          f"a site that is moved from its drawer keeps the note being typed there ({got})")
+    ev("document.querySelector('#drawerClose').click(); idle()")
+    check(ev("!!document.querySelector('.scard') && !document.querySelector('.scard').dataset.was") is True,
+          "and the board shows the move once the drawer is closed")
+    one, two = (f"document.querySelectorAll('.scard')[{n}].querySelector('b')" for n in (0, 1))
+    name = ev(two + ".textContent.trim()"); ok = st.on_its_way(["^GET /api/sites/[0-9]+$"], one + ".click()")
+    ev(two + ".click(); idle()")
+    got = ev("free().then(() => document.querySelector('#drawer h2').textContent)")
+    check(ok and str(name) in str(got), f"of two sites opened one after the other the second stays ({name}, {got})")
+    other = st.api.call("POST", "/api/projects", {"name": "SAMPLE OTHER", "criteria_text": "300 acres"})["id"]
+    st.api.call("POST", f"/api/projects/{other}/import", {"text": "Bell,FLOOD-1\n"}); kept = {}
+    for asks, first, then, tick, press, box, typed in (
+            ("projects/[0-9]+/move", f"#/project/{pid}", f"#/project/{other}", ".sel", "#bulkGo", "#bulkWhy", "typed"),
+            ("sites/assign", "#/sites", "#/sites/all", ".ssel", "#asgGo", "#asgWho", ""),
+            ("tasks/bulk", "#/tasks", "#/tasks/open", ".tsel", "#tkAsg", "#tkDue", "2031-01-02")):
+        a, b, c = (f"document.querySelector('{x}')" for x in (tick, press, box))
+        ok = go(first, f"!!{a} && !!{b}")
+        ok = ok and st.on_its_way([f"^POST /api/{asks}$"], f"{b}.dataset.was = 1; {a}.click(); {b}.click()")
+        ok = ok and go(then, f"!!{a} && !!{b} && !{b}.dataset.was")
+        ev(f"idle().then(() => {{ {a}.click(); {c}.value = {json.dumps(typed)}; }})")
+        kept[box] = ev(f"free().then(() => {c}.value)") if ok else ev("free().then(() => 'not opened')")
+    check(kept == {"#bulkWhy": "typed", "#asgWho": "", "#tkDue": "2031-01-02"},
+          f"what was pressed over several rows of a list empties no box of the list opened since ({kept})")
+
+
+def told_once(st: Stage) -> None:
+    """A password that is shown once is shown wherever the reader is by then, and a webhook hears what is ticked."""
+    ev, go = st.ev, st.go; go("#/team", "!!document.querySelector('#inv')")
+    ok = st.on_its_way(["^POST /api/team$"], "document.querySelector('#inv').click(); document.querySelector('#ie')"
+                       ".value = 'once@example.com'; document.querySelector('#igo').click()")
+    ok = ok and go("#/reports", "(document.querySelector('#view h1') || {}).textContent === 'Reports'"); ev("free()")
+    got = ev("document.querySelector('#drawer').innerText")
+    check(ok and re.search(r"Temporary password[^:]*: \S{8,}", str(got)),
+          f"a password that is shown once is shown on the page opened since ({len(str(got))} characters)")
+    who = next(p["id"] for p in st.api.call("GET", "/api/team")["users"] if p["email"] == "once@example.com")
+    go("#/team", f"!!document.querySelector('.rp[data-id=\"{who}\"]')")
+    ok = st.on_its_way(["^PATCH /api/team/"], f"document.querySelector('.rp[data-id=\"{who}\"]').click()")
+    ev("document.querySelector('#inv').click(); document.querySelector('#ie').value = 'someone'; free()")
+    got = ev("[(document.querySelector('#ie') || {}).value, document.querySelector('#toast').textContent]")
+    check(ok and got[0] == "someone" and "Temporary password" in got[1],
+          f"and beside a form that is being typed into ({got[0]}, {len(got[1])} characters)")
+    got = ev("(async () => { const own = () => (document.querySelector('#ie') || {}).value, out = []; "
+             "document.querySelector('#rail a[data-nav=team]').click(); await idle(); out.push(own()); "
+             "goesOn('SAMPLE', {keys: [], webhooks: []}); out.push(own()); return out; })()")
+    check(got == ["someone", "someone"], f"which neither the page's own link closes nor what else is told ({got})")
+    st.api.call("POST", "/api/team", {"email": "twice@example.com", "name": "SAMPLE TWO", "role": "viewer"})
+    ev("closeDrawer(); document.querySelector('#rail a[data-nav=team]').click(); true")
+    ok = st.until("[...document.querySelectorAll('td')].some(x => x.textContent === 'twice@example.com')", 20)
+    got = ev("(async () => { const of = who => [...document.querySelectorAll('tr')].find(x => "
+             "x.textContent.includes(who)).querySelector('.rp'); of('once@example.com').click(); "
+             "of('twice@example.com').click(); await idle(); return document.querySelector('#drawer').innerText; })()")
+    check(ok and all(re.search(rf"Temporary password of {who}\s+\S{{8,}}", str(got)) for who in ("once", "SAMPLE TWO")),
+          f"of two passwords reset one after the other both are shown, and whose each is ({len(str(got))} characters)")
+    lines = "(t => ({activity: [{at: 1, user: '', text: 'SAMPLE ' + t}], total: 1}))"
+    got = ev(f"(async () => {{ next('^GET /api/activity.*q=first', {{wait: 900, body: {lines}('first')}}); "
+             f"next('^GET /api/activity.*q=second', {{body: {lines}('second')}}); "
+             "for (const t of ['first', 'second']) { const i = document.querySelector('#acQ'); i.value = t; "
+             "i.oninput(); await new Promise(r => setTimeout(r, 400)); } await idle(); "
+             "return document.querySelector('#acList').textContent.trim(); })()")
+    check(str(got).endswith("SAMPLE second"), f"the activity log shows what was asked for last ({got})")
+    got = ev("(async () => { const line = {at: 1, user: '', text: 'SAMPLE'}, i = document.querySelector('#acQ'), "
+             "page = {body: {activity: Array(100).fill(line), total: 250}}; next('^GET /api/activity', page); "
+             "i.value = 'more'; i.oninput(); await new Promise(r => setTimeout(r, 400)); await idle(); "
+             "const n = __asked.length, b = document.querySelector('#acMore'); "
+             "for (let k = 0; k < 2; k++) { next('^GET /api/activity', page); b.click(); } await idle(); "
+             "return [...__asked.slice(n).map(x => x[0].split('offset=')[1]), "
+             "document.querySelectorAll('#acList p.small').length]; })()")
+    check(got == ["100", "100", 200], f"and leaves none of its lines out where more is asked for twice ({got})")
+    st.api.call("POST", "/api/keys", {"name": "SAMPLE OLD", "scope": "read"})
+    go("#/settings", "document.querySelectorAll('.whk').length > 3")
+    got = ev("(async () => { document.querySelectorAll('.whk').forEach(i => { i.checked = false; }); "
+             "document.querySelector('#whUrl').value = 'http://127.0.0.1:9/none'; "
+             "document.querySelector('#whGo').click(); await idle(); "
+             "return [__asked.filter(x => x[0] === 'POST /api/webhooks').length, "
+             "document.querySelector('#toast').textContent]; })()")
+    check(got == [0, "Tick the events that it is to be told."],
+          f"a webhook with no event ticked is not filed as one that is told of every event ({got})")
+    name = st.api.call("GET", "/api/workspace")["workspace"]["name"]
+    st.api.call("PATCH", "/api/workspace", {"name": "Renamed by a colleague"})
+    ev("document.querySelector('#whUrl').dataset.was = 1; document.querySelector('#whUrl').focus(); "
+       "for (let i = 0; i < 2; i++) document.querySelector('#rail a[data-nav=settings]').click(); true")
+    ok = st.until("!!document.querySelector('#whUrl') && !document.querySelector('#whUrl').dataset.was", 20)
+    got = ev("idle().then(() => [...['#whUrl', '#wn'].map(x => document.querySelector(x).value), "
+             "document.activeElement.id])")
+    check(ok and got == ["http://127.0.0.1:9/none", "Renamed by a colleague", "whUrl"], "a page that is drawn again, "
+          f"twice in a row, keeps what stands typed on it and the cursor, and shows the rest as it is on file ({got})")
+    got = ev("(async () => { const el = x => document.querySelector(x), said = () => (el('#kres').textContent.match("
+             "/key “SAMPLE [A-Z]+” .shown once.: \\S{12,}/g) || []).length, out = []; "
+             "for (const name of ['SAMPLE NEW', 'SAMPLE NEXT']) { el('#kn').value = name; el('#kgo').click(); "
+             "await idle(); } out.push(said()); el('.rk').click(); await idle(); out.push(said()); return out; })()")
+    check(got == [2, 2], f"two keys made one after the other are both shown, also once an older one is revoked ({got})")
+    got = ev("(async () => { const el = x => document.querySelector(x), out = []; "
+             "for (const x of ['#calGo', '#calGo', '#calOff']) { el(x).click(); await idle(); "
+             "out.push(el('#calRes').querySelectorAll('.mono').length); } "
+             "el('#whUrl').value = 'http://127.0.0.1:9/none'; el('#whGo').click(); await idle(); "
+             "el('.whr').click(); await idle(); return [...out, el('#whRes').innerText]; })()")
+    check(got[:3] == [2, 2, 0] and re.search(r"New secret of http://127\.0\.0\.1:9/none \(shown once\): \S{16}[^§]*"
+                                             r"Its secret \(shown once\): \S{16}", got[3]), "a new calendar link takes "
+          f"the old one's place and goes with it, and a new secret says whose it is ({got[:3]})")
+    st.api.call("PATCH", "/api/workspace", {"name": name})
+
+
+def left_by_one(st: Stage) -> None:
+    """What signing out leaves on the screen and in the browser: nothing of the person's. (Until 2026-12-27 the letter
+    that stood open stayed readable, and the next person's Home offered the last one's searches.)"""
+    ev = st.ev; st.go("#/site/Bell/DEMO-1", "!!document.querySelector('.vedit')", 90)
+    ev("document.querySelector('.vedit').click(); localStorage.setItem('acre.privacy', 'off'); "
+       "document.querySelector('#logout').click(); true")
+    ok = st.until("typeof __asked === 'undefined' && !!document.querySelector('#login')"
+                  " && !document.querySelector('#login').hidden", 20)
+    check(ok, "sign out returns to the sign-in page")
+    got = ev("[Object.keys(localStorage), ...['#drawer', '#view'].map(x => document.querySelector(x).innerHTML), "
+             "document.querySelector('#pw').value]")
+    check(got == [["acre.privacy"], "", "", ""],
+          f"and leaves nothing of the person's on the page or in the browser ({got})")
+
+
+def another_comes(st: Stage) -> None:
+    """Someone else signs in where a login ran out with a form open: the page is loaded anew, for them."""
+    ev = st.ev; st.tap()
+    ev("window.__of = 1; openDrawer('<textarea id=t></textarea>'); document.querySelector('#t').value = 'typed'; "
+       "next('^GET /api/alerts', {status: 401}); api('/api/alerts').catch(() => 0); true")
+    ok = st.until("!document.querySelector('#login').hidden", 20); st.sign_in(*DEMO)
+    ok = ok and st.until("typeof __of === 'undefined' && document.readyState === 'complete' && !!ME"
+                         " && ME.user.role === 'admin' && !document.querySelector('#shell').hidden", 30)
+    got = ev("[document.querySelector('#drawer').innerHTML, location.hash, store.get('user') === ME.user.id]")
+    check(ok and got == ["", "#/home", True], f"another person who signs in there gets a page of their own ({got})")
+    ev("window.__of = 1; store.set('user', 'another'); store.set('recent', ['SAMPLE SEARCH']); location.reload(); 1")
+    ok = st.until("typeof __of === 'undefined' && document.readyState === 'complete' && !!ME"
+                  " && !document.querySelector('#shell').hidden", 30)
+    got = ev("[store.get('recent', null), store.get('user') === ME.user.id]")
+    check(ok and got == [None, True], f"and so does one whose browser another person used last ({got})")
+
+
+def on_file(st: Stage, sid: int) -> None:
+    """What a save that changes nothing leaves on file, and what cannot be emptied. (Until 2026-12-27 a move to the
+    stage a site has erased the reason on file and began its days anew, and a verified answer could be emptied.)"""
+    call = st.api.call
+
+    def site() -> dict:
+        return call("GET", f"/api/sites/{sid}")
+
+    def refused(path: str, body: dict) -> int:
+        try:
+            call("PATCH", path, body)
+        except urllib.error.HTTPError as e:
+            return e.code
+        return 200
+    was = site(); call("PATCH", f"/api/sites/{sid}", {"stage": was["stage"]}); now = site()
+    same = ("stage", "stage_reason", "stage_at")
+    check(was["stage_reason"] and [now[k] for k in same] == [was[k] for k in same]
+          and len(now["events"]) == len(was["events"]), "a move to the stage a site has changes nothing on file")
+    call("PATCH", f"/api/sites/{sid}", {"stage": was["stage"], "reason": "smoke: signed on Friday"}); now = site()
+    new = [(e["kind"], e["text"]) for e in now["events"][:len(now["events"]) - len(was["events"])]]
+    check((now["stage_reason"], now["stage_at"]) == ("smoke: signed on Friday", was["stage_at"])
+          and new == [("note", "LOI: smoke: signed on Friday")],
+          f"a reason alone takes the place of the one on file, and the days go on being counted ({new})")
+    rid = call("POST", "/api/site/Bell/DEMO-1/requests", {"kind": "zoning"})["id"]; path = f"/api/requests/{rid}"
+    for body in ({"status": "requested"}, {"status": "received", "response": "It is AG."},
+                 {"status": "verified", "result": {"zoning": "AG"}}):
+        call("PATCH", path, body)
+    got = [refused(path, body) for body in ({"response": ""}, {"response": " \n"}, {"result": {}},
+                                            {"result": {"zoning": " "}}, {"response": "It is AG-1."})]
+    row = next(r for r in call("GET", "/api/site/Bell/DEMO-1/requests")["requests"] if r["id"] == rid)
+    check(got == [400] * 4 + [200] and (row["status"], row["response"], row["result"]["zoning"]) ==
+          ("verified", "It is AG-1.", "AG"), f"a verified answer can be corrected and not emptied ({got})")
+    call("PATCH", path, {"status": "received"}); call("PATCH", path, {"status": "withdrawn"})
 
 
 def main() -> None:
@@ -666,13 +1132,15 @@ def main() -> None:
         # a read that returns after the page has moved on never lands: bump the navigation token under a live read and watch it stay pending
         check(ev("(async () => { const n0 = NAV; const p = api('/api/me'); NAV++; const r = await Promise.race([p.then(() => 'landed'), new Promise(res => setTimeout(() => res('held'), 1500))]); NAV = n0; return r; })()") == "held",
               "a read that comes back after a route change is held, so a slow page never paints over the next one")
+        st.tap(); on_file(st, sid); where_it_was_pressed(st); pressed_twice(st, q)
+        one_after_another(st, q); asked_inside(st, q)
+        on_the_board(st, pid); told_once(st)
         # the portal as an external consultant: Home renders with no refusal and the rail keeps to their pages
         _cx = api.call("POST", "/api/team", {"email": "consult-smoke@example.com", "name": "Smoke Consultant", "role": "external"})
         api.call("PATCH", f"/api/projects/{pid}", {"members": [_cx["id"]]})
         _ca = Api(base); _ca.call("POST", "/api/login", {"email": "consult-smoke@example.com", "password": _cx["temporary_password"]}); _ca.call("POST", "/api/password", {"password": "consult-smoke-pw-1"})
-        ev("document.querySelector('#logout').click(); true")
-        check(until("document.querySelector('#login') && !document.querySelector('#login').hidden", 20), "sign out returns to the sign-in page")
-        ev("location.hash = '#/'; document.querySelector('#email').value = 'consult-smoke@example.com'; document.querySelector('#pw').value = 'consult-smoke-pw-1'; document.querySelector('#loginForm button[type=submit]').click(); true")
+        errs = ev("__errs"); left_by_one(st)                    # (signing out loads the page anew, and its list goes)
+        st.sign_in("consult-smoke@example.com", "consult-smoke-pw-1")
         check(until("!!document.querySelector('#view h1') && document.querySelector('#view h1').textContent.length > 0 && document.querySelector('#whoami').textContent.includes('external')", 60)
               and ev("!document.querySelector('#toast').textContent.includes('needs one of') && [...document.querySelectorAll('#rail a[data-nav]')].filter(a => !a.hidden).map(a => a.dataset.nav).join(',')") == "home,assemble,projects,searches,sites,reports,alerts,digest,settings",
               "a consultant signs in to a page that renders with no refusal, and the rail keeps to their pages")
@@ -687,8 +1155,8 @@ def main() -> None:
                                        ".includes('is not shown to you')", 90)
               and ev("['#researchCard', '#acqCard', '#roomCard', '#kbCard'].every(c => document.querySelector(c).hidden)") is True,
               "off the project one card of the tract's page says that the client's file of it is not shown to them")
-        errs = ev("__errs")
-        check(isinstance(errs, list) and not errs, f"no uncaught script error on any page ({errs if isinstance(errs, list) else 'not read'})")
+        errs = [*errs, *ev("__errs")]
+        check(not errs, f"no uncaught script error on any page ({errs})"); another_comes(st)
     finally:
         st.close()
     import smoke_present

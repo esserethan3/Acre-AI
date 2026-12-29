@@ -9,7 +9,9 @@ state, so an answer is never presented as the whole archive when part of it is s
 document is found whether or not it matches any tract.
 """
 from __future__ import annotations
-import gzip, json, os, re, sqlite3, threading, time
+import gzip, json, os, re, sqlite3, threading
+
+import texasday
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DB_DIR = os.path.join(ROOT, "cad_local", "archive")
@@ -200,7 +202,7 @@ def build(county: str, force: bool = False) -> dict:
         cur.execute("UPDATE files SET pages = (SELECT COUNT(*) FROM pages p WHERE p.source_id = files.source_id), page_error = NULL "
                     "WHERE pages IS NULL AND EXISTS (SELECT 1 FROM pages p WHERE p.source_id = files.source_id)")
         _load_links(cur, base, loaded, force)
-        cur.execute("INSERT OR REPLACE INTO meta VALUES ('built', ?)", (time.strftime("%Y-%m-%d %H:%M"),))
+        cur.execute("INSERT OR REPLACE INTO meta VALUES ('built', ?)", (texasday.minute(),))
         c.commit(); c.close()
     return {"files": n_files, "pages": n_pages, "docs": n_docs}
 

@@ -7364,6 +7364,20 @@ _uc = _uw.cases(_urec, _ut, _ub, {"estimated_acquisition": {"value": 1000000}}, 
 check(set(_uc["cases"]) == {"low", "base", "high"} and _uc["cases"]["low"]["exit_value"] <= _uc["cases"]["base"]["exit_value"] <= _uc["cases"]["high"]["exit_value"] and "residual land value" in _uc["cases"]["base"]["program"] and "interconnection risk" in _uc["cases"]["base"]["program"]
       and [x["case"] for x in _uc["sensitivity"]] == ["Offer −20%", "Offer +20%", "Exit −20%", "Exit +20%", "Costs +20%", "Hold +12 months", "Rate +200 bps"] and "land play" in _uc["verdict"],
       f"an industrial land play exits at the residual by case, with the seven sensitivities ({_uc['verdict']})")
+def _uw_share(use, **said):
+    """The share of the residual that a land play's base case sells at, and what it says of the answers on file."""
+    t = dict(_rd.TARGETS[use], use=use); rec = dict(_urec, **{f"confirmed.{k}": v for k, v in said.items()})
+    p = _uw.cases(rec, t, _cm.budget(rec, t, A=_A), {"estimated_acquisition": {"value": 1000000}}, "land", None, _A)
+    return _re.findall(r"\((\d+)% of the base residual .*? program — ([^;)]*)", p["cases"]["base"]["program"])
+_us = [_uw_share("industrial"), _uw_share("industrial", power={"mw": 0}), _uw_share("industrial", power={"mw": 29}),
+       _uw_share("industrial", power={"mw": 30}), _uw_share("data_center", power={"mw": 150}),
+       _uw_share("data_center", power={"mw": 150}, water={"afy": 0}), _uw_share("data_center", water={"afy": 1500}),
+       _uw_share("data_center", power={"mw": 150}, water={"afy": 1500})]
+_uwhy = "what is verified on file does not cover the program"
+check(_us == [[(n, x)] for n, x in (("48", "no utility or district answer verified yet"), ("48", _uwhy), ("48", _uwhy),
+      ("72", "the utility's answer verified on file"), ("48", _uwhy), ("48", _uwhy), ("48", _uwhy),
+      ("72", "the utility's and the district's answers verified on file"))],
+      f"a verified answer raises the share only where it covers the program: a refusal raises nothing ({_us})")
 _ud = _uw.cases(_urec, _ut, _ub, {"estimated_acquisition": {"value": 1000000}}, "develop", None, _A)
 _db = _ud["cases"]["base"]
 check(_db["hold_months"] == 18 + 6 + 36 and _db["debt"] > 0 and _db["income"] > 0 and _db["exit_value"] > 0 and "sq ft" in _db["program"] and "cap" in _db["program"] and _db["build_cost"] > _db["offer"],
@@ -7559,8 +7573,21 @@ check(_cf[0].startswith("change since NAIP 2016-09-28 → 2022-06-11") and "no o
       f"the facts: the change by kind, the season, the sensitivity, the shift ({_cf[0]})")
 check(_ch.overlay(_cm) == {} and _ch.build("Bell", "T-1", -97.45, 31.05, 16.0, root=_cdir, fetch=False)["from"] == "2016" and _ch.build("Bell", "T-1", -97.45, 31.05, 16.0, root=_cdir, years=("2016", "2022"))["fetched"] == _cm["fetched"],
       "no outline, no overlay; the cache answers without a fetch and the same pair is not rebuilt")
+import shutil as _csh
 _cm2 = _ch.build("Bell", "T-1", -97.45, 31.05, 16.0, root=_cdir, years=("2020", "2022"))
-check(_cm2["from"] == "2020" and _cm2["to"] == "2022" and _cm2["season_months_apart"] == 4 and _ch.cached("Bell", "T-1", _cdir)["from"] == "2020", "another pair of years re-runs the comparison and replaces the cache")
+def _cfrom(**kw):
+    return (_ch.build("Bell", "T-1", -97.45, 31.05, 16.0, root=_cdir, **kw) or {}).get("from")
+
+
+check(_cm2["from"] == "2020" and _cm2["to"] == "2022" and _cm2["season_months_apart"] == 4
+      and _ch.cached("Bell", "T-1", _cdir)["from"] == "2016" and _cfrom(fetch=False) == "2016"
+      and _cfrom(fetch=False, years=("2020", "2022")) == "2020" and _cfrom(fetch=False, years=("2016", "2020")) is None,
+      "another pair of years is compared for whoever asks for it, and kept beside the parcel's own, which stays as it "
+      "is")
+for _csuffix in (0, 1):                               # as a pair that somebody chose stood before: in the own's place
+    _csh.copy(_ch.paths("Bell", "T-1", _cdir, ("2020", "2022"))[_csuffix], _ch.paths("Bell", "T-1", _cdir)[_csuffix])
+check([_cfrom(fetch=False), _cfrom(), _cfrom(fetch=False)] == ["2020", "2016", "2016"],
+      "and a chosen pair that an older portal left in its place gives way at the next look")
 check(_ch.build("Bell", "T-1", -97.45, 31.05, 16.0, root=_cdir, years=("2019", "2022"))["from"] == "2016", "a pair the archive does not hold falls back to the default")
 _cmeta = dict(_cm, outline=True, totals={"on_tract": {"hard": 2.2, "cleared": 3.1}, "around": {"water_new": 1.2}, "on_tract_acres": 5.3, "around_acres": 1.2}, fragile=True, patches=[{"kind": "hard", "label": "New hard surface", "acres": 2.2, "on_tract": True, "linear": True}])
 _cf2 = _ch.facts(_cmeta); _co = _ch.overlay(_cmeta)
@@ -7830,6 +7857,15 @@ check(_ff[0].startswith("Research plan:") and "3 verified, 2 answered" in _ff[0]
 check(_rs.validate({"request_kind": "power", "status": "unknown"}, "received", "x", None) and _rs.validate({"status": "unknown"}, "verified", "x", "y") and _rs.validate({"status": "unknown"}, "received", None, None) and _rs.validate({"status": "received", "answer": "x"}, "verified", None, None)
       and _rs.validate({"status": "unknown"}, "received", "an answer", None) is None and _rs.validate({"status": "received", "answer": "x"}, "verified", None, "the clerk") is None and _rs.validate({"status": "verified"}, "received", None, None) is None,
       "a letter's state is refused here, a jump to verified is refused, an answer needs its text and verification its source, and a verified answer can be reopened")
+_said_of = {"answer": "clear title", "source": "the clerk"}
+_kept_as = lambda at, status=None, **sent: _rs.validate({"status": at, **_said_of}, status,      # noqa: E731
+                                                        sent.get("answer"), sent.get("source"))
+check(_kept_as("verified", answer="") and _kept_as("verified", source="") and _kept_as("received", answer="")
+      and _kept_as("received", "verified", source="") and _kept_as("requested", "received", answer="")
+      and not any((_kept_as("verified"), _kept_as("verified", answer="a lien of 2019"), _kept_as("received", source=""),
+                   _kept_as("unknown", answer=""), _kept_as("requested", answer="", source=""),
+                   _rs.validate({"status": "received"}, None, None, "the clerk"))),
+      "an answer on file is corrected where it stands and is not emptied there, nor a verified one's source")
 
 
 # ---- the knowledge network (item 20) -----------------------------------------
@@ -57874,7 +57910,7 @@ check((_cf25["confirmed.water"]["authority"], _cf25["confirmed.water"]["afy"]) =
       and any(f.startswith(f"{_su25} confirmed: about 5,000 AF/yr") for f in _cw25)
       and any(f.startswith(f"{_ty25} answered: 0 AF/yr") for f in _cw25)
       and _cl25 == {"confirmed.water": {"afy": 40.0, "kind": "committed by will-serve", "note": None,
-                                        "authority": _su25, "date": "2025-12-02"}}
+                                        "authority": _su25, "date": "2025-12-01"}}          # (18:00 in Texas)
       and _cf25["confirmed.water"]["waiting"] == []
       and _vft25.confirmations([_req25(_st2, "verified", 1, 40)], _st2)["confirmed.water"]["authority"]
       == f"CITY OF TYLER or {_su25}",

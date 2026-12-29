@@ -165,13 +165,22 @@ def model(rec: dict, target: dict, budget: dict, price: dict | None, deal: str =
         res = costs.residual(rec, target, budget, A) if use != "land_hold" else {}
         rv = res.get("residual") if isinstance(res, dict) else None
         if rv:
-            confirmed = bool(rec.get("confirmed.power")) and (bool(rec.get("confirmed.water")) or use != "data_center")
+            # an answer counts where it covers the program: a refusal ("0 MW") or a part of the load serves no such site
+            asked = [("power", "mw", load_mw)]
+            if use == "data_center":
+                asked.append(("water", "afy", _num(target.get("water_afy")) or 0.0))
+            said = [(_num((rec.get(f"confirmed.{k}") or {}).get(unit)), need) for k, unit, need in asked]
+            confirmed = all(v and v >= need for v, need in said)
+            answered = ("the utility's and the district's answers verified on file" if confirmed and len(said) > 1
+                        else "the utility's answer verified on file" if confirmed
+                        else "no utility or district answer verified yet" if all(v is None for v, _ in said)
+                        else "what is verified on file does not cover the program")
             share = _pick(L["served_site_share_confirmed"] if confirmed else L["served_site_share"], case, True)
             exit_value = max(0.0, float(rv[{"low": 0, "base": 1, "high": 2}[case]])) * share
             exit_basis = (f"{share:.0%} of the {case} residual land value of the {use.replace('_', ' ')} program — "
-                          + ("the utility's and the district's answers verified on file" if confirmed else "no utility or district answer verified yet; the buyer carries the interconnection risk"))
+                          + answered + "; the buyer carries the interconnection risk" * (not confirmed))
             if not confirmed:
-                notes.append("a verified utility capacity answer (the Verification card) lifts the served-site share the exit is taken at")
+                notes.append("a verified answer that covers the program (the Verification card) lifts the served-site share the exit is taken at")
         else:
             exit_value = offer * (1 + _pick(L["land_hold_uplift_pct"], case, True)); exit_basis = "the offer plus market appreciation over the hold"
         exit_value *= exit_mult

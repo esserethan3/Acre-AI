@@ -27,6 +27,7 @@ _ETL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
 if _ETL not in sys.path:                                  # this module is loaded by itself too, without app.py's path
     sys.path.append(_ETL)
 import ccnprovider                                        # noqa: E402
+import texasday                                           # noqa: E402
 
 DAYS_MAX = 90
 LIST = 12                       # rows kept per section
@@ -41,7 +42,7 @@ OFFER_LABEL = {"loi": "letter of intent", "offer": "offer to purchase", "counter
 
 
 def _day(t: float | None) -> str:
-    return time.strftime("%Y-%m-%d", time.gmtime(t)) if t else ""
+    return texasday.day(t) if t else ""
 
 
 def build(q: Callable[..., list], ws_id: int, days: float = 7.0, project_ids: list[int] | None = None,
@@ -147,9 +148,10 @@ def build(q: Callable[..., list], ws_id: int, days: float = 7.0, project_ids: li
            "and t.due_at<=?))" + (guest.TASKS if guest else ""), (ws_id, *sargs, since, now + 7 * 86400, *own))
     if shown:
         shown.marked(tk, "title")
-    tasks = {"done": sum(1 for t in tk if t.get("done_at") and t["done_at"] >= since), "overdue": sum(1 for t in tk if not t.get("done_at") and t["due_at"] < now),
-             "due_week": sum(1 for t in tk if not t.get("done_at") and now <= t["due_at"] <= now + 7 * 86400),
-             "list": sorted([{"title": t["title"], "county": t["county"], "apn": t["apn"], "day": _day(t["due_at"]), "state": "done" if t.get("done_at") else ("overdue" if t["due_at"] < now else "due")}
+    today = texasday.midnight(now)
+    tasks = {"done": sum(1 for t in tk if t.get("done_at") and t["done_at"] >= since), "overdue": sum(1 for t in tk if not t.get("done_at") and t["due_at"] < today),
+             "due_week": sum(1 for t in tk if not t.get("done_at") and today <= t["due_at"] <= now + 7 * 86400),
+             "list": sorted([{"title": t["title"], "county": t["county"], "apn": t["apn"], "day": _day(t["due_at"]), "state": "done" if t.get("done_at") else ("overdue" if t["due_at"] < today else "due")}
                              for t in tk if not t.get("done_at")], key=lambda t: t["day"])[:LIST]}
 
     # sites sitting still: at a live stage for STALE_DAYS or more, the longest-waiting first

@@ -153,7 +153,14 @@ instrument's original page objects, taken from the volume, not re-rendered. The 
 blurs individuals' names wherever the portal prints them and covers the lines of a scan that carry one:
 the parties of the instrument, of every instrument the index places on its pages or the six before, of
 every instrument it cites or that cites it, notary lines, and covers placed by hand
-(`checks_source.json` `privacy_boxes`) over signatures the transcription does not read.
+(`checks_source.json` `privacy_boxes`) over signatures the transcription does not read. Since 2026-12-27
+it also blurs them in what the platform itself writes and finds: the runsheet's effects, the analysis'
+flags and leases, an instrument's fields and read text, probate and court records, a package's opening
+text, findings and gaps, the passages of a search, a history and the review list, the words of a machine
+title that are no instrument's, and a lease of the Railroad Commission's that bears a person's name.
+Where nothing says whose names a page holds (one opened by itself, one not read or read turned, an
+instrument beside which nobody is named), its text and its scan are covered whole. **A recording made
+before that day may show names on those pages.**
 
 ## Verification
 

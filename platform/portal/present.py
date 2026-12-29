@@ -1075,8 +1075,8 @@ def scrub_response(data, path: str) -> Any:
 _ASSUMED = re.compile(r"^/api/(?:site/[^/]+/[^/]+/(?:power|incentives)\.json|incentives/compare)$")
 
 
-# the knowledge file, each entry of which has been read (learned), and the saved searches of the records desk, whose
-# names and terms are given back as they were typed: a term cut short would ask for something else
+# the knowledge file, each entry of which has been read (learned), and the saved searches of the records desk
+# (desk_searches), whose terms are given back as they were typed: one cut short would ask for something else
 _READ_ALREADY = frozenset({"/api/knowledge/export", "/api/records/searches"})
 
 
@@ -1426,6 +1426,21 @@ def _desk(v, key: str | None = None, how: str = "", named: bool = False) -> Any:
     if isinstance(v, list):
         return [_desk(x, key, how) for x in v]
     return _recorded(v, how == "leased") if isinstance(v, str) and how != "whole" and key not in _AS_FILED else v
+
+
+# what the desk's search form asks of wells, which the developer mode does not draw
+_ASKS_FOR_WELLS = ("rrc_lease", "api", "operator", "field", "completed_from", "completed_to")
+
+
+def desk_searches(rows: list[dict]) -> list[dict]:
+    """The saved searches of the records desk that the mode lists: all, but in the developer mode those that ask for a
+    well, for an oil and gas instrument or for words on the subject."""
+    def on_wells(p) -> bool:
+        return isinstance(p, dict) and (
+            any(p.get(k) for k in _ASKS_FOR_WELLS)
+            or any(_oilgas_instrument({"type": t}) for t in p.get("doc_types") or [])
+            or any(_on_subject(v) for v in p.values() if isinstance(v, str)))
+    return [r for r in rows if not on_wells(r["params"])] if ON and not OILFIELD else rows
 
 
 def desk(data) -> Any:

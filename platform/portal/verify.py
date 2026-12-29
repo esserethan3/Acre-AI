@@ -17,12 +17,12 @@ a fact with its provenance — "utility confirmed: 150 MW at Navo by 2028-Q2
 public layer holds.
 """
 from __future__ import annotations
-import time
 import ccnprovider
 import pooledunits
 import stateleases
 import readiness as _rd
 import research as _rs                                  # a portal module that imports nothing of this one
+import texasday
 
 KINDS = {
     "power": {"label": "Utility capacity request", "result_fields": [("mw", "MW available", "number"), ("station", "Substation", "text"), ("in_service", "In service by", "text"), ("cost", "Customer cost (if quoted)", "text"), ("note", "Note", "text")]},
@@ -259,7 +259,7 @@ def letter(kind: str, site: dict, authority: str, question: str, sender: str = "
     lines += [
               "Attached: the parcel outline and coordinates, the site summary from the Acre Site Intelligence page, and the program description.",
               "A written response, with the date and the name of the person answering, lets us carry your answer as a fact with its provenance.", "",
-              f"{sender or 'Acre AI — acquisitions'}", f"{time.strftime('%Y-%m-%d')}"]
+              f"{sender or 'Acre AI — acquisitions'}", texasday.day()]
     return "\n".join(lines)
 
 
@@ -273,7 +273,7 @@ def structured(kind: str, result: dict | None) -> dict | None:
     if kind in ("water", "water_ccn"):
         afy = _n(result.get("afy"))
         return {"afy": afy, "kind": result.get("kind") or ("committed by will-serve" if kind == "water_ccn" else "potentially permittable"), "note": result.get("note")} if afy is not None else None
-    return {k: v for k, v in result.items() if v not in (None, "")} or None
+    return {k: v for k, v in result.items() if v is not None and str(v).strip()} or None
 
 
 def _to(r: dict) -> str | None:
@@ -296,7 +296,7 @@ def confirmations(rows: list[dict], water_ccn=None) -> dict:
             continue
         # an old letter to two holders was answered by one of them, and the file does not say which: "A or B"
         stamp = {"authority": ccnprovider.said(r.get("authority"), "or") or r.get("authority"),
-                 "date": (time.strftime("%Y-%m-%d", time.gmtime(r["response_at"])) if r.get("response_at") else None)}
+                 "date": (texasday.day(r["response_at"]) if r.get("response_at") else None)}
         if r["kind"] == "power" and "confirmed.power" not in out:
             out["confirmed.power"] = {**res, **stamp}
         elif r["kind"] in ("water", "water_ccn"):

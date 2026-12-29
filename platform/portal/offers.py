@@ -32,6 +32,7 @@ from __future__ import annotations
 import time
 import pooledunits                                                       # platform/etl, on the portal's path
 import stateleases                                                       # platform/etl, on the portal's path
+import texasday
 
 KINDS = {"loi": "Letter of intent", "offer": "Offer to purchase", "counter": "Counter"}
 DIRECTIONS = ("out", "in")                                               # out: the workspace's; in: the other side's
@@ -140,7 +141,7 @@ def _money(v) -> str:
 
 
 def _day(ts) -> str:
-    return time.strftime("%Y-%m-%d", time.gmtime(ts)) if ts else ""
+    return texasday.day(ts) if ts else ""
 
 
 # ----------------------------------------------------------------- suggest --
@@ -285,7 +286,7 @@ def letter(kind: str, site: dict, offer: dict, buyer: str = "", to: str = "", co
               f"{buyer} responds at {_money(price)}{per}, with the other terms of our letter unchanged" + (f" except: {offer.get('note')}" if offer.get("note") else "") + ".", "",
               f"This response is open for {int(offer.get('expires_days') or EXPIRES_DAYS_COUNTER)} business days from the date below.", ""]
     prog = f"{t.get('label') or t.get('use') or 'a development'}"
-    L += [f"Program: {prog}" + (f", {t.get('load_mw'):,.0f} MW" if _n(t.get("load_mw")) else "") + ".", "", f"{buyer}", time.strftime("%Y-%m-%d")]
+    L += [f"Program: {prog}" + (f", {t.get('load_mw'):,.0f} MW" if _n(t.get("load_mw")) else "") + ".", "", f"{buyer}", texasday.day()]
     return "\n".join(x for x in L if x is not None)
 
 
@@ -319,7 +320,7 @@ def history(offers: list[dict], tasks: list[dict] | None = None, comms: list[dic
     open_ = [r for r in rounds if r["status"] in ("sent", "countered")]
     tasks = tasks or []
     open_tasks = [t for t in tasks if not t.get("done_at")]
-    overdue = [t for t in open_tasks if (t.get("due_at") or 0) and t["due_at"] < now]
+    overdue = [t for t in open_tasks if (t.get("due_at") or 0) and t["due_at"] < texasday.midnight(now)]
     nxt = min((t for t in open_tasks if t.get("due_at")), key=lambda t: t["due_at"], default=None)
     first = min((r["at"] for r in rounds if r["at"]), default=None)
     stage = None

@@ -112,12 +112,22 @@ def _write_cache(kind: str, key: str, val) -> None:
     os.replace(tmp, p)
 
 
+class NoAnswer(RuntimeError):
+    """The Commission's map did not answer."""
+
+
+SILENT_S = 60                        # a map that cannot be reached is asked again after a minute, not by every tab
+_silent = {"at": 0.0, "why": ""}
+
+
 def _gis(layer: int, params: dict, ttl: float | None = GIS_TTL) -> dict:
     q = {"f": "json", **params}
     url = f"{RRC_GIS}/{layer}/query?{urllib.parse.urlencode(sorted(q.items()))}"
     hit = _read_cache("gis", url, ttl)
     if hit is not None:
         return hit
+    if time.time() - _silent["at"] < SILENT_S:
+        raise NoAnswer(_silent["why"])
     last = None
     for attempt in range(5):                     # the service answers "Failed to execute query" now and then; it passes
         try:
@@ -132,7 +142,10 @@ def _gis(layer: int, params: dict, ttl: float | None = GIS_TTL) -> dict:
             last = e
             if attempt < 4:                      # not after the last: whoever asked is waiting
                 time.sleep(2.0 * 2 ** attempt)
-    raise RuntimeError(f"RRC map service did not answer: {last}")
+    why = f"RRC map service did not answer: {last}"
+    if not isinstance(last, RuntimeError):       # (an error that it answered with is of this question alone)
+        _silent.update(at=time.time(), why=why)
+    raise NoAnswer(why)
 
 
 def _gis_all(layer: int, params: dict) -> list[dict]:

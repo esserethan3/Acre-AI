@@ -25,6 +25,7 @@ import collections, csv, gzip, io, json, os, re
 
 import docarchive as A
 import instruments as I
+import texasday
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 STAGES = ["indexed", "located", "read", "checked", "tied", "follow_ups"]
@@ -423,11 +424,11 @@ def package(county: str, reg: dict, portal_base: str = "") -> bytes:
     """The research package as a ZIP: index.html (the property, the scope, the stages, findings with their pages,
     gaps, and every instrument with its source file, PDF pages and printed pages), register.csv, findings.csv,
     gaps.csv, scope.json, and instruments/<...>.pdf holding each located instrument's original page scans."""
-    import html, zipfile, datetime
+    import html, zipfile
     esc = html.escape
     sc = reg["scope"]; rows = reg["rows"]
     z = io.BytesIO()
-    made = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+    made = texasday.minute()
     with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
         pdfs = {}
         for r in rows:
@@ -512,7 +513,7 @@ def rrc_context(county: str, did: str) -> dict:
     and, for allocation wells, the tract table of the acreage designation (Form P-16), which lists the leases and
     wells whose acreage the well carries. Written to rrc.json in the dossier; nothing here is a finding of what
     any lease covers or who owns the minerals."""
-    import datetime, subprocess, tempfile, urllib.request
+    import subprocess, tempfile, urllib.request
     import landrecords as L
     sc = json.load(open(os.path.join(dossier_dir(county, did), "scope.json")))
     apn = sc["apns"][0]["apn"]
@@ -545,7 +546,7 @@ def rrc_context(county: str, did: str) -> dict:
             except Exception as e:                                                  # noqa: BLE001 - recorded as not read
                 rec["p16"] = {"url": p16["url"], "error": f"{type(e).__name__}: {e}"[:200]}
         wells.append(rec)
-    out = {"retrieved": datetime.date.today().isoformat(), "apn": apn, "wells": wells,
+    out = {"retrieved": texasday.day(), "apn": apn, "wells": wells,
            "laterals_under": len(lats), "wells_on_tract": len(on),
            "sources": ["RRC public map service (well locations, horizontal lateral lines)", "RRC drilling permit query (W-1) and its attachments, webapps2.rrc.texas.gov / webapps.rrc.texas.gov"],
            "note": "Regulatory records: operator, lease name, field and acreage as the Commission holds them on the date retrieved. A well on or "

@@ -36,7 +36,9 @@ without a registry entry still becomes a finding — marked
 "source not yet registered" rather than given a borrowed citation.
 """
 from __future__ import annotations
-import gzip, hashlib, json, os, re, time
+import gzip, hashlib, json, os, re
+
+import texasday
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -214,7 +216,7 @@ def _store_dates(rel: str | None) -> dict:
         pass
     m = re.search(r'"(retrieved|built|as_of|generated|asof)"\s*:\s*"(\d{4}-\d{2}-\d{2})', head)
     out = ({"built": m.group(2), "basis": f"the store's own '{m.group(1)}' date"} if m
-           else {"built": time.strftime("%Y-%m-%d", time.gmtime(st.st_mtime)), "basis": "the file's date on this host"})
+           else {"built": texasday.day(st.st_mtime), "basis": "the file's date on this host"})
     _META[key] = out
     return out
 

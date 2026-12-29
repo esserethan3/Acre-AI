@@ -57,6 +57,10 @@ draft ──▶ requested ──▶ received ──▶ verified
   permit outcome; for title the exceptions of note. The transition is refused
   without the structured result.
 
+What is on file is corrected where it stands: a text or a result sent
+without a `status`. It cannot be emptied there: a blank response is refused
+(400) once a request is received, a blank result once it is verified.
+
 Viewers read the card and download letters and attachments; analysts and
 admins draft, move and verify. An external consultant reads them for the
 tracts of their own live projects, and is refused (403) for any other. Every
@@ -82,6 +86,11 @@ record before the readiness engine runs — `confirmed.power` and
   the score is proportional and the shortfall is a penalty. The confirm list
   drops the permit, district and will-serve asks and asks for the operating
   permit or the service agreement itself.
+- **The underwriting.** A land play's exit is taken at the higher share of
+  the residual land value (see [underwriting](underwriting.md)) once the
+  utility has confirmed the capacity that the program asks for and, for a
+  data center, the water is confirmed too. A refusal, or an answer short of
+  the program, leaves the share where it was.
 
 The site page shows the request with a verified-fact tier; the memo's
 section 16 opens with "Requests and confirmations on file" — the request,
@@ -94,7 +103,7 @@ the workspace.
 | Route | Who | What |
 |---|---|---|
 | `GET /api/site/{county}/{apn}/requests` | any role | the requests on file (with files and a one-line summary), the suggested ones not yet open, the kinds and states |
-| `POST /api/site/{county}/{apn}/requests` | admin, analyst | draft one: `kind`, optional `authority`, `recipient`, `question`, `body`, `use` |
+| `POST /api/site/{county}/{apn}/requests` | admin, analyst | draft one: `kind`, optional `authority`, `recipient`, `question`, `body`, `use`; the letter asks for the target on the address (`load_mw`, `water_afy`, `acres_min`, `acres_max`), the one that the site page is screened for |
 | `PATCH /api/requests/{id}` | admin, analyst | edit fields; `status` moves it along the transitions above; `response`, `responded_by`, `result` |
 | `GET /api/requests/{id}/letter` | any role | the letter as a text attachment |
 | `POST /api/requests/{id}/files` | admin, analyst | `{name, content_b64}`, 8 MB cap, stored under a safe name |

@@ -308,14 +308,17 @@ def summary(p: dict | None) -> str | None:
 
 
 def validate(row: dict, status: str | None, answer, source) -> str | None:
-    """Why a change to a plan row is refused, or None."""
+    """Why a change to a plan row is refused, or None. An `answer` or a `source` that is None was not sent, and the one
+    on file stays; a blank one empties it, which is refused as soon as the row, as it would stand, is answered."""
     if row.get("request_kind"):
         return "a letter's state moves on the Verification card — draft, send, record and verify it there"
-    if status:
-        if status not in STATES or status not in TRANSITIONS.get(row.get("status") or "unknown", ()):
-            return f"a {row.get('status') or 'unknown'} question cannot become {status}"
-        if status == "received" and row.get("status") != "verified" and not (answer or row.get("answer")):
-            return "an answer received carries the answer's text"
-        if status == "verified" and not ((answer or row.get("answer")) and (source or row.get("source"))):
-            return "a verified answer names its source — the document, the office, the person and the date"
+    at = row.get("status") or "unknown"
+    if status and (status not in STATES or status not in TRANSITIONS.get(at, ())):
+        return f"a {at} question cannot become {status}"
+    said = row.get("answer") if answer is None else answer
+    named = row.get("source") if source is None else source
+    if (status or at) == "received" and not said and (answer is not None or (status and at != "verified")):
+        return "an answer received carries the answer's text"
+    if (status or at) == "verified" and not (said and named) and (status or answer is not None or source is not None):
+        return "a verified answer names its source — the document, the office, the person and the date"
     return None

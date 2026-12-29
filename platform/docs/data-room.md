@@ -35,8 +35,9 @@ excerpt that stays in the room. Text comes from a PDF (pypdf, then
 `pdftotext`), a `.docx` (its XML, a paragraph at a time) or a text file; a
 scan with no text layer reads as nothing, the room says so, and the
 development read asks for OCR. What a file is, its first bytes say: a name
-can have lost its ending. An "other" upload is typed from its name and its
-text.
+can have lost its ending, as those of more than 120 characters did until
+2026-12-29 (they are cut before it now). An "other" upload is typed from its
+name and its text.
 
 ## A mention is not yet a finding
 
@@ -138,7 +139,7 @@ findings' labels and counts.
 |---|---|---|
 | `GET /api/site/{county}/{apn}/documents` | any role; an external consultant on a live project with the tract | the documents with their findings and with what each only names (`passed`), the kinds, a one-line summary |
 | `POST /api/site/{county}/{apn}/documents` | admin, analyst | `{kind, name, content_b64}`, 20 MB, PDF / Word / text; stored under a safe name at `ACRE_DOCS/<workspace>/<county>/<apn>/`, never in git |
-| `GET /api/documents/{id}` | any role; an external consultant on a live project with the tract | the file as an attachment, never rendered |
+| `GET /api/documents/{id}` | any role; an external consultant on a live project with the tract | the file as an attachment under its own name, in whatever letters it is written, never rendered |
 
 ## What it is not
 

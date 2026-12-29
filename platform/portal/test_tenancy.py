@@ -28,14 +28,21 @@ and the copy of each memo that is written for them (`copies`). `numbers` holds
 that no row takes the number of a deleted one, and with it what hung on that;
 `papers`, what the data room keeps of a paper and reads again after an upgrade.
 
+And its end (`papers_and_days`, `letters_and_looks`) is hardly a wall at all:
+what is filed comes out again whole, a day is a day in Texas, a letter asks for
+what the page shows. It stands here because this suite has the whole portal in
+one process, with a clock that can be set.
+
 Skips (exit 0, one line) when the optional stack is not installed, like the
 portal suite, so the pinned CI run is not held to it.
 """
 from __future__ import annotations
-import base64, contextlib, itertools, json, os, re, sqlite3, sys, tempfile, time
+import base64, calendar, contextlib, importlib.util, io, itertools, json, os, re, sqlite3, sys, tempfile, time, zipfile
+import urllib.parse
 from html import unescape
-from unittest import mock
 import gc
+from unittest import mock
+from xml.etree import ElementTree
 # The collector's thresholds raised, as in the ETL suite (platform/etl/test_etl.py says why): at its defaults it sets off
 # full collections again and again while the stores are parsed, each walking the whole heap. This suite ran in 56 s in
 # place of 81 on 2026-11-13, every check the same.
@@ -60,6 +67,8 @@ for k, v in {
     os.environ[k] = os.path.join(TMP, v)
 os.environ["ACRE_DEMO_PASSWORD"] = "a-password"
 os.environ["ACRE_INDEX_WARM"] = "0"
+# No host outside is asked: what a route tries goes to a closed port.
+os.environ.update({k: "http://127.0.0.1:9" for k in ("http_proxy", "https_proxy", "HTTP_PROXY", "HTTPS_PROXY")})
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "platform", "bulk"))
 sys.path.insert(0, HERE)
@@ -174,10 +183,8 @@ def consultants(A) -> None:
     import monitor
     import offers
     print("\nan outside consultant, on every route of the workspace that invited them")
-    # No host outside is asked: what a route tries goes to a closed port, and the State's map of the surveys is silent.
-    # The made-up papers of records_sample.py stand for the tract's record, so that its runsheet has rows.
-    os.environ.update({k: "http://127.0.0.1:9" for k in ("http_proxy", "https_proxy", "HTTP_PROXY", "HTTPS_PROXY")})
-
+    # The State's map of the surveys is silent, and the made-up papers of records_sample.py stand for the tract's
+    # record, so that its runsheet has rows.
     def silent(*a, **k):
         raise RuntimeError("no host is asked in this test")
     desk = A.instruments
@@ -1140,6 +1147,355 @@ seller."""
           "the workspace's export holds none of the sentences")
 
 
+# ------------------------------------------------ what is filed, and days --
+def papers_and_days(A) -> None:
+    """Faults that a review found in every mode on 2026-12-26: a paper named with a "₂" was filed and could never be
+    opened, one with a long name was filed unread, a line break pasted from Word stopped a whole workbook, a memo
+    printed its text's own marks, and from six in the evening in Texas a deadline of today was overdue."""
+    import monitor
+    import openpyxl
+    import texasday
+    print("\nwhat is filed comes out again whole, and a day is a day in Texas")
+    c = TestClient(A.app, raise_server_exceptions=False)
+    me = c.post("/api/login", json={"email": A.DEMO_EMAIL, "password": "a-password"}).json()["user"]["id"]
+    tract = "/api/site/Bell/DEMO-1"
+    blob = b"SCHEDULE B. 1. A utility easement in Volume 100, Page 200."
+    paper = {"content_b64": base64.b64encode(blob).decode()}
+
+    # ------------------------------------------------------- a paper's name --
+    rid = c.post(tract + "/requests", json={"kind": "water"}).json()["id"]
+    long = "Title commitment for the north half of the sample tract, second revision, "
+    long += "with its exceptions " * 4 + "2026.txt"
+    for name, plain in (("CO₂ line, Ω 5.txt", "CO2 line_  5.txt"), ("Plan “B”.txt", "Plan _B_.txt"),
+                        (long, None), ("道" * 119 + ".txt", "file.txt")):
+        kept = A._safe_name(name)
+        one = c.post(f"/api/requests/{rid}/files", json={"name": name, **paper})
+        two = c.post(tract + "/documents", json={"kind": "title", "name": name, **paper})
+        got = [c.get(f"/api/requests/{rid}/files/{one.json().get('id')}"),
+               c.get(f"/api/documents/{two.json().get('id')}")]
+        heads = [r.headers.get("content-disposition", "") for r in got]
+        own = [urllib.parse.unquote((re.findall(r"filename\*=UTF-8''(\S+)", h) or re.findall('filename="(.+)"', h)
+                                     or [""])[0]) for h in heads]
+        check([r.status_code for r in got] == [200, 200] and all(r.content == blob for r in got)
+              and own == [kept, kept] and all(plain is None or f'filename="{plain}"' in h for h in heads)
+              and kept.endswith(".txt") and two.json()["method"] == "text" and two.json()["findings"],
+              f"a paper named {ascii(name[:24])} is read, and opens again under its name "
+              f"({[r.status_code for r in got]}, {two.json().get('method')}, {len(kept)} characters)")
+    marked = {"Pen\u0303a deed.txt": "Pe\u00f1a deed.txt", "\u0939\u093f\u0928\u094d\u0926\u0940.pdf": None}
+    got = [A._safe_name(name) for name in marked]
+    check(got == [own or name for name, own in marked.items()], f"a letter keeps its accent or its vowel sign ({got})")
+    new = db.create_workspace(A._dbcon, "CO₂ Land", "co2@example.com", "CO₂", "a-password")
+    A.x("update workspaces set slug = 'co₂-land' where id = ?", (new["id"],))
+    co2 = signed_in(A, "co2@example.com", "a-password")
+    hub = co2.post("/api/projects", json={"name": "CO₂ hub", "criteria_text": "300 acres"}).json()["id"]
+    co2.post(f"/api/projects/{hub}/sites", json={"county": "Bell", "apn": "DEMO-1"})
+    files = {f: co2.post("/api/export", json={"format": f, "project_id": hub})
+             for f in ("csv", "xlsx", "kml", "geojson")}
+    files.update({f: co2.get(f"/api/workspace/export?format={f}") for f in ("zip", "json")})
+    odd = {f: r.status_code for f, r in files.items()
+           if r.status_code != 200 or urllib.parse.quote("₂") not in r.headers["content-disposition"]}
+    check(not odd, f"and a project or a workspace is exported under a name in any letters ({odd})")
+
+    # --------------------------------------------- a line break out of Word --
+    typed = "waiting\x0bfor\ufffe<the> district & its ]]> board"
+    rows = [{"county": "Bell", "apn": "DEMO-1", "lon": -97.45, "lat": 31.05, "stage_reason": typed}]
+    sheet, kml = (c.post("/api/export", json={"format": f, "rows": rows}) for f in ("xlsx", "kml"))
+    made_up = {"instruments": [{"id": "S1", "no": 1, "type": "Deed", "match": "sure"}], "surveys": [],
+               "counts": {"documents": 1, "first_year": None, "last_year": None}}
+    listed = A.instruments.runsheet_xlsx("Bell", "DEMO-1", made_up, {"S1": typed})
+    cells = [[str(v) for row in openpyxl.load_workbook(io.BytesIO(x)).worksheets[0].iter_rows(values_only=True)
+              for v in row] for x in (sheet.content if sheet.status_code == 200 else listed, listed)]
+    said = ["".join(e.itertext()) for e in ElementTree.fromstring(kml.content).iter() if e.tag.endswith("description")]
+    want = re.sub("[\x0b\ufffe]", " ", typed)
+    check(sheet.status_code == 200 and all(want in x for x in cells),
+          "a line break or a cut hyphen that is pasted in stops neither the export nor the runsheet as a workbook "
+          f"({sheet.status_code})")
+    check(len(said) == 1 and "for &lt;the&gt; district &amp; its ]]&gt; board" in said[0],
+          f"and a map file says what was typed ({said})")
+
+    # ------------------------------------------------------ a text's own marks --
+    def memo(path: str, **d) -> list[str]:
+        token = c.post(path, json=d).json()["token"]
+        return [c.get(f"/r/{token}{end}").text for end in ("", ".md")]
+    page, text = memo("/api/reports/county", county="Bell")
+    check(" since 2015</b>" in page and "**" not in page and "_a COUNTY" not in page + text and "- - " not in text
+          and "- TCEQ emergency response call-outs: **" in text, "a county's brief prints none of its text's marks")
+    lines = c.get(tract).json()["lines"]
+    page = memo("/api/reports", county="Bell", apn="DEMO-1")[0]
+    check(lines["aquifer_condition"].startswith("Aquifer condition across Bell County")
+          and not [k for k, v in lines.items() if "**" in v] and "Aquifer condition across" in page
+          and "**" not in page, "nor do a tract's page and its memo print the marks of a source line")
+
+    # -------------------------------------------- a map that does not answer --
+    maps, desk = A.landrecords, "/api/records/tract/Bell/DEMO-1"
+    spec = importlib.util.spec_from_file_location("maps_anew", maps.__file__)      # (the wall above put out the other)
+    anew = importlib.util.module_from_spec(spec); spec.loader.exec_module(anew)   # type: ignore[union-attr, arg-type]
+    clock, asked, whys = [1000.0], [], []
+
+    def out_of_reach(request, **_k):
+        asked.append(request.full_url); raise TimeoutError("timed out")
+
+    def in_error(request, **_k):
+        asked.append(request.full_url); return io.BytesIO(b'{"error": {"message": "Failed to execute query"}}')
+    anew.time = mock.Mock(time=lambda: clock[0], sleep=lambda s: None)            # type: ignore[attr-defined]
+    for answer, after in ((in_error, 0), (out_of_reach, 0), (out_of_reach, 59), (out_of_reach, 2)):
+        clock[0] += after
+        with mock.patch("urllib.request.urlopen", answer):
+            try:
+                anew._gis(1, {"where": str(len(asked))})
+            except anew.NoAnswer as e:
+                whys.append((len(asked), str(e)))
+    late = "RRC map service did not answer: timed out"
+    check([n for n, _ in whys] == [5, 10, 10, 15] and "Failed to execute" in whys[0][1]
+          and [w for _, w in whys[1:]] == [late] * 3,
+          f"a map out of reach is asked again after a minute, and not by every page that wants it ({whys})")
+    ring = [[-97.46, 31.04], [-97.44, 31.04], [-97.44, 31.06], [-97.46, 31.06], [-97.46, 31.04]]
+    held = {"county": "Bell", "apn": "DEMO-1", "rings": [ring], "lon": -97.45, "lat": 31.05, "acres": 423, "_legal": ""}
+    gone = maps.NoAnswer(late); said = "the map of the original surveys did not answer: timed out"
+    with (mock.patch.object(maps, "tract", return_value=held), mock.patch.object(maps, "_gis", side_effect=gone),
+          mock.patch.object(A.instruments, "for_tract", A.instruments.for_tract_live),  # (consultants() put in its own)
+          mock.patch.object(A.instruments, "surveys_cached", side_effect=gone)):
+        page, papers, sheet = (c.get(desk + end) for end in ("", "/documents", "/runsheet.csv"))
+        with mock.patch.object(A.instruments, "clerk_rows", return_value=[{"id": "1", "type": "Deed", "filed": ""}]):
+            matched, loaded = c.get(desk + "/documents"), c.get(desk)
+    check(page.status_code == papers.status_code == 200 and page.json()["surveys"] == []
+          and page.json()["surveys_error"] == said and page.json()["acres"]
+          and sheet.status_code == 200 and "did not answer, so none is named here" in sheet.text,
+          f"a tract's page at the records desk opens without the surveys and says so, as its runsheet does "
+          f"({page.status_code}, {sheet.status_code})")
+    check(matched.status_code == 502 and matched.json()["detail"] == said,
+          "and the clerk's instruments, which are matched by them, are not told as none of the tract's "
+          f"({matched.status_code}: {matched.text[:120]})")
+    its = loaded.json()
+    check(loaded.status_code == 200 and its["surveys_error"] == said and its["documents"] is None
+          and its["clerk_loaded"], "whose page opens then too, and counts none "
+          f"({loaded.status_code}, {its.get('documents')}, {its.get('clerk_loaded')})")
+
+    # ----------------------------------------------------------- days in Texas --
+    def at(*t: int) -> int:
+        return calendar.timegm((*t, 0, 0, 0))
+    wrong = [(t, texasday.day(at(*t)), texasday.midnight(at(*t)) - at(*began)) for t, day, began in (
+        ((2026, 12, 27, 0, 48), "2026-12-26", (2026, 12, 26, 6, 0)),
+        ((2026, 7, 4, 4, 59), "2026-07-03", (2026, 7, 3, 5, 0)),
+        ((2026, 7, 4, 5, 0), "2026-07-04", (2026, 7, 4, 5, 0)),
+        ((2026, 3, 9, 4, 59), "2026-03-08", (2026, 3, 8, 6, 0)),
+        ((2026, 11, 2, 5, 59), "2026-11-01", (2026, 11, 1, 5, 0)))
+        if (texasday.day(at(*t)), texasday.midnight(at(*t))) != (day, at(*began))]
+    check(not wrong and len(texasday.day(1.8e12)) >= 10,
+          f"a day in Texas begins at its own midnight, summer and winter, and on the days the clocks change ({wrong})")
+    # 00:48 UTC, days on, so that no clock but the one that is set can give its date: the evening before, in Texas
+    evening = (int(time.time()) // 86400 + 3) * 86400 + 48 * 60
+    day, utc = (time.strftime("%Y-%m-%d", time.gmtime(evening - d)) for d in (86400, 0))
+
+    def then(now: int):
+        return mock.patch("time.time", return_value=now)
+
+    def made(path: str, **d) -> int:
+        return c.post(path, json=d).json()["id"]
+    pid = made("/api/projects", name="Evening", criteria_text="300 acres in Bell County")
+    c.post(f"/api/projects/{pid}/sites", json={"county": "Bell", "apn": "DEMO-1"})
+    feed, two = c.post("/api/calendar").json()["url"], [{"county": "Bell", "apn": f"DEMO-{n}"} for n in (1, 2)]
+    with then(evening):
+        tid = made(tract + "/tasks", title="Call the district", due_at=day, assigned_to=me)
+        made(tract + "/tasks", title="Sent by a program, as its midnight", due_at=at(2031, 3, 14))
+        ahead = made_ahead(A, evening)
+        c.post("/api/tasks/bulk", json={"ids": [tid], "due_at": day})
+        asked = c.post(tract + "/requests", json={"kind": "power"}).json()
+        for d in ({"status": "requested"}, {"status": "received", "response": "3 MW."},
+                  {"status": "verified", "result": {"mw": 3, "station": "S"}}):
+            c.patch(f"/api/requests/{asked['id']}", json=d)
+        oid = made(tract + "/offers", kind="loi", price=900000)
+        offer = c.get(f"/api/offers/{oid}/letter").text
+        c.patch(f"/api/offers/{oid}", json={"status": "sent"})
+        c.post(tract + "/documents", json={"kind": "title", "name": "evening.txt", **paper})
+        run = c.get(tract + "/underwrite.json?load_mw=100&water_afy=100").json()["underwriting"]
+        c.post(tract + "/models", json={"inputs": run["inputs"], "outputs": run})
+        monitor.due_tasks()
+        memos = {path: memo(path, **d) for path, d in (
+            ("/api/reports", {"county": "Bell", "apn": "DEMO-1"}), ("/api/reports/county", {"county": "Bell"}),
+            ("/api/reports/search", {"text": "300 acres in Bell County"}), ("/api/reports/compare", {"sites": two}),
+            (f"/api/projects/{pid}/report", {}), (f"/api/projects/{pid}/packet", {}))}
+        # (and the two that this store cannot ask for: its index holds one county, and no presentation is on)
+        one = {"county": "Bell", "facts": A.county_facts("Bell"), "coverage": A.county_coverage("Bell"), "gates": [],
+               "ask": None}
+        both, site, ws = {"columns": [one, {**one, "county": "Bee"}]}, c.get(tract).json(), {"name": "Sample"}
+        memos["counties"] = [write(both, ws) for write in (A.memo_mod.counties_html, A.memo_mod.counties_markdown)]
+        memos["facts"] = [write(site, ws) for write in (A.memo_mod.facts_html, A.memo_mod.facts_markdown)]
+        last = c.get("/api/reports").json()["reports"][0]["id"]
+        c.patch(f"/api/reports/{last}", json={"expires_days": 5})
+        # (a kept score's own day, by each of the three that write one: a tract is added, is scored anew, gets a paper)
+        kept, scored = f"/api/projects/{made('/api/projects', name='Scored in the evening')}", []
+        for path, d in ((kept + "/sites", {"county": "Bell", "apn": "DEMO-3"}), (kept + "/rescore", {}),
+                        ("/api/site/Bell/DEMO-3/documents", {"kind": "title", "name": "evening.txt", **paper})):
+            c.post(path, json=d); scored += [s["snapshot"].get("as_of") for s in c.get(kept).json()["sites"]]
+            A.x("update sites set readiness = 1, snapshot_json = '{}' where apn = 'DEMO-3'")
+        read = {path: c.get(path).text for path in (tract, kept, "/api/digest?days=7", "/api/digest.md?days=7",
+                "/api/alerts", "/api/knowledge", "/api/tasks",
+                *(f"{tract}/{x}" for x in ("acquisition", "requests", "documents", "models", "research")))}
+        dates = re.findall(r"DTSTART;VALUE=DATE:(\d+)", c.get(feed).text)
+        head = " ".join(A.instruments.runsheet_head("Bell", "DEMO-1", made_up))
+        files = [c.get(path).headers["content-disposition"].replace("-", "")
+                 for path in ("/api/activity?format=csv", "/api/workspace/export")]
+    letters = [x.strip().splitlines()[-1] for x in (asked["body"], offer)]
+    check(day in letters[0] and day in letters[1] and f"prepared {day}" in head,
+          f"a letter, an offer and a runsheet that are made on a Texan evening bear its date ({letters})")
+    lost = [p for p, texts in memos.items() if not all(f"Generated {day}" in x and utc not in x for x in texts)]
+    check(not lost, f"and so do the {len(memos)} kinds of memo ({lost})")
+    # the log's lines, a tract's history and the alerts of that evening, and what the lists and the digest say
+    wrote = [r["text"] for table in ("activity", "site_events", "alerts")
+             for r in A.q(f"select text from {table} where at >= ?", (evening,))]
+    stray = [x[:90] for x in wrote if utc in x] + [p for p, x in read.items() if utc in x]
+    paper_on = [d["uploaded_on"] for d in json.loads(read[tract + "/documents"])["documents"] if "evening" in d["name"]]
+    until = time.strftime("%Y-%m-%d", time.gmtime(evening + 4 * 86400))
+    says = {"the log": any(f"due {day}" in x for x in wrote), "a paper": paper_on == [day],
+            "a link": any(f"until {until}" in x for x in wrote),
+            "the files' names": all(day.replace("-", "") in x for x in files),
+            "a score": scored == [day] * 3,
+            "a model": any(f"— {day}" in m["name"] for m in json.loads(read[tract + "/models"])["models"]),
+            "an alert": f"Due {day}: Call the district — Bell DEMO-1" in wrote,
+            "what is made ahead": set(ahead.values()) == {day}, "a program's day": "20310314" in dates}
+    check(not stray and all(says.values()),
+          "nor does anything else that is told or written down then bear the next day's "
+          f"({stray}, {says}, {len(wrote)}, {ahead})")
+    due = [time.strftime("%Y-%m-%d", time.gmtime(t["due_at"] - 6 * 3600))
+           for t in json.loads(read["/api/tasks"])["tasks"] if t["due_at"]]
+    check(len(due) > 1 and sorted(dates) == sorted(x.replace("-", "") for x in due)
+          and all(x in text for x in due for text in memos[f"/api/projects/{pid}/report"]),
+          f"and a calendar and a project's memo have its deadlines on the same days ({dates}, {due})")
+
+    def told(now: int) -> list:
+        """What is said of that deadline at a time: overdue or not, by each list, the team's page, a digest, a memo."""
+        def mine(rows: list) -> list:
+            return [t["overdue"] for t in rows if t["id"] == tid]
+        with then(now):
+            deal = c.get(tract + "/acquisition").json()
+            week = c.get("/api/digest?days=7").json()["tasks"]
+            return [*mine(c.get("/api/tasks").json()["tasks"]), *mine(deal["tasks"]),
+                    *mine(c.get(f"/api/projects/{pid}").json()["tasks"]),
+                    len(mine(c.get("/api/tasks?scope=overdue").json()["tasks"])) == 1, deal["history"]["overdue"] == 1,
+                    [p["overdue_tasks"] for p in c.get("/api/team").json()["users"] if p["id"] == me] == [1],
+                    "overdue" in memo(f"/api/projects/{pid}/report")[1], week["overdue"] == 1,
+                    [(t["day"], t["state"]) for t in week["list"] if "Call" in t["title"]] == [(day, "overdue")]]
+    got = [told(evening), told(evening + 7 * 3600)]                            # at about seven, and at about two
+    check(got == [[False] * 9, [True] * 9],
+          f"a deadline of today is not overdue in the evening, and is once the day has passed ({got})")
+
+
+def made_ahead(A, now: int) -> dict:
+    """The day that each file says of itself which the portal makes at `now` and keeps, and that a source's own file is
+    given, which was written then."""
+    at = os.path.join(TMP, "made-ahead"); os.makedirs(at, exist_ok=True); store = os.path.join(at, "store.json")
+    for name, text in (("store.json", "{}"), ("scope.json", '{"apns": [{"apn": "DEMO-1"}]}')):
+        with open(os.path.join(at, name), "w", encoding="utf-8") as fh:
+            fh.write(text)
+    os.utime(store, (now, now)); desk, archive, dossier = A.instruments, A.docarchive, A.dossier
+    package = {"scope": {"title": "Sample", "apns": [], "collections": [], "research_start": ""}, "rows": [],
+               "gaps": [], "findings": [], "summary": {"index_entries": 0}}
+    with (mock.patch.object(desk, "PROPERTY_FILES", at), mock.patch.object(archive, "DB_DIR", at),
+          mock.patch.object(archive, "_records", return_value=at),
+          mock.patch.object(dossier, "dossier_dir", return_value=at),
+          mock.patch.object(A.landrecords, "wells_around", return_value={"wells": []})):
+        with open(desk.write_property_file("Bell", "DEMO-1", {"instruments": []}), encoding="utf-8") as fh:
+            own = json.load(fh)["built"]
+        archive.build("Bell"); con = archive.connect("Bell")
+        built = con.execute("select v from meta where k = 'built'").fetchone()[0]; con.close()
+        page = zipfile.ZipFile(io.BytesIO(dossier.package("Bell", package))).read("index.html").decode()
+        return {"a property file": own[:10], "the archive": built[:10],
+                "a store": A.evidence_mod._store_dates(store)["built"],
+                "a research package": re.findall(r"package made (\S+)", page)[0],
+                "what the Commission answered": dossier.rrc_context("Bell", "sample")["retrieved"]}
+
+
+def letters_and_looks(A) -> None:
+    """Faults that two reviews found in every mode on 2026-12-27 and 28: letters and offers were drafted at the
+    workspace's own target and not at the one on the page, the underwriting never read what a utility had confirmed, two
+    years of photographs that one customer compared took the place of the pair that every other saw, and the day of
+    somebody's first look at a tract was told to them all."""
+    print("\na letter asks for what the page shows, and a look at a tract leaves no trace for the next customer")
+    db.create_workspace(A._dbcon, "The Next Customer", "next@example.com", "Next", "a-password")
+    c, other = (TestClient(A.app, raise_server_exceptions=False) for _ in range(2))
+    for who, email in ((c, A.DEMO_EMAIL), (other, "next@example.com")):
+        who.post("/api/login", json={"email": email, "password": "a-password"})
+    tract, second = "/api/site/Bell/DEMO-4", "/api/site/Bell/DEMO-5"
+
+    # ----------------------------------------------------- the page's target --
+    target, use = "?use=data_center&load_mw=75&water_afy=80&acres_min=100&acres_max=900", {"use": "data_center"}
+    asked = c.post(tract + "/requests" + target, json={"kind": "power", **use}).json()
+    loi = c.post(tract + "/offers" + target, json={"kind": "loi", "price": 900000, **use}).json()
+    c.post(second + "/investigate" + target, json=use)
+    more = [r["body"] for r in c.get(second + "/requests" + target).json()["requests"] if r["kind"] == "power"]
+    loads = [sorted(set(re.findall(r"[\d,]+ MW", x))) for x in (asked["body"], loi["letter"], *more)]
+    check(len(loads) > 2 and all(x == ["75 MW"] for x in loads),
+          f"a letter, an offer and what Investigate drafts name the load that the page is screened for ({loads})")
+
+    # ------------------------------------------- what a utility has confirmed --
+    money = tract + "/underwrite.json?use=industrial&load_mw=75"
+    unsaid, said_so = "no utility or district answer verified yet", "the utility's answer verified on file"
+
+    def sold(r) -> list:
+        return [x["exit_value"] for x in r.json()["underwriting"]["cases"].values()]
+    before = c.get(money)
+    for d in ({"status": "requested"}, {"status": "received", "response": "None before 2033."},
+              {"status": "verified", "result": {"mw": 0, "station": "S"}}):
+        c.patch(f"/api/requests/{asked['id']}", json=d)
+    none = c.get(money)
+    c.patch(f"/api/requests/{asked['id']}", json={"response": "75 MW.", "result": {"mw": 75, "station": "S"}})
+    after, theirs = c.get(money), other.get(money)
+    check(all(unsaid in x.text and said_so not in x.text for x in (before, theirs)) and said_so in after.text
+          and unsaid not in after.text and sum(sold(after)) > sum(sold(before)),
+          "an underwriting takes a verified answer into account, and only the customer's own")
+    check(sold(none) == sold(before) and "does not cover the program" in none.text,
+          f"and a verified refusal raises nothing ({sold(none)}, {sold(before)})")
+
+    # ------------------------------------------------------- the shared looks --
+    # what looks at the tract left on file, on a day that no other line of a page can hold
+    day, rings = "2019-07-23", [[[-97.46, 31.04], [-97.44, 31.04], [-97.44, 31.06], [-97.46, 31.04]]]
+    shot = {"date_from": "2012-06-25", "date_to": "2022-06-10", "side_m": 545, "patches": [], "totals": {},
+            "fetched": day, "years": ["2012", "2020", "2022"]}
+    kept = [(A.outline.paths("Bell", "DEMO-4"), {"rings": rings, "drawn_acres": 423.0, "source": "s", "fetched": day}),
+            (A.geometry.paths("Bell", "DEMO-4"), {"complete": True, "gross_acres": 423.0, "constraints": [],
+                                                  "net_developable_acres": 400.0, "net_rings": [rings],
+                                                  "measured": day, "calculated": day, "outline_fetched": day}),
+            (A.pads.paths("Bell", "DEMO-4"), {"version": 1, "built": day, "geometry_measured": day, "pads": [
+                {"rank": 1, "piece": 1, "acres": 12.0, "long_ft": 900, "short_ft": 580, "heading_deg": 0.0,
+                 "rings": rings}]}),
+            (A.aerial.paths("Bell", "DEMO-4"), {"scene": "s", "date": "2022-06-10", "side_m": 545, "radius_m": 113,
+                                                "source": "s", "outline": True, "fetched": day}),
+            (A.changes.paths("Bell", "DEMO-4"), {**shot, "from": "2012", "to": "2022"}),
+            (A.changes.paths("Bell", "DEMO-4", years=("2020", "2022")), {**shot, "from": "2020", "to": "2022"})]
+    for at, told in kept:
+        png, meta = at if isinstance(at, tuple) else (None, at)
+        os.makedirs(os.path.dirname(meta), exist_ok=True)
+        with open(meta, "w", encoding="utf-8") as fh:
+            json.dump(told, fh)
+        if png:
+            with open(png, "wb") as fh:
+                fh.write((told.get("from") or "aerial").encode())
+    pages = {end: other.get(tract + end) for end in ("", *(f"/{x}.json?fetch=0" for x in (
+        "outline", "geometry", "aerial", "changes", "pads")), "/changes.json?fetch=0&from_year=2020&to_year=2022")}
+    told = {end: r.status_code for end, r in pages.items() if r.status_code != 200 or day in r.text}
+    months = [(pages[f"/{x}.json?fetch=0"].json()[x] or {}).get(on)
+              for x, on in (("geometry", "measured"), ("geometry", "calculated"), ("pads", "built"))]
+    check(not told and months == [day[:7]] * 3,
+          f"the day of one customer's look at a tract is not told to the next, only its month ({told}, {months})")
+    own, chosen = (r.json() for end, r in pages.items() if end.startswith("/changes"))
+    pictures = [other.get(x["url"]).content for x in (own, chosen)] + [other.get(tract + "/changes.png").content]
+    check(pictures == [b"2012", b"2020", b"2012"] and pages[""].json()["changes"]["from"] == "2012",
+          f"two years that somebody compares do not take the place of the pair that every page shows ({pictures})")
+    desk, page = A.instruments, "/api/records/tract/Bell/DEMO-4"; row = desk.sample_rows(*desk.sample_tract())[0]
+    paper = {**row, "no": 1, "match": "EXACT", "match_why": "", "class": "conveyance", "chip": "Deeds"}
+    papers = {"instruments": [paper],
+              "source": "sample", "surveys": [], "sample_available": True, "clerk_loaded": False}
+    silent = A.landrecords.NoAnswer("no host is asked in this test")
+    with (mock.patch.object(desk, "for_tract", return_value=papers), mock.patch.object(desk, "ocr", return_value=[]),
+          mock.patch.object(desk, "surveys_cached", side_effect=silent),
+          mock.patch.object(A.landrecords, "_gis", side_effect=silent)):
+        c.get(f"{page}/doc/{row['id']}"); first = [other.get(page + end) for end in (f"/doc/{row['id']}", "/analysis")]
+    check([r.status_code for r in first] == [200, 200] and first[0].json()["read"] and first[1].json()["reads"]
+          and not any("read_at" in r.text for r in first),
+          f"nor is the hour at which somebody first opened an instrument ({[r.status_code for r in first]})")
+
+
 def main() -> None:
     numbers()
     make_index()
@@ -1369,6 +1725,8 @@ def main() -> None:
     consultants(A)
     copies(A)
     papers(A)
+    papers_and_days(A)
+    letters_and_looks(A)
 
     print("\nall tenancy tests passed" if not _fails else f"\n{_fails} tenancy test(s) failed")
     sys.exit(1 if _fails else 0)

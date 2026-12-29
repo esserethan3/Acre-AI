@@ -816,8 +816,10 @@ def host_absent_only(g: dict) -> bool:
 # --------------------------------------------------------------------- words --
 
 def summary(g: dict) -> dict:
-    """The site payload's block: everything but the rings."""
-    out = {k: v for k, v in g.items() if k not in ("net_rings", "excluded_rings")}
+    """The site payload's block: everything but the rings. One cache serves every customer of a portal, so of the day
+    on which somebody's look filled it only the month is told: how old the maps are that it was measured against."""
+    out = {k: v for k, v in g.items() if k not in ("net_rings", "excluded_rings", "outline_fetched")}
+    out.update({k: str(g[k])[:7] for k in ("measured", "calculated") if g.get(k)})
     out["constraints"] = [{k: v for k, v in c.items() if k != "rings"} for c in g.get("constraints") or []]
     out["crossings"] = [{k: v for k, v in c.items() if k != "path"} for c in g.get("crossings") or []]
     out["frontage"] = [{k: v for k, v in f.items() if k != "lines"} for f in g.get("frontage") or []]

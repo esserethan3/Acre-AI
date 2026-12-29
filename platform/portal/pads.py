@@ -214,8 +214,10 @@ def build(county: str, apn: str, root: str | None = None, g: dict | None = None)
 
 
 def summary(p: dict) -> dict:
-    """The site payload's block: the pads without their rings."""
-    return {**{k: v for k, v in p.items() if k != "pads"}, "pads": [{k: v for k, v in x.items() if k not in ("rings",)} for x in p.get("pads") or []]}
+    """The site payload's block: the pads without their rings, and of the day of somebody's first look the month."""
+    return {**{k: v for k, v in p.items() if k not in ("pads", "geometry_measured")},
+            "built": str(p.get("built") or "")[:7],
+            "pads": [{k: v for k, v in x.items() if k != "rings"} for x in p.get("pads") or []]}
 
 
 def facts(p: dict) -> list[str]:

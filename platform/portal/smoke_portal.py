@@ -17,7 +17,7 @@ uvicorn), a Chromium or a node runtime — the pinned CI suite is not held to it
 the CI step installs the stack and the runner carries both browsers.
 """
 from __future__ import annotations
-import glob, http.cookiejar, io, json, os, shutil, signal, socket, subprocess, sys, tempfile, time
+import glob, http.cookiejar, io, json, os, shutil, signal, socket, sqlite3, subprocess, sys, tempfile, time
 import urllib.parse, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -251,6 +251,36 @@ SENT = """window.__sent = []; (() => {
   download = (path, body) => { __sent.push([path, body]); };
   window.__plain = () => { api = ask; };
 })(); true"""
+
+
+def read_anew(st: Stage) -> None:
+    """A saved search whose sentence an earlier version took otherwise: its run says so in place of what entered and
+    left, and so does an alert; and a project says what its criteria ask for and what of them is not read."""
+    ev, until, call = st.ev, st.until, st.api.call
+    text = "200 acres or more in Bell County, {}highway within 2 miles"
+    made = call("POST", "/api/searches", {"text": text.format(""), "name": "Quiet land"})["id"]
+    con = sqlite3.connect(os.environ["ACRE_PORTAL_DB"], timeout=30)
+    con.execute("update saved_searches set text=?, last_run=1, last_keys_json='[\"Bell|GONE-1\"]' where id=?",
+                (text.format("no "), made))
+    con.commit(); con.close()
+    st.go("#/searches", f"!!document.querySelector('#view .run[data-id=\"{made}\"]')", 60)
+    ev(f"document.querySelector('#view .run[data-id=\"{made}\"]').click(); true")
+    until("location.hash.startsWith('#/search/') && !!document.querySelector('#sinceLine')", 90)
+    said = str(ev("(document.querySelector('#sinceLine') || {}).innerText"))
+    check("Its sentence is read differently than at its last run (no longer asked: highway within 2 mi; asked now: at "
+          "least 2 mi from a state highway" in said and "left" not in said.split("so the two are not compared")[0],
+          f"a run of a sentence that is read anew says so, and not what entered and left ({said})")
+    st.go("#/alerts/search_read", "document.querySelectorAll('#alList .al').length > 0", 60)
+    said = ev("[...document.querySelectorAll('#alList .al')].map(a => a.innerText)")
+    check(isinstance(said, list) and len(said) == 1 and "“Quiet land” is read differently now" in said[0]
+          and said[0].lower().startswith("read differently"),
+          f"the alerts tell it once, under a kind of its own ({said})")
+    made = call("POST", "/api/projects", {"name": "Not homes", "criteria_text": "300 acres, not residential"})["id"]
+    st.go(f"#/project/{made}", "!!document.querySelector('#view .chip.static')", 60)
+    said = ev("[...document.querySelectorAll('#view .chip.static')].map(c => c.innerText)")
+    check(isinstance(said, list) and "not read: not residential" in said
+          and "the workspace default" in said[0], f"a project says how its criteria are read, and what is not ({said})")
+    call("PATCH", f"/api/projects/{made}", {"archived": True})
 
 
 def inside_a_circle(st: Stage, q: str) -> None:
@@ -508,7 +538,7 @@ def main() -> None:
         ev("document.querySelector('#view .run').click(); true")
         check(until("location.hash.startsWith('#/search/') && !!document.querySelector('#sinceLine')", 90) and ev("document.querySelector('#sinceLine').innerText.includes('entered Tier 1') && document.querySelectorAll('#view .pill.new').length >= 1") is True,
               "Run opens the results, says what entered Tier 1 since the last run and marks the new row")
-        inside_a_circle(st, q); left_behind(st, q)
+        inside_a_circle(st, q); left_behind(st, q); read_anew(st)
         # the Site Intelligence page
         check(go("#/site/Bell/DEMO-1", "document.querySelectorAll('#view .card').length > 3 && document.querySelector('#view').innerText.includes('ACRE SCORE')", 150), "the Site Intelligence page renders its cards and the score")
         check(ev("(t => t.includes('DEMO-1') && t.includes('Generate Report') && t.includes('Power') && t.includes('Water'))(document.querySelector('#view').innerText)") is True, "the page names the parcel, the memo button and the readiness reads")

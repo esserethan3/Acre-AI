@@ -6172,9 +6172,13 @@ check((_pa.get("acres_min"), _pa.get("acres_max"), _pa.get("transmission_min_kv"
       f"({_pa.get('acres_min')}, {_pa.get('acres_max')}, {_pa.get('transmission_min_kv')})")
 
 # A bound asked for in a shape the parser does not read is said out loud rather
-# than silently dropped: this one states its ceiling readably and its floor not.
+# than silently dropped. (The first sentence's floor was one until 2026-12-27.)
 _pu = _cr.parse("at least 300 and no more than 600 acres")
-check(_pu.get("acres_max") == 600.0 and _pu.get("acres_min") is None
+check((_pu.get("acres_min"), _pu.get("acres_max")) == (300.0, 600.0)
+      and not any("not read" in u for u in _pu["understood"]),
+      f"a floor and a ceiling joined by \"and\" are both read ({_pu['understood']})")
+_pu = _cr.parse("minimum acreage 300")
+check(_pu.get("acres_min") is None
       and any("lower acreage bound was asked for and not read" in u for u in _pu["understood"]),
       f"a floor stated in an unread shape is reported as unread, not omitted ({_pu['understood']})")
 # And the note must not fire on a sentence that asked for no floor at all —
@@ -6283,7 +6287,7 @@ check(_py["region_label"] == "Hill Country" and _py["interstate_max_mi"] == 5.0 
       "the Hill Country, an interstate by name, the ETJ, the Opportunity Zone, nonattainment, the school rating, the HV line, a total budget and the hospital are read and written into the screen; a per-acre price is not a budget; \"in the ETJ\" is not \"outside\"")
 _pt1 = _cr.parse("300 wooded acres"); _pt2 = _cr.parse("200 acres of cleared pasture"); _pt3 = _cr.parse("500 acres on open-space appraisal"); _pi = _cr.parse("200 acres with mineral rights, no HOA, a helipad and owner financing")
 check(_pt1["min_tree_pct"] == 50 and '"parcel.tree_pct" >= 50.0' in _cr.where_sql(_pt1) and _pt2["max_tree_pct"] == 20 and _pt3["min_tree_pct"] is None and _pt3["max_tree_pct"] is None
-      and set(_pi["ignored"]) >= {"mineral", "hoa", "helipad", "owner financ"} and "elevation" not in _pi["ignored"],
+      and set(_pi["ignored"]) >= {"mineral", "no hoa", "helipad", "owner financ"} and "elevation" not in _pi["ignored"],
       "\"wooded\" and \"cleared pasture\" screen on the tree share; \"open-space appraisal\" is not open ground; the clauses no layer answers are named as not read")
 _ppl = _cr.parse("gas pipeline within 1 mile, no pipelines")
 check(_ppl["pipeline_max_mi"] == 1 and not _ppl["exclude_pipelines"] and '"parcel.pipeline_m" <= 1609.344' in _cr.where_sql(_ppl) and _cr.parse("200 acres")["pipeline_max_mi"] is None, "a pipeline distance is a numeric screen on the RRC layer, and it wins over the exclusion when both are said")
@@ -62161,6 +62165,596 @@ check(_ol33.confirmed(_drawn33, _roll33) == "area" and _ol33.confirmed(_drawn33,
       f"be a neighbour's where it is one part in a thousand off; a county file from before is known by the State's "
       f"figure")
 _sh33.rmtree(_dir33, ignore_errors=True)
+
+# ---------------------------------------------------------------- a distance is a reach or a berth (2026-12-27)
+# "300 acres, no highway within 2 miles" was read as a tract within two miles of a highway, its opposite, and so was
+# "not within 2 miles of a pipeline"; "at least 2 miles from a highway" was dropped without a word. Each phrase below
+# has one meaning, and the reader is held to it, or to saying that it did not read the phrase.
+print("\nthe search's distances: a reach, a berth, or said to be not read")
+import itertools as _it31                                                  # noqa: E402
+import duckdb as _db31                                                     # noqa: E402
+import criteria as _cr31                                                   # noqa: E402
+import sentence as _se31                                                   # noqa: E402
+
+_REACH31 = """within {n} miles of {t}|within {n} mi of {t}|less than {n} miles from {t}|no more than {n} miles from {t}
+not more than {n} miles from {t}|at most {n} miles from {t}|up to {n} miles from {t}|no farther than {n} miles from {t}
+under {n} miles from {t}|closer than {n} miles to {t}|{n} miles or less from {t}|within {n} miles or less of {t}
+< {n} miles from {t}|inside {n} miles of {t}|not over {n} miles from {t}|{t} within {n} miles|{t} is within {n} miles
+{t} less than {n} miles away|{t} no more than {n} miles away|{t} within {n} miles of the tract|{t} inside {n} miles
+{t} under {n} miles away|{t} not more than {n} miles away"""
+_BERTH31 = """not within {n} miles of {t}|at least {n} miles from {t}|at least {n} miles away from {t}
+more than {n} miles from {t}|over {n} miles from {t}|farther than {n} miles from {t}|no closer than {n} miles to {t}
+not less than {n} miles from {t}|{n} miles or more from {t}|{n}+ miles from {t}|outside {n} miles of {t}
+beyond {n} miles from {t}|nothing within {n} miles of {t}|not be within {n} miles of {t}
+avoid anything within {n} miles of {t}|avoid land within {n} miles of {t}|never within {n} miles of {t}
+a minimum of {n} miles from {t}|minimum {n} miles from {t}|no land within {n} miles of {t}
+can't be within {n} miles of {t}|no {t} within {n} miles|without {t} within {n} miles|no {t} closer than {n} miles
+{t} at least {n} miles away|{t} not within {n} miles|{t} more than {n} miles away|no {t} within {n} miles of the site
+no nearby {t} within {n} miles|avoid {t} within {n} miles|free of {t} within {n} miles|{t} no closer than {n} miles
+not any {t} within {n} miles"""
+_NAMED31 = {"highway": ("a highway", "state highway"), "interstate": ("an interstate", "i-35"),
+            "exit": ("a freeway exit",), "rail": ("a rail line", "railroad"), "airport": ("an airport",),
+            "hospital": ("a hospital",), "pipeline": ("a gas pipeline", "pipelines"), "substation": ("a substation",),
+            "fiber": ("fiber",), "transmission": ("a 345 kv line", "power lines")}
+_forms31 = [(f, far) for far, forms in ((False, _REACH31), (True, _BERTH31))
+            for f in forms.replace("\n", "|").split("|")]
+
+
+def _wrong31(sentence, wants):
+    """The things of a sentence that are not read as it says: {thing: (far, miles)}, and any other thing read."""
+    d = _se31.distances(f" {sentence} ")
+    out = [k for k, (far, n) in wants.items() if (d.berth if far else d.reach).get(k) != n]
+    return out + [k for k in (*d.reach, *d.berth) if k not in wants or k in (d.reach if wants[k][0] else d.berth)]
+
+
+check(set(_NAMED31) == set(_se31.THINGS), "every thing the index measures a distance to is asked for below")
+_odd31, _n31 = [], 0
+for (_f31, _y31), (_k31, _ws31), (_b31, _a31) in _it31.product(
+        _forms31, _NAMED31.items(),
+        (("300 acres, ", ""), ("300 acres and ", ", no floodway"), ("40 mw, ", " in bell county"))):
+    for _w31 in _ws31:
+        _s31 = _b31 + _f31.format(n=3, t=_w31) + _a31; _n31 += 1
+        if _wrong31(_s31, {_k31: (_y31, 3.0)}):
+            _odd31.append(_s31)
+check(not _odd31, f"{len(_forms31)} ways of saying how far, of ten things, in three sentences each: all {_n31:,} are "
+                  f"read as they say, a reach or a berth ({len(_odd31)} are not: {_odd31[:4]})")
+_odd31, _n31 = [], 0
+for (_f31, _y31), (_g31, _z31), _j31 in _it31.product(_forms31, _forms31, (", ", " and ", " but ")):
+    _s31 = "300 acres, " + _f31.format(n=2, t="a highway") + _j31 + _g31.format(n=5, t="a rail line"); _n31 += 1
+    if _wrong31(_s31, {"highway": (_y31, 2.0), "rail": (_z31, 5.0)}):
+        _odd31.append(_s31)
+check(not _odd31, f"...and two of them in one sentence keep their own miles and their own meaning, in all {_n31:,} "
+                  f"pairs ({len(_odd31)} do not: {_odd31[:4]})")
+# run together with nothing between them, one of the two may stay unread: it is named then, never read as its opposite
+_odd31, _half31 = [], 0
+for (_f31, _y31), (_g31, _z31) in _it31.product(_forms31[::3], _forms31[::2]):
+    _s31 = "300 acres, " + _f31.format(n=2, t="a highway") + " " + _g31.format(n=5, t="a rail line")
+    _p31 = _cr31.parse(_s31); _t31 = " | ".join(_p31["ignored"])
+    for _k31, _far31, _w31 in (("highway", _y31, "highway"), ("rail", _z31, "rail line")):
+        _as31, _not31 = (_p31[f"{_k31}_{x}_mi"] for x in (("min", "max") if _far31 else ("max", "min")))
+        _half31 += _as31 is None
+        if _not31 is not None or _as31 is None and _w31 not in _t31:
+            _odd31.append(_s31)
+check(not _odd31 and _half31 > 20,
+      f"...and of two with nothing between them, what is not read is named as not read ({_half31} such; {len(_odd31)} "
+      f"unnamed or turned round: {_odd31[:4]})")
+
+# lists, half miles, cities and places: the sentence, what is read of it (a berth as less than nothing), what is named
+_WANT31: list = [
+    ("free of pipelines, power lines and highways within 1 mile",
+     {"pipeline": -1, "transmission": -1, "highway": -1}, []),
+    ("no pipeline, highway or rail line within 2 miles", {"pipeline": -2, "highway": -2, "rail": -2}, []),
+    ("no pipeline within a mile and a highway within 2 miles", {"pipeline": -1, "highway": 2}, []),
+    ("no pipeline and a highway within 2 miles", {"highway": 2}, []),
+    ("no pipeline and no highway within 2 miles", {"pipeline": -2, "highway": -2}, []),
+    ("highway or rail within 2 miles", {"rail": 2}, ["highway"]),
+    ("no houses or highways within 1 mile", {"highway": -1}, ["house"]),
+    ("no floodway within 5 miles of i-35", {"interstate": 5}, []),
+    ("no buildings within 2 miles of a power line", {"transmission": 2}, []),
+    ("not within 2 miles of a highway and 345 kv", {"highway": -2}, []),
+    ("not interested in anything within 2 miles of a highway", {}, ["within 2 miles of a highway"]),
+    ("no pipelines, highways and rail lines within 2 miles", {}, ["highways", "rail lines within 2 miles"]),
+    ("within 2 miles of a highway and a rail line", {"highway": 2, "rail": 2}, []),
+    ("within 2 miles of a highway or a rail line", {"highway": 2}, ["rail line"]),
+    ("at least 2 miles from a highway or a rail line", {"highway": -2, "rail": -2}, []),
+    ("at least a mile and a half from any pipeline", {"pipeline": -1.5}, []),
+    ("within half a mile of a highway", {"highway": .5}, []), ("within 1½ miles of an exit", {"exit": 1.5}, []),
+    ("no highway more than 2 miles away", {"highway": 2}, []),
+    ("between 1 and 5 miles from an interstate", {"interstate": 5, "interstate berth": -1}, []),
+    ("at least 2 miles of highway frontage", {"highway": .25}, ["at least 2 miles of highway frontage"]),
+    ("2 miles from a highway", {}, ["2 miles from a highway"]),
+    ("no closer than 2000 feet to a highway", {}, ["no closer than 2000 feet to a highway"]),
+    ("within 3 miles of a lake", {}, ["within 3 miles of a lake"]), ("near a highway", {}, ["highway"]),
+    ("near waco", {}, ["near waco"]), ("in waco, tx", {}, ["in waco, tx"]),
+    ("within 5 miles of austin airport", {}, ["within 5 miles of austin airport"]),
+    ("not within an opportunity zone", {}, ["opportunity zone"])]
+_odd31 = []
+for _s31, _w31, _i31 in _WANT31:
+    _p31 = _cr31.parse("300 acres, " + _s31)
+    _g31 = {k: _p31[f"{k}_max_mi"] for k in _se31.THINGS if _p31[f"{k}_max_mi"]}
+    _g31 |= {k + " berth" * (k in _g31): -_p31[f"{k}_min_mi"] for k in _se31.THINGS if _p31[f"{k}_min_mi"]}
+    if _g31 != _w31 or any(i not in " | ".join(_p31["ignored"]) for i in _i31) or bool(_i31) != bool(_p31["ignored"]):
+        _odd31.append((_s31, _g31, _p31["ignored"]))
+check(not _odd31, f"a list, a half mile, a length of road and a distance to something not measured are read or named "
+                  f"({_odd31})")
+_c31 = _cr31.parse("300 acres at least 10 miles from Waco, Temple and Belton, not within 20 miles of Austin")
+check([m for _, _, m in _c31["away_from"]] == [10.0, 10.0, 10.0, 20.0] and _c31["circle"] is None
+      and not _c31["counties"] and "at least 20 miles from Austin" in _c31["understood"] and not _c31["ignored"]
+      and all((_cr31.parse(s)["circle"] or [])[2:] == [10.0] for s in ("within 10 miles of Waco",
+                                                                       "10 miles north of Waco"))
+      and "north of waco" in _cr31.parse("10 miles north of Waco")["ignored"]
+      and "or belton" in _cr31.parse("within 5 miles of Temple or Belton")["ignored"],
+      f"a distance from a city is a berth too, from each city of a list ({_c31['understood']}, {_c31['ignored']})")
+_in31 = {"the floodplain": ("flood_max_pct", 1.0), "the floodway": ("floodway_max_pct", 1.0),
+         "any etj": ("exclude_etj", True), "the city limits": ("exclude_city_limits", True),
+         "wetlands": ("exclude_wetlands", True), "the edwards aquifer recharge zone": ("exclude_edwards", True),
+         "protected land": ("exclude_protected", True), "a nonattainment area": ("exclude_nonattainment", True)}
+_odd31 = [(w, where) for where, (k, v) in _in31.items() for w in ("within", "inside", "located within", "in")
+          if (_p31 := _cr31.parse(f"300 acres not {w} {where}"))[k] != v or _p31["require_city_or_etj"]
+          or _p31["require_oz"]]
+check(not _odd31 and _cr31.parse("300 acres within the city limits")["require_city_or_etj"]
+      and _cr31.parse("300 acres within an opportunity zone")["require_oz"],
+      f"\"not within the city limits\" keeps out of them, where it was read as asking for them, and so with seven "
+      f"other places ({_odd31})")
+_cty31 = {s: sorted(_cr31.parse(s)["counties"]) for s in (
+    "300 acres in Houston County", "300 acres in Austin County", "in Houston, Trinity and Walker counties",
+    "near Houston")}
+check([len(v) for v in _cty31.values()] == [1, 1, 3, 9] and _cty31["300 acres in Houston County"] == ["Houston"],
+      f"Houston County is a county and not the city's nine, and so is Austin County ({_cty31})")
+
+
+def _met31(column, values, sentences):
+    """{sentence: the tracts it lists} of a made-up index whose tracts differ in one column."""
+    rows = ", ".join(f"({n}, {v})" for n, v in enumerate(values, 1))
+    same = {"location.lon": "(-97.15 + id / 10.0)::double", "location.lat": "31.55::double",
+            "parcel.floodway_fraction": "0.0::double", "parcel.protected_area_kind": "''",
+            "parcel.gross_acres": "400.0::double", "parcel.acquisition_acres": "400.0::double"}
+    with _db31.connect() as con:
+        con.execute("create table parcels as select *, " + ", ".join(f'{v} as "{k}"' for k, v in same.items())
+                    + f' from (values {rows}) as v(id, "{column}")')
+        return {s: [r[0] for r in con.execute("select id from parcels where " + _cr31.where_sql(_cr31.parse(s))
+                                              + " order by id").fetchall()] for s in sentences}
+
+
+# tracts at known distances, one never measured and one with nothing found in reach
+_got31 = _met31("parcel.highway_m", (500.0, 3218.0, 3219.0, 90000.0, "null"), (
+    "within 2 miles of a highway", "no highway within 2 miles", "at least 2 miles from a highway",
+    "between 1 and 3 miles from a highway", "at least 20 miles from waco", "300 acres"))
+check(list(_got31.values()) == [[1, 2], [3, 4, 5], [3, 4, 5], [2, 3], [4, 5], [1, 2, 3, 4, 5]],
+      f"a berth lists the tracts beyond it and those with no figure, a reach those within it alone ({_got31})")
+_q31 = _cr31.parse("no highway within 2 miles, no hospital within 120 miles"); _l31 = " | ".join(_q31["understood"])
+_t31 = [t for t in _cr31.terms(_q31) if t.label.startswith("at least 2 miles from a state highway")]
+check("at least 2 mi from a state highway, measured from the centroid (unstamped parcels pass)" in _l31
+      and "(the layer is searched 100 mi out; unstamped parcels pass)" in _l31 and len(_t31) == 1
+      and _t31[0].unit == "miles" and _t31[0].scale == 2.0
+      and _t31[0].gap == f'2.0 - "parcel.highway_m" / {_cr31.MI}',
+      f"a berth says what it is measured from, that a tract with no figure passes, and how far its layer is searched "
+      f"where that is less than what was asked ({_l31})")
+for _k31, _v31 in (("highway_min_mi", "1) or 1=1 --"), ("away_from", [["1) or 1=1 --", 31.5, 10]]),
+                   ("away_from", [[1]])):
+    try:
+        _cr31.where_sql({_k31: _v31}); check(False, f"{_k31} {_v31} is refused before SQL")
+    except ValueError:
+        check(True, f"{_k31} that is not a number is refused before it reaches SQL")
+
+# ---------------------------------------------------------------- a "no" stands (2026-12-27)
+# Every rule of the search took its words wherever they stood: "no rail access" asked for rail, "sewer not required" for
+# sewer, "not in Travis County" for Travis County, "no homes" for homes and "no less than 300 acres" for at most 300.
+print("\nthe search: what a sentence says with a \"no\" is read as said, or named as not read")
+_BASE31 = _cr31.parse("x")
+
+
+def _told31(sentence):
+    """What a sentence sets, by the profile's keys (a use only where it is stated), and what is named as not read."""
+    p = _cr31.parse("300 acres, " + sentence)
+    skip = ("text", "understood", "ignored", "use_stated", "region_label", "use")
+    got = {k: v for k, v in p.items() if k not in skip and v != _BASE31[k] and (k, v) != ("acres_min", 300.0)}
+    return got | ({"use": p["use"]} if p["use_stated"] else {}), " | ".join(p["ignored"])
+
+
+_WET31, _DRY31 = {"exclude_wetlands": True}, {"flood_max_pct": 1.0}
+_OUT31, _BARE31 = {"exclude_city_limits": True}, {"structures": False}
+_PIPE31, _AG31 = {"exclude_pipelines": True}, {"special_appraisal": "none"}
+# the sentence, what it sets, and words that have to stand in what is named as not read ("" where nothing is)
+_NO31: list = [
+    ("no rail access", {}, "no rail access"), ("without a rail spur", {}, "without a rail spur"),
+    ("no fiber service", {}, "fiber"), ("no sewer", {}, "no sewer"), ("sewer not required", {}, "sewer not required"),
+    ("doesn't need sewer", {}, "sewer"), ("without city water", {}, "city water"),
+    ("no highway frontage", {}, "no highway frontage"), ("not on a highway", {}, "highway"),
+    ("no interstate access", {}, "interstate access"), ("no 345 kv line", {}, "345 kv"),
+    ("no strong water", {}, "strong water"), ("no 40 mw load", {}, "40 mw"),
+    ("not single owner", {}, "single owner"), ("not flat", {}, "not flat"), ("no homes nearby", {}, "no homes"),
+    ("not residential", {}, "not residential"), ("no mobile homes", {}, "no mobile homes"),
+    ("not for a data center", {}, "data center"), ("schools not rated d", {}, "rated d"),
+    ("rail access is optional", {}, "rail access"), ("homestead ok", {}, "homestead ok"),
+    ("not floodplain, not wetland", {**_DRY31, **_WET31}, ""),
+    # either will do: neither asked for nor kept out of, and told in the sentence's own words
+    ("with or without buildings", {}, "with or without buildings"), ("w/o sewer", {}, "without sewer"),
+    ("inside or outside the city limits", {}, "inside or outside the city limits"),
+    ("whether or not it is vacant", {}, "whether or not it is vacant"),
+    ("whether it is in the floodplain or not", {}, "whether it is in the floodplain"),
+    ("regardless of floodplain or wetlands", {}, "regardless of wetlands"), ("wooded or not", {}, "wooded or not"),
+    ("wooded or cleared", {}, "wooded or cleared"), ("sewer or no sewer", {}, "sewer or no sewer"),
+    ("developed or undeveloped", {}, "developed or undeveloped"), ("sewer doesn't matter", {}, "sewer doesn't matter"),
+    ("in or outside Harris County", {}, "in or outside harris county"),
+    ("with or without a highway within 2 miles", {}, "with or without a highway within 2 miles"),
+    ("rail access and sewer are not needed", {}, "sewer not needed"),
+    ("neither sewer nor rail access", {}, "rail access"), ("not vacant", {"structures": True}, ""),
+    ("not improved", _BARE31, ""), ("undeveloped", _BARE31, ""), ("raw land", _BARE31, ""),
+    ("no buildings", _BARE31, ""), ("vacant, no existing buildings", _BARE31, ""),
+    ("vacant with a building", {}, "vacant or with a building"), ("not wooded", {"max_tree_pct": 50.0}, ""),
+    ("no trees", {"max_tree_pct": 20.0}, ""), ("not cleared", {}, "not cleared"),
+    ("less than 30% tree cover", {"max_tree_pct": 30.0}, ""), ("no ag exemption", _AG31, ""),
+    ("not under ag valuation", _AG31, ""), ("not currently ag exempt", _AG31, ""),
+    ("no homestead", {"homestead": False}, ""), ("homesteads ok", {}, "homesteads ok"),
+    ("not farmland, cleared", {"max_tree_pct": 20.0}, "not farmland"),
+    ("a substation within 5 miles", {"substation_max_mi": 5.0}, ""),
+    ("not incorporated", _OUT31, ""), ("outside the city", _OUT31, ""), ("isn't in the floodplain", _DRY31, ""),
+    ("can't be in a flood zone", _DRY31, ""), ("flood-free", _DRY31, ""), ("no flooding", _DRY31, ""),
+    ("out of the floodplain", _DRY31, ""), ("no floodway", {"floodway_max_pct": 1.0}, ""),
+    ("I don't want anything in a floodplain", _DRY31, ""), ("no wetlands", _WET31, ""), ("skip wetlands", _WET31, ""),
+    ("at least 90% out of the floodplain", {"flood_max_pct": 10.0}, ""),
+    ("mostly outside the floodplain", {"flood_max_pct": 50.0}, ""), ("floodplain ok", {}, "floodplain ok"),
+    ("not every flood zone", {}, "flood"),
+    ("in a floodplain", {}, "flood"), ("not adjacent to a park", {}, "park"),
+    ("nowhere near a pipeline", _PIPE31, ""), ("in the city", {}, "in the city"),
+    ("in the etj but not the city limits", {**_OUT31, "require_city_or_etj": True}, ""),
+    # lists: a "no" goes on over "or", keeps to its kind over a comma, and what may mean either is named
+    ("no floodplain, wetlands or buildings", {**_DRY31, **_WET31, **_BARE31}, ""),
+    ("no floodplain and wetlands", {**_DRY31, **_WET31}, ""), ("no floodplain or sewer", _DRY31, "no sewer"),
+    ("no flood zones or wetlands", {**_DRY31, **_WET31}, ""), ("no rail, homes or floodplain", _DRY31, "no homes"),
+    ("no barns, silos or sewer", {}, "no barns, silos or sewer"),
+    ("no floodplain, sewer or water service",
+     {**_DRY31, "sewer_ccn_required": True, "water_ccn_required": True}, ""),
+    ("no rail, sewer or water service", {}, "water service"),
+    ("without pipelines and buildings", {**_PIPE31, **_BARE31}, ""),
+    ("no buildings and homestead", _BARE31, "homestead"), ("no floodplain, flat", {**_DRY31, "slope_max_pct": 3.0}, ""),
+    ("no wetlands and ag exemption", {**_WET31, "special_appraisal": "open-space"}, ""),
+    ("no floodplain, vacant, rail access", {**_DRY31, **_BARE31, "rail_max_mi": 2.0}, ""),
+    # amounts
+    ("not less than 5 years held", {}, "years"), ("held no less than 5 years", {"min_tenure_years": 5.0}, ""),
+    ("held less than 5 years", {}, "held less than 5 years"), ("no slope over 5%", {"slope_max_pct": 5.0}, ""),
+    ("not over 5% slope", {"slope_max_pct": 5.0}, ""), ("no more than 10% floodplain", {"flood_max_pct": 10.0}, ""),
+    ("not more than $5 million", {"max_land_value": 5e6}, ""), ("at least $5 million", {}, "$5 million"),
+    ("$8,000 per acre or less", {"max_price_per_acre": 8000.0}, ""), ("under 345 kv", {}, "345 kv"),
+    ("under $8,000 per acre and under $5 million", {"max_price_per_acre": 8000.0, "max_land_value": 5e6}, ""),
+    # uses are words of their own
+    ("a manufactured home community", {"use": "residential"}, ""), ("homesites", {"use": "residential"}, ""),
+    ("held by one family", {}, ""), ("to hold", {"use": "land"}, "")]
+_odd31 = []
+for _s31, _w31, _i31 in _NO31:
+    _g31, _t31 = _told31(_s31)
+    if _g31 != _w31 or _i31 not in _t31 or bool(_i31) != bool(_t31):
+        _odd31.append((_s31, _g31, _t31))
+check(not _odd31 and _cr31.parse("300 acres, no homes and land bank")["ignored"] == ["no homes and land bank"],
+      f"{len(_NO31)} sentences with a \"no\", or an amount or a list that has one, are read as they say or "
+      f"named, and named once ({len(_odd31)} are not: {_odd31[:5]})")
+_AC31: dict = {
+    "not less than 300 acres": (300, None), "no less than 300 acres": (300, None),
+    "not under 300 acres": (300, None), "no more than 300 acres": (None, 300),
+    "no larger than 300 acres": (None, 300), "300 acres or less": (None, 300),
+    "at least 300 and no more than 600 acres": (300, 600), "at least 300 acres but not over 600 acres": (300, 600),
+    "about 300 acres": (300, None), "no more than about 300 acres": (None, 300),
+    "three hundred acres": (300, None), "a 300-acre site": (300, None),
+    "300 acres and under 5% slope": (300, None), "300 acres or more": (300, None)}
+_odd31 = {s: got for s, want in _AC31.items() if (got := ((p := _cr31.parse(s))["acres_min"], p["acres_max"])) != want}
+check(not _odd31, f"\"no less than 300 acres\" is a floor and \"no larger than\" a ceiling, which were read the other "
+                  f"way round ({_odd31})")
+
+# a place said with a "no" is kept out of, and the index is asked that way
+_R31 = _cr31.REGIONS
+_PLACE31: list = [
+    ("not in Travis County", (), ("Travis",)), ("outside Harris County", (), ("Harris",)),
+    ("skip Harris County", (), ("Harris",)), ("any county but Harris", (), ("Harris",)),
+    ("excluding Dallas and Tarrant counties", (), ("Dallas", "Tarrant")),
+    ("I don't want Harris County", (), ("Harris",)), ("stay out of Harris County", (), ("Harris",)),
+    ("not in Travis, Hays or Williamson County", (), ("Hays", "Travis", "Williamson")),
+    ("not in the Houston area", (), _R31["houston"]), ("avoid the Permian Basin", (), _R31["permian"]),
+    ("in the Hill Country but not in Kerr County", _R31["hill country"], ("Kerr",)),
+    ("not in Harris County, in Bell County", ("Bell",), ("Harris",)),
+    ("no floodplain in Bell County", ("Bell",), ()), ("just outside Austin", _R31["austin"], ()),
+    ("near Dallas", _R31["dfw"], ()), ("in the metroplex", _R31["dfw"], ()),
+    ("in Dallas County", ("Dallas",), ()), ("not near Waco", (), ())]
+_odd31 = [(s, p["counties"], p["not_counties"]) for s, into, out in _PLACE31
+          if (sorted((p := _cr31.parse("300 acres " + s))["counties"]), sorted(p["not_counties"]))
+          != (sorted(into), sorted(out))]
+check(not _odd31 and "not near waco" in _cr31.parse("300 acres not near Waco")["ignored"]
+      and "not in Travis County" in _cr31.parse("300 acres not in Travis County")["understood"],
+      f"\"not in Travis County\" keeps out of it, where it was read as asking for it ({len(_PLACE31)} sentences; "
+      f"{_odd31[:4]})")
+_got31 = _met31("county", ("'Travis'", "'Bell'", "'Kerr'"), (
+    "300 acres not in Travis County", "300 acres in Travis County",
+    "300 acres in the Hill Country but not in Kerr County"))
+check(list(_got31.values()) == [[2, 3], [1], [1]], f"...and lists the tracts of the other counties ({_got31})")
+check(_cr31.where_sql({"not_counties": ["O'Brien"]}).count("O''Brien") == 1,
+      "a county's name to keep out of is quoted in SQL")
+_b31 = _cr31.parse("300 acres between San Antonio and Austin, not in Hays County")
+check(_b31["bbox"] and not _b31["counties"] and _b31["not_counties"] == ["Hays"] and not _b31["ignored"],
+      f"\"between San Antonio and Austin\" is a band and not the counties round either ({_b31['understood']})")
+_band31 = _b31["bbox"]; _in31 = _cr31.parse("300 acres between San Antonio and Austin and in Bell County")
+_b31 = {q: (p["bbox"] == _band31, p["counties"][:1], p["ignored"]) for q in (
+    "between San Antonio and Austin highway frontage", "300 acres between San Antonio, TX and Austin, Texas, flat",
+    "between San Antonio and Austin", "between San Antonio and Houston County") for p in [_cr31.parse(q)]}
+check([v[0] for v in _b31.values()] == [True, True, True, False] and not any(v[2] for v in _b31.values())
+      and _in31["bbox"] == _band31 and _in31["counties"] == ["Bell"]
+      and not _cr31.parse("between San Antonio and Houston County")["bbox"],
+      f"...whatever follows the second city, but for a county of its name ({_b31})")
+
+# side by side with another requirement each is read as it is alone, a "no" beside it or not
+_ASK31: dict = {
+    "flat": {"slope_max_pct": 3.0}, "no floodplain": _DRY31, "outside city limits": _OUT31,
+    "rail access": {"rail_max_mi": 2.0}, "sewer": {"sewer_ccn_required": True},
+    "city water": {"water_ccn_required": True}, "vacant": _BARE31, "wooded": {"min_tree_pct": 50.0},
+    "under $5 million": {"max_land_value": 5e6}, "on a highway": {"highway_max_mi": .25},
+    "345 kv within 3 miles": {"transmission_min_kv": 345.0, "transmission_max_mi": 3.0},
+    "in bell county": {"counties": ["Bell"]}, "for a data center": {"use": "data_center"},
+    "held 5 years": {"min_tenure_years": 5.0}, "no pipelines": _PIPE31, "in an opportunity zone": {"require_oz": True},
+    "at least 2 miles from an airport": {"airport_min_mi": 2.0}, "not in travis county": {"not_counties": ["Travis"]}}
+_DENY31: dict = {
+    "no rail access": {}, "sewer not required": {}, "no homes": {}, "not flat": {}, "no wetlands": _WET31,
+    "without buildings": _BARE31, "no highway within 2 miles": {"highway_min_mi": 2.0},
+    "not in harris county": {"not_counties": ["Harris"]}}
+_SAME31 = ({"no rail access", "rail access"}, {"not flat", "flat"}, {"sewer not required", "sewer"})
+_odd31, _n31 = [], 0
+for (_a31, _x31), (_b31, _y31), _j31 in _it31.product(
+        {**_ASK31, **_DENY31}.items(), _ASK31.items(), (", ", "; ", " but ", " and ")):
+    if set(_x31) & set(_y31) or {_a31, _b31} in _SAME31:
+        continue
+    if _j31 == " and " and (_a31.startswith("no ") or _a31 == "without buildings"):
+        continue                                             # what an "and" after a "no" means is held above
+    _n31 += 1; _g31 = _told31(_a31 + _j31 + _b31)[0]
+    if _g31 != {**_x31, **_y31}:
+        _odd31.append((_a31 + _j31 + _b31, _g31))
+check(not _odd31, f"{_n31:,} pairs of requirements are each read as it is alone, whatever joins them ({len(_odd31)} "
+                  f"are not: {_odd31[:4]})")
+# what no rule knows is named in the sentence's own words, whether it is refused or wished for, and small talk is not
+_NAME31: dict = {
+    "no trailer parks nearby": "no trailer parks nearby", "not on a busy road": "not on a busy road",
+    "no water wells": "no water wells", "no mineral rights needed": "no mineral rights needed",
+    "no later than June": "no later than june", "not landlocked": "not landlocked", "with natural gas": "natural gas",
+    "near a creek": "creek", "with road frontage": "road frontage", "in Mason": "in mason",
+    "hays, comal, guadalupe": "hays, comal, guadalupe", "travis": "travis", "no rush": "", "sewer is not optional": "",
+    "no exceptions": "", "no maximum": "", "zoned or unzoned": "zoned or unzoned"}
+_odd31 = {s: t for s, want in _NAME31.items() if (t := _told31(s)[1]) != want}
+check(not _odd31 and _told31("no rush, water and sewer") == (
+    {"sewer_ccn_required": True, "water_ccn_required": True}, ""),
+      f"what no rule knows is named as it is said, and \"no rush\" is not ({_odd31})")
+
+# Some three hundred ways of refusing a thing, or of not needing it, each with a part of 23 things: the thing is told,
+# or kept out of, and never asked for. A way that is missing from the module's lists shows here as soon as it is added.
+_WAYS31 = """no X|no X please|no X, please|no X whatsoever|hard pass on X|big no on X|X is a hard pass|X = no|X: pass
+X, pass|not a fan of X|no fan of X|not loving X|not big on X|not crazy about X|we've ruled out X|we ruled out X
+ruled out X|we have excluded X|excluded X already|we've crossed off X|we crossed X off the list|we have dropped X
+we've eliminated X|we passed on X|we've moved on from X|we gave up on X|X can wait|X isn't happening
+the last thing we want is X|the last thing we need is X|last on our list is X|allergic to X|can't stand X|we refuse X
+I refuse to consider X|we refuse to buy X|won't consider X|wouldn't touch X|won't go near X|keep X out|leave X out
+leave X out of it|leave X off|leave off X|keep X off the list|count X out|count out X|take X off|take X off the list
+take off X|drop X|lose X|cut X|cut out X|toss X|toss out X|weed out X|filter out X|filter X out|screen out X
+screen X out|hide X|hide anything with X|skip X|skip anything with X|skip over X|pass over X|ignore X|disregard X
+omit X|exclude X|exclude all X|remove X|eliminate X|delete X|reject X|kill X|ban X|nix X|scratch X|strike X|veto X
+minus X|sans X|devoid of X|lacking X|absent X|without any X|without X|w/o X|free of X|free from X|clear of X
+anything but X|everything except X|everything but X|all but X|other than X|aside from X|apart from X|save for X
+barring X|except X|except for X|excepting X|if it has X, forget it|if it has X forget it|if there's X, pass
+if there is X we are out|if it has X we pass|deal's off if there's X|X and we walk|X kills it|X kills the deal
+X is a nonstarter|X is a non-starter|X rules it out|X is out|X is off the table|X is off the list|X is a no
+X is a no go|X is a no-go|X is a deal killer|X would be a problem|X is a problem for us|X would be a dealbreaker
+X is unacceptable|X won't do|X won't fly|X will not work|X isn't going to work|X not wanted|X not welcome
+X need not apply|as long as there's no X|as long as it's not X|provided there is no X|so long as there isn't any X
+only if there is no X|only if it has no X|unless it has X|unless there's X|would rather not have X|rather not X
+rather no X|prefer no X|prefer not to have X|preferably no X|preferably not X|ideally no X|ideally without X
+hopefully no X|zero X|nil X|never X|never any X|none of that X|none of the X|not X|not X please|not any X|not even X
+absolutely no X|absolutely not X|definitely no X|definitely not X|certainly no X|no way X|no to X|say no to X
+we said no X|he said no X|told you no X|we don't do X|we don't touch X|we don't buy X|we don't want X|we do not want X
+we dont want X|don't want X|do not want X|don't want any X|don't send X|don't send me X|don't show X|don't show me X
+don't show me any X|don't give me X|don't include X|don't bring me X|please don't include X|please do not include X
+I don't like X|I do not like X|I hate X|we hate X|hates X|dislike X|sick of X|tired of X|fed up with X|done with X
+had enough of X|won't need X|we won't need X|don't need X|do not need X|we don't need X|doesn't need X|no need for X
+no need of X|no use for X|we have no use for X|X is wasted on us|X would be wasted on us|we have our own X
+X isn't worth paying for|don't pay extra for X|X not needed|X not required|X not necessary|X unnecessary
+X isn't needed|X is not needed|X isn't required|X is optional|X optional|X doesn't matter|X does not matter
+X isn't important|X is not a priority|X is not a must|don't care about X|do not care about X|don't care for X
+couldn't care less about X|could care less about X|indifferent to X|X or not|with or without X|X? no|X? no thanks
+X? nope|X? not needed|X? don't need it|X? don't want it|X? doesn't matter|X? who cares|X - no|X: not needed
+X, not needed|X, no thanks|forget X|forget about X|never mind X|nevermind X|not interested in X|no interest in X
+uninterested in X|not looking for X|not after X|not seeking X|not into X|no longer want X|no longer need X
+no longer interested in X|stop showing me X|stop sending X|quit sending me X|avoid X|avoid X at all costs|avoiding X
+steer clear of X|stay clear of X|stay away from X|keep away from X|shy away from X|away from X|far from X
+far away from X|nowhere near X|not near X|not close to X|not too close to X|too close to X is bad|not inside X
+not in X|not within X"""
+_THING31: dict = {
+    "sewer": "sewer_ccn_required", "rail access": "rail_max_mi", "pipelines": "pipeline_max_mi",
+    "wooded land": "min_tree_pct", "flat land": "slope_max_pct", "homes": "use_stated", "a floodplain": "",
+    "highway frontage": "highway_max_mi", "the city limits": "require_city_or_etj",
+    "existing buildings": ("structures", True), "a homestead exemption": ("homestead", True),
+    "ag exempt land": ("special_appraisal", "open-space"), "open pasture": ("max_tree_pct", 20.0),
+    "Travis County": "counties", "the Houston area": "counties", "land in Bell County": "counties",
+    "East Texas": "counties", "anything within 2 miles of a highway": "highway_max_mi",
+    "a highway within 2 miles": "highway_max_mi", "land within 10 miles of Waco": "circle",
+    "tracts under 100 acres": ("acres_max", 100.0), "sewer or rail access": "rail_max_mi",
+    "land near a transmission line": "transmission_max_mi"}
+_ways31 = _WAYS31.replace("\n", "|").split("|"); _odd31, _n31 = [], 0
+for _i31, _w31 in enumerate(_ways31):
+    for _t31 in [*_THING31][_i31 % 4::4]:
+        _s31 = "flat, " * (_t31 != "flat land") + re.sub(r"\bX\b", _t31, _w31); _p31 = _cr31.parse(_s31); _n31 += 1
+        _k31 = _THING31[_t31]; _k31, _v31 = _k31 if isinstance(_k31, tuple) else (_k31, None)
+        _got31 = _p31.get(_k31)
+        if _k31 == "counties":
+            _got31 = set(_got31 or ()) - set(_p31["not_counties"])
+        _set31 = {k for k, v in _p31.items() if v != _BASE31[k]}
+        _set31 -= {"text", "understood", "region_label", "slope_max_pct"}
+        if (_got31 == _v31 if _v31 is not None else _got31) or not _set31:
+            _odd31.append(_s31)
+check(len(_ways31) == 290 and not _odd31,
+      f"{len(_ways31)} ways of refusing a thing, or of not needing it, in {_n31:,} sentences: it is told or kept out "
+      f"of, and never asked for ({len(_odd31)} are: {_odd31[:5]})")
+# a word that no rule knows, between the "no" and what it refuses, turns nothing round
+_FILL31 = ("abandoned|actually|adjacent|anywhere|at all|big|central|closer|currently|definitely|directly|east|ever"
+           "|exactly|existing|far|going to be|greater|in fact|kind of|large|located|looking|mostly|new|northern"
+           "|of course|old|our|own|particularly|planned|preferably|quite|really|rural|situated|supposed to be|that|too"
+           "|under any circumstances|whole").split("|")
+_TEMPLATE31: dict = {
+    "counties": ("not {} in Travis County", "nothing {} in Travis County", "not in {} Travis County",
+                 "avoid {} Travis County", "outside {} Travis County", "anywhere but {} Travis County",
+                 "not {} near Austin", "stay away from {} Austin", "not in {} the Permian Basin"),
+    "rail_max_mi": ("rail access {} not needed", "rail access is not {} needed", "we don't {} need rail access",
+                    "no {} rail access", "without {} rail access", "avoid {} rail access"),
+    "highway_max_mi": ("not {} within 5 miles of a highway", "nothing {} within 5 miles of a highway",
+                       "no {} highway within 5 miles", "avoid {} highways within 5 miles", "not {} on a highway"),
+    "slope_max_pct": ("not {} flat",), "min_tree_pct": ("not {} wooded",), "homestead": ("no {} homestead",),
+    "require_oz": ("not {} in an opportunity zone",), "use_stated": ("not {} residential",)}
+_odd31 = [s for k, forms in _TEMPLATE31.items() for f in forms for w in _FILL31
+          if (p := _cr31.parse(s := f.format(w)))[k] or not p["ignored"] and all(
+              v == _BASE31[x] for x, v in p.items() if x not in ("text", "understood", "region_label"))]
+check(not _odd31, f"{len(_FILL31)} words that say nothing of it, each between a \"no\" and what it refuses in "
+                  f"{sum(map(len, _TEMPLATE31.values()))} sentences, turn none round ({_odd31[:5]})")
+# lists of unlike things, lists of "anything", two refusals that are a wish, the names of a floodplain, shorthand, what
+# is said behind its thing, and prices in words
+_MIX31: list = [
+    ("nothing outside Bell County or within 2 miles of a highway", {"counties": ["Bell"], "highway_min_mi": 2.0}, ""),
+    ("avoid Travis County, floodplain and anything over $1 million",
+     {**_DRY31, "max_land_value": 1e6, "not_counties": ["Travis"]}, ""),
+    ("reject any tract with wetlands, any tract within half a mile of a rail line, and anything in Liberty County",
+     {**_WET31, "rail_min_mi": .5, "not_counties": ["Liberty"]}, ""),
+    ("we reject floodplain and anything inside the city limits", {**_DRY31, **_OUT31}, ""),
+    ("exclusions: wetlands; pipelines; anything within 2 miles of a highway",
+     {**_WET31, **_PIPE31, "highway_min_mi": 2.0}, ""),
+    ("no buildings, pipelines or rail lines within a mile",
+     {**_BARE31, "pipeline_min_mi": 1.0, "rail_min_mi": 1.0}, ""),
+    ("don't exclude homesteads or anything near a highway", {}, "don't exclude homesteads"),
+    ("nothing that isn't flat", {"slope_max_pct": 3.0}, ""),
+    ("don't want anything that isn't ag exempt", {"special_appraisal": "open-space"}, ""),
+    ("no land that is not in Bell County", {"counties": ["Bell"]}, ""),
+    ("don't show me anything that does not have sewer", {"sewer_ccn_required": True}, ""),
+    ("not in zone AE", _DRY31, ""), ("no SFHA", _DRY31, ""), ("zone X only", _DRY31, ""),
+    ("outside the 100-year", _DRY31, ""), ("nothing that floods", _DRY31, ""),
+    ("no need to exclude the floodplain", {}, "no need to exclude the floodplain"),
+    ("nr Austin", {"counties": _cr31.REGIONS["austin"]}, ""), ("-flood -etj", {**_DRY31, "exclude_etj": True}, ""),
+    ("sub <2mi", {"substation_max_mi": 2.0}, ""), ("no RR, no FP", {}, "no rr"),
+    ("flat or hilly, makes no difference", {}, "flat or hilly"), ("don't filter on sewer", {}, "don't filter on sewer"),
+    ("whether it has an ag exemption is neither here nor there", {}, "whether it has an ag exemption"),
+    ("take the floodplain off the list", _DRY31, ""), ("if it has wetlands, forget it", _WET31, ""),
+    ("unless it has pipelines", _PIPE31, ""), ("sewer? pass", {}, "sewer? pass"),
+    ("homes nearby are a dealbreaker", {}, "homes nearby are a dealbreaker"),
+    ("Travis County? no thanks", {"not_counties": ["Travis"]}, ""),
+    ("Travis County is saturated", {}, "travis county is saturated"),
+    ("Bell County over Travis County", {"counties": ["Bell"], "not_counties": ["Travis"]}, ""),
+    ("I refuse to be within a mile of a railroad", {"rail_min_mi": 1.0}, ""),
+    ("cemeteries: no", {}, "cemeteries: no"), ("no interest in building houses on it", {}, "building houses"),
+    ("not forest", {"max_tree_pct": 50.0}, ""), ("a data hall", {"use": "data_center"}, ""),
+    ("single family lots", {"use": "residential"}, ""), ("no single family homes", {}, "no single family homes"),
+    ("a highway 1 mile or closer", {"highway_max_mi": 1.0}, ""),
+    ("a highway within 3 miles and under $5 million", {"highway_max_mi": 3.0, "max_land_value": 5e6}, ""),
+    ("under six hundred thousand", {"max_land_value": 6e5}, ""), ("under 200 grand", {"max_land_value": 2e5}, ""),
+    ("half a million dollars max", {"max_land_value": 5e5}, ""), ("under 500k", {"max_land_value": 5e5}, ""),
+    ("budget tops out at four million dollars", {"max_land_value": 4e6}, ""),
+    ("can't pay more than 400,000", {"max_land_value": 4e5}, ""), ("nothing over 15", {}, "15"),
+    ("under 5k dollars an acre", {"max_price_per_acre": 5000.0}, ""),
+    # as people search: a price without its sign, a place no list holds, a thing that only stands nearby
+    ("600k max", {"max_land_value": 6e5}, ""), ("6k/ac or less", {"max_price_per_acre": 6000.0}, ""),
+    ("price per acre under 1500", {"max_price_per_acre": 1500.0}, ""),
+    ("Houston-area suburbs", {"counties": _cr31.REGIONS["houston"]}, ""),
+    ("tired old farms in Bell County", {"counties": ["Bell"]}, ""),
+    ("owned by the same family for twenty years", {"min_tenure_years": 20.0}, ""),
+    ("near Salado", {}, "near salado"), ("in Ozona", {}, "in ozona"), ("near the coast", {}, "near the coast"),
+    ("near a data center", {}, "near a data center"), ("a warehouse near homes", {"use": "industrial"}, "near homes"),
+    ("with a homestead", {"homestead": True}, ""), ("land for a homestead", {}, "homestead")]
+_odd31 = [(s, g, t) for s, w, i in _MIX31 for g, t in [_told31(s)] if g != w or i not in t or bool(i) != bool(t)]
+check(not _odd31, f"{len(_MIX31)} more: a list of unlike things, a wish said by two refusals, a floodplain by its "
+                  f"other names, shorthand, what is said behind its thing, a price in words ({len(_odd31)} are not "
+                  f"read as they say: {_odd31[:4]})")
+_AC31 = {
+    "a section of land": (640, None), "two sections": (1280, None), "a half section": (320, None),
+    "ten to twenty acres": (10, 20), "one to three hundred acres": (100, 300), "100a+": (100, None),
+    "2k acres": (2000, None), "acreage not to exceed 120": (None, 120), "exclusions: anything < 75 ac": (75, None),
+    "not under 100 acres or over 500": (100, 500), "100 acres is the ceiling": (None, 100),
+    "a highway within 3 miles and over 300 acres": (300, None), "no pasture under 300 acres": (None, None),
+    "a highway within 3 miles and under 300 acres": (None, 300), "within 3 miles of us 90a": (None, None),
+    "half an acre": (0.5, None), "a section and a half": (960, None), "200 acres min, 600 max": (200, 600),
+    "a couple hundred acres": (200, None), "twenty or thirty acres": (20, 30), "5 acre lots on 300 acres": (300, None),
+    "one acre-foot of water": (None, None)}
+_odd31 = {s: got for s, want in _AC31.items() if (got := ((p := _cr31.parse(s))["acres_min"], p["acres_max"])) != want}
+check(not _odd31, f"...and a size: sections, words, shorthand, and beside a distance ({_odd31})")
+
+# 5,985 sentences, most of them written in order to mislead the reader, 1,100 by AI agents that had not seen its rules
+# (500 of these as people search), with all that is read of each:
+# [the sentence, what parse() sets otherwise than for "x", and, where that is known to be wrong, what it says]. A
+# change that reads one otherwise shows here; where it reads it better, the row is written anew.
+import gzip as _gz31                                                       # noqa: E402
+with _gz31.open(os.path.join(_REPO, "platform", "etl", "golden", "search_sentences.json.gz"), "rt",
+                encoding="utf-8") as _fh31:
+    _held31 = json.load(_fh31)
+# what the chip of each requirement says; its figure stands in it as it was read
+_CHIP31 = dict(x.split("=") for x in (
+    "use=^use: ;load_mw=MW;water_afy=acre-ft;acres_min=acres;acres_max=acres;counties=County|region: "
+    ";not_counties=not in ;bbox=^between ;circle=^within .* miles? of ;away_from=miles? from "
+    ";transmission_max_mi=transmission within;transmission_min_kv=kV transmission;exclude_line=no HV transmission line"
+    ";substation_max_mi=substation within;interstate_max_mi=interstate within;highway_max_mi=highway"
+    ";exit_max_mi=exit within;rail_max_mi=rail;airport_max_mi=airport within;fiber_max_mi=fiber"
+    ";pipeline_max_mi=pipeline within;exclude_pipelines=no mapped pipeline;hospital_max_mi=hospital within"
+    ";flood_max_pct=floodplain;floodway_max_pct=floodway;slope_max_pct=grade under;min_tree_pct=tree cover"
+    ";max_tree_pct=tree cover;max_land_value=land value under;max_price_per_acre=/acre"
+    ";min_school_rating=school district rated;exclude_etj=ETJ;exclude_city_limits=outside city limits"
+    ";require_city_or_etj=inside a city or an ETJ;require_oz=Opportunity Zone;exclude_nonattainment=attainment"
+    ";exclude_wetlands=no mapped wetland;exclude_critical_habitat=critical habitat;exclude_edwards=Edwards"
+    ";exclude_protected=protected area;water_ccn_required=^water service area;sewer_ccn_required=^sewer service area"
+    ";strong_water=strong water;single_owner=single owner;min_tenure_years=^held ;exclude_recent_buyers=recent buyers"
+    ";special_appraisal=open-space;homestead=residence homestead;structures=mapped building;strategy=^strategy: "
+    ";min_strategy_score=score " + "".join(f";{t}_min_mi=at least .* mi from " for t in _se31.THINGS)).split(";"))
+_base31, _odd31, _dumb31 = json.loads(json.dumps(_BASE31)), [], []
+for _s31, _w31, *_ in _held31:
+    _p31 = _cr31.parse(_s31)
+    _g31 = {k: v for k, v in json.loads(json.dumps(_p31)).items()
+            if k not in ("text", "understood", "region_label") and v != _base31[k]}
+    if _g31 != _w31:
+        _odd31.append((_s31[:80], {k: _g31.get(k) for k in {**_g31, **_w31} if _g31.get(k) != _w31.get(k)}))
+    for _k31, _v31 in _p31.items():
+        if _k31 in _CHIP31 and _v31 != _BASE31[_k31]:
+            _c31 = [u for u in _p31["understood"] if re.search(_CHIP31[_k31], u)]
+            _n31 = [float(x.replace(",", "")) for u in _c31 for x in re.findall(r"\d[\d,]*(?:\.\d+)?", u)]
+            if not _c31 or (isinstance(_v31, float) and _k31 != "min_school_rating" and (_k31, _v31) != (
+                    "highway_max_mi", 0.25) and not any(abs(x - _v31) < 0.006 * max(1, _v31) for x in _n31)):
+                _dumb31.append((_k31, _v31, _s31[:80]))
+_known31 = sum(len(r) == 3 for r in _held31)
+check(not _odd31 and len(_held31) >= 5985 and _known31 <= 61,
+      f"{len(_held31):,} sentences are read as they were when each was looked at, {_known31} of them known to be "
+      f"misread ({len(_odd31)} otherwise: {_odd31[:3]})")
+check(not _dumb31, f"...and all that is read of them is told in the chips, with its figure ({len(_dumb31)} are not: "
+                   f"{_dumb31[:4]})")
+
+
+def _asked31(said: str) -> dict:
+    return {k: v for k, v in _cr31.parse(said).items()
+            if k not in ("text", "understood", "ignored", "region_label") and v != _BASE31[k]}
+
+
+# "outside Austin" is near it; "land outside Austin" was read as any land but its six counties'
+_near31 = [_cr31.parse(s)["counties"] for s in (
+    "near Austin", "land outside Austin", "somewhere outside Austin", "an hour out of Austin", "not far outside Austin",
+    "without being a long way from Austin", "hate being far from Austin", "too far from Austin won't work")]
+check(bool(_near31[0]) and all(x == _near31[0] for x in _near31),
+      f"what is not far outside a city, or not a long way from it, is near it ({[len(x) for x in _near31]} counties)")
+_apart31 = [(f"{_h31}|{_x31}", _asked31(_h31.format(_x31))) for _x31 in (
+    "near Austin|outside Austin|just outside of Austin|not far from Austin|just off I-35|out by Austin|west of Austin"
+    "|in Travis County|out in Travis County|in the Austin area|outside the Austin area|in the Hill Country"
+    "|within 20 miles of Austin|at least 20 miles from Austin|between Austin and Waco|in Bell or Travis County"
+    "|outside Travis County|not in Travis County|anywhere but Travis County|outside the city limits|out of town"
+    "|away from the city|with sewer|with no pipelines|out of the floodplain|away from power lines"
+    "|at least 2 miles from a highway").split("|") for _h31 in (
+        "looking for land {}", "300 acres of land {}", "somewhere {}", "do you have anything {}",
+        "our client needs a site {}", "a big tract {}, please", "{} if possible")
+            if _asked31(_h31.format(_x31)) != {**_asked31(_h31.replace("{}", "")), **_asked31(_x31)}]
+check(not _apart31, f"27 ordinary phrases read the same among ordinary words ({len(_apart31)} do not: {_apart31[:3]})")
+# (a busy portal's other patterns push the search's out of the 512 that the standard module keeps; compiled anew they
+# would take a sixth of a second)
+_kept31 = _se31.re._kept.cache_info() if hasattr(_se31.re, "_kept") else None
+for _n31 in range(600):
+    re.compile(f"another pattern {_n31}")
+for _s31, *_ in _held31[::40]:
+    _cr31.parse(_s31)
+check(_kept31 is not None and _se31.re._kept.cache_info().misses == _kept31.misses,
+      f"once compiled, the search's patterns stay ({_kept31}), whatever else the process compiles")
+del _ASK31, _DENY31, _NO31, _PLACE31, _AC31, _WANT31, _forms31, _odd31, _got31, _held31, _NAME31, _MIX31, _ways31
+del _CHIP31, _dumb31, _near31, _apart31
 
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates

@@ -1,6 +1,6 @@
 """Letters of utilities, water suppliers and cities, appraisals and other papers: the rules that find what they tell,
 and what tells a finding from a mention (diligence.py)."""
-import paper_patterns as re
+import kept_patterns as re
 from denials import DENIER, NO, NOT, VERBS, denied, named, supposed
 from paper_mentions import BOX, ENDED, Mention, ended, wanted
 

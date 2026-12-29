@@ -6881,6 +6881,12 @@ record cites by hash is on `main`.
   in 3.8 minutes, on its first attempt: its checkout took 58 seconds. #372 merged with a merge commit, `3e221f05`, at
   22:54 UTC. The push that merged it ran the full job, run 3860 (id 52403288651), from 22:54 to 23:13 UTC: every suite
   and the type check passed, in 19.1 minutes, against the 19.4 of run 3858's second attempt.
+- *2026-12-29, #373:* one converter for whole counties, `c50e9c55`. `checks.sh` passed in full, ending at 01:21 UTC. Its
+  smoke job, tests run 3861 (id 52424554621), passed every step from 01:22 to 01:27 UTC, in 5.2 minutes, on its first
+  attempt. #373 merged with a merge commit, `4b22748a`, at 01:29 UTC. The push that merged it ran the full job, run 3862
+  (id 52425552833). Its first attempt stood in the checkout step from 01:29 to 01:59 UTC and was ended by the job's
+  30-minute limit before any test ran; its second, asked for by hand, ran from 02:00 to 02:19 UTC: every suite and the
+  type check passed, in 19.2 minutes, against the 19.1 of run 3860.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

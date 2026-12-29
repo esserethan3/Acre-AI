@@ -1,7 +1,7 @@
 """What a rule matched in a paper, and what is asked of it in papers of several kinds (diligence.py)."""
 from typing import NamedTuple
 
-import paper_patterns as re
+import kept_patterns as re
 from denials import DENIER, NO, NOT, bounds, denied, heading, named, supposed
 
 # a box before a line of a form, not ticked

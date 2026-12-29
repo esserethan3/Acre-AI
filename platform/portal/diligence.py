@@ -25,7 +25,7 @@ import html, os, subprocess, zipfile
 
 import paper_land
 import paper_letters
-import paper_patterns as re
+import kept_patterns as re
 import paper_phase1
 import paper_title
 from denials import DENIER, SCOPE, bounds, leads, prose

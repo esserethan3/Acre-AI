@@ -21,7 +21,7 @@ person sees it.
 from __future__ import annotations
 import bisect, functools
 
-import paper_patterns as re
+import kept_patterns as re
 
 _AND = re.compile(r"(?:\b(?:nos?\.|vols?\.|a|an|the|of|or|and|nor|no|not|any|in|on|at|to|by|for|from|with|within"
                   r"|without|is|are|was|were|be|been|as|that|this|its|their|under|over|along|across|said|such|other"

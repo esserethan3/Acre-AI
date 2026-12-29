@@ -17,12 +17,12 @@ Caddy for HTTPS; nightly backups).
 ## What it is built on
 
 The statewide index (DuckDB over `cad_local/index/*.parquet`), the readiness engine (`readiness.py`), the criteria
-parser and funnel (`criteria.py`), the site sentences (`platform/etl/sitelines.py`), personas, the industrial card, the
-price card, the county gates (`county_rules.yaml`), the develop-lots score (`strategyscore.py`), and the site engines in
-`10-site-intelligence-engines.md`. **What never leaves**: owner names, mailing addresses, situs and legal descriptions are
-not in the index and are never served; site pages carry ownership *flags* (entity, out-of-state, tenure). The
-acquisition CRM is the one place a workspace writes a name — its own contacts on its own deal — read by the acquisition
-routes alone.
+parser and funnel (`criteria.py`, which reads a sentence through `sentence.py`), the site sentences
+(`platform/etl/sitelines.py`), personas, the industrial card, the price card, the county gates (`county_rules.yaml`),
+the develop-lots score (`strategyscore.py`), and the site engines in `10-site-intelligence-engines.md`. **What never
+leaves**: owner names, mailing addresses, situs and legal descriptions are not in the index and are never served; site
+pages carry ownership *flags* (entity, out-of-state, tenure). The acquisition CRM is the one place a workspace writes
+a name — its own contacts on its own deal — read by the acquisition routes alone.
 
 ## Pages and features
 
@@ -38,7 +38,7 @@ routes alone.
 | **Acquisition memo** | "the document a customer would pay a consultant $5,000 and three weeks for", in about a minute — seventeen sections in the order a buyer reads (executive recommendation, overview, ownership flags, power, water, sewer, transportation, environmental, flood, topography, restrictions and the county's gates, market, comparable land, potential problems, outstanding diligence, next actions); every figure keeps its tier; PDF (headless Chromium), markdown, share link (`/r/{id}`) | `memo.py`, `/api/reports` |
 | **Projects and the pipeline** | sites move identified → viewed → contacted → interested → LOI → diligence → rejected / closed, and a site leaving carries **why** (`stage_reason`) — the outcome dataset | `db.py`, `/api/projects`, `/api/pipeline` |
 | **Outcomes** | what happened to every site Acre recommended; a success-probability model that fits once 200 outcomes exist (leave-one-project-out accuracy beside the base rate) and says "not yet calibrated" until then | `outcomes.py` |
-| **Saved searches, monitoring, alerts** | saved searches re-run every six hours, each inside the map area it was saved with; a parcel entering or leaving Tier 1, or a watched site whose readiness or verdict moved, becomes an alert; `movement.py` says whether the record, the target or Acre's engine moved it | `monitor.py`, `/api/alerts` |
+| **Saved searches, monitoring, alerts** | saved searches re-run every six hours, each inside the map area it was saved with; a parcel entering or leaving Tier 1, or a watched site whose readiness or verdict moved, becomes an alert; `movement.py` says whether the record, the target or Acre's engine moved it; a saved search or a project whose sentence a newer version of the reader takes otherwise says so once, and its runs are compared from the next one on | `monitor.py`, `/api/alerts` |
 | **Digest** | what changed in a workspace over a week: alerts by kind, sites that joined a pipeline, stage moves | `digest.py`, `/api/digest(.md)` |
 | **Verification workflow** | utility capacity requests, groundwater-district and CCN inquiries, zoning, access and title asks written from the site's facts; tracked draft → requested → received → verified; a verified answer is read by the engine and the memo as a fact with its provenance | `verify.py` (`ref-verification.md`) |
 | **Research agent** | "Investigate site": every question the parcel's reads left open, classed as a letter, lookup, order, call or pass with the authority that answers it; drafts the letters, sets the tasks, moves each question UNKNOWN → REQUESTED → RECEIVED → VERIFIED | `research.py` (`ref-research.md`) |

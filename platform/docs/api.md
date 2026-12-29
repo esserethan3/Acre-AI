@@ -47,9 +47,14 @@ it. It comes back on `profile.area` with the label the chips show, and
 it.
 
 `overrides` is optional (the Scenario Engine's knobs: `load_mw`,
-`water_afy`, `acres_min`, `acres_max`, `line_max_mi`, `substation_max_mi`,
-`interstate_max_mi`, `exit_max_mi`, `rail_max_mi`, `fiber_max_mi`,
-`flood_max_pct`, `slope_max_pct`, `min_readiness`; each range-checked).
+`water_afy`, `acres_min`, `acres_max`, `transmission_max_mi`,
+`transmission_min_kv`, `substation_max_mi`, `interstate_max_mi`,
+`exit_max_mi`, `rail_max_mi`, `fiber_max_mi`, `pipeline_max_mi`,
+`hospital_max_mi`, `flood_max_pct`, `floodway_max_pct`, `slope_max_pct`,
+`min_readiness`, and how far a tract keeps from a thing: `transmission_min_mi`,
+`substation_min_mi`, `interstate_min_mi`, `exit_min_mi`, `highway_min_mi`,
+`rail_min_mi`, `airport_min_mi`, `fiber_min_mi`, `pipeline_min_mi`,
+`hospital_min_mi`; each range-checked, and a null drops the term).
 
 Answer:
 
@@ -59,7 +64,7 @@ Answer:
 | `tier1` | the ranked shortlist (up to 25): `rank`, `county`, `apn`, `lon`, `lat`, `acres`, `readiness`, `verdict`, `components` (`power`, `water`, `development`, `transportation`, `commercial`, `land` — each `{score, coverage}`), `coverage`, `highlights`, `reasons`, `penalties`, `bldg_count`, `bldg_footprint_m2`, `top_pct`; and, where the workspace already holds the parcel in a pipeline, `stage` (its furthest stage) and `project` |
 | `in_pipeline` | how many of the rows the workspace already holds in a pipeline |
 | `qualified_rows` | the qualified parcels beyond Tier 1, same shape, up to the search limit |
-| `profile` | the sentence as read — `use`, `counties`, `acres_min/max`, `flood_max_pct`, `exclude_floodway`, `line_max_mi` … and `understood`, `ignored` (what the parser said back); in a presentation `not_shown`, how many of each it leaves out |
+| `profile` | the sentence as read — `use`, `counties`, `acres_min/max`, `flood_max_pct`, `exclude_floodway`, `transmission_max_mi` ("within 3 miles of"), `pipeline_min_mi` ("no pipeline within 2 miles"), `not_counties` ("not in Travis County"), `away_from` (each `[lon, lat, miles]`: "at least 10 miles from Waco") … and `understood`, `ignored` (what the parser said back: what it read, and what it did not, in the sentence's own words); in a presentation `not_shown`, how many of each it leaves out |
 | `target` | `{use, label, load_mw, water_afy, acres: [lo, hi]}` |
 | `read`, `note`, `where`, `truncated`, `seconds` | the chips, the caveats, the screen as SQL, whether the read was capped, the time |
 
@@ -184,7 +189,9 @@ stage for thirty days or more, the longest first), and
 `GET /api/alerts?kind=&unread=&q=&limit=&offset=` (the alerts the caller can
 see, newest first — `kind` one of `new_tier1`, `left_tier1`, `site_changed`,
 `number_gone` (no tract of the index has a saved site's account number any more; the
-alert names the one that lists its land, where there is one),
+alert names the one that lists its land, where there is one), `search_read` (the sentence
+of a saved search or of a project's criteria that an earlier version took otherwise: what it
+no longer asks for and what it does),
 `list_entered`, `list_left`, `deadline`, `diligence`, `rules`, `assigned`, `mention`,
 `watched` — the last three are addressed to one person and answer to that person
 alone; `unread=1` for the caller's own unread; `q` a word
@@ -209,7 +216,8 @@ site page's address — never a contact or an owner), `?mine=1` for the ones
 assigned to them; the store keeps the link's hash, and a replaced, removed or
 unknown link is `404`. `POST /api/reports/search {text, overrides?, area?}` writes the **shortlist memo** — the ask's Tier 1 (up to 25) on one page with the funnel that produced it, the ask as the parser read it, each site's score, verdict and reasons and the stage where the workspace already holds one — under the same share token, PDF and markdown; the figures are the screen's own, not each parcel opened, and the footer says so. An ask with nothing in Tier 1 is a 400. `POST /api/reports/county {county, text?, overrides?, area?}` writes the **county brief** — one county read as a county: the land by size band, the median and largest tract, what the roll says about value, exemptions and how long it has been held, the grid and the queue, the county's own encoded rules, and which of Acre's reads have run there — with, when a `text` is given, what that ask finds in this county. Same share token, PDF and markdown. A name outside `[A-Za-z .'-]{2,40}` is a 400 and a county not in the index is a 404. `POST /api/projects/{id}/packet {sites?, note?}` writes the **packet** — a cover with the target, the funnel and an optional line, a contents, then each site's own acquisition memo in full, one after another in a single document with one share token, one PDF and one markdown twin. Without `sites` it takes the project's live pipeline; twelve sites at most. A parcel no longer in the index is left out and named in `left_out`, and each site's record says the packet was sent. `POST /api/reports/counties {counties: [2..4], text?, overrides?}` writes the **counties compared** memo — the same rows the brief carries, one column per county: the land by size, what the ask finds in each, the grid and the queue, the roll, the rules each county has encoded and what Acre knows there. Nothing is scored or ranked, and a row no county has a figure for is left out rather than printed blank. Fewer than two counties, more than four, the same county twice, a name that is not one and a viewer are each refused; a county not in the index is a 404. `POST /api/searches/{id}/run` runs a saved search again
 and answers with the funnel plus `since` — the parcels that entered and left
-Tier 1 since the search's last run — with `new: true` on each Tier 1 row
+Tier 1 since the search's last run, or `read_anew` where an earlier version took the
+sentence otherwise and the two runs are not compared — with `new: true` on each Tier 1 row
 that was not there before. `POST /api/projects/{id}/copy {name?, sites?, stage?}` makes a project again
 under a new name (`name`, else the original's with "(copy)") — the criteria,
 profile, target, use, description and the consultants on it — and, unless

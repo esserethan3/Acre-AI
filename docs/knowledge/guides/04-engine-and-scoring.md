@@ -118,11 +118,23 @@ at least 70% of inputs measured. The success probability is a placeholder until 
 recorded diligence outcomes (200) to fit one, and says so.
 
 **The criteria funnel** (`criteria.py`): a plain-language profile ("200–600 acres within 3 miles of 345 kV, under 5%
-floodplain, interstate within 15 miles, outside city limits, 150 MW data center") is parsed by a rule-based reader
-(an API-backed reader is optional; the rule reader is always the fallback), run as one DuckDB query over the statewide
+floodplain, interstate within 15 miles, outside city limits, 150 MW data center") is parsed by a rule-based reader (an
+API-backed reader is optional; the rule reader is always the fallback), run as one DuckDB query over the statewide
 Parquet index, then read against the readiness engine: QUALIFIED = not LIKELY NO-GO with readiness ≥ 55; TIER 1 =
 LIKELY GO or readiness ≥ 68. Example from the module: 12,147,932 parcels analysed → 183 meet the hard requirements →
-42 qualified → 11 Tier 1. The parsed profile is always shown back to the user.
+42 qualified → 11 Tier 1. The parsed profile is always shown back to the user. What the sentence says with a "no" is
+read for what it is (`sentence.py`: "no rail line within 2 miles" is a tract at least two miles from one, "not in
+Travis County" keeps out of it, "no less than 300 acres" is a floor) or named as not read ("no sewer"), not as asked
+for; and what may be so or not ("with or without buildings") sets nothing. A tract at least so far from a thing is
+measured from its centroid, and one with no figure passes: the pass found none within its reach, or has not run there.
+The reader goes by words and still takes some for their opposite: of 200 sentences that an AI agent wrote without
+sight of its rules, 13 in some part, where it took 59 before, and 33 lost a part without a word, where 110 did. Of 500
+ordinary searches by another such agent it read 394 as the reader before it, asked for something more in 95 (what had
+been dropped without a word), and took 11 otherwise, two of them wrongly. Those causes are mended; others will be met.
+A place that no list holds ("near Salado": the cities are those of 5,000 people or more) is named as not read. So the
+chips are to be read before the result is; `platform/etl/golden/search_sentences.json.gz` holds 5,985 sentences with
+what is read of each, and says of 61 that it is wrong. A saved search and a project's criteria are read by the reader
+of the day, and say so once where an earlier one took them otherwise.
 
 ## Where attribute values come from
 

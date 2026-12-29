@@ -1,5 +1,6 @@
-"""re's own functions, with every pattern kept. The standard module keeps 512 compiled patterns and drops one for each
-further one; the data room's reader uses more, so it compiled hundreds anew for every paper, two thirds of its time."""
+"""re's own functions, with every pattern kept. The standard module keeps 512 compiled patterns for the whole process
+and drops one for each further one. The data room's reader uses more, so it compiled hundreds anew for every paper, two
+thirds of its time; and what a busy portal pushed out of the search's 400 took a sixth of a second to compile again."""
 import functools
 import re
 from re import I, M, S, Match, Pattern, escape

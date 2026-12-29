@@ -189,11 +189,97 @@ STRATMAP_ACRE_FIX = {c: _FT2_PER_ACRE_OVER_M2 for c in (
 
 def stratmap_acres(county: str, raw: float | None) -> float | None:
     """The stated acreage as acres, correcting a county whose source field is
-    in the wrong unit. Returns None unchanged so absence stays absence."""
+    in the wrong unit. Returns None unchanged so absence stays absence.
+
+    FOR COUNTY FILES WRITTEN BEFORE 2026-12-28 (bulk/acres_repair.py): the
+    converter measures each outline since then (outline_acres) and takes no
+    acreage from GIS_AREA. The State's 2026 files hold square metres, square
+    feet or the Mercator plane's own acres in other counties than these eight,
+    and under a label that says otherwise: a table of counties is out of date
+    with the next edition."""
     if raw is None:
         return None
     k = STRATMAP_ACRE_FIX.get(county)
     return round(raw / k, 3) if k else raw
+
+
+# The ellipsoid of NAD 83 (GRS 80), on which the State's outlines are drawn.
+_AXIS_M, _E2 = 6_378_137.0, 0.00669438002290
+_E = math.sqrt(_E2)
+SQM_PER_ACRE = 4046.8564224
+
+
+def equal_area(lon: float, lat: float) -> tuple[float, float]:
+    """A place on the ellipsoid's cylindrical equal-area plane, in metres. An
+    area there is the ground's own, at any latitude and over any length."""
+    s = math.sin(math.radians(lat))
+    return (_AXIS_M * math.radians(lon),
+            _AXIS_M * (1 - _E2) / 2 * (s / (1 - _E2 * s * s) + math.atanh(_E * s) / _E))
+
+
+def outline_acres(rings) -> float | None:
+    """The acres that an outline encloses: `rings` of (x, y), in degrees or on
+    the Web Mercator plane, as a shapefile draws them: one after another, a hole
+    the other way round than the land, so that the parts add up and the holes
+    come off. None where there is nothing to measure or a corner is no place in
+    Texas.
+
+    WHY IT IS MEASURED. The State's files carry the figure as GIS_AREA, and it
+    says what it should in 220 of 253 counties of the 2026 edition. In the
+    others it is empty or wreckage (Dallas, Harris, Tarrant), or holds square
+    feet, square metres or Mercator acres under another unit's name. Where it
+    is right the two agree to a few parts in ten thousand.
+
+    A hole drawn the same way round as its land would be added, not taken off.
+    None of the 2026 edition's 163,990 outlines of several rings is, by which
+    ring lies in which (one, of over 400 parts, was not looked at)."""
+    total = 0.0
+    for ring in rings:
+        plane = []
+        for x, y in ring:
+            lon, lat = normalise_lonlat(x, y)
+            if lon is None or lat is None:
+                return None
+            plane.append(equal_area(lon, lat))
+        for (x1, y1), (x2, y2) in zip(plane, plane[1:]):     # from the ring's first corner, so no figure is large
+            total += (x1 - plane[0][0]) * (y2 - plane[0][1]) - (x2 - plane[0][0]) * (y1 - plane[0][1])
+    return round(abs(total) / 2 / SQM_PER_ACRE, 6) or None
+
+
+def shape_rings(shape) -> list:
+    """The rings of a shapefile's record, as (x, y) in the file's own plane."""
+    points = shape.points
+    ends = [*shape.parts, len(points)]
+    return [[(p[0], p[1]) for p in points[a:b]] for a, b in zip(ends, ends[1:])]
+
+
+def shapefiles(names) -> list[str]:
+    """The shapefiles among an archive's `names`, without their endings, in one
+    order. A county can be filed in several: Harris is, east and west, and read
+    by the first of them it was short of 1,004,444 of its 1,546,774 rows. One
+    without its table is none, nor is a Mac's shadow of one ("__MACOSX/._…")."""
+    held = set(names)
+    return sorted(n[:-4] for n in held if n.endswith(".shp") and {n[:-4] + ".shx", n[:-4] + ".dbf"} <= held
+                  and "/._" not in "/" + n)
+
+
+def unit_acres(area: float, unit) -> float:
+    """An area in acres, by the unit that its file names beside it. Without one it is taken for acres: every recorded
+    acreage of the State's 2026 files that names a unit is in acres."""
+    u = str(unit or "").strip().lower()
+    if u.startswith("sq") and "met" in u:                      # "SQUARE METER", read as square feet until 2026-12-28
+        return area / SQM_PER_ACRE
+    return area / 43560.0 if u.startswith("sq") or u in ("sf", "ft2") else area
+
+
+def money(v) -> float:
+    """A value as the roll files it, 0 where there is none: Bexar's are text,
+    "$1,234.00", and so are the market values of some twenty other counties."""
+    try:
+        value = float(str(v or 0).replace("$", "").replace(",", ""))
+    except ValueError:
+        return 0.0
+    return value if 0 < value < math.inf else 0.0
 
 
 def _points_in_parcel(rings: list, ladder=(9, 17, 33), want: int = 12) -> list[tuple]:
@@ -706,7 +792,7 @@ def _state_from_addr(addr: str) -> str | None:
 
 def _deed_to_years(val, fmt: str = "auto") -> float | None:
     """Acquisition date -> years held, across the formats CADs actually use:
-    epoch milliseconds (Travis), YYYYMM integers (Hays), ISO strings, or a guess."""
+    epoch milliseconds (Travis), YYYYMM integers, ISO strings, or a guess."""
     if val in (None, "", 0):
         return None
     try:
@@ -1162,7 +1248,7 @@ class CountyCadConnector(Connector):
             "url": "https://smgis.sanmarcostx.gov/arcgis/rest/services/"
                    "Planning/AppraisalData/MapServer/1/query",
             "acres": "LegalAcres", "owner": "OWNER_NAME", "owner_state": "MAIL_STAT",
-            "deed": "DATE_ACQ", "deed_fmt": "yyyymm", "use": "LAND_USE",
+            "use": "LAND_USE",       # its DATE_ACQ is the State's column: the day the State got the roll, no deed's
             "conf": 0.6, "note": "San Marcos AppraisalData, 2019 vintage"},
         "Williamson": {
             "url": "https://gis.wilco.org/arcgis/rest/services/"
@@ -1214,8 +1300,8 @@ class CountyCadConnector(Connector):
             if oos:                          # out-of-state necessarily not owner-occupied
                 out["ownership.owner_occupied"] = FieldValue(False, src, today, conf - 0.05)
 
-        # Not every county exposes a deed-date field (Llano's FeatureServer does
-        # not), and indexing cfg["deed"] unguarded crashed the WHOLE assemble for
+        # Not every county exposes a deed-date field (Hays's and Llano's services
+        # do not), and indexing cfg["deed"] unguarded crashed the WHOLE assemble for
         # any parcel in such a county — after the service had already answered.
         yrs = (_deed_to_years(a.get(cfg["deed"]), cfg.get("deed_fmt", "auto"))
                if cfg.get("deed") else None)
@@ -1342,14 +1428,15 @@ class LocalCadConnector(Connector):
             put("ownership.owner_out_of_state", oos, 0.85, " [native]")
             if oos:
                 put("ownership.owner_occupied", False, 0.8, " [native]")
-        area = low.get("legal_area") if isinstance(low.get("legal_area"), (int, float)) else low.get("gis_area")
-        unit = str(low.get("lgl_area_unit", "") or "").upper()
+        # Each area by its own unit; a shapefile cuts the unit's name short after ten letters. Square metres were
+        # read as square feet until 2026-12-28, and the State's own area in acres whatever its unit said.
+        of = "legal_area" if isinstance(low.get("legal_area"), (int, float)) else "gis_area"
+        told = ("lgl_area_unit", "lgl_area_u") if of == "legal_area" else ("gis_area_unit", "gis_area_u")
+        area, unit = low.get(of), next((low[k] for k in told if low.get(k)), "")
         if isinstance(area, (int, float)) and area > 0:
-            acres = area / 43560.0 if ("SF" in unit or "SQ" in unit or area > 100000) else float(area)
+            acres = area / 43560.0 if not unit and area > 100000 else unit_acres(area, unit)
             put("parcel.gross_acres", round(acres, 2), 0.85, " [native]")
-        yrs = _deed_to_years(low.get("date_acq"), "auto")
-        if yrs is not None:
-            put("ownership.tenure_years", round(yrs, 1), 0.8, " [native]")
+        # DATE_ACQ is not read: "the date TxGIO acquired this data" in the State's schema, one day for a whole county.
 
         return out
 

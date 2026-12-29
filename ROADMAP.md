@@ -165,8 +165,8 @@ found it. Phases:
      vendor `esearch` sites).
    - **The scalable path for the rest:** the same StratMap parcel data is a *free per-county
      download*. `LocalCadConnector` now ingests that native common schema directly
-     (`owner_name`, `mail_stat`, `legal_area`, `date_acq` → entity / out-of-state / acreage /
-     tenure), so any county works by dropping its free export in `cad_local/<County>.json` —
+     (`owner_name`, `mail_stat`, `legal_area` → entity / out-of-state / acreage),
+     so any county works by dropping its free export in `cad_local/<County>.json` —
      no license, no per-county code. Live REST stays a nice-to-have where it exists.
    - **Comal CAD — blocked on public access.** The County Engineer's ArcGIS server
      (`cceo.co.comal.tx.us/arcgissrv/.../Layers/Land`) exposes only *county-owned*

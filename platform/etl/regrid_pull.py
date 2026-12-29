@@ -18,10 +18,11 @@ WHAT THIS UNLOCKS, stated honestly:
     bulk number. What they do is let the DEEP pass clip flood and slope to the
     real boundary across a proper candidate set instead of a hand-built
     shortlist, and let the map draw parcels instead of dots.
-  * REAL TENURE. `ownership.tenure_years` in the free StratMap pull is a
-    constant -- 1.6 for all 48,837 Burnet parcels, one value per county across
-    all 14. It carries zero signal and it feeds the acquisition sub-score.
-    last_ownership_transfer_date replaces it with something real.
+  * REAL TENURE. The free StratMap pull has none. Its DATE_ACQ is the day the
+    State received a county's roll, and until 2026-12-28 it was read as the
+    deed's: 1.6 years for all 48,837 Burnet parcels, one value per county across
+    all 14, fed to the acquisition sub-score. last_ownership_transfer_date is
+    something real.
   * REAL ABSENTEE. Owner mailing address vs. situs, rather than a derived proxy.
 
 WHAT IT DOES NOT FIX: the revenue gap. `saleprice` comes from assessor data and

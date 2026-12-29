@@ -9,19 +9,20 @@ what a platted subdivision looks like in the roll. For every parcel:
     parcel.lots_1mi        parcels of 2 acres or less within a mile, the parcel
                            itself excluded; a zero is a fact
     parcel.new_lots_1mi    of those, lots whose owner's tenure is 3 years or less —
-                           stamped ONLY where the roll carries real tenure (the
-                           free StratMap tenure is one constant per county; the
-                           field appears once a pull carries deed dates)
+                           stamped ONLY where the county file carries real tenure
+                           (the free StratMap pull has none; the field appears
+                           once a pull carries deed dates)
 Both counts are stamped on every parcel (a zero is a fact), so the growth
 row can say "84 lots under 2 acres within a mile". Pure local computation:
 no network, one tree per county.
-TENURE GUARD. `ownership.tenure_years` in the free StratMap pull is the roll's
-acquisition date, not the deed date — one constant per county (1.6 years for
-every Llano parcel), so "sold in the last three years" would be true of every
-lot. The pass stamps new_lots_1mi only when the county's small lots carry at
-least TENURE_DISTINCT distinct tenure values; otherwise the field is left
-off and the sentence says lots, not sales. A Regrid pull with
-last_ownership_transfer_date turns the second count on by itself.
+TENURE GUARD. A county file made from the State's roll before 2026-12-28 can hold
+an `ownership.tenure_years` that is the roll's own age, not an owner's — one
+constant per county (1.6 years for every Llano parcel), so "sold in the last three
+years" would be true of every lot. (acres_repair.py --apply takes it out.) The
+pass stamps new_lots_1mi only when the county's small lots carry at least
+TENURE_DISTINCT distinct tenure values; otherwise the field is left off and the
+sentence says lots, not sales. A Regrid pull with last_ownership_transfer_date
+turns the second count on by itself.
 """
 from __future__ import annotations
 import argparse, math, os, sys, time

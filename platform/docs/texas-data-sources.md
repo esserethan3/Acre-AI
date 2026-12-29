@@ -104,7 +104,7 @@ is the statewide index, contains no shapefile, and is correctly skipped.
 | Column | Fill | |
 |---|---:|---|
 | `COUNTY`, `FIPS` | 100% | join keys |
-| `MKT_VALUE`, `LAND_VALUE`, `GIS_AREA` | 100% | value and acreage on every parcel |
+| `MKT_VALUE`, `LAND_VALUE`, `GIS_AREA` | 100% | filled, not right: [`GIS_AREA` is in another unit than it says, or wreckage, in 33 counties of the 2026 files](free-parcel-data.md) |
 | `SITUS_ADDR` | 99.2% | **use this for address** |
 | `OWNER_NAME` | 97.0% | |
 | `LEGAL_DESC` | 86.8% | |

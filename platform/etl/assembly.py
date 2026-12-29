@@ -165,7 +165,7 @@ CELL_DEG, MAX_CELLS = 0.02, 80
 
 
 def polygons_for(bbox: tuple, points: list | None = None, cell: float = CELL_DEG, max_cells: int = MAX_CELLS) -> list[dict]:
-    """{'county','prop_id','rings','owner','gis_acres'} for the parcels the
+    """{'county','prop_id','rings','owner'} for the parcels the
     service holds in the box — the owner is a salted hash, nothing else of
     the record survives. The box is walked in cells of `cell` degrees
     (about 2 km) and only the cells that hold a candidate's centroid are
@@ -204,7 +204,7 @@ def polygons_for(bbox: tuple, points: list | None = None, cell: float = CELL_DEG
                 if not rings:
                     continue
                 items.append({"oid": a.get("objectid"), "county": str(a.get("COUNTY") or "").strip().upper(), "prop_id": _digits(a.get("PROP_ID")),
-                              "owner": owner_key(a.get("OWNER_NAME")), "gis_acres": outline._num(a.get("GIS_AREA")), "rings": rings})
+                              "owner": owner_key(a.get("OWNER_NAME")), "rings": rings})
             try:
                 os.makedirs(cdir, exist_ok=True)
                 tmp = cpath + ".tmp"
@@ -232,6 +232,7 @@ def build(cands: list[dict], polys: list[dict], lon0: float, lat0: float) -> tup
     """Attach a projected shapely polygon to every candidate (the service's
     outline where one matches by county and account, else a circle of the
     parcel's area, flagged) and return the touching graph."""
+    import outline
     from shapely.geometry import Point, Polygon
     from shapely.strtree import STRtree
     from shapely.ops import unary_union
@@ -257,7 +258,7 @@ def build(cands: list[dict], polys: list[dict], lon0: float, lat0: float) -> tup
             for k in ptree[0].query(pt):
                 cand = polys[ptree[1][int(k)]]
                 if Polygon(cand["rings"][0]).contains(pt):
-                    ga = cand.get("gis_acres")
+                    ga = outline.drawn_acres(cand["rings"])                 # (the service files another unit in places)
                     if ga is None or ac <= 0 or 0.5 <= ga / ac <= 2.0:      # the polygon under the centroid, unless its size says it is a different tract
                         p = cand
                     break

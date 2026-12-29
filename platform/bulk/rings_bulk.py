@@ -38,7 +38,7 @@ check into a parser that blamed the file.
 """
 
 from __future__ import annotations
-import argparse, io, json, math, os, sys, time, zipfile
+import argparse, json, math, os, sys, time, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
@@ -48,6 +48,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cadio                                                       # noqa: E402
 from landingest import normalise_lonlat                            # noqa: E402
 from statewide_pull import catalogue, county_of, fetch             # noqa: E402
+from stratmap_convert import archive_rows, geom_id, source_apn     # noqa: E402
 
 SRC = os.path.join(ROOT, "cad_local", "src")
 SQM_PER_ACRE = 4046.8564224
@@ -55,6 +56,7 @@ MIN_REACH_M = 400.0        # the wells pass's own radius; never search less
 # ~2 m at Texas latitudes. Fine enough for a point-in-polygon and for flood
 # clipping, coarse enough that a county of rings stays in single-digit MB.
 ROUND = 5
+SAME_PLOT_M = 15.0         # a record's point is its drawing's middle; drawn anew it moves by less (roll_diff.MATCH_M)
 
 
 def reach_m(rec: dict) -> float:
@@ -84,24 +86,35 @@ def wants_rings(rec: dict) -> bool:
     return isinstance(d, (int, float)) and d <= reach_m(rec)
 
 
-def apn_of(rec, ix: dict) -> str:
-    """The APN, matching stratmap_convert's field choice exactly.
+def off_m(rec: dict, x0: float, y0: float, x1: float, y1: float) -> float:
+    """How far a record's point lies from the middle of a box, in metres; endless where either is no place."""
+    lon, lat = normalise_lonlat((x0 + x1) / 2, (y0 + y1) / 2)
+    at = rec.get("location.lon"), rec.get("location.lat")
+    if lon is None or lat is None or not isinstance(at[0], (int, float)) or not isinstance(at[1], (int, float)):
+        return math.inf
+    return math.hypot((at[0] - lon) * 111_320 * math.cos(math.radians(lat)), (at[1] - lat) * 110_540)
 
-    STRIP BEFORE TESTING FOR EMPTY. Tarrant publishes GEO_ID as blank padding
-    and carries the key in Prop_ID; testing the raw value let a whitespace-only
-    GEO_ID pass the emptiness check and then strip to nothing, so every APN came
-    back "" and all 340,480 Tarrant parcels matched no boundary. It reported
-    "0 of 340,480" — a claim that cannot be true, which is the only reason it
-    was noticed at all.
-    """
-    for f in ("GEO_ID", "Prop_ID"):
-        i = ix.get(f)
-        if i is None:
-            continue
-        v = str(rec[i] if rec[i] is not None else "").strip()
-        if v:
-            return v
-    return ""
+
+def astray(rec: dict) -> bool:
+    """Whether the outline on file is not the record's own: the middle of its box is not the record's point. Until
+    2026-12-28 the bare number of several plots was given the outlines of them all."""
+    at = [p for ring in rec.get("rings") or [] for p in ring]
+    return bool(at) and off_m(rec, min(p[0] for p in at), min(p[1] for p in at),
+                              max(p[0] for p in at), max(p[1] for p in at)) > SAME_PLOT_M
+
+
+def record_of(shape, pieces: list, data: dict) -> str:
+    """Which of a number's records, (the hash of its drawing, its key), a drawing belongs to: the one that was made from
+    it; the number's only one; else the one whose point is the middle of the drawing, since the State draws a county
+    anew from one edition to the next and a file can be older than the hashes. "" where it is none of them."""
+    own = geom_id(shape)
+    for key, apn in pieces:
+        if key == own:
+            return apn
+    if len(pieces) == 1:
+        return pieces[0][1]
+    far, apn = min((off_m(data[apn], *shape.bbox), apn) for _, apn in pieces)
+    return apn if far <= SAME_PLOT_M else ""
 
 
 def rings_from(shape) -> list[list[list[float]]] | None:
@@ -137,9 +150,19 @@ def pull(county: str, res: dict, force_all: bool = False) -> tuple[int, int]:
         return (0, 0)
     # Streamed: the want test reads three fields, and the boundaries are
     # stamped onto the file as it streams past a second time.
-    data, stamp = cadio.read_lite(path, ("parcel.gross_acres", "rings", "parcel.nearest_well_m"))
+    data, stamp = cadio.read_lite(path, ("parcel.gross_acres", "rings", "parcel.nearest_well_m",
+                                         "parcel.source_apn", "_geom_id", "location.lon", "location.lat"))
+    # A RECORD IS ONE PIECE OF GROUND UNDER A NUMBER (stratmap_convert): "123" and
+    # "123~1" are two drawings that the district numbered alike, and each gets its
+    # own (record_of). Until 2026-12-28 the bare number got every drawing filed
+    # under it and "123~1" none: such an outline is fetched anew.
+    records: dict[str, list] = {}
+    for a, r in data.items():
+        if isinstance(r, dict) and not a.startswith("_"):
+            records.setdefault(str(r.get("parcel.source_apn") or a), []).append((r.get("_geom_id"), a))
+    several = {a for pieces in records.values() if len(pieces) > 1 for _, a in pieces}
     want = {a for a, r in data.items()
-            if isinstance(r, dict) and (force_all or wants_rings(r))}
+            if isinstance(r, dict) and (force_all or wants_rings(r) or a in several and astray(r))}
     if not want:
         print(f"  {county}: no parcel needs a boundary")
         return (0, 0)
@@ -150,19 +173,6 @@ def pull(county: str, res: dict, force_all: bool = False) -> tuple[int, int]:
         if not fetch(res["resource"], zp, expect=res.get("filesize")):
             print(f"  {county}: download failed")
             return (len(want), 0)
-        import shapefile
-        z = zipfile.ZipFile(zp)
-        shp = next(n for n in z.namelist() if n.endswith(".shp"))
-        stem = shp[:-4]
-        r = shapefile.Reader(shp=io.BytesIO(z.read(shp)),
-                             dbf=io.BytesIO(z.read(stem + ".dbf")),
-                             shx=io.BytesIO(z.read(stem + ".shx")))
-        names = [f[0] for f in r.fields[1:]]
-        ix = {n: i for i, n in enumerate(names)}
-
-        def key(rec) -> str:
-            return apn_of(rec, ix)
-
         # AN APN IS NOT ONE SHAPE. Condo regimes and stacked accounts share a
         # GEO_ID — stratmap_convert counts ~450k of them in Travis alone — so
         # the first cut wrote 8,653 boundaries for 7,104 wanted parcels, taking
@@ -176,17 +186,21 @@ def pull(county: str, res: dict, force_all: bool = False) -> tuple[int, int]:
         # squarely inside as outside — so identical rings collapse to one.
         by_apn: dict[str, list] = {}
         seen: dict[str, set] = {}
-        for i, rec in enumerate(r.iterRecords()):
-            apn = key(rec)
-            if apn not in want:
+        for r, i, said in archive_rows(zipfile.ZipFile(zp), {"GEO_ID", "PROP_ID"}):
+            pieces = records.get(source_apn(said)) or []
+            if want.isdisjoint(a for _, a in pieces):
                 continue
             try:
-                rg = rings_from(r.shape(i))
+                shape = r.shape(i)
+                rg = rings_from(shape)
             except Exception:
                 # One unreadable shape used to cost a whole county; the
                 # attribute row is still good and the centroid still stands.
                 continue
             if not rg:
+                continue
+            apn = record_of(shape, pieces, data)
+            if apn not in want:
                 continue
             bucket = by_apn.setdefault(apn, [])
             marks = seen.setdefault(apn, set())

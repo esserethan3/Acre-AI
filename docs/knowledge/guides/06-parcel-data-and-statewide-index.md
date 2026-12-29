@@ -13,7 +13,8 @@ TxGIO (formerly TNRIS) publishes StratMap "Land Parcels" as free per-county down
 joined to geometry in one common schema. The live map service is query-disabled, but the bulk download is open.
 - 41 columns, including `Prop_ID` (the key — `GEO_ID` is only 71.7% filled), `OWNER_NAME` (97.0%), `LEGAL_AREA`,
   `GIS_AREA`, `LEGAL_DESC` (86.8%), `LAND_VALUE`/`IMP_VALUE`/`MKT_VALUE` (100%), `SITUS_ADDR` (99.2%), `MAIL_*`,
-  `DATE_ACQ`, `FIPS`, `COUNTY`, `TAX_YEAR`, `YEAR_BUILT` (44.5%).
+  `DATE_ACQ` (the day TxGIO received the county's file, one for every row: never a deed's), `FIPS`, `COUNTY`,
+  `TAX_YEAR`, `YEAR_BUILT` (44.5%). The schema: www.geographic.texas.gov/_uploads/TxGIO-land-parcel-schema.pdf.
 - Merged statewide once: 13,342,667 rows from 252 county ZIPs (11.2 GB as GeoPackage); Delta County failed on repeated
   connection resets at that time.
 - Licence: TxGIO calls its downloadable data public domain; the county appraisal rolls are the underlying public
@@ -22,10 +23,11 @@ joined to geometry in one common schema. The live map service is query-disabled,
 
 ## The county files (`cad_local/<County>.json`, gitignored)
 
-`txgio_pull.py <County>` (needs fiona/GDAL) or `platform/bulk/statewide_pull.py --all` (pure Python through
-`platform/etl/stratmap_convert.py`, because GDAL has no wheels on the operator's Python 3.14 machine) downloads a county,
-converts it, deletes the ZIP and moves on (~9.4 GB of ZIPs for the state). Records are keyed by APN in a **dotted field
-format** the engine reads directly:
+`txgio_pull.py <County>` or `platform/bulk/statewide_pull.py --all` downloads a county, converts it, deletes the ZIP and
+moves on (~9.4 GB of ZIPs for the state). Both go through one converter, `platform/etl/stratmap_convert.py`, in pure
+Python, because GDAL has no wheels on the operator's Python 3.14 machine. It measures each parcel's acres on its outline
+(the State's own `GIS_AREA` is not in acres, or is wreckage, in 51 of 253 counties of the 2026 files) and reads every
+shapefile of an archive (Harris has two). Records are keyed by APN in a **dotted field format** that the engine reads:
 
 - `parcel.*` — acreage (`parcel.gross_acres`), centroid, land value, every field the intake passes stamp (see
   `07-intake-passes.md`).
@@ -55,7 +57,8 @@ Other parcel sources, written **beside** the StratMap file and never merged sile
 
 | Problem found | Tool | What it does |
 |---|---|---|
-| 51 of 254 counties publish `GIS_AREA` in Web Mercator, overstating acreage 30% (Rio Grande) to 53% (Panhandle) | `acres_repair.py` | Multiplies by cos²(latitude) locally — median 1.0001× true area on 4,622 Karnes parcels (vs 1.3047× before) |
+| 51 of 254 counties publish `GIS_AREA` in Web Mercator, overstating acreage 30% (Rio Grande) to 53% (Panhandle) | `acres_repair.py` | Multiplies by cos²(latitude) locally — median 1.0001× true area on 4,622 Karnes parcels (vs 1.3047× before); for county files made before 2026-12-28, since when each outline is measured. A record that was right when it was written is passed over |
+| The day the State received a county's file read as the day its owners bought: every parcel "held 1.6 years" | `stratmap_convert.py`, `acres_repair.py` | No tenure is read from it; a figure that every parcel of a county carries alike (or the two or three of a file added to later) is taken out of the older files |
 | The first converter kept only the last row per key (`out[apn] = row`): Comanche lost 16.5% of its parcels | `deficit_repair.py`, `parcel_recover.py` | Re-converts into a scratch file and **adds** the missing keys without touching stamped parcels |
 | Parcels filed under a county that does not contain them | `county_shapes.py`, `county_audit.py`, `county_repair.py` | Containment against `data/boundaries/tx_counties.geojson` (built by `build_county_bounds.py` at containment resolution) with slack for the layer's simplification and bbox-midpoint centroids; stamps `parcel.county_offset_m`, `parcel.county_geom` and quarantines geometry-only shells — never concludes a stray "belongs" to another county |
 | A county's acreage does not add up to the county | `acreage_audit.py` | Sums parcel acreage against the county's area |
@@ -115,7 +118,7 @@ The system of record stays the county files; the PostGIS path (`platform/etl/loa
 ## Commands
 
 ```bash
-python3 txgio_pull.py Comal                                  # one county → cad_local/Comal.json (fiona)
+python3 txgio_pull.py Comal                                  # one county → cad_local/Comal.json
 python3 platform/bulk/statewide_pull.py --all                # every county, pure Python, never overwrites an enriched file
 python3 platform/bulk/build_index.py --stale                 # refresh the index after any pass
 python3 platform/bulk/build_index.py --status

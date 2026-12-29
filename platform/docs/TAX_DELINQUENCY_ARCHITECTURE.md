@@ -1074,6 +1074,9 @@ measured, so the numbers are not read as a rule defect:
   missing-data work tracks, not a mismatch of identifiers — and 1 (precinct
   3 sheet) is in neither the roll nor the file, so it is not a current HCAD
   account as printed. None is a personal-property or mobile-home account.
+  (Found on 2026-12-28: the State files Harris in two shapefiles, and the parcel
+  file was made from the first alone, 542,330 rows of 1,546,774. A pull made
+  since then holds both.)
 - Links the page carries that answer 404 are recorded, each with what was
   observed and what happens next, in
   `reports/tax_delinquency/pbfcm_links_unresolved_<date>.json` (23 on

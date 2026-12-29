@@ -166,7 +166,7 @@ Every `parcel.*` field the intake passes stamp onto a county record in `cad_loca
 | field | site | what it is |
 |---|:---:|---|
 | `parcel.lots_1mi` | ✓ | parcels of 2 acres or less within a mile, the parcel itself excluded; a zero is a fact |
-| `parcel.new_lots_1mi` | ✓ | of those, lots whose owner's tenure is 3 years or less — stamped ONLY where the roll carries real tenure (the free StratMap tenure is one constant per county; the field appears once a pull carries deed dates) |
+| `parcel.new_lots_1mi` | ✓ | of those, lots whose owner's tenure is 3 years or less — stamped ONLY where the county file carries real tenure (the free StratMap pull has none; the field appears once a pull carries deed dates) |
 
 ## facilities — `facilities_bulk.py`
 

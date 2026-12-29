@@ -11,7 +11,8 @@ Two independent sources are read, never merged silently:
 
   StratMap (TxGIO "Land Parcels")  the appraisal district's roll as published by
       the state: PROP_ID, GEO_ID, LEGAL_AREA (the district's recorded acres) and
-      GIS_AREA. Public, so its values may be committed.
+      the outline, whose acres are measured (until 2026-12-28 GIS_AREA was taken
+      for them). Public, so its values may be committed.
   Regrid export (licensed)  parcelnumb, geo_id, ll_gisacre (Regrid's polygon
       area), gisacre, deeded_acres and the legal description. Licensed: its raw
       values stay in cad_local and are never written into the committed output.
@@ -59,11 +60,13 @@ from __future__ import annotations
 import argparse, csv, hashlib, json, os, re, sys, time, zipfile, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+for _p in (ROOT, os.path.dirname(os.path.abspath(__file__))):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 OUT = os.path.join(ROOT, "data", "inventory")
 # ".542 AC" is half an acre: a figure may start at its decimal point, and the
 # first version read it as 542.
 ACRE_RE = re.compile(r"(?<![\d.])(\d*\.\d+|\d+)\s*(?:AC|ACS|ACRES?)\b")
-SQFT_PER_ACRE = 43_560.0
 PLACEHOLDER_IDS = {"", "0", "00", "000", "none", "null", "n/a", "na", "unknown"}
 
 
@@ -76,13 +79,11 @@ def num(v):
 
 
 def to_acres(v, unit):
+    from landingest import unit_acres
     a = num(v)
     if a is None or a <= 0:
         return None
-    u = (unit or "").strip().lower()
-    if u.startswith("sq") or u in ("sf", "sqft", "square feet"):
-        return a / SQFT_PER_ACRE
-    return a
+    return unit_acres(a, unit)
 
 
 PARENT_RE = re.compile(r"(?:PT|PART|PORTION)\s+OF\s+[\d.]+\s*(?:AC|ACS|ACRES?)\b|\(\s*PT[^)]*\)|[\d.]+\s*AC\s+TRACT")
@@ -106,52 +107,49 @@ def sha256(path):
     return h.hexdigest()
 
 
+def stratmap_rows(z: zipfile.ZipFile):
+    """Each row of a StratMap archive as (the inventory's key, the row's columns, its outline or None)."""
+    from stratmap_convert import archive_rows
+    for n, (r, oid, said) in enumerate(archive_rows(z, {"PROP_ID", "GEO_ID", "LEGAL_AREA", "LGL_AREA_U", "TAX_YEAR",
+                                                        "DATE_ACQ", "LEGAL_DESC"}), 1):
+        pid, geo = (str(said.get(column) or "").strip() for column in ("PROP_ID", "GEO_ID"))
+        # A placeholder property id ("0") is not an identity: grouped on it,
+        # every unnumbered row in the county became one 500+ acre "parcel".
+        if pid.lower() in PLACEHOLDER_IDS:
+            pid = ""
+        try:
+            outline = r.shape(oid)
+        except Exception:                                       # a polygon written with no points at all
+            outline = None
+        yield pid or (f"geo:{geo}" if geo else f"row:{n}"), {**said, "PROP_ID": pid, "GEO_ID": geo}, outline
+
+
 def read_stratmap(zip_path):
-    import fiona
+    from landingest import outline_acres, shape_rings
+    from stratmap_convert import geom_id
     rows = {}
     n = 0
-    with tempfile.TemporaryDirectory() as tmp:
-        with zipfile.ZipFile(zip_path) as z:
-            shp = [m for m in z.namelist() if m.endswith(".shp")][0]
-            base = shp[:-4]
-            for ext in (".shp", ".shx", ".dbf", ".prj", ".cpg"):
-                if base + ext in z.namelist():
-                    z.extract(base + ext, tmp)
-        with fiona.open(os.path.join(tmp, shp)) as src:
-            for f in src:
-                n += 1
-                p = f["properties"]
-                pid = str(p.get("PROP_ID") or "").strip()
-                geo = str(p.get("GEO_ID") or "").strip()
-                # A placeholder property id ("0") is not an identity: grouped on it,
-                # every unnumbered row in the county became one 500+ acre "parcel".
-                if pid.lower() in PLACEHOLDER_IDS:
-                    pid = ""
-                key = pid or (f"geo:{geo}" if geo else f"row:{n}")
-                r = rows.setdefault(key, {"prop_id": pid, "geo_ids": set(), "legal": None, "legal_values": set(),
-                                          "gis": 0.0, "gis_parts": 0, "tax_year": p.get("TAX_YEAR"),
-                                          "date_acq": str(p.get("DATE_ACQ") or ""), "legal_desc": p.get("LEGAL_DESC")})
-                if geo:
-                    r["geo_ids"].add(geo)
-                la = to_acres(p.get("LEGAL_AREA"), p.get("LGL_AREA_U"))
-                if la is not None:
-                    r["legal_values"].add(round(la, 4))
-                    r["legal"] = max(r["legal"] or 0.0, la)
-                # A key's rows can repeat the SAME polygon; sum each distinct
-                # piece once (by its area and bounds), or a parcel published
-                # four times reads four times its size.
-                ga = to_acres(p.get("GIS_AREA"), p.get("GIS_AREA_U"))
-                if ga is not None:
-                    from shapely.geometry import shape
-                    try:
-                        b = tuple(round(x, 5) for x in shape(f["geometry"]).bounds)
-                    except Exception:
-                        b = None
-                    sig = (round(ga, 3), b)
-                    if sig not in r.setdefault("_pieces", set()):
-                        r["_pieces"].add(sig)
-                        r["gis"] += ga
-                        r["gis_parts"] += 1
+    with zipfile.ZipFile(zip_path) as z:
+        for key, p, outline in stratmap_rows(z):
+            n += 1
+            r = rows.setdefault(key, {"prop_id": p["PROP_ID"], "geo_ids": set(), "legal": None, "legal_values": set(),
+                                      "gis": 0.0, "gis_parts": 0, "tax_year": p.get("TAX_YEAR"), "_pieces": set(),
+                                      "date_acq": str(p.get("DATE_ACQ") or ""), "legal_desc": p.get("LEGAL_DESC")})
+            if p["GEO_ID"]:
+                r["geo_ids"].add(p["GEO_ID"])
+            la = to_acres(p.get("LEGAL_AREA"), p.get("LGL_AREA_U"))
+            if la is not None:
+                r["legal_values"].add(round(la, 4))
+                r["legal"] = max(r["legal"] or 0.0, la)
+            # A key's rows can repeat the SAME polygon; sum each distinct
+            # piece once, or a parcel published four times reads four times
+            # its size.
+            piece = geom_id(outline)
+            ga = outline_acres(shape_rings(outline)) if piece else None
+            if ga is not None and piece not in r["_pieces"]:
+                r["_pieces"].add(piece)
+                r["gis"] += ga
+                r["gis_parts"] += 1
     for r in rows.values():
         r.pop("_pieces", None)
         if not r["gis_parts"]:

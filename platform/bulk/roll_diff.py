@@ -49,7 +49,10 @@ why. The roll_* stamps from the 2024 comparison are not touched.
 
 A county summary (parcels in each roll, new, gone, owner changes) goes to
 cad_local/.roll_diff.json. The owner names themselves are compared and
-discarded; nothing stamped names a person. An owner change is a roll fact:
+discarded; nothing stamped names a person. Harris County is filed in two
+shapefiles, and its county file made before 2026-12-28 holds the first alone:
+mend it (deficit_repair.py --county Harris --redo) before it is compared, or
+the other half of the older roll is counted as gone. An owner change is a roll fact:
 a sale, a death, a deed into a trust or a corrected spelling all move it, so
 the sentence says "changed hands on the roll", not "sold". The older
 vintage is deleted after the diff — a second copy of every county would
@@ -219,6 +222,19 @@ def overlap(cur: dict, old: dict, by_place: dict) -> float:
     return sum(1 for apn in cur if apn in old or apn in by_place) / len(cur)
 
 
+def unit_by_number(cur: dict, old: dict) -> tuple[float, int]:
+    """(How many of today's acres one of the older roll's is, by the parcels that both hold under one number; how many
+    those are.) An older roll is measured on its outlines since 2026-12-28, and a county file made before holds the
+    State's own figure: square metres in one county, square feet or the Mercator plane's acres in another. Taken for
+    acres, every parcel of such a county "had other acres". 1 where the two are within MATCH_ACRES of each other at
+    the middle."""
+    both = ((old[apn][1], r.get("parcel.gross_acres")) for apn, r in cur.items() if apn in old)
+    ratios = sorted(a1 / a0 for a0, a1 in both if isinstance(a0, (int, float)) and isinstance(a1, (int, float))
+                    and a0 > 0 and a1 > 0)
+    middle = ratios[len(ratios) // 2] if len(ratios) >= 3 else 1.0
+    return (middle if abs(middle - 1.0) > MATCH_ACRES else 1.0), len(ratios)
+
+
 def match_by_place(cur: dict, old: dict, unmatched: list) -> dict:
     """APN (current) -> APN (older) for current parcels whose key is not in
     the older roll but whose centroid and acreage are: the same parcel under
@@ -284,6 +300,9 @@ def diff(cur: dict, old: dict, prev_label: str) -> tuple[dict, dict]:
                      "why": f"the older roll names an owner on {named:.0%} of its parcels; nothing to compare"}
     by_place = match_by_place(cur, old, [apn for apn in cur if apn not in old])
     scale = by_place.pop("__scale__", 1.0)
+    unit, held = unit_by_number(cur, old)
+    if held > len(by_place):                                   # what most of the county says
+        scale = unit
     if abs(scale - 1.0) > MATCH_ACRES:
         print(f"  acreage unit differs between vintages: the older file's figure is {1 / scale:.2f}x today's; scaled before comparing", flush=True)
     matched_old = set(by_place.values())

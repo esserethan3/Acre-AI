@@ -273,6 +273,12 @@ affected. Every other county was checked; none shows the defect. The stored
 county file carries an `_area_unit_corrected` sentinel so it can never be
 corrected twice.
 
+*Since 2026-12-28* the converter measures each outline and reads no acreage
+from the field: the State's 2026 file of Travis is right, so the correction
+would have made it 10.76 times too small, and other counties are wrong in it
+that were right before ([free-parcel-data.md](free-parcel-data.md)). The table
+serves `bulk/acres_repair.py` alone, for county files made before that day.
+
 **Still to redo:** the scored `scored_travis.geojson` dataset is built from the
 same acreage and has not been regenerated yet.
 

@@ -51,6 +51,24 @@ a name — its own contacts on its own deal — read by the acquisition routes a
 | **Exports** | CSV, GeoJSON, KML, Excel of any list; the whole workspace as CSV-in-a-zip or one JSON document | `memo.py`, `wsexport.py` |
 | **Team, roles, settings** | admin / analyst / viewer / external consultant (reads and annotates only their projects, and never the negotiation: below); API keys; webhook endpoints; the audit log on the Team page | `db.py`, `guest.py` |
 
+**What is typed on a page is kept until it is saved** (the head of `static/app.js`, held by `smoke_portal.py`). What
+comes of a press belongs to where it was pressed: an answer that comes late closes no form opened since, draws nothing
+on another tract's page and takes nobody off the page they went on to; a card or a page that is drawn again gives back
+what stands typed in it; and two presses do a thing once. A save that no answer came to says that it may not have been
+saved. Where a login runs out the page is hidden with what is typed on it, shown again as it stood once the same person
+has signed in, and what they were saving is sent then. Signing out, or somebody else signing in there, clears the
+page and what the browser kept of the person (recent searches, the comparison, the desk's last search). A new handler
+that has the portal do something is written with `press`.
+
+**A day is a day in Texas** (`texasday.py`): what a letter, a memo, a list or the calendar dates, and when a deadline is
+overdue, namely once its whole day has passed there. The store keeps seconds, and a due date as the last minute of its
+day in universal time. The audit log and its filter keep to universal time, and say so.
+
+**The land records desk's saved searches** stand on its advanced search page, each by what it asks for, with a button
+that runs it. **The view for recordings** (`?privacy=1`, kept by the browser until `acre.privacy` is taken out of its
+storage) blurs people's names wherever the desk prints one, in the platform's own sentences too; where nothing says
+whose names a page holds, the page is covered whole (`platform/docs/martin-archive.md`).
+
 ## Developer presentation mode
 
 `ACRE_PRESENTATION=developer python3 platform/portal/app.py --port 8320` (`present.py`) — for demonstrations to land

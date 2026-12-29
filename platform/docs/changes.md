@@ -86,8 +86,10 @@ the controls the method needs, and reported with them.
   sensitivity line; the shift applied.
 - **The site page.** Under the aerial, "What changed": the image with its
   alt text, the facts, the patches on the tract (kind, acres, linear), a
-  year picker that re-runs the comparison on any pair the archive holds,
-  and the legend with what each class means.
+  year picker that runs the comparison on any pair the archive holds, and
+  the legend with what each class means. A pair that somebody picks is
+  kept beside the parcel's own, which every other page and memo goes on
+  showing.
 - **The Site Readiness Engine.** The development read states the change
   on the tract as a fact — with "a fragile count" or "seasons apart" where
   they apply — and, where a bright patch appeared, asks what it is. No
@@ -99,8 +101,9 @@ the controls the method needs, and reported with them.
   legend; `from_year` and `to_year` pick a pair (four-digit years, the
   first before the second; a pair the archive does not hold falls back to
   the default); `fetch=0` reads the cache only. `GET …/changes.png` serves
-  the cached image. The first look takes ten to twenty seconds — two
-  windows read by byte range from the blob store — and the second is free.
+  the parcel's own image, and with `?v=2016-2022` the one of that pair.
+  The first look takes ten to twenty seconds — two windows read by byte
+  range from the blob store — and the second is free.
 
 ## Bastrop R71307, 2012 → 2022
 

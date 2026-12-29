@@ -473,7 +473,8 @@ window.__look = async hash => {
       await wait(50); const t = v.innerText;
       same = t === last && !__asked.n && t.trim().length > 20 && !busy.test(t) ? same + 1 : 0; last = t; }
     return same >= n; };
-  __errs.length = 0; location.hash = hash; await wait(150); let done = await still(12);
+  __errs.length = 0; if (location.hash === hash) route(); else location.hash = hash;
+  await wait(150); let done = await still(12);
   const folded = [...v.querySelectorAll('details:not([open])')]; folded.forEach(d => { d.open = true; });
   if (folded.length) done = await still(6);
   const bad = v.querySelector(':scope > .card.bad');
@@ -618,6 +619,17 @@ SCANS = r"""(async () => {
     return [soon, q(row).checked];
   } finally { window.fetch = f; }
 })()"""
+# instruments of two kinds ticked for a copy, each while its own kind alone is listed, and one of them taken off again
+TICKS = r"""(() => {
+  const q = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)];
+  const chips = all('#rdChips .chip'), kinds = chips.slice(1, 3), on = () => all('#rdTable .rdSel:checked');
+  chips[0].click(); on().forEach(i => i.click());
+  for (const k of kinds) { k.click(); q('#rdTable .rdSel').click(); }
+  const last = on().length; chips[0].click();
+  const both = [on().length, q('#rdSelN').innerText.split(' · ')[0]];
+  on()[0].click(); chips[1].click(); chips[0].click();
+  return [kinds.length, last, ...both, on().length];
+})()"""
 # a note typed into the runsheet's page, and what the page says of it
 NOTE = r"""(async () => {
   const q = s => document.querySelector(s), box = q('.rec-note[data-id="S01"]'); q('#toast').textContent = '';
@@ -635,6 +647,149 @@ VIEWED = r"""(async () => {
   const all = [...document.querySelectorAll('.rec-note')], b = box(); ME.user.role = role;
   return [all.length > 1 && all.every(x => x.readOnly), b.value, b.placeholder,
     document.querySelector('#view').innerText.includes('type here') || all.some(x => /type here/.test(x.title + x.placeholder))];
+})()"""
+
+# two notes, the first of them corrected while it is saved: each is filed, the second words of the first last
+NOTES = r"""(async () => {
+  const box = i => document.querySelector(`.rec-note[data-id="${i}"]`), real = api, sent = [], free = [];
+  const leave = (i, t) => { box(i).value = t; box(i).dispatchEvent(new Event('change')); };
+  const rest = () => new Promise(r => setTimeout(r, 40)), let_go = () => { free.splice(0).forEach(f => f()); };
+  api = (at, o) => at.includes('/notes') ? new Promise(ok => { sent.push(o.body.id + ' ' + o.body.note);
+    free.push(() => ok({})); }) : real(at, o);
+  try {
+    leave('S01', 'one'); leave('S05', 'two'); leave('S01', 'three'); await rest(); const first = [...sent];
+    let_go(); await rest(); let_go(); await rest();
+    return [first, sent, box('S01').value];
+  } finally { api = real; }
+})()"""
+
+# a tract's page at the desk whose papers could not be told apart, the map of the surveys being silent: `documents` null
+UNMATCHED = r"""(async () => {
+  const real = api, tab = () => [...document.querySelectorAll('.rec-tabs a')].map(a => a.textContent.trim());
+  api = async (at, o) => { const a = await real(at, o);
+    return /^\/api\/records\/tract\/[^/]+\/[^/?]+(\?|$)/.test(at) ? {...a, documents: null, clerk_loaded: true} : a; };
+  try {
+    route();
+    for (let i = 0; i < 200 && !document.querySelector('#rcUnmatched'); i++) await new Promise(r => setTimeout(r, 40));
+    const said = document.querySelector('#rcUnmatched');
+    return [!!said && said.innerText.includes('Clerk records are loaded for'), tab().filter(x => /^Documents/.test(x)),
+            /null|undefined|NaN/.test(document.querySelector('#view').innerText)];
+  } finally { api = real; }
+})()"""
+
+# the desk's searches that were saved: the lines and the count, one saved from the form, and run again from its line
+KEPT = r"""(async p => {
+  const q = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)];
+  const said = () => all('#raList .row > span:first-child').map(x => x.innerText);
+  const wait = async x => { for (let i = 0; i < 200 && !x(); i++) await new Promise(r => setTimeout(r, 40)); };
+  const fill = p => all('input[id^=ra_]').forEach(i => { const x = p[i.id.slice(3)];
+    if (i.type === 'checkbox') i.checked = !!x; else i.value = x || ''; });
+  const out = [said(), (q('#raList .recHid') || {innerText: ''}).innerText], n = said().length;
+  fill(p); all('.raIn').forEach(i => { i.checked = i.value === 'documents'; });
+  q('#raSave').click(); await wait(() => said().length > n); out.push(said()[0]);
+  fill({county: 'Nowhere'}); q('.raRun').click(); await wait(() => / match$/.test(q('#raCount').innerText));
+  return [...out, q('#ra_county').value + ' ' + q('#ra_party').value, q('#raCount').innerText];
+})(%s)"""
+
+# the view for recordings (?privacy=1): what of a person's name can still be read in a part of the page
+BARE = r"""window.__bare = (at, name = /\b(?:pat|example)\b/i) => {
+  const w = document.createTreeWalker(at, NodeFilter.SHOW_TEXT), bare = []; let n, hid = 0;
+  const note = (t, blurred) => { if (name.test(t || '')) blurred ? hid++ : bare.push(t.trim().slice(0, 60)); };
+  while ((n = w.nextNode())) note(n.data, n.parentElement.closest('.pv'));
+  at.querySelectorAll('*').forEach(e => ['title', 'alt', 'aria-label', 'placeholder'].forEach(k =>
+    note(e.getAttribute(k), false)));
+  at.querySelectorAll('input').forEach(e => note(e.value, getComputedStyle(e).color === 'rgba(0, 0, 0, 0)'));
+  return [hid, bare]; };
+// (the made-up papers name nobody among an instrument's lines to look at, nor in what the analysis flags)
+(real => { api = async (...x) => { const a = await real(...x), said = 'sold by PAT EXAMPLE';
+  if (a && a.read && a.read.needs_look) a.read.needs_look.push({what: 'SAMPLE', text: said});
+  if (a && a.flags) a.flags.push({title: 'SAMPLE', severity: 'note', detail: said});
+  return a; }; })(api); true"""
+# the desk's own search for a person, saved: what is said of it, its line in the list, and the boxes
+ASKED = r"""(async () => {
+  const el = x => document.querySelector(x), idle = () => new Promise(r => setTimeout(r, 60)), real = api;
+  const p = {county: 'Midland', grantor: 'PAT EXAMPLE', term: 'LEE SPECIMEN', text: 'right of way Lee Specimen'};
+  const put = () => Object.entries(p).forEach(([k, v]) => { el('#ra_' + k).value = v; }), kept = [];
+  api = async (at, o) => { if (o && o.body) kept.push(o.body);
+    return at !== '/api/records/searches' ? {} : o && o.body ? o.body
+      : {searches: kept.map(b => ({...b, created: 1}))}; };
+  try {
+    put(); el('#raList').innerHTML = el('#toast').textContent = ''; el('#raSave').click();
+    for (let i = 0; i < 50 && !el('#raList .row'); i++) await idle(); document.activeElement.blur();
+    const clear = k => getComputedStyle(el('#ra_' + k)).color === 'rgba(0, 0, 0, 0)';
+    return [kept[0].name, el('#toast').textContent, __bare(el('#raList'), /pat|example|lee|specimen/i),
+      ['grantor', 'grantee', 'party', 'term', 'text', 'county'].map(clear),
+      [...el('#raList').querySelectorAll('.pv')].some(x => /right|way/i.test(x.textContent))];
+  } finally { api = real; }
+})()"""
+# answers of the desk and of a delivered archive that name a person wherever a page prints a text, and the pages drawn
+# from them: what can still be read on each, and how its scans are covered, whole or by the line
+NAMED = r"""(async () => {
+  const view = document.querySelector('#view'), real = api, C = 'Martin';
+  const who = 'PAT EXAMPLE', say = `sold by ${who} on that day`, lease = 'EXAMPLE, PAT', at = 'v#p1';
+  const people = {index_id: 'IB-1', grantors: [who], grantees: ['DEMO BANK']}, line = t => [10, 10, 60, 8, 90, t];
+  const pg = {page_id: at, path: 'v.pdf', pos: 1, series: 'Deeds', status: 'transcribed', ocr_w: 100, ocr_h: 100,
+    lines: [line('WARRANTY DEED'), line(say)], text: say};
+  const check = {by: 'a reader', at: '2026-01-02', note: say,
+    items: [{what: 'Grantor', as_on_scan: who, note: say, status: 'read again', machine: who, page_id: at,
+      lines: [1]}]};
+  const found = {title: `A deed of ${who}`, quote: say, why: say, page_id: at, lines: [1]};
+  const cite = {as_written: 'Volume 1, Page 2', status: 'resolved'};
+  const alone = {doc_id: 'd', kind: 'instrument', series: 'Deeds', path: 'v.pdf', title: 'DEED', first_page: at,
+    last_page: at, page_info: [pg], text: say, clauses: [{type: 'habendum', text: say, lines: []}]};
+  // (a title is cut behind its last word for an instrument: the name stands ahead of it)
+  const doc = {...alone, title: `${who} WARRANTY DEED`, index: [people], snip: `by [${who}] on`, link: 'candidate',
+    fields: [{key: 'party_grantor', value: who, lines: [], ocr_conf: 90}],
+    neighbours: [{doc_id: 'e', title: `RELEASE OF ${who}`}], possible_unindexed_starts: [{text: say, page_id: at}],
+    cites: [{...cite, to_doc: 'e', to_title: `${who} TO DEMO BANK, DEED`}],
+    cited_by: [{...cite, from_doc: 'e', from_title: `${who} DEED`}],
+    states: [{type: 'royalty', text: say, page_id: at}],
+    research: [{apn: '1', title: 'Section 1', check, findings: [found]}]};
+  const well = {api10: '4200000001', on_tract: true, operator: 'DEMO PETROLEUM CORP.', lease, well_no: '1',
+    fields: [], p16: {wells_carried: [{api: '1', lease, well_no: '2'}]}, status: 'active'};
+  const pack = {id: 's', summary: {}, gaps: [{kind: 'page', detail: say}], findings: [found],
+    scope: {title: 'Section 1', research_start: say, apns: [], collections: [], survey: {}},
+    rows: [{lane: 'Deeds', portion: 'all', ...people, title: `${who} DEED`, type: 'Deed', located: {}}],
+    rrc: {retrieved: '2026-01-02', wells_on_tract: 1, laterals_under: 0, note: '', wells: [well]}};
+  const answers = [[/\/search/, {docs: [doc], other_pages: [{...pg, status: 'partial', snip: say}], coverage: {}}],
+    [/\/coverage/, {}], [/\/doc\/alone/, alone],
+    [/\/reviews/, {reviews: [{target: 'field:0', verdict: 'wrong', corrected: who, by_email: 'a@b'}]}],
+    [/\/doc\/turned/, {...doc, page_info: [{...pg, rotated: 90}]}],
+    [/\/doc\/dark/, {...doc, page_info: [{...pg, lines: [], text: ''}]}], [/\/doc\//, doc],
+    [/\/review/, {counts: {k: 1}, items: [{kind: 'k', doc_id: 'd', title: `DEED OF ${who}`, detail: say}]}],
+    [/\/page\/index/, {...pg, index_entries: [{line: 1, ...people, legal_raw: 'Section 1', type: 'Deed', check}]}],
+    [/\/page\/unread/, {...pg, lines: [], text: '', status: 'handwriting_unreadable'}], [/\/page\//, pg],
+    [/\/dossier\//, pack], [/\/wells/, {wells: [well], zones: [], counts: {}, radius_mi: 2, basis: '', source: ''}],
+    [/records\/well/, {api10: '1', well}]];
+  const put = html => { view.innerHTML = html; }, h = {dossier: {id: 's'}, county: C};
+  const pages = {
+    'an archive’s search': () => recArchive(C), 'its review list': () => recArchive(C, 'review'),
+    'an instrument': () => recArchive(C, 'doc', 'd'), 'one read turned': () => recArchive(C, 'doc', 'turned'),
+    'one not read': () => recArchive(C, 'doc', 'dark'), 'one that names nobody': () => recArchive(C, 'doc', 'alone'),
+    'a page': () => recArchive(C, 'page', 'p'), 'an index page': () => recArchive(C, 'page', 'index'),
+    'a page not read': () => recArchive(C, 'page', 'unread'),
+    'a tract’s papers': () => put(archTractCard(C, {docs: [doc], note: ''})),
+    'a tract’s history': () => put(archHistory(C, {note: '', lanes: {Deeds: [doc]}})),
+    'probate and court': () => put(recSideRecords({probate: [{name: who, match_why: say}],
+      court: [{plaintiff: who, defendant: 'DEMO BANK', match_why: say}]})),
+    'the desk’s own form': () => { REC.last = {party: who}; return recHome('party'); },
+    'a research package': () => recResearch(h, C, '1', view), 'the wells': () => recZones(h, C, '1', view),
+    'a well': () => recApiLookup('1', view)};
+  const kept = store.get('arch.last', {}), last = REC.last, out = {}, ask = window.prompt, offered = [];
+  store.set('arch.last', {series: 'Deeds', kind: 'deed', q: who, field: `party_grantor:${who}`});
+  window.prompt = (m, v) => { offered.push(v); return null; };         // (a reader's correction, begun on each value)
+  api = async at => (answers.find(([x]) => x.test(at)) || [0, {}])[1];
+  try {
+    for (const [name, draw] of Object.entries(pages)) {
+      view.innerHTML = '<div id="arCov"></div>'; await draw();
+      const scans = [...view.querySelectorAll('.rec-page')].map(x => [...x.querySelectorAll('.pvbox')]
+        .map(b => b.style.width === '100%' ? 'whole' : 'a line').join());
+      await new Promise(r => setTimeout(r, 60));                     // (a scan that will not load gives way to a note)
+      view.querySelectorAll('.arChk [data-k="wrong"]').forEach(x => x.click());
+      const [hid, bare] = __bare(view);
+      out[name] = [hid, bare.concat(offered.splice(0).filter(x => /example/i.test(x))), scans]; }
+  } finally { api = real; window.prompt = ask; REC.last = last; store.set('arch.last', kept); }
+  return out;
 })()"""
 
 
@@ -919,12 +1074,13 @@ class Room:
                 *("#/records/" + p for p in ("abstract", "parcel", "party", "instrument", "advanced")),
                 desk, desk + "/water", desk + "/documents", desk + "/runsheet",
                 *([] if self.dev else [desk + "/analysis"]), *(f"{paper}/{i}" for i in ("S01", "S02", "S13"))]
+        made = time.localtime(self.rows(f"select added from sites where project_id={self.ids['pid']}")[0]["added"])
         wants = {"#/nowhere": "What land are you looking for?",
                  "#/projects": "Smoke tracts", "#/settings": "API keys", "#/sites": APN,
                  "#/searches": ("Big tracts", "cut in Dallas County", "ran without the presentation"),
                  "#/tasks": "Order the survey", "#/alerts": "now meets", "#/reports": "property fact memo",
                  "#/digest": APN, "#/data": ("Monitoring", "ran without the presentation"), "#/team": "Signed in",
-                 first: APN, second: "Second list",
+                 first: (APN, f"{time.strftime('%b', made)} {made.tm_mday}, {made.tm_year}"), second: "Second list",
                  "#/compare": "no ranking", site: "Verification" if self.dev else "Oilfield lens", asked: APN,
                  f"#/site/{COUNTY}/FLOOD-1": "Verification", desk + "/runsheet": "Warranty deed",
                  desk + "/documents": "Release of lien", paper + "/S01": "Warranty deed",
@@ -1227,9 +1383,19 @@ class Room:
                   "the memos listed are those that this presentation may show, whatever is newer, and the rest counted "
                   f"({titles}, {r.get('not_shown')})")
         packet = api("POST", f"/api/projects/{ids['pid']}/packet", {})
-        brief = api("POST", "/api/reports/county", {"county": COUNTY, "text": ASK})
-        counties = api("POST", "/api/reports/counties", {"counties": [COUNTY, instruments.sample_tract()[0]],
-                                                         "text": ASK})
+        near = {"text": ASK_NEAR, "area": AREA, "overrides": {"slope_max_pct": 90}}
+        two = [COUNTY, instruments.sample_tract()[0]]
+        brief = api("POST", "/api/reports/county", {"county": COUNTY, **near})
+        counties = api("POST", "/api/reports/counties", {"counties": two, **near})
+        free = [api("POST", "/api/reports/" + kind, {**what, "text": ASK_NEAR})["matched"]
+                for kind, what in (("county", {"county": COUNTY}), ("counties", {"counties": two}))]
+        heads = [self.text(f"/r/{x['token']}.md") for x in (brief, counties)]
+        other = {two[1]: 1}                                 # (the desk's made-up tract stands where the first one does)
+        asked = ASK_NEAR + "; within 3 miles of the point on the map; what-if: "
+        self.held(free == [2, {COUNTY: 2, **other}] and brief["matched"] == 1
+                  and counties["matched"] == {COUNTY: 1, **other} and all(asked in x for x in heads),
+                  "a county's brief and two counties' facts count inside the map area that they were asked for, and "
+                  f"say so ({free}, {brief['matched']}, {counties['matched']})")
         for what, path in (("the tract's text", SITE + "/text"), ("its memo", f"/r/{ids['memo']}"),
                            ("its memo's text", f"/r/{ids['memo']}.md"), ("the packet", f"/r/{packet['token']}"),
                            ("the packet's text", f"/r/{packet['token']}.md"),
@@ -1394,15 +1560,24 @@ class Room:
         self.held(got == ([kept] * 2 if dev else [["Note saved", False, ""], ["Note saved", False, NOT_SHOWN]])
                   + [["Note saved", False, own]],
                   f"the runsheet's page says of a note if it was saved, and that one is on file while it is ({got})")
+        got = st.ev(NOTES)
+        self.held(got == [["S01 one", "S05 two"], ["S01 one", "S05 two", "S01 three"], "three"],
+                  f"a note corrected while it is saved is filed after it, and no other waits ({got})")
         api("POST", at + "/notes", {"id": "S05", "note": "Tier 1 on our own list"}); got = st.ev(VIEWED)
         self.held(got == [True, "", "A note on file is not shown in this presentation.", False],
                   f"for a viewer its boxes are read only, and none says that what they type replaces a note ({got})")
         papers = f"#/records/tract/{county}/{urllib.parse.quote(apn)}/documents"; got = st.ev(SCANS % (papers, papers))
         self.held(got == [True, True],
                   f"nor does the list of a tract's scans, come late, take the page that was opened since ({got})")
+        got = st.ev(TICKS)
+        self.held(got == [2, 1, 2, "Your copy request: 2 instruments selected", 1],
+                  f"and what is ticked for a copy stays so while other kinds are listed, till it is taken off ({got})")
         got = st.ev(ARCHIVE); why = "Not searched: no answer"
         self.held(got == ["Court", "Court", why, why, True, True, "Court"],
                   f"an archive's search says that it failed, gives way to no older one and keeps its series ({got})")
+        self.look(f"#/records/tract/{county}/{urllib.parse.quote(apn)}"); got = st.ev(UNMATCHED)
+        self.held(got == [True, ["Documents"], False], "a tract whose papers could not be matched, as the map was "
+                  f"silent, says so and counts none ({got})")
         why = "Not searched: the map of the original surveys did not answer: timed out"
         for page, form in (("abstract", "#rcForm"), ("advanced", "#raForm")):
             self.look("#/records/" + page)
@@ -1430,6 +1605,16 @@ class Room:
         self.held(listed == sorted(hit - leases) and hidden(found, "documents") == len(leases & hit)
                   and (len(leases & hit) > 2) == dev and hit - leases and found["counts"]["documents"] == len(listed),
                   f"a search by party lists what it may and counts the rest ({listed}, {found.get('not_shown')})")
+        # the searches that were saved are listed by what each asks for, and run from there
+        for p in ({"operator": "DEMO PETROLEUM CORP."}, {"party": "SAMPLE", "doc_types": ["Easement"]}):
+            api("POST", "/api/records/searches", {"name": "one", "params": {"county": county, **p}})
+        self.look("#/records/advanced")
+        got = st.ev(KEPT % json.dumps({"county": county, "party": "demo", "sample": 1}))
+        other = [f"{county} — party SAMPLE, Easement", *([] if dev else [f"{county} — DEMO PETROLEUM CORP."])]
+        self.held(got[:2] == [other, "1 more search is on file and not shown in this presentation." if dev else ""]
+                  and got[2:4] == [f"{county} — party demo", f"{county} demo"]
+                  and f" {len(listed)} document" in got[4],
+                  f"the searches of the desk that were saved are listed, and one is run from its line ({got})")
         code, why = self.refused("POST", "/api/archive/Martin/doc/none/reviews",
                                  {"target": "field:0", "verdict": "correct", "value_as_read": NOT_SHOWN})
         self.held(code == 400 and "not shown" in why,
@@ -1460,6 +1645,41 @@ class Room:
         self.held(ok, "a page that was opened in another mode signs in again without being loaded anew "
                       f"({st.ev('document.querySelector(`#loginErr`).textContent')})")
 
+    def blurred(self) -> None:
+        """The view for recordings: with it on, no name of a person that the desk prints can be read."""
+        import instruments
+        st = self.st; county, apn = instruments.sample_tract(); at = f"{county}/{urllib.parse.quote(apn)}"
+        tabs, papers = ["documents", "runsheet"], ["S01", "S05"]
+        if not self.dev:
+            tabs.append("analysis"); papers.append("S02")
+        pages = [*(f"#/records/tract/{at}/{x}" for x in tabs), *(f"#/records/doc/{at}/{x}" for x in papers)]
+        for on in (True, False):
+            st.ev(f"localStorage.{'setItem' if on else 'removeItem'}('acre.privacy', 'persons'); window.__old = 1; "
+                  "location.reload(); true")
+            ok = st.until(f"!window.__old && typeof PRIV === 'boolean' && PRIV === {str(on).lower()} && !!ME"
+                          " && ROUTED > 0 && !document.querySelector('#shell').hidden", 60)
+            st.listen(); st.ev(f"window.__bid = new RegExp({json.dumps(BID.pattern)}); true"); st.ev(LOOK); st.ev(BARE)
+            for page in pages:
+                self.look(page); hid, bare = st.ev(r"__bare(document.querySelector('#view'), /\bpat\b/i)")
+                scan = st.ev("(e => !e || e.classList.contains('pv'))(document.querySelector('#rdImg'))")
+                said = f"{hid} blurred, {bare[:3]}, its scan {'blurred' if scan else 'plain'}"
+                if on:
+                    self.held(ok and hid > 0 and not bare and scan, f"in the view for recordings {page} names nobody "
+                                                                    f"that can be read ({said})")
+                else:
+                    self.held(ok and not hid and len(bare) > 0, f"and without it {page} is as it was ({said})")
+            if on:
+                got = st.ev(NAMED); bare = {k: v[1][:3] for k, v in got.items() if v[1]}
+                none = [k for k, v in got.items() if not v[0]]; scans = {k: v[2] for k, v in got.items() if v[2]}
+                self.held(len(got) == 16 and not bare and none == ["a page not read"] and len(scans) == 7 and all(
+                    x == ["a line" if k == "an instrument" else "whole"] for k, x in scans.items()),
+                          f"nor do {len(got)} pages of an archive, a package and wells, or the scans ({bare}, {none}, "
+                          f"{scans})")
+                self.look("#/records/advanced"); got = st.ev(ASKED)
+                self.held("PAT EXAMPLE" in got[0] and "LEE SPECIMEN" in got[0]
+                          and got[1:] == ["Saved", [6, []], [True] * 5 + [False], False], "a search for a person that "
+                          f"is saved names them neither in the list, nor in what is said, nor in its boxes ({got[1:]})")
+
     def run(self) -> None:
         st = self.st
         try:
@@ -1476,7 +1696,7 @@ class Room:
             if not landed:                                   # (no page opens then, and each would wait its 25 seconds)
                 return
             for part in (self.pages, self.area, self.forms, self.kept, self.counted, self.papers, self.printed,
-                         self.answered, self.desk, self.again):
+                         self.answered, self.desk, self.again, self.blurred):
                 try:
                     part()
                 except Broken:

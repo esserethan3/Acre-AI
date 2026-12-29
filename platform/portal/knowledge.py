@@ -20,13 +20,14 @@ reads an owner: the entries are the platform's own records of what was
 asked, answered, offered and decided.
 """
 from __future__ import annotations
-import json, os, statistics, sys, time
+import json, os, statistics, sys
 
 _ETL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "etl")
 if _ETL not in sys.path:                                  # this module is loaded by itself too, without app.py's path
     sys.path.append(_ETL)
 import ccnprovider                                        # noqa: E402
 import present                                            # noqa: E402
+import texasday                                           # noqa: E402
 
 KINDS = {"utility_response": "Utility capacity response", "district_response": "Groundwater district response", "will_serve": "Water will-serve", "sewer_will_serve": "Sewer will-serve",
          "zoning": "Zoning and entitlement answer", "access": "TxDOT access answer", "title": "Title commitment read", "research": "Verified lookup", "offer": "Offer decided",
@@ -51,7 +52,7 @@ def _loads(s):
 
 
 def _day(ts) -> str | None:
-    return time.strftime("%Y-%m-%d", time.gmtime(ts)) if ts else None
+    return texasday.day(ts) if ts else None
 
 
 def _median(xs: list) -> float | None:

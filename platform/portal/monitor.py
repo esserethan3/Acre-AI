@@ -28,6 +28,7 @@ import app as A                                                   # noqa: E402
 import db                                                         # noqa: E402
 import hooks                                                      # noqa: E402
 import digest                                                     # noqa: E402
+import texasday                                                   # noqa: E402
 
 MOVE = 5.0            # readiness points that count as a change
 LIVE = ("identified", "viewed", "contacted", "interested", "loi", "diligence")
@@ -62,8 +63,8 @@ def due_tasks(within_days: float = 2.0) -> dict:
     """An acquisition deadline within two days, or past, becomes an alert once."""
     n = 0
     for t in A.q("select t.*, s.project_id from tasks t left join sites s on s.id=t.site_id where t.done_at is null and t.alerted=0 and t.due_at is not null and t.due_at <= ?", (time.time() + within_days * 86400,)):
-        late = t["due_at"] < time.time()
-        A.alert(t["workspace_id"], "deadline", f"{'Overdue' if late else 'Due'} {time.strftime('%Y-%m-%d', time.gmtime(t['due_at']))}: {t['title']} — {t['county']} {t['apn']}",
+        late = t["due_at"] < texasday.midnight()
+        A.alert(t["workspace_id"], "deadline", f"{'Overdue' if late else 'Due'} {texasday.day(t['due_at'])}: {t['title']} — {t['county']} {t['apn']}",
                 {"task_id": t["id"], "county": t["county"], "apn": t["apn"], "due_at": t["due_at"], "overdue": late}, site_id=t["site_id"])
         A.x("update tasks set alerted=1 where id=?", (t["id"],)); n += 1
     return {"alerts": n}

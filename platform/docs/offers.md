@@ -134,6 +134,12 @@ days, or past, into an alert once. `GET /api/tasks?scope=open|overdue|week|done`
 lists the workspace's deadlines across every site with the project and the
 stage; the project page lists its own.
 
+A deadline is a day in Texas, and it is overdue once that whole day has
+passed there (`texasday.py`, which every list, count, alert, memo and the
+calendar feed ask). Until 2026-12-27 it was the server's clock that judged:
+a task due today was told as overdue from six in the evening, and a letter
+drafted at seven bore the next day's date.
+
 ## Where it shows
 
 - **The site page.** An Acquisition card after the verification: the
@@ -151,12 +157,14 @@ stage; the project page lists its own.
   next actions say to answer the counter, to follow up on a letter out, or
   to execute the contract on an acceptance, and name the next deadline.
 - **The API.** `GET /api/site/{county}/{apn}/acquisition`;
-  `POST /api/site/{county}/{apn}/contacts`, `PATCH|DELETE /api/contacts/{id}`;
-  `POST /api/site/{county}/{apn}/offers`, `PATCH /api/offers/{id}`,
-  `GET /api/offers/{id}/letter`; `POST /api/site/{county}/{apn}/comms`,
-  `DELETE /api/comms/{id}`; `POST /api/site/{county}/{apn}/tasks`,
-  `PATCH|DELETE /api/tasks/{id}`, `GET /api/tasks`. Admins and analysts
-  write; viewers read; external consultants are refused.
+  `POST /api/site/{county}/{apn}/contacts`,
+  `PATCH|DELETE /api/contacts/{id}`; `POST /api/site/{county}/{apn}/offers`
+  (its letter names the program at the target on the address, which is the
+  page's), `PATCH /api/offers/{id}`, `GET /api/offers/{id}/letter`;
+  `POST /api/site/{county}/{apn}/comms`, `DELETE /api/comms/{id}`;
+  `POST /api/site/{county}/{apn}/tasks`, `PATCH|DELETE /api/tasks/{id}`,
+  `GET /api/tasks`. Admins and analysts write; viewers read; external
+  consultants are refused.
 
 ## What it is not
 

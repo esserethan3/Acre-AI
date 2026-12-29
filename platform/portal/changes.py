@@ -373,14 +373,17 @@ def render(a, b, code, side_m: float, dates: tuple[str, str], outline_px=None, p
     return buf.getvalue()
 
 
-def paths(county: str, apn: str, root: str | None = None) -> tuple[str, str]:
+def paths(county: str, apn: str, root: str | None = None, years: tuple[str, str] | None = None) -> tuple[str, str]:
+    """Where a comparison is kept, its picture and its figures: the parcel's own, or that of two years somebody chose
+    (`years`), in a folder of its own."""
     safe = lambda s: "".join(ch if ch.isalnum() or ch in "-_." else "_" for ch in str(s))[:80]
-    d = os.path.join(root or CHANGES, safe(county))
+    d = os.path.join(root or CHANGES, safe(county), *(["-".join(years)] if years else []))
     return os.path.join(d, safe(apn) + ".png"), os.path.join(d, safe(apn) + ".json")
 
 
-def cached(county: str, apn: str, root: str | None = None) -> dict | None:
-    png, meta = paths(county, apn, root)
+def cached(county: str, apn: str, root: str | None = None, years: tuple[str, str] | None = None) -> dict | None:
+    """The comparison on file: the parcel's own, or that of two years somebody chose."""
+    png, meta = paths(county, apn, root, years)
     if os.path.exists(png) and os.path.exists(meta):
         with open(meta, encoding="utf-8") as fh:
             m = json.load(fh)
@@ -390,20 +393,28 @@ def cached(county: str, apn: str, root: str | None = None) -> dict | None:
 
 
 def build(county: str, apn: str, lon: float, lat: float, acres, outline=None, root: str | None = None, years: tuple[str, str] | None = None, fetch: bool = True) -> dict | None:
-    """The comparison for the parcel — cached, and rebuilt when a different
-    pair of years is asked for. None when NAIP holds fewer than two years at
-    the point, when the services are out of reach, or without a fetch and
-    without a cache."""
-    hit = cached(county, apn, root)
-    if hit and (not years or (hit.get("from") == years[0] and hit.get("to") == years[1])):
-        return hit
-    if not fetch:
+    """The comparison for the parcel — cached; a different pair of years that
+    is asked for is kept beside it, so the pages and memos of everybody else
+    go on showing the parcel's own (until 2026-12-29 the last pair asked for
+    took its place). None when NAIP holds fewer than two years at the point,
+    when the services are out of reach, or without a fetch and without a
+    cache."""
+    own = cached(county, apn, root)
+    pair_of = (own["from"], own["to"]) if own else None
+    # (a pair that somebody chose before that date still stands in the parcel's own place: a look that may ask for the
+    # photographs puts the parcel's own back)
+    chosen = own is not None and pair_of != default_pair(own.get("years") or [])
+    if own and (pair_of == years if years else not (chosen and fetch)):
+        return own
+    hit = cached(county, apn, root, years) if years else own
+    if not fetch or (hit and years):
         return hit
     try:
         side, radius = aerial.window_side_m(acres), aerial.circle_radius_m(acres)
         by_year = scenes_by_year(lon, lat, side)
         avail = sorted(by_year)
-        pair = years if years and years[0] in by_year and years[1] in by_year and years[0] < years[1] else default_pair(avail)
+        usual = default_pair(avail)
+        pair = years if years and years[0] in by_year and years[1] in by_year and years[0] < years[1] else usual
         if not pair:
             return hit
         a, bounds, crs = read4(by_year[pair[0]], lon, lat, side)
@@ -432,7 +443,7 @@ def build(county: str, apn: str, lon: float, lat: float, acres, outline=None, ro
             "source": "USDA NAIP via the Microsoft Planetary Computer (public domain)", "fetched": time.strftime("%Y-%m-%d"),
             "notes": ["Two photographs, two days: what the camera saw, read by index differences at typical thresholds — not a permit search, a survey or a site visit; the aerial and the roll's improvement value say what a patch is.",
                       "The later year is shifted onto the earlier by phase correlation and its bands fitted to the earlier over the pixels that did not change; a season mismatch, a wet or a dry year and a shadow read as change too, and the sensitivity line says how firm the count is."]}
-    png_path, meta_path = paths(county, apn, root)
+    png_path, meta_path = paths(county, apn, root, None if pair == usual else pair)
     os.makedirs(os.path.dirname(png_path), exist_ok=True)
     tmp = png_path + ".tmp"
     with open(tmp, "wb") as fh:
@@ -507,4 +518,4 @@ def alt_text(m: dict, county: str, apn: str) -> str:
 def summary(m: dict | None) -> dict | None:
     if not m:
         return None
-    return {k: v for k, v in m.items() if k not in ("png", "scenes")}
+    return {k: v for k, v in m.items() if k not in ("png", "scenes", "fetched")}

@@ -19,14 +19,16 @@ list, the next actions, the markdown twin of the memo, and the exports
 """
 from __future__ import annotations
 import itertools, math
-import csv, io, json, re, time
+import csv, io, json, re
 import html as _html
 import aerial
 import ccnprovider
 import changes
 import readiness as _rd
 import offers
+import texasday
 import outline
+from instruments import _cell
 
 MI = 1609.344
 SECTION_TITLES = {"power": "Power readiness", "water": "Water readiness", "development": "Development readiness",
@@ -391,6 +393,11 @@ def _tiered(sec: dict) -> str:
     return "<ul>" + "".join(f'<li><span class="tier {k}">{lab[k]}</span>{_esc(t)}</li>' for k, t in items) + "</ul>"
 
 
+def _strong(t: str) -> str:
+    """A line written for Markdown on a page: its **bold** words in bold."""
+    return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", _esc(t))
+
+
 def _lines(sec: dict) -> str:
     ls = sec.get("lines") or {}
     return ("<table>" + "".join(f"<tr><th>{_esc(k)}</th><td>{_esc(v)}</td></tr>" for k, v in ls.items()) + "</table>") if ls else ""
@@ -456,7 +463,7 @@ def _verifications_html(site: dict, hidden: int = 0) -> str:
         head = v.get("summary") or ""
         label, _, rest = head.partition(": ")
         answer = rest.split(" — ", 1)[1] if " — " in rest else ""
-        when = time.strftime("%Y-%m-%d", time.gmtime(v["response_at"])) if v.get("response_at") else (time.strftime("%Y-%m-%d", time.gmtime(v["sent_at"])) + " (sent)" if v.get("sent_at") else "")
+        when = texasday.day(v["response_at"]) if v.get("response_at") else (texasday.day(v["sent_at"]) + " (sent)" if v.get("sent_at") else "")
         tier = "<span class='tier fact'>Verified fact</span> " if v.get("status") == "verified" else ""
         out += f"<tr><th>{_esc(label)}</th><td>{_esc(v.get('status') or '')}{(' · ' + _esc(when)) if when else ''}</td><td>{tier}{_esc(answer) if answer else '<span class=mute>' + _esc(v.get('question') or '') + '</span>'}</td></tr>"
     return out + "</table>" + _more(hidden, "request on file", "requests on file")
@@ -950,7 +957,7 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
         parts.append(f"<h2>{n} · {title}</h2>{body}")
     sp = site.get("success_probability") or {}
     spv = ("%.0f%%" % (100 * sp["value"])) if sp.get("value") is not None else "not yet calibrated"
-    parts.append(f"<div class=foot>Generated {time.strftime('%Y-%m-%d %H:%M')} by Acre AI for {_esc(ws.get('name'))}" + (f" · prepared by {_esc(author)}" if author else "")
+    parts.append(f"<div class=foot>Generated {texasday.minute()} by Acre AI for {_esc(ws.get('name'))}" + (f" · prepared by {_esc(author)}" if author else "")
                  + f" · success probability: {spv} ({_esc(sp.get('note') or '')})"
                  + (f"<br>{_esc(kept)}" if (kept := _kept_back(site)) else "")
                  + "<br>Facts are public records with their source; estimates are Acre's reading against the stated target; items marked confirmation need an engineer's or the utility's answer. "
@@ -987,7 +994,7 @@ def markdown(site: dict, ws: dict) -> str:
     ev = [f for f in site.get("evidence") or [] if f.get("domain") in EV_KEY_DOMAINS or f.get("status") in ("conflict", "unavailable")]
     if ev:
         L += ["", "## Evidence register", ""] + [f"- `{f['id']}` {EV_STATUS.get(f['status'], f['status'])} — {f['claim']} (source: {f.get('publisher') or '—'}; not: {f.get('limitation') or '—'})" for f in ev]
-    L += ["", f"_Generated {time.strftime('%Y-%m-%d')} for {ws.get('name')}. "
+    L += ["", f"_Generated {texasday.day()} for {ws.get('name')}. "
           + (f"{kept} " if (kept := _kept_back(site)) else "") + "Owner names and legal descriptions are not printed._"]
     return "\n".join(L) + "\n"
 
@@ -1151,9 +1158,9 @@ def project_html(project: dict, sites: list[dict], ws: dict, author: str | None 
                                f"<td>{'—' if r['readiness'] is None else round(r['readiness'])}</td></tr>" for r in sm["aside"]) + "</table>")
     if tasks:
         parts.append("<h2>4 · Deadlines</h2><table><tr><th>Due</th><th>Site</th><th>Task</th><th>Assignee</th></tr>"
-                     + "".join(f"<tr><td>{_esc(time.strftime('%Y-%m-%d', time.gmtime(t['due_at'])) if t.get('due_at') else 'no date')}{' — overdue' if t.get('overdue') else ''}</td>"
+                     + "".join(f"<tr><td>{_esc(texasday.day(t['due_at']) if t.get('due_at') else 'no date')}{' — overdue' if t.get('overdue') else ''}</td>"
                                f"<td>{_esc(t.get('county') or '')} {_esc(t.get('apn') or '')}</td><td>{_esc(t.get('title') or '')}</td><td>{_esc(t.get('assignee') or '—')}</td></tr>" for t in tasks) + "</table>")
-    parts.append(f"<div class=foot>Generated {time.strftime('%Y-%m-%d %H:%M')} by Acre AI for {_esc(ws.get('name'))}" + (f" · prepared by {_esc(author)}" if author else "")
+    parts.append(f"<div class=foot>Generated {texasday.minute()} by Acre AI for {_esc(ws.get('name'))}" + (f" · prepared by {_esc(author)}" if author else "")
                  + (f"<br>{_esc(kept)}" if kept else "")
                  + "<br>" + MEMO_FOOT.get(kind, MEMO_FOOT[""]) + " Owner names, mailing addresses and legal descriptions are not printed.</div>")
     parts.append("</div></body></html>")
@@ -1187,8 +1194,8 @@ def project_markdown(project: dict, sites: list[dict], ws: dict, tasks: list[dic
     if sm["aside"]:
         L += ["## Set aside", ""] + [f"- {r['county']} {r['apn']}: {STAGE_LABEL.get(r['stage'], r['stage'])}" + (f" — {r['stage_reason']}" if r.get("stage_reason") else "") for r in sm["aside"]]
     if tasks:
-        L += ["", "## Deadlines", ""] + [f"- {time.strftime('%Y-%m-%d', time.gmtime(t['due_at'])) if t.get('due_at') else 'no date'}{' (overdue)' if t.get('overdue') else ''}: {t.get('county') or ''} {t.get('apn') or ''} — {t.get('title') or ''}" for t in tasks]
-    L += ["", f"_Generated {time.strftime('%Y-%m-%d')} for {ws.get('name')}. " + (f"{kept} " if kept else "")
+        L += ["", "## Deadlines", ""] + [f"- {texasday.day(t['due_at']) if t.get('due_at') else 'no date'}{' (overdue)' if t.get('overdue') else ''}: {t.get('county') or ''} {t.get('apn') or ''} — {t.get('title') or ''}" for t in tasks]
+    L += ["", f"_Generated {texasday.day()} for {ws.get('name')}. " + (f"{kept} " if kept else "")
           + MEMO_FOOT.get(kind, MEMO_FOOT[""]) + " Owner names and legal descriptions are not printed._"]
     return "\n".join(L) + "\n"
 
@@ -1262,12 +1269,12 @@ def _county_lines(c: dict, ask: dict | None) -> list[str]:
     sp = c.get("spills")
     if sp and sp.get("incidents"):
         media = sp.get("media") or {}
-        L += [f"- TCEQ emergency response call-outs: **{sp['incidents_since_2015']:,} since 2015** "
+        L += [f"TCEQ emergency response call-outs: **{sp['incidents_since_2015']:,} since 2015** "
               f"({sp['incidents']:,} on the record) — "
-              + (", ".join(f"{v:,} into the {k}" for k, v in media.items()) or "no medium recorded"),
-              "- _a COUNTY rate, not a distance: TCEQ publishes no coordinate for these, so nothing "
+              + (", ".join(f"{v:,} into the {k}" for k, v in media.items()) or "no medium recorded") + ". "
+              "It is a COUNTY rate, not a distance: TCEQ publishes no coordinate for these, so nothing "
               "here places a release near a tract. An incident is a report logged, not a finding of "
-              "contamination._"]
+              "contamination."]
     w = c.get("water")
     if w and w.get("systems"):
         L.append(f"{w['systems']:,} active public water systems serve some part of this county, "
@@ -1306,7 +1313,8 @@ def county_html(c: dict, ws: dict, author: str | None = None) -> str:
              f"<div class=mute>{_esc(c.get('text') or 'The county as the index holds it')}</div>"
              f"<div class=mute>Indexed {_esc(cov.get('indexed') or 'not dated')}</div></div>"
              f"<div style='text-align:right'><div class=score>{f['parcels']:,}</div><div class=mute style='font-size:11px;letter-spacing:.08em'>PARCELS INDEXED</div></div></div>",
-             "<div class=rec><b>SUMMARY</b><br>" + "".join(f"<p>{_esc(x)}</p>" for x in _county_lines(c, ask)) + "</div>",
+             "<div class=rec><b>SUMMARY</b><br>" + "".join(f"<p>{_strong(x)}</p>" for x in _county_lines(c, ask))
+             + "</div>",
              h("The land, by size") + "<table><tr><th>Band</th><th>Parcels</th></tr>"
              + "".join(f"<tr><td>{b['from']:,}{'–' + format(b['to'], ',') if b['to'] else '+'} acres</td><td>{b['parcels']:,}</td></tr>" for b in f["bands"]) + "</table>"]
     if ask:
@@ -1420,7 +1428,7 @@ def county_html(c: dict, ws: dict, author: str | None = None) -> str:
                  + "".join(f"<tr><td>{_esc(r['label'])}</td><td class=mute>{_esc(r['source'])}</td><td>{r['stamped']:,}</td><td>{_pctf(r['share'])}</td><td class=mute>{_esc(r['blank'])}</td></tr>"
                            for r in (cov.get("reads") or [])) + "</table>"
                  + (f"<p class=mute>Terrain read at {_esc(', '.join(str(x['metres']) + ' m on ' + format(x['parcels'], ',') + ' parcels' for x in cov['terrain_res_m']))}.</p>" if cov.get("terrain_res_m") else ""))
-    parts.append(f"<div class=foot>Generated {time.strftime('%Y-%m-%d %H:%M')} by Acre AI for {_esc(ws.get('name'))}" + (f" · prepared by {_esc(author)}" if author else "")
+    parts.append(f"<div class=foot>Generated {texasday.minute()} by Acre AI for {_esc(ws.get('name'))}" + (f" · prepared by {_esc(author)}" if author else "")
                  + "<br>Every figure is the statewide index's own, counted at the day it was built: an assessment is not a price, a queue is not capacity, "
                  "a planned project is not a bay for a new load, and a read at 0% is one this county is missing. Owner names, mailing addresses and legal descriptions are not printed.</div>")
     parts.append("</div></body></html>")
@@ -1484,7 +1492,7 @@ def county_markdown(c: dict, ws: dict) -> str:
           or ["- No rule set is encoded for this county yet; the engine reads the statutory floors and says so."])
     L += ["", "## What Acre knows here", "", "| Read | Source | Parcels | Share |", "|---|---|---|---|"]
     L += [f"| {r['label']} | {r['source']} | {r['stamped']:,} | {_pctf(r['share'])} |" for r in (cov.get("reads") or [])]
-    L += ["", f"_Generated {time.strftime('%Y-%m-%d')} for {ws.get('name')}. Every figure is the index's own: an assessment is not a price, a queue is not capacity, "
+    L += ["", f"_Generated {texasday.day()} for {ws.get('name')}. Every figure is the index's own: an assessment is not a price, a queue is not capacity, "
           "and a read at 0% is one this county is missing. Owner names and legal descriptions are not printed._"]
     return "\n".join(L) + "\n"
 
@@ -1571,7 +1579,7 @@ def counties_html(c: dict, ws: dict, author: str | None = None) -> str:
                      + "".join(f"<tr><td>{_esc(_gate_label(g))}</td><td>{_esc(str(g.get('value')) if g.get('value') is not None else '—')}</td>"
                                f"<td>{_esc((g.get('severity') or '—').lower())}</td><td>{_esc(g.get('status') or '—')}</td></tr>" for g in gs[:16])
                      + "</table>" if gs else "<p class=mute>No rule set encoded yet; the statutory floors apply.</p>"))
-    parts.append(f"<div class=foot>Generated {time.strftime('%Y-%m-%d %H:%M')} by Acre AI for {_esc(ws.get('name'))}" + (f" · prepared by {_esc(author)}" if author else "")
+    parts.append(f"<div class=foot>Generated {texasday.minute()} by Acre AI for {_esc(ws.get('name'))}" + (f" · prepared by {_esc(author)}" if author else "")
                  + "<br>Every figure is the statewide index's own, counted at the day it was built"
                  + ("" if _facts_only() else ", and no county is ranked here") + ": an assessment is not a price, "
                  "a queue is not capacity, and a read at 0% is one that county is missing. Owner names, mailing addresses and legal descriptions are not printed.</div>")
@@ -1595,7 +1603,7 @@ def counties_markdown(c: dict, ws: dict) -> str:
                for g in x["gates"][:16]]
               or ["- No rule set encoded yet; the statutory floors apply."])
         L.append("")
-    L += [f"_Generated {time.strftime('%Y-%m-%d')} for {ws.get('name')}. "
+    L += [f"_Generated {texasday.day()} for {ws.get('name')}. "
           + ("Every" if _facts_only() else "No county is ranked here: every")
           + " figure is the index's own, an assessment is not a price, a queue is not capacity, and a read at 0% is "
           "one that county is missing. Owner names and legal descriptions are not printed._"]
@@ -1699,8 +1707,8 @@ def packet_markdown(project: dict, parts: list, ws: dict, funnel: dict | None = 
     for i, p_ in enumerate(parts):
         L += ["", "---", ""]
         L.append(p_["md"] if p_.get("md") else f"## {p_['site']['county']} County {p_['site']['apn']}\n\n_This site's memo could not be written; the parcel is no longer in the index._")
-    L += ["", f"_Generated {time.strftime('%Y-%m-%d')} for {ws.get('name')}. Nothing here is a valuation or an offer, and no owner name, "
-          "mailing address or legal description is printed._"]
+    L += ["", f"_Generated {texasday.day()} for {ws.get('name')}. Nothing here is a valuation or an offer, and no "
+          "owner name, mailing address or legal description is printed._"]
     return "\n".join(L) + "\n"
 
 
@@ -1723,14 +1731,6 @@ def _flat(r: dict) -> dict:
         if k in r:
             d[k] = r.get(k)
     return d
-
-
-def _cell(v):
-    """A spreadsheet cell never starts a formula: = + - @ and the tab/CR
-    variants are quoted, so a county name or a note cannot execute in Excel."""
-    if isinstance(v, str) and v[:1] in ("=", "+", "-", "@", "\t", "\r"):
-        return "'" + v
-    return v
 
 
 def _flat_facts(r: dict) -> dict:
@@ -1758,7 +1758,8 @@ def export_rows(rows: list, fmt: str, facts: bool = False) -> tuple[bytes, str, 
         for d in flat:
             if d.get("lon") is None:
                 continue
-            desc = "<br>".join(f"{k}: {v}" for k, v in d.items() if v not in (None, "") and k not in ("lon", "lat"))
+            desc = "<br>".join(f"{k}: {_esc(v)}" for k, v in d.items()
+                               if v not in (None, "") and k not in ("lon", "lat"))
             pm.append(f"<Placemark><name>{_esc(d['county'])} {_esc(d['apn'])}{(' — ' + _esc(d['verdict'])) if d.get('verdict') else ''}</name><description><![CDATA[{desc}]]></description>"
                       f"<Point><coordinates>{d['lon']},{d['lat']},0</coordinates></Point></Placemark>")
         k = ('<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Acre AI sites</name>' + "".join(pm) + "</Document></kml>")
@@ -1986,7 +1987,7 @@ def facts_html(site: dict, ws: dict, author: str | None = None, project: dict | 
                         ("Evidence register", _evidence_html(site))):
         n += 1
         parts.append(f"<h2>{n} · {title}</h2>{body}")
-    parts.append(f"<div class=foot>Generated {time.strftime('%Y-%m-%d %H:%M')} by Acre AI for {_esc(ws.get('name'))}" + (f" · prepared by {_esc(author)}" if author else "")
+    parts.append(f"<div class=foot>Generated {texasday.minute()} by Acre AI for {_esc(ws.get('name'))}" + (f" · prepared by {_esc(author)}" if author else "")
                  + (f"<br>{_esc(kept)}" if (kept := _kept_back(raw)) else "")
                  + "<br>Facts are public records with their source and date; estimates are Acre's reading and say so; items marked confirmation need the "
                  "named authority's answer. A service area is not service, a mapped road is not legal access, a FEMA map is not a drainage study, and an "
@@ -2043,6 +2044,6 @@ def facts_markdown(site: dict, ws: dict) -> str:
     if papers:
         out += ["", "## Documents on file", ""] + [f"- {x}" for x in papers]
     out += ["", "## Outstanding diligence", ""] + [f"1. {p}" for p in site.get("diligence") or []]
-    out += ["", f"_Generated {time.strftime('%Y-%m-%d %H:%M')} by Acre AI for {ws.get('name')}."
+    out += ["", f"_Generated {texasday.minute()} by Acre AI for {ws.get('name')}."
             + (f" {kept}" if (kept := _kept_back(raw)) else "") + "_"]
     return "\n".join(out) + "\n"

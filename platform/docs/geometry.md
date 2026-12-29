@@ -75,7 +75,9 @@ RRC out of reach, the wetlands inventory not on this host — is named on the
 answer ("not measured on this look: slope — nothing subtracted for it"), the
 net is computed from what was measured, and the next look asks again. The
 DEM window is fetched to a temporary file under the cache directory and
-removed.
+removed. One cache serves every customer of a portal, so an answer tells
+the month in which the tract was measured and not the day: the day would
+tell one customer when another had looked at it.
 
 ## What it is not
 

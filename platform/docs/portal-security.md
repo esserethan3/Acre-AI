@@ -276,6 +276,20 @@ pages, `/docs` and `/redoc`, were switched off; and `/ready` named the folder of
 the index on the server, as `/health` did too where no index is there. The list
 is off now, and the two answer without the folder.
 
+## What a browser keeps when a person leaves it, 2026-12-27
+
+Signing out ended the session on the server and drew the sign-in form over the
+page, no more. The form still held the address and the password that had been
+typed into it; behind it stood the last page; and the browser kept the
+person's recent searches, their comparison and the desk's last search (parties'
+names among them), which the next person to sign in there was shown. Signing
+out now forgets all of that and loads the page anew, and so does the sign-in
+of another person than the last (`forget`, `boot` in `static/app.js`; held by
+`smoke_portal.py`). One thing stays: the setting for recordings, which blurs
+people's names and belongs to the machine. Where a login only runs out, the
+same person finds the page as they left it, with what they had typed; anybody
+else finds none of it.
+
 ## Readiness, 2026-09-12
 
 `/health` answered `{"ok": true}` whether or not the parcel index was under

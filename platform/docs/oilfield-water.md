@@ -6887,6 +6887,14 @@ record cites by hash is on `main`.
   (id 52425552833). Its first attempt stood in the checkout step from 01:29 to 01:59 UTC and was ended by the job's
   30-minute limit before any test ran; its second, asked for by hand, ran from 02:00 to 02:19 UTC: every suite and the
   type check passed, in 19.2 minutes, against the 19.1 of run 3860.
+- *2026-12-29, #374:* what a search sentence says with a "no", `76400afd`. `checks.sh` passed in full, ending at 05:05
+  UTC. Its smoke job, tests run 3863 (id 52453689073), passed every step from 05:05 to 05:09 UTC, in 3.5 minutes, on its
+  first attempt. #374 merged with a merge commit, `5b616e36`, at 05:09 UTC. The push that merged it ran the full job,
+  run 3864 (id 52454207841), from 05:09 to 05:35 UTC: every suite and the type check passed, in 25.5 minutes, against
+  the 19.2 of run 3862. The runner was a slower one: each step took between an eighth and two fifths longer, those that
+  the change does not touch as well. That is 4.5 minutes inside the job's limit of 30. Of 153 faults planted in the new
+  rules, every twentieth that can be, 24 were noticed by no check; the six of them that a sentence can show become
+  checks with the next change of the search.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

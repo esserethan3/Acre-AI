@@ -6895,6 +6895,13 @@ record cites by hash is on `main`.
   the change does not touch as well. That is 4.5 minutes inside the job's limit of 30. Of 153 faults planted in the new
   rules, every twentieth that can be, 24 were noticed by no check; the six of them that a sentence can show become
   checks with the next change of the search.
+- *2026-12-29, #375:* what is typed on a page is kept until it is saved, `f79e9bbc`. `checks.sh` passed in full, ending
+  at 10:20 UTC. Its smoke job, tests run 3866 (id 52499855993), passed every step from 10:20 to 10:24 UTC, in 3.9
+  minutes, on its first attempt. #375 merged with a merge commit, `b9c16c2c`, at 10:25 UTC. The push that merged it ran
+  the full job, run 3867 (id 52500637377), from 10:25 to 10:44 UTC: every suite and the type check passed, in 19.5
+  minutes, against the 25.5 of run 3864, whose runner was a slower one. The portal's browser smoke, which holds the
+  pages' new checks, took 4.8 minutes, the ETL suite 8.3 and the tenancy suite 83 seconds. The job ended 10.5 minutes
+  inside its 30-minute limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

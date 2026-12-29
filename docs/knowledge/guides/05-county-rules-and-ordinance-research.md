@@ -9,9 +9,9 @@ call_sheet,ordinance_requests,gate_table,ossf_agents}.py`, `docs/gap-closure-pro
 
 ## What is in it (spec 0.3.0-alpha, generated 2026-09-09)
 
-**Coverage:** all 254 Texas counties. **145** are read from a county or district instrument; **109** were encoded at
-the 30 TAC 285.4 state floor in the 2026-09-09 batch, each with its own order still unread and saying so (every yield
-there is an upper bound).
+**Coverage** (counted 2026-12-29): all 254 Texas counties. **151** stand on lot rules read from a county's or a
+groundwater district's own document, **6** on a local figure that is reported and not verified, and **97** on the 30 TAC
+285.4 state floor alone, each with its own order still unread and saying so (every yield there is an upper bound).
 
 Top-level sections:
 
@@ -27,9 +27,27 @@ Top-level sections:
 Each county carries: `fips`, `name`, `trerc_region`, `primary_aquifers`, `etj_cities`, `groundwater_districts` (with
 type, coverage, and any `live_feed` — URL, poll frequency, `parser_id`, current stage), `special_district_overlays`,
 `lot_size_rules` (one entry per water source × sewer source × overlay, each with `min_lot_acres` and, where it matters,
-`measured_on` gross/net, a density divisor, `stated_min_lot_size` or an averaging floor), `impervious_cover_rules`,
-`platting`, `gates`, `data_sources`, `underwriting_flags` and `completeness` (`pct_verified`, `blocking_unverified`,
-`material_unverified`, `ready_to_score`, `verified_on`, `note`).
+`measured_on` gross/net, a cap on the number of lots (`max_density_divisor`, `max_density_acres_per_lot`),
+`stated_min_lot_size` or an averaging floor), `gcd_lot_rules` (below), `impervious_cover_rules`, `platting`, `gates`,
+`data_sources`, `underwriting_flags` and `completeness` (`pct_verified`, `blocking_unverified`, `material_unverified`,
+`ready_to_score`, `verified_on`, `note`).
+
+A lot rule that holds in a part of its county only carries a mark of the place, and the engine reads the map at the
+tract: `edwards_zone` (in TCEQ's recharge or contributing zone, or in neither), `zone` (the two apart, or `other`),
+`pgma` (the Priority Groundwater Management Area), `lake_band` (a water authority's band around a reservoir). A row
+with `spares_plats_up_to: 5` leaves a plat of up to five lots alone. A mark needs a layer in `data/overlays` that draws
+it; without one the place goes into the note, not into a field.
+
+### A groundwater district's minimum tract
+Some districts let a well be drilled only on a tract of a certain size, which binds a new lot that is to have its own
+well. `data/water/district_rules.yaml` holds what each of its 97 districts asks (`new_lot_tracts`: acres, counties, the
+day from which plats are held to it, the rule), and each county's `gcd_lot_rules` is what the count is made with; a
+check in `test_etl.py` holds the two together. A row never goes into `lot_size_rules`: its readers would take the
+district's figure for the county's own. Where a district asks for more in a place no layer draws (the Upper Trinity's
+five acres where its aquifer is thin, Central Texas' ten in northeast Burnet), `undrawn` says it in words that every
+page tells beside the count. Twelve districts on file set such a minimum. The whole rules of 74 were searched for one on
+2026-12-29; 23 could not be (a site that refused or did not answer, a scan without text, a web page in the document's
+place), and the file's head names them.
 
 ### Every fact carries provenance
 A figure is a node with a value and a `provenance` block:
@@ -47,10 +65,11 @@ min_lot_acres:
     ttl_days: 180
 ```
 
-Across the whole spec (counted 2026-10-28 with `landspec.walk_provenance`): **1,020 cited facts** — 643 VERIFIED, 369
-UNVERIFIED, 7 IN_FLUX, 1 NOT_APPLICABLE; 520 BLOCKING, 496 MATERIAL, 4 ADVISORY; sources mostly primary ordinances
-(479), state rules (240) and statutes (158). TTLs: 365 days (223 facts), 180 (57), down to 30 for fast-moving facts;
-`landspec.audit` currently flags 9 stale facts. `platform/docs/gates.md` (copied as `ref-gates.md`) lists every cited
+Across the whole spec (counted 2026-12-29 with `landspec.walk_provenance`): **1,041 cited facts** — 668 VERIFIED, 368
+UNVERIFIED, 4 IN_FLUX, 1 NOT_APPLICABLE; 533 BLOCKING, 504 MATERIAL, 4 ADVISORY; sources mostly primary ordinances
+(491), state rules (240) and statutes (159). TTLs: 365 days (223 facts), 180 (57), down to 30 for fast-moving facts;
+the 745 without one lapse after 180 days too. `as_of` is the day the source was read, not the day the rule was adopted.
+`landspec.audit` currently flags 7 stale facts. `platform/docs/gates.md` (copied as `ref-gates.md`) lists every cited
 node with its status, severity and document, county by county.
 
 ### How the engine uses it (`landspec.py`)
@@ -104,7 +123,7 @@ individual well with septic?"*
   2026-08-26; Blanco closed when its adopted copy was found at a different path; Travis's conjunctive/disjunctive
   reading of its 3-acre ÷ 4 rule still wants a written interpretation).
 - The 2026-09-09 batch put every remaining county on the state floor with its unread order named, so all 254 score —
-  but **the 109 state-floor counties carry upper bounds**, labelled DO NOT BID until their order is read.
+  but **the 97 counties still there carry upper bounds**, labelled DO NOT BID until their order is read.
 - `platform/docs/ordinance-queue.md` (generated) counts the counties still on statutory floors and the value leads they
   hold, and splits them by whether TCEQ lists their own OSSF order.
 - Per-county status (instrument vs state floor, % verified, blocking items open, the binding well and public-water lot

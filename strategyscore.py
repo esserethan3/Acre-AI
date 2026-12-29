@@ -162,8 +162,12 @@ def row_of(county: str, apn: str, rec: dict) -> dict:
     row: dict = dict(zip(COLUMNS, record_to_row(county, str(apn), rec)))
     row["owner_public"] = f.get("ownership.owner_public")
     row["owner_on_record"] = f.get("ownership.owner_on_record")
-    row["over_trinity_or_edwards"] = bool(f.get("parcel.over_trinity_or_edwards"))
+    over = f.get("parcel.over_trinity_or_edwards")               # None = not looked up, which is not "off the aquifer"
+    row["over_trinity_or_edwards"] = None if over is None else bool(over)
     row["over_edwards_recharge"] = bool(f.get("parcel.over_edwards_recharge"))
+    import landspec, score_to_db as s2d
+    row["places"] = landspec.places_for(s2d.county_for(_spec(), county)[0], rec.get("location.lat"),
+                                        rec.get("location.lon"), _hits)
     return row
 
 
@@ -173,7 +177,7 @@ def _r(v, n=1):
 
 def develop_lots(county: str, apn: str, rec: dict) -> dict:
     """The full develop-and-sell-lots payload for one parcel."""
-    import landscore, score_to_db as s2d
+    import landscore, landspec, score_to_db as s2d
     spec = _spec()
     row = row_of(county, apn, rec)
     cty, provisional = s2d.county_for(spec, county)
@@ -195,7 +199,18 @@ def develop_lots(county: str, apn: str, rec: dict) -> dict:
             "absorption_months_per_lot": fin.get("absorption_months_per_lot"), "absorption_source": fin.get("absorption_source"),
             "supported_sellout_months": fin.get("supported_sellout_months"),
             "products": fin.get("products") or [], "chosen": (fin.get("chosen") or {}).get("product"),
-            "legal_lot_ceiling": (r.get("yield") or {}).get("underwritable_lots")}
+            "legal_lot_ceiling": (r.get("yield") or {}).get("underwritable_lots"),
+            # the groundwater districts' minimum tracts for a new lot's well here, whatever water the count assumed
+            "well_minimums": landspec.well_minimums(cty, parcel),
+            # the lot rules that hold at the tract, for a page that lists them. None where that is not known: a county
+            # scored on the State's floors alone, or one whose rules differ from place to place, with no map read here
+            "rows_here": (None if provisional or (parcel.places is None and landspec.asks_where(cty))
+                          else landspec.rows_here(cty, parcel)),
+            # what a plat of so few lots that the rule spares it may hold (Hays), and how many five- and ten-acre lots
+            # the rule lets one plat have, where it sets a number
+            "small_plat": (r.get("yield") or {}).get("small_plat"),
+            "floor_place": (r.get("yield") or {}).get("floor_place"),
+            "most_lots": {f"{a:g}ac": landspec.most_lots(r.get("yield") or {}, a) for a in (5.0, 10.0)}}
     lots.update(financial_status(comps["financial"], lots))
     if not lots["supported"]:
         # the per-product price comparison is arithmetic on an unsupported sell-out: it stays visible,

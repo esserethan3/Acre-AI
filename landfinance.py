@@ -32,6 +32,7 @@ acquisition task in this project.
 
 from __future__ import annotations
 import math
+from collections.abc import Callable
 from dataclasses import dataclass
 
 from landcost import SiteConditions, cost_stack
@@ -181,10 +182,16 @@ SQFT_PER_ACRE = 43_560.0
 
 def analyse_development(county: dict, *, gross_acres: float, land_value: float | None,
                         net_acres: float, min_lot_ac: float, terrain: str, aquifer: str,
-                        water_source: str, over_edwards_recharge: bool = False) -> dict:
+                        water_source: str, over_edwards_recharge: bool = False,
+                        max_lots: Callable[[float], int | None] | None = None) -> dict:
     """The dsl-2 development test. Returns a dict with `verdict`, `score`
     (None unless supported), `supported`, the chosen product's figures and
-    every product tried, each with its assumptions."""
+    every product tried, each with its assumptions.
+
+    `max_lots(lot_acres)`: the most lots of a size the county's rule lets one plat of the tract have
+    (landspec.most_lots; None = no cap known). A cap on their number can lie under what fits by area: Kendall lets a
+    lot on a well be three acres and a plat have one to every ten, and until 2026-12-29 the test sold 35 five-acre lots
+    on 200 acres there where 20 can be platted, with the land's price spread over all 35."""
     from landcost import road_geometry
     bands = LOT_PRICE_EVIDENCE.get(county["name"], {})
     out = {"net_acres": net_acres, "gross_acres": gross_acres, "products": [],
@@ -217,12 +224,26 @@ def analyse_development(county: dict, *, gross_acres: float, land_value: float |
             out["products"].append({"product": key, "skipped": f"{shown} net acre{'' if one else 's'} "
                                                                f"hold{'s' if one else ''} no {lot_ac:g}-acre lot"})
             continue
-        site = SiteConditions(gross_acres=net_acres, lot_count=lots0, terrain=terrain, aquifer=aquifer,
-                              water_source=water_source, over_edwards_recharge=over_edwards_recharge)
-        lf, std = road_geometry(county, site)
-        row_ft = float(std.get("min_row_ft", 60))
-        row_ac = lf * row_ft / SQFT_PER_ACRE
-        lots = int(max(net_acres - row_ac, 0.0) // lot_ac)
+
+        def laid_out(n: int) -> tuple[float, float, float, int]:
+            """The street of n lots: its feet, its right-of-way in feet and in acres, the lots that fit beside it."""
+            site = SiteConditions(gross_acres=net_acres, lot_count=n, terrain=terrain, aquifer=aquifer,
+                                  water_source=water_source, over_edwards_recharge=over_edwards_recharge)
+            lf, std = road_geometry(county, site)
+            row_ft = float(std.get("min_row_ft", 60))
+            row_ac = lf * row_ft / SQFT_PER_ACRE
+            return lf, row_ft, row_ac, int(max(net_acres - row_ac, 0.0) // lot_ac)
+
+        lf, row_ft, row_ac, by_area = laid_out(lots0)
+        cap = max_lots(lot_ac) if max_lots else None
+        if cap is not None and cap < 1:
+            out["products"].append({"product": key, "skipped":
+                                    f"the county's rule lets no {lot_ac:g}-acre lot be platted here"})
+            continue
+        lots = by_area
+        if cap is not None and cap < by_area:         # the street of the lots that may be platted, not of all that fit
+            lf, row_ft, row_ac, _ = laid_out(cap)
+            lots = cap
         if lots < 1:
             out["products"].append({"product": key, "skipped": "no lot remains after the street right-of-way"})
             continue
@@ -244,7 +265,8 @@ def analyse_development(county: dict, *, gross_acres: float, land_value: float |
             verdict, score = "PENCILS", 55.0 + 45.0 * min(1.0, (mid - required) / max(mid - lo, 1.0))
         supported = sellout <= SUPPORTED_SELLOUT_MONTHS
         out["products"].append({
-            "product": key, "lot_acres": lot_ac, "lots": lots, "street_row_acres": round(row_ac, 1),
+            "product": key, "lot_acres": lot_ac, "lots": lots, "capped": lots < by_area,
+            "street_row_acres": round(row_ac, 1),
             "row_width_ft": row_ft, "street_centreline_lf": round(lf),
             "sellout_months": round(sellout), "phases_of_18_months": int(math.ceil(sellout / 18.0)),
             "cost_per_lot": round(cs["cost_per_lot"]), "carry_total": round(cs["carry"]),

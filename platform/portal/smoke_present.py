@@ -512,6 +512,21 @@ FORM = r"""(async () => {
 })()"""
 
 
+# a tract whose lots are counted, which none of the made-up ones is (they have no measured outline)
+COUNTED = r"""(() => {
+  const real = api;
+  api = async (at, o) => {
+    const s = await real(at, o);
+    if (s && s.overview) s.lot_scenarios = {walk: [], paths: [{
+      path: 'wells beside the lake', min_lot_acres: 1.5, measured: 'net of floodplain', density_divisor: 2,
+      says: ['The district asks more.'], computed: true,
+      products: [{lot_acres: 2.5, lots: 7}, {lot_acres: 10, lots: 3}]}]};
+    return s; };
+  window.__real = () => { api = real; return true; };
+  return true;
+})()"""
+
+
 def _wrong(x: str, dev: bool) -> str:
     own = SAID.sub("", x)
     for rx, t in ((BLANK, x), (BID, x), (SCORING, own), *([(OIL, SAID_OIL.sub("", own))] if dev else [])):
@@ -1100,6 +1115,13 @@ class Room:
                 what = f"it does not say “{'”, “'.join(lost)}”"
             self.held(not what, f"{page} opens and says only what the mode shows ({len(lines)} lines"
                                 f"{what and '; ' + what})")
+        if self.dev:                                      # (the oilfield mode shows no lot arithmetic)
+            st.ev(COUNTED); told = ["\n".join(self.look(p)["lines"]) for p in (site, "#/compare")]; st.ev("__real()")
+            here = [x for t in told for x in t.split("\n") if "beside the lake" in x or "asks more" in x]
+            self.held("wells beside the lake — minimum lot 1.5 ac net of floodplain; lots no more than the acreage "
+                      "÷ 2" in told[0] and "The district asks more." in told[0]
+                      and "wells beside the lake, 1.5 ac minimum: 2.5 ac 7 · 10 ac 3" in told[1],
+                      f"a lot rule is told with its half acres, its measure and what it says besides ({here})")
         # what is wider than the window can be reached inside its own table; the page itself does not slide
         wide = []
         for width, seen in ((1024, ["#/searches", site]), (390, ["#/searches", "#/reports", "#/settings", "#/team",

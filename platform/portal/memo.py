@@ -845,7 +845,7 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
     acq = (price.get("estimated_acquisition") or {}); imp = (price.get("comparable_implied_value") or {})
     fits_rows = "".join(f"<tr><th>{_esc(f['persona'])}</th><td>{_esc(f.get('line') or '')}</td></tr>" for f in site.get("fits") or [])
     gates = site.get("gates") or {}
-    gate_rows = "".join(f"<tr><td><code>{_esc(g['path'])}</code></td>"
+    gate_rows = "".join(f"<tr><td><code>{_esc(g['path'])}</code>{', ' + _esc(g['place']) if g.get('place') else ''}</td>"
                         f"<td>{'—' if g.get('value') is None else _esc(str(g['value'])[:60])}</td>"
                         f"<td>{_esc(g.get('status') or '—')}</td><td>{_esc(g.get('as_of') or '—')}</td></tr>"
                         for g in gates.get("load_bearing") or [])
@@ -1411,10 +1411,12 @@ def county_html(c: dict, ws: dict, author: str | None = None) -> str:
                      + (f" {st['verified_nodes']} of {st['cited_nodes']} cited nodes are verified." if st.get("cited_nodes") else "") + "</p>")
         if st.get("lot_rules"):
             parts.append("<table><tr><th>Lot on</th><th>Minimum</th><th>Measured</th><th>From</th></tr>"
-                         + "".join(f"<tr><td>{_esc((r.get('water') or '').replace('_', ' '))} · {_esc((r.get('sewer') or '').replace('_', ' '))}</td>"
-                                   f"<td>{_num(r.get('acres'), 2)} acres</td><td>{_esc(r.get('measured_on') or 'gross')}</td>"
+                         + "".join(f"<tr><td>{_esc((r.get('water') or '').replace('_', ' '))} · {_esc((r.get('sewer') or '').replace('_', ' '))}"
+                                   f"{', ' + _esc(r['place']) if r.get('place') else ''}</td>"
+                                   f"<td>{_num(r.get('acres'), 2)} acres</td><td>{_esc((r.get('measured_on') or 'gross').replace('_', ' '))}</td>"
                                    f"<td class=mute>{_esc((r.get('source_type') or '').replace('_', ' '))}"
                                    f"{(' · ' + _esc(r['as_of'])) if r.get('as_of') else ''}</td></tr>" for r in st["lot_rules"]) + "</table>")
+        parts += [f"<p>The groundwater district asks {_esc(w['said'])}.</p>" for w in st.get("well_minimums") or []]
     if gates:
         parts.append("<table><tr><th>Rule</th><th>Value</th><th>Weight</th><th>Status</th><th>Source</th></tr>"
                      + "".join(f"<tr><td>{_esc(_gate_label(g))}</td><td>{_esc(str(g.get('value')) if g.get('value') is not None else '—')}</td>"
@@ -1484,9 +1486,11 @@ def county_markdown(c: dict, ws: dict) -> str:
     st = c.get("rules") or {}
     if st.get("encoded"):
         L += [f"- Standing: **{st.get('standing')}**. {st.get('note')}", ""]
-        L += [f"- minimum lot on {(r.get('water') or '').replace('_', ' ')} with {(r.get('sewer') or '').replace('_', ' ')}: "
-              f"{_num(r.get('acres'), 2)} acres, measured {r.get('measured_on') or 'gross'} ({(r.get('source_type') or '').replace('_', ' ')})"
-              for r in (st.get("lot_rules") or [])] + [""]
+        L += [f"- minimum lot on {(r.get('water') or '').replace('_', ' ')} with {(r.get('sewer') or '').replace('_', ' ')}"
+              f"{', ' + r['place'] if r.get('place') else ''}: {_num(r.get('acres'), 2)} acres, measured "
+              f"{(r.get('measured_on') or 'gross').replace('_', ' ')} ({(r.get('source_type') or '').replace('_', ' ')})"
+              for r in (st.get("lot_rules") or [])]
+        L += [f"- the groundwater district asks {w['said']}" for w in st.get("well_minimums") or []] + [""]
     L += ([f"- {rule_said(g)} ({(g.get('severity') or '').lower()}, {g.get('status') or 'unverified'}) — "
            f"{g.get('source') or 'no source on file'}" for g in gates[:24]]
           or ["- No rule set is encoded for this county yet; the engine reads the statutory floors and says so."])
@@ -1869,10 +1873,11 @@ def _scenario_html(site: dict) -> str:
         out.append(f"<p><b>Lot counts held back:</b> {_esc(lot.get('held_why') or '')}.</p>")
     else:
         for p in lot.get("paths") or []:
-            head = (f"<h3>{_esc(p['path'])} — minimum lot {p['min_lot_acres']:g} ac"
+            head = (f"<h3>{_esc(p['path'])} — minimum lot {p['min_lot_acres']:g} ac{' ' + _esc(p['measured']) if p.get('measured') else ''}"
                     + (f"; lots no more than the acreage ÷ {p['density_divisor']:g}" if p.get("density_divisor") else "") + "</h3>")
             said = p.get("passage") or (f"The rule's wording is not quoted on file: read it at {p['source']}" if p.get("source") else "")
-            body = f"<p class=mute>{_esc(said)}{(' (read ' + _esc(p['as_of']) + ')') if p.get('as_of') else ''}</p>"
+            body = ("".join(f"<p>{_esc(x)}</p>" for x in p.get("says") or [])
+                    + f"<p class=mute>{_esc(said)}{(' (read ' + _esc(p['as_of']) + ')') if p.get('as_of') else ''}</p>")
             if p.get("computed") and p.get("products"):
                 rows = "".join(f"<tr><td>{x['lot_acres']:g} ac</td><td class=n>{x['lots']:,}</td><td class=n>{x['street_row_acres']:,.1f}</td><td class=n>{x['street_centreline_lf']:,}</td>"
                                f"<td class=mute>{'capped by the rule' if x.get('cap_binds') else ''}</td></tr>" for x in p["products"])
@@ -2023,9 +2028,14 @@ def facts_markdown(site: dict, ws: dict) -> str:
         if lot.get("held"):
             out += ["", f"Lot counts held back: {lot.get('held_why') or ''}."]
         for p in [] if lot.get("held") else lot.get("paths") or []:
-            out += ["", f"### {p['path']} — minimum lot {p['min_lot_acres']:g} ac" + (f"; lots no more than the acreage ÷ {p['density_divisor']:g}" if p.get("density_divisor") else ""), ""]
+            out += ["", f"### {p['path']} — minimum lot {p['min_lot_acres']:g} ac{' ' + p['measured'] if p.get('measured') else ''}"
+                    + (f"; lots no more than the acreage ÷ {p['density_divisor']:g}" if p.get("density_divisor") else ""), ""]
+            for x in p.get("says") or []:
+                out += [x, ""]
             if p.get("passage"):
                 out += [f"> {p['passage']}", ""]
+            elif p.get("source"):
+                out += [f"The rule's wording is not quoted on file: read it at {p['source']}", ""]
             if p.get("computed") and p.get("products"):
                 out += ["| Lot | Lots | Street ROW ac | Street ft |", "|---|---|---|---|"]
                 out += [f"| {x['lot_acres']:g} ac | {x['lots']:,}{' (capped by the rule)' if x.get('cap_binds') else ''} | {x['street_row_acres']:,.1f} | {x['street_centreline_lf']:,} |" for x in p["products"]]

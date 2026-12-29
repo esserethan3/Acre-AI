@@ -87,6 +87,7 @@ import packedrows                                                          # noq
 import sdrwell                                                             # noqa: E402
 from personas import fits, fit_line                                       # noqa: E402
 import industrialscore as isc                                             # noqa: E402
+import landspec                                                          # noqa: E402
 import strategyscore as sts                                              # noqa: E402
 from pricecard import price_card, load_market, market_path                # noqa: E402
 import values                                                             # noqa: E402
@@ -745,6 +746,22 @@ def _gates(county: str) -> list:
     return _gates_cache[county]
 
 
+def _rules_at(gates: list, county: str, here: list[str] | None) -> list:
+    """A county's rule items as a tract's page lists them: without the lot rules that are written for another part of the
+    county (`here`: the ones that hold at the tract, landspec.rows_here; None = not known), and with the place of one
+    that holds in a part only, in words (`place`)."""
+    out = []
+    for g in gates:
+        m = re.match(r"((lot_size_rules|gcd_lot_rules)\[(\d+)\])", str(g.get("path") or ""))
+        if m is None:
+            out.append(g)
+        elif here is None or m[1] in here:
+            rows = (_county_rules(county) or {}).get(m[2]) or []
+            place = landspec.rule_place(rows[int(m[3])]) if int(m[3]) < len(rows) else None
+            out.append({**g, "place": place} if place else g)
+    return out
+
+
 _rules_cache: dict = {}
 
 
@@ -906,7 +923,8 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None, 
     pc = price_card({"acres": ac, "land_value": rec.get("parcel.land_value"), **(bands.get(apn) or {})}, mk, dev_score=sc.get("score"))
     gates = _gates(county)
     unverified = [g for g in gates if (g.get("status") or "") != "VERIFIED"]
-    load_bearing = [g for g in gates if str(g.get("severity") or "").upper() in ("MATERIAL", "BLOCKING")]
+    load_bearing = _rules_at([g for g in gates if str(g.get("severity") or "").upper() in ("MATERIAL", "BLOCKING")], county,
+                             ((dsl or {}).get("lots") or {}).get("rows_here"))
     if present.ON:
         load_bearing = present.named_lots(load_bearing, _county_rules(county))
     subs = {k: {"value": getattr(v, "value", None), "confidence": getattr(v, "confidence", None),
@@ -3006,8 +3024,12 @@ def _present_extras(out: dict, county: str) -> dict:
     in the oilfield presentation, the oilfield lens with the water section's oilfield rows first."""
     c = out.get("county") or county
     out["records"] = present.recordstatus.county(c)
-    out["lot_rules"] = present.lot_rules(_county_rules(c))
-    out["rule_rows"] = present.rule_rows(out.get("gates"), out["lot_rules"])
+    lots = ((out.get("strategy_scores") or {}).get(sts.STRATEGY) or {}).get("lots") or {}
+    wells = lots.get("well_minimums")
+    if wells is None:                   # (no lot count was made for it: every district's of the county's record)
+        wells = landspec.well_minimums(_county_rules(c) or {})
+    out["lot_rules"] = present.lot_rules(_county_rules(c), wells, lots.get("rows_here"))
+    out["rule_rows"] = present.rule_rows(out.get("gates"), out["lot_rules"], wells)
     out["checklist"] = present.checklist(out)
     out["lot_scenarios"] = present.lot_scenarios(out)
     present.all_thresholds(out)         # every application threshold of the district, each as its rule
@@ -6132,10 +6154,21 @@ def county_rules_fingerprint(county: str) -> dict:
     lot = sorted(((r_.get("water_source") or "", (r_.get("min_lot_acres") or {}).get("value"),
                    ((r_.get("min_lot_acres") or {}).get("provenance") or {}).get("source_type") or "")
                   for r_ in (rules.get("lot_size_rules") or [])), key=lambda t: t[0])
+    # the groundwater districts' minimum tracts for a new lot's well: in the print only where the record holds one, since
+    # a key more in every county's would tell all their followers of a change that nobody made
+    wells = [(w["district"], w["acres"], w["aquifer"] or "") for w in landspec.well_minimums(rules)]
+    # the minimums as a follower is told them: a water source whose figure hangs on where the tract lies, by its range
+    said = []
+    for water in dict.fromkeys(w for w, v, _ in lot if v is not None):
+        of, name = [v for w, v, _ in lot if w == water and v is not None], water.replace("_", " ")
+        by_place = any(landspec.rule_place(r_) for r_ in rules.get("lot_size_rules") or [] if r_.get("water_source") == water)
+        said += ([f"{name} {min(of):g} to {max(of):g} acres by where the tract lies"] if by_place and len(set(of)) > 1
+                 else [f"{name} {v} acres" for v in of])
     gates = _gates(county)
     ok = sum(1 for g in gates if (g.get("status") or "") == "VERIFIED")
-    return {"standing": county_rules_flag(county), "lot": lot, "nodes": len(gates), "verified": ok,
-            "print": json.dumps({"s": county_rules_flag(county), "l": lot, "n": len(gates), "v": ok}, sort_keys=True)}
+    seen = {"s": county_rules_flag(county), "l": lot, "n": len(gates), "v": ok, **({"w": wells} if wells else {})}
+    return {"standing": county_rules_flag(county), "lot": lot, "said": said, "wells": wells, "nodes": len(gates), "verified": ok,
+            "print": json.dumps(seen, sort_keys=True)}
 
 
 def county_rules_flag(county: str) -> str:
@@ -6177,7 +6210,7 @@ def county_rules_standing(county: str) -> dict:
         m = r_.get("min_lot_acres") or {}
         pv = m.get("provenance") or {}
         lot.append({"water": r_.get("water_source"), "sewer": r_.get("sewer_source"),
-                    "acres": m.get("value"), "measured_on": r_.get("measured_on") or "gross",
+                    "acres": m.get("value"), "measured_on": r_.get("measured_on") or "gross", "place": landspec.rule_place(r_),
                     "source_type": pv.get("source_type"), "as_of": pv.get("as_of")})
         if pv.get("source_type") not in (None, "state_rule"):
             floor_only = False
@@ -6211,7 +6244,8 @@ def county_rules_standing(county: str) -> dict:
             "recovery_status": rec.get("status"),
             "documents_required": list(rec.get("documents_required") or []),
             "county_instrument_read": (True if read is None and not floor_only else bool(read)),
-            "lot_rules": lot, "cited_nodes": len(gates), "verified_nodes": ok,
+            "lot_rules": lot, "well_minimums": landspec.well_minimums(rules),
+            "cited_nodes": len(gates), "verified_nodes": ok,
             "confidence": round(ok / len(gates), 2) if gates else None,
             "note": ("Read from this county's own instrument, so the minimum is the county's own figure."
                      if not floor_only else

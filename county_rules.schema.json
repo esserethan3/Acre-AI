@@ -75,15 +75,32 @@
       },
 
       "LotSizeRule": {
-        "description": "Minimum lot area. Engine takes the MAX across all applicable rules.",
+        "description": "Minimum lot area. Engine takes the MAX across all applicable rules: those that hold at the tract (landspec.rule_holds) for its water and its wastewater.",
         "type": "object",
         "properties": {
           "water_source": { "enum": ["individual_well", "centralized_groundwater", "public_water_ccn", "surface_water", "rainwater_only", "any"] },
           "sewer_source": { "enum": ["ossf_septic", "public_sewer", "centralized_wwtp", "any"] },
-          "overlay": { "type": "string", "description": "e.g. edwards_recharge_zone, trinity_western_watershed, null" },
+          "overlay": { "type": "string", "description": "A part of the county in words that no code asks of a tract, e.g. trinity_or_edwards_aquifer_supplied. The four marks below are asked." },
+          "edwards_zone": { "type": "boolean", "description": "true: the rule holds in TCEQ's Edwards Aquifer recharge or contributing zone; false: outside both." },
+          "zone": { "enum": ["edwards_recharge", "edwards_contributing", "other"], "description": "The rule holds in this zone alone; other = in neither." },
+          "pgma": { "const": true, "description": "The rule holds in a Priority Groundwater Management Area alone." },
+          "lake_band": { "type": "string", "description": "The rule holds within this band of data/overlays/lake_bands.geojson (its BAND)." },
+          "spares_plats_up_to": { "type": "integer", "minimum": 1, "description": "A plat of this many lots or fewer is not held to the rule, only to the county's others." },
           "min_lot_acres": { "$ref": "#/$defs/Fact" },
           "density_formula": { "type": "string", "description": "Alternative expression, e.g. 'max_lots = floor(gross_acres / 4)'" },
-          "measured_on": { "enum": ["gross", "net_of_easements", "net_developable"], "default": "gross" }
+          "measured_on": { "type": "string", "pattern": "^(gross$|net_|suitable_|usable_)", "default": "gross", "description": "What the county's acre counts: gross, or what is left once the things named are taken out (net_of_easements, net_of_floodplain ...)." }
+        }
+      },
+
+      "DistrictLotRule": {
+        "description": "A groundwater district's minimum tract for the well of a new lot (County.gcd_lot_rules). Kept apart from lot_size_rules, whose rows are the county's own; landspec.lot_rules_at reads both, and the larger figure is a new lot's floor. It does not make a lot that stands already a sub-minimum one.",
+        "allOf": [{ "$ref": "#/$defs/LotSizeRule" }],
+        "required": ["district", "water_source", "min_lot_acres"],
+        "properties": {
+          "district": { "type": "string", "description": "The district's name as groundwater_districts writes it: the row holds where that district reaches the parcel." },
+          "aquifer": { "enum": ["trinity"], "description": "The rule is for wells into this aquifer alone. It holds until a parcel is known to lie off it." },
+          "platted_since": { "type": "string", "format": "date", "description": "The day from which a plat is held to it. Left out where every new well is, whatever the plat's day." },
+          "undrawn": { "type": "string", "description": "In words that follow 'the district asks': where it asks for more, and no layer here draws the place." }
         }
       },
 
@@ -159,6 +176,7 @@
           "special_district_overlays": { "type": "array", "items": { "type": "string" } },
           "platting": { "$ref": "#/$defs/PlattingRegime" },
           "lot_size_rules": { "type": "array", "items": { "$ref": "#/$defs/LotSizeRule" } },
+          "gcd_lot_rules": { "type": "array", "items": { "$ref": "#/$defs/DistrictLotRule" } },
           "impervious_cover_rules": { "type": "array", "items": { "$ref": "#/$defs/ImperviousCoverRule" } },
           "gates": { "type": "array", "items": { "$ref": "#/$defs/Gate" } },
           "etj_cities": { "type": "array", "items": { "type": "string" } },

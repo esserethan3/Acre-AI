@@ -865,11 +865,15 @@ def score_financial(county: dict, parcel: Parcel, yb: dict) -> SubScore:
     s, drivers, pens, conf = 60.0, [], [], 1.0
     evid: list = []
     ul = yb.get("underwritable_lots")
+    if ul == 0:                       # (until 2026-12-29 it took a rule of thumb's 48, over a one-lot tract's 25)
+        pens.append("no new lot by right: the usable acres are under what the rule asks of one")
     gross = parcel.gross_acres or 0.0
-    if ul and parcel.land_value and gross > 0:
+    if ul is not None and parcel.land_value and gross > 0:
         from landfinance import analyse_development
-        sf = parcel.sfha_fraction if parcel.flood_measured else 0.0
+        from landspec import most_lots
+        sf = min(max(parcel.sfha_fraction, 0.0), 1.0) if parcel.flood_measured else 0.0
         st = parcel.slope_over15_share
+        st = min(max(st, 0.0), 1.0) if st is not None else None
         net = gross * (1.0 - sf) * (1.0 - (st or 0.0))
         evid.append(ev("gross acres", round(gross, 1), "measured", "parcel polygon / appraisal roll"))
         evid.append(ev("less 1% floodplain", round(gross * sf, 1) if parcel.flood_measured else None,
@@ -882,18 +886,31 @@ def score_financial(county: dict, parcel: Parcel, yb: dict) -> SubScore:
                        "gross × (1 − floodplain share) × (1 − share over 15%); wetlands, easements and corridors not subtracted"))
         a = analyse_development(county, gross_acres=gross, land_value=parcel.land_value, net_acres=net,
                                 min_lot_ac=float(yb.get("min_buildable_lot_ac") or yb.get("state_floor_ac") or 1.0),
+                                max_lots=lambda acres: most_lots(yb, acres),
                                 terrain=_terrain_class(parcel.avg_slope_pct),
                                 aquifer=(county.get("primary_aquifers") or ["Trinity"])[0].split()[0],
                                 water_source=parcel.water_strategy, over_edwards_recharge=parcel.over_edwards_recharge)
+        # The floor the count is worked with, which is not always the smallest lot: 40 acres on wells in Kendall make
+        # four lots at one to ten acres, though each may be three, and this line said they were 40 ÷ 3.
+        floor, least = yb.get("county_floor_ac") or 0.0, yb.get("min_buildable_lot_ac") or 0.0
+        few = yb.get("small_plat")
+        whose = (f"minimum tract of the {yb['floor_district']} for a new lot's well" if yb.get("floor_district")
+                 else "county minimum" if least >= floor or few else "a lot that the county's rule counts by")
         evid.append(ev("legal lot ceiling (minimum lot size)", ul, "estimated",
-                       f"usable acres ÷ the {yb.get('min_buildable_lot_ac')} ac county minimum — a ceiling, not a product"))
+                       f"usable acres ÷ the {floor:g} ac {whose}"
+                       + (f" {yb['floor_place']}" if yb.get("floor_place") else "") + " — a ceiling, not a product"
+                       + (f"; a plat of up to {few['most']} lots is held to {few['acres']:g} ac a lot" if few else
+                          f"; a single lot may be {least:g} ac" if least < floor else "")
+                       + (f"; the district asks {yb['floor_undrawn']}" if yb.get("floor_undrawn") else "")))
         for pr in a.get("products", []):
             if "lots" not in pr:
                 evid.append(ev(f"{pr['product']} lot product", None, "assumed", "", pr.get("skipped", "")))
                 continue
             evid.append(ev(f"{pr['lot_acres']:g}-acre lots after streets", pr["lots"], "estimated",
                            f"net acres less {pr['street_row_acres']:,} ac of {pr['row_width_ft']:.0f} ft right-of-way "
-                           f"(cost model's centreline estimate), ÷ {pr['lot_acres']:g} ac"))
+                           f"(cost model's centreline estimate), ÷ {pr['lot_acres']:g} ac"
+                           + (f"; no more than the {pr['lots']:,} the rule lets a plat have"
+                              if pr.get("capped") else "")))
             evid.append(ev(f"{pr['lot_acres']:g}-acre sell-out, months", pr["sellout_months"], "assumed",
                            a["absorption_source"] + f" × {pr['lots']:,} lot{'' if pr['lots'] == 1 else 's'}; "
                            f"{pr['phases_of_18_months']} phase{'' if pr['phases_of_18_months'] == 1 else 's'} of 18 "
@@ -915,7 +932,7 @@ def score_financial(county: dict, parcel: Parcel, yb: dict) -> SubScore:
                        "and the band widened"))
         return SubScore("financial", None, drivers, pens, 0.0, evid, a)
 
-    if ul and not parcel.land_value:
+    if ul is not None and not parcel.land_value:
         # No land basis -> no economic verdict, only a yield heuristic. See
         # FINANCIAL_NO_BASIS_BASE for why it is anchored low and unconfident.
         s = FINANCIAL_NO_BASIS_BASE

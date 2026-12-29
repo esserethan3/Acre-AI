@@ -279,6 +279,34 @@
 #                                  would grant an exception where the tract is
 #                                  smaller than a circle of radius line_ft, and
 #                                  moves no score
+#   new_lot_tracts                 the smallest tract that a well may be drilled on
+#                                  for a lot platted today, where the rules set
+#                                  one: a list, one row a case. acres; counties,
+#                                  those it binds in; since, the day from which, or
+#                                  after which, a plat is held to it, where the
+#                                  rules name one; aquifer or where, what it turns
+#                                  on where it does not bind every such well there;
+#                                  drawn: false, no layer here draws that part, and
+#                                  the county's own record says it in words
+#                                  (gcd_lot_rules, `undrawn`); rule; how, what else
+#                                  the rule says. Every other row is in the count
+#                                  of lots on private wells: as the county's
+#                                  gcd_lot_rules in county_rules.yaml, or as the
+#                                  county's own rule where that asks as much.
+#                                  counted: false is a row that is in no count,
+#                                  with the reason in how. A check in test_etl.py
+#                                  holds the two files together. On 2026-12-29 the
+#                                  whole rules of 74 districts were searched for
+#                                  one. The other 23 were looked at only as far as
+#                                  this file and the kept passages tell of them:
+#                                  not read, because the site refused or did not
+#                                  answer: Brazoria, Brewster, Crockett, Gonzales,
+#                                  Guadalupe, Hays Trinity, Kimble, Lone Star,
+#                                  Middle Pecos, North Texas, Reeves, South Plains;
+#                                  scans without text: Clear Fork, Coke, Garza,
+#                                  Lone Wolf, Red Sands, Starr; a web page in the
+#                                  document's place: Gateway, Lipan-Kickapoo, Live
+#                                  Oak, Mesa, San Patricio
 # Nothing here is a permit. A district's board decides every operating
 # permit; a value below is the ceiling its own rules state.
 as_of: "2026-09-17"
@@ -1011,6 +1039,11 @@ districts:
     curtailment_in_brief:
       says: "where a desired future condition calls for it the Board lowers the production allowable per contiguous acre of Operating Permits, step by step and never below the true allowable, and only then cuts Historic Use Permits by an equal percentage (Rule 5.4); in a year of extreme drought or worse on the U.S. Drought Monitor it may instead raise production for all permittees by resolution (Rule 5.10)"
       ask: "whether a reduction under Rule 5.4, or a drought increase under Rule 5.10, is in force"
+    new_lot_tracts:
+      - acres: 2
+        counties: [Ellis, Hill, Johnson, Somervell]
+        rule: Rule 4.4(a), for every well drilled after May 15, 2017
+        how: two acres for each household on a well that serves several
     source_title: "Prairielands Groundwater Conservation District, District Rules for Water Wells in Ellis, Hill, Johnson, and Somervell Counties, Texas, As Amended and Effective on August 17, 2026 (166 pages)"
     source_url: "https://www.prairielandsgcd.org/wp-content/uploads/2026/11/Prairielands-GCD-Rules-w-appendixes-as-Adopted-August-17-2026.pdf"
     as_of: "2026-08-17"
@@ -1106,6 +1139,11 @@ districts:
     curtailment_in_brief:
       says: "after notice and hearing the District may by order stop granting new Operating Permits where groundwater is insufficient, and it reserves the right to reduce what Operating and Grandfather Permits hold, Operating Permits first (Rule 3.2(b)); in a management zone whose production exceeds the water available the Board cuts every permittee proportionally by resolution, Operating Permits first, each class by an equal percentage (Rules 8.2 and 8.3)"
       ask: "whether an order under Rule 3.2(b) or a proportional adjustment under Rule 8.3 is in force"
+    new_lot_tracts:
+      - acres: 5
+        counties: [Bosque, Coryell]
+        since: "2026-09-11"
+        rule: Rule 7.4(b) and (c) with Section 2 of Appendices A and B, in the two counties' management zones
     source_title: "Middle Trinity Groundwater Conservation District Rules, which the District's site lists as amended and adopted on November 5, 2026 (64 pages)"
     source_url: "https://www.middletrinitygcd.org/s/Middle_Trinity_GCD_Adopted_Rule_Revisions_-_November_5_2026.pdf"
     as_of: "2026-11-05"
@@ -1172,16 +1210,19 @@ districts:
     historic_use_acreage_cannot_be_counted_twice: "Rule 5.1(d): if contiguous controlled acreage associated with a Historic Use Permit is later used by someone else to produce groundwater, or by the holder under an Operating Permit, the District reduces the Historic Use authorisation by the Rule 5.2 allowable for each such acre. The same acre does not support two allocations"
     a_historic_use_permit_can_block_new_production: "Rule 5.2(c): where a Historic Use Permit already authorises more than the Rule 5.2 allowable for the contiguous controlled acreage, the well is NOT eligible for additional production under an Operating Permit until the applicant secures enough further contiguous acres to qualify, or the Board authorises it under Rule 5.5"
     acreage_basis: "contiguous controlled acre — acreage owned or leased for the right to produce groundwater"
-    applies_to: "operating permits; retail public utilities under Rule 5.3"
+    applies_to: "operating permits; for a retail public utility Rule 5.3 counts the acreage within its CCN or corporate boundaries as the contiguous controlled acreage"
     exempt_gpd: 25000
+    exempt_note: "Rule 3.1(a) exempts from permits, fees and metering by use first. (1): a well 'of any size or capacity used solely for domestic use'. (4): a well for livestock, poultry or agriculture drilled or approved on or after September 1, 2026, at 'not more than 17.36 gallons per minute' (25,000 gallons a day) on a tract larger than 10 acres, or at 'not more than 8 gallons per minute' on a tract of the minimum size; the older ones are exempt at any capacity (2). For any other use only a well drilled or approved before September 1, 2026, at 17.36 gallons a minute or less, is exempt (3), so a new one needs a permit whatever it makes. A retail public utility's well never is exempt (3.1(f)). A new exempt well is registered all the same and keeps the minimum tract and the spacing of Section 4 (3.1(e))"
     min_tract_acres: 2
-    spacing: "50 ft from the property line, 150 ft from any registered well; 5-acre minimum lots from 2027 where the Trinity thins to 60 ft or less (western Wise County)"
+    min_tract_note: "Rule 4.3(h): 'The default minimum tract size for a new or substantially altered well is two (2) acres. However, the minimum tract size is five (5) acres for: (1) any tract where the total average thickness of all layers of the Trinity Aquifer is less than or equal to sixty (60) feet' by the state's model of the aquifer or evidence the District accepts, and '(2) Any other tract located both inside the District and on the western side of a line defined by' that thickness. One well for each such number of acres (4.3(d)), and the acreage is kept or the well may be cut back or plugged (4.3(e))"
+    spacing: "Rule 4.3(a), by the most a well can produce as equipped, from then-existing registered or permitted wells and approved well sites, and from the nearest property line: 8 gpm or less, 150 and 50 feet; over 8 to 17.36, 300 and 100; over 17.36 to 30, 500 and 150; over 30 to 50, 1,000 and 250; over 50 to 80, 1,750 and 500; over 80 to 100, 2,500 and 750; over 100 to 150, 3,250 and 1,000; over 150, 4,000 and 1,250. The distance from other wells does not bind where the two are 100 feet or more apart in depth (4.3(c)). A retail public utility measures from its CCN or political boundary (4.3(g)). Rule 4.1 leaves wells already drilled lawfully as they are until they are substantially altered"
     spacing_in_brief:
-      says: "a well stands 50 feet from the property line and 150 feet from any registered well, and from 2027 a lot is at least 5 acres where the Trinity thins to 60 feet or less, in western Wise County"
+      says: "a new well that can produce 8 gallons a minute or less stands 50 feet from the property line and 150 feet from other registered or permitted wells, and a larger one further by its capacity, up to 1,250 and 4,000 feet above 150 gallons a minute (Rule 4.3(a)); its tract is at least 2 acres, and 5 where all layers of the Trinity Aquifer are together 60 feet thick or less and everywhere west of that line (Rule 4.3(h))"
       line_ft: 50
-      line_for: "a well"
-    fields_not_re_read_in_this_pass: "applies_to, exempt_gpd, min_tract_acres, spacing and export are carried from the earlier reading of the 2021 rules and were not re-verified against the current document; only Rules 5.1 and 5.2 were re-read here"
-    export: "groundwater transport fee (Rule 6.2); transportation out of the district under Section 7"
+      line_for: "a well of 8 gallons a minute or less"
+      ask: "whether this tract lies where its rules ask 5 acres for a well (Rule 4.3(h)), a line they describe and do not map"
+    put_right_on_2026_12_29: "until then applies_to, exempt_gpd, min_tract_acres, spacing and export were carried from an earlier reading and said not to have been checked against the rules as adopted August 27, 2026. Read in them now. The spacing given was that of the smallest wells alone, and the five acres were told as coming 'from 2027' and 'in western Wise County': the rules ask them now and name no county, and January 1, 2027 is the day before which a preliminary plat had to be handed in for an exception (Rule 4.5(f))"
+    export: "Rule 6.2: a surcharge on groundwater used outside the District, on top of the fee for use inside it, set each year by the Board at no more than 20 cents a thousand gallons, that limit rising three percent each January 1 from 2024. Section 7: whoever exports registers the well, has a permit where one is needed, pays and reports; water that a retail public utility moves within one service area is spared where most of the area and of the use lie inside the District (7.1(b))"
     curtailment: "Rule 5.4, Pumping Reductions and Other Aquifer Management Measures: no drought stage or moratorium is set, and drought appears only of the drought contingency plans other law asks of some users. A cut comes by order of the Board. Where well interference, a shortage or a desired future condition calls for it the Board shall 'impose additional limitations on the production of groundwater from that aquifer, layer of an aquifer, or other management zone or implement unique well spacing, minimum tract size, or production allowable per contiguous controlled acre requirements' (5.4(a)), weighing an estimate of exempt and permitted production against the Modeled Available Groundwater. Operating Permits are cut first: 'the Board shall first reduce production under Operating Permits by reducing the annual production allowable per contiguous controlled acre', step by step from the initial values of Rule 5.2, and 'under no circumstances may the Board reduce the annual production allowable per contiguous controlled acre for any aquifer or layer of an aquifer below the true annual production allowable per contiguous controlled acre for that aquifer or layer of an aquifer' (5.4(b), the floor under the_board_may_reduce_it_but_not_below_the_mag_share here). Only at that floor are Historic Use Permits cut, 'reducing the amount authorized under each on an equal percentage basis' (5.4(c)). With a reduction the Board may widen well spacing and raise the minimum tract size (5.4(d)), across the District or for a management zone (5.4(e)), and it acts 'by order of the Board under this rule only after notice and hearing in the manner of a rulemaking hearing under these rules' (5.4(g)). Whether an order under Rule 5.4 is in force was not read here: an order is outside the rules"
     curtailment_in_brief:
       says: "by order after a rulemaking hearing the Board lowers the production allowable per contiguous acre of Operating Permits, step by step and never below the true allowable, and only then cuts Historic Use Permits by an equal percentage, across the District or in a management zone, where well interference, a shortage or a desired future condition calls for it (Rule 5.4)"
@@ -1202,6 +1243,19 @@ districts:
     figure_range:
       most_afy_per_acre: 0.7672
       turns_on: the aquifer a well here is completed in and its thickness at the tract
+    new_lot_tracts:
+      - acres: 2
+        counties: [Hood, Montague, Parker, Wise]
+        rule: Rule 4.3(h), which Rule 3.1(e) asks of exempt wells too
+      - acres: 5
+        counties: [Hood, Montague, Parker, Wise]
+        where: where all layers of the Trinity Aquifer are together 60 feet thick or less, and west of that line
+        drawn: false
+        rule: Rule 4.3(h)(1) and (2)
+        how: >-
+          the line comes from the Water Development Board's model of the Northern Trinity and Woodbine Aquifers or
+          from evidence the District accepts, and the rules name no county and print no map. A property of two acres
+          or larger whose preliminary plat was handed in before January 1, 2027 may qualify for an exception (Rule 4.5(f))
     source_title: "Upper Trinity Groundwater Conservation District Rules, as adopted August 27, 2026, 146 pages (the earlier reading used the rules as adopted 22 February 2021)"
     source_url: "https://uppertrinitygcd.com/wp-content/uploads/2026/09/UTGCD-Rules.pdf"
     as_of: "2026-08-27"
@@ -1282,7 +1336,7 @@ districts:
     exempt_gpd: 25000
     exempt_note: "Rule 7.10.1(a) exempts by local rule a well 'that is used solely for domestic use and that is completed, equipped and maintained so that it is incapable of producing more than 25,000 gallons of groundwater per day'. Since October 8, 2024 a new exempt well for a household or its livestock must also have 'two acres of water rights as determined by Rules 5.1.1' (7.10.1(a)(v)). State law adds the domestic, livestock or poultry well on a tract larger than 10 acres, the rig-supply well under a Railroad Commission permit and the mining well (7.10.2). A small well for any other use is not exempt: a Limited Production Well 'means a well that is equipped in a manner that prevents the well from producing more than 25,000 gallons of water per day and does not meet the requirements under Rule 7.10', and it takes a permit, which the general manager may issue and which needs no hearing (5.2.5 to 5.2.7, 7.5.5). A household well of up to 50,000 gallons a day on 10 acres or more is permitted without a public hearing and 'shall not produce more groundwater than the maximum allowable per acre under these rules' (7.10.1(b)(iv))"
     min_tract_acres: 2
-    min_tract_note: "the two acres are of water rights and bind a new exempt well for a household or its livestock (Rule 7.10.1(a)(v), added October 8, 2024). The rules set no minimum tract for a permitted well: its acreage is what its production is counted on"
+    min_tract_note: "the two acres are of water rights and bind a new exempt well for a household or its livestock (Rule 7.10.1(a)(v), added October 8, 2024). In a subdivision whose main water is exempt wells, a well into the Queen City or Calvert Bluff also needs 5 acres and one into the Yegua-Jackson, Sparta or Hooper 10 (Rule 18.3, Table 1). The rules set no minimum tract for a permitted well: its acreage is what its production is counted on"
     spacing: "Rule 4.1 spaces a well by its formation and its capacity. Any new well: 'a new well may not be drilled within fifty (50) feet of an existing well, or the property line of any abutting land that is not owned or controlled by the owner of the new well'. Simsboro: 'the spacing of a new well from any well in that formation shall be a distance of not less than one foot per one gallon per minute of production capacity and not less than one-half foot per gallon per minute from the property line of each adjoining landowner'. Carrizo, Calvert Bluff or Hooper: a well 'shall be spaced a distance of not less than two feet per one gallon per minute production capacity from any well in the same formation, and not less than one foot per gallon per minute from the property line'. Yegua-Jackson, Trinity, Sparta and Queen City, by Table 1, feet per gallon a minute from a well and from a property line: 2 and 1 to 50 gallons a minute, 3 and 1.5 to 100, 4 and 2 to 150, 5 and 2.5 to 200, 7 and 3 above. So a Simsboro well of 1,000 gallons a minute stands 1,000 feet from another Simsboro well and 500 feet inside its property line, and a Carrizo well of that size twice as far. A Yegua-Jackson well over 35 gallons a minute sets its screen 200 feet below the lowest screen of a neighbour within 2,500 feet (4.1.5). Waivers from every owner within half a mile lift the spacing, and the Board may grant an exception on good cause and limit the production of the well (4.2)"
     spacing_in_brief:
       says: "a new well stands 50 feet from an existing well and from the line of abutting land its owner does not control, and further by formation and capacity: in the Simsboro one foot for each gallon a minute from a well in it and half a foot from the property line, in the Carrizo, Calvert Bluff or Hooper two feet and one, and in the Yegua-Jackson, the Queen City and the other formations of Table 1 from 2 and 1 feet up to 7 and 3 by the rate (Rule 4.1); waivers from every owner within half a mile lift it, and the Board may grant an exception and limit the well's production (Rule 4.2)"
@@ -1313,6 +1367,25 @@ districts:
     fees_note: "Rule 9.1.3: 'The water use fee rate schedule established by the Board shall be applied to the total authorized annual production for each historic use and operating permit.' The fee is on what a permit authorizes, pumped or not. Under the District Act it may not pass '$0.25 per acre-foot for water used for irrigating agricultural crops or operating existing steam electric stations' or '$0.17 per thousand gallons for water used for any other purpose' (9.1.5). The rates themselves are in the schedule of fees the Board adopts, which the fee stores hold"
     enforcement: "Rule 15.3.3: a person who violates the rules, or drills, operates or transports in violation of them, 'will be subject to a civil penalty of not less than the minimum penalty provided in Rule 15.4 and not more than twenty-five thousand dollars ($25,000.00) per day', each day a separate violation, and the Board may then review the permit, up to its revocation. Rule 15.4 sets the minimums for a first and second violation: $1,000 for drilling without a drilling permit, for exceeding a permitted production rate or volume, for equipping an exempt well past 25,000 gallons a day before the permits, and for using water for a purpose other than the permitted one, $500 for altering capacity without a permit or failing to report production, and $250 for any other violation"
     what_the_summary_said: "this entry was first read, as REPORTED, from the Summary of Rules and Management Strategies the District posted in February 2024, which gave 2 acre-feet per contiguous acre and no more. The rules themselves were fetched once on 2026-12-15 by the rules reader, with the sha256 the oilfield block has held since 2026-10-29 (b589900c1bd01f4c29f9e0937d2bf2d87ae50f15cd0d7ed787230b6f36a5c198, 122 pages), and every field is now read from them. The figures by formation are an amendment of November 18, 2025, later than the summary, and a new applicant in the Carrizo or the Simsboro is permitted a half to three quarters of what the summary said"
+    new_lot_tracts:
+      - acres: 2
+        counties: [Burleson, Milam]
+        rule: Rule 7.10.1(a)(v), added October 8, 2024
+        how: two acres of water rights behind a new exempt well
+      - acres: 5
+        counties: [Burleson, Milam]
+        aquifer: Queen City or Calvert Bluff
+        drawn: false
+        rule: Rule 18.3 and its Table 1, added October 8, 2024
+        how: >-
+          for a subdivision whose main water is exempt wells; a well on a smaller tract needs a permit (18.3(9)).
+          For the Carrizo and the Simsboro the table goes by the county's or the city's own subdivision rules
+      - acres: 10
+        counties: [Burleson, Milam]
+        aquifer: Yegua-Jackson, Sparta or Hooper
+        drawn: false
+        rule: Rule 18.3 and its Table 1, added October 8, 2024
+        how: as for the Queen City and the Calvert Bluff
     source_title: "Rules of the Post Oak Savannah GCD, adopted March 9, 2004, readopted June 8, 2004, as amended through November 18, 2025"
     source_url: "https://www.posgcd.org/files/3b050846e/POSGCD+Rules+-+November+18+2025.pdf"
     as_of: "2025-11-18"
@@ -1532,6 +1605,11 @@ districts:
       well_limit_gpm: 3300
       well_limit_in: the Simsboro
       well_limit_rule: Rule 7.1(d)
+    new_lot_tracts:
+      - acres: 2
+        counties: [Brazos, Robertson]
+        since: "2025-10-09"
+        rule: Rule 7.1(f)
     source_title: "Rules of the Brazos Valley GCD, adopted December 4, 2004, as amended through July 15, 2026"
     source_url: "https://brazosvalleygcd.org/files/?upf=dl&id=28594"
     read_before: "until 2026-12-13 this entry was read from rules it dated August 14, 2014, as amended, and stood at NO_CAP. It named the 3,300 gallon-a-minute limit, the two acre-feet of historic irrigation use and the one-foot spacing, and missed the acreage formula of Rule 7.1(c), which is an image a reading of the text does not see. Its oilfield block has been read from the rules amended through July 15, 2026 since 2026-10-29"
@@ -1675,6 +1753,15 @@ districts:
         unit: afy
         asks: a Well Completion Report with a lithology log, a geophysical log, the pump curve, a 24-hour pumping test, a water quality analysis and the predicted impacts of the production
         rule: Rule 6.9.2(e) and (f)
+    new_lot_tracts:
+      - acres: 2
+        counties: [Bell]
+        since: "2004-03-01"
+        rule: Rules 6.3(a) and 6.6.4
+        how: >-
+          a lot of ten acres or less platted since then has no exemption, and the combined drilling and operating
+          permit that is made for one is granted only on a tract of 2 acres or more. The tract that any other well
+          needs stands in Figures 1 to 3 of Rule 9.5.2, which are images
     source_title: "Clearwater UWCD Rules, approved 26 August 2026"
     source_url: "https://cuwcd.org/wp-content/uploads/2026/08/20260826_rules_approved.pdf"
     as_of: "2026-08-26"
@@ -1811,6 +1898,11 @@ districts:
       says: "a permitted well's distance from the nearest property line, or from a public water system's service-area boundary, sets the most gallons a minute it may pump, by Table 5-1: 75 feet for 20, 150 for 40, 530 for 100, 1,020 for 300 and 1,860 for 1,500 (Rule 5, Section 6.D); an exempt well stands 75 feet from every property line of its tract (Rule 4, Section 6)"
       line_ft: 75
       line_for: "every well, the least Table 5-1 sets for a permitted one"
+    new_lot_tracts:
+      - acres: 10
+        counties: [Kerr]
+        since: "2023-08-10"
+        rule: Rule 4, Section 3.A(4), and Rule 5, Section 1(4), on land that no public water system serves
     source_title: "Headwaters GCD Rules, adopted by the HGCD Board of Directors May 14, 2025"
     source_url: "https://www.hgcd.org/_files/ugd/dadc16_7a41978d4d01494180ea96f83f4995e0.pdf"
     as_of: "2025-05-14"
@@ -1851,6 +1943,12 @@ districts:
     not_an_entitlement: "each per-aquifer limit 'may be less than that amount based on the considerations of 10.2.A. and 10.2.B'"
     exempt_gpd: 25000
     export: "Rule 3.6.A: groundwater may not leave the District 'unless the Board has issued the well owner or operator a transport permit, except as provided within these Rules', a permit beside the drilling or operating permit for a new arrangement or more water under an old one since March 2, 1997 (3.6.B(1)), and the District may not prohibit an export under a purchase in effect on or before June 1, 1997 (3.6.B(2)). Rule 4.6: an export fee negotiated with the transporter or up to 20 cents per thousand gallons beside the production fee, the cap rising three percent a year. Read on 2026-11-14 for the oilfield: block below"
+    new_lot_tracts:
+      - acres: 10
+        counties: [Kendall]
+        since: "2023-10-10"
+        rule: Rule 10.5.B and C
+        how: one well to every ten acres of the subdivision, or of its section, and not ten acres to each lot
     source_title: "Rules of the Cow Creek Groundwater Conservation District, as amended, effective July 13, 2026"
     source_url: "https://ccgcd.org/"
     as_of: "2026-07-13"
@@ -1981,6 +2079,13 @@ districts:
     spacing: "Rule 6.2(b): a well registered or permitted after December 14, 2023, or an existing well whose rate is raised, stands by its pumping capacity as equipped from permitted or registered wells and from the perimeter of the property assigned to it: 50 and 25 feet under 17.36 gpm, 100 and 50 to 50 gpm, 250 and 125 to 100, 500 and 250 to 200, 1,000 and 500 to 400, and 1,500 and 750 above 400; pressure cementing of the annulus is required to come nearer the line, and under 50 feet from it the state's alternative siting rules apply. Only wells registered or permitted with the District have the protection of the spacing. Rule 6.3: a residential lot with a private well and on-site sewage facilities has at least one and a half acres of usable land, by Bexar County's rules. A well is drilled within 30 feet of its noticed location"
     spacing_in_brief:
       says: "a well registered or permitted after December 14, 2023, or a well whose rate is raised, stands by its pumping capacity as equipped from permitted or registered wells and from the perimeter of the property assigned to it: 50 and 25 feet under 17.36 gallons a minute, rising to 1,500 and 750 feet above 400 (Rule 6.2(b)); a residential lot with a private well and an on-site sewage facility has at least an acre and a half of usable land (Rule 6.3)"
+    new_lot_tracts:
+      - acres: 1.5
+        counties: [Bexar]
+        rule: Rule 6.3
+        how: >-
+          of usable land outside easements and right-of-way, for each residence on a well and a septic system: Bexar
+          County's own rule, which the District's wells must meet
     source_title: "Trinity Glen Rose GCD District Rules, as adopted October 16, 2025"
     source_url: "https://www.trinityglenrose.com/_files/ugd/4383d6_84840c2a64c046e2854005e3182fbc14.pdf"
     as_of: "2025-10-16"
@@ -2112,6 +2217,24 @@ districts:
       says: "by the capacity a well is equipped for, a minimum tract and its distances from the nearest registered or permitted well or authorized well site in the same aquifer and from the property line: in the Trinity outside the Northeast Burnet County zone a tract of 2 acres if platted after September 1, 2009, and 100 feet from wells and 50 from the line at 17.36 gallons a minute or less, rising to 2,400 and 1,200 feet at 80 or more; inside the zone the same distances on a tract of 10 acres if platted after January 23, 2026; in the other aquifers a tract of 1 acre and 100 and 50 feet, rising to 1,000 and 500 (Chapter 6 and Appendix A)"
       line_ft: 50
       line_for: "the smallest well, of 17.36 gallons a minute or less"
+    new_lot_tracts:
+      - acres: 2
+        counties: [Burnet]
+        aquifer: Trinity
+        since: "2009-09-01"
+        rule: Chapter 6 and Appendix A, for a well of 17.36 gallons a minute or less
+      - acres: 1
+        counties: [Burnet]
+        aquifer: any other
+        since: "2009-09-01"
+        rule: Chapter 6 and Appendix A, for a well of 17.36 gallons a minute or less
+      - acres: 10
+        counties: [Burnet]
+        aquifer: Trinity
+        where: inside the Northeast Burnet County Trinity Aquifer Management Zone, mapped in Figure 1 of § 4.05
+        drawn: false
+        since: "2026-01-23"
+        rule: Appendix A, and § 4.05(e)(1), by which a tract of 10 acres or less there has one Trinity well at most
     source_title: "CTGCD Rules as Revised August 25, 2026"
     source_url: https://bunny-wp-pullzone-r1n9s3hmuv.b-cdn.net/wp-content/uploads/2026/08/CURRENT-CTGCD-Rules-Adopted-8-25-2026-Final.pdf
     as_of: "2026-08-25"
@@ -2188,6 +2311,11 @@ districts:
     management_zones: "two, drawn in the rules themselves. Rule 3.2.1(a): 'because the District determined that conditions in and use of the aquifer differs substantially from one geographic area to another, the District has designated two management zones.' Rule 3.2.2(a) runs the boundary between them along named county roads and highways, from one county line to another. Rule 3.2.2(b) and (c) put Management Zone 1 south and east of it and Management Zone 2 north and west. Rule 3.2.2(d) sets the boundary at the roads themselves, 'if a divided highway, the midpoint of the median', and keeps it where it was when a road is re-routed or renamed. Appendix B maps it and says the 'Management Zone boundary represents effective extent of Chicot Aquifer'. The zones differ in the per-acre figure, the exemption of a small tract, the permit classes, the volume at which reports are asked, screening and metering"
     metering: "Rule 5.1.1(a): 'All permitted wells except those exempted in Rule 5.1.2 below or granted an exception by the Board, shall be equipped with a functioning water meter'. Rule 5.1.2(a): 'In Management Zone 1, non-exempt wells designated as Class A or B do not require a meter unless the Board has sufficient cause to require one. In Management Zone 2, non-exempt wells designated as Class A do not require a meter unless the Board has sufficient cause to require one.' Rule 3.4.10(b) and (c) have a permit holder report the production of the year by January 31, metered or not. Rule 5.1.3(a): 'there is no obligation for an owner or operator of an exempt well to monitor the production of that well.'"
     export: "Rule 3.6.1(c): 'groundwater produced from within the District may not be transported outside the District’s boundaries unless the Board has issued the well owner or operator a Transport Permit.' Rule 3.6.1(a) ties the permit to an operating permit for the same wells, and Rule 3.6.9(a): 'A well may not be used to provide groundwater to be transported beyond District boundaries unless that well has a valid, District-approved Operating Permit.' Rule 3.6.3 excepts incidental use, 'five percent (5%) or less, but in no case more than five acre-feet of the permittee’s annual permitted pumpage', the farm or household use of an exempt well beside the boundary, the irrigation of contiguous acreage across it, the service area of a retail public utility that straddles it, and water in a manufactured product. Rule 3.6.8(d): 'The maximum annual transport of water cannot exceed the maximum allowable annual average production of a well or well system as specified in Rule 3.4.7.a and 3.4.7.b.' Rules 3.6.5 and 3.6.6 ask a hydrogeological report of a permit to move more than 1,250 acre-feet a year out of Management Zone 1, or more than 325 out of Management Zone 2. Rule 3.6.8(e) gives the permit three years, and thirty once a conveyance system is begun. Rule 1.5.3(b): the District 'shall impose a reasonable fee or surcharge, established by Board resolution or order, for transportation of groundwater out of the District'"
+    new_lot_tracts:
+      - acres: 1
+        counties: [Colorado]
+        rule: Rule 4.2.2(a)
+        how: less only where the State's licensing department has approved the protection from sewer lines and tanks
     source_title: "Colorado County GCD Rules & Regulations, originally adopted September 15, 2010, last amended March 18, 2026"
     source_url: "https://ccgcd.net/documents/1278/District_Rules___Regulations_-_Amended_3-18-2026.pdf"
     as_of: "2026-03-18"
@@ -5619,6 +5747,14 @@ districts:
     as_of: "2009-11-04"
     the_document_states_one_date_and_implies_others: "the cover reads 'Original Adoption Date: November 4, 2009 / Effective: November 4, 2009' and the procedural page repeats the 4 November 2009 adoption. The definition of 'Rules' at Rule 1 refers to 'the Rules of the District adopted November 4, 2009, along with the amendments', but the document nowhere states an amendment date, so the as_of is the only date the document itself gives. Whether a later amended set exists is unresolved from this copy"
     how_this_document_was_read: "a 62-page scan with no text layer, put through OCR (tesseract 5.3.4 at 300 dpi) and then checked against the rendered page image for the figures that matter — the two acre-feet per contiguous acre, the historic-use exclusion, the five-acre minimum and the thousand-gallon spacing break. The production rule is on printed page 20"
+    new_lot_tracts:
+      - acres: 5
+        counties: [Hidalgo]
+        counted: false
+        rule: Rule 6.2
+        how: >-
+          stated through its waiver. No count of lots uses it: Hidalgo County's record holds no rule of its own for
+          lots on wells, so none are counted there, and the District covers a part of the county only
     source_title: "District Rules, Red Sands Groundwater Conservation District, adopted November 4 2009"
     source_url: "https://rsgcd.org/wp-content/uploads/2020/08/District-Rules-rules-plan-page.pdf"
     status: VERIFIED

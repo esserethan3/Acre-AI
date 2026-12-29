@@ -36,7 +36,8 @@ connectors come online (see landingest.py), fewer fields need hand-keying.
 from __future__ import annotations
 import json, argparse
 
-from landspec import load
+from landspec import load, places_for
+from landoverlay import Overlays
 from landingest import ParcelRef, ManualConnector, DECLARED, assemble
 from landfeeds import apply_overlay, load_state
 from landscore import score, render, STRATEGIES
@@ -84,6 +85,8 @@ def run(doc: dict, strategy: str) -> dict:
                     acres=f.get("parcel.gross_acres"))
     manual = ManualConnector(f)
     asm = assemble(ref, [manual, *DECLARED])     # manual wins ties; rest are backlog
+    if "parcel.over_edwards_recharge" not in f:  # a zone keyed by hand stands, as every other field does
+        asm.parcel.places = places_for(county, ref.lat, ref.lon, Overlays().hits)
 
     result = score(spec, county, asm.parcel, strategy)
     result["_assembled"] = asm

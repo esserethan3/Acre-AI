@@ -538,15 +538,19 @@ check(any("pro forma cannot run" in p for p in _fallback.penalties),
 # failure water had before well evidence.
 
 
-def _nobasis(acres):
-    p = s2d.build_parcel(row_from_rec("Comal", f"N-{acres}",
+def _nobasis(acres, county=_cty):
+    p = s2d.build_parcel(row_from_rec(county["name"], f"N-{acres}",
                                       dict(REC, **{"parcel.gross_acres": float(acres)})))
     p.land_value = None
-    return score_financial(_cty, p, yield_bound(SPEC, _cty, p)).value
+    return score_financial(county, p, yield_bound(SPEC, county, p)).value
 
 
-check(len({_nobasis(a) for a in (2, 5, 12, 40, 400)}) > 1,
-      "the no-basis heuristic separates parcels, it is not a constant")
+# Restated 2026-12-29: in Comal, which asks 5.01 acres for a lot on a well, what parted these five was that the tracts
+# of 2 and 5 acres hold no lot at all, and took 48 for it, over the 13 of the three that hold some. They take 13 too
+# now. Where a lot is two acres (Burnet) the heuristic parts a tract of none, one of few and one of many, in that order.
+_burnet_nobasis = [_nobasis(a, next(c for c in SPEC["counties"] if c["name"] == "Burnet")) for a in (1.5, 2.5, 40)]
+check(_burnet_nobasis == sorted(set(_burnet_nobasis)) and {_nobasis(a) for a in (2, 5, 12, 40, 400)} == {13.0},
+      f"the no-basis heuristic separates parcels, and never puts one that holds no lot first ({_burnet_nobasis})")
 # But be honest about how little it separates. Across 5,000 Burnet parcels this
 # path emits TWO distinct values, and that was equally true before the re-anchor
 # — shifting the base moves every parcel by the same amount and cannot change
@@ -1801,9 +1805,10 @@ check("TRAVIS_AQUIFER_LOT_FLOOR" in _travis_blocked(over_trinity_or_edwards=True
       "a quarter-acre Travis parcel over the aquifer is blocked by the 5-acre well floor")
 check("TRAVIS_AQUIFER_LOT_FLOOR" not in _travis_blocked(over_trinity_or_edwards=False),
       "off the aquifer the floor correctly does not apply")
-check(s2d.build_parcel(_trow).over_trinity_or_edwards is False,
-      "an unsupplied flag still reads False — the caller, not build_parcel, is "
-      "responsible for supplying the real answer from the polygons")
+check(s2d.build_parcel(_trow).over_trinity_or_edwards is None
+      and "TRAVIS_AQUIFER_LOT_FLOOR" not in _travis_blocked(),
+      "a flag nobody supplied stays unknown (it read False until 2026-12-29) and closes no gate — the caller, not "
+      "build_parcel, is responsible for supplying the real answer from the polygons")
 check(s2d.build_parcel({**_trow, "over_edwards_recharge": True}).over_edwards_recharge,
       "the Edwards recharge qualifier reaches the engine too")
 
@@ -23997,8 +24002,11 @@ check("unless there is a determination" in _ut["the_floor_is_not_guaranteed"],
       "the 25,000 floor is conditional and the entry says so")
 check("modeled available groundwater" in _ut["the_board_may_reduce_it_but_not_below_the_mag_share"],
       "the bound on Board reductions is a MAG share, not a fixed volume")
-check("not re-verified against the current document" in _ut["fields_not_re_read_in_this_pass"],
-      "and the fields carried over from the earlier reading are labelled as not re-read")
+check("fields_not_re_read_in_this_pass" not in _ut and "Read in them now" in _ut["put_right_on_2026_12_29"]
+      and all(x in _ut["spacing"] for x in ("8 gpm or less, 150 and 50 feet", "over 150, 4,000 and 1,250"))
+      and _ut["min_tract_acres"] == 2 and "five (5) acres" in _ut["min_tract_note"],
+      "and the fields once carried over from an earlier reading are read in the rules as adopted: the whole spacing "
+      "table by a well's size, where the smallest wells' was given as every well's, and the two and five acres")
 
 # A DUPLICATE KEY IS SILENT. PyYAML keeps the last mapping entry and discards the
 # earlier one without a word, so a second "Upper Trinity GCD" block added by hand
@@ -56630,6 +56638,8 @@ _STsp19 = "Sterling County Underground Water Conservation District"
 # Restated 2026-12-19: twenty more entries hold a brief (the block after the next), and this check holds the
 # first twenty
 # Restated again the same day: Uvalde County UWCD's brief came after the rest (its own block, at the end)
+# Restated 2026-12-29: Upper Trinity's asks whether the tract lies where its rules want five acres for a well, along a
+# line that they describe and do not map
 _onesp19 = {_k: _v for _k, _v in _brsp19.items() if _k in _firstsp19 and _k != "Uvalde County UWCD"}
 check(list(_onesp19) == [_k for _k in _firstsp19
                         if _k not in ("Garza County UWCD", "Lone Wolf GCD", "Uvalde County UWCD")]
@@ -56642,11 +56652,12 @@ check(list(_onesp19) == [_k for _k in _firstsp19
       == ["Bluebonnet GCD", "Clearwater UWCD", "Middle Trinity GCD",
           "Trinity Glen Rose Groundwater Conservation District"]
       and sorted(_k for _k, _v in _onesp19.items() if _v.get("ask"))
-      == ["Bluebonnet GCD", "Clearwater UWCD", "Prairielands GCD"]
+      == ["Bluebonnet GCD", "Clearwater UWCD", "Prairielands GCD", "Upper Trinity GCD"]
       and max(_v.get("line_ft", 0) for _v in _onesp19.values()) == 330 == _onesp19[_STsp19]["line_ft"],
       "twenty entries hold their spacing reading in brief, the first twenty in the store's order but two scans and "
       "one not extracted: a sentence with no word the developer presentation drops, a distance from every property "
-      "line with the well it is asked of where the rules ask one, and a question where they leave it to the district")
+      "line with the well it is asked of where the rules ask one, and a question where they leave it to the district "
+      "or to a line that they do not map")
 
 
 def _rdsp(gcd, acres=200.0, bare=False):
@@ -62791,6 +62802,756 @@ check(_kept31 is not None and _se31.re._kept.cache_info().misses == _kept31.miss
       f"once compiled, the search's patterns stay ({_kept31}), whatever else the process compiles")
 del _ASK31, _DENY31, _NO31, _PLACE31, _AC31, _WANT31, _forms31, _odd31, _got31, _held31, _NAME31, _MIX31, _ways31
 del _CHIP31, _dumb31, _near31, _apart31
+
+
+# ---------------------------------------------------------------- lots by the rule of the place (2026-12-29)
+# How many lots a tract may be cut into was told as if a county had one rule and nobody else a say: 40 acres on wells
+# in Burnet as 40 lots where the groundwater district lets a well be drilled on 20 of them, in Hays' management area as
+# 13 where the county's own table allows 6, beside Richland-Chambers at an acre a lot where the river authority asks
+# two. These hold the count, every page's words for it, and the files that both are read from.
+from collections import Counter as _Counter34
+from unittest import mock as _mock34
+import itertools as _it34
+import shutil as _sh34
+import tempfile as _tmp34
+import export_scored as _ex34
+import landfeeds as _fd34
+import landfinance as _lf34
+import landoverlay as _lay34
+import landscore as _ls34
+import landspec as _sp34
+import memo as _mm34
+import present as _pr34
+import readiness as _rd34
+import score_to_db as _sd34
+import strategyscore as _sts34
+import value_screen as _vs34
+import vet_leads as _vl34
+
+print("lots by the place a tract lies in")
+_spec34 = _sts34._spec()
+_cty34 = {_c["name"]: _c for _c in _spec34["counties"]}
+_gcd34 = _rd34.district_rules()
+_WELL34, _MAIN34 = "individual_well", "public_water_ccn"
+
+
+def _yb34(county: str, water: str = _WELL34, acres: float = 40.0, **at) -> dict:
+    p = _sp34.Parcel(county=county, gross_acres=acres, water_strategy=water, **at)
+    return _sp34.yield_bound(_spec34, _cty34[county], p)
+
+
+def _full34(key: str) -> str:
+    """A district's name as the counties' record writes it, from its key in the districts' file."""
+    return key.replace("GCD", "Groundwater Conservation District").replace(
+        "UWCD", "Underground Water Conservation District")
+
+
+# ---- the two files: a district's minimum tract for a new lot's well is in the count, or its own row says why not
+_in34, _told34, _out34, _wrong34 = [], [], [], []
+for _k34, _e34 in _gcd34.items():
+    for _r34 in _e34.get("new_lot_tracts") or []:
+        for _c34 in _r34["counties"]:
+            _rows34 = [r for r in _cty34[_c34].get("gcd_lot_rules") or [] if r["district"] == _full34(_k34)]
+            if _r34.get("counted") is False:
+                _out34.append((_c34, _r34["acres"])) if _r34.get("how") else _wrong34.append((_k34, _r34))
+            elif _r34.get("drawn") is False:
+                _w34 = any(re.search(rf"\b{_r34['acres']:g}\b", r.get("undrawn") or "") for r in _rows34)
+                (_told34 if _w34 else _wrong34).append((_c34, _r34["acres"]))
+            else:
+                _over34 = {"Trinity": True, "any other": False}.get(_r34.get("aquifer") or "")
+                _f34 = _yb34(_c34, gcds=[_full34(_k34)], over_trinity_or_edwards=_over34)["county_floor_ac"]
+                (_in34 if _f34 >= _r34["acres"] else _wrong34).append((_c34, _r34["acres"]))
+
+
+def _filed34(county: str, row: dict) -> bool:
+    """Does the districts' file hold the county's row: the same district, acres, day and aquifer?"""
+    return any(county in t["counties"] and t["acres"] == row["min_lot_acres"]["value"]
+               and str(t.get("since") or "") == (row.get("platted_since") or "")
+               and str(t.get("aquifer") or "").lower() in ("", row.get("aquifer"))
+               for k, e in _gcd34.items() if _full34(k) == row["district"] for t in e.get("new_lot_tracts") or [])
+
+
+_back34 = [(n, r["district"]) for n, _c in _cty34.items() for r in _c.get("gcd_lot_rules") or [] if not _filed34(n, r)]
+check(len(_in34) >= 21 and len(_told34) >= 9 and _out34 == [("Hidalgo", 5)] and not _wrong34 and not _back34,
+      f"a groundwater district's minimum tract for a new lot's well is in the count ({len(_in34)} counties' rows), or "
+      f"said beside it where no layer draws the place ({len(_told34)}); one is in neither and says why "
+      f"({_wrong34}, {_back34})")
+check(not [(n, x[:60]) for n, _c in _cty34.items() for x in _c["completeness"].get("material_unverified") or []
+           if re.search(r"local groundwater district's rules[^.]*unread|GCD rules (?:are )?unread", x)
+           and any(n in t["counties"] for e in _gcd34.values() for t in e.get("new_lot_tracts") or [])],
+      "no county's list of open matters calls unread the rules that its own count is made with")
+
+# ---- the count, over the aquifer, where nobody looked, and off it
+_lots34 = {c: [_yb34(c, over_trinity_or_edwards=o)["underwritable_lots"] for o in (True, None, False)]
+           + [_yb34(c, _MAIN34)["underwritable_lots"]]
+           for c in "Burnet Bosque Coryell Brazos Robertson Parker Milam".split()}
+check(_lots34 == {"Burnet": [20, 20, 40, 80], "Bosque": [8, 8, 8, 40], "Coryell": [8, 8, 8, 80],
+                  "Brazos": [20, 20, 20, 40], "Robertson": [20, 20, 20, 80], "Parker": [20, 20, 20, 40],
+                  "Milam": [20, 20, 20, 20]},
+      f"40 acres on wells make the lots their district lets a well be drilled on, by the stricter rule where the "
+      f"aquifer was not looked up; on a public supply nothing moves ({_lots34})")
+_burnet34 = {w: _yb34("Burnet", gcds=g)["underwritable_lots"] for w, g in (
+    ("inside", ["CENTRAL TEXAS GROUNDWATER CONSERVATION DISTRICT"]), ("beside it", ["HILL COUNTRY UWCD"]),
+    ("in none", []))}
+check(_burnet34 == {"inside": 20, "beside it": 40, "in none": 40},
+      f"and only where the district reaches the tract ({_burnet34})")
+_b34 = _yb34("Burnet", over_trinity_or_edwards=True)
+check(_b34["floor_district"] == "Central Texas Groundwater Conservation District"
+      and "10 acres" in _b34["floor_undrawn"] and "ask the District" in _b34["floor_undrawn"]
+      and _yb34("Burnet", _MAIN34)["floor_undrawn"] is None
+      and "Queen City" in _yb34("Milam")["floor_undrawn"] and _yb34("Bell")["floor_district"] is None,
+      "a count names the district whose rule it is worked with, and what that asks where no layer can say it")
+_said34 = [w["said"] for c in ("Burnet", "Milam", "Hood") for w in _sp34.well_minimums(_cty34[c])]
+check(len(_said34) == 3 and _said34[0].startswith(
+          "2 acres for a well into the Trinity Aquifer on a lot platted since 2009-09-01 (Central Texas Groundwater")
+      and "; 10 acres on a lot platted since 2026-01-23 inside" in _said34[0]
+      and _said34[1].startswith("2 acres for a well on a new lot (Post Oak Savannah Groundwater Conservation District)")
+      and _said34[2].startswith("2 acres for a well on a new lot (Upper Trinity Groundwater Conservation District)"),
+      f"a district's minimum tract is said in a sentence, with what no map here draws ({_said34})")
+
+# ---- where a rule holds, in words
+_REC34, _CON34 = "over the Edwards Aquifer's recharge zone", "over the Edwards Aquifer's contributing zone"
+_OUT34 = "outside the Edwards Aquifer's recharge and contributing zones"
+_ZONES34 = "over the Edwards Aquifer's recharge or contributing zone"
+_PGMA34, _BAND34 = " and in the Priority Groundwater Management Area", "within 2,000 feet of "
+
+# ---- the whole answer for made-up counties, worked out by hand: which rule wins, and all that is told of it
+_pv34 = {"status": "VERIFIED", "source_type": "primary_ordinance", "as_of": "2026-12-29", "source_url": "a page"}
+_SAMPLE34 = "Sample Groundwater Conservation District"
+
+
+def _row34(acres, water: str = _WELL34, sewer: str | None = "ossf_septic", *, node=None, **marks) -> dict:
+    return {"water_source": water, "sewer_source": sewer, **marks,
+            "min_lot_acres": {"value": acres, "provenance": _pv34, **(node or {})}}
+
+
+def _made34(name: str, rows: list, districts=None, water: str = _WELL34, acres: float = 50.0, **at) -> dict:
+    p = _sp34.Parcel(county=name, gross_acres=acres, water_strategy=water, **{"sfha_fraction": 0.2, **at})
+    return _sp34.yield_bound({}, {"name": name, "lot_size_rules": rows, "gcd_lot_rules": districts}, p)
+
+
+# 50 acres, a fifth of them in a floodplain. "Nowhere" asks two acres on a well, as a district there does, which asks
+# three over the Trinity; its half an acre on public water is the State's rule, and gives way to it over the Edwards.
+_own34 = [_row34(2.0, measured_on="net_of_easements"), _row34(9.0, sewer="public_sewer"), _row34(None),
+          {"water_source": _WELL34, "min_lot_acres": None},
+          _row34(0.5, _MAIN34, node={"provenance": {**_pv34, "source_type": "state_rule"}})]
+_dis34 = [_row34(2.0, sewer=None, district=_SAMPLE34), _row34(None, sewer=None, district=_SAMPLE34),
+          {"water_source": _WELL34, "district": _SAMPLE34, "min_lot_acres": None},
+          _row34(3.0, sewer=None, district=_SAMPLE34, aquifer="trinity", platted_since="2026-01-01",
+                 undrawn="7 acres in its\n  north (not drawn here)")]
+_base34 = {"state_floor_ac": 1.0, "county_floor_ac": 2.0, "county_floor_source": "Nowhere individual_well",
+           "floor_district": None, "floor_place": None, "small_plat": None, "floor_undrawn": None,
+           "floor_measured_on": "net_of_easements", "gross_basis_overstates": True, "alt_water_strategy": _MAIN34,
+           "alt_water_floor_ac": 0.5, "alt_water_lots": 80, "alt_water_from_state_floor": True,
+           "min_buildable_lot_ac": 2.0, "ceiling_lots": 40, "underwritable_lots": 20, "usable_acres": 40.0,
+           "note": "binding constraint: Nowhere individual_well @ 2.0 ac"}
+_gross34 = {"floor_measured_on": "gross", "gross_basis_overstates": None}
+_noalt34 = {k: None for k in _base34 if k.startswith("alt_")}
+_state34 = "30 TAC state floor (1.0 ac) over Nowhere public_water_ccn (0.5 ac)"
+_split34 = [_row34(6.0, node={"stated_min_lot_size": 5.0, "stated_min_lot_measured_on": "net_of_floodplain"})]
+_zones34 = [_row34(5.0, edwards_zone=True, node={"absolute_floor_fraction": 0.8}), _row34(3.0, edwards_zone=False)]
+_spare34 = [_row34(6.0, pgma=True, spares_plats_up_to=5), _row34(2.0, node={"stated_min_lot_size": 1.5})]
+
+
+def _said_of34(name: str, acres: float, **more) -> dict:
+    """The answer where one row on wells is all there is: its floor, what follows from it, and no other supply."""
+    return {**_base34, **_noalt34, **_gross34, "county_floor_ac": acres, "min_buildable_lot_ac": acres,
+            "county_floor_source": f"{name} individual_well", **more}
+
+
+_answers34 = {
+    "off the aquifer the county's own rule is named, though the district asks as much": (
+        _made34("Nowhere", _own34, _dis34, over_trinity_or_edwards=False), _base34),
+    "over it the district's three acres": (
+        _made34("Nowhere", _own34, _dis34, over_trinity_or_edwards=True),
+        {**_base34, **_gross34, "county_floor_ac": 3.0, "county_floor_source": f"{_SAMPLE34} individual_well",
+         "floor_district": _SAMPLE34, "floor_undrawn": "7 acres in its north (not drawn here)",
+         "min_buildable_lot_ac": 3.0, "underwritable_lots": 13,
+         "note": f"binding constraint: {_SAMPLE34} individual_well @ 3.0 ac"}),
+    "on public water over the Edwards the State's acre": (
+        _made34("Nowhere", _own34, _dis34, _MAIN34, over_edwards_recharge=True, over_trinity_or_edwards=False),
+        {**_base34, **_gross34, "county_floor_ac": 1.0, "county_floor_source": _state34, "min_buildable_lot_ac": 1.0,
+         "alt_water_strategy": _WELL34, "alt_water_floor_ac": 2.0, "alt_water_lots": 20, "underwritable_lots": 40,
+         "alt_water_from_state_floor": None, "note": f"binding constraint: {_state34} @ 1.0 ac"}),
+    "on a public sewer its own row, and no acre for a septic tank": (
+        _made34("Nowhere", _own34, _dis34, sewer_strategy="public_sewer"),
+        _said_of34("Nowhere", 9.0, state_floor_ac=0.0, ceiling_lots=None, underwritable_lots=4,
+                   floor_undrawn="7 acres in its north (not drawn here)",      # (a well is a well, whatever the sewer)
+                   note="binding constraint: Nowhere individual_well @ 9.0 ac")),
+    "a rule for every supply, no stricter than the State's": (
+        _made34("Any", [_row34(1.0, "any", None)]),
+        _said_of34("Any", 1.0, county_floor_source="Any any", underwritable_lots=40, alt_water_strategy=_MAIN34,
+                   alt_water_floor_ac=1.0, alt_water_lots=40, note="binding constraint: Any any @ 1.0 ac")),
+    "where nothing is on file no count": (
+        _made34("Unread", []),
+        {**_said_of34("", 0), "county_floor_ac": None, "county_floor_source": "", "min_buildable_lot_ac": None,
+         "underwritable_lots": None, "note": "county minimum unknown — ceiling only, DO NOT BID"}),
+    "a tract too small for one lot by either supply": (
+        _made34("Nowhere", _own34, acres=0.5),
+        {**_base34, "ceiling_lots": 0, "underwritable_lots": 0, "alt_water_lots": 0, "usable_acres": 0.4}),
+    "a cap by all the acres, lots on the dry ones": (
+        _made34("Split", _split34, acres=60.0, sfha_fraction=0.5),
+        _said_of34("Split", 6.0, min_buildable_lot_ac=5.0, ceiling_lots=30, underwritable_lots=6, usable_acres=30.0,
+                   basis_split="density cap on total acres (10) vs 5.0 ac/lot outside the floodplain (6)",
+                   note="binding constraint: Split individual_well @ 6.0 ac; smallest approvable single lot 5.0 ac; "
+                        "density cap on total acres (10) vs 5.0 ac/lot outside the floodplain (6)")),
+    "in the zone by the map, whatever the flag says": (
+        _made34("Zoned", _zones34, places=frozenset({"edwards_contributing"})),
+        _said_of34("Zoned", 5.0, county_floor_source="Zoned individual_well Edwards zone", floor_place=_ZONES34,
+                   min_buildable_lot_ac=4.0, underwritable_lots=8,
+                   note="binding constraint: Zoned individual_well Edwards zone @ 5.0 ac; "
+                        "smallest approvable single lot 4.0 ac")),
+    "and outside it by the map": (
+        _made34("Zoned", _zones34, places=frozenset(), over_edwards_recharge=True),
+        _said_of34("Zoned", 3.0, county_floor_source="Zoned individual_well outside Edwards", floor_place=_OUT34,
+                   underwritable_lots=13, note="binding constraint: Zoned individual_well outside Edwards @ 3.0 ac")),
+    "a small plat is spared the rule of the place": (
+        _made34("Spared", _spare34, acres=25.0, places=frozenset({"pgma"})),
+        _said_of34("Spared", 6.0, county_floor_source="Spared individual_well [pgma]", floor_place=_PGMA34[5:],
+                   small_plat={"most": 5, "acres": 2.0, "smallest": 1.5, "lots": 5}, min_buildable_lot_ac=1.5,
+                   ceiling_lots=20, underwritable_lots=5, usable_acres=20.0,
+                   note="binding constraint: Spared individual_well [pgma] @ 6.0 ac; "
+                        "a plat of up to 5 lots is held to 2.0 ac a lot")),
+    "and held to the State's where the county has no other": (
+        _made34("Spared", _spare34[:1], acres=25.0, places=frozenset({"pgma"})),
+        _said_of34("Spared", 6.0, county_floor_source="Spared individual_well [pgma]", floor_place=_PGMA34[5:],
+                   small_plat={"most": 5, "acres": 1.0, "smallest": 1.0, "lots": 5}, min_buildable_lot_ac=1.0,
+                   ceiling_lots=20, underwritable_lots=5, usable_acres=20.0,
+                   note="binding constraint: Spared individual_well [pgma] @ 6.0 ac; "
+                        "a plat of up to 5 lots is held to 1.0 ac a lot")),
+    "nor told of a small plat where neither sets an acre": (
+        _made34("Spared", [_row34(6.0, sewer="public_sewer", pgma=True, spares_plats_up_to=5)], acres=25.0,
+                places=frozenset({"pgma"}), sewer_strategy="public_sewer"),
+        _said_of34("Spared", 6.0, state_floor_ac=0.0, county_floor_source="Spared individual_well [pgma]",
+                   floor_place=_PGMA34[5:], ceiling_lots=None, underwritable_lots=3, usable_acres=20.0,
+                   note="binding constraint: Spared individual_well [pgma] @ 6.0 ac"))}
+_wrong34 = {w: {k: (got.get(k), want.get(k)) for k in {*got, *want} if got.get(k) != want.get(k)}
+            for w, (got, want) in _answers34.items() if got != want}
+check(not _wrong34, f"every figure and word of the answer for {len(_answers34)} made-up tracts is as worked out by "
+                    f"hand: {'; '.join(_answers34)} ({_wrong34})")
+_dry34 = _made34("Split", _split34, acres=60.0, sfha_fraction=0.0)
+_six34 = {"county_floor_ac": 6.0, "underwritable_lots": 7}
+_most34 = [_sp34.most_lots(y, a) for y, a in (
+    ({}, 1.0), (_six34, 6.0), (_six34, 5.9), ({**_six34, "small_plat": {"lots": 5}}, 5.9))]
+_usable34 = [_made34("Any", [], sfha_fraction=x)["usable_acres"] for x in (-0.5, 0.33314, 1.5)]
+check((_dry34["underwritable_lots"], _most34, _usable34) == (10, [None, None, 7, 5], [50.0, 33.34, 0.0]),
+      f"off the floodplain the cap decides, a lot as large as the floor is counted by area alone, and a share of the "
+      f"tract is never more than all of it ({_most34}, {_usable34})")
+_wells34 = _sp34.well_minimums({"gcd_lot_rules": [_row34(1.0, district=_SAMPLE34), *_dis34[1:]]})
+check(_wells34 == [
+          {"district": _SAMPLE34, "acres": 3.0, "aquifer": "trinity", "since": "2026-01-01", "source": "a page",
+           "undrawn": "7 acres in its north (not drawn here)", "status": "VERIFIED", "as_of": "2026-12-29",
+           "said": f"3 acres for a well into the Trinity Aquifer on a lot platted since 2026-01-01 ({_SAMPLE34}); "
+                   "7 acres in its north (not drawn here)"},
+          {"district": _SAMPLE34, "acres": 1.0, "aquifer": None, "since": None, "source": "a page", "undrawn": None,
+           "status": "VERIFIED", "as_of": "2026-12-29", "said": f"1 acre for a well on a new lot ({_SAMPLE34})"}]
+      and _sp34.well_minimums({}) == _sp34.lot_rules_at({}, _sp34.Parcel(county="", gross_acres=1.0)) == []
+      and not _sp34.asks_where({}),
+      f"a district's row is told largest first, and one without a figure not at all ({_wells34})")
+_undrawn34 = _sp34.yield_bound(_spec34, {"name": "Nowhere", "lot_size_rules": _own34, "gcd_lot_rules": [
+    _row34(5.0, district=_SAMPLE34), _row34(2.0, district=_SAMPLE34, undrawn="7 acres in its north")]},
+    _sp34.Parcel(county="Nowhere", gross_acres=40.0, water_strategy=_WELL34))["floor_undrawn"]
+check(_undrawn34 == "7 acres in its north",
+      f"and what a smaller of its rows asks in a place no map draws is told beside the larger one ({_undrawn34})")
+
+# ---- the parts of a county: what the maps say of a point, and the floor that holds there (wells, public water)
+_AT34 = [  # county, point, floor and lots of 40 acres on wells, on public water, the place that the wells' rule names
+    ("Hays", 30.0087, -97.964, 5.0, 8, 4.5, 8, _REC34), ("Hays", 29.9394, -98.0896, 5.0, 8, 4.5, 8, _REC34),
+    ("Hays", 30.0572, -98.0252, 3.0, 13, 2.5, 16, _CON34),
+    ("Hays", 30.1149, -98.1289, 6.0, 6, 2.5, 16, _CON34 + _PGMA34),
+    ("Hays", 29.9609, -97.8945, 2.0, 20, 1.5, 26, _OUT34), ("Hays", 29.9331, -97.8609, 2.0, 20, 1.5, 26, _OUT34),
+    ("Hays", 30.2727, -98.1702, 6.0, 6, 1.5, 26, _OUT34 + _PGMA34),
+    ("Medina", 29.5122, -99.1527, 5.0, 8, 2.0, 20, _ZONES34), ("Medina", 29.5723, -99.3437, 5.0, 8, 2.0, 20, _ZONES34),
+    ("Medina", 29.2634, -99.1093, 3.0, 13, 1.0, 40, _OUT34),
+    ("Freestone", 31.9607, -96.1226, 2.0, 20, 1.0, 40, _BAND34 + "Richland-Chambers Reservoir"),
+    ("Freestone", 31.7146, -96.1584, 1.0, 40, 0.5, 80, None),
+    ("Navarro", 32.0065, -96.2012, 2.0, 20, 1.0, 40, _BAND34 + "Richland-Chambers Reservoir"),
+    ("Navarro", 32.0623, -96.6207, 1.0, 40, 1.0, 40, None),
+    ("Henderson", 32.266, -96.132, 2.0, 20, 1.0, 40, _BAND34 + "Cedar Creek Reservoir"),
+    ("Henderson", 32.2705, -95.4833, 1.0, 40, 0.5, 80, None),     # (in Lake Palestine's band, which sets no acreage)
+    ("Tarrant", 32.9278, -97.4969, 2.0, 20, 1.0, 40, _BAND34 + "Eagle Mountain Lake"),
+    ("Tarrant", 32.6982, -97.2924, 1.0, 40, 1.0, 40, None)]
+_got34, _loose34, _shown34, _tract34 = [], [], {}, {}
+# (the record is handed over as it stands: whether a county's rules have aged past their days is not asked here)
+with _mock34.patch.object(_sd34, "county_for", lambda spec, name: (_cty34[name], False)):
+    for _c34, _la34, _lo34, *_ in _AT34:
+        _rec34 = {"parcel.gross_acres": 40.0, "parcel.land_value": 400000, "location.lat": _la34, "location.lon": _lo34}
+        _p34 = _sd34.build_parcel(_sts34.row_of(_c34, "X", _rec34))
+        _y34 = [_yb34(_c34, w, places=_p34.places, over_edwards_recharge=_p34.over_edwards_recharge)
+                for w in (_WELL34, _MAIN34)]
+        _got34.append((_c34, _la34, _lo34, *(y[k] for y in _y34 for k in ("county_floor_ac", "underwritable_lots")),
+                       _y34[0]["floor_place"]))
+        _l34 = _tract34[_c34, _la34] = _sts34.develop_lots(_c34, "X", _rec34)["lots"]
+        _rows34 = _shown34[_c34, _la34] = _pr34.lot_rules(_cty34[_c34], _l34["well_minimums"], _l34["rows_here"])
+        for _one34, _w34 in zip(_y34, (_WELL34, _MAIN34)):
+            _loose34 += [(_c34, _la34, r["path"]) for r in _rows34 if r["water"] == _w34 and r["sewer"] == "ossf_septic"
+                         and max(r["min_lot_acres"], r["density_divisor"] or 0) < _one34["county_floor_ac"]]
+check(_got34 == _AT34, f"a tract is held to the rule of the part of its county that it lies in: Hays' zones and "
+                       f"management area, Medina's zones, three reservoirs' bands "
+                       f"({[g for g, w in zip(_got34, _AT34) if g != w]})")
+check(not _loose34 and all(len({(r["water"], r["sewer"]) for r in v}) == len(v) for v in _shown34.values()),
+      f"and a presentation lists that rule, one a way of supplying a lot, never a looser one ({_loose34})")
+_every34 = [r for _c in _cty34.values() for r in _c.get("lot_size_rules") or []]
+_marks34 = _Counter34(k for r in _every34 for k in _sp34.PLACE_MARKS if r.get(k) is not None)
+with open(os.path.join(_REPO, "data", "overlays", "lake_bands.geojson"), encoding="utf-8") as _fh34:
+    _drawn34 = {f["properties"]["BAND"] for f in json.load(_fh34)["features"]}
+check(_marks34 == {"zone": 9, "edwards_zone": 4, "lake_band": 6, "pgma": 2}
+      and {r["lake_band"] for r in _every34 if r.get("lake_band")} <= _drawn34 & set(_sp34._BANDS)
+      and {_sp34.rule_place(r) for r in _every34} == {
+          None, _REC34, _CON34, _OUT34, _ZONES34, _CON34 + _PGMA34, _OUT34 + _PGMA34,
+          "where the Trinity or Edwards Aquifer supplies the water", *(_BAND34 + x for x in (
+              "Richland-Chambers Reservoir", "Cedar Creek Reservoir", "Eagle Mountain Lake"))}
+      and [n for n, _c in sorted(_cty34.items()) if _sp34.asks_where(_c)] == [
+          "Freestone", "Hays", "Henderson", "Medina", "Navarro", "Tarrant"],
+      f"every rule written for a part of a county is one a layer draws, and is told in words ({dict(_marks34)})")
+_hays34 = _cty34["Hays"]
+_on34 = [_sp34.Parcel(county="Burnet", gross_acres=40.0, over_trinity_or_edwards=o) for o in (True, False)]
+_name34 = [_yb34("Hays", over_edwards_recharge=True)["county_floor_source"],
+           _yb34("Navarro", lake_band="TRWD_RICHLAND_CHAMBERS")["county_floor_source"],
+           *(_sp34.rows_here(_cty34["Burnet"], p) for p in _on34)]
+_burnet34 = [f"lot_size_rules[{i}]" for i in range(len(_cty34["Burnet"]["lot_size_rules"]))]
+check(_name34 == ["Hays individual_well [edwards_recharge]", "Navarro individual_well [TRWD_RICHLAND_CHAMBERS]",
+                  [*_burnet34, "gcd_lot_rules[0]"], _burnet34],
+      f"a count names the row it rests on, and a tract's rows are those that hold there ({_name34})")
+check([_yb34("Hays", **k)["county_floor_ac"] for k in ({}, {"over_edwards_recharge": True}, {"in_pgma": True})] == [
+          3.0, 5.0, 6.0]
+      and [_yb34("Navarro", lake_band=b)["county_floor_ac"] for b in (None, "TRWD_RICHLAND_CHAMBERS")] == [1.0, 2.0]
+      and [_sp34.places_for(_hays34, *at) for at in (
+          (None, -98.0, _sts34._hits), (30.0, None, _sts34._hits), (30.0, -98.0, None))] == [None] * 3
+      and _sp34.places_for(_cty34["Bell"], 31.0, -97.5, lambda *a: 1 / 0) is None
+      and _sp34.places_at(lambda layer: {"lake_bands": [{"BAND": "A"}, {}], "edwards_zones": [
+          {}, {"TYPE": "Edwards Aquifer Recharge Zone"}, {"TYPE": "Edwards Aquifer Transition Zone"}]}.get(
+          layer) or []) == {"A", "edwards_recharge"},
+      "where no map was read the flags speak as they did, and no map is read for a county whose rules hold everywhere")
+_small34 = {(z, a): (y["underwritable_lots"], (y["small_plat"] or {}).get("lots"))
+            for z in ("contributing", "other") for a in (12, 20, 40, 200)
+            for y in [_yb34("Hays", acres=a, places=frozenset({"pgma", *(["edwards_" + z] if z != "other" else [])}))]}
+check(_small34 == {("contributing", 12): (4, 4), ("contributing", 20): (5, 5), ("contributing", 40): (6, 5),
+                   ("contributing", 200): (33, 5), ("other", 12): (5, 5), ("other", 20): (5, 5), ("other", 40): (6, 5),
+                   ("other", 200): (33, 5)},
+      f"in Hays' management area a plat of up to five lots is spared the six acres, and the larger count is told "
+      f"({_small34})")
+_other34 = [_yb34("Hays", _MAIN34, a, places=frozenset({"pgma"}))["alt_water_lots"] for a in (20, 40)]
+check(_other34 == [5, 6], f"and so is what a tract on public water would make on wells ({_other34})")
+
+# ---- the pro forma sells no more lots than may be platted, and says what its ceiling is
+_over34, _sold34, _line34 = [], {}, {}
+for _c34 in sorted(_lf34.LOT_PRICE_EVIDENCE):
+    for _a34 in (40.0, 200.0):
+        _p34 = _sp34.Parcel(county=_c34, gross_acres=_a34, land_value=9000 * _a34)
+        _y34 = _sp34.yield_bound(_spec34, _cty34[_c34], _p34)
+        _f34 = _ls34.score_financial(_cty34[_c34], _p34, _y34)
+        for _x34 in _f34.detail.get("products") or []:
+            if _x34.get("lots"):
+                _m34 = _sp34.most_lots(_y34, _x34["lot_acres"])
+                _sold34[_c34, _a34, _x34["product"]] = _x34["lots"]
+                if _x34["lots"] * _x34["lot_acres"] > _a34 or _x34["lots"] > (_a34 if _m34 is None else _m34):
+                    _over34.append((_c34, _a34, _x34["product"], _x34["lots"], _m34))
+        _line34[_c34, _a34] = " ".join(e["source"] for e in _f34.evidence
+                                       if str(e["item"]).startswith("legal lot ceiling"))
+check(len({c for c, *_ in _sold34}) >= 10 and not _over34 and [_sold34[c, a, "5ac"] for c, a in (
+          ("Kendall", 40.0), ("Kendall", 200.0), ("Blanco", 40.0), ("Blanco", 200.0))] == [4, 20, 6, 33],
+      f"the lots pro forma sells no more lots of a size than the county lets one plat have ({len(_sold34)} products; "
+      f"{_over34})")
+_none34 = []
+for _a34, _v34 in ((0.9, 9000), (1.9, 19000), (2.1, 21000), (0.9, None), (2.1, None)):
+    _p34 = _sp34.Parcel(county="Burnet", gross_acres=_a34, land_value=_v34)
+    _y34 = _sp34.yield_bound(_spec34, _cty34["Burnet"], _p34)
+    _f34 = _ls34.score_financial(_cty34["Burnet"], _p34, _y34)
+    _none34.append((_y34["underwritable_lots"], _f34.value, round(_f34.confidence, 2),
+                    any(x.startswith("no new lot by right") for x in _f34.penalties)))
+check(_none34 == [(0, None, 0.0, True), (0, None, 0.0, True), (1, None, 0.0, False), (0, 13.0, 0.25, True),
+                  (1, 30.0, 0.25, False)],
+      "a tract too small for a lot by the rule is worked like one that may hold one, and no longer scores above it "
+      f"({_none34})")
+_five34 = {p["product"]: (p["lots"], p["capped"]) for p in _tract34["Hays", 30.1149]["products"]}
+check(_five34 == {"5ac": (5, True), "10ac": (3, False)}
+      and _tract34["Hays", 30.1149]["most_lots"] == {"5ac": 5, "10ac": None},
+      f"in Hays' management area five lots of five acres are the most, and ten-acre lots as many as fit ({_five34})")
+check("÷ the 10 ac a lot that the county's rule counts by" in _line34["Kendall", 40.0]
+      and "a single lot may be 3 ac" in _line34["Kendall", 40.0]
+      and "÷ the 2 ac minimum tract of the Central Texas Groundwater Conservation District for a new lot's well"
+      in _line34["Burnet", 40.0]
+      and "the district asks 10 acres" in _line34["Burnet", 40.0]
+      and "÷ the 5 ac county minimum" in _line34["Travis", 40.0],
+      f"the ceiling's line divides by the figure the count is made with ({_line34['Kendall', 40.0][:140]})")
+
+
+def _dev34(**more) -> dict:
+    return _lf34.analyse_development(_cty34["Comal"], gross_acres=200.0, land_value=1_800_000, net_acres=200.0,
+                                     min_lot_ac=1.0, terrain="rolling", aquifer="Trinity", water_source=_WELL34, **more)
+
+
+check(_dev34() == _dev34(max_lots=lambda acres: 10 ** 6)
+      and "skipped" in _dev34(max_lots=lambda acres: 0)["products"][0],
+      "a cap that does not bind changes no figure of it, and where no such lot may be platted it says so")
+
+# ---- what a presentation says of the rules: their own figures, in their own words
+_FIG34 = {w: i + 1.0 for i, w in enumerate(
+    "one two three four five six seven eight nine ten eleven twelve".split())}
+_PART34 = ((0.25, "quarter|fourth|1/4|¼"), (0.5, "half|1/2|½"), (0.75, "quarters|fourths|3/4|¾"))
+
+
+def _figures34(text: str) -> set:
+    """Every acreage a text names, read without the presentation's own patterns: digits, words, parts, square feet."""
+    said = text.lower().replace(",", "")
+    whole = {float(x) for x in re.findall(r"\d*\.?\d+", said)}
+    whole |= {v for w, v in _FIG34.items() if re.search(rf"\b{w}\b", said)}
+    parts = {p for p, w in _PART34 if re.search(w, said)}
+    return (whole | {round(w + p, 2) for w in whole | {0.0} for p in parts}
+            | {round(w / 43_560, 2) for w in whole if w > 5000})
+
+
+_all34 = [(n, r, o) for n, _c in _cty34.items() for r, o in zip(
+    [r for r in _c.get("lot_size_rules") or [] if (r.get("min_lot_acres") or {}).get("value") is not None],
+    _pr34.lot_rules(_c), strict=True)]
+_loose34 = [(n, o["path"]) for n, r, o in _all34
+            if max(o["min_lot_acres"], o["density_divisor"] or 0) < r["min_lot_acres"]["value"]]
+_quote34 = [(n, o, o["passage"]) for n, _, o in _all34 if o["passage"]]
+_unsaid34 = [(n, p[:90]) for n, o, p in _quote34
+             if not {round(o["min_lot_acres"], 2), o["density_divisor"]} & _figures34(p)]
+_talk34 = [(n, p[:90]) for n, _, p in _quote34 if '"' not in p or re.search(
+    r"(?:\b[A-Z]{2,}\b[ ,;:—-]+){3}|\b(?:swept|corroborat\w*|encod\w*|scored)\b", re.sub(r'"[^"]*"', "", p))]
+check(len(_all34) >= 531 and not _loose34 and len(_quote34) >= 150 and not _unsaid34 and not _talk34
+      and not {n for n, *_ in _quote34} & {"Bee", "Kimble", "San Patricio", "Webb"},
+      f"of {len(_all34)} lot rules none is shown looser than the count holds it, and the {len(_quote34)} that quote "
+      f"their rule quote words that state the figure shown, never the note-taker's remarks "
+      f"({_loose34[:3]}, {_unsaid34[:3]}, {_talk34[:3]})")
+_septic34 = {n: (o["min_lot_acres"], o["density_divisor"], o["measured"]) for n, _, o in _all34
+             if o["water"] == _WELL34 and o["sewer"] == "ossf_septic"
+             and n in ("Kendall", "Bastrop", "Wilson", "Collin", "Grayson", "Gillespie")}
+check(_septic34 == {"Kendall": (3.0, 10.0, None), "Bastrop": (1.0, 2.0, "net of floodplain and slope"),
+                    "Wilson": (2.0, None, None), "Collin": (1.5, None, "net of easements"),
+                    "Grayson": (1.0, None, None), "Gillespie": (6.0, 8.0, None)},
+      f"a cap on a plat's lots is told beside the smallest lot, and a smaller one allowed on conditions is not told as "
+      f"the minimum ({_septic34})")
+
+
+def _of34(county: str, water: str, wells=None, here=None) -> dict:
+    return next(r for r in _pr34.lot_rules(_cty34[county], wells, here) if r["water"] == water)
+
+
+_b34, _k34 = _sp34.well_minimums(_cty34["Burnet"]), _sp34.well_minimums(_cty34["Parker"])
+_burnet34, _parker34 = _of34("Burnet", _WELL34, _b34), [
+    r for r in _pr34.lot_rules(_cty34["Parker"], _k34) if r["water"] == _WELL34]
+check((_burnet34["min_lot_acres"], _burnet34["county_min_lot_acres"], _burnet34["district"]) == (
+          2.0, 1.0, "Central Texas Groundwater Conservation District")
+      and _burnet34["says"][0].startswith("As read on 2026-") and _burnet34["says"][0].endswith(
+          "So the minimum here is the district's 2 acres, and not the county's 1 acre.")
+      and [(r["min_lot_acres"], r["county_min_lot_acres"]) for r in _parker34] == [(2.0, 1.0)]
+      and _of34("Burnet", _MAIN34, _b34)["says"] == [],
+      f"a lot on its own well is held to the county's rule and the district's, and told whose figure it is "
+      f"({_burnet34['says']})")
+_area34, _six34 = (next(r for r in _shown34[at] if r["water"] == _WELL34) for at in (
+    ("Hays", 30.1149), ("Medina", 29.5723)))
+_two34 = _of34("Fayette", _WELL34, None, [f"lot_size_rules[{i}]" for i in range(4)])
+check((_area34["min_lot_acres"], _area34["small_plat"]) == (6.0, {"most": 5, "min_lot_acres": 3.0})
+      and _area34["says"] == ["A plat of up to 5 lots is held to 3 acres a lot, not 6."]
+      and _six34["says"] == ["That minimum is an average over the lots of a plat, and no lot may be under 4 acres."]
+      and _two34["min_lot_acres"] == 2.0 and _two34["says"] == ["Each lot also needs 1 acre net of floodplain."],
+      f"rules that hold at one place are told as the one rule they make ({_area34['says']}, {_six34['says']}, "
+      f"{_two34['says']})")
+_rules34 = {r["rule"]: r["value"] for r in _pr34.rule_rows(None, _pr34.lot_rules(_cty34["Burnet"], _b34), _b34)}
+_kendall34 = {r["value"] for r in _pr34.rule_rows(None, _pr34.lot_rules(_cty34["Kendall"]))}
+_named34 = _pr34.named_lots([{"path": p} for p in (
+    "gcd_lot_rules[0].min_lot_acres", "lot_size_rules[0].min_lot_acres", "platting",
+    "lot_size_rules[99].min_lot_acres")], _cty34["Burnet"])
+_items34 = _pr34.rule_rows({"load_bearing": [{"path": p, "value": v, "status": "VERIFIED", "as_of": "2026-12-29"}
+                                            for p, v in (("platting", None), ("platting.last_amended", "2026-01-02"),
+                                                         ("lot_size_rules[0].min_lot_acres", 1.0), ("gates[0]", "GATE"),
+                                                         ("gcd_lot_rules[0].min_lot_acres", 2.0))]}, None)
+check(_rules34["Minimum lot, individual wells and on-site septic (OSSF)"] == "1 acre"
+      and _rules34["The groundwater district's minimum tract for a new lot's well"].startswith(
+          "2 acres for a well into the Trinity")
+      and "3 acres; lots no more than the acreage ÷ 10" in _kendall34
+      and _named34[0]["rule"] == ("Minimum tract in acres for a new lot's well, "
+                                  "Central Texas Groundwater Conservation District")
+      and _named34[1]["rule"] == "Minimum lot in acres, a public water system and on-site septic (OSSF)"
+      and not any("rule" in g for g in _named34[2:])
+      and _items34 == [{"rule": "Subdivision rules last amended", "value": "2026-01-02", "status": "VERIFIED",
+                        "as_of": "2026-12-29"}],
+      f"the list of rules gives the county's own figure and the district's, each by its name ({_rules34})")
+
+
+def _site34(county: str, lots: dict, net: float = 40.0) -> dict:
+    """What a presentation's site page works its lot card from."""
+    s = {"strategy_scores": {"develop_and_sell_lots": {"lots": lots}}, "overview": {"acres": net, "legal_acres": net},
+         "geometry": {"net_developable_acres": net, "gross_acres": net},
+         "lot_rules": _pr34.lot_rules(_cty34[county], lots.get("well_minimums"), lots.get("rows_here"))}
+    return {**s, "lot_scenarios": _pr34.lot_scenarios(s)}
+
+
+with _mock34.patch.object(_sd34, "county_for", lambda spec, name: (_cty34[name], False)):
+    _ken34 = _site34("Kendall", _sts34.develop_lots(
+        "Kendall", "X", {"parcel.gross_acres": 40.0, "parcel.land_value": 400000})["lots"])
+_ham34 = _site34("Hays", _tract34["Hays", 30.1149])
+_wells34 = {n: {x["lot_acres"]: x["lots"] for p in s["lot_scenarios"]["paths"] if p["water"] == _WELL34
+                for x in p["products"]} for n, s in (("Kendall", _ken34), ("Hays", _ham34))}
+check(_wells34 == {"Kendall": {3.0: 4, 5.0: 4, 10.0: 3}, "Hays": {3.0: 5, 5.0: 5, 6.0: 6, 10.0: 3}}
+      and {p["product"]: p["lots"] for p in _ham34["lot_scenarios"]["products"]} == {"5ac": 5, "10ac": 3},
+      f"a presentation's lot counts keep to the cap, by the area where that sets fewer ({_wells34})")
+_page34, _fayette34 = (_mm34._scenario_html(s) for s in (
+    _ham34, _site34("Fayette", {"rows_here": [f"lot_size_rules[{i}]" for i in range(4)]})))
+check("A plat of up to 5 lots is held to 3 acres a lot, not 6." in _page34
+      and "in the Priority Groundwater Management Area" in _page34
+      and "Each lot also needs 1 acre net of floodplain." in _fayette34,
+      "and a memo of the tract says the same")
+
+# ---- the same for a presentation's words, by hand: each made-up rule whole, what several at one place make of each
+# other, what a district adds, and which words of a note are the rule's own
+def _tell34(rows: list, wells=None, here=None) -> list:
+    return _pr34.lot_rules({"lot_size_rules": rows}, wells, here)
+
+
+def _noted34(acres, note: str, **more) -> dict:
+    return _row34(acres, node={"provenance": {**_pv34, "note": note}, **more.pop("node", {})}, **more)
+
+
+def _well34(acres, as_of=None) -> list:
+    return [{"acres": acres, "district": _SAMPLE34, "said": f"{acres:g} acres for a well", "as_of": as_of,
+             "status": "VERIFIED"}]
+
+
+_plain34 = {"water": _WELL34, "sewer": "ossf_septic", "path": "individual wells and on-site septic (OSSF)",
+            "place": None, "min_lot_acres": 2.0, "density_divisor": None, "measured": None, "passage": None,
+            "source": "a page", "as_of": "2026-12-29", "status": "VERIFIED", "says": [], "reading_open": False}
+_lake34, _area_words34 = _BAND34 + "Richland-Chambers Reservoir", _PGMA34[5:]
+_dry_words34 = 'Section 3.2: "each lot shall hold at least four and one-half (4.5) acres of dry land."'
+_two_rows34 = [_row34(2.0), _row34(1.0, measured_on="net_of_floodplain")]
+_cap34 = {"max_density_divisor": 10, "stated_min_lot_size": 3.0}
+_both34 = ["lot_size_rules[0]", "lot_size_rules[1]"]
+_under34 = {"district": _SAMPLE34, "county_measured": None}
+_piped34 = {"water": _MAIN34, "path": "a public water system and on-site septic (OSSF)"}
+_formula34 = "min(floor(gross_acres / 3), floor(gross_acres / 4))"
+_asked34 = {
+    "a plain one, and one without a figure": (_tell34([_row34(2.0), _row34(None)]), [{}]),
+    "one that quotes its rule in a note of its own": (
+        _tell34([{**_row34(4.5, measured_on="suitable_ossf_area"), "note": _dry_words34}]),
+        [{"min_lot_acres": 4.5, "measured": "of ground that suits a septic system", "passage": _dry_words34}]),
+    "one for a supply and a sewer that have no words of their own here": (
+        _tell34([_row34(1.5, "surface_water", "package_plant", measured_on="net_of_drainage_row")]),
+        [{"water": "surface_water", "sewer": "package_plant", "path": "surface water and package plant",
+          "min_lot_acres": 1.5, "measured": "net of drainage right-of-way"}]),
+    "one for a lake's band, on dry land": (
+        _tell34([_noted34(4.5, _dry_words34, measured_on="net_of_floodplain", lake_band="TRWD_RICHLAND_CHAMBERS")]),
+        [{"min_lot_acres": 4.5, "measured": "net of floodplain", "passage": _dry_words34, "place": _lake34,
+          "path": f"{_plain34['path']}, {_lake34}"}]),
+    "a cap by either name, and one that is no more than the minimum": (
+        _tell34([_row34(8.0, node={"max_density_divisor": 8, "stated_min_lot_size": 6.0}),
+                 _row34(10.0, node={"max_density_acres_per_lot": 10, "stated_min_lot_size": 3.0}),
+                 _row34(5.0, node={"max_density_divisor": 5})]),
+        [{"min_lot_acres": 6.0, "density_divisor": 8.0}, {"min_lot_acres": 3.0, "density_divisor": 10.0},
+         {"min_lot_acres": 5.0}]),
+    "a formula whose reading is open, one that is settled, and a remark to confirm something else": (
+        _tell34([_row34(3.0, density_formula=_formula34, note="Read as both. Confirm with the county."),
+                 _row34(3.0, density_formula=_formula34), _row34(3.0, note="Confirm the fee.")]),
+        [{"min_lot_acres": 3.0, "density_divisor": 4.0, "reading_open": True},
+         {"min_lot_acres": 3.0, "density_divisor": 4.0}, {"min_lot_acres": 3.0}]),
+    "a smaller lot on conditions": (
+        _tell34([_row34(1.0, node={"stated_min_lot_size": 0.5})]), [{"min_lot_acres": 1.0}]),
+    "an average, with a least lot and without": (
+        _tell34([_row34(5.0, node={"basis": "minimum_average", "absolute_floor_fraction": 0.25}),
+                 _row34(5.0, node={"basis": "minimum_average"})]),
+        [{"min_lot_acres": 5.0,
+          "says": ["That minimum is an average over the lots of a plat, and no lot may be under 1.25 acres."]},
+         {"min_lot_acres": 5.0, "says": ["That minimum is an average over the lots of a plat."]}]),
+    "one that spares small plats, where nothing else is on file": (
+        [r for here in (None, _both34) for r in _tell34([_row34(6.0, pgma=True, spares_plats_up_to=5)], None, here)],
+        [{"min_lot_acres": 6.0, "place": _area_words34, "path": f"{_plain34['path']}, {_area_words34}",
+          "says": ["A plat of up to 5 lots is not held to it."]}] * 2),
+    "two at one place": (
+        _tell34(_two_rows34, None, _both34), [{"says": ["Each lot also needs 1 acre net of floodplain."]}]),
+    "two of one measure, and two of none": (
+        _tell34([{**r, "measured_on": "net_of_floodplain"} for r in _two_rows34], None, _both34)
+        + _tell34([_row34(2.0), _row34(1.0)], None, _both34), [{"measured": "net of floodplain"}, {}]),
+    "of the same two the one that holds": (
+        _tell34(_two_rows34, None, ["lot_size_rules[1]"]), [{"min_lot_acres": 1.0, "measured": "net of floodplain"}]),
+    "one's cap and the other's minimum": (
+        _tell34([_row34(4.0), _row34(10.0, measured_on="net_of_easements", node=_cap34)], None, _both34),
+        [{"min_lot_acres": 4.0, "density_divisor": 10.0, "measured": "net of easements"}]),
+    "a cap no higher than the other's minimum": (
+        [_tell34([_row34(10.0, node=_cap34), _row34(a)], None, _both34)[0] for a in (10.0, 12.0)],
+        [{"min_lot_acres": 10.0}, {"min_lot_acres": 12.0}]),
+    "a district that asks more": (
+        _tell34([_row34(2.0, measured_on="net_of_easements")], _well34(3.0)),
+        [{**_under34, "min_lot_acres": 3.0, "county_min_lot_acres": 2.0, "county_measured": "net of easements",
+          "says": ["The groundwater district asks 3 acres for a well. So the minimum here is the district's 3 acres, "
+                   "and not the county's 2 acres net of easements."]}]),
+    "as much": (
+        _tell34([_row34(3.0)], _well34(3.0, "2026-12-01")),
+        [{**_under34, "min_lot_acres": 3.0, "county_min_lot_acres": 3.0,
+          "says": ["As read on 2026-12-01, the groundwater district asks 3 acres for a well. So the minimum here is "
+                   "3 acres."]}]),
+    "and less": (
+        _tell34([_row34(5.0)], _well34(3.0)),
+        [{**_under34, "min_lot_acres": 5.0, "county_min_lot_acres": 5.0,
+          "says": ["The groundwater district asks 3 acres for a well. The county's own minimum, 5 acres, is larger and "
+                   "is the one given here."]}]),
+    "as much and less, on net acres": (
+        [_tell34([_row34(a, measured_on="net_of_easements")], _well34(3.0))[0] for a in (3.0, 5.0)],
+        [{**_under34, "min_lot_acres": 3.0, "county_min_lot_acres": 3.0, "measured": "net of easements",
+          "county_measured": "net of easements",
+          "says": ["The groundwater district asks 3 acres for a well. So the minimum here is 3 acres."]},
+         {**_under34, "min_lot_acres": 5.0, "county_min_lot_acres": 5.0, "measured": "net of easements",
+          "county_measured": "net of easements",
+          "says": ["The groundwater district asks 3 acres for a well. The county's own minimum, 5 acres net of "
+                   "easements, is larger and is the one given here."]}]),
+    "the larger of two districts, told before what else the rule asks": (
+        _tell34([_row34(2.0, node={"basis": "minimum_average"})], _well34(5.0) + _well34(3.0)),
+        [{**_under34, "min_lot_acres": 5.0, "county_min_lot_acres": 2.0,
+          "says": ["The groundwater district asks 5 acres for a well. So the minimum here is the district's 5 acres, "
+                   "and not the county's 2 acres.", "That minimum is an average over the lots of a plat."]}]),
+    "two on public water that no district speaks to": (
+        _tell34([_row34(0.5, _MAIN34), _row34(3.0, _MAIN34)], _well34(3.0)),
+        [{**_piped34, "min_lot_acres": 0.5}, {**_piped34, "min_lot_acres": 3.0}]),
+    "a district's figure that the county lists itself": (
+        _tell34([_row34(1.0), _row34(3.0)], _well34(3.0)),
+        [{**_under34, "min_lot_acres": 3.0, "county_min_lot_acres": 1.0,
+          "says": ["The groundwater district asks 3 acres for a well. So the minimum here is the district's 3 acres, "
+                   "and not the county's 1 acre."]}])}
+_wrong34 = {w: bad for w, (gots, wants) in _asked34.items() if (bad := [
+    (got, more) for got, more in _it34.zip_longest(gots, wants, fillvalue={}) if got != {**_plain34, **more}])}
+check(not _wrong34, f"a presentation's page tells {len(_asked34)} made-up sets of rules as worked out by hand: "
+                    f"{'; '.join(_asked34)} ({_wrong34})")
+_list34 = [_pr34.rule_rows(None, _tell34([_row34(2.0, measured_on="net_of_easements")], w), w)
+           for w in (None, _well34(3.0, "2026-12-01"))]
+_line34 = {"rule": f"Minimum lot, {_plain34['path']}", "value": "2 acres net of easements", "status": "VERIFIED",
+           "as_of": "2026-12-29"}
+check(_list34 == [[_line34], [_line34, {
+          "rule": "The groundwater district's minimum tract for a new lot's well", "value": "3 acres for a well",
+          "status": "VERIFIED", "as_of": "2026-12-01"}]],
+      f"in the list of rules the county's figure keeps its measure, and the district's stands under it ({_list34})")
+_LOT34 = "each lot shall contain at least two (2) acres of land."
+_long34 = "In Section 3 of the order, as the court adopted it, " + "and so on " * 12 + "one reads: "
+_words34: list[tuple] = [                 # (the note, the figures shown, what of the note is the rule's own words)
+    (f'A remark. Section 3: "{_LOT34}" Another.', (2.0, None), f'Section 3: "{_LOT34}"'),
+    (f'The county says: "{_LOT34}"', (2.0,), f'"{_LOT34}"'),                  # (no citation in the lead-in)
+    (f'SAME AS THE ROW BEFORE, Section 3: "{_LOT34}"', (2.0,), f'"{_LOT34}"'),                 # (the reader's own talk)
+    (f'{_long34}"{_LOT34}"', (2.0,), f'"{_LOT34}"'),                                    # (more than a lead-in)
+    (f'The order does not say "{_LOT34}" It says "a lot of not less than 87,120 square feet is required"', (2.0,),
+     '"a lot of not less than 87,120 square feet is required".'),
+    ('Section 3: "two acres".', (2.0,), None),
+    ('Section 3: "lots of two (2) acres"', (2.0,), None),                                   # (five words are a label)
+    ('Section 3: "lots of at least 2 acres"', (2.0,), 'Section 3: "lots of at least 2 acres".'),
+    (f'Section 3: "{_LOT34}"', (3.0, None), None),
+    ('Section 3: "each lot shall hold at least 2.25 acres of land"', (2.0,), None),
+    ('Section 3: "each lot shall hold at least 12 acres of land"', (2.0,), None),
+    ('Section 3: "in which each lot holds at least two (2) acres"', (2.0,), None),
+    ('Section 3: "a plat with lots in excess of 2 acres needs no study"', (2.0,), None),
+    ('Table 5 (in Acres), row "Well": "2.0"', (2.0,), 'Table 5 (in Acres), row "Well": "2.0".'),
+    ('Section 4: "the lots may number the acreage divided by 8 at most"', (6.0, 8.0),
+     'Section 4: "the lots may number the acreage divided by 8 at most".'),
+    ('Section 4: "no more than 8 lots to a street of any kind"', (6.0, 8.0), None),
+    ('Section 5: "each lot shall hold at least 43,560 square feet of land"', (1.0,),
+     'Section 5: "each lot shall hold at least 43,560 square feet of land".'),
+    ('Section 5: "each lot shall hold at least 43560 square feet of land"', (1.0,),
+     'Section 5: "each lot shall hold at least 43560 square feet of land".'),
+    ('Section 5: "each lot shall hold at least 44,000 square feet of land"', (1.0,), None),
+    ('Section 6: "a lot of one acre or more on public water"', (1.5,), None),
+    ('Section 6: "a lot of one-half acre or more on public water"', (0.5,),
+     'Section 6: "a lot of one-half acre or more on public water".'),
+    ('Section 6: "a lot of .5 acre or more on public water"', (0.5,),
+     'Section 6: "a lot of .5 acre or more on public water".'),
+    ('Section 6: "a lot of one and one-half acres or more on a well"', (0.5,),
+     'Section 6: "a lot of one and one-half acres or more on a well".'),
+    ('Section 6: "a lot of 1-1/2 acres or more on a well"', (1.5,),
+     'Section 6: "a lot of 1-1/2 acres or more on a well".'),
+    ('Section 6: "a lot of three-quarters of an acre or more here"', (0.75,),
+     'Section 6: "a lot of three-quarters of an acre or more here".'),
+    (None, (2.0,), None), (f'Section 3: "{_LOT34}"', (None,), None)]
+_wrong34 = [(note, got) for note, figures, want in _words34 if (got := _pr34._passage(note, figures)) != want]
+check(not _wrong34, f"of {len(_words34)} made-up notes the words that state the figure shown are quoted, or none "
+                    f"({_wrong34})")
+_street34 = {"lot_acres": 5.0, "lots": 7, "street_row_acres": 4.4, "row_width_ft": 60.0, "street_centreline_lf": 3220}
+_four34 = {**_street34, "lots": 4, "street_row_acres": 3.1, "street_centreline_lf": 2277}
+_one34, _last34 = ({**_street34, "lots": 1, "street_row_acres": a, "street_centreline_lf": ft}
+                   for a, ft in ((1.6, 1138), (0.8, 566)))
+_plats34 = [_pr34._lots_on(net, 5.0, 60.0, most) for net, most in (
+    (40.0, None), (40.0, 7), (40.0, 4), (40.0, 1), (9.9, None), (40.0, 0), (4.0, None), (5.2, None))]
+check(_plats34 == [_street34, _street34, _four34, _one34, _last34, None, None, None],
+      f"40 acres make seven lots of five beside their street, four where a rule allows four, with those four's street "
+      f"({_plats34})")
+_keys34 = ("lot_acres", "lots", "arithmetic_lots", "density_cap", "cap_binds", "street_row_acres",
+           "street_centreline_lf")
+_path34 = next(p for p in _ham34["lot_scenarios"]["paths"] if p["water"] == _WELL34)
+check(_path34["products"] == [dict(zip(_keys34, x)) for x in (
+          (3.0, 5, 11, 5, True, 3.5, 2546), (5.0, 5, 7, 5, True, 3.5, 2546), (6.0, 6, 6, None, False, 3.8, 2789),
+          (10.0, 3, 3, None, False, 3.1, 2277))]
+      and _path34["below_minimum"] == ["2-acre lots fall below this path's 3-acre minimum"]
+      and "6 acres; in a plat of up to 5 lots, 3 acres" in {
+          r["value"] for r in _pr34.rule_rows(None, _ham34["lot_rules"])},
+      f"and Hays' 40 acres show five small lots or six by the rule, with the street of each ({_path34['products']})")
+
+
+
+def _cards34(net: float, rows: list, products=(), **more) -> dict:
+    """What a presentation's lot card says of a made-up tract of so many net acres under these rules."""
+    return _pr34.lot_scenarios({
+        "geometry": {"net_developable_acres": net, "gross_acres": net}, "overview": {"acres": net}, **more,
+        "strategy_scores": {"develop_and_sell_lots": {"lots": {"products": list(products)}}},
+        "lot_rules": _tell34(rows)}) or {}
+
+
+def _yields34(card: dict) -> list:
+    return [({x["lot_acres"]: x["lots"] for x in p["products"]}, len(p.get("below_minimum") or []))
+            for p in card["paths"]]
+
+
+_sizes34 = _yields34(_cards34(40.0, [*(_row34(a) for a in (1.0, 2.0, 2.5, 10.0, 12.0)), *(
+    _row34(d, node={"max_density_divisor": d, "stated_min_lot_size": 3.0}) for d in (10, 50))]))
+_less34 = _yields34(_cards34(8.0, [_row34(2.0)])) + _yields34(_cards34(
+    40.0, [_row34(10.0, node=_cap34)], overview={}, geometry={"net_developable_acres": 40.0}))
+check(_sizes34 == [({2.0: 16, 5.0: 7, 10.0: 3}, 0), ({2.0: 16, 5.0: 7, 10.0: 3}, 0), ({2.5: 13, 5.0: 7, 10.0: 3}, 1),
+                   ({10.0: 3}, 2), ({}, 3), ({3.0: 4, 5.0: 4, 10.0: 3}, 1), ({}, 1)]
+      and _less34 == [({2.0: 3, 5.0: 1}, 0), ({3.0: 11, 5.0: 7, 10.0: 3}, 1)] and not _cards34(4.0, [_row34(2.0)]),
+      "40 acres are counted at the sizes the rule allows and at its own, with no more lots than its cap: none where the "
+      f"cap leaves none, and by the area alone where the tract's acres are not on file ({_sizes34}, {_less34})")
+_aside34 = ["5-acre lots are below the legal minimum 6 ac", "the county's rule lets no 5-acre lot be platted here"]
+_left34 = [(c["left_out"], [p["product"] for p in c["products"]]) for c in (
+    _cards34(40.0, [], [{"product": "5ac", "skipped": s}, {"product": "10ac", "skipped": "9 net acres hold no "
+                                                          "10-acre lot"}]) for s in _aside34)]
+check(_left34 == [([s], ["10ac"]) for s in _aside34],
+      f"a size that the rule forbids stays off the lot card and is named, and one the engine found no room for is "
+      f"counted on the outline ({_left34})")
+
+# ---- the passes over a whole county: the value screen, the vetting and the published map ask where a tract lies too
+_dir34 = _tmp34.mkdtemp(prefix="lots34-")
+os.makedirs(os.path.join(_dir34, "cad_local"))
+
+
+def _county34(name: str, lat: float, lon: float) -> tuple[dict, dict, int]:
+    """A made-up county file run through the three: {what: (play, lots)} of a cheap 1.5-acre lot and a cheap 40-acre
+    tract among dearer ones, the vetting's tally, and the small lots that the published map leaves out as no lot."""
+    at = [("S", 1.5, 60_000), ("T", 40.0, 20_000)]
+    rows = {f"{t}{i}": {"parcel.land_value": v * a, "parcel.gross_acres": a, "_owner": "A", "location.lon": lon,
+                        "location.lat": lat + i * 0.0001} for i in range(12) for t, a, v in at}
+    rows.update({t: {**rows[t + "0"], "parcel.land_value": 0.3 * v * a, "_owner": "B"} for t, a, v in at})
+    with open(os.path.join(_dir34, "cad_local", name + ".json"), "w", encoding="utf-8") as fh:
+        json.dump(rows, fh)
+    left: dict = {}
+    with _mock34.patch.object(_vs34, "ROOT", _dir34), _mock34.patch.object(_vl34, "ROOT", _dir34), \
+            _mock34.patch.object(_fd34, "load_live", lambda path: _spec34), \
+            _mock34.patch.object(_lay34, "Overlays", _vs34._overlays), \
+            _mock34.patch.object(_sd34, "county_for", lambda spec, county: (_cty34[county], False)):
+        got = _vs34.screen_county(name, _spec34, min_acres=1.0, area_pct_min=0.0)
+        vetted = _vl34.vet_county(name, _spec34, _vs34._overlays())
+        _ex34.export_from_cad(name, "develop_and_sell_lots", 5, os.path.join(_dir34, "cad_local"), left)
+    return ({t["apn"]: (t["play"], t["by_right_lots"]) for t in got["targets"]}, vetted or {},
+            left.get("yields no conforming lot", 0))
+
+
+_bulk34 = {n: _county34(n.split(",")[0], la, lo) for n, la, lo in (
+    ("Brazos", 30.62, -96.37), ("Navarro, in the band", 32.0065, -96.2012), ("Navarro", 32.0623, -96.6207),
+    ("Medina", 29.5723, -99.3437))}
+_sh34.rmtree(_dir34, ignore_errors=True)
+check({k: v[0]["T"] for k, v in _bulk34.items()} == {
+          "Brazos": ("subdivide", 20), "Navarro, in the band": ("subdivide", 20), "Navarro": ("subdivide", 40),
+          "Medina": ("subdivide", 8)}
+      and all(v[1].get("total") == 2 for v in _bulk34.values()),
+      f"the value screen and the vetting pass count a tract's lots by the place it lies in ({_bulk34})")
+check(_bulk34["Brazos"][0]["S"] == ("conforming_lot", 0) and [v[2] for v in _bulk34.values()] == [13, 13, 0, 13],
+      "a lot platted before a district's minimum stays a lot, and the published map leaves out a tract that makes none "
+      "where it lies")
 
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates

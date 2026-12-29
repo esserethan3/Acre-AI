@@ -1,0 +1,91 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Order Entitled On-Site Sewage Facilities of Grayson County, Texas, adopted April 19, 2022, with the order
+           of the Texas Commission on Environmental Quality of June 21, 2022 that approves it
+Served at: https://www.co.grayson.tx.us/upload/page/0182/docs/OSSF_Regulation_07_07_2022.pdf
+Read on:   2026-12-29: 9 pages, 212,574 bytes
+sha256:    0f3834d0edb6c4b6f6538d1bebde64c3769dda0a9240d9a5f46397daff932d0a
+Not here:  everything else: the findings, the rules on recreational vehicles and on maintenance, the affidavit of
+           publication and the signature pages, which name persons.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 1 ------------------------------------------------------------
+4.     The Grayson County Order regulating on-site sewage facilities was adopted
+       on April 19, 2022.
+
+---- page 6 ------------------------------------------------------------
+SECTION 6. AREA OF JURISDICTION.
+
+The Rules shall apply to all the areas lying within Grayson County, Texas, except for areas regulated under
+an existing Orde r, Ordinance or Resolution .
+
+SECTION 7. ON -SITE SEWAGE FACILITY RULES .
+
+Any perm it issued for an on-site sewage facility within the jurisdictional area of Grayson County, Texas
+must comply with the Rules adopted in Section 8 of this Order.
+
+SECTION 8. ON -SITE SEWAGE FACILITY RULES ADOPTED .
+
+The Rules, Title 30 Texas Administrative Code (TAC) Chapter 30, Subchapters A and G, and Chapter 285,
+promulgated by the TCEQ for on-site sewage facilities are hereby adopted, and all officials and employees
+of Grayson County, Texas having duties under said Rules are authorized to perform such duties as are
+required of them under said Rules.
+
+SECTION 9. INCORPORATION BY REFERENCE .
+
+The Rules, 30 TAC Chapter 30, Subchapters A and G, and Chapter 285 and all future amendments and
+revisions thereto are incorporated by reference and are thus made a part of these Rules .
+
+SECTION 10. AMENDMENTS.
+
+The County of Grayson, Texas wishing to adopt more stringent Rules for its OSSF Order understands that
+the more stringent local Rule shall take precedence over the correspond ing TCEQ requirement . Listed
+below are the more stringent Rules adopted by Grayson County, Texas:
+
+    (A) All residential structures and recreational vehicles (RVs) in the area of jurisdiction must be
+        equ ipped with on-site sewage facility.
+
+   (B) Grayson County, to provide greater public health and safety protection, shall require an
+       appl ication, permit, authorization to construct and inspection for construction, alteration,
+       extension or repair to a residential or commercial on-site sewage facility and subject to the
+       permitting requirements, regardless of the size of the t ract of land.
+
+   (C) Use of a public sewage system is required for all parcels/t racts/lots w ithin one hundred feet (100' )
+       of said public sewage system, unless written approval is obtained from the County Engineer.
+
+   (D) An aerobic treatment process shall be utilized for any OSSF located on a parcel/tract/lot that is
+       less than 2.5 acres in size.
+
+   {E) The minimum parcel/tract/lot size for an OSSF in Grayson Cou nty shall be based on the following:
+
+[…]
+1)   For a parcel/tract/lot not served by a public water source :
+
+---- page 7 ------------------------------------------------------------
+          a)   Where any OSSF on the parcel/tract/lot does not utilize a subsurface drip irrigation
+               type system, the minimum parcel/tract/lot size is 1.5 acres. No more than one (1)
+               structure per 1.5 acres rounded down sha ll be placed on the parcel/tract/lot. For a
+               multi-family structure, each unit shall be counted as a separate structure.
+
+          b)   Where all OSSF on the parcel/tract/lot utilize a subsurface drip irrigation type system,
+               the minimum parcel/tract/lot size is one (1) acre. No more than one (1) structure per
+               one (1) acre rounded down shall be placed on the parcel/tract/lot. For a multi-family
+               structure, each unit shall be counted as a separate structure.
+
+         c)    Under no circumstances shall a parcel/tract/lot with a land use of other than
+               residential be less than 1.5 acres in size.
+
+2)   For a parcel/tract/lot served by a public water source:
+
+         a)    Where any OSSF on the parcel/tract/lot does not utilize a subsurface drip irrigation
+               type system, the minimum parcel/tract/lot size is one (1) acre. No more than one (1)
+               structure per one (1) acre rounded down shall be placed on the parcel/tract/lot. For
+               a multi-family structure, each unit shall be counted as a separate structure.
+
+         b)    Where all OSSF on the parcel/tract/lot utilize a subsurface drip irrigation type system,
+               the minimum parcel/tract/lot size is a half (0.5) acre. No more than one (1) structure
+               per half (0.5) acre rounded down shall be placed on the parcel/tract/lot . For a multi-
+               family structure, each unit sha ll be counted as a separate structure.
+
+         c)    Under no circumstances shall a parcel/tract/lot with a land use of other than
+               residential be less than one (1) acre in size.

@@ -1,0 +1,27 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Parker County, Subdivision Rules and Regulations, October 2024; the whole file stands beside this one
+Served at: https://www.parkercountytx.gov/DocumentCenter/View/11380/SUBDIVISION-RULES-AND-REGULATIONS-OCTOBER-2024-PDF
+Read on:   2026-12-29: 68 pages, 1,157,712 bytes
+sha256:    f7971b4e6a6654293d3cabc82856e299d1cdc3cbb43377e342637d87f113df58
+Not here:  everything else; see the PDF beside this file.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 37 ------------------------------------------------------------
+(c) The following wording must appear on the plat if groundwater rights are being
+    utilized.
+
+   Note: The dedication of the streets and alleys shown herein shall only cover and
+   include the surface estate of such property, save and except all groundwater rights in,
+   on, and under such streets and alleys, which are expressly reserved to and retained by
+   the adjoining lot. It is the purpose and intent of this reservation that each lot have and
+   maintains no less than 2.0 acres of groundwater rights in compliance with the rules
+   and regulations of the Upper Trinity Groundwater Conservation District. Any sale,
+   conveyance, lease, or other property transfer of a lot shall include such groundwater
+   rights to the adjoining street or alley. If any property transfer of a lot is made in such
+   a way that the lot no longer retains, at a minimum, 2.0 acres of groundwater rights, the
+   owner of said lot shall be ineligible to drill a water well on the lot under the rules of
+   the district. In regards to a lot on which a well has already been drilled. If at any point
+   a property transfer is made that results in the groundwater rights associated with the
+   lot failing to meet the district's minimum tract size requirement of 2.0 acres, the well
+   shall be plugged within ninety (90) days of such transfer.

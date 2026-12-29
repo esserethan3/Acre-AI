@@ -1,0 +1,21 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Edwards Aquifer Authority, page on critical period (drought) management
+Served at: https://www.edwardsaquifer.org/business-center/groundwater-permit-holder/critical-period-drought-management/
+Read on:   2026-12-29: 1 page, 550,105 bytes
+sha256:    5ace13f513aaf0b13b9f2de4b2ab176f296ae4416e20965a6dd5496473942a14
+Not here:  the rest of the page.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 1 ------------------------------------------------------------
+CPM stage reductions apply to all Edwards Aquifer well owners and groundwater permit holders authorized to pump more
+than three acre-feet annually. This applies to industrial, irrigation, and municipal users, including water utilities
+authorized to pump Edwards groundwater for delivery to their respective customers*.
+
+[…]
+The EAA has regulatory jurisdiction in all of Bexar, Medina and Uvalde counties and portions of Atascosa, Caldwell,
+Comal, Guadalupe, and Hays counties.
+
+[…]
+The San Antonio Pool pumping permit reductions apply to Atascosa, Bexar, Caldwell, Comal, Guadalupe, Hays, and Medina
+counties.

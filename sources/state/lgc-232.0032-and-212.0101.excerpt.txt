@@ -1,0 +1,77 @@
+EXCERPT. Two sections of the Texas Local Government Code, whole, copied from the State's own print of the code.
+
+Served at: https://tcss.legis.texas.gov/resources/LG/htm/LG.232.htm (the text behind https://statutes.capitol.texas.gov/Docs/LG/htm/LG.232.htm)
+Read on:   2026-12-29: 380,316 bytes
+sha256:    0708ec2aae2283f5ec800492547f5f3c875c10275165263183dd515a4bda404e (of the whole chapter as served that day)
+
+Served at: https://tcss.legis.texas.gov/resources/LG/htm/LG.212.htm (the text behind https://statutes.capitol.texas.gov/Docs/LG/htm/LG.212.htm)
+Read on:   2026-12-29: 256,130 bytes
+sha256:    10a44ec937c71ea104f1627f880749ee888dd709da287a1807f79428b5bfebcf (of the whole chapter as served that day)
+
+Sec. 232.0032. ADDITIONAL REQUIREMENTS: USE OF GROUNDWATER.
+
+(a) Except as provided by Subsection (a-1), a plat application for the subdivision of a tract of land for which the
+source of the water supply intended for the subdivision is groundwater under that land must have attached to it a
+statement that: (1) is prepared by an engineer licensed to practice in this state or a geoscientist licensed to
+practice in this state; and (2) certifies that adequate groundwater is available for the subdivision.
+
+(a-1) A commissioners court may waive the requirement prescribed by Subsection (a) that a plat application have
+attached to it a statement described by that subsection if: (1) based on credible evidence of groundwater availability
+in the vicinity of the proposed subdivision, the commissioners court determines that sufficient groundwater is
+available and will continue to be available to the subdivided tract of land; and (2) either: (A) the entire tract
+proposed to be subdivided by the plat will be supplied with groundwater from the Gulf Coast Aquifer or the
+Carrizo-Wilcox Aquifer; or (B) the proposed subdivision divides the tract into not more than 10 parts.
+
+(a-2) A person subject to a waiver authorized by Subsection (a-1)(2)(B) regarding a subdivided tract of land must
+comply with the requirements of Subsection (a) if: (1) the tract is subsequently divided in a manner that results in
+the original tract being subdivided into more than 10 parts; or (2) the commissioners court determines that the
+proposed subdivision is part of a series of proposed subdivisions from an original tract that collectively includes
+more than 10 parts.
+
+(b) The Texas Commission on Environmental Quality by rule shall establish the appropriate form and content of a
+certification to be attached to a plat application under this section.
+
+(c) The Texas Commission on Environmental Quality, in consultation with the Texas Water Development Board, by rule
+shall require a person who submits a plat under Subsection (a) to transmit to the Texas Water Development Board and
+any groundwater conservation district that includes in the district's boundaries any part of the subdivision
+information that would be useful in: (1) performing groundwater conservation district activities; (2) conducting
+regional water planning; (3) maintaining the state's groundwater database; or (4) conducting studies for the state
+related to groundwater.
+
+Added by Acts 1999, 76th Leg., ch. 460, Sec. 2, eff. Sept. 1, 1999. Amended by Acts 2001, 77th Leg., ch. 99, Sec.
+2(b), eff. Sept. 1, 2001. Renumbered from
+
+Sec. 212.0101. ADDITIONAL REQUIREMENTS: USE OF GROUNDWATER.
+
+(a) Except as provided by Subsection (a-1), a plat application for the subdivision of a tract of land for which the
+source of the water supply intended for the subdivision is groundwater under that land must have attached to it a
+statement that: (1) is prepared by an engineer licensed to practice in this state or a geoscientist licensed to
+practice in this state; and (2) certifies that adequate groundwater is available for the subdivision.
+
+(a-1) A municipal authority responsible for approving plats may waive the requirement prescribed by Subsection (a)
+that a plat application have attached to it a statement described by that subsection if: (1) based on credible
+evidence of groundwater availability in the vicinity of the proposed subdivision, the municipal authority determines
+that sufficient groundwater is available and will continue to be available to the subdivided tract of land; and (2)
+either: (A) the entire tract proposed to be subdivided by the plat will be supplied with groundwater from the Gulf
+Coast Aquifer or the Carrizo-Wilcox Aquifer; or (B) the proposed subdivision divides the tract into not more than 10
+parts.
+
+(a-2) A person subject to a waiver authorized by Subsection (a-1)(2)(B) regarding a subdivided tract of land must
+comply with the requirements of Subsection (a) if: (1) the tract is subsequently divided in a manner that results in
+the original tract being subdivided into more than 10 parts; or (2) the municipal authority determines that the
+proposed subdivision is part of a series of proposed subdivisions from an original tract that collectively includes
+more than 10 parts.
+
+(b) The Texas Commission on Environmental Quality by rule shall establish the appropriate form and content of a
+certification to be attached to a plat application under this section.
+
+(c) The Texas Commission on Environmental Quality, in consultation with the Texas Water Development Board, by rule
+shall require a person who submits a plat under Subsection (a) to transmit to the Texas Water Development Board and
+any groundwater conservation district that includes in the district's boundaries any part of the subdivision
+information that would be useful in: (1) performing groundwater conservation district activities; (2) conducting
+regional water planning; (3) maintaining the state's groundwater database; or (4) conducting studies for the state
+related to groundwater.
+
+Added by Acts 1999, 76th Leg., ch. 460, Sec. 1, eff. Sept. 1, 1999. Amended by Acts 2001, 77th Leg., ch. 99, Sec.
+2(a), eff. Sept. 1, 2001. Amended by: Acts 2007, 80th Leg., R.S., Ch. 515 (S.B. 662 ), Sec. 1, eff. September 1, 2007.
+Acts 2007, 80th Leg., R.S., Ch. 1430 (S.B. 3 ),

@@ -1,0 +1,244 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  County of Wilson, Texas: Subdivision and Development Rules and Regulations, approved by Commissioners Court
+           April 13, 2026
+Served at: https://www.wilsoncountytx.gov/upload/page/0102/Subdivison%20Regulations%20Adopted%204-13-26.pdf
+Read on:   2026-12-29: 109 pages, 3,032,559 bytes
+sha256:    4ae5f4696c49a76d069fe45e40adfe2986bf6834cf00b233591008006ad1c8db
+Not here:  everything else: the other definitions, the standards for roads and drainage, the forms, and the signature
+           pages, which name officials.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 1 ------------------------------------------------------------
+  COUNTY OF WILSON, TEXAS
+
+SUBDIVISION AND DEVELOPMENT
+               RULES
+                 AND
+          REGULATIONS
+     APPROVED BY COMMISSIONERS COURT
+               April 13, 2026
+
+---- page 4 ------------------------------------------------------------
+                        Record of Changes
+
+CHANGE    DATE OF     PAGE     ITEM NUMBER                 TOPIC
+NUMBER   APPROVAL    NUMBER
+
+001      4/27/2026     21     Chapter 3           3.1 MINIMUM
+                              Minimum             REQUIREMENTS- MINIMUM
+                              Standards for       PAVEMENT WIDTH FOR
+                              Roads and Streets   DENSE LOTS (1/2 ACRE OR
+                                                  LESS)
+
+---- page 11 (6) ------------------------------------------------------------
+FLAG LOT—a lot that abuts a street by means of a strip of land that does not comply with the
+requirements of this chapter for minimum lot width, is not less than 40 feet wide, and is used for
+access.
+
+[…]
+LOT—a parcel of real property with a unique designation shown on a plat, record of survey, parcel
+map, or subdivision map recorded in the office of the county clerk; or a parcel of real property
+established under zoning or subdivision regulations. Each lot must have a forty (40’) feet of
+frontage or front or side lot line to the adjoining street.
+
+---- page 14 (9) ------------------------------------------------------------
+4. If a subdivision is located within the extraterritorial jurisdiction of a municipality, the
+   developer is responsible for complying with the applicable regulations of the municipality,
+   and the provisions of any applicable inter-local agreements between the County and the
+   municipality. Generally, in cases where the County and a municipality have regulations
+   that differ, the more stringent regulations will control unless the City releases property from
+   the ETJ.
+
+---- page 15 (10) ------------------------------------------------------------
+1.4. General exceptions to these regulations
+
+    Pursuant to Section 232.0015, Texas Local Government Code, if a proposed division of land
+    is described by one or more of the following exemptions, the requirements of these regulations
+    are not applicable to that division of land.
+
+    1. A division of a tract of land into agricultural operation tracts is exempt if Attachment 24 is
+       filed with the County Clerk and:
+           A. The owner does not lay out a part of the tract as streets, alleys, squares, parks, or
+               other parts of the tract intended to be dedicated to public use. And,
+           B. The land is to be used primarily for agricultural use, as defined by Section 1-d,
+               Article VIII, Texas Constitution, or for farm, ranch, wildlife management, or timber
+               production use within the meaning of Section 1-d-1, Article VIII, Texas
+               Constitution.
+           C. If a tract described by this exemption ceases to be used primarily for agricultural
+               use or for farm, ranch, wildlife management, or timber production use, the
+               requirements of these regulations will apply.
+    2. A division of a tract of land into family tracts is exempt if Attachment 18 is filed with the
+       County Clerk and:
+           A. The division divides the tract into four or fewer parts; and,
+           B. The division does not lay out a part of the tract as streets, alleys, squares, parks, or
+               other parts of the tract intended to be dedicated to public use. and,
+           C. Each of the parts is to be sold, given, or otherwise transferred to an individual who
+               is related to the owner within the third degree by consanguinity or affinity, as
+               determined under Chapter 573 of the Texas Government Code.
+           D. If, within two years of the division, any part of the subdivided tract is sold, given,
+               or otherwise transferred to an individual who is not related to the owner within the
+               third degree by consanguinity or affinity, the requirements of these regulations
+               apply. There shall be a record maintained of any family tract application to ensure
+               compliance with this regulation.
+    3. A division of a tract of land into rural home tracts is exempt if:
+           A. All of the divided tracts are more than ten (10) acres in area; and,
+           B. The intent is to lay out a subdivision of the tract, including an addition, or lots,
+           C. The owner does not lay out a part of the tract as streets, alleys, squares, parks, or
+               other parts of the tract intended to be dedicated to public use.
+    4. A division of a tract of land into veterans' tracts is exempt if:
+           A. The owner does not lay out a part of the tract as streets, alleys, squares, parks, or
+               other parts of the tract intended to be dedicated to public
+               and,
+           B. All the lots are sold to veterans through the Veterans' Land Board program.
+
+---- page 16 (11) ------------------------------------------------------------
+5. A division of a tract of land into public tracts is exempt if:
+      A. The land is owned by the state or any state agency, board, or commission or owned
+          by the permanent school fund or any other dedicated funds of the state; unless,
+      B. The subdivision lays out a part of the tract as streets, alleys, squares, parks, or other
+          parts of the tract intended to be dedicated to public use.
+6. A division of a tract of land into public floodplain tracts is exempt if:
+      A. The owner of the land is a political subdivision of the state; and,
+      B. The land is situated in a floodplain; and,
+      C. All of the divided tracts are sold to adjoining landowners.
+7. A division of a tract of land into a tract for future development is exempt if:
+      A. The owner does not lay out a part of the tract as streets, alleys, squares, parks, or
+          other parts of the tract intended to be dedicated to public use.
+          and
+      B. One new part is to be retained by the owner, and the other new part is to be
+          transferred to a developer who will further subdivide the tract subject to these
+          regulations.
+8. A division of a tract of land into partitioned tracts is exempt if:
+      A. The owners do not lay out a part of the tract as streets, alleys, squares, parks, or
+          other parts of the tract intended to be dedicated to public use.
+          and
+      B. All parts of the subdivided tract are transferred to persons who owned an undivided
+          interest in the original tract.
+      C. Any further subdivision of a partitioned tract must comply with these regulations.
+
+[…]
+1.5. Development Tiers
+
+    1. Any subdivision of land in the County established after the effective date of these
+       regulations will be classified as either a First-Tier development or a Second-Tier
+       development.
+    2. A First-Tier development is any subdivision of a tract of land that lays out a part of the
+       tract as streets, alleys, squares, parks, or other parts of the tract intended to be dedicated to
+       public use.
+    3. A Second-Tier development is any subdivision of land that involves not more than four (4)
+       lots or tracts, with each lot or tract having direct frontage or side-access to an existing,
+       publicly maintained road or highway, and the developer does not propose to lay out, as a
+       portion of the subdivision, any other internal streets, alleys, squares, parks, or other parts
+       of the tract intended to be dedicated to public use. Driveways or Driveway Approaches or
+       Private Driveways within the county road right-of-way must be approved by the
+       Commissioners Court or designee and any permits required by the same must be satisfied.
+    4. Any developer seeking to establish a Second-Tier development that is intended for
+       dwelling units or residential purposes must provide the Commissioners Court or designee
+       with Attachment 3 and the following:
+           A. A plat of the Survey showing the linear dimensions and area/acreage of each lot or
+                tract.
+           B. A certificate from the developer confirming the availability of water and sewage
+                service in compliance with these regulations.
+
+---- page 17 (12) ------------------------------------------------------------
+       G. If OSSF is proposed for the Second-Tier subdivision, a certificate from the Wilson
+          County Septic Inspector stating that the subdivision plans comply with all
+          applicable TCEQ rules, including housing density requirements. See
+          ATTACHMENT 7 of subdivision regulation.
+5. All other requirements in these regulations are applicable to First Tier developments, and
+   not applicable to Second Tier developments.
+6. Lots of five acres or less are presumed to be for dwelling units or residential purposes,
+   unless the land is restricted to nonresidential uses on the plat and all instruments of
+   conveyance.
+
+[…]
+1.7. Conflict of Laws
+
+    1. These regulations supersede any prior regulations of subdivisions adopted by the
+       Commissioners Court.
+    2. If any other rule or regulation adopted under the authority of proper legal jurisdiction is in
+       conflict with these regulations, the most stringent rules will apply.
+    3. These regulations will not be interpreted to permit actions which would otherwise be
+       prohibited by another valid County regulation which has not been superseded by these
+       regulations.
+
+---- page 19 (14) ------------------------------------------------------------
+2.2. Water Availability Requirements
+    1. General: These Water Availability Requirements are adopted pursuant to Section 35.019
+       of the Texas Water Code, IFC 2021 and Section 232.0032 of the Local Government Code.
+       The Wilson County Commissioners Court determined that the adoption of Water
+       Availability Requirements is necessary to prevent current and future water use in Wilson
+       County from exceeding a safe and sustainable yield. TCEQ Rules are applicable. These
+       water Availability Requirements apply to all applications for approval of a plat for a
+       Subdivision wholly or partially within Wilson County, except for the following situations.
+           A. Replats and Amending Plats that do not increase the number of lots within the
+               subdivision; and
+           B. Subdivisions that have one well on each lot provided that a well log report for every
+               well is furnished to the County and to prospective buyers of each lot.
+
+---- page 20 (15) ------------------------------------------------------------
+4. Where individual wells or other non-public water systems are proposed for the supply of
+   drinking water to a subdivision, the developer must include in their plat application a
+   groundwater availability study that complies with the requirements of 30 TAC Chapter
+   230, or in such other rules as may be published by TCEQ, and certifies the long-term
+   quantity and quality of available groundwater supplies relative to the ultimate needs of the
+   subdivision for a term of not less than 30 years. The water quality of the water produced
+
+---- page 21 (16) ------------------------------------------------------------
+5. Water Availability Certification. If the developer proposes groundwater as the primary
+   source of water for the tracts in a subdivision, whether by individual private or community
+   wells, the following requirements shall be met:
+       A. Projected Water Demand Estimates as specified in TCEQ Groundwater
+           Availability Certification of Platting, Ch. 230.6
+       B. General Groundwater Resource Information as specified in TCEQ Ch. 230.7.
+       C. Aquifer Testing as specified in TCEQ Ch. 230.2(2); Aquifer testing is a test
+           involving the withdrawal of measured quantities of water from or an addition of
+           water to a well and the measurement of resulting changes in water level in the
+           aquifer both during and after the period of discharge or addition for the purpose of
+           determining the characteristics of the aquifer. Bail and slug test are not considered
+           to be aquifer tests. The required aquifer testing parameters shall be as specified in
+           TCEQ Ch. 2230.8 Obtaining Site-Specific Groundwater Data.
+       D. Determination of Groundwater Quality as specified in TCEQ Ch. 230.9.
+       E. Determination of Groundwater Availability as specified in TCEQ Ch. 231.10.32.
+       F. Sufficiency of Water and Certification. In addition to the test results required above,
+           submit to the Commissioners Court a certification from a registered professional
+           engineer licensed by the State of Texas or a licensed professional geoscientist. Said
+           certificate shall be based on the pump test results and any other information
+           available, which information shall be detailed, and shall state the opinion of the
+           certifier that sufficient groundwater exists beneath such subdivision of a quantity
+           and quality adequate for the use of the persons purchasing tracts in such
+           subdivision. In addition, a letter is required from the EUWCD (CCN or Supplier)
+           that based on the pump tests results and other information available to the EUWCD
+           the development after full build-out will not cause an aquifer mining condition to
+           exist. Specifically, sufficient quantity of groundwater is defined as meeting or
+           exceeding a sustainable well production capacity of ten (10) gallons per minute per
+           lot after full build-out. In areas where ten (10) gallons per minute per lot is marginal,
+           additional aquifer test may be required. For those areas where well production
+           capacity is less than ten (10) gallons per minute, lot frontage shall be adjusted
+           accordingly. The developer shall provide to each purchaser or potential purchaser
+
+---- page 22 (17) ------------------------------------------------------------
+2.4. Wastewater Disposal
+
+    1. A subdivision must provide for adequate sewage and wastewater disposal, either by
+       connecting to a public sewage disposal system, connecting to a privately owned sewage
+       disposal system, or allowing purchasers to install OSSF which are compliant with TCEQ
+       rules and these regulations. If OSSF systems are to be utilized, the Plat must bear a notation
+       that all such systems must comply with TCEQ regulations.
+
+---- page 26 (21) ------------------------------------------------------------
+9. Minimum pavement width for dense lots                         32’
+    (1/2 acre or less)
+
+---- page 50 (45) ------------------------------------------------------------
+methods” must meet minimum standards established under Chapter 285.4
+of the OSSF rules and Wilson County local order. Approval by the Wilson
+
+---- page 56 (51) ------------------------------------------------------------
+I. The area/acreage of each lot.
+J. The bearing and distance for each lot boundary line, with a minimum frontage of
+    seventy (70’) feet to the adjoining street.
+
+---- page 78 (73) ------------------------------------------------------------
+tract. Lots must have a minimum of forty feet (40’) of frontage to the adjoining street.

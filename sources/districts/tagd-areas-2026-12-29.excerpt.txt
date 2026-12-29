@@ -1,0 +1,48 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Texas Alliance of Groundwater Districts, page of its areas: the members it lists, each with its own address
+           (only those that a record of ours names)
+Served at: https://texasgroundwater.org/about/tagd-areas/
+Read on:   2026-12-29: 1 page, 189,083 bytes
+sha256:    8cd197adffdab34a7480c6b1ac10010deedc985586ffb17cb847df5d2f575fe8
+Not here:  the other members, and who represents each area.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 1 ------------------------------------------------------------
+Bandera County RAGD -> http://www.bcragd.org/
+
+[…]
+Barton Springs-Edwards Aquifer CD -> http://www.bseacd.org/
+
+[…]
+Blanco-Pedernales GCD -> https://bpgcd.org/
+
+[…]
+Central Texas GCD -> http://www.centraltexasgcd.org/
+
+[…]
+Comal Trinity GCD -> https://www.comaltrinitygcd.com/
+
+[…]
+Cow Creek GCD -> http://www.ccgcd.org/
+
+[…]
+Evergreen UWCD -> http://www.evergreenuwcd.org/
+
+[…]
+Guadalupe County GCD -> https://gcgcd.org/index.html
+
+[…]
+Hays Trinity GCD -> http://www.haysgroundwater.com/
+
+[…]
+Hill Country UWCD -> http://www.hcuwcd.org/
+
+[…]
+Medina County GCD -> http://www.medinagwcd.org/
+
+[…]
+Real-Edwards CRD -> http://www.recrd.org/
+
+[…]
+Southwestern Travis County GCD -> https://swtcgcd.com/home-1

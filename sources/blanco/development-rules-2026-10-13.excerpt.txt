@@ -1,0 +1,202 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Blanco County, Texas, Development Rules and Regulations, as revised and approved on October 13, 2026
+Served at: https://www.blancocountytexas.gov/upload/page/0054/2026/10-13-26%20subdivision%20rules%20and%20regs.pdf
+Read on:   2026-12-29: 141 pages, 2,992,113 bytes
+sha256:    3fbd561f78aeacac462eea6790561ac97669567da9539e501d6d364bc81c7683
+Not here:  everything else: the platting procedure, the rules on roads, drainage and floodplains, the forms and
+           checklists.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 1 ------------------------------------------------------------
+  BLANCO COUNTY, TEXAS
+   DEVELOPMENT RULES
+          AND
+      REGULATIONS
+
+APPROVED in Commissioners’ Court on May 28, 2019
+      Revised/Approved on April 27, 2021
+       Revised/Approved on May 9, 2023
+     Revised/Approved on January 23, 2024
+     Revised/Approved on October 13, 2026
+
+                    1
+
+---- page 8 ------------------------------------------------------------
+101.170 In areas within the City Limits and Extraterritorial Jurisdiction (ETJ) of the Cities of
+Blanco County, the provisions are as follows:
+
+   a. property located 100% within the City Limits and/or ETJ of an incorporated city are under
+      exclusive jurisdiction of that city in accordance with interlocal agreements signed with
+      Blanco County.
+   b. property located both within the City Limits and/or ETJ of an incorporated city and also
+      located in Blanco County, are subject to separate Regulations; the property located in the
+      ETJ is under jurisdiction of the City and the property located in the County is under
+      jurisdiction of the County unless Blanco County and the City have previously entered into
+      a Memorandum of Understanding (MOU) granting the City exclusive jurisdiction.
+   c. property located in the City and/or ETJ of the Town of Round Mountain is subject to the
+      most stringent subdivision regulations of the Town of Round Mountain or Blanco County.
+
+---- page 10 ------------------------------------------------------------
+103.000        BOND REQUIREMENTS
+
+103.100 Security Bond: The Plat shall not be approved or recorded unless the subdivider has filed
+with the Commissioners’ Court a bond or other surety executed by a surety company holding a
+license to do business in the State of Texas, made payable to the County Judge of Blanco County,
+Texas, or their successor in office. To be acceptable to the County, the Bond must be in an amount
+equal to the subdivision’s opinion of costs plus 10% of the costs for the roads and drainage
+improvements, water and sewer infrastructure and other improvements required by these
+Regulations as estimated and sealed by the design Engineer and approved by the County,
+conditioned that the subdivider will complete such improvements within one year after approval
+of such plat and payable for eighteen (18) months. Should there be any deficiency or variance from
+the requirements herein or should the work not be completed within the stated time, the County
+will notify the subdivider of such departure by certified mail. Should the condition not be corrected
+within thirty (30) days following receipt of notice, the County may declare the surety forfeited and
+order construction operations suspended. The County reserves the right to complete the work by
+means most advantageous to its organization and citizens, utilizing such portion of the surety as
+may be necessary to accomplish such completion. In the event progress and final inspections
+
+[…]
+surety bond shall remain in effect until all roads, drainage improvements and other applicable
+improvements have been approved by the Commissioners’ Court, and the bond has been released
+by order of the Commissioners’ Court. It is the responsibility of the subdivider to advise the court
+of the status of construction prior to expiration of the construction period as is stated above.
+
+103.110 Maintenance Bond: Before release of the security bond, and to insure the roads, drainage
+improvements and other applicable improvements are maintained to the satisfaction of the County,
+the subdivider shall furnish the County a maintenance bond, executed by a surety company holding
+a license to do business in the State of Texas, made payable to the County Judge of Blanco County,
+Texas, or their successor in office, such bond being payable for twenty-four (24) months and to be
+approved by the Commissioners’ Court, in an amount equal to twenty-five (25) percent of the
+actual cost of the roads, drainage improvements and other applicable improvements required to be
+constructed in said subdivision and approved by the County. The Maintenance Bond shall be
+
+---- page 11 ------------------------------------------------------------
+conditioned upon completion and approval by the Commissioners’ Court, and that the subdivider
+will maintain the streets, drainage improvements, etc., in good condition at their expense for a
+period of at least two (2) years after date of approval of the completed construction by the
+Commissioners’ Court and until final approval thereof and acceptance by the Commissioners’
+Court. The Commissioners’ Court shall not accept such roads and improvements on behalf of the
+County for a period of at least two (2) years after such proper completion, and not then unless and
+until the Precinct Commissioner again certifies that they have been maintained in good condition
+for said period of two (2) years and are in good condition at such time and the Commissioners’
+Court votes to accept the roads. The County shall approve such roads and drainage improvements
+only upon motion duly passed at a regular or legally called special meeting of the Commissioners’
+Court, and the subdivider or successor shall remain responsible for the maintenance of such
+improvements until legally accepted by the County. Maintenance of roads shall include such items
+
+---- page 43 ------------------------------------------------------------
+   a. Subdivision of property where platting is not required by the Blanco County Subdivision
+      Regulations pursuant to section 104.000 are exempt for the WAR.
+   b. A Water Availability Report shall be presented to the Commissioners upon submission of
+      the Plat.
+   c. Blanco County shall have the Water Availability Report reviewed by a qualified expert on
+      behalf of Blanco County. The Water Availability Report will not be administratively
+      complete until the qualified expert has submitted a report to the Blanco County Judge
+      stating that the Water Availability Report has been reviewed and, found to be in
+      compliance with the appropriate requirements of Section 205
+
+205.103 Requirements for Subdivisions to be served by Private Water Wells
+
+   (A) The developer is encouraged to consult with Blanco Pedernales Groundwater
+       Conservation District (BPGCD) during the early stages subdivision planning, to allow
+       BPGCD to provide input on water availability and potential impacts on ground water
+       resources.
+   (B) The Plat submission to the Commissioners’ Court for a proposed subdivision whose water
+       supply will be private water wells shall include a Water Availability Report. This Water
+       Availability Report shall include pump test data from a minimum of two wells (one test
+       well and one monitor well). There shall be one (1) set of Test-Monitor wells for each 100
+       acres or part thereof. The use of existing wells is permitted if the existing wells comply
+       with these regulations and are producing groundwater from the same aquifer.
+
+---- page 44 ------------------------------------------------------------
+5. Certification by a qualified expert that an adequate supply of groundwater of
+   sufficient quantity and quality exists to supply the subdivision at full build-out
+   based on number of connections. Formula: number of connections x 3.5 persons
+   per connection x 100 gallons per person per day x 365 days.
+
+---- page 45 ------------------------------------------------------------
+205.104 Requirements for Subdivisions to be served by Existing Public Water Supply System
+
+The Plat submission to the Commissioners’ Court for a proposed subdivision whose water supply
+will be an existing Public Water Supply System that proposes to serve the water supply needs of
+the proposed subdivision shall include a Water Availability Report.
+
+The Water Availability Report for such a proposed subdivision shall include the following
+information:
+
+   1. Map of the service area of the Existing Public Water Supply System, showing the location
+      of the proposed subdivision service area in relationship to the service area of the Existing
+      Public Water Supply System and the infrastructure that will connect the proposed
+      subdivision with the Existing Public Water Supply System.
+   2. If one or more existing wells or newly drilled wells located within the proposed subdivision
+      are intended to provide part or all of the water for the proposed subdivision, a Water
+      Availability Report must be submitted as described in Section 205.105.
+
+---- page 46 ------------------------------------------------------------
+205.105 Requirements for Subdivisions to be served by a New Public Water Supply System
+that proposes to rely wholly or partially on groundwater:
+
+   A. The Plat submission to the Commissioners’ Court for a proposed subdivision whose water
+      supply will be a New Public Water Supply System relying wholly or partially on
+      groundwater shall include a Water Availability Report. This Water Availability Report
+      shall include data from a minimum of two wells (one test well and one monitor well). At a
+      minimum, there shall be 1 (one) set of Test-Monitor wells for each 100 proposed
+      connections or portions thereof. If the initial aquifer testing does not produce water of a
+      quantity and quality sufficient to meet TCEQ public water supply standards, then
+      additional sets of Test-Monitor wells may be drilled and tested until TCEQ standards are
+      met or exceeded. The use of existing wells is permitted if the existing wells comply with
+
+---- page 57 ------------------------------------------------------------
+300.170         LOT SIZE/ ROAD FRONTAGE/ DENSITY/ SETBACKS
+
+300.180 Individual lots served by a water well and an individual on-site sewage facility (OSSF)
+shall have a minimum lot size of five (5) acres. Flag lots must have a minimum of five (5) acres
+excluding the “flagpole”. Lots must have a minimum road frontage of 250 feet on a state highway,
+county road or a road constructed to county specifications. The total number of lots in the
+subdivision shall not be more than the total number of acres in the subdivision divided by six (6)
+(See Table 300.240). NOTE: Owners of lots served by individual water well must comply with
+the rules of the Blanco-Pedernales Groundwater Conservation District (BPGCD) requirements to
+obtain a well permit. (See Note #1.).
+
+300.190 Subdivisions served by a TCEQ approved public water system using groundwater but
+using individual OSSF shall contain no lots smaller than three (3) acres. Each lot shall have
+minimum road frontage of 150 feet on a state highway, county road, or a road constructed to county
+specifications. The total number of lots in such subdivision shall not be more than the total number
+of acres in the subdivision divided by four (4) (See Table 300.240). Infrastructure (roads, drainage
+and other public improvements) in such subdivisions shall be maintained by an entity other than
+Blanco County. (See Note # l)
+
+---- page 58 ------------------------------------------------------------
+300.240 Maximum density and corresponding lot sizes and road frontage depending on the
+source/type of water and sewage disposal system is summarized in the following table: (as
+described in section 300.180)
+
+                                                                                   Maximum
+                                                     Minimum Lot                   Density
+                                                     Size (Acres)   Minimal        Ratio     of
+                                                     (outside    of Road           Total Acres
+       Source of Water and                           Flood Plain)   Frontage       to number of
+       Type of Waste Disposal                                       (feet)         lots
+       Individual Water Well and On-Site
+       Sewage Facility (OSSF)                             5.0            250             6.0
+       Public Water (PW) System (ground
+       water) and OSSF                                    3.0            150             4.0
+       PW (ground water) and                              .25
+       Wastewater Treatment System                                       100             4.0
+       PW (surface water) and Wastewater
+       Treatment System
+                                                          .25            100             3.0
+       PW (surface water) or rainwater                    .25
+       catchments and Wastewater Treatment
+       Systems                                                           100             3.0
+
+---- page 59 ------------------------------------------------------------
+301.130 In developments that are not served by fire hydrants and with less than fifty (50) lots, one
+well capable of being monitored by the BCPGD for fire protection shall be maintained and kept
+operational and accessible by the developer, the homeowners' association or a designated property
+owner. At least a 5,000 gallon or larger storage tank shall be provided near this well. In
+developments consisting of more than fifty (50) lots that are not served by fire hydrants and have
+no centralized water system, one or more wells for fire protection, shall be maintained by the
+developer, the homeowners' association or a designated property owner. At least a 10,000-gallon
+storage tank shall be provided near this well or wells.

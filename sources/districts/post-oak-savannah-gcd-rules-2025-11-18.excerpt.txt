@@ -1,0 +1,64 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Rules of the Post Oak Savannah Groundwater Conservation District, as amended November 18, 2025; the whole
+           file stands beside this one
+Served at: https://www.posgcd.org/files/3b050846e/POSGCD+Rules+-+November+18+2025.pdf
+Read on:   2026-12-29: 122 pages, 1,040,897 bytes
+sha256:    b589900c1bd01f4c29f9e0937d2bf2d87ae50f15cd0d7ed787230b6f36a5c198
+Not here:  everything else; see the PDF beside this file.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 43 (42) ------------------------------------------------------------
+solely for a domestic activity and/or watering livestock; and (C) must minimally have
+two acres of water rights as determined by Rules 5.1.1. [Added October 8, 2024]
+
+---- page 120 (119) ------------------------------------------------------------
+RULE 18.3. SUBDIVISIONS DEPENDENT ON EXEMPT WELLS [Added October 8, 2024]
+
+1. The requirements under this Section 18.2 apply only to subdivisions that will require exempt
+   wells as the main source of water for individual tracts. A well must meet the requirements of
+   Section 7.10 of these Rules and both the minimum tract size and minimum distance to property
+   line boundaries as identified in TABLE 1 of this Section 18 to qualify as an exempt well in a
+   subdivision.
+
+2. Any applicant that applies for platting from any city located in Milam or Burleson County or
+   from the Milam or Burleson County Commissioners Court that anticipates using exempt wells
+   as the main source of water shall meet with the District prior to plat application submittance to
+   the Court to discuss the intent and requirements of this Section 18.
+
+---- page 121 (120) ------------------------------------------------------------
+TABLE 1: MINIMUM TRACT SIZE AND PROPERTY LINE SPACING
+The following table below breaks down tract sizes and property line spacing based on Aquifer
+designation as required for exempt wells in a subdivision:
+
+    Aquifer                           Minimum Tract Size              Minimum Distance
+                                      per well (acres)                (ft) from Property
+                                                                      Line Boundary
+ Yegua         Jackson,            10                                 100 ft
+ Sparta, Hooper
+ Queen City, Calvert               5                          100 ft
+ Bluff
+ Carrizo                           3*                         75 ft
+ Simsboro                          2*                         50 ft
+* Minimum Tract Size is determined by the current Municipal or County Subdivision Rules
+when plat is submitted to District.
+
+[…]
+9.   Any other wells that do not meet the requirements for minimum tract size and minimum distance
+     to property line boundaries as identified in TABLE 1 of this Section 18 shall require a permit
+     from the District and be applied for and issued consistent with these Rules.
+
+10. Any landowner of a tract which meets the minimum tract size may apply for a variance to the
+    requirements of the minimum spacing distance to property line boundaries as identified in
+    TABLE 1 of this Section 18. The owner must apply for the variance on forms provided by the
+    District and include a waiver from the requirements of these Rules from the landowner(s) of the
+    property boundary considered.
+
+11. A waiver to this section 18 may be applied for if the subdivision meets any of the following
+    requirements:
+
+     a.    Less than 5 tracts and meets the tract size as outlined in TABLE 1 of this Section 18;
+     b.    the use of more than one aquifer for the subdivision, with less than 5 tracts utilizing each
+           aquifer, and meets the tract size as outlined in TABLE 1 of this Section 18; or
+     c.    results from an aquifer test, on the property, that has been completed and not older than two
+           (2) years, provides evidence that sufficient water supplies exist for the purpose of this

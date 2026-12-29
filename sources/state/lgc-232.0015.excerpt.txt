@@ -1,0 +1,79 @@
+EXCERPT. Sections of the Texas Local Government Code on divisions of land that need no plat, copied from the State's own print of the code.
+
+Served at: https://tcss.legis.texas.gov/resources/LG/htm/LG.232.htm (the text behind https://statutes.capitol.texas.gov/Docs/LG/htm/LG.232.htm)
+Read on:   2026-12-29: 380,316 bytes
+sha256:    0708ec2aae2283f5ec800492547f5f3c875c10275165263183dd515a4bda404e (of the whole chapter as served that day)
+Not here:  the rest of 232.022 and 232.202, and the rest of the chapter. It holds no section 232.0014.
+
+Sec. 232.0015. EXCEPTIONS TO PLAT REQUIREMENT.
+(a) To determine whether specific divisions of land are required to be platted, a county may define and classify the
+divisions. A county need not require platting for every division of land otherwise within the scope of this
+subchapter.
+(b) Except as provided by Section 232.0013, this subchapter does not apply to a subdivision of land to which
+Subchapter B or G applies.
+(c) A county may not require the owner of a tract of land located outside the limits of a municipality who divides the
+tract into two or more parts to have a plat of the subdivision prepared if:
+(1) the owner does not lay out a part of the tract described by Section 232.001 (a)(3); and
+(2) the land is to be used primarily for agricultural use, as defined by Section 1-d, Article VIII, Texas
+Constitution, or for farm, ranch, wildlife management, or timber production use within the meaning of Section 1-d-1,
+Article VIII, Texas Constitution.
+(d) If a tract described by Subsection (c) ceases to be used primarily for agricultural use or for farm, ranch,
+wildlife management, or timber production use, the platting requirements of this subchapter apply.
+(e) A county may not require the owner of a tract of land located outside the limits of a municipality who divides the
+tract into four or fewer parts and does not lay out a part of the tract described by Section 232.001 (a)(3) to have a
+plat of the subdivision prepared if each of the lots is to be sold, given, or otherwise transferred to an individual
+who is related to the owner within the third degree by consanguinity or affinity, as determined under Chapter 573,
+Government Code. If any lot is sold, given, or otherwise transferred to an individual who is not related to the owner
+within the third degree by consanguinity or affinity, the platting requirements of this subchapter apply.
+(f) A county may not require the owner of a tract of land located outside the limits of a municipality who divides the
+tract into two or more parts to have a plat of the subdivision prepared if:
+(1) all of the lots of the subdivision are more than 10 acres in area; and
+(2) the owner does not lay out a part of the tract described by Section 232.001 (a)(3).
+(g) A county may not require the owner of a tract of land located outside the limits of a municipality who divides the
+tract into two or more parts and does not lay out a part of the tract described by Section 232.001 (a)(3) to have a
+plat of the subdivision prepared if all the lots are sold to veterans through the Veterans' Land Board program.
+(h) The provisions of this subchapter shall not apply to a subdivision of any tract of land belonging to the state or
+any state agency, board, or commission or owned by the permanent school fund or any other dedicated funds of the state
+unless the subdivision lays out a part of the tract described by Section 232.001 (a)(3).
+(i) A county may not require the owner of a tract of land located outside the limits of a municipality who divides the
+tract into two or more parts to have a plat of the subdivision prepared if:
+(1) the owner of the land is a political subdivision of the state;
+(2) the land is situated in a floodplain; and
+(3) the lots are sold to adjoining landowners.
+(j) A county may not require the owner of a tract of land located outside the limits of a municipality who divides the
+tract into two parts to have a plat of the subdivision prepared if:
+(1) the owner does not lay out a part of the tract described by Section 232.001 (a)(3); and
+(2) one new part is to be retained by the owner, and the other new part is to be transferred to another person who
+will further subdivide the tract subject to the plat approval requirements of this chapter.
+(k) A county may not require the owner of a tract of land located outside the limits of a municipality who divides the
+tract into two or more parts to have a plat of the subdivision prepared if:
+(1) the owner does not lay out a part of the tract described by Section 232.001 (a)(3); and
+(2) all parts are transferred to persons who owned an undivided interest in the original tract and a plat is filed
+before any further development of any part of the tract.
+
+Sec. 232.022. APPLICABILITY.
+(a) Except as provided by Subsection (a-1), this subchapter applies only to:
+(1) a county any part of which is located within 50 miles of an international border; or
+(2) a county: (A) any part of which is located within 100 miles of an international border; (B) that contains the
+majority of the area of a municipality with a population of more than 250,000; and (C) to which Subdivision (1) does
+not apply.
+(a-1) This subchapter does not apply to a county to which Subchapter G applies.
+(b) This subchapter applies only to land that is subdivided into two or more lots that are intended primarily for
+residential use in the jurisdiction of the county. A lot is presumed to be intended for residential use if the lot is
+five acres or less. This subchapter does not apply if the subdivision is incident to the conveyance of the land as a
+gift between persons related to each other within the third degree by affinity or consanguinity, as determined under
+Chapter 573, Government Code.
+
+(d) This subchapter does not apply if all of the lots of the subdivision are more than 10 acres.
+
+Sec. 232.202. APPLICABILITY.
+(a) This subchapter applies only to a county that borders:
+(1) the United Mexican States; and
+(2) the Gulf of Mexico.
+(b) This subchapter applies only to land that is subdivided into two or more lots of which at least one lot is less
+than five acres in area. This subchapter does not apply if the subdivision:
+(1) is incident to the conveyance of the land as a gift between persons related to each other within the third degree
+by affinity or consanguinity, as determined under Chapter 573, Government Code; or
+(2) has received an exemption from a county under Section 16.350 (d), Water Code.
+
+(e) This subchapter does not apply if all of the lots of the subdivision are five acres or more in area.

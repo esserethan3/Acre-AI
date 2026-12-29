@@ -1,0 +1,35 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Subdivision and Manufactured Home Rental Community Regulations for Ector County, Texas, effective December
+           28, 2022
+Served at: https://www.ectorcountytx.gov/DocumentCenter/View/3858/Subdivision-and-MHRC-Regulations-PDF
+Read on:   2026-12-29: 94 pages, 5,998,161 bytes
+sha256:    7424671df6d0ea2f2809275f91a2c13b6444ba47d257f5340602c92548326c39
+Not here:  the rest of the regulations, their exhibits (the road standards of Exhibit G among them) and every page
+           that names a person or an office's address.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 7 (2) ------------------------------------------------------------
+(including without limitation 30 TAC §§ 230.1-230.11); the County’s active flood damage
+prevention orders or other floodplain management regulations; the County’s active sewer,
+septic, or OSSF orders or regulations and all other authority described in these Regulations.
+
+---- page 8 (3) ------------------------------------------------------------
+(B)    County Regulations. The definitions in the following County regulations, where applicable,
+       are incorporated by reference for use and application regarding these Regulations: (1) these
+       Regulations; (2) the County's Flood Damage Prevention Order, ordinance, or other floodplain
+       management regulations; and (3) the County's sewer, septic, or OSSF order, rules or
+       regulations. Should a conflict exist between a definition described in these Regulations and
+
+---- page 11 (6) ------------------------------------------------------------
+(28)    “Parcel” shall mean a separately owned tract of land that is un-platted property with
+        an acreage status.
+
+---- page 32 (27) ------------------------------------------------------------
+(1)     These Regulations are designed to provide reasonable standards for minimum lot
+        frontages on existing county or other public roads (including lot frontages in
+        relation to curves in a road) in compliance with accepted engineering practice and
+        standards.
+
+(2)     The minimum lot frontage required for lots located on county or other public roads
+        is 100 feet unless otherwise required by state or federal law.

@@ -1,0 +1,67 @@
+EXCERPT. Sections of the Texas Local Government Code on the rules that a filed project keeps, copied from the State's own print of the code.
+
+Served at: https://tcss.legis.texas.gov/resources/LG/htm/LG.245.htm (the text behind https://statutes.capitol.texas.gov/Docs/LG/htm/LG.245.htm)
+Read on:   2026-12-29: 19,991 bytes
+sha256:    6d2a3e66bba0056ddd4ad576a0f335ef8bdbe4c79b002a1e199ada40454e1e0d (of the whole chapter as served that day)
+Not here:  245.002(c) to (g), 245.003, 245.005(a) and (c), 245.006 and 245.007.
+
+Sec. 245.001. DEFINITIONS. In this chapter:
+(1) "Permit" means a license, certificate, approval, registration, consent, permit, contract or other agreement for
+construction related to, or provision of, service from a water or wastewater utility owned, operated, or controlled by
+a regulatory agency, or other form of authorization required by law, rule, regulation, order, or ordinance that a
+person must obtain to perform an action or initiate, continue, or complete a project for which the permit is sought.
+(2) "Political subdivision" means a political subdivision of the state, including a county, a school district, or a
+municipality.
+(3) "Project" means an endeavor over which a regulatory agency exerts its jurisdiction and for which one or more
+permits are required to initiate, continue, or complete the endeavor.
+(4) "Regulatory agency" means the governing body of, or a bureau, department, division, board, commission, or other
+agency of, a political subdivision acting in its capacity of processing, approving, or issuing a permit.
+
+Sec. 245.002. UNIFORMITY OF REQUIREMENTS.
+(a) Each regulatory agency shall consider the approval, disapproval, or conditional approval of an application for a
+permit solely on the basis of any orders, regulations, ordinances, rules, expiration dates, or other properly adopted
+requirements in effect at the time:
+(1) the original application for the permit is filed for review for any purpose, including review for administrative
+completeness; or
+(2) a plan for development of real property or plat application is filed with a regulatory agency.
+(a-1) Rights to which a permit applicant is entitled under this chapter accrue on the filing of an original
+application or plan for development or plat application that gives the regulatory agency fair notice of the project
+and the nature of the permit sought. An application or plan is considered filed on the date the applicant delivers the
+application or plan to the regulatory agency or deposits the application or plan with the United States Postal Service
+by certified mail addressed to the regulatory agency. A certified mail receipt obtained by the applicant at the time
+of deposit is prima facie evidence of the date the application or plan was deposited with the United States Postal
+Service.
+(b) If a series of permits is required for a project, the orders, regulations, ordinances, rules, expiration dates, or
+other properly adopted requirements in effect at the time the original application for the first permit in that series
+is filed shall be the sole basis for consideration of all subsequent permits required for the completion of the
+project. All permits required for the project are considered to be a single series of permits. Preliminary plans and
+related subdivision plats, site plans, and all other development permits for land covered by the preliminary plans or
+subdivision plats are considered collectively to be one series of permits for a project.
+
+Sec. 245.004. EXEMPTIONS. This chapter does not apply to:
+(1) a permit that is at least two years old, is issued for the construction of a building or structure intended for
+human occupancy or habitation, and is issued under laws, ordinances, procedures, rules, or regulations adopting only:
+(A) uniform building, fire, electrical, plumbing, or mechanical codes adopted by a recognized national code
+organization; or (B) local amendments to those codes enacted solely to address imminent threats of destruction of
+property or injury to persons; (2) municipal zoning regulations that do not affect landscaping or tree preservation,
+open space or park dedication, property classification, lot size, lot dimensions, lot coverage, or building size or
+that do not change development permitted by a restrictive covenant required by a municipality; (3) regulations that
+specifically control only the use of land in a municipality that does not have zoning and that do not affect
+landscaping or tree preservation, open space or park dedication, lot size, lot dimensions, lot coverage, or building
+size; (4) regulations for sexually oriented businesses; (5) municipal or county ordinances, rules, regulations, or
+other requirements affecting colonias; (6) fees imposed in conjunction with development permits; (7) regulations for
+annexation that do not affect landscaping or tree preservation or open space or park dedication; (8) regulations for
+utility connections; (9) regulations to prevent imminent destruction of property or injury to persons from flooding
+that are effective only within a flood plain established by a federal flood control program and enacted to prevent the
+flooding of buildings intended for public occupancy; (10) construction standards for public works located on public
+lands or easements; or (11) regulations to prevent the imminent destruction of property or injury to persons if the
+regulations do not: (A) affect landscaping or tree preservation, open space or park dedication, lot size, lot
+dimensions, lot coverage, building size, residential or commercial density, or the timing of a project; or (B) change
+development permitted by a restrictive covenant required by a municipality.
+
+Sec. 245.005. DORMANT PROJECTS.
+(b) A regulatory agency may enact an ordinance, rule, or regulation that places an expiration date of not less than
+two years on an individual permit if no progress has been made towards completion of the project. Notwithstanding any
+other provision of this chapter, any ordinance, rule, or regulation enacted pursuant to this section shall place an
+expiration date on a project of no earlier than the fifth anniversary of the date the first permit application was
+filed for the project if no progress has been made towards completion of the project.

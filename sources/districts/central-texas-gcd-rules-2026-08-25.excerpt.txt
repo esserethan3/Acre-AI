@@ -1,0 +1,96 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Central Texas Groundwater Conservation District, CTGCD Rules as Revised August 25, 2026
+Served at: https://bunny-wp-pullzone-r1n9s3hmuv.b-cdn.net/wp-content/uploads/2026/08/CURRENT-CTGCD-Rules-Adopted-8-25-2026-Final.pdf
+Read on:   2026-12-29: 106 pages, 878,475 bytes
+sha256:    ce0e7a04a26fb7ee383d205f26318e55c6243d3a89e58301388d76aa042c6d87
+Not here:  everything else in the rule book.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 52 (43) ------------------------------------------------------------
+(c)    The rules governing the management of the Northeast Burnet County Trinity Aquifer
+       Management Zone shall only apply to wells completed within any layer of the Trinity
+       Aquifer and do not apply to wells completed in the Hickory, Ellenburger-San Saba, Marble
+       Falls, Welge-Lion Mountain, or Granite Aquifers, as such aquifers are described in the
+       District Management Plan, current and previous versions of the State Water Plan, and the
+       applicable numbered groundwater reports and other official publications of the Texas Water
+       Development Board.
+
+(d)    Well spacing requirements for wells completed in the Trinity Aquifer within the Northeast
+       Burnet County Trinity Aquifer Management Zone are located in Appendix A of these rules.
+
+---- page 53 (44) ------------------------------------------------------------
+(1) After January 23, 2026, a tract of land that is 10 acres or less in size within the
+Northeast Burnet County Trinity Aquifer Management Zone may have no more than one
+well drilled or completed in the Trinity Aquifer on that tract, regardless of when the tract
+was created or subdivided.
+
+---- page 98 (89) ------------------------------------------------------------
+The well spacing and tract size requirements set forth in this appendix apply to wells or proposed
+wells that are required to comply with these requirements pursuant to Chapter 6 of the rules.
+
+A.        Trinity Aquifer
+
+The following well spacing requirements shall apply to wells outside of the Northeast Burnet
+County Trinity Aquifer Management Zone completed in any layer of the Trinity Aquifer, as such
+aquifer is described in the District Management Plan, current and previous versions of the State
+Water Plan, and the applicable numbered groundwater reports and other official publications of
+the Texas Water Development Board:
+
+[…]
+       Well Capacity              Minimum Tract               Spacing from              Spacing     from
+                                       Size                  Other Well Sites           Property Line
+The maximum amount of The minimum tract size             The minimum distance, in The minimum distance,
+water the well can actually (if platted after 9/1/2009)      feet, that a new or          in feet, that a new or
+ produce as equipped in           that is owned or      substantially altered well or substantially altered well
+gallons per minute (gpm). controlled, in acres, which proposed well site may be or proposed well site
+                              may be considered an       located from a registered may be located from the
+                            appropriate site for a well well or authorized well site nearest property line or
+                             of a specified capacity.    that does or will produce       limit of control of the
+                                                            water from the same        tract of land on which it
+                                                          subdivision of the same            is to be located.
+                                                                   aquifer.
+
+[…]
+      17.36 gpm or less        Minimum Tract Size is 2            100 feet                    50 feet
+                                      acres
+
+More than 17.36 gpm but                                           500 feet                    250 feet
+   less than 30 gpm
+
+---- page 99 (90) ------------------------------------------------------------
+The following well spacing requirements shall apply to wells located inside of the Northeast
+Burnet County Trinity Aquifer Management Zone completed in any layer of the Trinity Aquifer,
+as such aquifer is described in the District Management Plan, current and previous versions of the
+State Water Plan, and the applicable numbered groundwater reports and other official publications
+of the Texas Water Development Board:
+
+[…]
+       Well Capacity              Minimum Tract                Spacing from              Spacing     from
+                                       Size                   Other Well Sites           Property Line
+The maximum amount of The minimum tract size              The minimum distance, in The minimum distance,
+water the well can actually (if platted after 1/23/2026)      feet, that a new or          in feet, that a new or
+ produce as equipped in           that is owned or       substantially altered well or substantially altered well
+gallons per minute (gpm). controlled, in acres, which proposed well site may be or proposed well site
+                               may be considered an       located from a registered may be located from the
+                             appropriate site for a well well or authorized well site nearest property line or
+                              of a specified capacity.    that does or will produce       limit of control of the
+                                                             water from the same        tract of land on which it
+                                                           subdivision of the same            is to be located.
+                                                                    aquifer.
+
+[…]
+      17.36 gpm or less        Minimum Tract Size is 10            100 feet                    50 feet
+                                       acres
+More than 17.36 gpm but                                            500 feet                    250 feet
+   less than 30 gpm
+
+---- page 100 (91) ------------------------------------------------------------
+17.36 gpm or less        Minimum Tract Size is 1           100 feet                     50 feet
+                                 acre
+
+Cells of the tables above, each read alone (the text layer in its own order):
+
+page 98: Minimum Tract Size is 2 acres
+page 99: Minimum Tract Size is 10 acres
+page 100: Minimum Tract Size is 1 acre

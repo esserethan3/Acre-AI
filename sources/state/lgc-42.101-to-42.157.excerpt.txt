@@ -1,0 +1,66 @@
+EXCERPT. Sections of the Texas Local Government Code on the release of land from a city's extraterritorial jurisdiction, copied from the State's own print of the code.
+
+Served at: https://tcss.legis.texas.gov/resources/LG/htm/LG.42.htm (the text behind https://statutes.capitol.texas.gov/Docs/LG/htm/LG.42.htm)
+Read on:   2026-12-29: 93,891 bytes
+sha256:    db9c4d0447ad807a58a7bb02459c9dd1a14a11865bad843cd47be0d8f27dd04d (of the whole chapter as served that day)
+Not here:  42.103 and the sections on release by election (42.151 to 42.156).
+
+Sec. 42.101. APPLICABILITY. This subchapter does not apply to an area located:
+(1) within five miles of the boundary of a military base, as defined by Section 43.0117, at which an active training
+program is conducted;
+(2) in an area that was voluntarily annexed into the extraterritorial jurisdiction that is located in a county: (A) in
+which the population grew by more than 50 percent from the previous federal decennial census in the federal decennial
+census conducted in 2020; and (B) that has a population greater than 240,000;
+(3) within the portion of the extraterritorial jurisdiction of a municipality with a population of more than 1.4
+million that is: (A) within 15 miles of the boundary of a military base, as defined by Section 43.0117, at which an
+active training program is conducted; and (B) in a county with a population of more than two million;
+(4) in an area designated as an industrial district under Section 42.044;
+(5) in an area subject to a strategic partnership agreement entered into under Section 43.0751; or
+(6) for the extraterritorial jurisdiction of a municipality located in four or more counties, one of which has a
+population of 2.1 million or more and is adjacent to a county with a population of 2.6 million or more: (A) in an area
+subject to an active development agreement entered into under Section 212.172 with the municipality; (B) in a platted
+or unplatted lot of less than 12 acres unless included with the other land in a petition for release under Section
+42.102; or (C) within a platted subdivision of 25 or more lots if the area is a single lot.
+Added by Acts 2023, 88th Leg., R.S., Ch. 106 (S.B. 2038), Sec. 1, eff. September 1, 2023.
+Amended by: Acts 2025, 89th Leg., R.S., Ch. 1041 (H.B. 2512), Sec. 2, eff. September 1, 2025.
+
+Sec. 42.102. AUTHORITY TO FILE PETITION FOR RELEASE.
+(a) A resident of an area in a municipality's extraterritorial jurisdiction may file a petition with the municipality
+in accordance with this subchapter for the area to be released from the extraterritorial jurisdiction.
+(b) The owner or owners of the majority in value of an area consisting of one or more parcels of land in a
+municipality's extraterritorial jurisdiction may file a petition with the municipality in accordance with this
+subchapter for the area to be released from the extraterritorial jurisdiction.
+
+Sec. 42.104. PETITION REQUIREMENTS.
+(a) A petition requesting release under this subchapter must be signed by:
+(1) more than 50 percent of the registered voters of the area described by the petition as of the date of the
+preceding uniform election date; or
+(2) a majority in value of the holders of title of land in the area described by the petition, as indicated by the tax
+rolls of the applicable central appraisal district.
+(b) A person filing a petition under this subchapter must satisfy the signature requirement described by Subsection
+(a) not later than the 180th day after the date the first signature for the petition is obtained.
+(c) A signature collected under this section must be in writing.
+(d) The petition must include a map of the land to be released and describe the boundaries of the land to be released
+by: (1) metes and bounds; or (2) lot and block number, if there is a recorded map or plat.
+
+Sec. 42.105. RESULTS OF PETITION.
+(a) A petition requesting removal under this subchapter shall be verified by the municipal secretary or other person
+responsible for verifying signatures.
+(b) The municipality shall notify the residents and landowners of the area described by the petition of the results of
+the petition. The municipality may satisfy this requirement by notifying the person who filed the petition under
+Section 42.102.
+(c) If a resident or landowner obtains the number of signatures on the petition required under Section 42.104 to
+release the area from the municipality's extraterritorial jurisdiction, the municipality shall immediately release the
+area from the municipality's extraterritorial jurisdiction.
+(d) If a municipality fails to take action to release the area under Subsection (c) by the later of the 45th day after
+the date the municipality receives the petition or the next meeting of the municipality's governing body that occurs
+after the 30th day after the date the municipality receives the petition, the area is released by operation of law.
+(e) Notwithstanding any other law, an area released from a municipality's extraterritorial jurisdiction under this
+section may not be included in the extraterritorial jurisdiction or the corporate boundaries of a municipality, unless
+the owner or owners of the area subsequently request that the area be included in the municipality's extraterritorial
+jurisdiction or corporate boundaries.
+
+Sec. 42.157. OPT OUT OF REMOVAL. Before an area is released from a municipality's extraterritorial jurisdiction under
+this subchapter, a landowner in the area to be released must be provided the opportunity to have the landowner's
+property remain within the municipality's extraterritorial jurisdiction.
+Added by Acts 2025, 89th Leg., R.S., Ch. 1041 (H.B. 2512), Sec. 5, eff. September 1, 2025.

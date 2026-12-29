@@ -25,7 +25,7 @@ buyer values at $10M+ once the outcome dataset exists. The buyers:
 |---|---|---|
 | Data-center developers and hyperscalers | "150 MW, 345 kV within 3 miles, 1,500 acre-ft/yr, 200–600 acres, Central Texas" | Power and water are the whole decision; a site that fails on either costs a quarter of diligence |
 | Industrial and manufacturing developers | "50–300 acres, rail within 2 miles, an exit within 10, 138 kV" | Freight and utilities decide the pro forma; speed to a short list wins the tenant |
-| Master-planned residential | "500–2,000 acres between San Antonio and Austin, water CCN, outside city limits" | Water, entitlement and the county's gates decide lot yield; the gates are encoded for every county, 151 of them from a document of the county's or its groundwater district's |
+| Master-planned residential | "500–2,000 acres between San Antonio and Austin, water CCN, outside city limits" | Water, entitlement and the county's gates decide lot yield; the gates are encoded for every county, 154 of them from a document of the county's or its groundwater district's |
 | Land investors | "100–1,000 acres within 40 miles of Houston, under $8,000/acre, held 15+ years" | Growth, roll signals and the buyer fits find the tracts before the market does |
 
 ## The products
@@ -50,7 +50,7 @@ Pricing tiers inside those products:
 
 - 20 customers × $100k = **$2.0M ARR**. Enterprise data businesses with a proprietary asset trade at 5–8× ARR; the outcome dataset (below) is what moves Acre from the low end of that range to the high end.
 - The cost base is small: public-domain data with no recurring vendor licence fee ([data-rights.md](data-rights.md)), one statewide index that answers a screen in about a second, memos generated in under a second. Gross margin is software-like.
-- The moat is not the data (it is public) and not the code (it is replicable in a year). It is (1) 254 counties of encoded, cited rules with their verification status, 151 of them read from a local document, (2) the criteria language customers have already taught Acre, and (3) **the outcomes**: every site Acre recommended, what happened to it, and why it died. Nobody else has (3) and it compounds with every customer.
+- The moat is not the data (it is public) and not the code (it is replicable in a year). It is (1) 254 counties of encoded, cited rules with their verification status, 154 of them read from a local document, (2) the criteria language customers have already taught Acre, and (3) **the outcomes**: every site Acre recommended, what happened to it, and why it died. Nobody else has (3) and it compounds with every customer.
 
 ## What is built (as of this plan)
 
@@ -78,7 +78,7 @@ Pricing tiers inside those products:
 | Paying customers | 0 (demo workspace) | 5 design partners → 10 | 20 |
 | ARR | — | $0.5–1.0M | $2.0M+ |
 | Recorded outcomes | 0 | 200 (the model fits) | 1,000+ |
-| Counties with rules encoded | 254 of 254 (151 from a county or district instrument; 6 on a reported figure; 97 at the 30 TAC 285.4 state floor, county order unread) | 200 read from an instrument | 254 read |
+| Counties with rules encoded | 254 of 254 (154 from a county or district instrument; 6 on a reported figure; 94 at the 30 TAC 285.4 state floor, county order unread) | 200 read from an instrument | 254 read |
 | Parcels under monitoring | — | every Tier 1 in every saved search | plus every live pipeline site |
 | Memos generated | — | 2,000 | 10,000 |
 | Founder-only steps | 0 documented gaps | 0 | 0 |

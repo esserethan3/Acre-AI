@@ -46,7 +46,7 @@ UNIT = {
     "well_per_ft_carrizo":           58.0,
     "well_depth_ft_carrizo":        380.0,
     "well_equip_pump_storage":     18_500.0,
-    "test_monitor_well_pair":      62_000.0,   # Blanco: 1 pair per 100 acres
+    "test_monitor_well_pair":      62_000.0,   # the wells and the pump test in them; test_well_pairs counts them
     # OSSF
     "ossf_conventional":           14_500.0,
     "ossf_aerobic":                24_000.0,
@@ -58,14 +58,18 @@ UNIT = {
     "drainage_study_base":         18_000.0,   # 100-yr inundation + downstream impact
     "wpap_edwards":                42_000.0,   # TCEQ Edwards Aquifer Protection Plan
     "gw_availability_cert":        16_000.0,   # 30 TAC ch.230, PE or PG sealed
-    "aquifer_test":                28_000.0,   # Kendall/Bandera style pump test
+    "aquifer_test":                28_000.0,   # where a county asks for a test and its record counts no wells
     "entrance_improvement":        55_000.0,
     "legal_entity_platting":       22_000.0,
     # Carry
-    "surety_rate_annual":              0.028,  # bond premium on improvement value
+    "surety_rate_annual":              0.028,  # bond premium on the roads and the drainage
+    "surety_extension_rate":           0.012,  # set aside where the county's clock is shorter than a phase
     "capital_rate_annual":             0.115,
     "property_tax_rate":               0.0185,
 }
+
+# One phase, from the land's purchase to its last lot: the hold that the margin test and the asking prices describe.
+PHASE_MONTHS = 18
 
 # Terrain difficulty -> cut/fill cubic yards per linear foot of road.
 TERRAIN_CY_PER_LF = {"flat": 1.6, "rolling": 4.2, "hilly": 9.5, "steep": 18.0}
@@ -91,13 +95,14 @@ class SiteConditions:
     lot_count: int
     terrain: str = "rolling"              # flat | rolling | hilly | steep
     aquifer: str = "Trinity"
-    water_source: str = "individual_well"  # individual_well | public_water_ccn | centralized
+    water_source: str = "individual_well"  # as landspec.Parcel.water_strategy: individual_well | public_water_ccn |
+                                           # centralized_groundwater (whose own wells and plant are not priced here)
     ossf_type: str = "aerobic"
     road_class: str = "secondary"          # secondary | collector | arterial
     distance_to_power_ft: float = 1_200.0
     distance_to_waterline_ft: float = 0.0
     over_edwards_recharge: bool = False
-    months_to_buildout: int = 18
+    months_to_buildout: int = PHASE_MONTHS
 
 
 @dataclass
@@ -132,6 +137,40 @@ def road_geometry(county: dict, site: SiteConditions) -> tuple[float, dict]:
     lf_per_lot = 180.0 * math.sqrt(max(acres_per_lot, 0.25))
     centreline_lf = lf_per_lot * site.lot_count
     return centreline_lf, std
+
+
+def test_well_pairs(rule: dict | None, site: SiteConditions) -> tuple[int, str]:
+    """
+    How many pairs of wells (one pumped, one watched) the county's rule asks for before a plat, and the count in words.
+    (0, "") where the county has no such rule, or none for this tract's water.
+
+    The rule is the county's own (`platting.water_availability_testing_requirement` in county_rules.yaml), and its
+    `pairs_per` says how the pairs are counted for each water source:
+      flat: 1                             the same number whatever the size (Guadalupe)
+      count: 100, of: acres | lots        one for every hundred, begun ones included (Atascosa; Blanco's shared systems)
+      steps: [50, 100], count: 100, ...   one up to 50, two up to 100, then one more for every hundred begun (Kendall)
+
+    Until 2026-12-29 a record with the fact was charged one pair for every 100 acres. Only Blanco's held it, and Blanco
+    counts a shared system's wells by the lot. A source that the rule does not name owes no wells.
+    """
+    if not rule or site.water_source == "public_water_ccn":
+        return 0, ""
+    if not rule.get("pairs_per"):
+        return 1, "1 pair: the county asks for test wells, and its record gives no count"
+    per = rule["pairs_per"].get(site.water_source)
+    if not per:
+        return 0, ""
+    if per.get("flat"):
+        n = int(per["flat"])
+        return n, f"{n} pair{'' if n == 1 else 's'}, whatever the tract's size"
+    unit, count, steps = per["of"], per["count"], per.get("steps") or []
+    size = site.lot_count if unit == "lots" else site.gross_acres
+    n = next((i for i, most in enumerate(steps, 1) if size <= most), None)
+    if n is None:
+        past = steps[-1] if steps else 0
+        n = max(1, len(steps) + math.ceil((size - past) / count))
+    words = f"one for every {count:g} {unit}" + (f" past {steps[-1]:g}, and {len(steps)} before" if steps else "")
+    return n, f"{n} pair{'' if n == 1 else 's'}: {words}"
 
 
 def road_costs(county: dict, site: SiteConditions) -> list[CostLine]:
@@ -223,27 +262,23 @@ def soft_costs(county: dict, site: SiteConditions, hard: float) -> list[CostLine
                             UNIT["wpap_edwards"],
                             "TCEQ approval; final plat contingent on it"))
 
-    if site.water_source in ("individual_well", "centralized"):
+    if site.water_source in ("individual_well", "centralized_groundwater"):
         out.append(CostLine("soft", "groundwater availability certification",
                             UNIT["gw_availability_cert"],
                             "30 TAC ch.230, PE or PG sealed — mandatory since 1/1/2024"))
 
-    # Kendall / Bandera style pump-test requirement
+    # Wells drilled and pumped before the plat, where the county's own rule asks for them. This one is brutal.
     plat = county.get("platting", {}) or {}
     reqs = " ".join(str(x) for x in (plat.get("additional_requirements") or []))
-    if "aquifer test" in reqs.lower():
+    pairs, count = test_well_pairs(plat.get("water_availability_testing_requirement"), site)
+    if pairs:
+        out.append(CostLine("soft", "test/monitor well program",
+                            pairs * UNIT["test_monitor_well_pair"],
+                            f"{count} — county requirement, spent BEFORE the plat is approved"))
+    elif "aquifer test" in reqs.lower() and site.water_source != "public_water_ccn":
         out.append(CostLine("soft", "aquifer pump test",
                             UNIT["aquifer_test"],
                             "county requires an actual aquifer test, not a desk study"))
-
-    # Blanco: one test/monitor well PAIR per 100 acres. This one is brutal.
-    twr = plat.get("water_availability_testing_requirement")
-    if twr and site.water_source != "public_water_ccn":
-        pairs = max(1, math.ceil(site.gross_acres / 100.0))
-        out.append(CostLine("soft", "test/monitor well program",
-                            pairs * UNIT["test_monitor_well_pair"],
-                            f"{pairs} pair(s) @ 1 per 100 ac — county requirement, "
-                            f"spent BEFORE preliminary plat approval"))
 
     # Plat fees, read from the spec where present
     fees = county.get("fees") or {}
@@ -269,21 +304,42 @@ def soft_costs(county: dict, site: SiteConditions, hard: float) -> list[CostLine
     return out
 
 
-def carry_costs(county: dict, site: SiteConditions, hard: float,
-                land_basis: float) -> list[CostLine]:
-    out: list[CostLine] = []
-    yrs = site.months_to_buildout / 12.0
+def building_months(fiscal: dict) -> int | None:
+    """The months a county gives to finish the streets once the plat is approved, by its own rule; None where its
+    record does not say."""
+    return fiscal.get("construction_term_months") or fiscal.get("initial_term_months")
 
-    fiscal = county.get("fiscal_surety") or {}
-    if fiscal:
-        out.append(CostLine("carry", "improvement surety premium",
-                            hard * UNIT["surety_rate_annual"] * max(yrs, 1.0),
-                            "county requires bond/LOC; 12-month construction clock"))
-        if site.months_to_buildout > 12:
-            out.append(CostLine("carry", "surety extension risk provision",
-                                hard * 0.012,
-                                "buildout exceeds the 12-month clock — extension must be "
-                                "requested in writing and may be refused"))
+
+def surety_costs(county: dict, roads: float) -> list[CostLine]:
+    """
+    The bond that stands for the roads and the drainage until they are built.
+
+    State law lets any county ask one, as high as their estimated cost and no higher, and lets the court set the time
+    to build (Local Government Code 232.004; state_rules.subdivision_bond). So every county is charged a year's premium
+    on `roads`, the time one phase's roads take to build, and the county's own clock (fiscal_surety) decides only
+    whether a phase needs more time than the county gives.
+
+    Until 2026-12-29 the premium was reckoned on the wells and septic systems of the lots too, and for as long as the
+    lots take to sell, thirteen years on a tract of a hundred lots; and only where a county's bond rule had been read,
+    so that a county looked dearer for having been read. The bond for the upkeep afterwards is not in the stack. By
+    the seven rules read so far it would add half a percent to a lot's cost at most, and one to two percent in Medina,
+    which asks for the whole of the roads for two years.
+    """
+    term = building_months(county.get("fiscal_surety") or {})
+    out = [CostLine("carry", "improvement surety premium", roads * UNIT["surety_rate_annual"],
+                    "a year's bond on roads and drainage, which State law lets a county ask; "
+                    + (f"this county gives {term} months to build" if term else "no time to build on file here"))]
+    if term and term < PHASE_MONTHS:
+        out.append(CostLine("carry", "surety extension risk provision", roads * UNIT["surety_extension_rate"],
+                            f"a phase of {PHASE_MONTHS} months against a {term}-month clock: "
+                            "more time is the county's to give"))
+    return out
+
+
+def carry_costs(county: dict, site: SiteConditions, roads: float,
+                land_basis: float) -> list[CostLine]:
+    out = surety_costs(county, roads)
+    yrs = site.months_to_buildout / 12.0
 
     out.append(CostLine("carry", "capital cost on land basis",
                         land_basis * UNIT["capital_rate_annual"] * yrs,
@@ -303,7 +359,7 @@ def cost_stack(county: dict, site: SiteConditions,
     hard = sum(l.amount for l in road + util)
     soft = soft_costs(county, site, hard)
     soft_total = sum(l.amount for l in soft)
-    carry = carry_costs(county, site, hard, land_basis)
+    carry = carry_costs(county, site, sum(l.amount for l in road), land_basis)
     carry_total = sum(l.amount for l in carry)
 
     total_dev = hard + soft_total + carry_total
@@ -408,10 +464,8 @@ if __name__ == "__main__":
         s = SiteConditions(gross_acres=40, lot_count=lots, terrain="hilly",
                            over_edwards_recharge=(name == "Comal"))
         cs = cost_stack(c, s, land_basis=40 * 7_911)
-        note = ""
-        if name == "Blanco":
-            note = "includes test/monitor well program"
-        if name == "Atascosa":
-            note = "fee reduction applied"
+        note = ", ".join([*(["includes test/monitor well program"]
+                            if any(l.item == "test/monitor well program" for l in cs["lines"]) else []),
+                          *(["fee reduction applied"] if c.get("fee_incentive_structure") else [])])
         print(f"  {name:<12}{lots:>5}{cs['cost_per_lot']:>12,.0f}"
               f"{cs['cost_per_acre']:>11,.0f}   {note}")

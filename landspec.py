@@ -155,7 +155,7 @@ def days_left(prov: dict) -> int | None:
 
     The audit reported only facts that had ALREADY expired, which is the one
     moment the information is too late to act on -- a BLOCKING fact that lapses
-    takes its county out of scoring the day it does. This is the same arithmetic
+    ends the lot count in its county the day it does. This is the same arithmetic
     read forward so it can be seen coming."""
     a = age_days(prov)
     if a is None:
@@ -233,6 +233,16 @@ def recompute_readiness(county: dict) -> tuple[bool, list[str]]:
         if mla.get("value") is None:
             reasons.append(f"NO_LOT_MINIMUM::lot_size_rules[{i}]")
     return (len(reasons) == 0), reasons
+
+
+def lapsed(county: dict) -> dict | None:
+    """The oldest reading behind a county whose rules are all on file and only too old to count lots by. None for a
+    county that is ready, and for one with a rule that nobody ever verified."""
+    ready, reasons = recompute_readiness(county)
+    if ready or not all(r.startswith("STALE::") for r in reasons):
+        return None
+    return max((prov for path, prov in walk_provenance(county) if prov.get("severity") == "BLOCKING"
+                and is_stale(prov) and not is_live_condition(prov, path)), key=lambda prov: age_days(prov) or 0)
 
 
 # ------------------------------------------------------------------ gates ----
@@ -563,8 +573,6 @@ def rule_place(rule: dict) -> str | None:
         words.append("in the Priority Groundwater Management Area")
     if band is not None:
         words.append(f"within 2,000 feet of {_BANDS.get(band, band)}")
-    if rule.get("overlay") == "trinity_or_edwards_aquifer_supplied":     # Travis; asked of no tract (see its record)
-        words.append("where the Trinity or Edwards Aquifer supplies the water")
     return " and ".join(words) or None
 
 
@@ -826,8 +834,10 @@ def run_gates(spec: dict, county: dict, parcel: Parcel) -> list[GateResult]:
                           curable=True))
 
     # --- county: Travis aquifer lot floor ---------------------------------
-    if county["name"] == "Travis" and parcel.over_trinity_or_edwards:
-        need = 5.0 if parcel.water_strategy == "individual_well" else 3.0
+    # Travis County Code 482.216(b): five acres a lot on wells of their own, three on a system that pumps groundwater.
+    # It says nothing of water brought in, and until 2026-12-29 a tract on public water was refused under three acres.
+    need = {"individual_well": 5.0, "centralized_groundwater": 3.0}.get(parcel.water_strategy)
+    if county["name"] == "Travis" and parcel.over_trinity_or_edwards and need:
         ok = parcel.gross_acres >= need
         out.append(GateResult("TRAVIS_AQUIFER_LOT_FLOOR", ok,
                               "" if ok else f"needs >= {need} ac/lot", curable=True))
@@ -927,11 +937,11 @@ def yield_bound(spec: dict, county: dict, parcel: Parcel) -> dict:
     # and floor(usable / divisor) is below BOTH — conservative, but not either
     # rule. 60 ac at 50% flood: the county permits 6 lots, this returned 5.
     #
-    # Applied ONLY where the rule declares the split. `measured_on` is recorded
-    # on 31 other rules and has never been read by any code, so it has never
-    # been validated against behavior; switching all of them on at once to fix
-    # one county is the mistake the reverted overlay-qualifier change already
-    # made. Every rule without this field keeps today's arithmetic exactly.
+    # Applied ONLY where the rule declares the split. `measured_on` says of one
+    # rule in five that its acre is a net one, and moves no lot count: switching
+    # all of them on at once to fix one county is the mistake the reverted
+    # overlay-qualifier change already made. Every rule without this field keeps
+    # today's arithmetic exactly.
     if (node and cf and min_lot
             and node.get("stated_min_lot_measured_on") == "net_of_floodplain"):
         legal = math.floor(parcel.gross_acres / cf)     # the ordinance's cap
@@ -970,12 +980,11 @@ def yield_bound(spec: dict, county: dict, parcel: Parcel) -> dict:
             alt_small = _small_plat(county, alt_parcel, alt_node, usable, state_floor(alt_parcel))
             alt_lots = max(math.floor(usable / alt_ac), alt_small["lots"] if alt_small else 0)
             # Where the ALTERNATIVE row rests on the bare state floor rather
-            # than a county instrument, say so. Hill is the case: its well row
-            # comes from Prairielands' two-acre minimum tract, but the county
-            # publishes nothing at all, so the public-water row is 285.4's half
-            # acre — which makes the popup offer four times the lots on a
-            # figure no county document supports. Both other Prairielands
-            # counties set one acre in their own regulations.
+            # than a county instrument, say so. Mason is the case: its well row
+            # is the county's own five acres, and its public-water row is
+            # 285.4's half acre, which makes the popup offer ten times the lots
+            # on a figure no county document supports. (Hill was the case until
+            # 2026-12-29, when its own ordinance was found: one net acre.)
             alt_src = (alt_node.get("provenance") or {}).get("source_type")
     except Exception:
         alt_lots = alt_ac = alt_src = None
@@ -1102,9 +1111,10 @@ def main(path="county_rules.yaml"):
         print("=" * 66)
         print(f"EXPIRING WITHIN {EXPIRY_WARN_DAYS} DAYS  (BLOCKING facts only)")
         print("=" * 66)
-        print("A BLOCKING fact that lapses takes its county out of scoring on the")
-        print("day it does. Re-verify these against the primary source, or accept")
-        print("that the county goes unscored until someone does.")
+        print("A BLOCKING fact that lapses ends the lot count in its county on the")
+        print("day it does: the vetting clears no tract there, and a tract's page")
+        print("keeps a provisional score without lots. Re-verify these against the")
+        print("primary source.")
         for p, dl, t in h.expiring:
             print(f"  {dl:>3}d left  (ttl {t}d)  {p}")
 

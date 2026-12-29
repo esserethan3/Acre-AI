@@ -605,9 +605,17 @@ check(p_none is True and c_none["lot_size_rules"] == [], "absent spec -> provisi
 # That is the goal, not a reason to stop testing the degrade path: a stub can
 # reappear the moment a rule lapses or a county is added, so the path is
 # exercised against a synthetic stub instead of hoping one exists in the spec.
-_shipped_stubs = [c["name"] for c in SPEC["counties"] if not recompute_readiness(c)[0]]
+# A county whose rules only lapsed (read once, more than 180 days ago) is no
+# stub: it stops counting lots by itself, on a day of the calendar,
+# whatever change is under test. So it is told here and does not fail the run;
+# from 2027-01-18 on, Hays alone would have turned every run red.
+_unready = {c["name"]: recompute_readiness(c)[1] for c in SPEC["counties"]}
+_lapsed = sorted(n for n, why in _unready.items() if why and all(w.startswith("STALE::") for w in why))
+_shipped_stubs = sorted(n for n, why in _unready.items() if why and n not in _lapsed)
 check(not _shipped_stubs,
       f"no shipped county is a stub (still incomplete: {_shipped_stubs})")
+if _lapsed:
+    print(f"  no lots counted until somebody reads these counties' rules again (python3 landspec.py): {_lapsed}")
 _synth = {"name": "Stubville", "completeness": {}, "groundwater_districts": [],
           "lot_size_rules": [{"water_source": "individual_well",
                               "sewer_source": "ossf_septic",
@@ -1514,10 +1522,10 @@ check(not _orphan,
       f"rendering as a gross one")
 
 # A public-water figure the STATE supplies is not one the county has agreed to.
-# Hill is the only lot rule in the whole spec sourced to state_rule: its well
-# row comes from Prairielands' two-acre minimum tract, but the county publishes
-# nothing, so the alternative row is 285.4's half acre — four times the lots of
-# the scored row, on nothing the county has written.
+# Hill was the first case: its well row came from Prairielands' two-acre minimum
+# tract, and nobody had found the county's own ordinance, so the alternative row
+# was 285.4's half acre, four times the lots of the scored row, on nothing the
+# county had written. (The ordinance was read on 2026-12-29: one acre.)
 _sf = lead_feature({**_t, "public_water_lots": 12, "public_water_min_ac": 0.5,
                     "public_water_from_state_floor": True}, 1)["properties"]
 check("STATE floor" in _sf["if_public_water"]
@@ -63229,8 +63237,7 @@ with open(os.path.join(_REPO, "data", "overlays", "lake_bands.geojson"), encodin
 check(_marks34 == {"zone": 9, "edwards_zone": 4, "lake_band": 6, "pgma": 2}
       and {r["lake_band"] for r in _every34 if r.get("lake_band")} <= _drawn34 & set(_sp34._BANDS)
       and {_sp34.rule_place(r) for r in _every34} == {
-          None, _REC34, _CON34, _OUT34, _ZONES34, _CON34 + _PGMA34, _OUT34 + _PGMA34,
-          "where the Trinity or Edwards Aquifer supplies the water", *(_BAND34 + x for x in (
+          None, _REC34, _CON34, _OUT34, _ZONES34, _CON34 + _PGMA34, _OUT34 + _PGMA34, *(_BAND34 + x for x in (
               "Richland-Chambers Reservoir", "Cedar Creek Reservoir", "Eagle Mountain Lake"))}
       and [n for n, _c in sorted(_cty34.items()) if _sp34.asks_where(_c)] == [
           "Freestone", "Hays", "Henderson", "Medina", "Navarro", "Tarrant"],
@@ -63352,8 +63359,8 @@ _septic34 = {n: (o["min_lot_acres"], o["density_divisor"], o["measured"]) for n,
              if o["water"] == _WELL34 and o["sewer"] == "ossf_septic"
              and n in ("Kendall", "Bastrop", "Wilson", "Collin", "Grayson", "Gillespie")}
 check(_septic34 == {"Kendall": (3.0, 10.0, None), "Bastrop": (1.0, 2.0, "net of floodplain and slope"),
-                    "Wilson": (2.0, None, None), "Collin": (1.5, None, "net of easements"),
-                    "Grayson": (1.0, None, None), "Gillespie": (6.0, 8.0, None)},
+                    "Wilson": (1.0, None, None), "Collin": (1.5, None, "net of easements"),
+                    "Grayson": (1.5, None, None), "Gillespie": (6.0, 8.0, None)},
       f"a cap on a plat's lots is told beside the smallest lot, and a smaller one allowed on conditions is not told as "
       f"the minimum ({_septic34})")
 
@@ -63660,7 +63667,9 @@ def _county34(name: str, lat: float, lon: float) -> tuple[dict, dict, int]:
     with open(os.path.join(_dir34, "cad_local", name + ".json"), "w", encoding="utf-8") as fh:
         json.dump(rows, fh)
     left: dict = {}
-    with _mock34.patch.object(_vs34, "ROOT", _dir34), _mock34.patch.object(_vl34, "ROOT", _dir34), \
+    # on a day when these counties' rules stand: a county whose rules lapsed counts no lots
+    with _mock34.patch.object(_sp34, "TODAY", _sp34.date(2026, 12, 29)), \
+            _mock34.patch.object(_vs34, "ROOT", _dir34), _mock34.patch.object(_vl34, "ROOT", _dir34), \
             _mock34.patch.object(_fd34, "load_live", lambda path: _spec34), \
             _mock34.patch.object(_lay34, "Overlays", _vs34._overlays), \
             _mock34.patch.object(_sd34, "county_for", lambda spec, county: (_cty34[county], False)):
@@ -63683,6 +63692,302 @@ check({k: v[0]["T"] for k, v in _bulk34.items()} == {
 check(_bulk34["Brazos"][0]["S"] == ("conforming_lot", 0) and [v[2] for v in _bulk34.values()] == [13, 13, 0, 13],
       "a lot platted before a district's minimum stays a lot, and the published map leaves out a tract that makes none "
       "where it lies")
+
+
+# ---------------------------------------------------------------- the county rules read again (2026-12-29)
+# A blocking fact lasts 180 days, and thirteen counties would have lost their lot counts together on 2027-01-18. Their
+# documents were read again. These hold what that reading wrote: every quotation to the passage on file that its note
+# names, the published count of counties to the records themselves, and the costs and points that a county's rule
+# moves to the rule, never to whether somebody had read it.
+import glob as _glob35
+import hashlib as _hash35
+from datetime import date as _date35, timedelta as _span35
+from unittest import mock as _mock35
+import landcost as _lc35
+import landscore as _ls35
+import landspec as _sp35
+import score_to_db as _sd35
+import strategyscore as _sts35
+
+print("the county rules read again")
+_spec35 = _sts35._spec()
+_cty35 = {_c["name"]: _c for _c in _spec35["counties"]}
+_READ35 = "2026-12-29"
+_WELL35, _SHARED35, _MAIN35 = "individual_well", "centralized_groundwater", "public_water_ccn"
+
+# ---- a quotation stands in the passage on file
+_EVEN35 = str.maketrans({"“": '"', "”": '"', "’": "'", "‘": "'", "\u00a0": " ", "–": "-", "\u2010": "-",
+                         "\u2011": "-", "\u00ad": ""})
+
+
+def _even35(t: str) -> str:
+    """One blank between words, straight marks, and a word that a line broke at its hyphen in one piece."""
+    return re.sub(r"(?<=[A-Za-z])- (?=[A-Za-z])", "-", " ".join(t.translate(_EVEN35).split()))
+
+
+def _bare35(t: str) -> str:
+    """A text's letters without its blanks: a PDF's text layer sets blanks inside words now and then ("sup ply")."""
+    return re.sub(r"\s+", "", _even35(t)).lower()
+
+
+def _said35(note: str) -> list:
+    """The quotations of a note that are four words or longer, each taken apart at its marks of omission."""
+    marks = [m.start() for m in re.finditer('"', note)]
+    return [w.strip(" .,;") for a, b in zip(marks[::2], marks[1::2])
+            for w in re.split(r"\s*(?:\.\.\.|…)\s*", note[a + 1:b]) if len(w.split()) >= 4]
+
+
+def _unfound35(notes: dict, text) -> tuple[list, list, int]:
+    """(notes that name no passage on file, quotations that do not stand in the passages named, quotations read)"""
+    none, bad, n = [], [], 0
+    for note, path in notes.items():
+        files = list(dict.fromkeys(re.findall(r"sources/[\w./-]+\.txt", note)))
+        if not files:
+            none.append(path)
+            continue
+        held = "".join(text(f) for f in files)
+        for w in _said35(_even35(note)):
+            n += 1
+            if _bare35(w) not in held:
+                bad.append((path, w[:80]))
+    return none, bad, n
+
+
+_texts35: dict = {}
+
+
+def _text35(path: str) -> str:
+    if path not in _texts35:
+        with open(os.path.join(_REPO, path), encoding="utf-8") as fh:
+            _texts35[path] = _bare35(fh.read())
+    return _texts35[path]
+
+
+# {a note's words: the first fact that carries them}: 127 counties' certificates share one note
+_notes35: dict = {}
+for _p35, _pv35 in _sp35.walk_provenance(_spec35):
+    if str(_pv35.get("as_of") or "") >= _READ35 and _pv35.get("status") == "VERIFIED":
+        _i35 = re.match(r"counties\[(\d+)\]\.(.*)", _p35)
+        _at35 = f"{_spec35['counties'][int(_i35[1])]['name']} {_i35[2]}" if _i35 else _p35
+        _notes35.setdefault(" ".join(str(_pv35.get("note") or "").split()), _at35)
+# Montague's own regulations are a scan: its note says so, and what it quotes from them has no text to be held to
+_scan35 = {k: v for k, v in _notes35.items() if "are a scan without a text layer" in k}
+_none35, _bad35, _n35 = _unfound35({k: v for k, v in _notes35.items() if k not in _scan35}, _text35)
+check(not _none35 and not _bad35 and _n35 > 250 and [v.split()[0] for v in _scan35.values()] == ["Montague"],
+      f"every fact read since {_READ35} names a passage on file, and each of its {_n35} quotations stands there word "
+      f"for word (no passage named: {_none35[:4]}; not found: {_bad35[:4]})")
+_try35 = _unfound35({'5.1: "no lot shall be less than one acre". sources/a.txt': "right",
+                     '5.1: "no lot shall be less than two acres". sources/a.txt': "wrong",
+                     '5.1: "no lot ... less than one acre in the open county". sources/a.txt': "half",
+                     '5.1: "no lot shall be less than one acre".': "nowhere",
+                     '5.1: "one acre". sources/a.txt': "short"},
+                    lambda f: _bare35("Sec. 5.1 No lot shall be\n less than one  acre in the op en county."))
+check(_try35 == (["nowhere"], [("wrong", "no lot shall be less than two acres")], 3),
+      f"a changed word is found out, a blank inside a word is not held against it, and a note without a passage is "
+      f"named ({_try35})")
+
+_heads35, _named35 = [], {f for k in _notes35 for f in re.findall(r"sources/[\w./-]+\.txt", k)}
+for _, _pv35 in _sp35.walk_provenance(_spec35):
+    _named35 |= set(re.findall(r"sources/[\w./-]+\.txt", str(_pv35.get("note") or "")))
+_named35 |= set(re.findall(r"sources/[\w./-]+\.txt", json.dumps(_spec35["state_rules"])))
+_ex35 = sorted(os.path.relpath(p, _REPO) for p in _glob35.glob(os.path.join(_REPO, "sources", "*", "*.excerpt.txt")))
+for _p35 in _ex35:
+    with open(os.path.join(_REPO, _p35), encoding="utf-8") as _fh35:
+        _t35 = _fh35.read()
+    _sum35 = re.search(r"(?m)^sha256:\s+([0-9a-f]{64})\b", _t35)
+    if not (_t35.startswith("EXCERPT. ") and _sum35
+            and re.search(r"(?m)^Document:\s+\S|^EXCERPT\..* the State's own print of the code\.$", _t35)
+            and re.search(r"(?m)^Served at:\s+https?://\S", _t35)
+            and re.search(r"(?m)^Read on:\s+20\d\d-\d\d-\d\d.*\d bytes\b", _t35)):
+        _heads35.append(_p35)
+        continue
+    _whole35 = os.path.join(_REPO, _p35.replace(".excerpt.txt", ".pdf"))
+    if os.path.exists(_whole35):
+        with open(_whole35, "rb") as _fh35:
+            if _hash35.sha256(_fh35.read()).hexdigest() != _sum35[1]:
+                _heads35.append(f"{_p35}: not cut from the file beside it")
+check(len(_ex35) >= 39 and not _heads35 and not set(_ex35) - _named35,
+      f"each of the {len(_ex35)} excerpts says which document it is cut from, where that was served, on what day, and "
+      f"its checksum, the one of the file beside it where that is kept; and a fact names it (wanting: {_heads35[:4]}, "
+      f"named by none: {sorted(set(_ex35) - _named35)[:4]})")
+
+
+# ---- the file's own account of itself
+def _rests35(c: dict) -> str:
+    """What a county's lot figures rest on: an instrument that was read, a local figure told by others, or the State's
+    floor alone."""
+    node = (c.get("platting") or {}).get("county_instrument_read")
+    if not node or node["value"] is True:
+        return "read"
+    own = [p for r in (c.get("lot_size_rules") or []) + (c.get("gcd_lot_rules") or [])
+           if r.get("sewer_source") != "public_sewer"
+           for p in [r["min_lot_acres"]["provenance"]] if p["source_type"] != "state_rule"]
+    return "read" if any(p["status"] == "VERIFIED" for p in own) else "reported" if own else "floor"
+
+
+_rest35 = [_rests35(c) for c in _spec35["counties"]]
+_told35 = [int(x) for x in re.findall(r"(?:^|[.;] )(\d+) on ", _spec35["coverage"])]
+check(_told35 == [_rest35.count(k) for k in ("read", "reported", "floor")] and sum(_told35) == 254 == len(_cty35),
+      f"the counties that the file says rest on a rule that was read, on one reported and on the State's floor are the "
+      f"counties whose records do ({_told35})")
+
+with open(os.path.join(_REPO, "county_rules.schema.json"), encoding="utf-8") as _fh35:
+    _defs35 = json.load(_fh35)["properties"]["$defs"]
+_pr35 = _defs35["Provenance"]["properties"]
+_odd35 = {(k, str(p[k])) for _, p in _sp35.walk_provenance(_spec35) for k in p
+          if k not in _pr35 or ("enum" in _pr35[k] and p[k] not in _pr35[k]["enum"])}
+_odd35 |= {("fiscal_surety", k) for c in _cty35.values() for k in c.get("fiscal_surety") or {}
+           if k not in _defs35["FiscalSurety"]["properties"]}
+check(not _odd35, f"the schema describes every key and every word that a fact's source and a county's bond rule are "
+                  f"written with ({sorted(_odd35)[:6]})")
+_late35 = {n for n, c in _cty35.items() for x in re.findall(
+    r"\b\d+", str((c.get("platting") or {}).get("shot_clock_days") or "")) if int(x) > 30}
+check(_spec35["state_rules"]["plat_decision_deadline"]["days_after_complete_application"] == 30 and not _late35,
+      f"a county has 30 days to decide a plat, by State law, and no county's record gives itself longer ({_late35})")
+
+# ---- the day thirteen counties would have gone: with the file as it stands, none but Hays is out two days later
+with _mock35.patch.object(_sp35, "TODAY", _sp35.date(2027, 1, 20)):
+    _out35 = {c["name"] for c in _spec35["counties"]
+              if [r for r in _sp35.recompute_readiness(c)[1] if not r.startswith("NO_LOT_SIZE_RULES")]}
+check(_out35 <= {"Hays"}, f"on January 20, 2027 no county but Hays has a lapsed blocking fact ({sorted(_out35)})")
+
+
+# ---- test wells: as many as the county's own rule counts, for the water it counts them for
+def _site35(acres: float, lots: int, water: str, **kw):
+    return _lc35.SiteConditions(gross_acres=acres, lot_count=lots, water_source=water, **kw)
+
+
+def _twr35(county: str) -> dict:
+    return _cty35[county]["platting"]["water_availability_testing_requirement"]
+
+
+_wells35 = {(c, w, a, n): _lc35.test_well_pairs(_twr35(c), _site35(a, n, w))[0] for c, w, a, n in (
+    ("Blanco", _WELL35, 40, 6), ("Blanco", _WELL35, 100, 16), ("Blanco", _WELL35, 101, 16),
+    ("Blanco", _WELL35, 250, 40), ("Blanco", _SHARED35, 400, 90), ("Blanco", _SHARED35, 400, 101),
+    ("Kendall", _WELL35, 50, 5), ("Kendall", _WELL35, 51, 5), ("Kendall", _WELL35, 100, 10),
+    ("Kendall", _WELL35, 101, 10), ("Kendall", _SHARED35, 200, 60), ("Kendall", _SHARED35, 201, 60),
+    ("Kendall", _WELL35, 400, 40),
+    ("Bandera", _WELL35, 250, 25), ("Bandera", _SHARED35, 250, 25),
+    ("Atascosa", _WELL35, 250, 90), ("Atascosa", _SHARED35, 250, 90),
+    ("Guadalupe", _WELL35, 900, 300), ("Guadalupe", _SHARED35, 900, 300))}
+check(list(_wells35.values()) == [1, 1, 2, 3, 1, 2, 1, 2, 2, 3, 3, 4, 5, 3, 1, 3, 3, 1, 1],
+      f"Blanco counts a pair of test wells for every hundred acres, and for every hundred lots on a shared system; "
+      f"Kendall one to 50 acres, two to 100, one more for each hundred begun; Bandera one for a shared system; "
+      f"Atascosa by the hundred acres; Guadalupe one whatever the size ({_wells35})")
+_asks35 = {n: set(_twr35(n)["pairs_per"]) for n, c in _cty35.items()
+           if (c.get("platting") or {}).get("water_availability_testing_requirement")}
+_lines35, _want35 = {}, {}                    # {(county, water): (pairs charged, pump tests, State's certificates)}
+for _c35 in _asks35:
+    for _w35 in (_WELL35, _SHARED35, _MAIN35):
+        _l35 = _lc35.cost_stack(_cty35[_c35], _site35(250, 40, _w35), land_basis=1e6)["lines"]
+        _lines35[_c35, _w35] = (
+            [l.amount / _lc35.UNIT["test_monitor_well_pair"] for l in _l35 if "test/monitor" in l.item],
+            sum("pump test" in l.item for l in _l35), sum("certification" in l.item for l in _l35))
+        _n35 = _lc35.test_well_pairs(_twr35(_c35), _site35(250, 40, _w35))[0]
+        _want35[_c35, _w35] = ([], 0, 0) if _w35 == _MAIN35 else ([_n35], 0, 1)
+check(len(_asks35) >= 5 and all(k == {_WELL35, _SHARED35} for k in _asks35.values()) and _lines35 == _want35,
+      f"a rule on test wells names the platform's own words for water from the ground, and the wells it counts are "
+      f"costed once, beside the State's certificate; a tract on public water owes neither ({_lines35})")
+check(_lc35.test_well_pairs(None, _site35(400, 40, _WELL35)) == (0, "")
+      and _lc35.test_well_pairs({"value": True}, _site35(400, 40, _WELL35))[0] == 1
+      and _lc35.test_well_pairs({"pairs_per": {_WELL35: {"flat": 1}}}, _site35(400, 40, _SHARED35)) == (0, ""),
+      "no wells are charged where the county has no such rule or names another water, and one pair where its record "
+      "gives no count")
+
+
+# ---- the bond: a year's premium on the roads and the drainage, in every county, for however long the lots sell
+def _bond35(county: dict, months: int = 18, water: str = _WELL35) -> tuple[dict, float]:
+    st = _lc35.cost_stack(county, _site35(200, 40, water, months_to_buildout=months), land_basis=1e6)["lines"]
+    return ({l.item: round(l.amount, 2) for l in st if "surety" in l.item},
+            sum(l.amount for l in st if l.category == "road"))
+
+
+_months35 = {n: _lc35.building_months(c["fiscal_surety"]) for n, c in _cty35.items() if c.get("fiscal_surety")}
+_short35, _wrongbond35 = {n for n, m in _months35.items() if m and m < 18}, []
+for _c35 in sorted({*_months35, "Bexar", "Llano"}):
+    for _m35 in (18, 160):
+        _got35, _road35 = _bond35(_cty35[_c35], _m35)
+        _due35 = {"improvement surety premium": round(_road35 * 0.028, 2),
+                  **({"surety extension risk provision": round(_road35 * 0.012, 2)} if _c35 in _short35 else {})}
+        if _got35 != _due35 or not _road35:
+            _wrongbond35.append((_c35, _m35, _got35, _due35))
+check(not _wrongbond35 and {"Blanco", "Bandera", "Atascosa", "Comal", "Guadalupe"} <= _short35
+      and not {"Burnet", "Kendall", "Medina", "Travis", "Gillespie"} & _short35,
+      f"the bond costs a year's 2.8 percent of the roads and the drainage in every county, read or not, however long "
+      f"the lots take to sell, and 1.2 percent more only where the county gives less than a phase's 18 months to build "
+      f"({_months35}; wrong: {_wrongbond35[:2]})")
+
+
+# ---- the points: State law is the same everywhere, so no county earns any for having it printed in its record
+def _entitled35(county: dict, water: str = _WELL35) -> float:
+    return _ls35.score_entitlement(county, _sp35.Parcel(county=county["name"], gross_acres=100.0,
+                                                        water_strategy=water)).value
+
+
+_plain35, _printed35 = _cty35["Bexar"], json.loads(json.dumps(_cty35["Bexar"], default=str))
+_printed35["platting"] = {**(_printed35.get("platting") or {}), "preliminary_plan_required": {"value": False},
+                          "vesting": {"value": "ch. 245"}, "exemptions_available": [
+                              {"exemption_id": x} for x in ("ALL_LOTS_OVER_10_ACRES", "AG_USE", "FAMILY_4_OR_FEWER",
+                                                            "ONE_PART_KEPT", "CO_OWNERS", "VETERANS_LAND_BOARD")]}
+_clock35 = {**_plain35, "fiscal_surety": {"construction_term_months": 12}}
+_pts35 = [_entitled35(c) for c in (_plain35, _printed35, _clock35)]
+check(_pts35[0] == _pts35[1] and _pts35[2] == _pts35[0] - 8,
+      f"a county that prints the divisions needing no plat, the rights of a filed project and no preliminary plat "
+      f"scores as its neighbour that does not; twelve months to build cost it eight points ({_pts35})")
+_pens35 = {w: any("test/monitor well" in p for p in _ls35.score_financial(
+    _cty35["Guadalupe"], _sp35.Parcel(county="Guadalupe", gross_acres=60.0, water_strategy=w), {}).penalties)
+    for w in (_WELL35, _SHARED35, _MAIN35)}
+check(_pens35 == {_WELL35: True, _SHARED35: True, _MAIN35: False},
+      f"the points that test wells cost are taken where the water comes from the ground only ({_pens35})")
+
+
+# ---- Travis: five acres on a well, three on a shared one, and nothing asked of a tract on public water
+def _travis35(acres: float, water: str) -> list:
+    return [g.passed for g in _sp35.run_gates(_spec35, _cty35["Travis"], _sp35.Parcel(
+        county="Travis", gross_acres=acres, water_strategy=water, over_trinity_or_edwards=True))
+            if g.gate_id == "TRAVIS_AQUIFER_LOT_FLOOR"]
+
+
+_floor35 = {(a, w): _travis35(a, w) for a, w in ((4.0, _WELL35), (5.0, _WELL35), (2.0, _SHARED35), (3.0, _SHARED35),
+                                                 (2.0, _MAIN35))}
+check(list(_floor35.values()) == [[False], [True], [False], [True], []],
+      f"over the Trinity or the Edwards, Travis County asks five acres a lot on wells and three on a shared system, "
+      f"and turns away no small tract that public water reaches ({_floor35})")
+
+
+# ---- a county whose rules lapsed: no lots by them, and the page says so and since when
+def _answer35(county: str, lat: float, lon: float, day) -> dict:
+    """The lots answer for 60 acres of the county as it would stand on that day."""
+    with _mock35.patch.object(_sp35, "TODAY", day), _mock35.patch.dict(_sd35.county_for.__defaults__[0], clear=True):
+        return _sts35.develop_lots(county, "X35", {"parcel.gross_acres": 60.0, "parcel.land_value": 900_000,
+                                                   "location.lat": lat, "location.lon": lon})
+
+
+def _reads35(county: str) -> list:
+    """(the last day it holds, the day it was read) of every blocking fact of the county but its live readings."""
+    return [(_date35.fromisoformat(p["as_of"]) + _span35(days=p.get("ttl_days", _sp35.DEFAULT_TTL)), p["as_of"])
+            for path, p in _sp35.walk_provenance(_cty35[county])
+            if p.get("severity") == "BLOCKING" and not _sp35.is_live_condition(p, path)]
+
+
+_lapse35 = {}
+for _n35, *_at35 in (("Comal", 29.85, -98.30), ("Burnet", 30.80, -98.25)):
+    _last35, _read35 = min(_reads35(_n35))
+    _days35 = [_answer35(_n35, *_at35, _last35 + _span35(days=_d)) for _d in (0, 1)]
+    _told35 = [" ".join(a["components"]["financial"]["penalties"] + a["next_steps"]) for a in _days35]
+    _lapse35[_n35] = ([a["lots"]["rules_lapsed"] == (None, _read35)[i] for i, a in enumerate(_days35)],
+                      [a["lots"]["legal_lot_ceiling"] is not None for a in _days35],
+                      [f"own rules were last read on {_read35}" in t for t in _told35],
+                      [f"they were last read on {_read35}" in t for t in _told35],
+                      ["by the groundwater district's minimum alone" in t for t in _told35],
+                      any("county minimum unknown" in t for t in _told35))
+check(_lapse35 == {"Comal": ([True] * 2, [True, False], [False, True], [False, True], [False, False], False),
+                   "Burnet": ([True] * 2, [True, True], [False, True], [False, True], [False, True], False)}
+      and _answer35("Hays", 30.05, -98.05, _date35(2099, 1, 1))["lots"]["rules_lapsed"] == min(
+          r for _, r in _reads35("Hays")),
+      f"from the day a county's rules lapse its lots are not counted by them, and the answer names the day they were "
+      f"last read; where a groundwater district sets a minimum of its own the count says that it rests on that alone "
+      f"({_lapse35})")
 
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates

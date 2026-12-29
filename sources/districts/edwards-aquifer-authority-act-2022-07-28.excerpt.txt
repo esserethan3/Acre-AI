@@ -1,0 +1,59 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Edwards Aquifer Authority Act (Act of May 30, 1993, 73rd Legislature, R.S., chapter 626, as amended), the
+           Authority's own compilation, revised July 28, 2022
+Served at: https://edwardsaquifer.org/wp-content/uploads/2024/07/EAA-Act.pdf
+Read on:   2026-12-29: 81 pages, 781,098 bytes
+sha256:    f42141bb379c4bbda3538fe016f37cc1d33d03663ac07464d8c55f16244daaf7
+Not here:  the rest of the Act, among it the springflow tables of 1.26 and the rules on irrigation rights in 1.34.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 5 (1) ------------------------------------------------------------
+       SECTION 1.02 CREATION.
+
+       (a)     A conservation and reclamation district, to be known as the Edwards Aquifer
+Authority, is created in all or part of Atascosa, Bexar, Caldwell, Comal, Guadalupe, Hays,
+Medina, and Uvalde counties. A confirmation election is not necessary. The authority is a
+governmental agency and a body politic and corporate.
+
+---- page 9 (5) ------------------------------------------------------------
+        SECTION 1.04 BOUNDARIES.
+
+        The authority includes the territory contained within the following area:
+
+        (1)     all of the areas of Bexar, Medina, and Uvalde counties;
+
+       (2)     all of the area of Comal County, except that portion of the county that lies North
+of the North line through the county of Subdivision No. 1 of the Underground Water Reservoir
+in the Edwards Limestone, Balcones escarpment area, as defined by the order of the Board of
+Water Engineers dated January 10, 1957;
+
+---- page 43 (39) ------------------------------------------------------------
+         (c)     Except as provided by Subsections (f) and (h) of this section and Section 1.26 of
+this article, for the period beginning January 1, 2008, the amount of permitted withdrawals from
+the aquifer may not exceed or be less than 572,000 acre-feet of water for each calendar year,
+which is the sum of all regular permits issued or for which an application was filed and issuance
+was pending action by the authority as of January 1, 2005.
+
+[…]
+        (e)     The authority may not allow withdrawals from the aquifer through wells drilled
+after June 1, 1993, except for replacement, test, or exempt wells or to the extent that the authority
+approves an amendment to an initial regular permit to authorize a change in the point of
+withdrawal under that permit.
+
+---- page 61 (57) ------------------------------------------------------------
+       SECTION 1.33 WELL METERING AND PERMITTING EXEMPTIONS.
+
+        (a)     A well that produces 25,000 gallons of water a day or less for domestic or
+livestock use is exempt from metering requirements.
+
+       (b)     Exempt wells must register with the authority or with an underground water
+conservation district in which the well is located.
+
+       (c)      A well serving a subdivision requiring platting does not qualify for an exempt use.
+
+---- page 63 (59) ------------------------------------------------------------
+       SECTION 1.35 PROHIBITIONS.
+
+        (a)    A person may not withdraw water from the aquifer except as authorized by a
+permit issued by the authority or by this article.

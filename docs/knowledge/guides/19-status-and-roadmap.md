@@ -9,7 +9,7 @@ Every figure below carries the date of the document it comes from; the generated
 |---|---|---|
 | **Parcels** | 12,122,481 parcels in 253 counties with 248 engine fields in the statewide index; Donley had no parcel file; Burnet's Regrid-based file was destroyed 2026-10-09 and its large tracts reloaded from the state collection (StratMap) on 2026-10-18 | README; `docs/data-licensing.md`; git history |
 | **Intake passes** | 31 passes / 183 fields (README); the field dictionary now lists 383 fields across 43 modules; ledger 2026-09-16: most passes ok in 144–146 of 253 counties with the parcel-repair re-run pending in the rest; `gwdb` later completed in all 253 | `data-intake-plan.md`, `site-fields.md`, `water-coverage.md` |
-| **County rules** | all 254 counties encoded: 151 from a county's or groundwater district's own document, 6 on a reported figure, 97 at the state floor with their order unread; 1,041 cited facts (668 verified, 368 unverified, 4 in flux); 7 stale | `county_rules.yaml` 0.3.0-alpha, counted 2026-12-29 |
+| **County rules** | all 254 counties encoded: 154 from a county's or groundwater district's own document, 6 on a reported figure, 94 at the state floor with their order unread; 1,066 cited facts (705 verified, 358 unverified, 2 in flux); 5 stale; 129 counties' blocking facts lapse again between 2027-01-18 and 2027-03-09 (`docs/spec-freshness.md`) | `county_rules.yaml` 0.3.0-alpha, counted 2026-12-29 |
 | **Engine** | gate-then-score with bands; dsl-2 develop-lots model (2026-10-08); 177/177 self-consistency checks pass; **calibration not started** (no broker verdicts) | `landbacktest.py` |
 | **Leads** | 234,440 leads in 724 datasets (82,249 value, 75,891 industrial, 43,600 energy, 32,700 solar) | README |
 | **Statewide develop-lots screen** | 56 tracts statewide at 65+, 22 in the Hill Country at 60+ (financial imputed at 25 everywhere) | 2026-10-08 screen |
@@ -30,7 +30,7 @@ Every figure below carries the date of the document it comes from; the generated
    and the Regrid subscription is cancelled. Closing it needs an MLS/IDX feed through a broker, title-company data, a
    licensed deed index, or the clerk records themselves (transfer prices are not on deeds, but transfers and timing are).
 2. **Discovery** — what is for sale. MLS is the only real "for sale" signal.
-3. **County ordinances** — 97 counties at the state floor (upper-bound yields); the ordinance queue orders them by the
+3. **County ordinances** — 94 counties at the state floor (upper-bound yields); the ordinance queue orders them by the
    value leads they hold; PIA letters are drafted.
 4. **Calibration** — a broker's blind read of a packet, then outcomes from the portal's pipeline (200 for the success model).
 5. **Clerk records at scale** — the quotes are in for 157 counties; buying is Ethan's decision county by county; the

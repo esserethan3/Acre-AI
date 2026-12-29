@@ -1,0 +1,124 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Midland County Development and Subdivision Regulations, which the county's page lists as executed on
+           September 21, 2026
+Served at: https://www.co.midland.tx.us/DocumentCenter/View/13474/1-Subdivision-Regulations---Executed-9212026-PDF
+Read on:   2026-12-29: 62 pages, 1,289,908 bytes
+sha256:    f0702ffbaeca0507ddbe39eb5a850ae5f414620893a4668921f2fab3d2fd50b1
+Not here:  everything else: the definitions, the plat's forms and certificates, and the rules on streets, drainage,
+           floodplains and water lines.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 2 ------------------------------------------------------------
+        Revisions to these regulations were subsequently adopted on November 13, 2018 and on August
+
+24, 2020.
+
+        The purpose of these regulations is to implement the powers and duties of the County authorized
+
+under the Texas Local Government Code, the Texas Water Code, the Texas Health and Safety Code, and
+
+other laws, to establish the policies of the Commissioners Court and to set forth procedures to be followed
+
+in County proceedings in regulating certain activities associated with development in Midland County. The
+
+regulations should be interpreted to simplify procedures, avoid delay, save expense, and facilitate the
+
+administration and enforcement of laws and regulations by the County.
+
+        On December 17, 2024, the Midland County Commissioners Court authorizes this update to the
+
+Midland County Subdivision Regulations. These updates will enhance development services in the county
+
+---- page 17 ------------------------------------------------------------
+The owner, owners, subdivider or subdividers shall consult with the City of Midland Planning Department
+or the City of Odessa Planning Department, as applicable, for plat requirements when the property to be
+platted is located within either of these cities’ extra-territorial jurisdiction. The subdivision approval process
+within the ETJ of either the City of Midland or the City of Odessa shall be handled by each respective city,
+and all plats must conform to the City’s subdivision rules and regulations.
+
+Section 2.2 Exemptions to Plat Requirements
+1. Texas Local Government Code Section 232.0015 exempts land from any requirement to plat in
+   one or more scenarios listed in that section.
+
+2. Exemption under the scenarios listed in Texas Local Government Code Section 232.0015 does not
+   release the applicant from the responsibility to meet other applicable County Regulations or ETJ
+   Requirements.
+
+3. A property owner claiming an exemption under this subsection must file an affidavit with the County
+   Clerk that identifies and attests to the exemption and deliver a copy of the recorded affidavit to Midland
+   County Public Works.
+
+---- page 19 ------------------------------------------------------------
+3. If the subdivision will use on-site water wells, a certification of groundwater availability prepared by a
+   licensed Engineer or geoscientist under Texas Local Government Code Section 232.0032 shall be
+   included.
+
+---- page 25 ------------------------------------------------------------
+3. Gross and net acreages and square feet
+
+[…]
+27. If a public water purveyor is the intended source of water supply, documentation confirming that the
+    development lies within the intended Certificate of Convenience and Necessity (CCN) must be
+    provided. If the development is outside the intended purveyor’s CCN, an application for acceptance
+
+---- page 28 ------------------------------------------------------------
+3. If On-Site Sewage Facilities are to be used, the OSSF installed on this plat shall be installed in
+   accordance with TCEQ guidelines and the Midland County On-Site Sewage Facility Order.
+
+---- page 33 ------------------------------------------------------------
+Lots design shall provide adequate width, depth, and shape to provide open area, to eliminate
+overcrowding, and to be appropriate for the location of the subdivision for the type of development and use
+contemplated.
+
+         LOT SIZE SINGLE FAMILY DWELLINGS
+The minimum lot size for subdivision of single family dwellings utilizing individual on‐site sewage facilities
+shall be one (1) acre.
+
+         BUILDING SETBACKS
+Building setback lines be fifty (50) feet from the edge of the right of way along all state or federal roads and
+highways. The building setback lines from all other streets and roads shall be twenty‐five (25) feet. Building
+setback lines shall be shown on the Plats.
+
+         ROAD FRONTAGE
+Lots shall have minimum road frontage as indicated by the following:
+
+                        Lot Size                                       Minimum Frontage
+       Less than one (1) acre or in cul-de-sac                            80 feet
+    Greater than or equal to one (1) acre, but less                       120 feet
+                  than two (2) acres
+    Greater than or equal to two (2) acres but less                       200 feet
+                  than five (5) acres
+       Greater than or equal to five (5) acres                            275 feet
+*Minimum cord length along a curve, and minimum frontage in cul‐de‐sacs shall be measured at the building
+line.
+
+         CONNECTION TO RIGHT-OF-WAY
+All lots shall abut and have direct access to a County street or road, or abut and have direct access to a
+private or public road that has been constructed to the current construction standards of these Regulations,
+and which has the required dedicated right of way.
+
+---- page 37 ------------------------------------------------------------
+1. Size of Lots
+
+         1. Minimum Lot Area – Two (2) acres with no more than twelve (12) manufactured homes per
+            acre with wastewater connections, otherwise, one (1) unit per acre with individual on-site-sewer
+            facilities.
+
+---- page 57 ------------------------------------------------------------
+1. A plat application for the subdivision of a tract of land for which the source of the water supply intended
+   for the subdivision is groundwater under that land must have attached to it a statement that:
+
+         1. Is prepared by an engineer licensed to practice in the State of Texas or a geoscientist licensed
+            to practice in the State of Texas; and,
+
+         2. Certifies that adequate groundwater is available for the subdivision.
+
+2. The Commissioners Court of Midland County may waive the requirement prescribed above in
+   Subsection A, if
+
+         1. Based on credible evidence of groundwater availability in the vicinity of the proposed
+            subdivision, Midland County or appropriate municipal authority determines that sufficient
+            groundwater is available and will continue to be available to the subdivided tract of land and,
+
+         2. The proposed subdivision divides the tract into not more than ten (10) parts.

@@ -1,5 +1,10 @@
 # Ordinance research queue
 
+> **2026-12-29: read since this page was made**, and out of it the next time it is made (it ranks by the county files,
+> which not every machine holds): Brazoria, Callahan, Cherokee, Delta, Lampasas, Milam, San Jacinto and Somervell in the
+> table; Colorado, Reeves, Robertson, Winkler and Zapata too in the list of documents that could not be opened. 100
+> counties are left: 94 at the State's floor and 6 on a reported figure.
+
 **108 counties** score on statutory floors only, holding **13,314 value leads** — 87% of the statewide total. The top **9** hold half of them.
 
 Each needs one thing: a `lot_size_rules` entry in `county_rules.yaml` with a value, the water strategies it binds, and provenance carrying the primary source URL and the date it was read.

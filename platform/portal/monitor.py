@@ -95,6 +95,8 @@ def county_rules_watch() -> dict:
         n_changed += 1
         old_st, new_st = was["standing"], fp["standing"]
         moved = (f"read from the county's own order" if new_st == "own" and old_st != "own"
+                 # "floor" is a county that was read (county_rules_flag); "assumed" is one that nobody has read
+                 else "were read, and set no lot size above the State's minimum" if new_st == "floor" != old_st
                  else "no longer read from the county's own order" if old_st == "own" and new_st != "own"
                  else "changed")
         mins = ", ".join(fp["said"]) or "no lot minimum"

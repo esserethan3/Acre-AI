@@ -1,0 +1,37 @@
+EXCERPT. Passages of the rule named here, copied from the page that prints it. It is not the whole rule.
+
+Document:  30 Texas Administrative Code § 285.4, Facility Planning (subsections (a)(1) and (b)(1), and its history)
+Served at: https://www.law.cornell.edu/regulations/texas/30-Tex-Admin-Code-SS-285-4
+Read on:   2026-12-29 (the Legal Information Institute's print of the Code: a web page of 34,483 bytes)
+sha256:    e76404066e7cbcd97b46f983ed8f467969a135ed0c6f9b2db26022837c3f3782 (of the page as served that day)
+Not here:  subsection (a)(2), the rest of (b), and (c), which set no lot size.
+
+(a) Land planning and site evaluation. Property that will use an on-site sewage facility (OSSF) for sewage disposal
+shall be evaluated for overall site suitability. For property located on the Edwards Aquifer recharge zone, see §
+285.40 of this title (relating to OSSFs on the Recharge Zone of the Edwards Aquifer) for additional requirements. The
+following requirements apply to all sites where an OSSF may be located.
+(1) Residential lot sizing.
+(A) Platted or unplatted subdivisions served by a public water system. Subdivisions of single family dwellings platted
+or created after the effective date of this section, served by a public water supply and using individual OSSFs for
+sewage disposal, shall have lots of at least 1/2 acre.
+(B) Platted or unplatted subdivisions not served by a public water system. Subdivisions of single family dwellings
+platted or created after the effective date of this section, not served by a public water supply and using individual
+OSSFs, shall have lots of at least one acre.
+(C) A platted or unplatted subdivision where one tract is divided into four or fewer parts; where each tract is five
+acres or larger; and each tract is to be sold, given, or otherwise transferred to an individual who is related to the
+owner within the third degree by consanguinity or affinity, as determined under Texas Government Code, Chapter 573 is
+exempt from submitting planning materials required in this section.
+
+[…]
+
+(b) Approval of OSSF systems on existing small lots or tracts.
+(1) Existing small lots or tracts that do not meet the minimum lot size requirements under subsection (a)(1)(A) or (B)
+of this section, and were either subdivided before January 1, 1988, or had a site-specific sewage disposal plan
+approved between January 1, 1988, and the effective date of this section, are allowed to use OSSFs, but the OSSFs must
+comply with the requirements set forth in this Chapter.
+
+[…]
+
+The provisions of this §285.4 adopted to be effective February 5, 1997, 22 TexReg 1114; amended to be effective June
+13, 2001, 26 TexReg 4115; amended to be effective September 11, 2008, 33 TexReg 7536; amended to be effective December
+27, 2012, 37 TexReg 9947

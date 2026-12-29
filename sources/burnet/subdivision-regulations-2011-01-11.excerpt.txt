@@ -1,0 +1,176 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Burnet County Subdivision and Development Regulations (order of January 11, 2011)
+Served at: https://www.burnetcountytexas.org/DocumentCenter/View/430/Subdivision-Regulations-PDF
+Read on:   2026-12-29: 97 pages, 1,007,549 bytes
+sha256:    9a1ede03cef4d39a14d1bf88b66addec8ea74b7d45682c3fbebd560c695d7a46
+Not here:  everything else: the list of papers for a plat, the road standards, the flood damage prevention order
+           (Appendix D), the forms, and Appendix G, which prints the State's 30 TAC 230 and its form.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 4 ------------------------------------------------------------
+unincorporated area of the county. So be it ordered this 11th day of January, 2011.
+
+---- page 10 (6) ------------------------------------------------------------
+7.     Guarantee of Performance. No plat of any subdivision shall receive final approval unless the
+       subdivider has complied or provided for compliance with the policies and procedures set forth in
+       these regulations as they may be applicable. Until these policies and procedures have been
+       complied with by the subdivider and the plat approved by the Commissioners Court as herein
+       required, no septic system permit or development permit shall be issued by the Burnet County
+       Environmental Services Department as to any property in an unrecorded subdivision developed
+       subsequent to this Order.
+
+---- page 14 (10) ------------------------------------------------------------
+B.      Filing Deadlines and Hearings. A completed Preliminary Plat and application, with two copies,
+        must be on file in the Development Services Office and all fees paid thirty (30) days prior to
+        Preliminary Plat Hearing. Upon receipt of a completed application and plat, the hearing on the
+        Final Plat shall be 14 days after the Preliminary Plat Hearing but in no event shall it be over 60
+        days from the filing of the completed application.
+
+---- page 27 (23) ------------------------------------------------------------
+C. Lots and acreage tracts in a Subdivision pursuant to Chapter 285, Texas Administrative Code, relating
+to On-site Sewage Systems. (Proposed developments situated wholly or partially within the Lower
+Colorado River Authority (LCRA) Water Quality Zone should refer to the LCRA On-site Sewage Facility
+requirements for lot sizing.)
+
+1. General Layout. Flag lots are generally prohibited. All lots require 50’ of road or street frontage. The
+size, width, shape and orientation of lots shall be appropriate for the area of the county in which the
+subdivision is located, and for the type of development and use contemplated, and must insure
+compliance with Section 285.4 of the Standards for On-Site Sewerage Facilities promulgated by the
+TCEQ under authority of the Texas Sanitation and Health Protection Law, Texas Revised Civil Statutes,
+Article 4477-1; portions of which are set out and adopted herein:
+
+[…]
+b. Platted subdivisions served by a public water supply. Subdivisions of a single family dwellings platted
+or created after January 1, 1988, and served by a public water supply but utilizing individual OSSF
+methods for sewage disposal, shall provide for individual lots having surface areas of at least one-half
+acre, or shall have a site-specific sewage disposal plan submitted by a registered professional engineer
+or Registered Professional Sanitarian and approved by the Permitting Authority or its designee. In no
+instance, shall the area available for such system be less than two times the design area. The location of
+an OSSF under this paragraph shall be in accordance with TAC 285.91 (10) of the TCEQ Regulations.
+
+---- page 28 (24) ------------------------------------------------------------
+c. Platted subdivisions served by individual water systems. In subdivisions platted or created after
+January 1, 1988, for single family residences where each lot maintains an individual water supply well
+and an OSSF, the plat shall show the approved well location and a sanitary control easement around the
+well within a 100-foot radius in which no subsurface sewerage system may be constructed. A watertight
+sewerage unit or lined evapotranspiration bed with leak detection capability may be placed closer to the
+water well than 100 feet, provided the minimum separation stated in Table I of the Standards for On-Site
+Sewerage Facilities of the TCEQ is not violated. To minimize the possibility of the transmission of
+waterborne diseases due to the pollution of the water supplied for domestic use, each lot in a subdivision
+shall contain not less than one acre, or shall have site-specific planning materials prepared by a
+Registered Professional Engineer or a Registered Professional Sanitarian and approved by the Permitting
+Authority or its designee. In no instance shall the area available for such systems be less than two times
+the design area.
+
+[…]
+D. Burnet County On-Site Sewage Facility Regulations. All subdivisions shall comply with the Burnet
+County On-Site Sewage Facility Regulations. Subdivisions located wholly or partially within the LCRA on-
+site sewage facility water quality zone shall comply with the LCRA on-site sewage facility regulations.
+
+---- page 29 (25) ------------------------------------------------------------
+5. Water Systems.
+
+a. General. All public water supply, treatment, storage and distribution facilities shall be furnished and
+installed in compliance with the requirements of the TCEQ.
+
+b. Water Wells and Water Quality. If a sewage system is to be installed, it must meet the requirements of
+the TCEQ.
+
+c. County Liability. The County shall not be responsible for the quantity or quality of a reliable water
+source.
+
+d. Subdivisions utilizing underground water supplies shall comply with the requirements set forth by
+Appendix G of this order. Plats will require a signed approval from the Central Texas Groundwater
+Conservation District before consideration for final platting.
+
+---- page 30 (26) ------------------------------------------------------------
+Article 4. Other Provisions.
+
+A. Subdivision Completion and Maintenance Bonds
+
+1. Construction Bonds
+
+All construction shall be complete within 2 years after approval of final plat in a timely manner, and in
+accordance with the terms and specifications contained herein, the developer shall file a Subdivision
+Completion Bond, executed by a Surety Company authorized to do business in this State, and made
+payable to the County Judge of Burnet County, Texas or his successors in office.
+
+The bond shall be equal to one hundred percent (100%) of the estimated cost of construction of roads,
+streets, street signs, water and/or wastewater utilities, required drainage structures and all other
+construction.
+
+[…]
+2. Maintenance Bond
+
+To insure roads, streets, street signs, underground utilities, required drainage structures and all other
+construction are maintained to the satisfaction of the precinct Commissioner, a Maintenance Bond
+executed by a Surety Company authorized to do business in this state, and made payable to the County
+Judge of Burnet County, Texas or his successors in office, shall be substituted for the Construction Bond
+at the time of release of said Construction Bond.
+
+The Maintenance Bond shall be equal to fifteen percent (15%) of the estimated cost of all construction
+based on the cost of construction to minimum county standards. This cost will be derived using an
+engineer’s estimate.
+
+The conditions of the Maintenance bond shall be that the Owner shall guarantee to maintain, to the
+satisfaction of Burnet County, all of the streets, roads, drainage structures and drainage ditches and
+channels which have been constructed to specifications with construction security released by Court
+order from the Commissioners Court, in a good state of repair for a period of two years from the date of
+official release of construction security.
+
+---- page 31 (27) ------------------------------------------------------------
+3. Cash Bonds
+
+Cash bonds may be accepted in lieu of surety bonds. The developer shall enter into a formal written and
+signed agreement for the performance of construction of the roads, streets, street signs, underground
+utilities, required drainage structures and all other construction related to the development. This
+agreement shall be approved by the county attorney. The amount of the cash bond is to be determined by
+the average of three (3) bona fide bids from competent contractors. The cash bond shall be held in the
+depository of the county’s choice. The precinct commissioner in whose precinct the development is
+occurring shall have signatory responsibility and responsibility for the disbursement of the bond.
+Reductions or refunds from the cash bond shall be based on a 20/40/40 percentage completion of
+development. Upon completion of phases, the developer shall present a letter of completion from the
+project engineer to the precinct commissioner stating the completed work and upon majority approval of
+the commissioner’s court may be granted a partial release of funds in the above specified amounts. The
+final forty percent (40%) shall not be released until a maintenance surety bond or a cash bond agreement
+and deposit for maintenance is received by the county. Final release of cash bonds are subject to majority
+approval from the commissioner’s court. Variance from the specified refund amounts may be available by
+special consideration and a majority approval from the commissioner’s court. The commissioner’s court
+may accept a cash bond for one hundred and fifteen percent (115%) of the amount of construction
+withholding the extra fifteen percent (15%) in lieu of the maintenance bond for a period of two (2) years
+from the completion and approval of the subdivision construction. Each cash bond agreement may be
+unique and will require written approval from the county attorney and a majority approval from the
+commissioner’s court.
+
+4. Final Inspection
+
+---- page 65 ------------------------------------------------------------
+       SECTION 8. ON-SITE SEWAGE FACILITY RULES ADOPTED.
+
+         The Rules, Title 30 Texas Administrative Code (TAC) Chapter 285 and Chapter 30, attached
+hereto, promulgated by the Texas Commission on Environmental Quality for on-site sewage
+facilities are hereby adopted, and all officials and employees of Burnet County, Texas having duties
+under said Rules are authorized to perform such duties as are required of them under said Rules.
+
+       SECTION 9. INCORPORATION BY REFERENCE.
+
+        The Rules, 30 TAC Chapters 30 and 285 and all future amendments and revisions thereto
+are incorporated by reference and are thus made a part of these Rules. A copy of the current Rules
+are attached to these Rules as Appendix I.
+
+---- page 66 ------------------------------------------------------------
+         SECTION 10. AMENDMENTS.
+
+         The County of Burnet, Texas wishing to adopt more stringent Rules for its On-Site Sewage
+Facility Order understands that the more stringent conflicting local Rule
+shall take precedence over the corresponding Texas Commission on Environmental Quality
+requirement. Listed below are the more stringent Rules adopted by Burnet County, Texas:
+
+         (A) Burnet County will permit and inspect all on-site systems regardless of the size of the
+tract of land the on-site system is situated upon. With the rapid development of property occurring
+in the county and the abundance of streams, creeks and ponds, it is in the best interest for public
+health to ensure permitting and inspection of all on-site systems.
+         (B) Burnet County will not allow any overlapping spray area on surface irrigation
+applications without engineering design and confirmation at the time of inspection that the daily
+application rate is equal to or less than .064 gallons per square foot per day. This will prevent

@@ -75,7 +75,7 @@ ABSORPTION_MONTHS_PER_LOT = 1.6   # rural large-lot; slow
 @dataclass
 class DealTerms:
     target_margin: float = 0.25       # developer profit on revenue
-    land_price_per_acre: float = 7_911.0
+    land_price_per_acre: float = 7_911.0    # Region 7, spring 2026, for the tables below; a score uses the tract's own
     hold_months: int = 18
 
 
@@ -165,8 +165,9 @@ def analyse(county: dict, site: SiteConditions, terms: DealTerms) -> dict:
 #   2. the lot product is the one the price evidence is about (5 ac, 10 ac),
 #      and never below the county's legal minimum; streets come out at the
 #      county's right-of-way width over the cost model's own centreline length.
-#   3. the sell-out is lots x ABSORPTION_MONTHS_PER_LOT and carry is costed over
-#      it (landcost.carry_costs reads months_to_buildout).
+#   3. the sell-out is lots x ABSORPTION_MONTHS_PER_LOT, and the capital and the
+#      taxes on the land are costed over it (landcost.carry_costs reads
+#      months_to_buildout); the bond for the roads is one year's.
 #   4. ABSORPTION_MONTHS_PER_LOT has no cited source. Where the sell-out it
 #      implies is longer than the 18-month hold the price evidence and the
 #      margin test describe, the verdict rests on that unsourced number more

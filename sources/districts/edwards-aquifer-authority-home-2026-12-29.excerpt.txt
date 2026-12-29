@@ -1,0 +1,23 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Edwards Aquifer Authority, home page: the notice of the drought stage and the box of aquifer conditions
+Served at: https://www.edwardsaquifer.org/
+Read on:   2026-12-29: 1 page, 632,919 bytes
+sha256:    955bee29033b82ef4a14d5f255875ae7f0cb27e1224cdedd8cee758dc212dc5f
+Not here:  the rest of the page.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 1 ------------------------------------------------------------
+ San Antonio, TX – Yesterday, the Edwards Aquifer Authority (EAA) declared the increase to Stage 3 Critical Period
+Management for Edwards groundwater permit holders in the San ...Antonio Pool of the EAA’s jurisdiction (Medina, Bexar,
+and parts of Atascosa, Caldwell, Guadalupe, Comal, and Hays counties) based on declining aquifer conditions effective
+Thursday, December 17, 2026.
+ The ten-day average for Comal Springs was 149 cubic feet per second (cfs), which is below the threshold for requiring
+Stage 3 within the San Antonio Pool. The ten-day rolling average for the J-17 index well was 640.8 feet above mean sea
+level (ft. amsl), and the San Marcos Springs ten-day rolling average was 84 cfs.
+ CPM Stage 3 for the San Antonio Pool reduces the annual authorized withdrawal amounts available to affected Edwards
+groundwater permit holders by 35 percent based on the number of days the CPM stage is in effect. These reductions
+apply to all Edwards Aquifer groundwater permit holders authorized to pump more than three acre-feet annually. This
+
+[…]
+San Antonio Pool is in Stage 3: 35% reduction

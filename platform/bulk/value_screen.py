@@ -292,10 +292,10 @@ def screen_county(county: str, spec: dict, min_acres: float = 2.0,
             in_recharge = bool(_ov is not None and _la is not None and _lo is not None and any(
                 "Recharge" in str(h.get("TYPE") or "")
                 for h in _ov.hits(_la, _lo, "edwards_zones")))
-            # Travis's lot rules are qualified to the Trinity/Edwards aquifer,
-            # so the floor is only theirs to set where the aquifer is. None
-            # where nothing was looked up, which is not "off the aquifer": a
-            # groundwater district's rule for Trinity wells stays in force then.
+            # Travis's gate on wells, and a groundwater district's minimum
+            # tract for wells into the Trinity (Burnet), ask which aquifer lies
+            # under a tract. None where nothing was looked up, which is not
+            # "off the aquifer": the district's rule stays in force then.
             over_aq = (None if _ov is None or _la is None or _lo is None else any(
                 "TRINITY" in str(h.get("AQ_NAME") or "").upper()
                 or "EDWARDS" in str(h.get("AQ_NAME") or "").upper()

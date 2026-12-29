@@ -1,0 +1,134 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Hill County Subdivision Ordinance (the county's page lists it as "Hill County Subdivision Rules (2019)";
+           the file is a print of May 24, 2019)
+Served at: https://newtools.cira.state.tx.us/upload/page/7607/docs/2019%20Public%20Notices/2019-05-24%20Hill%20County%20Subdivision%20Ordinance%20adopted%20Updated%20b.pdf
+Read on:   2026-12-29: 81 pages, 458,736 bytes
+sha256:    fe2260139ccde62516d1ed37bf8ac8d6a0ca8840ea8abd9c25157f81e90d0656
+Not here:  everything else: the process, the other definitions, the minor plats, the design of roads and drainage, and
+           the forms.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 5 ------------------------------------------------------------
+              SECTION I - INTRODUCTION
+1. LEGAL AUTHORITY:
+
+    These regulations have been adopted to provide minimum standards by which
+    land may be subdivided and developed for the benefit of the citizens of Hill
+    County. Authority for these regulations is given in V.T.C.A. Local Government
+    code Chapter 232. The subdivision process outlined in this document applies to
+    those that meet the following requirements:
+
+         a. The owner of a tract of land located outside the limits of a Municipality
+            must have a plat of the subdivision prepared if the owner divides the
+            tract into two or more parts to lay out: A division of a tract including a
+            division regardless of whether it is made by using metes and bounds
+            description in deed of conveyance or in a contract for a deed, by using a
+            contract of sales or convey, or by using any other method. V.T.C.A. local
+            government Code § 232.001.
+
+---- page 10 ------------------------------------------------------------
+ SECTION III - SUBDIVISIONS EXCLUDED
+            FROM PLATTING
+1. EXCLUDED SUBDIVISION: Owners of a tract of land who subdivided the tact
+   under the following circumstances, shall not be required to comply with these
+   Rules and Regulations.
+
+         a. Agriculture Exclusion: The land is to be used primarily for agriculture use,
+            as defined by, Art. VIII, Section 1d, Texas Constitution, or for farm, ranch,
+            wildlife management, or timber production use within the meaning of
+            Section 1-d-1, Art. VIII, Texas constitution; and the Owner does not lay
+            out any part of the tract for the purposes set forth in § 232.001(a) (3),
+            Local Government Code. If a tract of land ceases to be used primarily for
+            agriculture use or farm, ranch, wildlife management, or timber production
+            use, the Owner will be required to comply with these Rules and
+            Regulations.
+
+         b. Family Exclusion: The land is to be divided into four or fewer lots or
+            tracts; the Owner does not plat any part of the tract for the purposes set
+            forth in § 232.001(a) (3); and each of the lots or tracts are sold,
+            conveyed, gifted, or otherwise transferred to a person who is related to
+            the Owner within the third degree of consanguinity or affinity.
+
+         c. Large Lots Exclusion: The land is subdivided into lots which are ten
+            acres or more in size and the Owner does not plat any part for the
+            purposes set forth in § 232.001 (a) (3).
+
+         d. Sale to Veterans’ Land Board Program: All lots are sold to veterans
+            through the Veterans’ Land Board Program and the Owner does not plat
+            any part of the tract for the purposes set forth in § 232.001 (a) (3).
+
+         e. Government Exclusion: The Owner of the land is the State of Texas, an
+            agency, board or commission of the State of Texas or a permanent
+            school fund or any other dedicated fund of the State and the Owner does
+            not plat any part of the tract for the purposes set forth in § 232.001 (a)
+            (3).
+
+         f.   Common Ownership Exclusion: All parts of the tract are transferred to
+              persons who own an undivided portion in the original tract; the
+              requirements of these Rules and Regulations are met before any further
+
+---- page 14 ------------------------------------------------------------
+a. The acreage of the proposed subdivision shall be indicated on the plat. All
+   lots shall be one acre minimum net, the combined width of all easements or
+   rights of way for streets shall have a minimum width of sixty (60) feet. The
+   road shall be centered within the 60 feet width defined above. Lot numbers
+   and block designations shall be shown on the Preliminary Plat. Proposed
+   street names shall be clearly printed on the Preliminary Plat. Such names
+   shall not conflict with existing county roads or streets.
+
+---- page 21 (20) ------------------------------------------------------------
+Preliminary Plat, shall be clearly shown. All lots shall be 1 acre minimum net of
+all right-of-way and SFHA. Lot numbers and block designation shall be shown
+on the Final Plat. A minimum of thirty (30) foot setback line shall be provided for
+each lot which shall have a minimum sixty (60) foot frontage.
+
+---- page 28 (27) ------------------------------------------------------------
+All lots shall be one (1) acre minimum net of all right-of-way and SFHA. Lot
+numbers and block designation shall be shown on the final survey. A minimum
+of a thirty (30) foot setback line shall be provided for each lot which shall have a
+minimum sixty (60) foot frontage.
+
+---- page 35 (34) ------------------------------------------------------------
+c. Layout Requirements
+
+    1) For lots with on-site septic systems, minimum lot size shall be 1 acre net.
+       Net acreage is defined as the total acreage minus any area included in
+       drainage easements or floodplain easements.
+
+    2) Side lot lines should normally be at a ninety-degree angle to the street.
+
+    3) Any land which, in its natural state, is subject to a 100-year flood or which
+       cannot be properly drained shall not be subdivided, re-subdivided or
+       developed until receipt of evidence that the construction of specific
+       improvements proposed by the Subdivider can be expected to yield a usable
+       building site. Thereafter, Commissioners Court may approve plat; however,
+       construction upon such land shall be prohibited until the specific
+       improvements have been planned and construction guaranteed.
+
+---- page 61 (60) ------------------------------------------------------------
+5. WATER AND SEPTIC SYSTEM REQUIREMENTS
+
+    The owner(s) must submit a plan for providing utility service within the proposed
+    subdivision. The proposed water supply should be clearly indicated, i.e. municipal
+    water, rural water supply corporation, privately owned water system, individual well,
+    etc., including location of fire hydrants, if any. The Owner(s) / Developers must
+    provide an approval letter from the water supply company or municipality stating
+    that water is available and the utility has agreed to provide the minimum domestic
+    water needs as required by TCEQ.
+
+    The plan for sewage disposal should be clearly indicated, ie. municipal sewer
+    service, privately owned/organized sewage disposal system, private sewage
+    facilities, etc. If it is the Owner’s intent that each lot purchaser shall provide private
+    sewage facilities, those faculties must meet the requirements of the Hill County
+    Onsite Sewage Facilities (OSSF) Agent..
+
+    Persons proposing residential subdivision, manufactured housing communities,
+    multi-unit residential development, business parks, or other similar uses and utilizing
+    Onsite Sewage Facilities (OSSF) for sewage disposal must submit planning
+    materials for these developments to the permitting authority. The planning materials
+    must include and overall site plan, detailing the types of OSSF’s to be considered
+    and their compatibility with area wide drainage and groundwater. A comprehensive
+    drainage and 100-year floodplain impact plan must also be included in these
+    planning materials. Planning materials shall also address potential replacement
+    areas.

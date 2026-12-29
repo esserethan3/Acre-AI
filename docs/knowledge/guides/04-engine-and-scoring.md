@@ -45,7 +45,7 @@ page went behind a bot challenge).
 |---|---|---|
 | **water** | Can you legally get water, and is the source stressed? | Public-water CCN → 85; **no groundwater district ≠ abundant** → 45; drought stage caps (Stage 3 → 45, emergency → 15, moratorium → 5); unpolled districts cut confidence; a reading past its TTL counts no higher than one never read; where the parcel's own districts are known (TCEQ's layer, `parcel.gcds`) only they count, and a district on the layer that the county record does not name is scored as one not read; where they are not, the share of districts not read is a share of their area in the county; drillers'-report evidence (nearby completed supply wells, median depth) is the only thing that moves a no-district county, and a permit moratorium beats any amount of it |
 | **physical** | Is the dirt buildable? | Floodplain share, road frontage, slope deduction (>25% severe), water-frontage premium (≥200 ft → +16), usable-acre bonus, active mineral lease → −14 (the Texas mineral estate is dominant) |
-| **entitlement** | How much regulatory friction? | High = low friction: +10-acre exemption, +vesting, −amendment in progress, −WPAP, −12-month surety clock |
+| **entitlement** | How much regulatory friction? | High = low friction: −amendment in progress, −public meeting, −commissioner contact, −WPAP, −12-month building clock; what State law gives every county (platting exemptions, vesting) scores nothing |
 | **financial** | Does the deal pencil? | `landcost` (cost per finished lot from the county's road cross-section, terrain band, wells, OSSF, soft costs, carry) → `landfinance` (the lot price that clears the target margin) → is that price inside the observed asking band? Verdicts PENCILS / TOP OF MARKET REQUIRED / DOES NOT PENCIL / INSUFFICIENTLY SUPPORTED |
 | **location** | Jobs, schools, connectivity? | Gravity accessibility over 15 job centers with per-county terrain friction (or real drive times), school district and TEA rating, broadband, an exit-price nudge from the ACS tract median home value |
 | **acquisition** | How likely is it to become *available*? | Starts at 25; earns up on absentee/out-of-state/expired listing. **Distress signals (probate, heirship, tax delinquency) route to a SENSITIVE conduct queue — never a ranked buy list** |
@@ -194,7 +194,7 @@ license or a live connector carries restricted data.
   confidence. Real closed prices need an MLS/IDX feed, title-company data or a licensed deed index.
 - **Discovery** — the engine scores parcels; it does not know what is for sale.
 - **Minerals** — the GLO connector sees state-owned minerals only; privately severed minerals live in county clerk records.
-- **Ordinances** — 97 counties are encoded at the state floor with their own order unread; every yield there is an
+- **Ordinances** — 94 counties are encoded at the state floor with their own order unread; every yield there is an
   upper bound.
 - `landcost` unit costs are 2026 Hill Country planning estimates to be replaced with real bid history.
 

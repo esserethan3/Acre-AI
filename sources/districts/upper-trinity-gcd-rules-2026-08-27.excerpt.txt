@@ -1,0 +1,56 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Upper Trinity Groundwater Conservation District, District Rules, as adopted August 27, 2026
+Served at: https://uppertrinitygcd.com/wp-content/uploads/2026/09/UTGCD-Rules.pdf
+Read on:   2026-12-29: 146 pages, 1,799,354 bytes
+sha256:    878ad9607e753a0be458bd4da41b9f2e88ac6503ae2aa391687238876f9f1a2b
+Not here:  everything else in the rule book.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 5 ------------------------------------------------------------
+resources of Montague, Wise, Parker, and Hood Counties, Texas. The District’s boundaries are
+coextensive with the boundaries of Montague, Wise, Parker, and Hood Counties, and all lands and
+
+---- page 47 ------------------------------------------------------------
+(a)   The requirements of these rules relating to permitting and reporting under Section 2, the
+      payment of fees under Section 6, and metering under Section 8 and Appendix G do not
+      apply to the following types of wells:
+
+      (1)     All wells, existing or new, of any size or capacity used solely for domestic use;
+
+---- page 48 ------------------------------------------------------------
+(e)   The owner of a new well that is exempt under this rule shall nonetheless register the well
+      with the District, as required under Section 2, and comply with the minimum tract size
+      and well spacing requirements of Section 4.
+
+---- page 50 ------------------------------------------------------------
+        All wells already drilled are required to have been drilled in accordance with the District
+Rules, Texas Water Well Drillers and Pump Installers Administrative Rules, Title 16, Part 4,
+Chapter 76, Texas Administrative Code, and state law, if any, in effect on the date such drilling
+commenced, and are exempt from the well spacing and location requirements of these rules to the
+extent that they were drilled lawfully. If a person wishes to substantially alter the size or capacity
+of a well, the well shall become subject to the current well spacing, location, and minimum tract
+size requirements of this section.
+
+---- page 55 ------------------------------------------------------------
+(h)   The default minimum tract size for a new or substantially altered well is two (2) acres.
+      However, the minimum tract size is five (5) acres for:
+
+       (1)     any tract where the total average thickness of all layers of the Trinity Aquifer is
+               less than or equal to sixty (60) feet based on the Groundwater Availability Model
+               of the Northern Trinity and Woodbine Aquifers most recently approved by the
+               Texas Water Development Board or as otherwise determined and defined at a
+               particular location by the District based on credible evidence submitted by the
+               applicant or otherwise available to the District; or
+
+       (2)     Any other tract located both inside the District and on the western side of a line
+               defined by the Trinity Aquifer thickness criterion under Subdivision (1).
+
+---- page 58 ------------------------------------------------------------
+located with regard to the drilling of groundwater wells on the property. Similarly,
+properties of two acres or larger of surface estate or groundwater rights for which
+preliminary plats were submitted to the appropriate county or municipal platting authority
+or the District prior to January 1, 2027, and that are subject to a minimum tract size
+requirement larger than two acres under Rule 4.3(h) may qualify as an eligible tract for an
+exception, subject to the other requirements of this rule regarding public water system
+availability and the prohibition on further subdividing.

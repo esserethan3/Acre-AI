@@ -1520,17 +1520,21 @@ def rules_by_place(A) -> None:
           f"only a county whose record holds a district's minimum reads as changed by it ({prints['Hays']['said']})")
     c = signed_in(A, A.DEMO_EMAIL, "a-password")
     user = A.q1("select id, workspace_id from users where email=?", (A.DEMO_EMAIL,))
-    for x in ("Hays", "Burnet"):
+    for x in ("Hays", "Burnet", "Wilson"):
         A.x("insert or replace into county_watch (workspace_id, county, user_id, at) values (?,?,?,?)",
             (user["workspace_id"], x, user["id"], A.now()))
         A.x("insert or replace into county_rules_seen (county, fingerprint, standing, at) values (?,?,?,?)",
             (x, '{"s": "own", "l": [], "n": 0, "v": 0}', "own", A.now()))
     monitor.county_rules_watch()
     told = {a["data"]["county"]: a["text"] for a in ok(c.get("/api/alerts?kind=rules&limit=50"))["alerts"]}
-    A.x("delete from county_watch where county in ('Hays', 'Burnet')")
+    A.x("delete from county_watch where county in ('Hays', 'Burnet', 'Wilson')")
     check("individual well 2 to 6 acres by where the tract lies" in told["Hays"] and " 3.0 acres" not in told["Hays"]
           and f"; a new lot's well 2 acres by the {district}" in told["Burnet"],
           f"a follower is told the range where the figure hangs on the place, and the district's ({told})")
+    check(told["Wilson"].startswith("Wilson County's rules were read, and set no lot size above the State's minimum: "
+                                    "individual well 1.0 acres"),
+          f"a county whose own order turns out to set no lot size is told as read, not as read no longer "
+          f"({told['Wilson']})")
 
     # ------------------------------------------------------ a tract's own page --
     gates, here = A._gates("Hays"), ["lot_size_rules[1]", "lot_size_rules[2]"]
@@ -1542,7 +1546,9 @@ def rules_by_place(A) -> None:
           and not any(g.get("place") for g in A._rules_at(A._gates("Bell"), "Bell", None)),
           f"a tract's page leaves out the lot rules of another part of its county, and names the part of those it "
           f"lists ({len(lots[0])} of {len(lots[2])})")
-    page = ok(c.get("/api/site/Bell/DEMO-1"))
+    # Bell with its rules in force, whatever the day: a county whose rules lapsed has no rows to list
+    with mock.patch.object(sys.modules["score_to_db"], "county_for", lambda spec, name: (A._county_rules(name), False)):
+        page = ok(c.get("/api/site/Bell/DEMO-1"))
     rows = page["strategy_scores"]["develop_and_sell_lots"]["lots"]
     bell = [f"lot_size_rules[{i}]" for i in range(len(A._county_rules("Bell")["lot_size_rules"]))]
     listed = {g["path"].split(".")[0] for g in page["gates"]["load_bearing"] if g["path"].startswith("lot_size")}

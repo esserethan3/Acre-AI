@@ -697,6 +697,7 @@
    "rendered_by": [
     "oilfieldlens.py",
     "outfalls.py",
+    "propertyreport.py",
     "wwcapacity.py"
    ],
    "stamped_by": [
@@ -882,7 +883,8 @@
    "why": "a release is on TCEQ's list where one was reported: 29,866 since the 1970s, in all 254 counties by the county each record names",
    "next": null,
    "rendered_by": [
-    "lpst.py"
+    "lpst.py",
+    "propertyreport.py"
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
@@ -900,7 +902,8 @@
    "why": "of the releases reported, these are the cases TCEQ has not closed: 1,071 on 2026-11-07. A county with none open has no open case, which is the finding",
    "next": null,
    "rendered_by": [
-    "lpst.py"
+    "lpst.py",
+    "propertyreport.py"
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
@@ -918,7 +921,8 @@
    "why": "TCEQ's list carries no position. TCEQ's own LPST map (gisweb.tceq.texas.gov, Public/LPST) gives a point for 29,851 of the 29,866 releases on 2026-11-07, keyed by the LPST id, 22,790 of them by address matching to a house number; it lists ids through 122247, and 14 of the 15 the list adds after that are placed by RN at their registered tank facility. 507 are counted in their county and never measured from: 318 lie more than a mile outside their own county, 188 more than a mile from the site's registered tank facility (two TCEQ points for one site, and nothing says which is right), and one has no point. 29,359 are placed, 1,060 of the 1,071 open.\n",
    "next": "Re-read the map on each refresh, which places the newest cases once TCEQ adds them. A surveyed or GPS position for each case is held by neither the map, whose points are mostly address matches collected before 2000, nor the Central Registry files on the portal, which carry addresses and no coordinates.\n",
    "rendered_by": [
-    "lpst.py"
+    "lpst.py",
+    "propertyreport.py"
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
@@ -936,6 +940,7 @@
    "why": "a site is on TCEQ's Voluntary Cleanup Program map where someone entered the program: 3,264 on 2026-11-07, in 149 counties; a county without one has none on the map, and the map carries no status",
    "next": null,
    "rendered_by": [
+    "propertyreport.py",
     "remediation.py"
    ],
    "stamped_by": null,
@@ -954,6 +959,7 @@
    "why": "a site is on TCEQ's Industrial and Hazardous Waste Corrective Action map where a facility's release came under a compliance plan, a post-closure care order or an enforcement order: 5,737 on 2026-11-07, in 241 counties",
    "next": null,
    "rendered_by": [
+    "propertyreport.py",
     "remediation.py"
    ],
    "stamped_by": null,
@@ -972,6 +978,7 @@
    "why": "a site is on TCEQ's Innocent Owner/Operator Program map where an owner or operator applied for a certificate for contamination that came from elsewhere: 1,334 on 2026-11-07, in 86 counties",
    "next": null,
    "rendered_by": [
+    "propertyreport.py",
     "remediation.py"
    ],
    "stamped_by": null,
@@ -990,6 +997,7 @@
    "why": "111 of the 10,335 sites on 2026-11-07 (20 VCP, 77 IHWCA and 14 IOP) lie more than a mile outside the county the layer gives them, and nothing says which half is wrong: they are kept and counted, never measured from. The count is the finding, not a gap",
    "next": null,
    "rendered_by": [
+    "propertyreport.py",
     "remediation.py"
    ],
    "stamped_by": null,
@@ -1009,6 +1017,7 @@
    "next": null,
    "rendered_by": [
     "aggregates.py",
+    "propertyreport.py",
     "sitelines.py"
    ],
    "stamped_by": null,
@@ -1028,6 +1037,7 @@
    "next": null,
    "rendered_by": [
     "aggregates.py",
+    "propertyreport.py",
     "sitelines.py"
    ],
    "stamped_by": null,
@@ -1104,6 +1114,7 @@
    "next": null,
    "rendered_by": [
     "nidams.py",
+    "propertyreport.py",
     "sitelines.py"
    ],
    "stamped_by": null,
@@ -1123,6 +1134,7 @@
    "next": null,
    "rendered_by": [
     "nidams.py",
+    "propertyreport.py",
     "sitelines.py"
    ],
    "stamped_by": null,
@@ -1142,6 +1154,7 @@
    "next": null,
    "rendered_by": [
     "nidams.py",
+    "propertyreport.py",
     "sitelines.py"
    ],
    "stamped_by": null,
@@ -1161,6 +1174,7 @@
    "next": null,
    "rendered_by": [
     "nidams.py",
+    "propertyreport.py",
     "sitelines.py"
    ],
    "stamped_by": null,
@@ -1378,7 +1392,8 @@
    "why": "224 of the 254 counties' own NFIP communities (the county outside its cities) have a row in FEMA's Community Status Book: 1,399 Texas communities in all, 1,262 participating and 137 sanctioned. The other 30 counties have not joined and FEMA has not sanctioned them, so the book lists neither: Andrews, Armstrong, Briscoe, Camp, Carson, Cottle, Dallam, Deaf Smith, Delta, Donley, Falls, Fisher, Hamilton, Hardeman, Hartley, Hemphill, Knox, Lipscomb, Lynn, McCulloch, Moore, Ochiltree, Pecos, Red River, Reeves, Roberts, Sherman, Wheeler, Winkler and Yoakum. Their 72 NFIP claims since 1978 all sit under a city or another community, none under the county's own (OpenFEMA NfipClaims, read 2026-11-05). FEMA's community layer ties all 254 counties to a community, so the count is the finding, not missing data.",
    "next": null,
    "rendered_by": [
-    "nfip_communities.py"
+    "nfip_communities.py",
+    "propertyreport.py"
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
@@ -1438,7 +1453,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "DUE"
+   "freshness": "FRESH"
   },
   {
    "key": "flood_fma",
@@ -1695,6 +1710,7 @@
    "why": "springs occur where the geology puts them; 192 counties have a mapped spring and the rest have none",
    "next": null,
    "rendered_by": [
+    "propertyreport.py",
     "springs.py"
    ],
    "stamped_by": null,
@@ -1752,7 +1768,8 @@
    "rendered_by": [
     "gwcontam.py",
     "oilfieldlens.py",
-    "oilfieldquality.py"
+    "oilfieldquality.py",
+    "propertyreport.py"
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
@@ -1772,7 +1789,8 @@
    "rendered_by": [
     "gwcontam.py",
     "oilfieldlens.py",
-    "oilfieldquality.py"
+    "oilfieldquality.py",
+    "propertyreport.py"
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
@@ -2037,6 +2055,7 @@
    "next": null,
    "rendered_by": [
     "oilfieldlens.py",
+    "propertyreport.py",
     "seismicity.py",
     "sitelines.py",
     "swdscreen.py"
@@ -2058,6 +2077,7 @@
    "next": null,
    "rendered_by": [
     "oilfieldlens.py",
+    "propertyreport.py",
     "seismicity.py",
     "sitelines.py",
     "swdscreen.py"
@@ -2079,6 +2099,7 @@
    "next": null,
    "rendered_by": [
     "oilfieldlens.py",
+    "propertyreport.py",
     "recovery.py",
     "sitelines.py",
     "storagewells.py",
@@ -2103,6 +2124,7 @@
    "next": null,
    "rendered_by": [
     "oilfieldlens.py",
+    "propertyreport.py",
     "recovery.py",
     "sitelines.py",
     "storagewells.py",
@@ -2230,6 +2252,7 @@
    "rendered_by": [
     "oilfieldlens.py",
     "orphanwells.py",
+    "propertyreport.py",
     "sitelines.py"
    ],
    "stamped_by": null,
@@ -2249,6 +2272,7 @@
    "next": null,
    "rendered_by": [
     "oilfieldlens.py",
+    "propertyreport.py",
     "sitelines.py",
     "wastesites.py"
    ],

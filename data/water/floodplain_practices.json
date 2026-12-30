@@ -7,8 +7,8 @@
    "cities": "https://gis2.twdb.texas.gov/server/rest/services/OOP_FP_SFPV/Floodplain_Management_Map/MapServer/5",
    "fee_check": "https://gis2.twdb.texas.gov/server/rest/services/OOP_FP_SFPV/Floodplain_Management_Map/MapServer/9"
   },
-  "read_at": "2026-11-06T21:57:41Z",
-  "retrieved": "2026-11-06",
+  "read_at": "2026-12-30T17:52:42Z",
+  "retrieved": "2026-12-30",
   "definitions": {
    "regulations": "Does entity have floodplain management regulations? (FLD_REG)",
    "minimum_code": "Has the entity adopted minimum regulations pursuant to Texas Water Code Section 16.3145? (MIN_CODE)",

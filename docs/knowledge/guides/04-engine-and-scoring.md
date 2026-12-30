@@ -43,7 +43,7 @@ page went behind a bot challenge).
 
 | Sub-score | Asks | Key logic |
 |---|---|---|
-| **water** | Can you legally get water, and is the source stressed? | Public-water CCN → 85; **no groundwater district ≠ abundant** → 45; drought stage caps (Stage 3 → 45, emergency → 15, moratorium → 5); unpolled districts cut confidence; a reading past its TTL counts no higher than one never read; where the parcel's own districts are known (TCEQ's layer, `parcel.gcds`) only they count, and a district on the layer that the county record does not name is scored as one not read; where they are not, the share of districts not read is a share of their area in the county; drillers'-report evidence (nearby completed supply wells, median depth) is the only thing that moves a no-district county, and a permit moratorium beats any amount of it |
+| **water** | Can you legally get water, and is the source stressed? | Public-water CCN → 85; **no groundwater district ≠ abundant** → 45; drought stage caps (Stage 3 → 45, emergency → 15, moratorium → 5); unpolled districts cut confidence; a reading past its TTL counts no higher than one never read; where the parcel's own districts are known (TCEQ's layer: `parcel.gcds`, or the stamp `parcel.gcd` read by its legal names) only they count, and a district on the layer that the county record does not name is scored as one not read; a well inside one of TCEQ's seven Priority Groundwater Management Areas costs 12 points, in a district or outside them all; where they are not, the share of districts not read is a share of their area in the county; drillers'-report evidence (nearby completed supply wells, median depth) is the only thing that moves a no-district county, and a permit moratorium beats any amount of it |
 | **physical** | Is the dirt buildable? | Floodplain share, road frontage, slope deduction (>25% severe), water-frontage premium (≥200 ft → +16), usable-acre bonus, active mineral lease → −14 (the Texas mineral estate is dominant) |
 | **entitlement** | How much regulatory friction? | High = low friction: −amendment in progress, −public meeting, −commissioner contact, −WPAP, −12-month building clock; what State law gives every county (platting exemptions, vesting) scores nothing |
 | **financial** | Does the deal pencil? | `landcost` (cost per finished lot from the county's road cross-section, terrain band, wells, OSSF, soft costs, carry) → `landfinance` (the lot price that clears the target margin) → is that price inside the observed asking band? Verdicts PENCILS / TOP OF MARKET REQUIRED / DOES NOT PENCIL / INSUFFICIENTLY SUPPORTED |
@@ -86,6 +86,14 @@ own well and the county's rule asks less or does not say, the district's row (`g
 beside the county's and the stricter wins: 40 acres in Burnet are 20 lots over the Trinity Aquifer and 40 off it, in
 Bosque 8. Where a district asks for more in a place that no layer here draws, `floor_undrawn` says so in words. The pro
 forma sells no more lots of a size below the floor than the rule lets one plat have (`most_lots`).
+
+**Two approvals stand beside the county's** and come before any ground is broken. Where the land drains to the Highland
+Lakes in Burnet, Travis or a part of Llano County, LCRA's watershed ordinance asks its permit from 10,000 square feet of
+impervious cover or an acre disturbed (`platform/etl/lcra.py`, looked up at the tract; LCRA also permits the septic
+systems within some 2,000 feet of the lakes). Over the Edwards Aquifer's recharge zone, and for work on five acres or
+more in its contributing zone, TCEQ approves a plan (`platform/etl/edwardsplan.py`, by `parcel.edwards_zone`).
+The site page, the readiness read, the timeline and the lots answer's next steps tell both, with their days and fees;
+no points are taken for LCRA's, and for TCEQ's the 12 of entitlement and the $42,000 of cost that were there before.
 
 What verification buys — the same 40-acre tract on a well, lots by right: Guadalupe 1.0 ac → **40 lots**; Williamson
 2.0 → 20; Atascosa 2.5 → 16; Medina (outside Edwards) 3.0 → 13; Travis and Bosque 5.0 → 8; Comal 5.01 → 7;

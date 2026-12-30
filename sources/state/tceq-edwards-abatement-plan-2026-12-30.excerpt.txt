@@ -1,0 +1,19 @@
+EXCERPT. Passages of the page named here, copied from it. It is not the whole page.
+
+Document:  Texas Commission on Environmental Quality, Water Pollution Abatement Plan
+Served at: https://www.tceq.texas.gov/permitting/eapp/wpap.html
+Read on:   2026-12-30 (a web page of 95,304 bytes)
+sha256:    b441d8d8d9367725aed9af58f9c4b1c7825e197c3ac1aa9ffe4d98e4ae6193e5 (of the page as served that day)
+Not here:  the forms to fill in, and the offices' numbers.
+
+A water pollution abatement plan is required for any regulated activity proposed in the Edwards Aquifer recharge zone.
+This includes any construction-related activity, such as: the construction of buildings, utility stations, roads,
+highways, railroads clearing, excavation, or any other activities that alter or disturb the topographic, geologic, or
+existing recharge characteristics of a site any other activities with a potential for contaminating the Edwards
+Aquifer and hydrologically connected surface streams
+
+[…]
+
+The fee is based on the acreage of the entire area included within the legal boundaries of the property described in
+the application and the type of development (one single-family dwelling; multiple single-family residential or parks;
+and non-residential). The minimum fee is $650; the maximum, $10,000.

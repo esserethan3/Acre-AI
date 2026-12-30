@@ -909,6 +909,7 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
     env = {k: dl[k] for k in ("environment", "leaking_tanks", "cleanup_programs", "superfund_site", "air", "habitat", "protected", "historic", "mineral_sites", "aggregate_sites", "wetlands", "wildfire", "landcover") if k in dl}
     fld = {k: dl[k] for k in ("floodzones", "flood_map_status", "flood_elevations", "wave_action", "flood_map_changes") if k in dl}
     topo = {k: dl[k] for k in ("terrain", "soil", "geology") if k in dl}
+    land = {k: dl[k] for k in ("zoning", "highland_lakes", "structures") if k in dl}
     hz = {k: dl[k] for k in ("severe_weather", "hazard_index", "levees", "sea_level", "tide_station", "storm_surge", "radon") if k in dl}
     sewer = o.get("sewer_ccn")
 
@@ -921,7 +922,7 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
                                      if sewer and str(sewer).upper() not in ("NONE", "NULL") else
                                      "No sewer CCN at the parcel — wastewater is on-site treatment or a TPDES permit, and belongs in the pro forma.") + "</p>")],
         "transportation": [(_scored("transportation"), _tiered(s["transportation"]) + _lines(s["transportation"]))],
-        "development": [(_scored("development"), _tiered(d) + _lines({"lines": {k: dl[k] for k in ("zoning", "structures") if k in dl}})),
+        "development": [(_scored("development"), _tiered(d) + _lines({"lines": land})),
                         ("Environmental", _lines({"lines": env}) or "<p class=mute>No environmental rows stamped here yet.</p>"),
                         ("Flood", f"<p>Special flood hazard area: {_pct(o.get('sfha_fraction'))} of the parcel · regulatory floodway: {_pct(o.get('floodway_fraction'))} · {_esc(card.get('flood_risk') or '')}</p>{_lines({'lines': fld})}"),
                         ("Hazard history and area risk", (_lines({"lines": hz}) + "<p class=mute>Context for insurance and design questions, not a damage forecast; none of these rows feeds the scores above.</p>") if hz
@@ -1805,7 +1806,8 @@ FACT_SECTIONS = (
         "watermaster")),
     ("Wastewater", "water", ("wastewater_capacity", "outfalls", "general_permits", "tri_releases")),
     ("Flooding, drainage and surface water", "water", (
-        "watershed", "streams", "wetlands", "gauge", "reservoir", "dams", "unique_sites", "springs", "impaired",
+        "watershed", "highland_lakes", "streams", "wetlands", "gauge", "reservoir", "dams", "unique_sites", "springs",
+        "impaired",
         "tmdl_watershed", "flood_history", "nfip_community", "coastal_barrier", "storm_surge", "sea_level",
         "tide_station", "flood_plan", "flash_flood_risk", "low_water_crossings", "water_quality_monitoring",
         "rainfall", "design_storm", "evaporation", "drought")),

@@ -273,16 +273,17 @@ check(s2d.build_parcel(row_from_rec("Comal", "S-3", REC)).water_strategy == "ind
       "an unstamped parcel keeps the engine's well default")
 check("site" in s2d._SELECT.split("FROM")[0], "the DB scorer selects the site column")
 # 2026-11-15: the districts at the parcel (parcel.gcds, overlay_bulk's read of TCEQ's layer) travel with the site
-# document, and the DB scorer hands them to the engine; designations_bulk's SHORTNAM stamp (parcel.gcd) it does not.
+# document, and the DB scorer hands them to the engine; where that pass has not run, designations_bulk's stamp of short
+# names (parcel.gcd) by the legal names it stands for (2026-12-30, block 38).
 _gcds405 = ["Barton Springs/Edwards Aquifer Conservation District", "Edwards Aquifer Authority"]
 _g405 = s2d.build_parcel(row_from_rec("Hays", "D-1", dict(REC, **{"parcel.gcds": _gcds405})))
 _cw405 = s2d.build_parcel(row_from_rec("Hays", "D-3", REC))
 check(_g405.gcds == _gcds405 and _cw405.gcds is None
       and s2d.build_parcel(row_from_rec("Hays", "D-2", dict(REC, **{"parcel.gcds": []}))).gcds == []
       and s2d.build_parcel(row_from_rec("Hays", "D-4", dict(REC, **{
-          "parcel.gcd": "Barton Springs/Edwards Aquifer CD / Edwards Aquifer Authority"}))).gcds is None,
-      "the DB scorer hands the engine the districts overlay_bulk put at the parcel, [] outside them all and none "
-      "where the pass has not run, never designations_bulk's SHORTNAM stamp")
+          "parcel.gcd": "Barton Springs/Edwards Aquifer CD / Edwards Aquifer Authority"}))).gcds == _gcds405,
+      "the DB scorer hands the engine the districts overlay_bulk put at the parcel, [] outside them all, the stamp's "
+      "by their legal names where that pass has not run, and none where neither has")
 from landscore import score as _sc405                                   # noqa: E402
 _hays405, _ = s2d.county_for(SPEC, "Hays")
 _bk405 = [[g[0] for g in _sc405(SPEC, _hays405, p, "develop_and_sell_lots")["blocking_gates"]] for p in (_g405, _cw405)]
@@ -3987,9 +3988,11 @@ _gw2 = _ib3.groundwater([], [], [{"TYPE": "Edwards Aquifer Recharge Zone"}, {"TY
 check(_gw2["parcel.edwards_zone"] == "Edwards Aquifer Contributing Zone / Edwards Aquifer Recharge Zone"
       and _gw2["parcel.pgma"] == "Hill Country PGMA",
       "a point in two Edwards zones is stamped with both, never the first alone; a repeated name is one")
+_lcra3 = {"parcel.gcd": "NONE", "parcel.major_aquifer": "NONE", "parcel.lcra_wqz": True, "parcel.county": "Burnet"}
 check(_ib3.groundwater([], [], [], [], [{"NAME": "LCRA Water Quality Zone"}]).get("parcel.lcra_wqz") is True
-      and "LCRA permit" in _sl.groundwater_line({"parcel.gcd": "NONE", "parcel.major_aquifer": "NONE", "parcel.lcra_wqz": True}),
-      "the LCRA Water Quality Zone is stamped and said")
+      and "LCRA, and not the county, permits septic systems here" in str(_sl.highland_lakes_line(_lcra3))
+      and "LCRA" not in _sl.groundwater_line(_lcra3),
+      "LCRA's Water Quality Zone is stamped, and said for what it is: where LCRA permits the septic systems")
 _gl2 = _sl.groundwater_line({"parcel.gcd": "NONE", "parcel.major_aquifer": "Ellenburger-San Saba"})
 check("rule of capture" in _gl2 and "Ellenburger-San Saba aquifer" in _gl2 and _sl.groundwater_line({}) is None,
       "no district is said as the rule of capture; the aquifer is named; unstamped is silent")
@@ -65187,6 +65190,540 @@ _shed37 = [next(x for x in _is37.score_momentum(dict(_mom37, **{"parcel.city_50k
 check([x.split(" — ")[0] for x in _shed37] == ["Example less than a mile away"] * 2 + ["Example 1 mi",
                                                                                        "Example 10 mi"],
       f"a tract beside a city is not told that the city is 0 mi away ({_shed37})")
+
+
+# ---------------------------------------------------------------- districts, areas and two approvals (2026-12-30)
+# Three things a tract's record or its place says and the lots answer did not: which groundwater districts reach it (one
+# district's moratorium held every tract of its county), whether it lies in one of the State's management areas (12
+# points no scored tract had ever lost), and who must approve before ground is broken: LCRA where the land drains to the
+# Highland Lakes, TCEQ over the Edwards Aquifer. Every number of lcra.py and edwardsplan.py is held here to the passage
+# on file.
+import random as _rnd38
+import re as _re38
+import shutil as _sh38
+import tempfile as _tmp38
+from unittest import mock as _mock38
+import shapely.geometry as _geom38
+from shapely.ops import unary_union as _uni38
+import edwardsplan as _ep38
+import energyscore as _en38
+import gcdnames as _gn38
+import landspec as _sp38
+import lcra as _lc38
+import readiness as _rd38
+import score_to_db as _s2d38
+import sitelines as _sl38
+import strategyscore as _sts38
+import swapwatershed as _sw38
+import vet_leads as _vl38
+import timeline as _tl38
+sys.path.insert(0, os.path.join(_REPO, "platform", "portal"))
+import present as _pr38
+import research as _rs38
+
+print("\na tract's own districts and management area, LCRA's permit and TCEQ's plan")
+_file38 = lambda p: open(os.path.join(_REPO, p), encoding="utf-8").read()
+_plain38 = lambda t: _re38.sub(r"\W+", " ", t).strip().lower()
+_layer38 = _gn38._rows()
+_state38 = _file38("sources/state/tceq-groundwater-management-areas-2026-12-30.excerpt.txt")
+
+
+# ---- the districts, by the names the county records use
+def _pairs38(name, legal):
+    return _sp38._same_district(name, legal)
+
+
+_none38 = [p["SHORTNAM"] for p in _layer38 if len(_gn38.stamped(p["SHORTNAM"]) or []) != 1
+           or not _pairs38(_gn38.stamped(p["SHORTNAM"])[0], p["DISTNAME"])]
+_two38 = "Barton Springs/Edwards Aquifer CD / Edwards Aquifer Authority"
+check(len(_layer38) == 101 and not _none38
+      and len({_gn38.stamped(p["SHORTNAM"])[0] for p in _layer38}) == 101
+      and _gn38.stamped(_two38) == ["Barton Springs/Edwards Aquifer Conservation District",
+                                    "Edwards Aquifer Authority"]
+      and [_gn38.stamped(x) for x in ("McMullen GCD", "Starr County Drainage GCD")]
+      == [["McMullen Groundwater Conservation District"],
+          ["Starr County Drainage and Groundwater Conservation District"]],
+      f"each of the layer's 101 districts is read from its short name by its own legal name ({_none38[:3]})")
+_old38 = next(p["SUCCEEDS"]["names"][0] for p in _layer38 if p.get("SUCCEEDS"))
+check([_gn38.stamped(x) for x in ("NONE", "none", "", None, "Example GCD", _old38, "Edwards Aquifer Authority / "
+                                  "Example GCD")] == [[], [], None, None, None, None, None]
+      and [_s2d38._gcds(s) for s in ({"gcds": ["A"], "gcd": "NONE"}, {"gcds": [], "gcd": "Hays Trinity GCD"}, {})]
+      == [["A"], [], None],
+      "outside them all is an empty list; no stamp, and a name the layer does not hold, say nothing about the tract")
+with open(os.path.join(_REPO, "data", "water", "gcd_counties.json"), encoding="utf-8") as _fh38:
+    _in38 = {d["name"]: set(d["counties"]) for d in json.load(_fh38)["districts"].values()}
+_spec38 = _sts38._spec()
+_said38 = [(c["name"], g["district_name"]) for c in _spec38["counties"] for g in c.get("groundwater_districts") or []
+           if g.get("district_type") not in (None, "none")]
+_lost38 = [(c, d) for c, d in _said38 if not any(
+    _pairs38(d, _gn38.stamped(p["SHORTNAM"])[0]) for p in _layer38 if c in _in38.get(p["DISTNAME"], ()))]
+check(len(_said38) >= 38 and not _lost38,
+      f"every district a county's record names is paired with one the layer draws in that county ({len(_said38)} of "
+      f"them; {_lost38[:3]})")
+
+# ---- the management areas, by the State's own names
+with open(os.path.join(_REPO, "data", "overlays", "pgma.geojson"), encoding="utf-8") as _fh38:
+    _areas38 = [f["properties"] for f in json.load(_fh38)["features"]]
+_named38 = {_gn38.pgma_name(p[k]) for p in _areas38 for k in ("PGMA_NAME", "PGMA_SHORT")}
+check(_named38 == set(_gn38.PGMA_NAMES.values()) and len(_named38) == 7
+      and all(_plain38(n) in _plain38(_state38) for n in _named38)
+      and _gn38.pgma_name("Hill Country PGMA / Dallam County PGMA") == "Hill Country PGMA and Dallam County PGMA"
+      and _gn38.pgma_name("Example  Area PGMA") == "Example Area PGMA" and _gn38.pgma_name(None) == "",
+      f"the seven areas are told by the names TCEQ's own page gives them, whichever of the layer's two it was stamped "
+      f"with ({sorted(_named38 - set(_gn38.PGMA_NAMES.values()))})")
+_north38 = next(p["PGMA_SHORT"] for p in _areas38 if "Woodbine" in p["PGMA_NAME"])
+_gline38 = _sl38.groundwater_line({"parcel.gcd": "NONE", "parcel.major_aquifer": "Trinity", "parcel.pgma": _north38})
+_gread38 = _rd38.readiness({"parcel.pgma": _north38, "parcel.gcd": "NONE", "parcel.gross_acres": 100.0}, "residential")
+check("North-Central Texas Trinity and Woodbine Aquifers PGMA" in _gline38
+      and any(x.startswith("North-Central Texas Trinity and Woodbine Aquifers PGMA")
+              for x in _gread38["detail"]["water"]["facts"] + _gread38["detail"]["water"]["penalties"]),
+      "the site page's line and the readiness read both write the area so")
+
+_dir38 = _tmp38.mkdtemp(prefix="area38-")
+os.makedirs(os.path.join(_dir38, "cad_local"))
+for _n38, _d38 in (("Reagan", {"T-1": {"parcel.gross_acres": 40.0, "parcel.land_value": 9000.0}}),
+                   ("Reagan.value_screen", {"targets": [{"apn": "T-1", "acres": 40.0, "lat": 31.60,
+                                                         "lon": -101.55}]})):
+    with open(os.path.join(_dir38, "cad_local", _n38 + ".json"), "w", encoding="utf-8") as _fh38:
+        json.dump(_d38, _fh38)
+with _mock38.patch.object(_vl38, "ROOT", _dir38):
+    _vl38.vet_county("Reagan", _spec38, _sw38._ov())
+with open(os.path.join(_dir38, "cad_local", "Reagan.vet.json"), encoding="utf-8") as _fh38:
+    _vet38 = json.load(_fh38)["parcels"]["T-1"]
+_sh38.rmtree(_dir38, ignore_errors=True)
+check(_vet38.get("pgma") == "Reagan, Upton and Midland Counties PGMA",
+      f"and so does the vetting pass on a lead ({_vet38.get('pgma')})")
+
+# ---- what they do to the lots score, on one made-up tract of 100 acres
+_BASE38 = {"parcel.gross_acres": 100.0, "parcel.acquisition_acres": 100.0, "parcel.land_value": 800000.0,
+           "location.lat": 30.0, "location.lon": -98.0, "parcel.sfha_fraction": 0.0,
+           "parcel.flood_zones_checked": True, "parcel.road_frontage_ft": 900.0, "ownership.absentee": True,
+           "parcel.water_ccn": "NONE"}
+
+
+def _lots38(county, **stamps):
+    p = _sts38.develop_lots(county, "T-1", {**_BASE38, **{f"parcel.{k}": v for k, v in stamps.items()}})
+    return {"score": p["score"], "water": p["components"]["water"]["value"], "lots": p["lots"]["legal_lot_ceiling"],
+            "blocked": [b["gate"] if isinstance(b, dict) else b for b in p["blocking"] or []],
+            "area": sum("Priority Groundwater" in d["text"] for d in p["deductions"] or []), "all": p}
+
+
+_BAND38 = next(p["SHORTNAM"] for p in _layer38 if p["DISTNAME"].upper().startswith("BANDERA"))
+_ccn38 = {"water_ccn": "Example WSC", "water_ccn_share": 1.0}
+_took38 = [(_lots38(c, gcd=g, **w), _lots38(c, gcd=g, pgma="Hill Country PGMA", **w))
+           for c, g, w in (("Bandera", _BAND38, {}), ("Dallas", "NONE", {}), ("Bandera", _BAND38, _ccn38))]
+check([(round(a["water"] - b["water"], 6), b["area"]) for a, b in _took38] == [(12.0, 1), (12.0, 1), (0.0, 0)]
+      and all(2.3 <= a["score"] - b["score"] <= 2.5 for a, b in _took38[:2])
+      and _took38[2][0]["score"] == _took38[2][1]["score"],
+      "a management area costs a tract on wells 12 points of its water score, told once, in a district and outside "
+      "them all, and a tract on a certificated public supply none")
+_hays38 = {k: _lots38("Hays", **({"gcd": k} if k else {})) for k in (None, "Hays Trinity GCD", "NONE",
+                                                                     "Barton Springs/Edwards Aquifer CD")}
+_gate38 = {k: "GCD_PERMIT_MORATORIUM" in v["blocked"] for k, v in _hays38.items()}
+check(_gate38 == {None: True, "Hays Trinity GCD": True, "NONE": False, "Barton Springs/Edwards Aquifer CD": False}
+      and _hays38["Hays Trinity GCD"]["water"] == 0.0 and _hays38["NONE"]["water"] > 40,
+      f"Hays Trinity's moratorium holds the tracts of Hays Trinity, and those whose district nobody has read "
+      f"({_gate38})")
+_burn38 = [_lots38("Burnet", **g)["lots"] for g in ({}, {"gcd": "Central Texas GCD"}, {"gcd": "NONE"})]
+check(_burn38 == [50, 50, 100], f"a district's own least tract for a new well binds where the district is ({_burn38} "
+                                "lots on 100 acres in Burnet County: not read, inside, outside)")
+_why38 = [g.reason for g in _sp38.run_gates(_spec38, _s2d38.county_for(_spec38, "Hays")[0], _s2d38.build_parcel(
+    {"county": "Hays", "apn": "T", "acres": 100.0, "site": {"gcd": "NONE"}})) if g.gate_id == "GCD_PERMIT_MORATORIUM"]
+check(any("overlay places it in: no district" in w for w in _why38), f"and the gate says which district it is not "
+                                                                     f"({_why38[:1]})")
+_deal38 = {"parcel.gcd": "NONE", "parcel.aquifers": ["Trinity"]}
+check([_en38.score_water(dict(_deal38, **x)).value - _en38.score_water(_deal38).value
+       for x in ({"parcel.pgma": "Hill Country PGMA"}, {"parcel.in_pgma": True}, {"parcel.in_pgma": False})]
+      == [-15.0, -15.0, 0.0], "the energy score reads the area from either pass")
+
+_told38 = {k.lower(): float(v) for k, v in _re38.findall(r"- \*\*(\w+)\*\* \[([\d.]+)\]", _file38(
+    "platform/docs/energy-product.md"))}
+check(_told38 == _en38.WEIGHTS, f"and its document prints the weights it adds its parts by ({_told38})")
+
+# ---- LCRA: each figure against its passage
+_law38 = {k: _plain38(_file38(p["excerpt"])) for k, p in _lc38.PAPERS.items()}
+_heads38 = [k for k, p in _lc38.PAPERS.items() if p["url"] not in _file38(p["excerpt"])
+            or f"Read on:   {p['read']}" not in _file38(p["excerpt"])]
+_d38 = _lc38.DAYS
+_money38 = lambda rates, a, b: (f"${_lc38.FEE_BASE:,} + " + " + ".join(
+    f"${rate}/acre ({f'{lo}-{hi}' if hi else f'> {lo}'} acres)"
+    for lo, (hi, rate) in zip([0] + [t for t, _ in rates], rates)))
+_figs38 = [("ordinance", w) for w in (
+    f"creates less than {_lc38.COVER_SQFT:,} square feet of Impervious Cover and less than one acre of land is "
+    "Disturbed", f"prior to {_lc38.PLATTED['Travis']}, in the Lake Travis watershed in Travis County, or "
+    f"{_lc38.PLATTED_ELSEWHERE}, in Llano County or Burnet County",
+    f"Single-family Development greater than {_lc38.MEETING_ACRES} acres in area and all Commercial Development "
+    f"greater than {_lc38.MEETING_SHOP} acres", f"Impervious Cover of {_lc38.LIGHT_COVER} percent or less",
+    "vegetated filter strips and flow spreading", f"in writing within {_d38['complete']} calendar days",
+    f"not to exceed {_d38['review']} calendar days for a Development or Quarry/Mine Permit, {_d38['light']} calendar "
+    "days for an Alternate Standards Development Permit",
+    f"shall be extended for {_d38['again']} calendar days", "exceed six months from the date that the application",
+    "the portions of Burnet County and Llano County in the Colorado River Watershed identified on the official "
+    "Ordinance Map", f"Effective Date: Jan. 1, {_lc38.PAPERS['ordinance']['since'][:4]}")]
+_figs38 += [("fees", _money38(_lc38.FEE_RATES[light], 0, 0)) for light in (False, True)] + [("fees", "Jan. 1, 2022")]
+_figs38 += [("page", "within the Lake Travis watershed in Travis County, the Colorado River watershed in Burnet County "
+                     "and a portion of Llano County")]
+_figs38 += [("septic", w) for w in (
+    f"minimum {_lc38.HOUSE_SQFT:,} square foot location for a proposed residence and minimum "
+    f"{_lc38.FIELD_SQFT:,} square foot location for a proposed drainfield",
+    f"at or above the {_lc38.TRAVIS_CONTOUR}' msl contour on Lake Travis", "within 2,000 feet measured horizontally",
+    "Regardless of the lot or tract size, a permit is required", "effective April 5, 2010")]
+_miss38 = [(k, w) for k, w in _figs38 if _plain38(w) not in _law38[k]]
+check(not _miss38 and not _heads38 and _lc38.MONTHS_AT_MOST == 6 and len(_figs38) == 20,
+      f"every figure of LCRA's permit, fee and septic rules stands in the passage on file ({_miss38[:2] or _heads38})")
+_man38 = _law38["manual"]
+check(all(f"{n} feet" in _man38 for n in (25, 75, 100, 200, 300)) and "100 year floodplain" in _man38
+      and "five acres" in _man38 and "25 to 300 ft" in _lc38.BUFFER["Travis"]
+      and "25 ft of the bank" in _lc38.BUFFER_ELSEWHERE and "more than five acres" in _lc38.BUFFER_ELSEWHERE,
+      "and so do the strips along the creeks, which are wider in Travis County")
+check([_lc38.fee(a, light) for a, light in ((403, True), (403, False), (5, True), (5, False), (10, False), (100, True))]
+      == [1830 + 7300 + 303 * 18, 1830 + 3660 + 90 * 165 + 303 * 146, 1830 + 365, 1830 + 1830, 1830 + 3660, 9130],
+      "the fee is reckoned step by step, every acre at its own rate")
+
+# ---- LCRA: where the two rules hold
+_P38 = {"home": ("Burnet", 30.72, -98.30, 403.0), "san gabriel": ("Burnet", 30.75, -98.0, 100.0),
+        "llano": ("Llano", 30.66, -98.60, 60.0), "travis": ("Travis", 30.45, -98.02, 80.0),
+        "austin": ("Travis", 30.25, -97.70, 80.0), "lampasas": ("Lampasas", 31.20, -98.40, 80.0),
+        "comal": ("Comal", 29.80, -98.20, 80.0)}
+_tract38 = lambda k, **more: {"parcel.county": _P38[k][0], "location.lat": _P38[k][1], "location.lon": _P38[k][2],
+                              "parcel.gross_acres": _P38[k][3], **{f"parcel.{f}": v for f, v in more.items()}}
+_at38 = {k: _lc38.at(_tract38(k)) for k in _P38}
+check({k: v and (v["ordinance"], v["lake"], v["septic"]) for k, v in _at38.items()} == {
+    "home": ("holds", "Lake Travis", None), "san gabriel": None, "llano": ("ask", "Lake LBJ", None),
+    "travis": ("holds", "Lake Travis", "zone"), "austin": None, "lampasas": None, "comal": None},
+      f"the ordinance is found where the land drains to the lakes, and the septic zone beside them ({_at38})")
+with _mock38.patch.object(_lc38, "_lake_map", side_effect=AssertionError("asked")), \
+        _mock38.patch.object(_lc38, "_zone_map", side_effect=AssertionError("asked")):
+    _far38 = _lc38.at({"parcel.county": "Blanco", "location.lat": 30.28, "location.lon": -98.41})
+    _bare38 = _lc38.at({"parcel.county": "Burnet"})
+    _zone38 = _lc38.at({"parcel.county": "Burnet County", "parcel.lcra_wqz": True})
+check(_far38 is None and _bare38 is None and _zone38["septic"] == "zone" and _zone38["ordinance"] is None,
+      "a tract in another county, or without a place, asks no map; the stamp alone tells the septic zone")
+_draw38 = _rnd38.Random(38)
+_ov38, _odd38, _seen38 = _sw38._ov(), [], 0
+_lake38, _wqz38 = _lc38._lake_map(), _lc38._zone_map()
+for _ in range(400):
+    _la38, _lo38 = _draw38.uniform(30.3, 31.0), _draw38.uniform(-98.6, -97.85)
+    _hits38 = {h.get("WSHD_ID") for h in _ov38.hits(_la38, _lo38, _sw38.LAYER)}
+    _mine38 = {_lc38._whole(x) for x in _hits38} & set(_lc38.LAKES)
+    _seen38 += bool(_mine38)
+    if (_lake38(_la38, _lo38) or None) not in (_mine38 or {None}) or bool(_wqz38(_la38, _lo38)) != bool(
+            _ov38.hits(_la38, _lo38, _lc38.ZONE)):
+        _odd38.append((_la38, _lo38))
+check(not _odd38 and 150 <= _seen38 <= 390,
+      f"the quick lookup answers as the layers do at 400 places about the lakes, {_seen38} of them draining there "
+      f"({_odd38[:2]})")
+
+
+with open(os.path.join(_REPO, "data", "boundaries", "tx_counties.geojson"), encoding="utf-8") as _fh38:
+    _shape38 = {f["properties"]["name"]: _geom38.shape(f["geometry"]) for f in json.load(_fh38)["features"]
+                if f["properties"]["name"] in _lc38.WHERE}
+
+
+def _share38(county):
+    """The share of a county's ground where the ordinance is found, by 900 points spread evenly over its box, and what
+    is said of it there."""
+    west, south, east, north = _shape38[county].bounds
+    own = [(la, lo) for i in range(30) for j in range(30)
+           for la, lo in [(south + (i + 0.5) * (north - south) / 30, west + (j + 0.5) * (east - west) / 30)]
+           if _shape38[county].covers(_geom38.Point(lo, la))]
+    kinds = [(_lc38.at({"parcel.county": county, "location.lat": la, "location.lon": lo}) or {}).get("ordinance")
+             for la, lo in own]
+    return round(sum(map(bool, kinds)) / len(own), 2), {k for k in kinds if k}
+
+
+_part38 = {c: _share38(c) for c in ("Burnet", "Llano", "Travis")}
+check(0.50 <= _part38["Burnet"][0] <= 0.55 and 0.25 <= _part38["Travis"][0] <= 0.30 and _part38["Llano"] == (
+    1.0, {"ask"}) and _part38["Burnet"][1] == _part38["Travis"][1] == {"holds"},
+      f"it reaches half of Burnet County and a quarter of Travis County, and in Llano County LCRA is asked ({_part38})")
+_lakes38 = {_lc38._whole(f["properties"]["WSHD_ID"]): _geom38.shape(f["geometry"]) for f in _ov38.features(
+    _sw38.LAYER, lambda p: _lc38._whole(p.get("WSHD_ID")) in _lc38.LAKES)}
+_mid38 = _shape38["Llano"].buffer(-0.02).difference(_uni38(list(_lakes38.values())))
+_gap38 = max(getattr(_mid38, "geoms", [_mid38]), key=lambda g: g.area).representative_point()
+_rim38 = _lakes38[193].buffer(0.001)
+_edge38 = [g.exterior for g in getattr(_rim38, "geoms", [_rim38])]
+_out38 = [p for ring in _edge38 for p in (ring.interpolate(k / 300, normalized=True) for k in range(300))
+          if _shape38["Travis"].covers(p)]
+_ord38 = lambda county, p: (_lc38.at({"parcel.county": county, "location.lat": p.y, "location.lon": p.x})
+                            or {}).get("ordinance")
+check(_lake38(_gap38.y, _gap38.x) is None and _ord38("Llano", _gap38) == "ask" and len(_out38) >= 20
+      and not any(_ord38("Travis", p) for p in _out38),
+      f"a place between two of the State's outlines is answered by the ground about it, and one just outside Lake "
+      f"Travis' watershed in Travis County is outside ({len(_out38)} of them)")
+_line38 = [(_lc38.at({**_tract38("home"), "location.lat": 30.75, "location.lon": lon, "parcel.gross_acres": a})
+            or {}) for lon in (-98.19, -98.18) for a in (20.0, 640.0)]
+check([(x.get("ordinance"), x.get("centre")) for x in _line38] == [("holds", True), ("edge", True), (None, None),
+                                                                   ("edge", False)],
+      f"a tract whose acres reach over the watershed's line is told that the line runs there ({_line38})")
+
+# ---- LCRA: what is told of it
+_CITY38 = _tract38("home", in_city="MARBLE FALLS")
+_LINES38 = {k: _sl38.LINES["highland_lakes"](_tract38(k)) for k in _P38}
+_edge38 = {**_tract38("home"), "location.lat": 30.75, "location.lon": -98.18, "parcel.gross_acres": 640.0}
+_h38, _t38, _l38 = _LINES38["home"], _LINES38["travis"], _LINES38["llano"]
+check(all(w in _h38 for w in ("the land drains to Lake Travis", "10,000 sq ft of impervious cover or more",
+                              "before June 1, 1992", "homes on more than 20 acres", "15% or less",
+                              "25 ft of the bank", "10 days to say", "up to 30 more", "21 under",
+                              "$14,584 on 403 acres", "$64,578 otherwise"))
+      and "septic" not in _h38 and all(w in _t38 for w in (
+          "before February 1, 1990", "25 to 300 ft", "LCRA, and not the county, permits septic systems here",
+          "681-ft contour", "2,500 sq ft", "5,000"))
+      and "a portion of Llano County that its own map shows" in _l38 and "Where it holds, work that makes" in _l38
+      and _lc38.MAP in _l38 and [k for k, v in _LINES38.items() if v is None] == ["san gabriel", "austin", "lampasas",
+                                                                                  "comal"],
+      "the site page's line says what the permit asks, when and for how much, and who permits a septic system")
+_c38 = _sl38.LINES["highland_lakes"](_CITY38)
+check("Inside Marble Falls: LCRA leaves the permit to a city" in _c38 and "Where it holds, work that makes" in _c38
+      and "runs through or beside the tract" in _sl38.LINES["highland_lakes"](_edge38)
+      and "  " not in "".join(filter(None, [*_LINES38.values(), _c38])),
+      "inside a city the city is asked too, and at the watershed's line the map settles it")
+_near38 = {"parcel.gcd": "NONE", "parcel.major_aquifer": "NONE", "parcel.lcra_wqz": True}
+check("LCRA" not in _sl38.groundwater_line(_near38), "the groundwater line no longer tells the watershed permit of the "
+                                                     "septic zone")
+_read38 = {k: _lc38.read(r) for k, r in (("home", _tract38("home")), ("llano", _tract38("llano")), ("city", _CITY38),
+                                         ("travis", _tract38("travis")), ("edge", _edge38))}
+check("asks its development permit from 10,000 sq ft" in _read38["home"]["facts"][0]
+      and "pre-development meeting" in _read38["home"]["confirm"][0]
+      and _read38["home"]["estimates"] == ["LCRA's fee for its Highland Lakes permit on 403 acres: $14,584 with "
+                                           "impervious cover at 15% or less, $64,578 otherwise, if every acre counts "
+                                           "(its schedule of 2022)"]
+      and all("where LCRA's Highland Lakes Watershed Ordinance holds it asks" in _read38[k]["facts"][0]
+              for k in ("llano", "city", "edge"))
+      and "whether the tract lies where" in _read38["llano"]["confirm"][0]
+      and "whether Marble Falls permits runoff to the Highland Lakes itself" in _read38["city"]["confirm"][0]
+      and "LCRA and not the county permits septic systems" in _read38["travis"]["facts"][-1],
+      "the readiness read says the permit, its fee and what to ask of whom")
+_who38 = [_lc38.septic(_tract38(k)) for k in ("home", "travis")] + [_lc38.septic(
+    {**_tract38("travis"), "location.lat": 30.3475, "parcel.gross_acres": 300.0})]
+check(_who38 == [None, "LCRA", "LCRA in its Water Quality Zone and Travis County outside it"],
+      f"who permits a septic system is the county but beside the lakes ({_who38})")
+
+# ---- TCEQ's plan over the Edwards Aquifer: each figure against its passage
+_tceq38 = {k: _plain38(_file38(p["excerpt"])) for k, p in _ep38.PAPERS.items()}
+_heads38 = [k for k, p in _ep38.PAPERS.items() if p["url"] not in _file38(p["excerpt"])
+            or f"Read on:   {_ep38.READ}" not in _file38(p["excerpt"])]
+_e38 = _ep38.DAYS
+_word38 = {5: "five", 10: "ten"}
+_figs38 = [("activity", "Kinney, Uvalde, Medina, Bexar, Comal, Hays, Travis, and Williamson Counties"),
+           ("activity", "any other activities that alter or disturb the topographic"),
+           ("approval", f"within {_e38['review']} days after determining that it is administratively complete"),
+           ("approval", f"deficient within {_e38['complete']} days of receipt"),
+           ("approval", f"will expire {_ep38.YEARS} years after the date of initial issuance"),
+           ("approval", "more than 10% of total construction"),
+           ("plans", f"constructed on less than {_word38[_ep38.GEOLOGIST_ACRES]} acres are exempt from this "
+                     "requirement"),
+           ("plans", f"has {_ep38.LIGHT_COVER}% or less impervious cover, other permanent BMPs are not required"),
+           ("contributing", f"disturbing at least {_word38[_ep38.DISTURBED_ACRES]} acres"),
+           ("contributing approval", f"within {_e38['review']} days after"),
+           ("contributing approval", f"within {_e38['complete']} days of receipt"),
+           ("contributing approval", f"will expire {_ep38.YEARS} years"),
+           ("review", "two weeks from the submission date"),
+           ("review", f"have {_e38['comments']} days to provide comments"),
+           ("review", f"There are {_e38['answer']} days to resolve deficiencies noted in the first NOD"),
+           ("review", f"an additional {_e38['answer']} days"),
+           ("review", f"has {_e38['review']} calendar days to complete the technical review"),
+           ("plan page", "the entire area included within the legal boundaries of the property"),
+           ("fees", "Water Pollution Abatement Plans and Modifications Contributing Zone Plans and Modifications")]
+_miss38 = [(k, w) for k, w in _figs38 if _plain38(w) not in _tceq38[k]]
+_paid38 = _file38(_ep38.PAPERS["fees"]["excerpt"]).split("Multiple Single Family")[1].split("Non-residential")
+_steps38 = {homes: [(None if "≥" in low else int(_re38.findall(r"\d+", low.replace("≥", ""))[-1]),
+                     int(usd.replace(",", "")))
+                    for low, usd in _re38.findall(r"(≥ \d+|\d* ?<\d+|\d+ < \d+)\s+\$([\d,]+)", part)]
+            for homes, part in ((True, _paid38[0]), (False, _paid38[1]))}
+check(not _miss38 and not _heads38 and _e38["queue"] == 14 and _ep38.COUNTIES == {
+    "Kinney", "Uvalde", "Medina", "Bexar", "Comal", "Hays", "Travis", "Williamson"},
+      f"every figure of TCEQ's plan stands in the passage on file ({_miss38[:2] or _heads38})")
+check({h: list(v) for h, v in _ep38.FEES.items()} == _steps38,
+      f"and every step of its fee in the form's table ({_steps38})")
+check([_ep38.fee(a, True) for a in (4.9, 5.0, 40.0, 499.9, 500.0)] == [1_500, 3_000, 6_500, 8_000, 10_000]
+      and [_ep38.fee(a, False) for a in (0.9, 1.0, 100.0)] == [3_000, 4_000, 10_000],
+      "a tract of just forty acres pays by the row that begins at forty, as the form writes it")
+
+# ---- which plan, and what is told of it
+_zones38 = sorted({f["properties"]["TYPE"] for f in _ov38.features("edwards_zones", bool)})
+_edw38 = lambda zone, county="Hays", acres=150.0: {"parcel.edwards_zone": zone, "parcel.county": county,
+                                                   "parcel.gross_acres": acres}
+_kind38 = {z: (_ep38.at(_edw38(z)) or {}).get("zone") for z in _zones38}
+check(_kind38 == {"Edwards Aquifer Contributing Zone": "contributing",
+                  "Edwards Aquifer Contributing Zone within the Transition Zone": "contributing",
+                  "Edwards Aquifer Recharge Zone": "recharge", "Edwards Aquifer Transition Zone": None},
+      f"each kind of zone the layer draws is read for the plan it asks ({_kind38})")
+_REC38, _CON38 = "Edwards Aquifer Recharge Zone", "Edwards Aquifer Contributing Zone"
+check([(_ep38.at(_edw38(*a)) or {}).get("zone") for a in (
+    (_REC38, "Bell"), (_CON38, "Burnet"), (_CON38, "Hays", 4.9), (_CON38, "Hays", 5.0), (_CON38, "Hays", None),
+    (_REC38, "Hays", 1.0), (f"{_CON38} / {_REC38}",), (None,), ("NONE",))]
+      == [None, None, None, "contributing", "contributing", "recharge", "recharge", None, None],
+      "no plan is told outside the eight counties the rule names, nor in the contributing zone under five acres")
+_gl38 = {z: _sl38.groundwater_line({**_edw38(z), "parcel.gcd": "NONE", "parcel.major_aquifer": "NONE"})
+         for z in _zones38}
+check(f"{_REC38} (30 TAC ch. 213): no ground is broken before TCEQ approves a water pollution abatement plan"
+      in _gl38[_REC38] and f"{_CON38} (30 TAC ch. 213): work that disturbs 5 acres or more waits for TCEQ's approval "
+      "of a contributing zone plan" in _gl38[_CON38]
+      and "Edwards Aquifer Transition Zone (30 TAC ch. 213) — " in _gl38["Edwards Aquifer Transition Zone"],
+      "the groundwater line says what the zone asks, behind its name")
+_plan38 = {(z, h): _ep38.read(_edw38(z), homes=h) for z in (_REC38, _CON38) for h in (True, False)}
+check(all("before any ground is broken (30 TAC 213.4 and 213.5)" in _plan38[_REC38, h]["facts"][0]
+          and "5 acres or more (30 TAC 213.21 and 213.23)" in _plan38[_CON38, h]["facts"][0]
+          and len(_plan38[_REC38, h]["confirm"]) == 1 and not _plan38[_CON38, h]["confirm"] for h in (True, False))
+      and "$8,000" in _plan38[_REC38, True]["estimates"][0] and "$10,000" in _plan38[_REC38, False]["estimates"][0]
+      and [len(_ep38.read(_edw38(_REC38, acres=a), homes=h)["confirm"]) for a, h in (
+          (9.9, True), (10.0, True), (9.9, False), (None, True))] == [0, 1, 1, 1],
+      "the readiness read names the plan, its fee by the use, and the geologist's assessment where one is asked")
+
+
+# ---- in the readiness read, the timeline, the lots answer, the research plan and the presentation
+def _built38(rec, use):
+    t = _tl38.build(rec, dict(_rd38.TARGETS[use], use=use), None)
+    return {s["key"]: s for s in t["steps"]}
+
+
+_DEV38 = {**_tract38("travis", in_city="NONE", etj_of="NONE"), "parcel.edwards_zone": _CON38}
+_dev38 = _rd38.readiness(_DEV38, "residential")["detail"]["development"]
+_same38 = _rd38.readiness({k: v for k, v in _DEV38.items() if not k.startswith(("location.", "parcel.edw"))},
+                          "residential")["detail"]["development"]
+check(_dev38["score"] == _same38["score"] and _dev38["coverage"] == _same38["coverage"]
+      and any("LCRA's Highland Lakes Watershed Ordinance asks" in x for x in _dev38["facts"])
+      and any("contributing zone plan" in x for x in _dev38["facts"])
+      and any(x.startswith("LCRA's fee") for x in _dev38["estimates"])
+      and any(x.startswith("TCEQ's fee") for x in _dev38["estimates"])
+      and any("septic permits come from LCRA" in x or "the county's subdivision rules" in x for x in _dev38["facts"])
+      and not any("county subdivision rules only" in x for x in _dev38["facts"]),
+      "both approvals stand among the development facts, their fees among the estimates, and no point is taken")
+_etj38 = [next(x for x in _rd38.readiness(_tract38(k, in_city="NONE", etj_of="Example"), "residential")["detail"][
+    "development"]["facts"] if "septic" in x and "ETJ" in x) for k in ("travis", "san gabriel")]
+check("septic permits come from LCRA" in _etj38[0] and "the county permits septic" in _etj38[1],
+      f"in a city's outer area the right office permits the septic system ({_etj38})")
+_steps38 = {u: _built38(_DEV38, u) for u in ("residential", "data_center")}
+_comal38 = {(h, z): _built38({**_edw38(z, "Comal"), "parcel.in_city": h, "parcel.etj_of": "NONE"}, "residential")[
+    "plat"] for h in ("NONE", "New Braunfels") for z in (_REC38, _CON38, None)}
+_mos38 = lambda s: [round(x, 1) for x in (s["months"].values() if isinstance(s["months"], dict) else s["months"])]
+check(all({"lcra", "edwards"} <= set(v) and {"lcra", "edwards"} <= set(v["civil"]["depends_on"]) for v in
+          _steps38.values()) and _mos38(_steps38["residential"]["lcra"]) == [1.0, 2.3, 6.0]
+      and _mos38(_steps38["residential"]["edwards"]) == [1.4, 3.9, 5.8]
+      and [f"${usd}" in _steps38[u]["edwards"]["basis"] for u in _steps38 for usd in ("6,500", "8,000")]
+      == [True, False, False, True] and "geologist" not in _steps38["residential"]["edwards"]["basis"]
+      and "geologist" in _built38({**_DEV38, "parcel.edwards_zone": _REC38}, "residential")["edwards"]["basis"],
+      "the timeline holds both as steps, with the months their rules give, and the civil design waits for them")
+_wait38 = {k: [round(a - b, 1) for a, b in zip(_mos38(v), _mos38(_comal38[k[0], None]))]
+           for k, v in _comal38.items()}
+check(_wait38.pop(("NONE", _REC38)) == [0.5, 1.0, 2.0] and set(map(tuple, _wait38.values())) == {(0.0, 0.0, 0.0)}
+      and "TCEQ's word" in _comal38["NONE", _REC38]["basis"]
+      and not any("TCEQ's word" in v["basis"] for k, v in _comal38.items() if k != ("NONE", _REC38)),
+      "in Comal County, outside the cities, the plat waits until TCEQ has taken the plan's application")
+_ossf38 = {k: _built38(_tract38(k, in_city="NONE", etj_of="NONE", sewer_ccn="NONE"), "residential").get("ossf")
+           for k in ("home", "travis")}
+check(_ossf38["home"] and _ossf38["travis"] and _ossf38["home"]["authority"].startswith("Burnet (TCEQ ch. 285")
+      and _ossf38["travis"]["authority"].startswith("LCRA (TCEQ ch. 285"),
+      f"the septic step names LCRA beside the lakes and the county elsewhere "
+      f"({[v and v['authority'] for v in _ossf38.values()]})")
+_lot38 = {k: _sts38.develop_lots(r["parcel.county"], "T-1", {**_BASE38, **{
+    f: v for f, v in r.items() if f != "parcel.county"}}) for k, r in (
+        ("travis", _tract38("travis")), ("comal", _edw38(_REC38, "Comal")), ("none", _tract38("san gabriel")))}
+check(any(x.startswith("Meet with LCRA before laying out lots") for x in _lot38["travis"]["next_steps"])
+      and any("Septic permits come from LCRA." in x for x in _lot38["travis"]["next_steps"])
+      and any(x.startswith("Plan for TCEQ's approval") and x.endswith("Comal County approves no final plat before TCEQ "
+                                                                      "has approved the plan.")
+              for x in _lot38["comal"]["next_steps"])
+      and not any("LCRA" in x or "TCEQ's approval" in x for x in _lot38["none"]["next_steps"])
+      and ["Comal County" in _ep38.next_step({**_edw38(z, c), "parcel.in_city": h}) for z, c, h in (
+          (_REC38, "Comal", "NONE"), (_REC38, "Comal", "New Braunfels"), (_REC38, "Hays", "NONE"),
+          (_CON38, "Comal", "NONE"))] == [True, False, False, False],
+      "the lots answer's next steps name each approval where it holds, though the row names no county")
+_asked38 = {q: _rs38.classify(q, {"in_city": "MARBLE FALLS", "gcd": "Example GCD"}, "development")
+            for r in (_tract38("home"), _CITY38, _tract38("llano"), _edw38(_REC38))
+            for x in (_lc38.read(r), _ep38.read(r)) if x for q in x["confirm"]}
+_sent38 = [(v["method"], v["authority"], v["request_kind"]) for v in _asked38.values()]
+check([m for m, _, _ in _sent38] == ["ask", "ask", "ask", "order"] and not any(k for _, _, k in _sent38)
+      and ["Lower Colorado River Authority" in a for _, a, _ in _sent38] == [True, False, True, False]
+      and "Marble Falls" in _sent38[1][1].title() and "geologist" in _sent38[3][1],
+      f"the research plan sends each question to LCRA, to the city or to a geologist, with no letter ({_sent38})")
+
+# ---- where the line stands, and the presentation's own words
+_index38, _memo38 = _file38("platform/app/index.html"), _file38("platform/portal/memo.py")
+check("p.highland_lakes" in _index38 and 'LINES["highland_lakes"]' in _file38("platform/etl/export_leads.py")
+      and '"highland_lakes"' in _memo38.split("FACT_SECTIONS")[1].split("OILGAS_KEYS")[0]
+      and _memo38.count('"highland_lakes"') >= 2 and '"highland_lakes"' in _file38("platform/portal/app.py"),
+      "the line stands on the site page, in both memos, in the leads export and on its map")
+_site38 = {"county": "Burnet", "overview": {"water_ccn": "NONE", "sewer_ccn": "NONE", "gcd": "Example GCD"}}
+_ours38 = {**_site38, "overview": {**_site38["overview"], "septic_permits": "LCRA"},
+           "approvals": [x for x in (_lc38.row(_tract38("home")), _ep38.row(_edw38(_REC38))) if x]}
+_list38 = [{x["item"]: x for x in _pr38.checklist(s)} for s in (_site38, _ours38)]
+_ways38 = [_pr38._path_open({"water": "individual_well", "sewer": "ossf_septic"}, s["overview"])[1]
+           for s in (_site38, _ours38)]
+check([k for k in _list38[1] if k not in _list38[0]] == ["LCRA's watershed permit", "Edwards Aquifer plan"]
+      and list(_list38[1])[-1] == "Plat approval"
+      and all(_list38[1][k]["status"] == _pr38.CONFIRM and all(_list38[1][k].values())
+              for k in ("LCRA's watershed permit", "Edwards Aquifer plan"))
+      and [x["Wastewater pathway"]["authority"] for x in _list38] == [
+          f"{w} (on-site sewage facilities) and TCEQ" for w in ("the county", "LCRA")]
+      and "the on-site sewage rules of LCRA" in _list38[1]["Wastewater pathway"]["next"]
+      and "under the county's on-site sewage rules" in _ways38[0]
+      and "under the on-site sewage rules of LCRA" in _ways38[1],
+      "the presentation's checklist holds both approvals before the plat, and names LCRA where it permits septic")
+_yield38 = _pr38.scenario_yield({**_ours38, "checklist": _pr38.checklist(_ours38)}, 100.0, 60.0)
+check({"LCRA's watershed permit", "Edwards Aquifer plan", "Plat approval"}
+      <= {c["item"] for c in _yield38["conditions"]}, "and a lot count on the page rests on both of them too")
+_rows38 = [_lc38.row(r) for r in (_tract38("home"), _tract38("llano"), _CITY38, _edge38)]
+check(_rows38[0]["next"].startswith("LCRA asks a meeting") and all(r["next"].startswith("Ask ") for r in _rows38[1:])
+      and "the City of Marble Falls under an agreement" in _rows38[2]["authority"]
+      and _lc38.row(_tract38("san gabriel")) is None and _ep38.row(_edw38(_CON38, acres=3.0)) is None
+      and "on 5 acres or more" in _ep38.row(_edw38(_CON38))["next"],
+      "a row says whom to ask where LCRA alone knows whether its ordinance holds")
+
+
+# ---------------------------------------------------------------- a lead's popup (2026-12-30)
+# Two site lines in five look the tract's place up in a store of their own (levees, dams, springs, flood maps, wells),
+# and the leads export handed them no place: 65 of its rows never appeared in a popup, and nothing said so. A lead's
+# rows are held here to the same line over the tract's whole record, which is what the site page reads.
+import re as _re39
+import export_leads as _xl39
+import export_scored as _xs39
+import sitelines as _sl39
+
+print("\na lead's popup tells what the site page tells")
+with open(os.path.join(_REPO, "platform", "etl", "export_leads.py"), encoding="utf-8") as _fh39:
+    _rows39 = _re39.findall(r'props\["(\w+)"\] = LINES\["(\w+)"\]\(site\)', _fh39.read())
+_LEAD39 = {"apn": "T-1", "value_ratio": 0.31, "area_value_pct": 0.92, "local_comps": 44, "vpa": 4301,
+           "play": "conforming_lot", "by_right_lots": 0, "assessed_basis_per_lot": None, "ag_suspect": False}
+_REC39 = {"parcel.gcd": "NONE", "parcel.major_aquifer": "Trinity", "parcel.acquisition_acres": 403.0,
+          "parcel.edwards_zone": "Edwards Aquifer Contributing Zone", "parcel.in_city": "NONE", "parcel.etj_of": "NONE",
+          "parcel.sfha_fraction": 0.02, "parcel.exemptions": "HS", "parcel.water_ccn": "NONE"}
+
+
+def _popup39(county, lat, lon, land=750000.0, basis="assessed_land", vetted=True):
+    """(the lead's popup, the tract's whole record, the site document its vet carries)."""
+    rec = {**_REC39, "parcel.county": county, "location.lat": lat, "location.lon": lon, "parcel.land_value": land,
+           "parcel.gross_acres": 403.0}
+    doc = {**_sl39.site_fields(rec), "parcel.county": county}
+    lead = {**_LEAD39, "acres": 403.0, "land_value": land, "value_basis": basis, "lat": lat, "lon": lon}
+    made = _xl39.feature(lead, 1, {"verdict": "CLEAR", "site": doc} if vetted else None)
+    return made["properties"], rec, doc
+
+
+_told39 = {c: _popup39(c, la, lo) for c, la, lo in (("Burnet", 30.72, -98.30), ("Harris", 29.58, -95.03))}
+_apart39 = [(c, row) for c, (props, rec, _) in _told39.items() for row, key in _rows39
+            if props.get(row) != _sl39.LINES[key](rec)]
+_gain39 = {c: sum(1 for row, key in _rows39 if props.get(row) and not _sl39.LINES[key](doc))
+           for c, (props, _, doc) in _told39.items()}
+check(len(_rows39) >= 142 and not _apart39 and all(v >= 25 for v in _gain39.values())
+      and _told39["Burnet"][0]["highland_lakes"].startswith("Highland Lakes: the land drains to Lake Travis"),
+      f"each of a lead's {len(_rows39)} rows is the site page's own line of the tract, {_gain39} of them only since "
+      f"its place is handed over ({_apart39[:3]})")
+_taxed39 = {b: _popup39("Burnet", 30.72, -98.30, basis=b) for b in ("assessed_land", "market_total_vacant_only")}
+_tax39 = {b: next(p.get(row) for row, key in _rows39 if key == "tax") for b, (p, _, _) in _taxed39.items()}
+_free39 = _sl39.LINES["tax"]({k: v for k, v in _told39["Burnet"][1].items() if k != "parcel.land_value"})
+check(_tax39["assessed_land"] == _sl39.LINES["tax"](_told39["Burnet"][1]) != _free39
+      and _tax39["market_total_vacant_only"] == _free39,
+      f"the tax in dollars is reckoned on a land value alone, not on a figure that counts the buildings "
+      f"({[str(v)[:90] for v in _tax39.values()]})")
+_bare39 = _popup39("Burnet", 30.72, -98.30, vetted=False)[0]
+check(not any(_bare39.get(row) for row, _ in _rows39), "a lead nobody has vetted tells no row of the site page")
+_doc39 = {k.split(".", 1)[1]: v for k, v in _told39["Burnet"][2].items() if k != "parcel.county"}
+_scored39 = _xs39.site_lines({"county": "Burnet", "site": _doc39, "lat": 30.72, "lon": -98.30})
+check("groundwater" in _scored39 and "highland_lakes" not in _scored39
+      and all(v == _sl39.LINES[k](_told39["Burnet"][2]) for k, v in _scored39.items()),
+      f"a scored map, plain text kept in git, tells the document's own {len(_scored39)} rows and none that looks a "
+      "place up")
 
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates

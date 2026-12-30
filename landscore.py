@@ -545,13 +545,14 @@ def score_water(county: dict, parcel: Parcel) -> SubScore:
             pens.append("documented aquifer stress indicators present")
         if county.get("engine_warning", {}).get("id") == "NO_GCD_IS_NOT_WATER_AVAILABILITY":
             pens.append("explicit engine warning: do not score regulatory silence as availability")
+        s -= _management_area(county, parcel, pens)
         # Physical evidence is the ONLY thing that should move this case, and it is
         # exactly what drillers' reports provide. Regulatory silence still earns
         # nothing; actual completed supply wells nearby earn a little.
         s, conf = _apply_well_evidence(parcel, s, conf, drivers, pens, no_district=True)
         evid += _well_evidence(parcel)
         evid.append(ev("groundwater district", None, "measured",
-                       "TCEQ's district layer at the parcel: none" if here is not None
+                       "TCEQ's district layer at the parcel's centre: none" if here is not None
                        else "county spec" if layer is None else "TCEQ's district layer (gcd_counties.json): none",
                        "none — scored at 45, not rewarded"))
         return SubScore("water", clamp(s), drivers, pens, conf, evid)
@@ -586,11 +587,7 @@ def score_water(county: dict, parcel: Parcel) -> SubScore:
     pens += p_read
     evid += e_read
 
-    # Either the county-wide flag or this parcel's own point-in-PGMA answer;
-    # the penalty applies once, whichever said so.
-    if county.get("pgma_status") or parcel.in_pgma:
-        s -= 12.0
-        pens.append("inside a designated Priority Groundwater Management Area")
+    s -= _management_area(county, parcel, pens)
 
     # Drillers'-report evidence applies here too, but a moratorium has already
     # driven s to 5.0 and must stay dominant: no number of neighbouring wells
@@ -600,6 +597,16 @@ def score_water(county: dict, parcel: Parcel) -> SubScore:
     evid += _well_evidence(parcel)
 
     return SubScore("water", clamp(s), drivers, pens, conf, evid)
+
+
+def _management_area(county: dict, parcel: Parcel, pens: list) -> float:
+    """The points a Priority Groundwater Management Area takes, told in `pens`: the county-wide flag or the parcel's
+    own answer, once, whichever says so. It is TCEQ's finding that the area has or will have critical groundwater
+    problems, so it counts beside a district's readings and where no district is (until 2026-12-30 not there)."""
+    if not (county.get("pgma_status") or parcel.in_pgma):
+        return 0.0
+    pens.append("inside a designated Priority Groundwater Management Area")
+    return 12.0
 
 
 def _well_evidence(parcel: Parcel) -> list:

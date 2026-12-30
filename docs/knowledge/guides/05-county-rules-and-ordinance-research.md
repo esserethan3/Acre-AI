@@ -19,7 +19,7 @@ Top-level sections:
 | Key | Holds |
 |---|---|
 | `jurisdiction_precedence` | `state_statute → special_district → gcd → county → city_etj → private_restriction` |
-| `state_rules` | groundwater availability certification (30 TAC ch. 230), ETJ release right, Model Subdivision Rules (31 TAC ch. 364), legacy-lot strategy, Priority Groundwater Management Areas, failed 89R legislation, exempt-well statute, the OSSF state lot floor, the 30 days a county has to decide a plat, the bond it may ask, the bar on a required preliminary plat, the studies it may not ask for, vesting, the platting exemptions every county has, the condominium way round the plat (never became law), a market anchor, reference documents |
+| `state_rules` | groundwater availability certification (30 TAC ch. 230), ETJ release right, Model Subdivision Rules (31 TAC ch. 364), legacy-lot strategy, Priority Groundwater Management Areas, the plans TCEQ approves over the Edwards Aquifer, failed 89R legislation, exempt-well statute, the OSSF state lot floor, the 30 days a county has to decide a plat, the bond it may ask, the bar on a required preliminary plat, the studies it may not ask for, vesting, the platting exemptions every county has, the condominium way round the plat (never became law), a market anchor, reference documents |
 | `universal_gates` | gates every county runs (e.g. `GCD_PERMIT_MORATORIUM`, `GROUNDWATER_CERT_INFEASIBLE`), each with its expression, inputs and what happens on failure (`EXCLUDE_UNLESS_OVERRIDE`, curable, the cure path) |
 | `cure_paths` | how a curable failure is cured: alternate water source (CCN service, LCRA/GBRA raw water, exempt-well density, wait for drought recovery), reduce density or import water, negotiate an access easement, … |
 | `counties` | 254 entries (below) |
@@ -35,6 +35,11 @@ type, coverage, and any `live_feed` — URL, poll frequency, `parser_id`, curren
 
 A county's own rules on data centers (Austin's moratorium, Hood's ten percent) do not stand here but in
 `data/ercot/large_load.yaml` under `counties`, beside the State's rule on large loads, read by `largeload.py`.
+
+What LCRA asks about the Highland Lakes stands as gates in the records of Travis, Burnet and Llano, for a reader: no
+code evaluates them. The tract is told by `platform/etl/lcra.py`, whose figures a check holds to the passages under
+`sources/lcra/`. The ordinance and the septic rules hold in two different places, and `lcra_wqz`, the layer, is the
+second. `platform/etl/edwardsplan.py` does the same for TCEQ's plan over the Edwards Aquifer.
 
 A lot rule that holds in a part of its county only carries a mark of the place, and the engine reads the map at the
 tract: `edwards_zone` (in TCEQ's recharge or contributing zone, or in neither), `zone` (the two apart, or `other`),
@@ -80,10 +85,10 @@ min_lot_acres:
     note: >                        # the rule in the document's own words, its section, the file read
 ```
 
-Across the whole spec (counted 2026-12-30 with `landspec.walk_provenance`): **1,085 cited facts** — 725 VERIFIED,
-357 UNVERIFIED, 2 IN_FLUX, 1 NOT_APPLICABLE; 544 BLOCKING, 537 MATERIAL, 4 ADVISORY; sources mostly primary ordinances
-(532), state rules (240) and statutes (171). TTLs: 365 days (216 facts), 180 (54), down to 30 for fast-moving facts;
-the 799 without one lapse after 180 days too. `as_of` is the day the source was read, not the day the rule was
+Across the whole spec (counted 2026-12-30 with `landspec.walk_provenance`): **1,089 cited facts** — 729 VERIFIED,
+357 UNVERIFIED, 2 IN_FLUX, 1 NOT_APPLICABLE; 544 BLOCKING, 541 MATERIAL, 4 ADVISORY; sources mostly primary ordinances
+(532), state rules (241) and statutes (171). TTLs: 365 days (217 facts), 180 (54), down to 30 for fast-moving facts;
+the 802 without one lapse after 180 days too. `as_of` is the day the source was read, not the day the rule was
 adopted; the later day on which a program found the same document on the county's page stands beside it as `confirmed`
 once the file is loaded (183 facts), and is never written into the file. `landspec.audit` flags 5 stale facts on that
 day, four of them the live readings of Hays' groundwater district. `platform/docs/gates.md` (copied as `ref-gates.md`)

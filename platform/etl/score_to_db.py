@@ -25,6 +25,8 @@ from landspec import (Parcel, Ownership,                      # noqa: E402
 from landscore import score, STRATEGIES               # noqa: E402
 from landlocation import LocationInputs               # noqa: E402
 from landfeeds import load_live                       # noqa: E402
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+import gcdnames                                       # noqa: E402
 
 
 def provisional_county(name: str) -> dict:
@@ -99,10 +101,13 @@ def _f(v):
     return None if v is None else float(v)
 
 
-def _gcds(v) -> list[str] | None:
-    """The site document's districts at the parcel (overlay_bulk's parcel.gcds, the layer's own names), or None where
-    the pass has not stamped a list: [] is the pass's answer that the parcel lies outside every district."""
-    return [str(x) for x in v] if isinstance(v, list) else None
+def _gcds(site: dict) -> list[str] | None:
+    """Every groundwater district at the parcel's centre, by its legal name: overlay_bulk's list (parcel.gcds) where
+    that pass has run, else the ones designations_bulk's stamp names (parcel.gcd, in TCEQ's short names, which gcdnames
+    pairs with the legal ones the county records use). [] is a pass's answer that the parcel lies outside them all;
+    None, where neither has stamped it, leaves every district the record names in force county-wide."""
+    v = site.get("gcds")
+    return [str(x) for x in v] if isinstance(v, list) else gcdnames.stamped(site.get("gcd"))
 
 
 def build_parcel(row: dict) -> Parcel:
@@ -194,11 +199,14 @@ def build_parcel(row: dict) -> Parcel:
                   # The parts of its county the tract lies in, for the lot rules that hold in a part only
                   # (landspec.places_at); absent, not looked up, and the two flags above speak alone.
                   places=row.get("places"),
-                  # Every district at the parcel, as overlay_bulk read TCEQ's layer. Where it is known the water
-                  # score and the moratorium gate read only the record's districts that reach the parcel; absent,
-                  # the record county-wide, as before. Never the site's "gcd": designations_bulk writes the layer's
-                  # SHORTNAMs there, joined " / ", which the gate's name matcher does not pair with the record's.
-                  gcds=_gcds(site.get("gcds")),
+                  # Every district at the parcel. Where it is known the water score, the moratorium gate and the
+                  # districts' lot minimums read only the record's districts that reach the parcel. Until 2026-12-30
+                  # it came from overlay_bulk alone, a pass outside the intake chain, so one district's
+                  # moratorium held every tract of its county.
+                  gcds=_gcds(site),
+                  # The State's finding that its groundwater is under stress: 12 points of the water score, which no
+                  # scored tract had lost before 2026-12-30, since only the vetting pass, which scores nothing, set it.
+                  in_pgma=bool(site.get("pgma")),
                   ownership=own, location=loc)
 
 

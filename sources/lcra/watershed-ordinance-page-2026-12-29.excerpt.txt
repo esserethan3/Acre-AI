@@ -1,0 +1,17 @@
+EXCERPT. Passages of the page named here, copied from it. It is not the whole page.
+
+Document:  LCRA, Highland Lakes Watershed Ordinance (the page on the ordinance)
+Served at: https://www.lcra.org/water/permits-contracts/watershed-management-ordinance/
+Read on:   2026-12-29 (a web page of 147,781 bytes)
+sha256:    487e60cce1346115a74c026a83124ddb81b6a87d13fe367c2ea3e9596b62a1e6 (of the page as served that day)
+Not here:  everything else: the steps of an application, the forms and the contacts. The boundaries map it links is an
+           online map (https://waterquality.lcra.org/ossf/?layer=nps).
+
+The ordinance applies to certain land modification activity within the Lake Travis watershed in Travis County, the
+Colorado River watershed in Burnet County and a portion of Llano County. See the Highland Lakes Watershed Ordinance
+boundaries map.
+
+[…]
+
+Development permit: required for development of land if impervious cover will exceed 10,000 square feet and/or if land
+disturbance will exceed 1 acre.

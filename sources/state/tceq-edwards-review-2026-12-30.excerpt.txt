@@ -1,0 +1,32 @@
+EXCERPT. Passages of the page named here, copied from it. It is not the whole page.
+
+Document:  Texas Commission on Environmental Quality, Edwards Aquifer: Application and Review Process
+Served at: https://www.tceq.texas.gov/permitting/eapp/review.html
+Read on:   2026-12-30 (a web page of 68,725 bytes)
+sha256:    65448a6aa112639250e61cf6111ecccfad791fe873ee4f6d56d9d23831badd98 (of the page as served that day)
+Not here:  how the file is sent, the payment, the site visit and the meeting before the application.
+
+The turnaround time for program staff to conduct the administrative review can be up to 30 days as outlined in Title
+30, Texas Administrative Code (30 TAC) Subsection 213.4(e) The submitted application will fall in queue with all
+available applications. The administrative review will be scheduled and be conducted two weeks from the submission
+date.
+
+[…]
+
+An NOD response is added to the queue and will be reviewed in order of receipt, but it is NOT prioritized for review.
+
+[…]
+
+These entities and the public have 30 days to provide comments on the application
+
+[…]
+
+There are two deficiency response periods available to the applicant. There are 14 days to resolve deficiencies noted
+in the first NOD. If a second NOD is issued, there is an additional 14 days to resolve deficiencies.
+
+[…]
+
+The program has 90 calendar days to complete the technical review of the application. If the application is
+technically adequate, such that it complies with the Edwards Aquifer rules, and is protective of the Edwards Aquifer
+during and after construction, an approval letter will be issued. Construction or other regulated activity may not
+begin until an approval is issued.

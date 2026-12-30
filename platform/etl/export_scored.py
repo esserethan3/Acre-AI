@@ -85,7 +85,12 @@ def feature_from(row: dict, rank: int) -> dict:
 def site_lines(row: dict) -> dict:
     """sitelines.LINES over the row's site document: {name: sentence} for every
     pass that has something to say, nothing for the rest — so a county the
-    passes have not reached exports exactly what it did before."""
+    passes have not reached exports exactly what it did before.
+
+    The tract's position is not handed over, so the lines that look a place up
+    in a store (levees, dams, flood maps, LCRA's watershed permit) are not on
+    this map: it is plain GeoJSON kept in git, and they would make it three
+    times as large. The leads maps and the site page tell them (2026-12-30)."""
     from load_cad_local import site_of
     from sitelines import LINES
     site = site_of(row)

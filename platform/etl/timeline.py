@@ -18,11 +18,18 @@ because the county's rules are not yet encoded.
 A load of 75 MW and more on ERCOT's grid waits for a batch study, so that step
 is counted from the day of the question (largeload.py, 2026-12-30); on another
 grid it is the utility's own study, on a planning range.
+
+Two approvals come before ground is broken in and about the Hill Country, for
+any use: LCRA's watershed permit where the land drains to the Highland Lakes
+(lcra.py), and TCEQ's of the plan over the Edwards Aquifer (edwardsplan.py).
+Both are counted by the days their own rules give.
 """
 from __future__ import annotations
 import math
 import ccnprovider
+import edwardsplan
 import largeload
+import lcra
 
 USES = {"data_center": "data center", "industrial": "industrial", "residential": "residential", "land_hold": "land hold"}
 LARGE_LOAD_MW = 75.0          # the State's rule and ERCOT's batch studies apply at 75 MW and above
@@ -108,6 +115,20 @@ def steps_for(rec: dict, target: dict, county_rules: dict | None = None) -> list
         for s in S:
             if s["key"] == "plat":
                 s["depends_on"].append("county")
+    # --- the approvals that stand before any work on the ground: LCRA's about the Highland Lakes, TCEQ's over the
+    # Edwards Aquifer. In Comal County the plat waits for part of the second, but not a city's own
+    lakes = lcra.step(o)
+    if lakes:
+        best, expected, difficult = lakes["months"]
+        S.append(_step("lcra", lakes["label"], lakes["authority"], best, expected, difficult, lakes["basis"]))
+    plan = edwardsplan.step(o, homes=use == "residential")
+    if plan:
+        best, expected, difficult = plan["months"]
+        S.append(_step("edwards", plan["label"], plan["authority"], best, expected, difficult, plan["basis"]))
+        for s in S:
+            if s["key"] == "plat" and plan["plat_waits"] and not _named(city):
+                s["months"] = [round(a + b, 1) for a, b in zip(s["months"], plan["plat_waits"])]
+                s["basis"] += f"; {plan['plat_basis']}"
     # --- water
     gcd = o.get("parcel.gcd"); wccn = o.get("parcel.water_ccn"); sccn = o.get("parcel.sewer_ccn")
     if water > 0:
@@ -143,7 +164,9 @@ def steps_for(rec: dict, target: dict, county_rules: dict | None = None) -> list
     elif use in ("data_center", "industrial"):
         S.append(_step("tpdes", "TPDES permit for an on-site wastewater plant", "TCEQ Water Quality Division (30 TAC ch. 305; notice, comment, a possible contested case)", 9, 15, 30, "a new domestic TPDES permit: administrative and technical review, two notices, the executive director's decision; a contested-case hearing adds a year"))
     else:
-        S.append(_step("ossf", "On-site sewage facility permits", f"{o.get('parcel.county') or 'the county'} (TCEQ ch. 285 authorised agent)", 1, 2, 4, "per lot, with the soil evaluation; a large system (5,000 gal/day and over) is a TCEQ permit"))
+        agent = lcra.septic(o) or o.get("parcel.county") or "the county"
+        S.append(_step("ossf", "On-site sewage facility permits", f"{agent} (TCEQ ch. 285 authorised agent)", 1, 2, 4,
+                       "per lot, with the soil evaluation; a large system (5,000 gal/day and over) is a TCEQ permit"))
     # --- power
     conf = rec.get("confirmed.power") if isinstance(rec.get("confirmed.power"), dict) else None
     hv_m = _num(o.get("parcel.grid_hv_m")); kv = _num(o.get("parcel.grid_hv_kv"))
@@ -184,8 +207,8 @@ def steps_for(rec: dict, target: dict, county_rules: dict | None = None) -> list
     S.append(_step("civil", "Civil design and the construction permits",
                    "the engineer; the city or county building official", 3, 5, 8,
                    "grading, drainage and utility plans; the building permit",
-                   deps=tuple(k for k in ent if k in ("plat", "zoning", "county", "floodplain", "s404", "s7", "access"))
-                   + ("close",), phase="construction"))
+                   deps=tuple(k for k in ent if k in ("plat", "zoning", "county", "lcra", "edwards", "floodplain",
+                                                      "s404", "s7", "access")) + ("close",), phase="construction"))
     S.append(_step("sitework", "Site work: grading, drainage, roads, utilities", "the contractor", 6, 9, 14, "a large site's grading and infrastructure", deps=("civil",), phase="construction"))
     vert = {"data_center": (12, 18, 24, "a hall's shell and fit-out; the mechanical and electrical gear is the long lead"), "industrial": (8, 12, 16, "a tilt-wall shell and tenant improvements"),
             "residential": (9, 14, 20, "streets, utilities and the first phase of lots")}.get(use, (8, 12, 18, "the program's build"))

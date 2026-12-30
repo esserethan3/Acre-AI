@@ -1555,6 +1555,27 @@ def rules_by_place(A) -> None:
     check(rows["rows_here"] == bell and listed <= set(bell) and not (rows["floor_place"] or rows["small_plat"]),
           f"and where the rules hold in the whole county every one of them is listed ({sorted(listed)})")
 
+    # ---------------------------------------------- who approves beside the county --
+    # beside Lake Travis LCRA permits the watershed work and the septic systems, and over the Edwards Aquifer TCEQ
+    # approves a plan first (2026-12-30; platform/etl/lcra.py and edwardsplan.py)
+    row = {**A.index_row("Bell", "DEMO-1"), "parcel.county": "Travis", "location.lat": 30.45, "location.lon": -98.02,
+           "parcel.gross_acres": 80.0, "parcel.acquisition_acres": 80.0, "parcel.in_city": "NONE",
+           "parcel.etj_of": "NONE", "parcel.sewer_ccn": "NONE", "parcel.edwards_zone": "Edwards Aquifer Recharge Zone"}
+    with mock.patch.object(A, "index_row", lambda county, apn: dict(row)):
+        at, bell = A.site_payload("Travis", "T-1", A.target_from({}, {"use": "residential"})), page
+    two = ["LCRA's watershed permit", "Edwards Aquifer plan"]
+    steps = {s["key"]: s for s in at["timeline"]["steps"]}
+    lots = at["strategy_scores"]["develop_and_sell_lots"]
+    check([x["item"] for x in at["approvals"]] == two and at["overview"]["septic_permits"] == "LCRA"
+          and at["sections"]["development"]["lines"]["highland_lakes"].startswith("Highland Lakes: the land drains")
+          and {"lcra", "edwards"} <= set(steps) and steps["ossf"]["authority"].startswith("LCRA")
+          and [sum(x.startswith(w) for x in lots["next_steps"]) for w in ("Meet with LCRA", "Plan for TCEQ's")]
+          == [1, 1] and [x["item"] for x in A.present.checklist(at) if x["item"] in two] == two
+          and not bell["approvals"] and bell["overview"]["septic_permits"] is None
+          and not {"lcra", "edwards"} & {s["key"] for s in bell["timeline"]["steps"]},
+          "a tract's page names LCRA and TCEQ where each must approve, in its line, its timeline, its checklist and "
+          "its next steps, and nowhere else")
+
     # -------------------------------------------------------- the county brief --
     brief = {"facts": A.county_facts("Bell"), "coverage": {}, "gates": [], "ask": None}
     papers = [unescape(write({**brief, "rules": x}, {"name": "W"})) for x in (hays, burnet)

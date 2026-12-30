@@ -1190,7 +1190,8 @@ def reach_checks() -> list[tuple[str, bool, str]]:
     outside = water([])
     out.append(("district reach: a parcel outside every district takes the no-district path, at the parcel",
                 outside.value == 45.0 and any(p.startswith("NO GCD") for p in outside.penalties)
-                and any(e.get("source") == "TCEQ's district layer at the parcel: none" for e in outside.evidence or []),
+                and any(e.get("source") == "TCEQ's district layer at the parcel's centre: none"
+                        for e in outside.evidence or []),
                 "; ".join(outside.penalties)[:120]))
     comal = {"name": "Comal", "completeness": {}, "groundwater_districts": [
         {"district_name": "Comal Trinity Groundwater Conservation District", "district_type": "gcd_ch36",

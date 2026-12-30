@@ -82,6 +82,8 @@ import gcdnames                                                            # noq
 import districtfees                                                        # noqa: E402
 import districtlaws                                                        # noqa: E402
 import eaaprogram                                                          # noqa: E402
+import edwardsplan                                                         # noqa: E402
+import lcra                                                                # noqa: E402
 import pwsfacilities                                                       # noqa: E402
 import pwsconnections                                                      # noqa: E402
 import municipalintake                                                     # noqa: E402
@@ -1343,11 +1345,9 @@ def groundwater_line(r: dict) -> str | None:
     elif aq:
         bits.append("outside every major aquifer")
     if r.get("parcel.edwards_zone"):
-        bits.append(f"{r['parcel.edwards_zone']} (30 TAC ch. 213)")
+        bits.append(f"{r['parcel.edwards_zone']} (30 TAC ch. 213)" + edwardsplan.clause(r))
     if r.get("parcel.pgma"):
-        bits.append(f"{r['parcel.pgma']} — TCEQ priority groundwater management area")
-    if r.get("parcel.lcra_wqz"):
-        bits.append("LCRA Water Quality Zone — impervious cover past 10,000 sq ft needs an LCRA permit")
+        bits.append(f"{gcdnames.pgma_name(r['parcel.pgma'])} — TCEQ priority groundwater management area")
     # the setting, from gwcontext_bulk: at the surface or buried, the minor
     # aquifer beside it, who plans for it, and whether TWDB maps brackish
     # water in the aquifer somewhere beneath
@@ -4832,6 +4832,17 @@ def watershed_line(r: dict) -> str | None:
             "the drainage unit the centroid lies in, a hydrologic boundary and not a permit or planning boundary")
 
 
+def highland_lakes_line(r: dict) -> str | None:
+    """What the Lower Colorado River Authority asks about the Highland Lakes (lcra.py, looked up at render time from
+    parcel.county, location.lat, location.lon and the tract's acres, parcel.gross_acres or parcel.acquisition_acres):
+    its development permit where the Highland Lakes Watershed Ordinance holds, by the lake whose watershed the land
+    drains to, with what the permit asks, how long it takes and what it costs; and that LCRA and not the county permits
+    septic systems in its Water Quality Zone along the lakes (parcel.lcra_wqz). Inside a city (parcel.in_city) the line
+    sends the reader to the city first, and in Llano County to LCRA's own map. Silent in every other county, and where
+    neither rule reaches the tract."""
+    return lcra.line(r)
+
+
 DEED_DATE_WORDS = {"cad_sale_date": "the district's date of sale", "cad_deed_date": "the district's deed date",
                    "cad_recorded_date": "the district's recorded date",
                    "cad_transfer_date": "the district's deed-transfer date"}
@@ -5123,6 +5134,7 @@ LINES = {
     "rainfall": rainfall_line,
     "springs": springs_line,
     "watershed": watershed_line,
+    "highland_lakes": highland_lakes_line,
     "subsidence": subsidence_line,
     "drillers_reports": drillers_report_line,
     "design_storm": design_storm_line,

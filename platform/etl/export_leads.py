@@ -518,6 +518,13 @@ def feature(t: dict, rank: int, vet: dict | None = None,
         # so two products never say different things about one parcel. An
         # unmeasured pass is an absent row, never a blank one.
         site = vet.get("site") or {}
+        if site:
+            # The tract's place and acres, which the vet's document does not hold. Two lines in five look a place up in
+            # a store of their own (levees, springs, dams, flood maps, wells); none of those reached a lead's popup
+            # until 2026-12-30.
+            site = {**site, "location.lat": t["lat"], "location.lon": t["lon"], "parcel.gross_acres": t.get("acres")}
+            if t.get("value_basis") == "assessed_land":        # (else the figure counts the buildings as well)
+                site["parcel.land_value"] = t.get("land_value")
         # Observations from the intake passes that are not gates but change
         # the read of a parcel the roll lists as land: built cover on it, a
         # centroid in a mapped wetland, no public road within a kilometre.
@@ -585,6 +592,7 @@ def feature(t: dict, rank: int, vet: dict | None = None,
         props["rainfall"] = LINES["rainfall"](site)
         props["springs"] = LINES["springs"](site)
         props["watershed"] = LINES["watershed"](site)
+        props["highland_lakes"] = LINES["highland_lakes"](site)
         props["subsidence"] = LINES["subsidence"](site)
         props["drillers_reports"] = LINES["drillers_reports"](site)
         props["design_storm"] = LINES["design_storm"](site)

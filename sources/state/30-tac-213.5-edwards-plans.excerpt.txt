@@ -1,0 +1,34 @@
+EXCERPT. Passages of the rule named here, copied from the page that prints it. It is not the whole rule.
+
+Document:  30 Texas Administrative Code § 213.5, Required Edwards Aquifer Protection Plans, Notification, and
+           Exemptions (parts of (a), (b) and (h))
+Served at: https://www.law.cornell.edu/regulations/texas/30-Tex-Admin-Code-SS-213-5
+Read on:   2026-12-30 (the Legal Information Institute's print of the Code: a web page of 94,618 bytes)
+sha256:    3682aced3b2bce67cc574fc0910ad2d0de8fc649ef2d4957f4f1a9204ec33ff2 (of the page as served that day)
+Not here:  the plan's maps and technical report, the controls' design, sewage collection systems, storage tanks and
+           the notices.
+
+(1) a water pollution abatement plan under subsection (b) of this section to conduct regulated activities on the
+recharge zone not covered by subsections (c), (d), or (e) of this section;
+
+[…]
+
+(3) Geologic assessment. For all regulated activities, the applicant must submit a geologic assessment report prepared
+by a geologist describing the site-specific geology. The report must identify all potential pathways for contaminant
+movement to the Edwards Aquifer. Single-family residential subdivisions constructed on less than ten acres are exempt
+from this requirement. The geologic assessment report must be signed, sealed, and dated by the geologist preparing the
+report.
+
+[…]
+
+(III) Where a site is used for low density single-family residential development and has 20% or less impervious cover,
+other permanent BMPs are not required. This exemption from permanent BMPs must be recorded in the county deed records,
+with a notice that if the percent impervious cover increases above 20% or land use changes, the exemption for the
+whole site as described in the property boundaries required by § 213.4(g) of this title, may no longer apply and the
+property owner must notify the appropriate regional office of these changes.
+
+[…]
+
+(2) An individual land owner who seeks to construct his/her own single-family residence or associated residential
+structures on the site is exempt from the Edwards Aquifer protection plan application requirements under this section,
+provided that he/she does not exceed 20% impervious cover on the site.

@@ -56,6 +56,8 @@ import pads                                                               # noqa
 import concept                                                            # noqa: E402
 import underwrite                                                         # noqa: E402
 import timeline                                                           # noqa: E402
+import edwardsplan                                                        # noqa: E402
+import lcra                                                               # noqa: E402
 import diligence                                                          # noqa: E402
 import encumbrances                                                       # noqa: E402
 import landrecords                                                        # noqa: E402
@@ -863,7 +865,8 @@ SECTION_LINES = {
                     "shaking", "levees", "sea_level", "tide_station", "storm_surge", "radon", "protected", "historic",
                     "mineral_sites", "aggregate_sites", "oil_wells", "offset_design", "ul_surface", "state_lease_bids",
                     "state_minerals", "state_lease_terms", "pooled_units", "state_easement_rates", "habitat",
-                    "environment", "leaking_tanks", "cleanup_programs", "superfund_site", "air", "zoning"),
+                    "environment", "leaking_tanks", "cleanup_programs", "superfund_site", "air", "highland_lakes",
+                    "zoning"),
     "transportation": ("road", "highway", "evacuation", "traffic", "rail", "airport"),
     "commercial": ("growth", "project", "incentives", "incentive_geography", "housing_market", "agriculture", "cropland", "tax", "deeds", "city", "schools", "services"),
 }
@@ -943,6 +946,7 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None, 
         "grid_upgrade": rec.get("parcel.grid_upgrade"), "grid_upgrade_m": rec.get("parcel.grid_upgrade_m"),
         "roll_new": rec.get("parcel.roll_new"), "roll_owner_changed": rec.get("parcel.roll_owner_changed"),
         "electric_utility": rec.get("parcel.electric_utility"), "water_ccn": rec.get("parcel.water_ccn"), "sewer_ccn": rec.get("parcel.sewer_ccn"),
+        "septic_permits": lcra.septic(rec),              # (where the county does not; None where it does)
         "aquifer": rec.get("parcel.major_aquifer"), "gcd": rec.get("parcel.gcd"), "elev_m": rec.get("parcel.elev_m"), "slope_pct": rec.get("parcel.dem_slope_pct"),
         "sfha_fraction": rec.get("parcel.sfha_fraction"), "floodway_fraction": rec.get("parcel.floodway_fraction"), "flood_zones_checked": bool(rec.get("parcel.flood_zones_checked")),
         "grid_hv_kv": rec.get("parcel.grid_hv_kv"), "grid_hv_m": rec.get("parcel.grid_hv_m"), "substation_m": rec.get("parcel.substation_m"),
@@ -962,6 +966,7 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None, 
            "facts": r["facts"], "estimates": r["estimates"], "confirm": r["confirm"], "penalties": r["penalties"], "engine_note": r["note"],
            "decisive": r.get("decisive") or [], "order": r.get("order") or [],
            "overview": overview, "sections": sections, "lines": lines,
+           "approvals": [x for x in (lcra.row(rec), edwardsplan.row(rec)) if x],
            "fits": [{"key": k, **v, "line": fit_line(v)} for k, v in ft.items()],
            "development_score": {"kind": "industrial", "label": "Industrial development score", "score": sc.get("score"), "band": sc.get("band"),
                                  "confidence": sc.get("confidence"), "why_none": sc.get("why_none"), "subscores": subs},

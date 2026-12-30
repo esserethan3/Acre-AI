@@ -69,6 +69,15 @@ RULES = [
      "its own"),
     (r"hosting capacity|spare bay|transmission service provider|interconnection agreement|adds a bay|\bTSP\b", "ask", "power", "@utility", "the utility capacity request on the Verification card"),
     (r"regional transmission plan|planned upgrades|grid congestion", "lookup", None, "ERCOT (the Regional Transmission Plan and the TPIT report)", "search ERCOT's Regional Transmission Plan and the Transmission Project Information Tracking report by the line's and the substation's names"),
+    # LCRA ABOUT THE HIGHLAND LAKES, AND THE GEOLOGIST'S PART OF TCEQ'S EDWARDS PLAN (2026-12-30; platform/etl/lcra.py
+    # and edwardsplan.py). They stand before the words "permit" and "TCEQ" below, which lead to a groundwater district
+    # and to the air permits.
+    (r"Highland Lakes itself, under an agreement", "ask", None, "@city",
+     "ask the city whether it has a watershed ordinance of its own under an agreement with LCRA"),
+    (r"Highland Lakes", "ask", None, "the Lower Colorado River Authority (watershed management)",
+     "ask LCRA for its pre-development meeting; its map at waterquality.lcra.org shows where the ordinance holds"),
+    (r"Edwards Aquifer plan", "order", None, "a licensed geologist",
+     "engage a geologist for the geologic assessment that goes to TCEQ with the plan (30 TAC 213.5(b)(3))"),
     (r"will-serve", "ask", "water_ccn", "@water_ccn", "the will-serve request on the Verification card"),
     (r"sewer|wastewater", "ask", "sewer", "@sewer_ccn", "the sewer will-serve request on the Verification card"),
     (r"operating permit|production permit|spacing|tract-size|permittable|moratorium|halt on new production|export", "ask", "water", "@gcd", "the groundwater-district inquiry on the Verification card"),

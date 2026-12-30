@@ -1,0 +1,28 @@
+EXCERPT. Passages of the page named here, copied from it. It is not the whole page.
+
+Document:  Texas Water Code, chapter 35, Groundwater Studies, sections 35.007(a) and 35.019(a) and (b)
+Served at: https://tcss.legis.texas.gov/resources/WA/htm/WA.35.htm
+Read on:   2026-12-30 (a web page of 49,073 bytes)
+sha256:    61def2e7b38fcdf4fcb79005b3f42395a618968946a22def337ead2ca7b44c41 (of the page as served that day)
+Not here:  the rest of both sections and of the chapter: the studies, the hearing, the order and the creation of
+           districts.
+
+Sec. 35.007. IDENTIFYING, DESIGNATING, AND DELINEATING PRIORITY GROUNDWATER MANAGEMENT AREAS. (a) The executive
+director and the executive administrator shall meet periodically to identify, based on information gathered by the
+commission and the Texas Water Development Board, those areas of the state that are experiencing or that are expected
+to experience, within the immediately following 50-year period, critical groundwater problems, including shortages of
+surface water or groundwater, land subsidence resulting from groundwater withdrawal, and contamination of groundwater
+supplies.
+
+[…]
+
+Sec. 35.019. WATER AVAILABILITY. (a) The commissioners court of a county in a priority groundwater management area may
+adopt water availability requirements in an area where platting is required if the court determines that the
+requirements are necessary to prevent current or projected water use in the county from exceeding the safe sustainable
+yield of the county's water supply. (b) The commissioners court of a county in a priority groundwater management area
+may: (1) require a person seeking approval of a plat required by Subchapter A, Chapter 232, Local Government Code, to
+show: (A) compliance with the water availability requirements adopted by the court under this section; and (B) that an
+adequate supply of water of sufficient quantity and quality is available to supply the number of lots proposed for the
+platted area; (2) adopt standards or formulas to determine whether an adequate water supply exists for the platted
+area; and (3) adopt procedures for submitting the information necessary to determine whether an adequate water supply
+exists for the platted area.

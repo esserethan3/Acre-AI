@@ -13,18 +13,17 @@ and share-alike open data (OpenStreetMap, Overture buildings — ODbL).
 
 ## Boundaries and overlays (`data/overlays/`, `data/boundaries/`)
 
-`build_overlays.py` converts agency boundary shapefiles to GeoJSON; specialised builders do the rest. On disk (65 files,
-156 MB): aquifers (major, minor, brackish), GCDs, GMAs, PGMAs, Edwards zones (TCEQ's regulatory map, 30 TAC ch. 213),
-CCN water and sewer (PUC), cities, school districts, electric territories, nonattainment areas, Opportunity Zones,
-critical habitat, military and airport boundaries, lake bands (river-authority OSSF jurisdiction around reservoirs),
-LCRA water-quality zones, HUC-8 watersheds, regional water planning areas, 2027 water user groups, PWS service areas,
-capture zones and SWAP watersheds, watermaster areas and final-determination watersheds, watershed protection plans,
-GAM boundaries, collapse structures, PRISM precipitation normals. `landoverlay.py` answers "which district / zone /
-management area is THIS point in?" (pure stdlib, so it runs where GDAL does not); the bulk passes share one STRtree
-lookup, `polytree.py`. `build_county_bounds.py` writes
-`data/boundaries/tx_counties.geojson` at containment resolution (the county audit's reference).
-`precision_audit.py` measures how much the simplified polygons change which parcels they claim, against each layer's
-own source geometry.
+`build_overlays.py` converts agency boundary shapefiles to GeoJSON; specialised builders do the rest. On disk (65
+files, 156 MB): aquifers (major, minor, brackish), GCDs, GMAs, PGMAs, Edwards zones (TCEQ's regulatory map, 30 TAC ch.
+213), CCN water and sewer (PUC), cities, school districts, electric territories, nonattainment areas, Opportunity
+Zones, critical habitat, military and airport boundaries, lake bands (river-authority OSSF jurisdiction around
+reservoirs), LCRA's Water Quality Zone (where it permits septic systems), HUC-8 watersheds, regional water planning
+areas, 2027 water user groups, PWS service areas, capture zones and SWAP watersheds, watermaster areas and
+final-determination watersheds, watershed protection plans, GAM boundaries, collapse structures, PRISM precipitation
+normals. `landoverlay.py` answers "which district / zone / management area is THIS point in?" (pure stdlib, so it runs
+where GDAL does not); the bulk passes share one STRtree lookup, `polytree.py`. `build_county_bounds.py` writes
+`data/boundaries/tx_counties.geojson` at containment resolution (the county audit's reference). `precision_audit.py`
+measures how much the simplified polygons change which parcels they claim, against each layer's own source geometry.
 
 ## Hazards and environment
 

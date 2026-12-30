@@ -394,10 +394,10 @@ class Parcel:
     # Every district boundary at the parcel, from TCEQ's layer: parcel.gcd keeps one, the Chapter 36 district
     # where an authority such as the EAA overlaps it. None = unknown; [] = outside every district.
     gcds: list[str] | None = None
-    # Inside the LCRA Water Quality Zone, development above 10,000 sq ft of
-    # impervious cover or 1 acre disturbed needs an LCRA permit, and Llano
-    # County defers OSSF lot sizing to LCRA entirely. None = unknown; the
-    # overlay connector fills it from LCRA's own jurisdiction polygon.
+    # Inside LCRA's Water Quality Zone along the Highland Lakes, LCRA and not
+    # the county permits septic systems. None = unknown; the overlay connector
+    # fills it from LCRA's own polygon, and no gate reads it. LCRA's watershed
+    # ordinance holds in another, larger place: platform/etl/lcra.py.
     within_lcra_water_quality_zone: bool | None = None
     # OSSF jurisdiction band around a reservoir where a river authority or
     # water district, not the county, permits the septic system — TRWD's
@@ -817,7 +817,8 @@ def run_gates(spec: dict, county: dict, parcel: Parcel) -> list[GateResult]:
                 out.append(GateResult(
                     "GCD_PERMIT_MORATORIUM", True,
                     f"{gcd['district_name']} moratorium does not reach this parcel "
-                    f"(overlay places it in: {parcel.gcd})", curable=True))
+                    f"(overlay places it in: {', '.join(parcel.gcds or []) or parcel.gcd or 'no district'})",
+                    curable=True))
                 continue
             moratorium = True
             out.append(GateResult("GCD_PERMIT_MORATORIUM", False,

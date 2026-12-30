@@ -1,0 +1,77 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  LCRA On-site Sewage Facilities Rules, adopted January 20, 2010, effective April 5, 2010
+Served at: https://www.lcra.org/download/water_ossforderandfee-pdf/?wpdmdl=12215
+Read on:   2026-12-30: 20 pages, 808,369 bytes
+sha256:    e4d1ce3bdc863410674eef11e17b2545e2a51f9cdeec19808802a9fd3769d185
+Not here:  everything else: the order that approves the rules, the application, the inspections, the standards for
+           tanks and fields, the fees and the signatures.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 7 ------------------------------------------------------------
+SECTION 6. AREA OF JURISDICTION.
+
+The Rules shall apply to all the area described within this Section as follows, and as indicated by
+map depiction, Exhibit A:
+
+Restricted Zones. These Rules shall apply to the areas surrounding the Highland Lakes
+(including the lakebeds) as follows:
+
+The Lake Buchanan Restricted Zone is the area within 200 feet of the 1,020-foot msl contour
+line measured horizontally away from the lake.
+
+The Lake Inks Restricted Zone is the area within 200 feet of the 888-foot msl contour line
+measured horizontally away from the lake
+
+ The Lake Lyndon B. Johnson Restricted Zone is the area within 200 feet of the 825-foot msl
+contour line measured horizontally away from the lake.
+
+ The Lake Marble Falls Restricted Zone is the area within 200 feet of the 738-foot msl contour
+line measured horizontally away from the lake.
+
+The Lake Travis Restricted Zone is the area below the 691-foot msl contour line.
+
+Restricted Zones on these lakes shall also be measured from any point of lake ingress due to
+erosion or excavation into the subject property within the original waterfront property line.
+
+Water Quality Zones. These Rules shall also apply to the Water Quality Zones surrounding the
+Highland Lakes. The Water Quality Zones are those portions in the lakes' drainage areas within
+2,000 feet measured horizontally away from the outer boundary of the Restricted Zone.
+
+[…]
+These Rules shall apply to those incorporated cities or towns that have executed inter-
+governmental contracts or Memoranda of Understanding with the LCRA.
+
+---- page 8 ------------------------------------------------------------
+SECTION 8. ON-SITE SEWAGE FACILITIES RULES ADOPTED.
+
+The Rules, Title 30 Texas Administrative Code (TAC) Chapter 285 and Chapter 30, attached
+hereto, promulgated by the TCEQ for on-site sewage facilities are hereby adopted, and all
+officials and employees of the LCRA having duties under said Rules are authorized to perform
+such duties as are required of them under said Rules.
+
+---- page 10 ------------------------------------------------------------
+SECTION 10.04 DEVELOPMENTS OF EXISTING LOTS.
+
+Single family residential lots or tracts recorded with a county in its official plat record, deed, or
+tax records prior to September 17, 1971, are exempt from meeting the minimum lot sizes cited in
+these Rules. Single family residential lots created after September 17, 1971 until January 1, 1988
+were required to contain a minimum of one-half (1/2) acre by the Rules in effect at that time.
+
+[…]
+(b)    Regardless of the lot or tract size, a permit is required prior to construction or installation
+of an on-site sewage facility within the LCRA's jurisdiction.
+
+[…]
+SECTION 10.06. SUBDIVISION AUTHORIZATION APPLICATION.
+
+An applicant for Subdivision construction authorization shall submit an application and Sewage
+Disposal Plan. In addition to the requirements under Chapter 285, the plan shall also include
+information to establish that there is a minimum 2,500 square foot location for a proposed
+residence and minimum 5,000 square foot location for a proposed drainfield. Acreage included
+in meeting the minimum sizes for new subdivision lots served by a public water supply must be
+at or above the 681' msl contour on Lake Travis. A minimum of one-half of the acreaae
+
+---- page 11 ------------------------------------------------------------
+included in meeting the minimum sizes for new subdivision lots not served by a public water
+supply must be at or above the 681' msl contour on Lake Travis.

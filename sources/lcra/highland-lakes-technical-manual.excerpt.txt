@@ -4,7 +4,8 @@ Document:  LCRA Highland Lakes Watershed Ordinance Technical Manual, as served
 Served at: https://www.lcra.org/download/watershed_technicalmanual-pdf/?wpdmdl=19934
 Read on:   2026-12-29: 360 pages, 5,394,279 bytes
 sha256:    4465a0abd1cac6c1f641a40b3b644bb573f8e9016422d7c408fb732f3ad1810d
-Not here:  everything else: the sizing of basins, strips and erosion controls, the forms and the maps.
+Not here:  everything else: the sizing of basins, strips and erosion controls, the forms and the maps; of the note for
+           plats its last words.
 Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
 
 ---- page 3 ------------------------------------------------------------
@@ -14,6 +15,40 @@ Property located in the Lake Travis watershed in Travis County, the portion of t
 River watershed in Burnet County and a portion of Llano County as shown in Appendix 1.1.1 are
 subject to the Highland Lakes Watershed Ordinance. Property owners/developers/utilities may
 be required to obtain a permit(s) prior to the start of any work, including clearing of the property.
+
+---- page 21 ------------------------------------------------------------
+1.2     Exemptions
+        The following are exempt from the provisions of this Ordinance and are not required to
+        file an application for or obtain a permit pursuant to this Ordinance.
+
+1.2.1   Development within a Political Subdivision that has adopted and maintains in effect
+        LCRA’s Ordinance and enters into an interlocal agreement with LCRA or
+
+1.2.2   Development within a Political Subdivision that has adopted an ordinance that LCRA
+        determines provides for management of stormwater pollution that is equal to or greater
+        than that provided by the LCRA Ordinance and the Political Subdivision enters into an
+        interlocal agreement with LCRA agreeing that the LCRA Ordinance shall apply to any
+        Development that receives an exemption, waiver or variance from the Municipal
+        Ordinance if such exemption, waiver or variance will cause significant stormwater runoff
+        pollution; or
+
+---- page 30 ------------------------------------------------------------
+1.7     Preliminary and Final Plat Review
+1.7.1   Overview:
+
+         The LCRA, in conjunction with participating Cities, Villages and Counties, will review
+        preliminary and final plats for subdivisions. LCRA may provide comments to the
+        appropriate entity and the applicant regarding compliance with the LCRA Ordinances.
+
+1.7.2   Procedures
+
+        a.     Submit plan and/or plat for review and pay fees.
+        b.     LCRA determines whether application is complete in accordance with the
+               Submittal Requirements found in Appendix 1.9 and 1.10. If the submittal is
+               incomplete, LCRA will request additional information. Once the additional
+               information is submitted, LCRA will perform its review.
+        c.     LCRA provides comment and/or an approval letter to the appropriate entity
+               and/or the applicant.
 
 ---- page 48 (2-18) ------------------------------------------------------------
 2.4   Buffer Zones
@@ -46,3 +81,31 @@ be required to obtain a permit(s) prior to the start of any work, including clea
                   both sides of the creek. The area between the top of banks (creek) is also
                   considered part of the buffer zone. This applies to creeks or swales draining
                   more than five acres of area, excluding roadside swales.
+
+---- page 49 ------------------------------------------------------------
+(2)   Buffer Zones in Travis County – Two Options:
+
+      (i)    Option 1: Buffer Zones
+         (a)     Creeks or swales draining less than 40 acres but more than five (5)
+      acres, excluding roadside swales, shall have a minimum buffer width of 25
+      feet from the centerline of the Creek or swale.
+         (b)     Creeks or swales draining less than 128 acres but more than 40
+      acres shall have a minimum buffer width of 75 feet from the centerline of the
+      creek or swale.
+         (c)     Creeks draining less than 320 acres but more than 128 acres shall
+      have a minimum buffer width of 100 feet from the centerline of the creek or
+      swale.
+         (d)     Creeks draining less than 640 acres but more than 320 acres shall
+      have a minimum buffer width of 200 feet from the centerline of the creek or
+      swale.
+         (e)     Creeks draining 640 acres or greater shall have a minimum buffer
+      width of 300 feet from the centerline of the creek or swale.
+
+      (ii) Option 2: Floodplain Buffer Zone. For creeks or rivers draining less
+      than 40 square miles but more than five (5) acres, the buffer zone shall extend
+      a minimum of 25 feet from the 100-year floodplain boundary paralleling
+      each side of the creek or swale. The 100-year floodplain shall be based on
+
+---- page 298 ------------------------------------------------------------
+All property herein is subject to the Lower Colorado River Authority’s Highland Lakes
+Watershed Ordinance. Written notification and/or permits are required prior to commencing any

@@ -107,8 +107,9 @@ ALT: dict[str, list[str]] = {
     "parcel.major_aquifer": ["Trinity", "NONE", "Gulf Coast", "Edwards-Trinity (Plateau)",
                              "Carrizo-Wilcox / Gulf Coast"],
     "parcel.minor_aquifer": ["Marble Falls", "NONE", "Yegua-Jackson", "Ellenburger-San Saba / Hickory"],
-    # counties a district's rules turn on (Middle Trinity GCD's two zones), one they do not, and none
-    "parcel.county": ["Bell", "Bosque", "Coryell", "Colorado", ""],
+    # counties a district's rules turn on (Middle Trinity GCD's two zones), one they do not, none, and the two with
+    # rules of their own on data centers
+    "parcel.county": ["Bell", "Bosque", "Coryell", "Colorado", "", "Austin", "Hood"],
     "parcel.special_appraisal": ["open-space", "none"],
     "parcel.lithology_class": ["limestone", "shale or clay", "evaporite"],
     "parcel.grid_upgrade_status": ["planned", "conceptual"], "parcel.stream_kind": ["intermittent", "perennial"]}

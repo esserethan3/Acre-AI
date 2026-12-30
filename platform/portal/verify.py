@@ -18,6 +18,7 @@ public layer holds.
 """
 from __future__ import annotations
 import ccnprovider
+import largeload
 import pooledunits
 import stateleases
 import readiness as _rd
@@ -108,7 +109,11 @@ def plan(site: dict) -> list[dict]:
                         question=f"the zoning district and what {_rd.as_a(t)} needs — a rezoning, a specific use "
                                  "permit, a site plan"))
     elif _named(o.get("etj_of")):
-        out.append(_req("zoning", site, authority=f"City of {str(o.get('etj_of')).title()} (ETJ) and the county", question="platting authority and any development agreement in the ETJ; the county's subdivision and permit rules"))
+        out.append(_req("zoning", site, authority=f"City of {str(o.get('etj_of')).title()} (ETJ) and the county",
+                        question="platting authority and any development agreement in the ETJ; the county's "
+                                 "subdivision and permit rules"
+                        + (", and any rule or moratorium of its own on data centers"
+                           if t.get("use") == "data_center" else "")))
     hw = _n(o.get("highway_m"))
     if hw is not None and hw <= 400:
         out.append(_req("access", site, authority="TxDOT district office", question="an access permit for the state-highway frontage: driveway spacing, turn lanes, sight distance"))
@@ -198,14 +203,18 @@ def letter(kind: str, site: dict, authority: str, question: str, sender: str = "
              + (f" at {lat:.5f}, {lon:.5f}" if lat and lon else ""))
     # the program as far as this recipient decides on it: a water district is not asked about the electrical load
     load, need = _n(t.get("load_mw")) or 0.0, _n(t.get("water_afy")) or 0.0
+    tract = {"parcel.electric_utility": o.get("electric_utility"), "location.lat": lat, "location.lon": lon}
+    listed = " (ERCOT TPIT)" if largeload.grid(tract)["grid"] == "ERCOT" else ""       # ERCOT's list ends at its grid
+    settled = _named(o.get("in_city")) or _named(o.get("etj_of"))
     prog = (_rd.as_a(t) + (f", {load:,.10g} MW of electrical load" if load > 0 and not kind.startswith("water") else "")
             + (f", {_about(need)} acre-feet of water a year" if need > 0 and kind != "power" else ""))
     asks = {
         "power": ["the hosting capacity available for a new load" + (f" of {load:,.10g} MW" if load > 0 else "")
                   + f" at the nearest substation and along {_line(o)}",
                   "whether a spare bay exists or a new bay or transformer would be required, and the customer's share of that cost",
-                  "the study process and its timeline, and the earliest in-service year", "any planned project at that substation (ERCOT TPIT) that changes the answer",
-                  "whether the load would enter ERCOT's large-load interconnection process and the current batch's schedule"],
+                  "the study process and its timeline, and the earliest in-service year",
+                  f"any planned project at that substation{listed} that changes the answer",
+                  largeload.letter(tract, load)],
         "water": [(f"whether {_about(need)} acre-feet a year is" if need > 0 else "what production is")
                   + " potentially permittable on this tract under the district's rules",
                   "the permit class, the spacing rule, any tract-size or per-acre production rule, and any export condition",
@@ -214,7 +223,13 @@ def letter(kind: str, site: dict, authority: str, question: str, sender: str = "
                       "the connection point, the main size, and the extension or impact fees",
                       "any capacity reservation terms"],
         "sewer": ["a will-serve letter and the connection point", "treatment capacity available and any plant expansion in progress", "impact fees and extension terms"],
-        "zoning": ["the current zoning district and the permitted uses", "the process the program needs (rezoning, specific use permit, site plan, plat) and its timeline", "any overlay, development agreement or annexation consideration"],
+        "zoning": (["the current zoning district and the permitted uses",
+                    "the process the program needs (rezoning, specific use permit, site plan, plat) and its timeline",
+                    "any overlay, development agreement or annexation consideration"]
+                   if settled else       # a county zones nothing: it has rules, orders and permits
+                   ["the county's rules and orders on this use, in force and proposed, with their days",
+                    "the process the program needs (concept plan, plat, permits, hearings) and its timeline",
+                    "any moratorium that would hold up an application, and how an exception is asked for"]),
         "access": ["an access permit for the frontage", "driveway spacing, turn-lane and sight-distance requirements", "any planned project on the highway that changes the frontage"],
         "title": ["a title commitment with Schedule B exceptions", "a survey showing every easement, encroachment and access", "any deed restriction or mineral severance of note"],
     }[kind]

@@ -1,0 +1,27 @@
+EXCERPT. Passages of the page named here, copied from it. It is not the whole page.
+
+Document:  ERCOT Market Notice M-E121826-01 of December 18, 2026: approval to energize large loads; changes to loads
+           in Batch Zero through January 29, 2027; ownership changes
+Served at: https://www.ercot.com/services/comm/mkt_notices/M-E121826-01
+Read on:   2026-12-30 (a web page of 17,850 bytes)
+sha256:    c57b1447fcad60aeb5a187028038f78c2d64c1e28b0f5d2a8b23aac0c6db7606 (of the page as served that day)
+Not here:  the forms to file, the data a change has to bring, and whom to ask.
+
+ERCOT will now resume processing requests for approval to energize a Large Load that has completed the requirements in
+Planning Guide Section 9.6, Initial Energization and Continuing Operations for Large Loads; is classified as Base Load
+not Subject to Additional Study in the Batch Zero Process (Base Load); and has passed the Batch Zero eligibility
+verification.
+
+[…]
+
+ERCOT must receive each adjustment described in paragraphs 2(b) and 2(c) of this Market Notice from the
+Interconnecting TSP or, if applicable, the Interconnecting Distribution Service Provider (DSP) by 5:00 p.m. Central
+Prevailing Time (CPT) on January 29, 2027.
+
+[…]
+
+ERCOT will accept notifications to recognize the transfer of a Large Load request included in Batch Zero on an ongoing
+basis. To maintain the Large Load's classification in Batch Zero, the ILLE transferring the Large Load request and the
+ILLE must submit an attestation it meets all Batch Zero requirements applicable to the project (i.e., a Large Load
+classified as base load under Section 9.2.1.1(1)(e) must submit a ERCOT Batch Zero Process for Large Load
+Interconnection: Section 9.2.1.1(1)(e) Attestation Form) and assumes all obligations of the prior owner.

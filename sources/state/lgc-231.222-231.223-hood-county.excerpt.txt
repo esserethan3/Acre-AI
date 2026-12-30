@@ -1,0 +1,28 @@
+EXCERPT. Passages of the page named here, copied from it. It is not the whole page.
+
+Document:  Texas Local Government Code, chapter 231, subchapter K, Development Regulations in Hood County, sections
+           231.222, 231.223 and 231.228(a)
+Served at: https://tcss.legis.texas.gov/resources/LG/htm/LG.231.htm
+Read on:   2026-12-30 (a web page of 149,046 bytes)
+sha256:    f61dd556f3606be1ebeb52c88606832e88599adfe61ace9f174bb3ffeb1a33d7 (of the page as served that day)
+Not here:  the rest of the subchapter: its findings, the county plan, the hearing before a rule is adopted, the
+           development commission and the penalties.
+
+Sec. 231.222. AREAS SUBJECT TO REGULATION. This subchapter applies only to the unincorporated areas of Hood County.
+
+[…]
+
+Sec. 231.223. DEVELOPMENT REGULATIONS GENERALLY. The Commissioners Court of Hood County may regulate: (1) the
+percentage of a lot that may be occupied or developed; (2) population density; (3) the size of buildings; (4) the
+location, design, construction, extension, and size of streets and roads; (5) the location, design, construction,
+extension, size, and installation of water and wastewater facilities, including the requirements for connecting to a
+centralized water or wastewater system; (6) the location, design, construction, extension, size, and installation of
+drainage facilities and other required public facilities; (7) the location, design, and construction of parks,
+playgrounds, and recreational areas; and (8) the abatement of harm resulting from inadequate water or wastewater
+facilities.
+
+[…]
+
+Sec. 231.228. SPECIAL EXCEPTION. (a) A person aggrieved by a development regulation adopted under this subchapter may
+petition the commissioners court or the development commission, if the commissioners court has established a
+development commission, for a special exception to a development regulation adopted by the commissioners court.

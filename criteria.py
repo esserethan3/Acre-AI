@@ -762,6 +762,10 @@ def funnel(p: dict, con=None, limit: int = 15000, index_dir: str = INDEX, tier1_
     rows = []
     for row in cur.fetchall():
         rec = {c: v for c, v in zip(cols, row) if v is not None}
+        # the index files a tract's county under `county` alone, and the engine reads it as the site page sets it: until
+        # 2026-12-30 a search row was read as a tract of no county, up to 6 points above its own page in Bosque and
+        # Coryell, whose water district cuts new wells by the county, and without the zones that turn on it elsewhere
+        rec.setdefault("parcel.county", rec["county"])
         r = rd.readiness(rec, target)
         if r["readiness"] is None:
             continue
@@ -811,6 +815,7 @@ def _strategy_funnel(p, con, total, where, matched, target, strat, limit, tier1_
     rows = []
     for row in cur.fetchall():
         rec = {c: v for c, v in zip(names, row) if v is not None}
+        rec.setdefault("parcel.county", rec["county"])
         r = rd.readiness(rec, target)
         rows.append({"county": rec["county"], "apn": rec["apn"], "lon": rec.get("location.lon"), "lat": rec.get("location.lat"),
                      "acres": acres_of(rec), "polygon_acres": rec.get("parcel.gross_acres"), "legal_acres": rec.get("parcel.legal_acres"),

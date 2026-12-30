@@ -550,7 +550,8 @@ def score_momentum(rec: dict) -> SubScore:
     big, big_m = rec.get("parcel.city_50k"), _num(rec.get("parcel.city_50k_m"))
     if big_m is not None and big_m <= 25 * MI:
         s += 5.0
-        drivers.append(f"{big} {big_m / MI:,.0f} mi — a labour shed")
+        far = f"{big_m / MI:,.0f} mi" if big_m >= MI / 2 else "less than a mile away"
+        drivers.append(f"{big} {far} — a labour shed")
     elif big is not None and (big_m is None or big_m > 60 * MI):
         s -= 5.0
         pens.append("no city of 50,000 within 60 mi — a thin labour shed")

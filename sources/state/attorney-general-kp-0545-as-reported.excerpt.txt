@@ -1,0 +1,16 @@
+EXCERPT. Passages of the page named here, copied from it. It is not the whole page.
+
+Document:  FOX 4 News, Dallas-Fort Worth, report of December 2026 on the Attorney General's Opinion No. KP-0545
+           (request RQ-0633-KP, Hood County)
+Served at: https://www.fox4news.com/news/hood-county-data-centers-cannot-be-halted-texas-ag-rules
+Read on:   2026-12-30 (a web page of 164,799 bytes)
+sha256:    6fb2281a7072628b33d8ea1e4160b8c9a51ce33a73922e76640a9709f85a568c (of the page as served that day)
+Not here:  the persons it names. The opinion itself is at
+           https://www.texasattorneygeneral.gov/sites/default/files/opinion-files/opinion/2026/kp-0545.pdf; that
+           site's robots.txt closes its opinions to programs, so a program has not read it.
+
+Hood County data centers cannot be halted, Texas AG rules
+
+[…]
+
+The legislature granted such authority for municipalities and chose not to extend that to counties,

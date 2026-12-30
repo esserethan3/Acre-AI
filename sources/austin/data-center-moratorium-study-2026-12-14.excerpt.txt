@@ -1,0 +1,33 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Austin County, BESS and Data Center Moratorium Study, Status Report and Proposed Timeline, for the
+           commissioners court of December 14, 2026
+Served at: https://newtools.cira.state.tx.us/upload/page/0154/Moratorium-Study.pdf
+Read on:   2026-12-30: 4 pages, 264,503 bytes
+sha256:    5ba6eb19c8644775b7f3db0ec8b7d2cb74e4a6a2f4e564e2602161a50f5ebdbd
+Not here:  who presents and writes it, the rest of the schedule and the list of papers. The moratorium itself and the
+           order of May 11, 2026 are scans without text.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 1 ------------------------------------------------------------
+On July 27, 2026, Court approved the BESS and Data Center Moratorium. Section 5 directs
+County staff to study the best locations for one or more Energy Development Zones and bring
+findings and recommendations back to this Court. The goal is simple: if these projects come to
+
+[…]
+The moratorium is in place, and no construction or permits can be issued until the review is
+done. All applications under the moratorium shall be considered incomplete until the
+moratorium is lifted. Draft thoroughfare and drainage maps are in and under review. Next come
+
+[…]
+•   September 13, 2027: the study team brings the report to this Court.
+
+---- page 2 ------------------------------------------------------------
+•       October 11: Court sets a public hearing, and legal notice runs 30 days in the paper.
+•       November 22: public hearing.
+•       December 13, 2027: Court votes on accepting the report and its findings.
+•       Early 2028: Draft regulations / Energy Development Zone order based on accepted findings.
+
+[…]
+Court dates use the 2nd and 4th Monday schedule shown on the 2026 posted agendas. Dates
+are targets.

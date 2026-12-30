@@ -38,7 +38,8 @@
 - **EAA** — the Edwards Aquifer Authority; **CPM** — its critical-period management stages.
 - **ERCOT** — the Texas grid operator; **TPIT** — its transmission project tracker; **4CP** — the four coincident summer
   peaks that set transmission charges; **TSP** — transmission service provider; **large-load interconnection** — the
-  study process for big loads (75 MW+ in Acre's timeline).
+  study process for loads of 75 MW and more at one site on ERCOT's grid (16 TAC 25.194), which ERCOT studies in
+  **batches**.
 - **ETJ** — extraterritorial jurisdiction: the area beyond city limits where a city regulates subdivision (LGC 212).
 - **Fact / estimate / confirm** — the three tiers every figure is filed under.
 - **Floodway / SFHA / 0.2%** — FEMA's regulatory floodway (no fill, no structure), the 1% annual chance Special Flood

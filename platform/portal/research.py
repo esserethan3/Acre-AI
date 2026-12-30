@@ -48,7 +48,25 @@ RULES = [
     # environmental consultant. The line's own words are tested first.
     (r"\bat which the rules ask\b", "ask", "water", "@gcd",
      "the groundwater-district inquiry on the Verification card: what an application of this size must bring"),
-    (r"large-load interconnection|queue position", "ask", "power", "@utility", "the TSP names the batch and the queue position; ERCOT's large-load status is posted monthly"),
+    # LARGE LOADS, AND WHAT THE STATE AND A COUNTY ASK OF A DATA CENTER (2026-12-30; platform/etl/largeload.py). These
+    # stand before the water rules: a county's moratorium on data centers and its concept plan, which names water and
+    # wastewater, would go to the groundwater district and to the sewer provider by the words below. The county's rules
+    # go with no letter: the zoning letter may be a city's, whose answer settles nothing about the county.
+    (r"which grid would serve", "ask", "power", "@utility",
+     "the utility capacity request on the Verification card asks this first: the State's rule and ERCOT's batches turn "
+     "on it"),
+    (r"large-load interconnection|queue position", "ask", "power", "@utility",
+     "the utility files the request and knows its batch; ERCOT posts the status of its large loads every month"),
+    (r"large-load study", "ask", "power", "@utility", "the utility capacity request on the Verification card"),
+    (r"halt on data center approvals", "lookup", None, "the Governor's office, the Public Utility Commission and TCEQ",
+     "read the Governor's orders and the two agencies' notices for one on data centers, its terms and its last day"),
+    (r"concept plan for a data center|rules of its own on data centers|County's moratorium still stands", "ask",
+     None, "the county (commissioners court and development office)",
+     "ask the county for its orders on data centers, in force and proposed; the agendas of its commissioners court "
+     "show the newest"),
+    (r"upgrades on this line — (?!ERCOT)", "lookup", None, "the grid operator the line names, or the utility",
+     "search the operator's current transmission plan by the line's and the substation's names; ask the utility for "
+     "its own"),
     (r"hosting capacity|spare bay|transmission service provider|interconnection agreement|adds a bay|\bTSP\b", "ask", "power", "@utility", "the utility capacity request on the Verification card"),
     (r"regional transmission plan|planned upgrades|grid congestion", "lookup", None, "ERCOT (the Regional Transmission Plan and the TPIT report)", "search ERCOT's Regional Transmission Plan and the Transmission Project Information Tracking report by the line's and the substation's names"),
     (r"will-serve", "ask", "water_ccn", "@water_ccn", "the will-serve request on the Verification card"),

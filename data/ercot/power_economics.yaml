@@ -36,6 +36,11 @@ utility_keywords:                   # the first match wins, in order; a pair lik
   - {match: "Southwestern Public Service|Xcel|Rita Blanca|Swisher Electric|Deaf Smith|Bailey County|Lamb County|North Plains Electric|Greenbelt Electric", grid: SPP}
   - {match: "Southwestern Electric Power|SWEPCO|Bowie-Cass|Upshur Rural|Wood County Electric|Rusk County|Panola-Harrison|Deep East Texas", grid: SPP}
   - {match: "Entergy|Jasper-Newton|Sam Houston Electric|Sam Rayburn Municipal|Mid-South Electric|Houston County Elec", grid: MISO}
+  # the thirteen city utilities outside ERCOT, each with its grid as the Public Utility Commission's Report on Transmission
+  # and Generation Capacity of December 31, 2024 lists them (sources/state/puc-outside-ercot-2024-12-31.excerpt.txt). They
+  # matched no rule here until 2026-12-30, so a tract there was placed in an ERCOT zone by its location.
+  - {match: "^City Of (Brownfield|Electra|Floydada|Tulia)$", grid: SPP}
+  - {match: "^City Of (Caldwell|Hemphill|Jasper|Liberty|Livingston|Newton|San Augustine|Timpson)$|^Kirbyville Light", grid: MISO}
   - {match: "Centerpoint|CenterPoint|San Bernard", zone: LZ_HOUSTON}
   - {match: "Austin Energy", zone: LZ_AEN}
   - {match: "City Of San Antonio|CPS Energy", zone: LZ_CPS}
@@ -44,6 +49,14 @@ utility_keywords:                   # the first match wins, in order; a pair lik
   - {match: "Magic Valley|AEP Texas Central|Nueces Electric|San Patricio|Medina Electric|Karnes Electric|Victoria Electric|Rio Grande Electric|Jackson Electric|Wharton County|Brownsville|Kerrville", zone: LZ_SOUTH}
   - {match: "AEP Texas North|Taylor Electric|Coleman County|Southwest Texas Elec|Concho Valley|Big Country|Lyntegar|South Plains Electric|City Of Lubbock|Lighthouse Electric|Golden Spread|Comanche Electric|Stamford Electric", zone: LZ_WEST}
   - {match: "Oncor|Texas-New Mexico|TNMP|United Electric|Tri-County Electric|Cherokee County|Navarro County|HILCO|CoServ|Denton|Wise Electric|Bartlett|Heart of Texas|Navasota Valley|Bryan|College Station|Georgetown|Brazos|Mid-Tex|Cooke County|Hamilton County|Erath County|United Cooperative", zone: LZ_NORTH}
+either_grid:                        # utilities that a public paper puts on two grids without saying which meter lies on which
+  # "Five of our Member Cooperatives operate solely in SPP, four operate solely in ERCOT, and seven operate in both regions."
+  # (Golden Spread Electric Cooperative, 2024 annual report, https://www.gsec.coop/getmedia/442eb714-ee75-4c44-bb08-b4a73494bb49/2024-Digital-Annual-Report.pdf;
+  # its sixteen members by name: https://interchange.puc.texas.gov/Documents/57004_9_1440463.PDF, page 2; read 2026-12-30)
+  - {match: "Bailey County|Big Country|Coleman County|Concho Valley|Deaf Smith|Greenbelt|Lamb County|Lighthouse|Lyntegar|North Plains|Rita Blanca|South Plains|Southwest Texas Elec|Swisher|Taylor Electric", why: "is supplied by Golden Spread, seven of whose sixteen cooperatives operate on ERCOT's grid and the Southwest Power Pool's"}
+  # a member of East Texas Electric Cooperative, one of three that "operate and serve in the non-ERCOT region" (the utility
+  # commission's report of December 31, 2024, sources/state/puc-outside-ercot-2024-12-31.excerpt.txt)
+  - {match: "Cherokee County Elec", why: "is a member of a cooperative that the utility commission lists outside ERCOT"}
 zones:
   LZ_NORTH:
     label: North load zone

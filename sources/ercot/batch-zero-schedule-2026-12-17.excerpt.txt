@@ -1,0 +1,109 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Batch Zero verification results, permitted changes and schedule, as ERCOT told them to the Public Utility
+           Commission of Texas at its open meeting of December 17, 2026 (slides)
+Served at: https://www.ercot.com/files/docs/2026/12/17/ERCOT_Batch_Zero_Verification_PUC_OM_2026-12-17.pdf
+Read on:   2026-12-30: 9 pages, 385,946 bytes
+sha256:    b2efadd7a02765ebc2851c4fd96d31e96eb41d5c39ebe1a3a15f935f2c39beb5
+Not here:  the slides on how the loads were verified and on the megawatts by year, and the notes under the schedule.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 4 ------------------------------------------------------------
+PUBLIC        Verification Results: 344 Large Loads Qualified, 18 Disqualified
+
+                                                           Qualified           Disqualified
+                                                                                                                     Most common
+                                                                                                                     deficiencies
+   (a) Energized before Mar. 2022                                                                 51
+                                                                                                                     •SiteSite      control
+                                                                                                                                control
+   (b) Energized Mar. 2022-July 2026                                                              59                  •Long-lead
+                                                                                                                              Long-lead     equipment
+                                                                                                                                        equipment    delivery
+                                                                                                                       before delivery   before energization
+                                                                                                                                    energization
+   (c) QSA or IVRT                                                                                17                   •Binding
+                                                                                                                              Binding    end-use
+                                                                                                                                     end-use       customer
+                                                                                                                                               customer
+                                                                                                                              agreement
+                                                                                                                        agreement
+   (d) 2024 Permian Basin plan                                                                    9
+                                                                                                                        •Financial
+                                                                                                                              Financial    security
+                                                                                                                                       security     posted
+                                                                                                                                                posted
+   (e) Advancing Large Load                                                                       57 (12)                •Affiliate
+                                                                                                                              Affiliate relationships
+                                                                                                                                     relationships
+
+   (f) Committed Large Load                                                                       14
+                                                                                                                     Qualified: 180,072 MW
+   (g) Net metering (PURA 39.169)                                                                 1                  Disqualified: 11,237 MW
+                                                                                                                     Disqualified Large  Loads
+                                                                                                                                  loads may      may
+                                                                                                                                               seek a
+   Studied load                                                                                   136 (6)            seek
+                                                                                                                     futureinclusion in a future batch
+                                                                                                                            batch study.
+                                                                                                                     study.
+   Total                                                                                          344 (18)
+
+---- page 7 ------------------------------------------------------------
+Starting now
+
+    1   Approval to energize
+The energization process resumes for Large Loads classified as Base Load, have met the energization conditions
+described in Planning Guide Section 9.6, and have completed the energization checklist.
+
+TSP/DSP Deadline: Jan. 29, 2027            TSP/DSP Deadline: Jan. 29, 2027              Ongoing
+5:00 p.m. CPT, no extensions               5:00 p.m. CPT, no extensions                 Changes permitted, no deadline
+
+        Withdrawals and                           Load composition
+    2                                       3                                            4     Ownership changes
+        reductions                                changes
+Withdraw, reduce requested MW,             Change end use, such as data                 Whole-load transfers accepted on
+or move energization later.                center to manufacturing. It must be          an ongoing basis. The prior and
+Financial security is returned for         the only change. Notification must           new owner both attest to Batch
+withdrawn or reduced MW, less              include a new dynamic model.                 Zero requirements.
+amounts owed.
+
+                    More information, including new submission instructions, will be available through a
+                             Market Notice and on ERCOT’s Large Load Integration webpage
+
+---- page 8 ------------------------------------------------------------
+       Date        Milestone                                              Detail
+
+ Nov. 13, 2026     Initial Batch Zero draft study cases posted            For TSP review and feedback only
+
+ Dec. 10, 2026     Verification and Audit Report filed                    Filed at PUC for December 17 Open Meeting discussion
+
+     Jan. 2027     Good cause exceptions: Batch Zero eligibility          Related to the July 23, 2026 market notice
+
+Jan. 15-22, 2027   Batch Zero study start cases posted                    Posted to MIS Secure Area for all Market Participants
+
+                   Deadline for TSP/DSP to inform ERCOT a Large Load is   Forms and files required for the study case; updated cases may be posted
+ Jan. 29, 2027
+                   reducing, withdrawing, or changing load composition    from Feb. to Apr. 2027
+                                                                          May move the Planning Guide’s April 9 deadline for posting Batch Zero
+     Feb. 2027     Good cause exception: allocation posting
+                                                                          allocations
+
+ Mar. 31, 2027     Anticipated PUC decisions on contested cases           Studied Load, Excluded, and Disqualified Load issues
+
+---- page 9 ------------------------------------------------------------
+Transmission projects and studies (Apr.-Oct. 2027)
+            Date           Milestone                                               Detail
+     Apr. 15-22, 2027      TSP projects due to resolve Year 6 reliability issues   60-day deadline, PG 9.3.2(4)(c); plus 30 days for sensitivity studies
+     Apr.-Oct. 2027        ERCOT performs Batch Zero studies                       MW allocation, cost and financial security estimates; 30 added days
+       Oct. 8, 2027        Batch Zero study report posted                          Refinement prep begins; RPG comment period for any no-regrets projects
+
+Commitment, refinement, and approval (Dec. 2027-Apr. 2028)
+            Date           Milestone                                               Detail
+      Dec. 7, 2027         Large Load commitment deadline                          60-day window, PG 9.3.1(2)(c); P.U.C. Subst. R. 25.194
+       Mar. 6, 2028        Refinement done; final transmission plan published      90-day refinement study, PG 9.3.1(2)(d)
+       Mar. 7, 2028        RPG comment period and response to comments             3 to 7 weeks, depending on comments and responses required
+          April 2028       Transmission projects recommended for approval          Regular ERCOT Board meeting, or a Special Board meeting
+
+[…]
+•     The final transmission plan publishes March 6, 2028, ahead of ERCOT Board action at April 10-11, 2028 meeting.

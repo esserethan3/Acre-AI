@@ -54,8 +54,14 @@ zone, the Valley and coastal coops the South, the West Texas coops and AEP
 North the West, Oncor and its coops the North unless the location is west
 of the 100th meridian — with a fallback by location. El Paso Electric
 (WECC), Southwestern Public Service and SWEPCO (SPP) and Entergy Texas
-(MISO) are named as outside ERCOT and the zone prices do not apply. The
-settlement point on the interconnection agreement governs.
+(MISO) are named as outside ERCOT and the zone prices do not apply. So are
+the thirteen city utilities that the Public Utility Commission lists there:
+Brownfield, Electra, Floydada and Tulia (SPP), Caldwell, Hemphill, Jasper,
+Kirbyville, Liberty, Livingston, Newton, San Augustine and Timpson (MISO).
+Sixteen cooperatives stand under `either_grid`: a public paper puts them on
+two grids without saying which meter lies on which, so for a load of 75 MW
+and more the utility is asked first (`largeload.py`). The settlement point
+on the interconnection agreement governs.
 
 ## The scenarios
 

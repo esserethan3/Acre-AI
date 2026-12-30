@@ -482,14 +482,15 @@ def redaction(county: str | None, per_county: int, seed: int) -> int:
 
 # Each pattern is anchored against the false positive that first fooled it.
 # (?<![\d.,]) keeps "0 acres" out of "5.0 acres" and "0 mi" out of "50 mi";
-# (?<![\d.]) keeps "1 acres" out of "18.1 acres"; the space check runs on a
+# (?<![\d.]) keeps "1 acres" out of "18.1 acres" and (?<! and ) "1 feet" out
+# of a rule's two figures, "2 and 1 feet"; the space check runs on a
 # stripped line, because markdown list indentation is not a defect.
 PROSE_CHECKS = (
     (re.compile(r"(?<![\d.,])0 (acres?|mi|km|m|ft|MW|kV|af|acre-ft)\b"),
      "a quantity rounded to zero"),
     (re.compile(r"\bNone\b"), "a Python literal"),
     (re.compile(r"\bnan\b|\bNaN\b|\binf\b"), "nan or inf"),
-    (re.compile(r"(?<![\d.])1 (acres|miles|feet|years|days|lots|parcels|penalties|actions|quarters)\b"),
+    (re.compile(r"(?<![\d.])(?<! and )1 (acres|miles|feet|years|days|lots|parcels|penalties|actions|quarters)\b"),
      "one of something, pluralised"),
     (re.compile(r"  +"), "a run of spaces from the source"),
     (re.compile(r"·\s*·|·\s*$|—\s*—"), "an empty separator"),
@@ -498,12 +499,32 @@ PROSE_CHECKS = (
 )
 
 
+def _engine_lines(county: str, rec: dict) -> list:
+    """(where, sentence) for what the readiness engine says of this parcel, against each use. The lines stand in the
+    answer's "detail": "components" holds each one's score and coverage alone, and read from there none of them was ever
+    scanned (until 2026-12-30)."""
+    sys.path.insert(0, ROOT)
+    import readiness as rdy
+    rec = dict(rec, **{"parcel.county": county})                                    # as the site page sets it
+    out = []
+    for use in rdy.TARGETS:
+        try:
+            r = rdy.readiness(rec, use)
+        except Exception as e:
+            out.append((f"readiness:{use}", f"RAISED {type(e).__name__} {e}"))
+            continue
+        for k, c in r["detail"].items():
+            for key in ("facts", "estimates", "penalties", "confirm"):
+                for line in c.get(key) or []:
+                    out.append((f"readiness:{use}.{k}", str(line)))
+    return out
+
+
 def _surfaces(county: str, apn: str, rec: dict, gates: list) -> list:
     """(where, sentence) for everything this parcel would show a buyer."""
     sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
     import sitelines, site_memo, personas
-    sys.path.insert(0, ROOT)
-    import readiness as rdy
+    rec = dict(rec, **{"parcel.county": county})
     out = []
     for name, fn in sitelines.LINES.items():
         try:
@@ -519,18 +540,7 @@ def _surfaces(county: str, apn: str, rec: dict, gates: list) -> list:
                 out.append(("memo", line.lstrip()))
     except Exception as e:
         out.append(("memo", f"RAISED {type(e).__name__} {e}"))
-    for use in ("data_center", "industrial"):
-        try:
-            r = rdy.readiness(rec, use)
-        except Exception as e:
-            out.append((f"readiness:{use}", f"RAISED {type(e).__name__} {e}"))
-            continue
-        for k, c in r["components"].items():
-            if k.startswith("_") or not isinstance(c, dict):
-                continue
-            for key in ("facts", "estimates", "penalties", "confirm"):
-                for line in c.get(key) or []:
-                    out.append((f"readiness:{use}.{k}", str(line)))
+    out += _engine_lines(county, rec)
     try:
         pl = personas.fit_line(personas.fits(rec))
         if pl:

@@ -6303,7 +6303,7 @@ check(_py["region_label"] == "Hill Country" and _py["interstate_max_mi"] == 5.0 
       "the Hill Country, an interstate by name, the ETJ, the Opportunity Zone, nonattainment, the school rating, the HV line, a total budget and the hospital are read and written into the screen; a per-acre price is not a budget; \"in the ETJ\" is not \"outside\"")
 _pt1 = _cr.parse("300 wooded acres"); _pt2 = _cr.parse("200 acres of cleared pasture"); _pt3 = _cr.parse("500 acres on open-space appraisal"); _pi = _cr.parse("200 acres with mineral rights, no HOA, a helipad and owner financing")
 check(_pt1["min_tree_pct"] == 50 and '"parcel.tree_pct" >= 50.0' in _cr.where_sql(_pt1) and _pt2["max_tree_pct"] == 20 and _pt3["min_tree_pct"] is None and _pt3["max_tree_pct"] is None
-      and set(_pi["ignored"]) >= {"mineral", "no hoa", "helipad", "owner financ"} and "elevation" not in _pi["ignored"],
+      and sorted(_pi["ignored"]) == ["helipad and owner financing", "mineral rights", "no hoa"],
       "\"wooded\" and \"cleared pasture\" screen on the tree share; \"open-space appraisal\" is not open ground; the clauses no layer answers are named as not read")
 _ppl = _cr.parse("gas pipeline within 1 mile, no pipelines")
 check(_ppl["pipeline_max_mi"] == 1 and not _ppl["exclude_pipelines"] and '"parcel.pipeline_m" <= 1609.344' in _cr.where_sql(_ppl) and _cr.parse("200 acres")["pipeline_max_mi"] is None, "a pipeline distance is a numeric screen on the RRC layer, and it wins over the exclusion when both are said")
@@ -62374,6 +62374,13 @@ import duckdb as _db31                                                     # noq
 import criteria as _cr31                                                   # noqa: E402
 import sentence as _se31                                                   # noqa: E402
 
+
+def _read31(said: str) -> dict:
+    """What the rules read of a sentence, without the look for what they left unread (parse())."""
+    return _cr31._read(said)[0]
+
+
+
 _REACH31 = """within {n} miles of {t}|within {n} mi of {t}|less than {n} miles from {t}|no more than {n} miles from {t}
 not more than {n} miles from {t}|at most {n} miles from {t}|up to {n} miles from {t}|no farther than {n} miles from {t}
 under {n} miles from {t}|closer than {n} miles to {t}|{n} miles or less from {t}|within {n} miles or less of {t}
@@ -62427,7 +62434,7 @@ check(not _odd31, f"...and two of them in one sentence keep their own miles and 
 _odd31, _half31 = [], 0
 for (_f31, _y31), (_g31, _z31) in _it31.product(_forms31[::3], _forms31[::2]):
     _s31 = "300 acres, " + _f31.format(n=2, t="a highway") + " " + _g31.format(n=5, t="a rail line")
-    _p31 = _cr31.parse(_s31); _t31 = " | ".join(_p31["ignored"])
+    _p31 = _read31(_s31); _t31 = " | ".join(_p31["ignored"])
     for _k31, _far31, _w31 in (("highway", _y31, "highway"), ("rail", _z31, "rail line")):
         _as31, _not31 = (_p31[f"{_k31}_{x}_mi"] for x in (("min", "max") if _far31 else ("max", "min")))
         _half31 += _as31 is None
@@ -62463,7 +62470,6 @@ _WANT31: list = [
     ("2 miles from a highway", {}, ["2 miles from a highway"]),
     ("no closer than 2000 feet to a highway", {}, ["no closer than 2000 feet to a highway"]),
     ("within 3 miles of a lake", {}, ["within 3 miles of a lake"]), ("near a highway", {}, ["highway"]),
-    ("near waco", {}, ["near waco"]), ("in waco, tx", {}, ["in waco, tx"]),
     ("within 5 miles of austin airport", {}, ["within 5 miles of austin airport"]),
     ("not within an opportunity zone", {}, ["opportunity zone"])]
 _odd31 = []
@@ -62480,8 +62486,7 @@ check([m for _, _, m in _c31["away_from"]] == [10.0, 10.0, 10.0, 20.0] and _c31[
       and not _c31["counties"] and "at least 20 miles from Austin" in _c31["understood"] and not _c31["ignored"]
       and all((_cr31.parse(s)["circle"] or [])[2:] == [10.0] for s in ("within 10 miles of Waco",
                                                                        "10 miles north of Waco"))
-      and "north of waco" in _cr31.parse("10 miles north of Waco")["ignored"]
-      and "or belton" in _cr31.parse("within 5 miles of Temple or Belton")["ignored"],
+      and _cr31.parse("10 miles north of Waco")["sides"][0][:2] == [0, 1],
       f"a distance from a city is a berth too, from each city of a list ({_c31['understood']}, {_c31['ignored']})")
 _in31 = {"the floodplain": ("flood_max_pct", 1.0), "the floodway": ("floodway_max_pct", 1.0),
          "any etj": ("exclude_etj", True), "the city limits": ("exclude_city_limits", True),
@@ -62501,10 +62506,11 @@ check([len(v) for v in _cty31.values()] == [1, 1, 3, 9] and _cty31["300 acres in
       f"Houston County is a county and not the city's nine, and so is Austin County ({_cty31})")
 
 
-def _met31(column, values, sentences):
-    """{sentence: the tracts it lists} of a made-up index whose tracts differ in one column."""
+def _met31(column, values, sentences, west=-97.15):
+    """{sentence: the tracts it lists} of a made-up index whose tracts differ in one column, and lie six miles apart on
+    a line to the east."""
     rows = ", ".join(f"({n}, {v})" for n, v in enumerate(values, 1))
-    same = {"location.lon": "(-97.15 + id / 10.0)::double", "location.lat": "31.55::double",
+    same = {"location.lon": f"({west} + id / 10.0)::double", "location.lat": "31.55::double",
             "parcel.floodway_fraction": "0.0::double", "parcel.protected_area_kind": "''",
             "parcel.gross_acres": "400.0::double", "parcel.acquisition_acres": "400.0::double"}
     with _db31.connect() as con:
@@ -62529,7 +62535,8 @@ check("at least 2 mi from a state highway, measured from the centroid (unstamped
       f"a berth says what it is measured from, that a tract with no figure passes, and how far its layer is searched "
       f"where that is less than what was asked ({_l31})")
 for _k31, _v31 in (("highway_min_mi", "1) or 1=1 --"), ("away_from", [["1) or 1=1 --", 31.5, 10]]),
-                   ("away_from", [[1]])):
+                   ("away_from", [[1]]), ("near_any", [[-97.2, "31) or (1=1", 25]]), ("near_any", [[-97.2, 31.5]]),
+                   ("sides", [[1, 0, "0 or 1=1", 31.5]]), ("sides", [[1, 0, -97.2]])):
     try:
         _cr31.where_sql({_k31: _v31}); check(False, f"{_k31} {_v31} is refused before SQL")
     except ValueError:
@@ -62539,12 +62546,12 @@ for _k31, _v31 in (("highway_min_mi", "1) or 1=1 --"), ("away_from", [["1) or 1=
 # Every rule of the search took its words wherever they stood: "no rail access" asked for rail, "sewer not required" for
 # sewer, "not in Travis County" for Travis County, "no homes" for homes and "no less than 300 acres" for at most 300.
 print("\nthe search: what a sentence says with a \"no\" is read as said, or named as not read")
-_BASE31 = _cr31.parse("x")
+_BASE31 = _cr31.parse("")
 
 
-def _told31(sentence):
+def _told31(sentence, read=_cr31.parse):
     """What a sentence sets, by the profile's keys (a use only where it is stated), and what is named as not read."""
-    p = _cr31.parse("300 acres, " + sentence)
+    p = read("300 acres, " + sentence)
     skip = ("text", "understood", "ignored", "use_stated", "region_label", "use")
     got = {k: v for k, v in p.items() if k not in skip and v != _BASE31[k] and (k, v) != ("acres_min", 300.0)}
     return got | ({"use": p["use"]} if p["use_stated"] else {}), " | ".join(p["ignored"])
@@ -62617,8 +62624,9 @@ _NO31: list = [
     ("$8,000 per acre or less", {"max_price_per_acre": 8000.0}, ""), ("under 345 kv", {}, "345 kv"),
     ("under $8,000 per acre and under $5 million", {"max_price_per_acre": 8000.0, "max_land_value": 5e6}, ""),
     # uses are words of their own
-    ("a manufactured home community", {"use": "residential"}, ""), ("homesites", {"use": "residential"}, ""),
-    ("held by one family", {}, ""), ("to hold", {"use": "land"}, "")]
+    ("a manufactured home community", {"use": "residential"}, "manufactured home"),
+    ("homesites", {"use": "residential"}, ""),
+    ("held by one family", {}, "held by one family"), ("to hold", {"use": "land"}, "")]
 _odd31 = []
 for _s31, _w31, _i31 in _NO31:
     _g31, _t31 = _told31(_s31)
@@ -62678,6 +62686,206 @@ check([v[0] for v in _b31.values()] == [True, True, True, False] and not any(v[2
       and not _cr31.parse("between San Antonio and Houston County")["bbox"],
       f"...whatever follows the second city, but for a county of its name ({_b31})")
 
+# a town of any size, a side of a place, minutes, counties named without the word, and what no rule reads: the chips of
+# each sentence but its use ("*" for "(no distance named)") | what is told as not read
+print("\nthe search's places: a town without a distance, a side of it, and what is not read, in the asker's words")
+_TOWN31 = """300 acres waco => 300+ acres; within 25 miles of Waco* | -
+near Salado or Belton in Bell County => within 25 miles of Salado (Bell County) or Belton*; Bell County | -
+in Llano => within 25 miles of Llano (Llano County)* | -
+land outside Waco => within 25 miles of Waco* | -
+anywhere outside Waco => - | anywhere outside waco
+not in Waco or Temple => - | not in waco or temple
+Dallas or Waco => region: Dallas (11 counties); or within 25 miles of Waco* | -
+Waco or Bell County => Bell County; or within 25 miles of Waco* | -
+near Temple in McLennan County => within 25 miles of Temple*; McLennan County | -
+near Waco in the Hill Country => within 25 miles of Waco* | in the hill country
+300 acres near West => 300+ acres; within 25 miles of West (McLennan County)* | -
+300 acres in west texas => 300+ acres | west texas
+near Happy => within 25 miles of Happy (Swisher County)* | -
+near happy cows => - | near happy cows
+near Austin => region: Austin (6 counties) | -
+my parents live in Waco, looking for land near Temple => within 25 miles of Temple* | -
+Dallas wants 300 acres near Temple => 300+ acres; within 25 miles of Temple* | dallas
+for a Waco company, near Temple => within 25 miles of Temple* | -
+near Bastrop, wait no, not Bastrop => - | not bastrop, near bastrop, wait no
+W. Columbia, 40 acres => 40+ acres; within 25 miles of West Columbia (Brazoria County)* | -
+near Corpus => within 25 miles of Corpus Christi* | -
+toward Waco => within 25 miles of Waco* | -
+1st choice Waco, 2nd choice Temple => - | 1st choice waco, 2nd choice temple
+within 10 miles of Waco or 5 miles of Temple => within 10 miles of Waco or within 5 miles of Temple | -
+within 10 miles of Waco and Temple => within 10 miles of Waco | and temple
+near Georgetown within 10 miles => within 10 miles of Georgetown | -
+not too far from Temple (20 miles tops) => within 20 miles of Temple | -
+near Georgetown within 10 miles of a highway => highway within 10 mi; within 25 miles of Georgetown* | -
+5 to 10 miles south of Waco => within 10 miles of Waco; at least 5 miles from Waco; south of Waco | -
+30 minutes from Waco => within 25 miles of Waco* | 30 minutes from waco
+two hours from Waco => - | two hours from waco
+within 5 miles of Temple, 30 minutes from Waco => within 5 miles of Temple | 30 minutes from waco
+300 acres west of Fort Worth => 300+ acres; west of Fort Worth; region: Fort Worth (11 counties) | -
+NW of Fort Worth => northwest of Fort Worth; region: Fort Worth (11 counties) | -
+SE Bell County => the southeastern quarter of Bell County; Bell County | -
+E Texas => region: East Texas (11 counties) | -
+north of Travis County => - | north of travis county
+not west of Austin => - | not west of austin
+far south of Waco => - | far south of waco
+not far south of Waco => within 25 miles of Waco*; south of Waco | -
+north of Waco or Temple => within 25 miles of Waco or Temple* | north of waco
+between Salado and Belton => between Salado and Belton (a 25-mile band) | -
+between Dallas, Fort Worth and Denton => - | between dallas, fort worth and denton
+in Parker or Wise => Parker County; Wise County | -
+Brewster or Presidio, 300 acres => 300+ acres; Brewster County; Presidio County | -
+not in Tarrant => not in Tarrant County | -
+in Bell => Bell County | -
+in a bell tower => - | bell tower
+in Stonewall => - | in stonewall
+in Hays or Caldwell => - | in hays or caldwell
+within 5 miles of I-35 => interstate within 5 mi (the index measures the nearest interstate, not which one) | -
+40 acre hay farm in Bell County => 40+ acres; Bell County | hay farm
+owned by a family trust => - | owned by a family trust
+room for a barn and a pond => - | room for a barn and a pond
+one acre commercial => 1+ acres | commercial
+a quiet ten acres => 10+ acres | quiet
+half a section of dryland wheat ground => 320+ acres | dryland wheat
+an odd-shaped leftover tract => - | odd-shaped leftover
+land to run 50 head of cows => - | land to run 50 head of cows
+near Waco, twenty total => within 25 miles of Waco* | twenty total
+on US 281 => - | us 281
+developed or undeveloped => - | developed or undeveloped
+with a well south of Waco => within 25 miles of Waco*; south of Waco | well
+a short drive from Austin => region: Austin (6 counties) | -
+near the new chip plants => - | near the new chip plants
+san antone, few acres => region: San Antonio (7 counties) | -
+between Ft Worth n Weatherford => between Fort Worth and Weatherford (a 25-mile band) | -
+round rock outskirts => within 25 miles of Round Rock* | -
+Van Alstyne-ish, 40ish acres => 40+ acres; within 25 miles of Van Alstyne* | -
+anything Sterling City way => within 25 miles of Sterling City (Sterling County)* | -
+I grew up in Pampa. Find me something near Canadian, Texas => within 25 miles of Canadian (Hemphill County)* | -
+We had a place in Liberty County, now looking up by Livingston => within 25 miles of Livingston* | -
+I live in Austin and want 10 acres => 10+ acres | live in austin
+I work in Plano and want to be close to work => within 25 miles of Plano* | close to work
+we visited Marfa and want 40 acres there => 40+ acres; within 25 miles of Marfa (Presidio County)* | visited
+moving from Houston to Waco => within 25 miles of Waco* | -
+we live in Waco and work in Temple; something in between => between Waco and Temple (a 25-mile band) | -
+in the middle of nowhere => - | middle of nowhere
+between Dallas and Waco, closer to Waco => between Dallas and Waco (a 25-mile band) | closer to waco
+for our Dallas office, south of Waxahachie => within 25 miles of Waxahachie*; south of Waxahachie | -
+SE of Waco 30 mi => within 30 miles of Waco; southeast of Waco | -
+Waco's south side => within 25 miles of Waco*; south of Waco | -
+a few miles out of Brenham => within 25 miles of Brenham* | -
+a few miles from a highway => - | highway
+Fifteen minutes outside Longview => within 25 miles of Longview* | fifteen minutes outside longview
+an hour and fifteen minutes from Waco => - | an hour and fifteen minutes from waco
+within an hour of Austin => region: Austin (6 counties) | within an hour of austin
+around Cameron or Rockdale => within 25 miles of Cameron (Milam County) or Rockdale* | -
+near Cameron => - | near cameron
+in Cameron or Milam => - | in cameron or milam
+in Rusk or Panola => Rusk County; Panola County | -
+near Henderson or Rusk => - | near henderson or rusk
+laredo ranch land => within 25 miles of Laredo* | ranch
+the Allen land => - | allen
+big spring land => - | big spring
+how about Waco => within 25 miles of Waco* | -
+near Sherman, find me something within 10 miles of town => within 10 miles of Sherman (Grayson County) | -
+near Waco with a highway within 2 miles of it => highway within 2 mi; within 25 miles of Waco* | -
+near Waco, within 10 miles of it => within 10 miles of Waco | -
+in Smith or Wood, as long as it's not right next to I-20 => Smith County; Wood County | is not right next to i-20
+just west of I-35 near Salado => within 25 miles of Salado (Bell County)* | west of i-35
+Mt. Pleasant, TX => within 25 miles of Mount Pleasant* | -
+Texas land near Waco => within 25 miles of Waco* | -
+kindly show me something nice, please => - | -
+I farm around Sunray, want land near Dumas => within 25 miles of Dumas* | farm around sunray
+Lost our lease near Junction, now want Hutto => within 25 miles of Hutto* | lost our lease near junction
+Our church in Pflugerville wants 20 acres in Hutto => 20+ acres; within 25 miles of Hutto* | our church in pflugerville
+Broker in Midland here, land near Big Spring => within 25 miles of Big Spring* | broker in midland
+Buyer is out of Austin, wants 50 acres near Lockhart => 50+ acres; within 25 miles of Lockhart* | -
+Looked at Burnet County, now want Lampasas => within 25 miles of Lampasas* | looked at burnet county
+We run a camp outside Medina, want land near Hutto => within 25 miles of Hutto* | run a camp outside medina
+We have a project in Willacy County and want 3,000 acres next to it => 3,000+ acres; Willacy County | -
+40 acres in Jones County. Close to Abilene is a plus. => 40+ acres; Jones County | close to abilene is a plus
+i work at the plant in Bay City and need 3 to 5 acres => 3-5 acres | work in bay city
+move my dad out of Dallas to a few acres near Canton => within 25 miles of Canton (Van Zandt County)* | a few acres
+We're moving our shop out of Houston to Brenham, 5 acres => 5+ acres; within 25 miles of Brenham* | -
+moving out of Austin => - | moving out of austin
+nowhere near Houston, out of Harris County too => not in the Houston region (9 counties); not in Harris County | -
+out toward Marfa => within 25 miles of Marfa (Presidio County)* | -
+land from Waco toward Hillsboro => - | waco toward hillsboro
+nothing toward San Marcos or Kyle => - | nothing toward san marcos or kyle
+near Altair or Eagle Lake => within 25 miles of Eagle Lake (Colorado County)* | near altair
+in Mills County, would look at Comanche too => Mills County; or within 25 miles of Comanche (Comanche County)* | -
+Pharr or Donna would be best because of the bridge => within 25 miles of Pharr or Donna* | bridge
+Near Hutto. Taylor would be our second choice. => within 25 miles of Hutto or Taylor (Williamson County)* | -
+an acre or two near Pittsburg => 1-2 acres; within 25 miles of Pittsburg (Camp County)* | -
+10 or 15 acres => 10-15 acres | -
+near LaGrange or De Kalb => within 25 miles of La Grange (Fayette County) or DeKalb (Bowie County)* | -
+near Mc Gregor => within 25 miles of McGregor* | -
+Owns in Hays, so show me anything but Hays => not in Hays County | in hays, owns
+near Mason but not in Mason => - | not in mason, near mason
+nothing within 10 miles of anywhere near Waco => at least 10 miles from Waco | -
+within 5 miles of any part of Waco => within 5 miles of Waco | -
+within 5 miles of anywhere in Bell County => - | within 5 miles of bell county"""
+_odd31 = []
+for _s31, _w31 in (x.split(" => ") for x in _TOWN31.split("\n")):
+    _p31 = _cr31.parse(_s31)
+    _g31 = ("; ".join(x.replace(" (no distance named)", "*") for x in _p31["understood"] if "use not stated" not in x)
+            or "-") + " | " + (", ".join(_p31["ignored"]) or "-")
+    if _g31 != _w31:
+        _odd31.append(f"{_s31} => {_g31}")
+check(not _odd31, f"{_TOWN31.count(' => ')} ways of naming a place, or something that is not read: each is told as it "
+                  f"is taken ({_odd31[:3]})")
+_names31 = _se31.places()
+check(len(_names31) >= 1227 and _names31["salado"][2] < 5000 <= _names31["waco"][2]
+      and _se31.county_of("salado") == "Bell" and [_cr31.parse(f"near {x}, Texas")["circle"] for x in (
+          "Oak Ridge", "Nowhereville")] == [None, None],
+      f"every city and town of the layer has its place, {len(_names31):,} of them")
+# thirteen tracts six miles apart, the seventh in Waco
+_got31 = _met31("county", [f"'{c}'" for c in ["Coryell"] * 3 + ["McLennan"] * 7 + ["Limestone"] * 3], (
+    "300 acres near Waco", "west of Waco", "far east of Waco", "300 acres 5 to 10 miles east of Waco",
+    "within 6 miles of Waco or 3 miles of Hallsburg", "Limestone County or Waco", "near Waco in Limestone County",
+    "near Waco in Coryell County", "eastern half of Limestone County", "300 acres not near Waco"), west=-97.88)
+check(list(_got31.values()) == [[*range(3, 12)], [3, 4, 5, 6, 7], [*range(1, 14)], [8], [6, 7, 8, 9],
+                                [*range(3, 14)], [11], [3], [13], [*range(1, 14)]],
+      f"...and lists the tracts within 25 miles of it, on its side, or in a county that would do as well ({_got31})")
+_t31 = [t.label for q in ("Waco or Bell County", "within 9 miles of Waco or 3 miles of Hallsburg", "SW of Waco")
+        for t in _cr31.terms(_cr31.parse(q)) if "Waco" in t.label]
+check(_t31 == ["in Bell or within 25 miles of Waco",
+               "within 9 miles of Waco or within 3 miles of Hallsburg (McLennan County)", "within 25 miles of Waco",
+               "southwest of Waco"],
+      f"...a place is one requirement where the search says why a tract is left out ({_t31})")
+_got31 = {}
+for _s31 in ("300 acres near Waco or Temple", "Waco or Bell County", "west of Waco", "northern Bell County",
+             "between Waco and Temple"):
+    for _a31 in ({"bbox": [-98, 31, -97, 32]}, {"circle": [-97, 31, 10]}):
+        _p31 = _cr31.parse(_s31); _cr31.inside(_p31, _a31)
+        _got31.setdefault(_s31, set()).add((*(bool(_p31[k]) for k in ("near_any", "sides", "counties")), "; ".join(
+            x for x in _p31["understood"] if "use not" not in x and "acres" not in x)))
+        if {k: _p31[k] for k in ("bbox", "circle") if _p31[k]} != _a31:
+            _got31[_s31].add("another area")
+check(list(_got31.values()) == [
+    {(False, False, False, "")}, {(True, False, True, "Bell County; or within 25 miles of Waco (no distance named)")},
+    {(False, False, False, "")}, {(False, True, True, "the northern half of Bell County; Bell County")},
+    {(False, False, False, "")}],
+      f"an area drawn on the map takes the place of a town, of its side and of a band, and narrows a county ({_got31})")
+_p31 = _cr31.parse("300 acres near Waco or Temple"); _p31["near_any"].clear(); _p31["understood"].clear()
+check(len(_cr31.parse("300 acres near Waco or Temple")["near_any"]) == 2, "what one search changes no other one reads")
+_was31 = {k: v for k, v in _cr31.parse("300 acres in Bell County").items() if k not in ("near_any", "sides")}
+check(not _cr31.read_otherwise(_was31, _cr31.parse("300 acres in Bell County"))
+      and _cr31.read_otherwise(_was31, _cr31.parse("300 acres near Salado")) == (
+          "no longer asked: Bell County; asked now: within 25 miles of Salado (Bell County) (no distance named)"),
+      "a saved search that an older reader read asks for the same where only the newer keys are missing")
+# a long text is read whole once, and its parts as far as the budget goes; what is not looked at is said
+import unittest.mock as _mk31                                              # noqa: E402
+import leftover as _lo31                                                   # noqa: E402
+_long31 = " ".join(f"We would like a gazebo number {w} and a parrot {w} beside it, for our {w} uncle."
+                   for w in ("red blue green white black brown violet orange silver golden pink grey round square tall "
+                             "short wide narrow deep shallow loud quiet early late").split())
+_rules31, _seen31 = _cr31._read, []
+with _mk31.patch.object(_cr31, "_read", lambda t: (_seen31.append(len(t)), _rules31(t))[1]):
+    _p31 = _cr31._parsed(_long31 + " 300 acres near Waco.")
+check(len(_p31["ignored"]) <= _lo31.SHOWN + 1 and re.search(r"more parts? of the text", _p31["ignored"][-1])
+      and sum(_seen31) <= _lo31.LETTERS + 3 * len(_long31) and _p31["acres_min"] == 300 and _p31["circle"],
+      f"a text of {len(_long31):,} letters is read within its budget ({sum(_seen31):,} letters), and told in "
+      f"{len(_p31['ignored'])} parts ({_p31['ignored'][-1]!r})")
+
 # side by side with another requirement each is read as it is alone, a "no" beside it or not
 _ASK31: dict = {
     "flat": {"slope_max_pct": 3.0}, "no floodplain": _DRY31, "outside city limits": _OUT31,
@@ -62700,7 +62908,7 @@ for (_a31, _x31), (_b31, _y31), _j31 in _it31.product(
         continue
     if _j31 == " and " and (_a31.startswith("no ") or _a31 == "without buildings"):
         continue                                             # what an "and" after a "no" means is held above
-    _n31 += 1; _g31 = _told31(_a31 + _j31 + _b31)[0]
+    _n31 += 1; _g31 = _told31(_a31 + _j31 + _b31, _read31)[0]
     if _g31 != {**_x31, **_y31}:
         _odd31.append((_a31 + _j31 + _b31, _g31))
 check(not _odd31, f"{_n31:,} pairs of requirements are each read as it is alone, whatever joins them ({len(_odd31)} "
@@ -62710,8 +62918,8 @@ _NAME31: dict = {
     "no trailer parks nearby": "no trailer parks nearby", "not on a busy road": "not on a busy road",
     "no water wells": "no water wells", "no mineral rights needed": "no mineral rights needed",
     "no later than June": "no later than june", "not landlocked": "not landlocked", "with natural gas": "natural gas",
-    "near a creek": "creek", "with road frontage": "road frontage", "in Mason": "in mason",
-    "hays, comal, guadalupe": "hays, comal, guadalupe", "travis": "travis", "no rush": "", "sewer is not optional": "",
+    "near a creek": "near a creek", "with road frontage": "road frontage",
+    "freestone is not": "freestone is not", "no rush": "", "sewer is not optional": "",
     "no exceptions": "", "no maximum": "", "zoned or unzoned": "zoned or unzoned"}
 _odd31 = {s: t for s, want in _NAME31.items() if (t := _told31(s)[1]) != want}
 check(not _odd31 and _told31("no rush, water and sewer") == (
@@ -62773,7 +62981,7 @@ _THING31: dict = {
 _ways31 = _WAYS31.replace("\n", "|").split("|"); _odd31, _n31 = [], 0
 for _i31, _w31 in enumerate(_ways31):
     for _t31 in [*_THING31][_i31 % 4::4]:
-        _s31 = "flat, " * (_t31 != "flat land") + re.sub(r"\bX\b", _t31, _w31); _p31 = _cr31.parse(_s31); _n31 += 1
+        _s31 = "flat, " * (_t31 != "flat land") + re.sub(r"\bX\b", _t31, _w31); _p31 = _read31(_s31); _n31 += 1
         _k31 = _THING31[_t31]; _k31, _v31 = _k31 if isinstance(_k31, tuple) else (_k31, None)
         _got31 = _p31.get(_k31)
         if _k31 == "counties":
@@ -62801,7 +63009,7 @@ _TEMPLATE31: dict = {
     "slope_max_pct": ("not {} flat",), "min_tree_pct": ("not {} wooded",), "homestead": ("no {} homestead",),
     "require_oz": ("not {} in an opportunity zone",), "use_stated": ("not {} residential",)}
 _odd31 = [s for k, forms in _TEMPLATE31.items() for f in forms for w in _FILL31
-          if (p := _cr31.parse(s := f.format(w)))[k] or not p["ignored"] and all(
+          if (p := _read31(s := f.format(w)))[k] or not p["ignored"] and all(
               v == _BASE31[x] for x, v in p.items() if x not in ("text", "understood", "region_label"))]
 check(not _odd31, f"{len(_FILL31)} words that say nothing of it, each between a \"no\" and what it refuses in "
                   f"{sum(map(len, _TEMPLATE31.values()))} sentences, turn none round ({_odd31[:5]})")
@@ -62851,9 +63059,9 @@ _MIX31: list = [
     ("600k max", {"max_land_value": 6e5}, ""), ("6k/ac or less", {"max_price_per_acre": 6000.0}, ""),
     ("price per acre under 1500", {"max_price_per_acre": 1500.0}, ""),
     ("Houston-area suburbs", {"counties": _cr31.REGIONS["houston"]}, ""),
-    ("tired old farms in Bell County", {"counties": ["Bell"]}, ""),
+    ("tired old farms in Bell County", {"counties": ["Bell"]}, "tired old farms"),
     ("owned by the same family for twenty years", {"min_tenure_years": 20.0}, ""),
-    ("near Salado", {}, "near salado"), ("in Ozona", {}, "in ozona"), ("near the coast", {}, "near the coast"),
+    ("in Ozona", {}, "in ozona"), ("near the coast", {}, "near the coast"),
     ("near a data center", {}, "near a data center"), ("a warehouse near homes", {"use": "industrial"}, "near homes"),
     ("with a homestead", {"homestead": True}, ""), ("land for a homestead", {}, "homestead")]
 _odd31 = [(s, g, t) for s, w, i in _MIX31 for g, t in [_told31(s)] if g != w or i not in t or bool(i) != bool(t)]
@@ -62872,11 +63080,22 @@ _AC31 = {
     "one acre-foot of water": (None, None)}
 _odd31 = {s: got for s, want in _AC31.items() if (got := ((p := _cr31.parse(s))["acres_min"], p["acres_max"])) != want}
 check(not _odd31, f"...and a size: sections, words, shorthand, and beside a distance ({_odd31})")
+_odd31 = [round(_se31._nearest((-97.0, 31.0), x), 2) for x in ([(-97.0, 35.0), (-97.0, 32.0)], [(-98.0, 31.0)])]
+check(_odd31 == [69.05, 59.29], f"a place is told as nearer to one than to another in miles, both ways ({_odd31})")
+_odd31 = []
+for _k31, _v31 in (("bbox", [1, 2, 3]), ("circle", [1, 2]), ("away_from", [[1, 2]]), ("near_any", [[1, 2, 3, 4]]),
+                   ("sides", [[1, 2, 3]])):
+    try:
+        _cr31.where_sql({**_BASE31, _k31: _v31})
+        _odd31.append(_k31)
+    except ValueError as _e31:
+        _odd31 += [] if "needs" in str(_e31) and _k31 in str(_e31) else [(_k31, str(_e31))]
+check(not _odd31, f"a profile whose place lacks a number, or has one too many, is refused by its name ({_odd31})")
 
-# 5,985 sentences, most of them written in order to mislead the reader, 1,100 by AI agents that had not seen its rules
-# (500 of these as people search), with all that is read of each:
-# [the sentence, what parse() sets otherwise than for "x", and, where that is known to be wrong, what it says]. A
-# change that reads one otherwise shows here; where it reads it better, the row is written anew.
+# 7,296 sentences, most of them written in order to mislead the reader, 1,520 by AI agents that had not seen its rules
+# (500 of these as people search), with all that the rules read of each: [the sentence, what they set otherwise than for
+# no words at all, and, where that is known to be wrong, what it says]. A change that reads one otherwise shows here;
+# where it reads it better, the row is written anew.
 import gzip as _gz31                                                       # noqa: E402
 with _gz31.open(os.path.join(_REPO, "platform", "etl", "golden", "search_sentences.json.gz"), "rt",
                 encoding="utf-8") as _fh31:
@@ -62885,6 +63104,8 @@ with _gz31.open(os.path.join(_REPO, "platform", "etl", "golden", "search_sentenc
 _CHIP31 = dict(x.split("=") for x in (
     "use=^use: ;load_mw=MW;water_afy=acre-ft;acres_min=acres;acres_max=acres;counties=County|region: "
     ";not_counties=not in ;bbox=^between ;circle=^within .* miles? of ;away_from=miles? from "
+    ";near_any=within .* miles? of ;near_or_counties=^or within "
+    ";sides=(?:north|south|east|west)(?:east|west)?(?:ern)? (?:of|half|quarter) "
     ";transmission_max_mi=transmission within;transmission_min_kv=kV transmission;exclude_line=no HV transmission line"
     ";substation_max_mi=substation within;interstate_max_mi=interstate within;highway_max_mi=highway"
     ";exit_max_mi=exit within;rail_max_mi=rail;airport_max_mi=airport within;fiber_max_mi=fiber"
@@ -62900,7 +63121,7 @@ _CHIP31 = dict(x.split("=") for x in (
     ";min_strategy_score=score " + "".join(f";{t}_min_mi=at least .* mi from " for t in _se31.THINGS)).split(";"))
 _base31, _odd31, _dumb31 = json.loads(json.dumps(_BASE31)), [], []
 for _s31, _w31, *_ in _held31:
-    _p31 = _cr31.parse(_s31)
+    _p31 = _read31(_s31)
     _g31 = {k: v for k, v in json.loads(json.dumps(_p31)).items()
             if k not in ("text", "understood", "region_label") and v != _base31[k]}
     if _g31 != _w31:
@@ -62913,11 +63134,18 @@ for _s31, _w31, *_ in _held31:
                     "highway_max_mi", 0.25) and not any(abs(x - _v31) < 0.006 * max(1, _v31) for x in _n31)):
                 _dumb31.append((_k31, _v31, _s31[:80]))
 _known31 = sum(len(r) == 3 for r in _held31)
-check(not _odd31 and len(_held31) >= 5985 and _known31 <= 61,
+check(not _odd31 and len(_held31) >= 7296 and _known31 <= 55,
       f"{len(_held31):,} sentences are read as they were when each was looked at, {_known31} of them known to be "
       f"misread ({len(_odd31)} otherwise: {_odd31[:3]})")
 check(not _dumb31, f"...and all that is read of them is told in the chips, with its figure ({len(_dumb31)} are not: "
                    f"{_dumb31[:4]})")
+with _gz31.open(os.path.join(_REPO, "platform", "etl", "golden", "search_unread.json.gz"), "rt",
+                encoding="utf-8") as _fh31:
+    _named31 = json.load(_fh31)
+_odd31 = [(s, got, want) for s, want in _named31 if (got := _cr31.parse(s)["ignored"]) != want]
+check(not _odd31 and len(_named31) >= 1609,
+      f"...and in {len(_named31)} of them, half of those ordinary searches, what no rule reads is named as it was when "
+      f"each was looked at ({len(_odd31)} otherwise: {_odd31[:3]})")
 
 
 def _asked31(said: str) -> dict:
@@ -62944,7 +63172,10 @@ _apart31 = [(f"{_h31}|{_x31}", _asked31(_h31.format(_x31))) for _x31 in (
 check(not _apart31, f"27 ordinary phrases read the same among ordinary words ({len(_apart31)} do not: {_apart31[:3]})")
 # (a busy portal's other patterns push the search's out of the 512 that the standard module keeps; compiled anew they
 # would take a sixth of a second)
+for _s31, *_ in _held31[::40]:
+    _cr31.parse(_s31)
 _kept31 = _se31.re._kept.cache_info() if hasattr(_se31.re, "_kept") else None
+_cr31._parsed.cache_clear()
 for _n31 in range(600):
     re.compile(f"another pattern {_n31}")
 for _s31, *_ in _held31[::40]:
@@ -62952,7 +63183,9 @@ for _s31, *_ in _held31[::40]:
 check(_kept31 is not None and _se31.re._kept.cache_info().misses == _kept31.misses,
       f"once compiled, the search's patterns stay ({_kept31}), whatever else the process compiles")
 del _ASK31, _DENY31, _NO31, _PLACE31, _AC31, _WANT31, _forms31, _odd31, _got31, _held31, _NAME31, _MIX31, _ways31
-del _CHIP31, _dumb31, _near31, _apart31
+del _CHIP31, _dumb31, _near31, _apart31, _TOWN31, _named31, _long31, _names31
+
+
 
 
 # ---------------------------------------------------------------- lots by the rule of the place (2026-12-29)

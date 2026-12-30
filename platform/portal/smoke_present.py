@@ -410,7 +410,8 @@ def told(mode):
         a[path] = d = present.scrub_response(d, path.partition("?")[0]) if mode and isinstance(d, dict) else d
         for key, x in texts(d, "a line"):
             for t, ps in PARTS.items():
-                if any(p in x for p in ps):
+                # (a search names one by one the parts of its sentence that it did not read, each in the asker's words)
+                if any(p in x for p in ps) and not (key == "ignored" and x != t and x in t):
                     (out["whole"][t] if t in x else out["cut"]).append(path.replace(at, "") + " " + key)
             out["marked"] += present.NOT_SHOWN in x; out["late"] += [path + " " + key] * ("the heath road" in x)
     s, r = a[at], a[at + "/research"]; A.x("update sites set readiness=1, snapshot_json=null where id=?", (sid,))
@@ -1186,8 +1187,8 @@ class Room:
         self.held("12,000 meet it" in str(said) and "in the counties before Dallas" in str(said),
                   f"a run whose list was cut says how far it was compared ({said})")
         said = self.look("#/search/" + urllib.parse.quote(ASK_LINE))["lines"]; said = said[:said.index("The tracts")]
-        want = ([f"1 condition {NOT_SHOWN}", f"not read: 1 word {NOT_SHOWN}"] if self.dev
-                else ["pipeline within 5 mi", "not read: mineral"])
+        want = ([f"1 condition {NOT_SHOWN}", f"not read: 2 parts {NOT_SHOWN}"] if self.dev
+                else ["pipeline within 5 mi", "not read: mineral rights, gas"])
         self.held(all(any(w in x for x in said) for w in want),
                   f"a search says of each of its conditions that it was applied, shown or not ({said[:12]})")
         st.slow("/api/search"); st.ev(f"location.hash = '#/search/' + encodeURIComponent({json.dumps(ASK)}); true")
@@ -2289,10 +2290,12 @@ def of_a_text(check) -> None:
                      **({} if told[p.OILFIELD] is None else {"left_out": ["text"]})} for k, t, *told in _ALERTS]
             check(rows == want and p.scrub({"alerts": rows})["alerts"] == want,
                   f"{mode}: an alert names its search whole, and a paper's findings one by one ({rows})")
-            read = {"understood": ["50+ acres", "pipeline within 5 mi"], "ignored": ["mineral", "mill"]}
-            got = p.unsaid(read)
-            check(got == ({} if p.OILFIELD else {"understood": 1, "ignored": 1}),
-                  f"{mode}: a search says how much of its sentence is not shown ({got})")
+            read = {"understood": ["50+ acres", "pipeline within 5 mi"],
+                    "ignored": ["mineral", "mill", "a mill beside the pipeline and a pond"]}
+            got = [p.unsaid(read), p.scrub({"profile": read})["profile"]["ignored"]]
+            check(got == ([{}, read["ignored"]] if p.OILFIELD else [{"understood": 1, "ignored": 2}, ["mill"]]),
+                  f"{mode}: a search says how much of its sentence is not shown, and tells each part whole or not at "
+                  f"all ({got})")
 
 
 def of_a_paper(check) -> None:
@@ -2422,7 +2425,7 @@ def watched(check) -> None:
           "that no monitor has run at all is said on the data's page alone, and how a presentation's is started "
           f"({d['never']})")
     asked = ["50 acres or more in Bell county with mineral rights", "at least 50 acres in Bell county"]
-    check(d["others"] == [[1, asked, [["mineral"], []]]] * 3,
+    check(d["others"] == [[1, asked, [["mineral rights"], []]]] * 3,
           "a search that reads as another customer's is answered with its own sentence and what was not read of it "
           f"({d['others']})")
     check(d["before"] == [[None, [], 1, ["listed", "matched"]], [2, ["matched", "qualified", "tier1"], None, []],

@@ -15,11 +15,19 @@ from a highway" was dropped without a word. This module reads the sentence first
 The sentence is first said again in the few forms that the rules know ("we've ruled out sewer", "sewer is off the table"
 and "sewer? pass" as a "no" ahead of it; "nothing outside Bell County or under 20 acres" as two), and then each rule
 asks for its thing. It reaches as far as its lists of words: the ways to say "no" (_NO, _AVOIDS, _SAID, _LIGHTS,
-_OUTRIGHT, _UNASKED), the things (THINGS, RID, USES, _KINDS) and the places (REGIONS, the counties, the cities). A new
-way of refusing may still be read as asked for, and a wish of which no list knows a word ("absentee owners") go
-untold: of 200 sentences that an AI agent wrote without sight of the rules, 13 were read as their opposite in some part
-(59 before this module) and 33 lost some part without a word (110). Those causes were mended afterwards; the next writer
-will find others.
+_OUTRIGHT, _UNASKED), the things (THINGS, RID, USES, _KINDS) and the places (REGIONS, the counties, and the 1,227 cities
+and towns of cities.geojson). A new way of refusing may still be read as asked for: of 200 sentences that an AI agent
+wrote without sight of the rules, 13 were read as their opposite in some part (59 before this module) and 33 lost some
+part without a word (110). Those causes were mended afterwards; the next writer will find others. A wish of which no
+list knows a word is named by leftover.py.
+
+A place is read as it is commonly said. Without a distance ("near Marfa", "300 acres Waco", "30 minutes from Temple") it
+is NEAR_MI miles about the middle of the town, and the chip says that no distance was named; "west of Fort Worth" is
+that side of it; two places are either of them, or the band between them; "in Parker or Wise" is two counties without
+the word. A name that is a word of the language as well ("Happy", "West") wants its capital letter, one that is first a
+county's ("Rusk") the company of a town near it, and where the one who asks lives, works or was is not where the land is
+to be ("I grew up in Pampa, find me something near Canadian"). What stays open is named as not read, not guessed: "north
+of Travis County", "near Cameron" (a county and a town far apart), "nothing toward Kyle".
 
     s = Sentence("300 acres, no rail line within 2 miles, not in Travis County, no sewer needed")
     s.far.berth          {"rail": 2.0}
@@ -27,7 +35,7 @@ will find others.
     s.asks(r"sewer")     None: it is not asked for, and is named as not read
 """
 from __future__ import annotations
-import functools, json, os, types
+import functools, json, math, os, types
 from typing import NamedTuple
 import kept_patterns as re
 
@@ -196,6 +204,11 @@ _FAR_OFF = (r"(?:(?:(?:too|very|that|all that|so|really|real) )?far"
 _FAR_FROM = (rf"(?:{_FAR_OFF} (?:away |off |out )?from|(?:(?:stay|keep|get)(?:t?ing)? )?(?:(?:way|well) )?away from"
              rf"|(?:{_FAR_OFF}|way|well|much) (?:outside(?: of)?|out of)"
              r"(?! (?:of )?(?:the |any |an? )?(?:big )?(?:city|cities|towns?|limits|etj|municipal)\b))")
+_SHORT_DRIVE = (r"\b(?:(?:an?|within an?|just an?) )?(?:(?:short|quick|easy|reasonable) "
+                r"(?:drive|commute|hop|ride|trip) (?:from|to|of|into|away from|out of)"
+                r"|(?:within (?:just )?an? few (?:short )?(?:miles?|minutes?|mins?) of"
+                r"|few (?:short )?(?:miles?|minutes?|mins?) (?:from|away from|off|past"
+                r"|(?:outside(?: of)?|out of)(?! (?:town|(?:the )?city)\b))))\b")
 _LOATH = re.compile(r"\b(?:without|(?:hat|dislik)(?:e|es|ing)|(?:sick|tired|weary|leery|afraid) of)"
                     r"(?: (?:being|getting|going|having|to|be|go|get|have|it|its|us|when|that|is|are|it's|that's"
                     rf"|land|anything|tracts?|sites?))* {_FAR_FROM}")
@@ -417,8 +430,9 @@ _AFTER_CITY = (rf"(?![\w'-])(?!(?:\s+(?!{_ON})[\w'-]+){{0,3}}"
 
 # -- where --
 @functools.lru_cache(maxsize=1)
-def _places() -> dict:
-    """{name: (lon, lat, population)} of every city and town, read once a process: the file is 16 MB."""
+def places() -> types.MappingProxyType:
+    """{name: (lon, lat, population, the name as it is spelled)} of every city and town, read once a process (the file
+    is 16 MB), and read-only, since every caller shares it."""
     out = {}
     try:
         with open(CITIES, encoding="utf-8") as fh:
@@ -430,30 +444,170 @@ def _places() -> dict:
                     pop = 0
                 g = f["geometry"]; rings = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
                 pts = [q for poly in rings for q in poly[0]]
-                name = str(p.get("NAME") or "").strip().lower()
+                said = str(p.get("NAME") or "").strip(); name = said.lower()
                 if name and (name not in out or pop > out[name][2]):
-                    out[name] = (sum(q[0] for q in pts) / len(pts), sum(q[1] for q in pts) / len(pts), pop)
+                    out[name] = (sum(q[0] for q in pts) / len(pts), sum(q[1] for q in pts) / len(pts), pop, said)
     except OSError:
         pass
-    return out
+    return types.MappingProxyType(out)
 
 
 @functools.lru_cache(maxsize=1)
 def cities() -> types.MappingProxyType:
-    """The places of 5,000 or more, read-only, since every caller shares it."""
-    return types.MappingProxyType({name: at for name, at in _places().items() if at[2] >= 5000})
+    """The places of 5,000 or more, read-only as well."""
+    return types.MappingProxyType({name: at for name, at in places().items() if at[2] >= 5000})
+
+
+# places whose name is a word as well: they want their capital letter ("near Happy"), or the State's name behind them
+_A_WORD = set("bells blanket blossom buffalo cactus carbon china combine cool cottonwood cove domino early earth"
+              " easton fairfield frost happy hart hooks impact industry jolly junction lawn meadow midway miles"
+              " mustang novice onalaska orchard panhandle paradise plains poetry point ranger retreat rice rule"
+              " sanctuary spur staples sundown tool trinity turkey uncertain van wells west wink winters"
+              " canyon center commerce converse fate groves humble mission post prosper".split())
+# and those that a creek, a wood or a street is more often called: they want the State's name
+_A_CREEK = {"bear creek", "jones creek", "oyster creek", "indian lake", "pine forest", "pine island", "oak valley",
+            "pleasant valley", "sandy point", "south mountain", "east mountain", "riverside", "lakeside city",
+            "oak grove", "pecan hill", "spring valley", "shady shores", "union valley", "plains"}
 
 
 @functools.lru_cache(maxsize=1)
 def _small_towns() -> tuple:
     """The smaller places' names, as a pattern, and the same without those that are words ("Happy", "Early")."""
-    names = [x for x in _places() if x not in cities() and x not in REGIONS] or ["\0"]
-    words = set("bells blanket blossom buffalo cactus carbon china combine cool cottonwood cove domino early earth"
-                " easton fairfield frost happy hart hooks impact industry jolly junction lawn meadow midway miles"
-                " mustang novice onalaska orchard panhandle paradise plains poetry point ranger retreat rice rule"
-                " sanctuary spur staples sundown tool trinity turkey uncertain van wells west wink winters".split())
+    names = [x for x in places() if x not in cities() and x not in REGIONS] or ["\0"]
     return tuple("(?:" + "|".join(re.escape(x) for x in sorted(some, key=len, reverse=True)) + ")"
-                 for some in (names, [x for x in names if x not in words] or ["\0"]))
+                 for some in (names, [x for x in names if x not in _A_WORD] or ["\0"]))
+
+
+@functools.lru_cache(maxsize=1)
+def _short_names() -> tuple:
+    """The places whose name begins with a word that is written short, {("ft", "stockton"): "fort stockton"}, and the
+    pattern of what follows it."""
+    names = {(short, x[len(whole) + 1:]): x for short, whole in (("ft", "fort"), ("mt", "mount"), ("st", "saint"))
+             for x in places() if x.startswith(whole + " ")}
+    return names, "|".join(sorted({re.escape(x) for _, x in names}, key=len, reverse=True)) or "\0"
+
+
+@functools.lru_cache(maxsize=1)
+def _in_two_words() -> tuple:
+    """The names that are written in one word or in two, as {how else: the name as it is spelled}, and their pattern:
+    "De Kalb" for DeKalb, "LaGrange" for La Grange."""
+    small = "de|la|le|el|mc|van|del"; names: dict = {}
+    for name, at in places().items():
+        if m := re.match(rf"({small})( ?)(?=[a-z]{{3}})", name):
+            if m[2] or at[3][m.end():m.end() + 1].isupper():
+                names[m[1] + ("" if m[2] else " ") + name[m.end():]] = at[3]
+    names = {k: v for k, v in names.items() if k not in places()}
+    return names, "|".join(sorted(map(re.escape, names), key=len, reverse=True)) or "\0"
+
+
+def _full_names(said: str) -> str:
+    """A text with the names of places as the list has them, its capital letters kept: "Ft. Stockton", "Mt Pleasant",
+    "San Antone", "the RGV", "De Kalb"."""
+    two, either = _in_two_words()
+    said = re.sub(rf"(?<![\w'-])(?:{either})(?![\w'-])", lambda m: two[m[0].lower()] if m[0][0].isupper()
+                  else two[m[0].lower()].lower(), said, flags=re.I)
+    names, rest = _short_names()
+
+    def whole(m) -> str:
+        name = names.get((m[1].lower(), m[2].lower()))
+        return (name[:-len(m[2])].title() if m[1][0].isupper() else name[:-len(m[2])]) if name else m[0]
+    said = re.sub(rf"(?<![\w$-])(?<!\d )(ft|mt|st)\b\.? ?(?=({rest})(?![\w'-]))", whole, said, flags=re.I)
+    for short, name in (("san antone", "San Antonio"), ("rgv", "Rio Grande Valley"),
+                        ("south padre(?! island)", "South Padre Island")):
+        said = re.sub(rf"\b{short}\b", lambda m, name=name: name if m[0][0].isupper() else name.lower(), said,
+                      flags=re.I)
+    return said
+
+
+@functools.lru_cache(maxsize=1)
+def _every_place() -> str:
+    """The pattern of every city's and town's name, the longest first, but for the REGIONS'."""
+    return "(?:" + "|".join(re.escape(x) for x in sorted((x for x in places() if x not in REGIONS), key=len,
+                                                         reverse=True) or ["\0"]) + ")"
+
+
+def _towns_in(said: str) -> frozenset:
+    """The places that a sentence may name and that only its own spelling can tell from other words, by the sentence as
+    it was typed: the smaller towns, and those that are words with their capital letter or the State's name behind them
+    ("near West, TX")."""
+    said = _full_names(said); low = "".join(c.lower() if len(c.lower()) == 1 else c for c in said); out: set = set()
+    shown = re.search(r"[a-z]{3}", said) is not None         # (a sentence all in capitals tells nothing by them)
+    for m in re.finditer(rf"(?<![\w-]){_every_place()}(?!\w|-(?!(?:ish|area|based)\b))", low):
+        name = m[0]; state = re.match(r",\s*(?:texas|tx)\b" if name == "west" else r",?\s+(?:texas|tx)\b",
+                                      low[m.end():m.end() + 9])
+        if name == "west" and re.match(r"\s+(?:texas|tx)\b", low[m.end():m.end() + 9]):
+            continue                                         # "near West Texas"
+        if state or name not in _A_CREEK and (name not in _A_WORD or shown and said[m.start()].isupper()):
+            out |= {name} if name in _A_WORD or name not in cities() else set()
+    for m in re.finditer(rf"(?<![\w'./&-])([nsew])\.? ({_windy()[1]})(?![\w'-])", low):   # "W. Columbia"
+        name = _windy()[0].get(m.group(1, 2))
+        if name and name not in cities():
+            out.add(name)
+    return frozenset(out)
+
+
+@functools.lru_cache(maxsize=1)
+def _county_lines() -> tuple:
+    """((name, its box, its outer rings) of every county), read once a process."""
+    out = []
+    try:
+        with open(COUNTIES, encoding="utf-8") as fh:
+            for f in json.load(fh)["features"]:
+                g = f["geometry"]; polys = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
+                rings = [poly[0] for poly in polys]; xs, ys = zip(*(q[:2] for r in rings for q in r))
+                out.append((f["properties"]["name"], (min(xs), min(ys), max(xs), max(ys)), rings))
+    except OSError:
+        pass
+    return tuple(out)
+
+
+@functools.lru_cache(maxsize=2_048)
+def county_of(town: str) -> str:
+    """The county that the middle of a city or town lies in, or ""."""
+    if town not in places():
+        return ""
+    x, y = places()[town][:2]
+    for name, (x0, y0, x1, y1), rings in _county_lines():
+        if x0 <= x <= x1 and y0 <= y <= y1:
+            inside = False
+            for ring in rings:
+                for (ax, ay, *_), (bx, by, *_) in zip(ring, ring[1:] + ring[:1]):
+                    if (ay > y) != (by > y) and x < (bx - ax) * (y - ay) / (by - ay) + ax:
+                        inside = not inside
+            if inside:
+                return name
+    return ""
+
+
+@functools.lru_cache(maxsize=512)
+def middle_of(county: str) -> tuple:
+    """The middle of a county's box, as (lon, lat)."""
+    return next(((x0 + x1) / 2, (y0 + y1) / 2) for name, (x0, y0, x1, y1), _ in _county_lines() if name == county)
+
+
+def place_at(x: float, y: float) -> str:
+    """The city or town whose middle lies at a point, as called() names it, or "the point on the map"."""
+    return next((called([name]) for name, at in places().items() if at[0] == x and at[1] == y), "the point on the map")
+
+
+def side_label(dx: float, dy: float, x: float, y: float) -> str:
+    """The side of a place in words: "north of Waco", "the northern half of Bell County"."""
+    way = {1: "north", -1: "south"}.get(int(dy), "") + {1: "east", -1: "west"}.get(int(dx), "")
+    county = next((name for name in county_names() if middle_of(name) == (x, y)), "")
+    if county:
+        return f"the {way}ern {'quarter' if dx and dy else 'half'} of {county} County"
+    return f"{way} of {place_at(x, y)}"
+
+
+def called(towns) -> str:
+    """The names of some cities and towns as they are spelled, joined by "or"; a smaller one, and one that has a
+    county's name but stands in another, with its county: "Salado (Bell County)"."""
+    out = []
+    for town in towns:
+        name, own = places()[town][3], county_of(town)
+        also = name.title() in county_names() and own != name.title() and places()[town][2] < 100_000
+        out.append(f"{name} ({own} County)" if own and (town not in cities() or also) else name)
+    return " or ".join([", ".join(out[:-1]), out[-1]] if out[1:] else out)
 
 
 @functools.lru_cache(maxsize=1)
@@ -488,9 +642,54 @@ def _plain() -> str:
                                    reverse=True)) + ")"
 
 
-def _one_way(t: str) -> str:
+@functools.lru_cache(maxsize=1)
+def _lone_counties() -> tuple:
+    """The counties whose name no town and no region bears, and those of them that are no other word."""
+    lone = frozenset(c.lower() for c in county_names()) - places().keys() - REGIONS.keys() - _ELSEWHERE
+    return lone, lone - _WORDS
+
+
+# the names of counties that places without a city government bear in other ones: Hunt in Kerr County, Stonewall in
+# Gillespie, Medina in Bandera, Crosby and Hockley in Harris
+_ELSEWHERE = {"crosby", "fannin", "hockley", "hunt", "lamar", "medina", "milam", "moore", "stonewall"}
+
+
+def _names_typed(said: str) -> frozenset:
+    """The counties of _WORDS that a sentence, as it was typed, writes as names: "in Bell"; "a bell" is none."""
+    if not re.search(r"[a-z]{3}", said):
+        return frozenset()                                   # (all in capitals, or without letters)
+    return frozenset(m[0].lower() for m in re.finditer(rf"\b(?:{'|'.join(sorted(_WORDS))})\b", said, re.I)
+                     if m[0][0].isupper()) & _lone_counties()[0]
+
+
+def _counties_alone(t: str, typed: frozenset) -> str:
+    """The sentence with the word that a county, or a list of them, goes without where no town can be meant: "in
+    Gillespie", "in Parker or Wise", "Mason, Kimble or Menard, 300 acres", and "in Bell" where `typed` holds it."""
+    county = _names()[0]; lone, plain = _lone_counties()
+
+    runs: list = []; out, end = "", 0
+    for m in re.finditer(rf"\b{county}\b", t):
+        if runs and re.fullmatch(_AND, t[runs[-1][-1].end():m.start()]):
+            runs[-1].append(m)
+        else:
+            runs.append([m])
+    for run in runs:
+        while run and not (lead := re.search(
+                r"\b(?:in|inside|across|throughout|still|either)\s+$|^ $|[,;.:] $|\bacres $",
+                (" " * (run[0].start() < 14) + "x" * (run[0].start() >= 14)
+                 + t[max(1, run[0].start() - 14):run[0].start()]))):
+            run.pop(0)
+        if not run or not re.match(rf"\s*(?:$|[,;.()?!]|\d|{_ON})", t[run[-1].end():]):
+            continue
+        names = {m[0] for m in run}
+        if (lone if run[1:] else plain | typed if lead[0].startswith("in") else plain) & names:
+            out += t[end:run[-1].end()] + (" counties" if run[1:] else " county"); end = run[-1].end()
+    return out + t[end:]
+
+
+def _one_way(t: str, typed: frozenset = frozenset()) -> str:
     """The sentence with its places said one way: "Ft. Worth", "Dallas/Fort Worth", "Bell & McLennan Cos.",
-    "counties: Bell, Falls", "Harris County is out", "the Austin ETJ", "near but not in Austin"."""
+    "counties: Bell, Falls", "Harris County is out", "the Austin ETJ", "near but not in Austin", "in Gillespie"."""
     county, region, city = _names(); every = rf"(?:{region}|{county}|{city})\b"
     t = re.sub(rf",?\s*\bif not (?=(?:in |near )?(?:the )?{every}|more\b|bigger\b|larger\b)", " or ",
                re.sub(r"\bwhy not\b", " ", t))
@@ -502,7 +701,7 @@ def _one_way(t: str) -> str:
     several = rf"{county}(?: county)?(?:{_AND}{county}\b(?: county)?)*"
     t = re.sub(r"(?<=[a-z.]) ?& ?(?=[a-z]{3})", " and ",
                re.sub(r"\band ?/ ?or\b|(?<=[a-z]{3})/(?=[a-z]{3})", " or ", t))
-    t = re.sub(r"\bft\b\.? (?=worth\b)", "fort ", t)
+    t = re.sub(r"\bcorpus\b(?! christi)", "corpus christi", re.sub(r"\bft\b\.? (?=worth\b)", "fort ", t))
     t = re.sub(rf"\b({every})-area\b(?: (?:suburbs?|towns?|cities|communit(?:y|ies)))?", r"\1 area", t)
     t = re.sub(rf"\b({every}) ?[/-] ?(?={every})", r"\1 or ", t)
     t = re.sub(r"(?<!\bbetween )\bdallas,? (?:(?:and|or) )?(?=fort worth\b)", "dallas-", t)
@@ -528,45 +727,503 @@ def _one_way(t: str) -> str:
     t = re.sub(rf"\b(?:near|close to|around|outside(?: of)?),? but not (?:in|inside|within) (?=((?:{region}"
                rf"|{city})\b))",
                r"near \1, not in ", t)
-    return re.sub(rf"\b((?:any|every)where in (?:the )?(?:{region}|texas|state)|all (?:of )?texas),? but (?:in )?"
-                  rf"(?=(?:the )?{every})", r"\1, not in ", t)
+    return _counties_alone(re.sub(rf"\b((?:any|every)where in (?:the )?(?:{region}|texas|state)|all (?:of )?texas),?"
+                                  rf" but (?:in )?(?=(?:the )?{every})", r"\1, not in ", t), typed)
 
 
-def _town(words: str, after: str = "", then: str = _AFTER_CITY) -> tuple:
-    """(the city that some words begin with, what follows it), or ("", …): "waco and" is Waco, "austin airport" is no
-    city."""
-    part = words.split(" ", 4)[:4]                           # (none has more than three)
+# (what may follow the name of a smaller town, which is more easily another thing's)
+_AFTER_TOWN = (r"(?![\w'-])(?=(?:,?\s+(?:texas|tx)\b\.?)?(?:\s+(?:area|region|vicinity)\b)?"
+               rf"\s*(?:$|[,;.()?!]|{_ON}|\d|(?:would|could|might|will|still|has|have|was|since|because|as|while|though"
+               r"|although|unless|until|due|if|so|when|works?|corridor|maybe|perhaps"
+               r"|preferably|ideally|especially|please|pls|thanks|also|too|instead)\b))")
+
+
+def _town(words: str, after: str = "", then: str = _AFTER_CITY, towns: frozenset = frozenset()) -> tuple:
+    """(the city, or the one of these towns, that some words begin with, what follows it), or ("", …): "waco and" is
+    Waco, "austin airport" is no city."""
+    part = words.split(" ", 4)[:4]                           # (none has more than four)
     for n in range(len(part), 0, -1):
         said = " ".join(part[:n]).rstrip(" .,"); rest = words[len(said):]
         # ("within 30 miles of austin williamson county": the city, and a county of its own)
         if said in cities() and re.match(then,
                                          re.sub(rf"\s+{_names()[0]}\s+count"
-                                                rf"(?:y|ies)\b.*", " ,", (rest + after)[:90])):
+                                                rf"(?:y|ies)\b.*", " ,", (rest + after)[:90])) or (
+                said in towns and re.match(_AFTER_TOWN, (rest + after)[:90])):
             state = re.match(r",?\s+(?:texas|tx)\b\.?", rest)
             return said, rest[state.end():] if state else rest
     return "", words
 
 
-def _towns(words: str, after: str = "") -> tuple:
-    """The same of a list: ([Waco, Temple], what follows) of "waco or temple, flat"."""
-    names: list = []; name, rest = _town(words, after)
+def _towns(words: str, after: str = "", towns: frozenset = frozenset(), either: bool = False) -> tuple:
+    """The same of a list: ([Waco, Temple], what follows) of "waco or temple, flat"; of one where any will do no
+    further than an "and"."""
+    names: list = []; name, rest = _town(words, after, towns=towns)
+    also = (r"\s*(?:,\s*(?:or\s+)?|or\s+)(?=[a-z])" if either else
+            r"\s*(?:,\s*(?:and\s+|or\s+)?|(?:and|or|nor)\s+)(?=[a-z])")
     while name:
-        names.append(name); also = re.match(r"\s*(?:,\s*(?:and\s+|or\s+)?|(?:and|or|nor)\s+)(?=[a-z])", rest)
-        if not also:
+        names.append(name); more = re.match(also, rest)
+        if not more:
             break
-        name, left = _town(rest[also.end():], after); rest = left if name else rest
+        name, left = _town(rest[more.end():], after, towns=towns); rest = left if name else rest
     return names, rest
 
 
-def _between(t: str) -> tuple:
+# How far out from its middle a place is read that is named without a distance ("near Waco"), as "between Waco and
+# Temple" is read with 25 miles on every side. The chip says so.
+NEAR_MI = 25.0
+_MARK = "qzplace"
+_WHEREABOUTS = (r"\b(?:in|inside|within|near|nearby|around|outside(?: of)?|(?:close|next) to"
+                r"|(?:out|up|down|over|right) by|towards?"
+                r"|(?:acres?|ac|land|acreage|tracts?|parcels?|property|ranch|farm|lots?|place|something|somewhere) by"
+                r"|(?:easy |good )?reach of|(?:driving|striking|commuting) distance (?:of|from|to)"
+                r"|(?:outskirts|edge|vicinity|suburbs|side|part|half|end|limits|etj) of"
+                r"|(?:north|south|(?:north|south)?(?:east|west)) of)\s+(?:(?:or|and)\s+)?")
+
+
+@functools.lru_cache(maxsize=1)
+def _regions() -> str:
+    """The pattern of the REGIONS' names and of the marks that _spots() sets."""
+    return rf"(?:{_names()[1]}|{_MARK}[a-z])"
+
+
+def _county_first(name: str) -> bool:
+    """Whether a name is more easily a county's than a town's: no town bears it, or a small one in another county."""
+    return name.title() in county_names() and (name not in places() or county_of(name) != name.title()
+                                               and places()[name][2] < 10_000)
+
+
+@functools.lru_cache(maxsize=1)
+def _no_town() -> str:
+    """The pattern of those names: in "hays, comal, guadalupe" Hays is a county, for no town is called Comal."""
+    return "(?:" + "|".join(sorted((c.lower() for c in county_names() if _county_first(c.lower())), key=len,
+                                   reverse=True) or ["\0"]) + ")"
+
+
+# the words behind which a bare name is the place asked for: "land Waco", "300 acres Waco", "looking for Waco"
+_LAND_OR_WISH = (r"acres?|ac|land|acreage|tracts?|parcels?|propert(?:y|ies)|sites?|ranch(?:es)?|farms?|lots?|homesites?"
+                 r"|something|anything|somewhere|anywhere|place|for sale|want|need|prefer|like|love|buy|show me|find"
+                 r"|give me|(?:what|how) about|take|try|consider(?:ing)?|eyeing|(?:could|can|might|may)(?: also"
+                 r"| even)? be"
+                 r"|(?:looking|look|searching|search|hunting|shopping|hoping|asking|market) (?:for|in|at)")
+_ONLY = (r"only|just|maybe|perhaps|possibly|mostly|mainly|preferably|ideally|strictly|really|say|like|definitely"
+         r"|absolutely"
+         r"|especially|specifically")
+
+
+# "Waco land", "Katy homesites", "Laredo warehouse site"; and the towns whose name tells of the land itself
+_ITS_LAND = (r"\s+(?:(?:industrial|commercial|residential|retail|rural|raw|vacant|undeveloped|warehouse|data ?center"
+             r"|hunting|recreational|development|farm|ranch|building|investment|lakefront|waterfront|open)\s+){0,2}"
+             r"(?:land|acreage|homesites?|ranchettes?|ranchland|farmland|pasture|dirt|real estate|sites?|lots?"
+             r"|listings?|industrial|commercial|residential|warehouse|retail)\b"
+             r"(?!\s+(?:trust|company|co|office|park|district))")
+_A_SCENE = {"big lake", "big sandy", "big spring", "big wells", "blooming grove", "blue mound", "blue ridge",
+            "cedar hill", "cedar park", "cross timber", "deer park", "eagle lake", "forest hill", "grand prairie",
+            "highland park", "highland village", "lake city", "live oak", "log cabin", "new home", "new hope",
+            "oak leaf", "oak point", "oak ridge", "orange", "orange grove", "pecan gap", "prairie view", "red oak",
+            "river oaks", "rocky mound", "sandy oaks", "sun valley", "sunset valley", "three rivers", "valley view",
+            "white deer", "white oak"}
+
+
+def _nearest(at: tuple, among: list) -> float:
+    """How far a place lies from the nearest of some others, in miles."""
+    east = 69.17 * math.cos(math.radians(at[1]))
+    return min(math.hypot((at[0] - x[0]) * east, (at[1] - x[1]) * 69.05) for x in among)
+
+
+def _spots(t: str, towns: frozenset, whole: str) -> tuple:
+    """(the sentence with a mark in place of each city or town that it names without a distance; {mark: the name}):
+    "near Waco", "in Marfa or Alpine", "the Waco area", "300 acres, Temple, TX". The rules for the REGIONS then read
+    the marks as names of their own, so that "not in Waco" and "just outside Waco" are told apart as they are for
+    Austin. (`whole` is the sentence with what it refuses.)"""
+    region, county = _names()[1], _names()[0]; runs: list = []; spots: dict = {}; back = _BACK_THERE.search(t)
+    unsure: set = set()                                      # ("in Parker" may be a town, or the county)
+    the = (r"(?:(?:the|greater|downtown|(?:city|town) of|(?:north|south)?[ -]?(?:east|west)(?:ern)?"
+           r"|(?:nor|sou)th(?:ern)?)"
+           r"\s+)*"); also = r"(?:(?:in|near|around|close to)\s+)?"
+    for m in re.finditer(rf"(?<![\w'-])(?P<name>{_every_place()})(?![\w'-])(?P<state>,\s*(?:texas|tx)\b\.?"
+                         r"|(?<!\bwest)\s+(?:texas|tx)\b\.?)?", t):
+        name = m["name"]
+        if name not in towns and (name not in cities() or name in _A_WORD or name in _A_CREEK):
+            continue
+        no = r"\b(?:but|not|no|never|except|avoid\w*|excluding)\s+"
+        if name.title() in county_names() and t[:m.start()].endswith(" in ") and not re.search(
+                rf"{no}in $", t[:m.start()]) and re.search(rf"{no}(?:in\s+)?{re.escape(name)}\b(?!\s+count)", whole):
+            continue                                         # ("owns in Hays, so show me anything but Hays")
+        if _county_first(name) and not m["state"] and not re.match(
+                rf",\s*{(county_of(name) or chr(0)).lower()}\s+county\b", t[m.end():]):
+            unsure.add(m)
+        if runs and re.fullmatch(rf"{_AND}{the}", t[runs[-1][-1].end():m.start()]):
+            runs[-1].append(m)
+        else:
+            runs.append([m])
+    # (in "Cameron or Rockdale" both are towns: Rockdale is one, and the town of Cameron nearer to it than the county)
+    for run in [run for run in runs if unsure & {*run}]:
+        sure = [places()[m["name"]] for m in run if m["name"].title() not in county_names()]; parts: list = [[]]
+        for m in run:
+            if m not in unsure or sure and _nearest(places()[m["name"]], sure) < _nearest(
+                    middle_of(m["name"].title()), sure):
+                parts[-1].append(m)
+            else:
+                parts.append([])
+        runs[runs.index(run):runs.index(run) + 1] = [x for x in parts if x]
+    # "we saw Marfa, and want land there"
+    only = back and not back["far"] and len(runs) == 1 and len(runs[0]) == 1 and not (
+        re.search(rf"\b{region}\b", t) or re.match(r"\s+count(?:y|ies)\b", t[runs[0][0].end():])
+        or re.search(rf"{_NO}[^,;.]*$", t[:runs[0][0].start()]))
+    for run in runs:
+        while run and not only and not (run[-1]["state"] or re.match(
+                _AFTER_TOWN if run[-1]["name"] in towns else _AFTER_CITY, t[run[-1].end():])
+                or run[-1]["name"] not in _A_WORD | _A_SCENE and re.match(_ITS_LAND, t[run[-1].end():])):
+            run.pop()                                        # "near Waco, Temple University"
+        listed = run and re.match(rf"(?P<join>{_AND})(?P<first>{county})(?:{_AND}{county})*\s+count(?:y|ies)\b",
+                                  t[run[-1].end():])
+        # ("in Burnet and Llano counties" names counties; "Taylor, Williamson County" a town and where it lies)
+        while listed and run and run[-1]["name"].title() in county_names() and not (
+                listed["join"].strip() == "," and county_of(run[-1]["name"]).lower() == listed["first"]):
+            run.pop()
+        start = run[0].start() if run else 0; pair = t.rfind(" between ", 0, start) + 8
+        if not run or pair > 7 and re.fullmatch(r"\s+|[a-z .,'-]*(?:,|\s(?:and|or|to)\s)\s*", t[pair:start]):
+            continue                                         # ("between Dallas, Fort Worth and Denton" is not read)
+        before = "x" * (start > 160) + t[max(0, start - 160):start]; after = t[run[-1].end():]
+        area = run[-1]["state"] or re.match(r"\s+(?:area|region|metro(?:plex)?|vicinity)\b", after)
+        lead = re.search(rf"{_WHEREABOUTS}{the}$", before)
+        if lead and re.search(r"\bthe\s+$", lead[0]) and not area:
+            continue                                         # "in the meadow"
+        if lead and lead[0].startswith("toward") and re.search(
+                rf"\b(?:from|of|outside)\s+(?:(?:the|downtown)\s+)*(?:{region}|{_every_place()})\b[^,;.]*$",
+                before[:lead.start()]):
+            continue                                         # "an hour from Waco toward Hillsboro": a direction
+        # (in "Kyle, can you find us", "Kyle and I want" and "Taylor is looking" a town is not what is named)
+        alone = re.search(rf"(?:^|[,;.(:?!](?:\s*or\b)?|\b(?:{_LAND_OR_WISH}))\s*(?:(?:{_ONLY})\s+)*{the}$",
+                          before) and re.match(
+            rf"(?:\s+(?:{_ONLY}|please|pls|thanks|again|for now|if possible|too|also|as well|instead"
+            r"|(?:would be|is|are)(?: (?:all|our|my|the|an?|about|just|really|pretty))* (?:best|ideal|fine"
+            r"|great|good|perfect"
+            r"|ok|okay|nice|wonderful|excellent|enough|preferred|preferable|(?:first|second|third|next|top|other)"
+            r"(?: (?:choice|pick|option))?|choice|pick|option|favorite)"
+            r"|would (?:work|do|suit|help|fit)(?: (?:us|me))?|works?|because [^,;.!?]*)\b)*"
+            r"\s*(?:(?:,\s*(?:please|pls|thanks|thank you)\s*)?"
+            r"(?:$|[;.)!?])|[\d,.]+\+?\s*-?ac"
+            r"|(?!(?:is|are|to|by|from|that|which|and\s+(?:i|we|me|my"
+            r"|he|she|they|his|her|our)|,\s*(?:can|could|would|will|please|find|show|give|get|let|help|look|i|i'm|we|do"
+            rf"|what|which|how|is|are|my|his|her))\b)(?:,|{_ON}))", after)
+        beside = re.search(rf"(?:\b{region}|\bcount(?:y|ies))(?:\s+(?:area|region|metro\w*))?{_AND}{also}{the}$",
+                           before)
+        # ("in Bastrop, wait, not Bastrop" refuses it as well; "never Brazoria" is a county's, and read as one)
+        beside = beside or re.search(rf"(?:{_NO})\s+{the}$", before) and any(
+            m["name"] == x["name"] for x in run for other in runs if other is not run for m in other)
+        if re.search(rf"\b{_no_town()}{_AND}$", before) or re.match(rf"{_AND}{_no_town()}\b(?!\s+count)", after):
+            continue                                         # (a list of counties)
+        # "Waco land", "300 acres Katy homesites", "Laredo warehouse site" ("the Allen land" is a family's)
+        alone = alone or run[-1]["name"] not in _A_WORD | _A_SCENE and re.match(_ITS_LAND, after) and re.search(
+            rf"(?:^|[,;.(:?!]|\b(?:{_LAND_OR_WISH}|of|for|some|any|cheap|an?))\s*(?:(?:{_ONLY})\s+)*$", before)
+        # "near Altair or Eagle Lake", "close to the state park or Smithville": the first is no place of the list
+        other = re.search(rf"{_WHEREABOUTS}(?:[\w'.-]+,?\s+){{1,5}}?(?:or|and)\s+{the}$", before) and not re.match(
+            r"\s+(?:is|are|was|has|have|wants?|needs?|and (?:i|we|me|my))\b", after)
+        if only or lead or area or alone or beside or other:
+            for m in run:
+                spots[f"{_MARK}{chr(97 + len(spots) % 26)}"] = m
+    out, end = "", 0
+    for mark, m in spots.items():
+        out += t[end:m.start()] + mark; end = m.end()
+    return out + t[end:], {mark: m["name"] for mark, m in spots.items()}
+
+
+def _out_from(t: str, towns: frozenset) -> str:
+    """The sentence with a distance that is said after its place put before: "within 10 miles of georgetown" for "near
+    Georgetown within 10 miles", "Georgetown area, 10 miles tops" and "near Georgetown, sewer, within 10 miles of
+    town"."""
+    if not re.search(r"\d\s*-?\s*mi(?:les?)?\b", t):
+        return t
+    place = rf"(?:{_every_place()}|{_names()[2]})(?![\w'-])(?:,?\s+(?:texas|tx)\b\.?)?"; found = 0
+    town = (r"\s+(?:of|from|out of)\s+(?:(?:town|there|it|(?:the|that) (?:city|town)|city center)\b"
+            r"|downtown\b(?!\s+[a-z]))")
+    number_ = NUM.replace("(", "(?P<n>", 1)
+    near = (rf"(?P<cmp>\b(?:no|not|any)\s+(?:(?:more|farther|further|greater)\s+(?:(?:away|out)\s+)?than|over|beyond)"
+            rf"|{_NEARER}|\b(?:like|say|about|around|approx(?:\.|imately)?|maybe|roughly))")
+    far = (rf"\s*(?:about\s+)?{number_}\s*-?\s*(?:miles?|mi)\b\.?"
+           r"(?P<end>(?:\s+(?:or less|or closer|or so|max(?:imum)?|tops|at (?:the )?most|out|away|radius))*)"
+           r"(?:\s+(?:to the\s+)?(?P<way>(?:north|south)?(?:east|west)?(?<=[ht])))?")
+
+    # "with a highway within 2 miles of it", "rail within a mile of town": what stands right before the distance has it
+    its_own = re.compile(rf"(?<![\w-]){_THING}\s*$")
+    of_it = re.compile(r"(?:^|\s)(?:with|w/|and|has|having|no|an?|the|some|any)(?:\s+[\w'/-]+){1,3}\s*$")
+
+    def moved(m) -> str:
+        nonlocal found
+        mid = m.groupdict().get("mid") or ""
+        if its_own.search(mid) or m[0].rstrip(" )").endswith(" it") and of_it.search(mid):
+            return m[0]
+        first = str((re.match(place, m["which"]) or m)[0]); name = re.sub(r",?\s+(?:texas|tx)\b\.?$", "", first)
+        if name not in cities() and name not in towns or name in _A_WORD and name not in towns or re.search(
+                rf"(?:{_NO})(?:{_FILL})?\s*$", m.string[:m.start()]):
+            return m[0]
+        found += 1; way = m["side"] or m["way"] or ""
+        return f" within {m['n']} miles {way} of {m['which']} {mid.strip()} , "
+    which = (r"(?:\b(?:in|near|around|outside(?: of)?|close to|next to|by"
+             r"|(?P<side>(?:north|south)?(?:east|west)?(?<=[ht]))(?:\s+side)?\s+of)\s+)?"
+             r"(?:(?:the|greater|downtown|city of)\s+){0,3}"
+             rf"(?<![\w'-])(?P<which>{place}(?:{_AND}{place}){{0,7}})(?:\s+(?:area|region|city|metro)\b)?")
+    out = re.sub(rf"{which}\s*(?:[,(:]\s*)?(?:(?:but|and|ok|okay|preferably|ideally|is fine)\s+)*"
+                 rf"{near}?{far}(?:{town})?\s*\)?"
+                 rf"(?!\s*(?:of|from|to|off)\b)(?=\s*(?:$|[,;.)!?]|{_ON}))", moved, t)
+    if not found:                                            # "near Tyler for a new sanctuary, within 8 miles of town"
+        out = re.sub(rf"{which}(?P<mid>(?:(?!\b(?:near|in)\s+{place})[^.;])*?)[,(]?\s*{near}{far}{town}\)?", moved, t)
+    return re.sub(rf"\b{number_}\s*-?\s*(?:miles?|mi)\s+radius\s+(?:(?:of|from|around)\s+)?(?={place})",
+                  lambda m: f"within {m['n']} miles of ", out)
+
+
+@functools.lru_cache(maxsize=1)
+def _windy() -> tuple:
+    """The towns whose own name begins with a direction, {("n", "richland hills"): "north richland hills"}, and the
+    pattern of what follows it."""
+    names = {(name[0], name.split(" ", 1)[1]): name for name in places()
+             if re.match(r"(?:north|south|east|west) ", name) and name.split(" ", 1)[1] not in REGIONS}
+    return names, "|".join(sorted({re.escape(x) for _, x in names}, key=len, reverse=True)) or "\0"
+
+
+@functools.lru_cache(maxsize=1)
+def _background() -> tuple:
+    """The patterns of where the one who asks lives, works, was or had a place, which is not where the land is to be ("I
+    live in Austin and want land near Marfa", "we sold our place near Decatur"), and of a move ("from Dallas to")."""
+    place = (rf"(?:{_names()[1]}|{_every_place()}|{_names()[0]}\s+(?:county|co\b\.?))(?![\w'-])"
+             r"(?:,?\s+(?:texas|tx)\b\.?)?(?:\s+area\b)?")
+    firm = r"(?:compan(?:y|ies)|firm|offices?|hq|headquarters|clients?|buyers?|builders?|developers?|investors?|couple"
+    own = (rf"{firm}|parents|folks|family|kids?|sons?|daughters?|sisters?|brothers?|mom|mother|dad|father|wife|husband"
+           r"|partner|boss|friends?|in-laws|grand(?:parents|kids)|jobs?|church|plant|shop|reunion|lake house|house"
+           r"|home)")
+    so = r"(?:currently|now|already|all|both|still|always|usually|just|recently|only|mostly|also|once|first)"
+    lives = (r"(?:live[sd]?|living|resid(?:e[sd]?|ing)|work(?:s|ed|ing)?|teach(?:es|ing)?|taught|stud(?:y|ies|ied|ying)"
+             r"|based|located|headquartered|stationed|retired|moved|relocat(?:ed|ing)|came|come|coming|grew up"
+             r"|born(?: and raised)?|raised|hail|honeymooned|vacation(?:ed)?|used to \w+|office"
+             r"|(?:goes|go|went) to (?:school|work|church|college)|(?:goes|go|went|commutes?|drives?|drove|fl(?:y|ies)"
+             r"|travels?)(?=\s+(?:to|from)\b))")
+    had = (r"(?:had|owned|sold|lost|rented|leased|farmed|ranched)\s+"
+           r"(?:(?!(?:and|but|or|so|for|that|which|who|in|near|on|around)\b)[\w'-]+\s+){0,4}?"
+           r"(?:places?|ranch|farm|house|home|land|property|lot|cabin|acreage|acres|shop|business)")
+    spent = r"spent\s+(?:(?!look|search|hunt|try|land|acres?|in\b)[\w'-]+\s+){0,3}[\w'-]+"
+    at = r"(?:in|near|around|outside(?: of)?|from|by|at|to|out of)\s+(?:the\s+)?"
+    clauses = "|".join((
+        rf"(?:i|we|he|she|they|who|{own})\s+(?:(?:am|are|is|was|were|have|has|had|{so})\s+)*"
+        rf"(?:{lives}|{had}|{spent})\s+(?:(?:here|over|down|up|out|back)\s+)?{at}",
+        rf"(?:i am|i['’]?m|we are|we['’]re|(?:i|we) w(?:as|ere)|(?:{own})\s+(?:is|are))\s+(?:{so}\s+)*(?!to\b){at}",
+        r"(?:hotel|motel|apartment|staying|vacationing)\s+(?:in|at|near)\s+",
+        rf"sold (?:my|our)\s+(?:[\w'-]+\s+){{1,3}}?{at}", r"(?:leaving|fleeing|escaping)\s+",
+        r"(?:mov(?:e|ed|ing)|relocat(?:e|ed|ing))\s+(?:(?:here|down|up|over)\s+)*from\s+",
+        r"(?:mov(?:e|ing)|relocat(?:e|ing))\s+(?:(?:my|our|his|her|the)\s+[\w'-]+\s+)?(?:from|out of|away from)\s+",
+        rf"(?:{firm}|outfit|group|business|contractor|operator|crew|church|broker|agent|guy))\s+out of\s+",
+        r"(?:commut\w+|driv\w+|drove|travel\w*|fly(?:ing)?|trips?)\s+(?:(?!from\b)[\w'-]+\s+){0,4}?from\s+"
+        rf"{place}\s+to\s+",
+        # ("based in Dallas, looking near Tyler"; "located in Waco" is the land)
+        rf"(?:(?<=[.;!?,:(] )|^\s*)(?:(?:{so}|originally)\s+)*(?:born(?: and raised)?|raised|grew up|living"
+        rf"|based|working"
+        rf"|employed|stationed|headquartered)\s+{at}"))
+    also = (rf"(?:,?\s+(?:and|but|then)\s+(?:(?:am|are|is|was|were|have|has|had|{so})\s+)*"
+            rf"(?:{lives}|{had}|{had.replace('(?:had|', '(?:have|own|', 1)}|{spent})\s+{at}{place})*")
+    return re.compile(
+        rf"(?:\b|(?=\s))(?:{clauses}){place}(?!\s+to\b)(?:\s+(?:right now|now|already|daily|weekly"
+        rf"|every (?:day|week|month)|(?:\w+ )?days a week|for years|last \w+)\b)?{also}"
+        rf"|\b(?:mov(?:e|es|ed|ing)|relocat\w+)\s+(?:(?!to\b)[\w'-]+\s+){{0,3}}?(?:from|out of|away from)\s+{place}"
+        rf"(?=\s+to\b)|\b(?:an?|our|my|the|for|some)\s+{place}(?:[- ]based)?\s+{firm})\b"
+        rf"|\b{firm})\s+(?:in|from|near|outside)\s+{place}(?=,?\s+(?:who|that|wants?|needs?|seek\w*|looking|is|are"
+        r"|has|have)\b)"), re.compile(
+        rf"\b(?:mov(?:e|es|ed|ing)|relocat\w+|transfer\w*|expand\w*)\s+(?:(?!from\b)[\w'-]+\s+){{0,4}}?"
+        rf"(?:(?:from|out of)\s+{place}\s+to\s+|(?:(?:back|down|up|over|out)\s+)?to\s+)(?:the\s+)?(?={place})")
+
+
+@functools.lru_cache(maxsize=1)
+def _spoken_of() -> tuple:
+    """The patterns of a place that a sentence only speaks of, in a clause of the one who asks that wishes for nothing
+    ("I farm around Sunray", "we lost our lease near Junction", "our church in Pflugerville is hoping to find"), and of
+    the places that it may ask for. What stands in such a clause is not read where another place is asked for."""
+    county, region, city = _names()
+    place = (rf"(?:{county}\s+(?:county|co\b\.?)|{region}|{city}|{_every_place()})(?![\w'-])"
+             r"(?:,?\s+(?:texas|tx)\b\.?)?(?:\s+area\b)?")
+    # the words of a wish, of what may be and of a refusal: with one of them the clause is no statement
+    wish = (r"(?:want|need|look(?:s|ing)?\b|search|seek|find|buy|purchas|get\b|getting|like|love|hop(?:e|ing)|wish|plan"
+            r"|interest|prefer|consider|show|acquir|think|settl|expand|invest|try|aim|intend|open\b|after\b"
+            r"|mov(?:e|ing)"
+            r"|relocat|would|could|can\b|can't|cannot|will\b|won't|may\b|might|should|must|shall|be\b|not\b|no\b"
+            r"|never|nothing|tired|sick|hate|avoid|leav|away|but\b|so\b|if\b|or\b|somewhere|anywhere|something"
+            r"|anything|preferabl|ideal|only\b|maybe|perhaps|please|asking|budget|target|criteria|first choice"
+            r"|for\b(?!\s+[\w-]+(?:\s+[\w-]+)?\s+(?:years?|months?|weeks?|decades?)\b)"
+            r"|to\b(?!\s+(?:work|school|church|college|town)\b))|\w+(?:'d|'ll|n't)\b")
+    ours = (r"(?:my|our)\s+(?!(?:[\w'-]+\s+){0,3}?(?:new|next|future|second|other|ideal|dream|search|preference"
+            r"|goal|focus"
+            r"|choice|pick|project|sites?|tracts?|land|lots?|plans?|hopes?)\b)")
+    role = (r"(?:broker|agent|realtor|builder|developer|investor|rancher|farmer|grower|teacher|nurse|couple|family"
+            r"|contractor|veteran|retiree|widow|engineer|trucker|welder|doctor|attorney|lawyer|businessman"
+            r"|hunter|pastor"
+            r"|student|native|buyer|guy)")
+    near = r"(?:in|near|around|outside(?: of)?|from|by|at|out of|on)\s+(?:the\s+)?"
+    says = "|".join((
+        r"(?:i|we|he|she|they|my wife and i|my husband and i)(?:'(?:m|ve|re|s))?\s+"
+        rf"(?:(?!{wish})[\w'-]+\s+){{1,9}}?(?:{near}{place}(?!\s+to\b)|outside(?: of)?\s+{county}(?![\w'-]))",
+        rf"{ours}(?:(?!{wish})[\w'-]+\s+){{1,4}}?{near}{place}(?=,?\s+(?:is|are|was|were|has|have|had|wants?|needs?"
+        r"|would|will|just|who|that)\b)",
+        rf"(?:(?<=[.;!?,:(] )|^\s*)(?:(?!{wish})[\w'-]+\s+){{0,3}}?{role}\s+{near}{place}(?=\s+(?:here|looking"
+        rf"|searching"
+        r"|seeking|hoping|trying|wants?|needs?|who|that|with|and|is|are|has|have)\b|\s*[,.;:!?])",
+        # ("Lost our lease near Junction, now want Hutto", "Looked at Burnet County, now want Lampasas")
+        rf"(?:(?<=[.;!?,:(] )|^\s*)(?:(?:already|just|recently|also|once|have|had)\s+)*"
+        rf"(?:(?:lost|sold|left|had|rented|leased|farmed|ranched|owned|closed)\s+(?:my|our|an?|the|his|her|their)\s+"
+        rf"(?:(?!{wish})[\w'-]+\s+){{1,5}}?{near}|(?:left|visited|toured|saw|tried|checked out|drove through"
+        rf"|(?:looked|searched|hunt(?:ed)?|lived?|work(?:ed)?|farmed|ranched)\s+(?:at|in|near|around|by"
+        rf"|outside(?: of)?))\s+"
+        rf"(?:(?:the|downtown)\s+)?){place}(?!\s+to\b)(?:\s+(?:and|or)\s+{place}(?!\s+to\b))?",
+        rf"retir(?:ing|ed|es?)\s+(?:(?!to\b)[\w'-]+\s+){{0,6}}?from\s+(?:(?!to\b)[\w'-]+\s+){{1,4}}?"
+        rf"(?:in|at|near)\s+{place}",
+        rf"(?:(?:have|has)\s+)?(?:been\s+)?(?:looked|looking|searching|hunting|shopping)\s+(?:at|in|around|near)\s+"
+        rf"{place}\s+for\s+(?:(?:(?:over|about|almost|nearly|more than|well over)\s+)?[\w-]+\s+(?:years?|months?"
+        r"|weeks?)|a (?:long )?while|years|months|weeks)\b",
+        rf"(?:(?:being|getting)\s+)?(?:in|near|around|by|close(?:r)? to)\s+{place}\s+(?:is|would be|might be)\s+an?\s+"
+        r"(?:(?:big|huge|definite|real|nice)\s+)?(?:plus|bonus|nice[- ]to[- ]have)\b"))
+    return re.compile(rf"(?<![\w'-])(?:{says})"), re.compile(
+        rf"(?<![\w'-])(?:(?P<town>{city}|{_every_place()})|{region}|{county}\s+(?:count(?:y|ies)|co)"
+        rf"|(?<= in ){county}(?=\s*(?:$|[,;.]|(?:or|and)\b)))(?![\w'-])")
+
+
+def _set_aside(t: str, towns: frozenset) -> tuple:
+    """(the sentence without the clauses that only speak of a place, where it asks for another; those clauses): "I farm
+    around Sunray and need a half section in Moore County". Where it names no other, that place is the best guess there
+    is, and is read; but "we run a camp outside Medina" asks for nothing outside Medina."""
+    says, names = _spoken_of(); told: list = []; bare = says.sub(" , ", t)
+    if bare == t:
+        return t, told
+    asked = not _BACK_THERE.search(bare) and any(
+        not m["town"] or m["town"] in towns or m["town"] in cities() and m["town"] not in _A_WORD
+        for m in names.finditer(bare))
+
+    def aside(m) -> str:
+        if not asked and not re.search(r"\boutside(?: of)?\s+(?:the\s+)?[\w' -]+$", m[0]):
+            return m[0]
+        told.append(re.sub(r"^(?:my wife and i|my husband and i|i|we|he|she|they)(?:'\w+)?\s+", "",
+                           " ".join(m[0].split())))
+        return " , "
+    return says.sub(aside, t), told
+
+
+# where somebody works is no use of the land: "I work at the plant in Bay City"
+_AT_WORK = re.compile(
+    r"\b(?P<work>work(?:s|ed|ing)?|jobs?|employed|shifts?|career)\s+(?:at|for|with)\s+(?:(?:the|an?|our|my|his"
+    r"|her)\s+)?"
+    r"(?:(?!(?:in|near|at|and|or|to|on)\b)[\w'&-]+\s+){0,3}?(?:plant|factory|refinery|mill|warehouse|mine|data center"
+    r"|distribution center|port|airport|prison|base|yard)\b")
+
+
+# (what it says of that place all the same: "close to work", "within an hour of them", "land there")
+_BACK_THERE = re.compile(
+    r"\b(?:(?:near|close(?:r|st)? to|by|around|of|next to|(?<!work )(?<!works )(?<!working )from)\s+"
+    r"(?:there|them|her|him|here|work|home|family|school|church"
+    r"|(?:my|our|the|his|her|their)\s+(?:work|jobs?|office|parents|folks|family|kids"
+    r"|sons?|daughters?|sisters?|brothers?|mom|dad|school|plant|shop)|downtown(?!\s+[a-z])"
+    r"|(?:the )?city center(?!\s+of\b))\b"
+    r"|(?:land|acres|acreage|something|anything|more|places?|property|tracts?|back|out|over|up|down)\s+(?:there|here"
+    r"|nearby|close by)\b|(?:near|close to|next to|adjacent to|beside|by|around) it\b|(?:in|around) (?:that"
+    r"|the same|this) (?:area|town|county)"
+    r"|(?P<far>(?:\w+\s+)?(?:hours?|minutes?|mins?|miles?)\s+away|(?:short|long|quick|easy)\s+commute"
+    r"|within\s+(?:(?:about|an?|one|two|three|half|\d+)\s+)+(?:hours?|hrs?|minutes?|mins?|miles?)\b"
+    r"(?!\s+(?:of|from|to|drive (?:of|from|to))\b))|commut\w+)")
+
+
+def _at_home(t: str, towns: frozenset) -> tuple:
+    """(the sentence without the places where the one who asks lives, works or was, unless it wants to be near them;
+    what it said of them; how far from them, where nothing else tells it): "I grew up in Pampa, but want land near
+    Marfa"."""
+    lives, moves = _background(); names = rf"(?<![\w'-])(?:{_names()[1]}|{_every_place()})(?![\w'-])"
+    t = moves.sub(" , near ", t)                             # (not "we are near", which is where they are)
+    two = [m[0] for m in re.finditer(names, t) if m[0] in towns or m[0] in cities() and m[0] not in _A_WORD]
+    middle = re.compile(
+        r"\b(?:(?:in[- ])?between(?: (?:the two|them|those|these|both)(?: (?:two|places|towns|cities))?)?"
+        r"|in the middle(?: of (?:the two|them|both))?)(?=\s*(?:$|[,;.!?)]))"); said: list = []
+    if len(two := list(dict.fromkeys(two))) == 2:            # "in Midland, and my job in Big Spring: between the two"
+        t = middle.sub(f"between {two[0]} and {two[1]}", t)
+    else:
+        said = [m[0] for m in middle.finditer(t)]
+    left = lives.sub(" , ", t)
+    if left == t:
+        return t, [], said
+    if back := _BACK_THERE.search(left):
+        return t, [], said + ([back["far"]] if back["far"] else [])
+    return left, [re.sub(r"^(?:i|we|he|she|they|who)\s+", "", " ".join(m[0].split())) for m in lives.finditer(t)], said
+
+
+def _in_full(t: str) -> str:
+    """The sentence with a direction that is written short before a place in full: "NW of Fort Worth", "S. Waco",
+    "southside Waco"; and "just south of Waco" for "not far south of Waco"."""
+    place = (rf"(?:(?:the|downtown)\s+)?(?:{_names()[1]}|{_every_place()}|{_names()[0]}\s+count(?:y|ies)"
+             r"|(?:central\s+)?(?:texas|tx))(?![\w'-])")
+    winds = {"n": "north", "s": "south", "e": "east", "w": "west"}; names, own = _windy()
+    every = rf"(?<![\w'-])(?P<x>{_names()[1]}|{_every_place()})"
+    t = re.sub(rf"{every} 'n'? (?={every[11:].replace('?P<x>', '?:')}\b)", r"\g<x> and ", t.replace(" n ", " 'n "))
+    t = re.sub(rf"{every}[- ]?ish\b", r" near \g<x> ", t)
+    t = re.sub(rf"\b(out|over|up|down|anything|something|somewhere|land|acres|ac) {every} way\b", r"\1 near \g<x>", t)
+    t = re.sub(rf"{every} (outskirts|suburbs)\b", r"\2 of \g<x>", t.replace(" 'n ", " n "))
+    t = re.sub(rf"{every}(?:'s)? (north|south|east|west)(?:ern)? side\b", r"the \2 side of \g<x>", t)
+    t = re.sub(rf"(?<![\w'./&-])([nsew])\.? ({own})(?![\w'-])", lambda m: names.get(m.group(1, 2), m[0]), t)
+    t = re.sub(rf"\bwithin {NUM.replace('(', '(?:', 1)}\s*(?:to|-|or)\s*(?=\d[\d.]*\s*(?:mi\b|miles?\b))", "within ", t)
+    t = re.sub(r"(?<![\w'./&-])(?:(?P<a>[ns])\.?[ -]?(?P<b>[ew])\b\.?|(?P<c>[nsew])\b\.?)"
+               rf"(?=\s+(?:side\s+)?of\s+[a-z\d]|\s+{place})",
+               lambda m: winds.get(m["a"], "") + winds.get(m["b"] or m["c"], ""), t)
+    t = re.sub(rf"\b(north|south|east|west)side(?=\s+(?:of\s+)?{place})(?:\s+of\b)?", r"\1 side of", t)
+    return re.sub(r"\bnot (?:(?:too|very|so|that|all that|really|overly) )?far "
+                  r"(?=(?:to the )?(?:north|south)?(?:east|west)?(?<=[ht]) of\b)", "just ", t)
+
+
+_WAY = (r"(?:(?:just|due|right|immediately|directly)\s+)?\b(?P<way>north[ -]?east|north[ -]?west|south[ -]?east"
+        r"|south[ -]?west|north|south|east|west)")
+
+
+def _way(said: str) -> tuple:
+    """A direction as (how far east, how far north): "northwest" is (-1, 1)."""
+    return ("east" in said) - ("west" in said), said.startswith("north") - said.startswith("south")
+
+
+def _sides(t: str, spots: dict) -> tuple:
+    """([(east, north, lon, lat)] of the sides of places that a sentence asks for, the sentence with the places alone,
+    what is not read of it): "west of Fort Worth" is near it, and on that side of its middle; "northern Bell County" the
+    northern half of its box. What lies north of a county is not in it, and is left open."""
+    out: list = []; told: list = []; county, region = _names()[0], _regions()
+    the = r"(?:(?:the|greater|downtown|city of)\s+)*"
+
+    def side(m) -> str:
+        place = m["place"]; at = places().get(spots.get(place, place))
+        if m["off"] and m["of"] and not m["part"]:           # "far south of Waco": how far is not said
+            told.append(" ".join(m[0].split())); return " , "
+        if m["both"]:                                        # "north and west of Austin": two sides
+            told.append(" ".join(m[0].split())); return f" near {place} " if at else " , "
+        if m["several"]:                                     # "northern Bell and McLennan counties"
+            told.append(" ".join(m[0].split())); return " , " if m["of"] and not m["part"] else f" in {place} "
+        if m["county"]:
+            if m["of"] and not m["part"]:                    # "north of Travis County"
+                told.append(" ".join(m[0].split())); return " , "
+            name = next(c for c in county_names() if c.lower() == m["county"])
+            out.append((*_way(m["way"]), *middle_of(name))); return f" in {m['county']} county"
+        if not at:                                           # "west of the Hill Country", "north central Texas"
+            told.append(" ".join(m[0].split()))
+            return " , " if m["of"] and not m["part"] or place.endswith("texas") else f" in {place} "
+        out.append((*_way(m["way"]), *at[:2])); return f" near {place} "
+    off = (r"(?P<off>\b(?:far|way|deep|(?<!\ba )(?<!the )(?<!gas )(?<!oil )(?<!water )(?<!with )(?<!and )well)\s+"
+           r"(?:to\s+the\s+)?)?")
+    left = re.sub(rf"{off}{_WAY}(?P<both>(?:\s+(?:and|or)\s+(?:north|south|east|west)[a-z]*)*)"
+                  rf"(?:(?:ern)?(?P<part>\s+(?:side|part|half|end|edge|portion|section|quarter))?(?P<of>\s+of)"
+                  rf"|(?:ern)?)\s+{the}(?P<place>{region}\b(?!\s+count)|(?P<county>{county})\s+county\b"
+                  rf"|(?P<several>{county}(?:{_AND}{county})+\s+count(?:y|ies)\b))", side, t)
+    return out, left, told
+
+
+def _between(t: str, towns: frozenset = frozenset()) -> tuple:
     """((two cities), the sentence without them, what is not read of it) of "between San Antonio and Austin", or
     (None, the sentence, …). The second is a city whatever follows it, "county" aside: "between San Antonio and Austin
     highway frontage"."""
     m = re.search(r"between\s+(?:downtown\s+)?([a-z .'-]+?)(?:,?\s+(?:texas|tx)\b\.?)?\s+(?:and|or"
                   r"|to)\s+(?:downtown\s+)?"
-                  r"([a-z][a-z.,' -]*)", t)
+                  r"([a-z][a-z.,' -]*)", t) or re.search(     # "from Waco to Temple", "the Waco to Temple corridor"
+        r"\bfrom\s+([a-z .'-]+?)(?:,?\s+(?:texas|tx)\b\.?)?\s+to\s+([a-z][a-z.,' -]*)", t) or re.search(
+        rf"\b({_every_place()}|{_names()[1]})\s+to\s+((?:{_every_place()}|{_names()[1]})\s+corridor\b)", t)
     one, two = (re.sub(r"^(?:dfw|dallas-fort worth)\b", "dallas", x) for x in m.group(1, 2)) if m else ("", "")
-    other, rest = _town(two, t[m.end():], r"(?![\w'-])(?!\s+count(?:y|ies)\b)") if m and one in cities() else ("", "")
+    other, rest = _town(two, t[m.end():], r"(?![\w'-])(?!\s+count(?:y|ies)\b)", towns) if m and (
+        one in cities() or one in towns) else ("", "")
     if m and other:
         no = re.search(rf"(?:{_MUST}{_NO}|\boutside(?: of)?)\b(?:\s+(?!(?:{'|'.join(_KINDS.values())}"
                        rf"|{_THING}))[a-z'-]+)"
@@ -585,7 +1242,7 @@ _PLACES = r"(?:\s*,\s*(?:and\s+)?(?:(?:or|nor)\s+(?:in\s+)?)?|\s+and\s+|\s+(?:or
 @functools.lru_cache(maxsize=1)
 def _place() -> re.Pattern:
     """The pattern of places said with a "no": "not in Travis, Hays or Williamson County", "avoid the Permian"."""
-    county, region, _ = _names()
+    county, region = _names()[0], _regions()
     one = (rf"(?:(?:(?:the|greater|metro(?:politan)?)\s+)*(?:{region}\b(?! count(?:y|ies))"
            rf"(?:\s+(?:area|region|basin|metro(?:plex)?)\b)*|{county}\b(?:\s+count(?:y|ies)\b)?))")
     return re.compile(
@@ -613,7 +1270,8 @@ _STATE = (r"(?:listed|leased|encumbered|restricted|swampy|rocky|sandy|muddy|mars
 @functools.lru_cache(maxsize=1)
 def _unsure() -> re.Pattern:
     """The pattern of a "no", words that no rule knows and a place: neither asked for nor kept out of."""
-    county, region, _ = _names(); one = rf"(?:(?:the |greater )*(?:{region}\b(?! count)|{county}\s+count(?:y|ies)\b))"
+    county, region = _names()[0], _regions()
+    one = rf"(?:(?:the |greater )*(?:{region}\b(?! count)|{county}\s+count(?:y|ies)\b))"
     at = r"(?:in|near|around|within|inside|at)"
     left = (r"(?:no longer|(?:never|not|don't|won't) again|stop(?:ped|ping)?|quit(?:ting)?"
             r"|(?:we|i|we've|i've|have|has) left|exit(?:ed|ing)"
@@ -638,10 +1296,11 @@ def _unsure() -> re.Pattern:
                       rf"(?:{county},? (?:and|or|nor) )?{one}(?:{_PLACES}{one})*")
 
 
-def _kept_out(t: str) -> tuple:
+def _kept_out(t: str, spots: dict | None = None) -> tuple:
     """([(what to say, its counties)] of the places a sentence keeps out of, the sentence without them, and what it
-    leaves open: "not near Houston, Austin area" may mean either of the second)."""
-    out: list = []; vague: list = []; county, region, _ = _names()
+    leaves open: "not near Houston, Austin area" may mean either of the second). Of the cities and towns that `spots`
+    holds (_spots) all is left open: how far is not near one is not said."""
+    out: list = []; vague: list = []; county, region = _names()[0], _regions(); spots = spots or {}
     listed = (rf"(?:the |greater )*(?:{region}\b(?! count)(?: (?:area|region|basin))?"
               rf"|{county}\b(?: count(?:y|ies)\b)?)")
     whole = r"\b(?:avoid(?:ing)?|exclud(?:e|ing)|skip(?:ping)?|omit(?:ting)?|without|(?:rul|leav)(?:e|ing) out)"
@@ -651,7 +1310,7 @@ def _kept_out(t: str) -> tuple:
                lambda m: f"{m['no']}{m['what']} ; {m['no']} " if re.search(r"\b(?:or|nor)\b", m["join"]) or
                re.match(whole, m["no"]) and "and" in m["join"] else m[0], t)
     # (the counties of a region that is named: "Houston area, no Galveston")
-    within = {c.lower() for k in set(re.findall(rf"\b{region}\b", t)) for c in REGIONS[k]}
+    within = {c.lower() for k in set(re.findall(rf"\b{region}\b", t)) for c in REGIONS.get(k, ())}
 
     def place(m) -> str:
         if "matter" in m["no"]:                              # "in or outside Harris County"
@@ -680,7 +1339,7 @@ def _kept_out(t: str) -> tuple:
             else:
                 vague.append(second); what = first
         # ("the Hill Country" names no Hill County)
-        plain = re.sub(rf"\b{_names()[1]}\b(?! count(?:y|ies))",
+        plain = re.sub(rf"\b{region}\b(?! count(?:y|ies))",
                        lambda x: x[0] if x[0].title() in county_names() else " ", what)
         bare = list(dict.fromkeys(re.findall(rf"\b{_names()[0]}\b", plain)))
         # ("DFW excluding Dallas and Tarrant": two names, and one of them no city's, are counties)
@@ -691,16 +1350,22 @@ def _kept_out(t: str) -> tuple:
                 rf"['-]|\s+(?!{_ON}|texas\b|tx\b)[a-z]", m.string[m.end():])
         counties = bool(re.search(r"count(?:y|ies)\b", m[0]) or alone or not re.match(r"no\b", m["no"])
                         and len(bare) > 1 and any(c not in REGIONS and c not in cities() for c in bare))
-        regions = [x[0] for x in re.finditer(rf"\b{_names()[1]}\b(?! count(?:y|ies))", what)
+        regions = [x[0] for x in re.finditer(rf"\b{region}\b(?! count(?:y|ies))", what)
                    if not (counties and x[0].title() in county_names())]
         if regions:
             if m["how"] is not None and (
                     re.search(r"\b(?:just|right|immediately)\b", m["how"]) or not m["how"].strip()
-                    and all(k in cities() for k in regions)
+                    and all(k in cities() or k in spots for k in regions)
                     and not re.search(r"\b(?:area|region|metro\w*|greater)\b", what)):
                 vague[:] = [x for x in vague if x not in m["what"]]
                 return m[0]                                  # "just outside Austin", "land outside Austin": near it
-            for k in regions:
+            if towns := [k for k in regions if k in spots]:  # "not near Waco", "anywhere outside Waco or Temple"
+                own = re.search(rf"{towns[-1]}, ({_names()[0]}) county$", m[0])
+                if own and county_of(spots[towns[-1]]).lower() == own[1]:
+                    vague.append(" ".join(m[0].split())); return " , "         # "not in Tyler, Smith County"
+                only = len(towns) == len(regions) and not counties
+                vague.append(" ".join((m[0] if only else f"{m['no']} {' or '.join(towns)}").split()))
+            for k in [k for k in regions if k not in spots]:
                 name = k.upper() if k == "dfw" else k.title()
                 out.append((f"not in the {name} region ({len(REGIONS[k])} counties)", REGIONS[k]))
         if counties:
@@ -757,10 +1422,37 @@ def _counties(t: str) -> tuple:
     return [known[x] for x in out], odd, left + t[end:]
 
 
-def _asked(t: str, closer: tuple) -> tuple:
-    """(the counties that a sentence asks for; its REGIONS; the sentence without them; the regions that stand beside a
-    closer place and are not read): "in Austin or San Antonio", "in Harris County or DFW"."""
-    region = _names()[1]; regions: list = []; counties, aside, t = _counties(t)
+class Places(NamedTuple):
+    """The places that a sentence asks for: its `counties` and its `regions` (of REGIONS), either of which will do; its
+    cities and towns without a distance (`near`), any of which will do, and whether one of the counties would do as well
+    (`either`: "Waco or Bell County") or a tract is wanted in both ("Salado, Bell County"); the sentence without all
+    these (`rest`); and what stands beside a closer place, and is not read (`aside`)."""
+    counties: list
+    regions: list
+    near: list
+    either: bool
+    rest: str
+    aside: list
+
+
+def _reaches(town: str, county: str, miles: float = NEAR_MI) -> bool:
+    """Whether a circle of these miles round the middle of a town reaches into a county."""
+    x, y = places()[town][:2]; east = 69.17 * math.cos(math.radians(y))
+    for name, _, rings in _county_lines():
+        for ring in rings if name == county else ():
+            at = [((q[0] - x) * east, (q[1] - y) * 69.05) for q in ring]
+            for (ax, ay), (bx, by) in zip(at, at[1:] + at[:1]):
+                dx, dy = bx - ax, by - ay; k = -(ax * dx + ay * dy) / ((dx * dx + dy * dy) or 1)
+                k = min(1.0, max(0.0, k))
+                if math.hypot(ax + k * dx, ay + k * dy) <= miles:
+                    return True
+    return county_of(town) == county
+
+
+def _asked(t: str, closer: tuple, spots: dict, refused: set, sided: set) -> Places:
+    """The places asked for: "in Austin or San Antonio", "in Harris County or DFW", "near Salado in Bell County". Those
+    that are `refused` as well are told and not read; of those `sided` the side is, and they are not told."""
+    region = _regions(); regions: list = []; counties, aside, t = _counties(t)
     # several places joined are read together; one that stands beside a closer place is told, unless it holds that one
     groups: list = []; end = 0
     for m in re.finditer(rf"\uF8FF|\b{region}(?![\w-])", t):
@@ -772,19 +1464,58 @@ def _asked(t: str, closer: tuple) -> tuple:
         else:
             groups.append([[m], False])
         end = m.end()
-    for n, (places, both) in enumerate(groups):
-        for m in places:
+
+    def tell(m) -> None:
+        """What stands beside a closer place goes down as not read, with its word of place."""
+        lead = re.search(rf"(?:\b(?:in|near|within|around|close to|(?:north|south)?(?:east"
+                         rf"|west)?(?<=[ht]) of)\s+"
+                         r"(?:(?:an?|the|greater|downtown)\s+)*)?$", t[:m.start()])
+        if spots.get(m[0], m[0]) not in sided:
+            aside.append((lead[0] if lead else "") + m[0])
+    n = 0
+    for places, both in groups:
+        listed = [m for m in places if m[0] not in spots]
+        for m in listed:
             if m[0] == "\uF8FF":
                 continue
             if not closer and (both if any(x[0] == "\uF8FF" for x in places) else not n and not counties):
                 regions += [m[0]] * (m[0] not in regions)
+            elif any(county_of(x) in REGIONS[m[0]] for x in closer) and not re.search(
+                    r"\bor\s+(?:(?:in|near|around|the)\s+)*$", t[:m.start()]):
+                regions += [m[0]] * (m[0] not in regions)    # "within 10 miles of Fredericksburg in the Hill Country"
             elif m[0] not in closer and not any(c in REGIONS[m[0]] for c in counties) and all(
                     REGIONS[m[0]] != REGIONS[k] for k in regions):
-                lead = re.search(rf"(?:\b(?:in|near|within|around|close to|(?:north|south)?(?:east"
-                                 rf"|west)?(?<=[ht]) of)\s+"
-                                 r"(?:(?:an?|the|greater|downtown)\s+)*)?$", t[:m.start()])
-                aside.append((lead[0] if lead else "") + m[0])
-    return counties, regions, re.sub(rf"\uF8FF|\b{region}(?![\w-])", " , ", t), aside
+                tell(m)
+        n += bool(listed)
+    near: list = []; either = False
+    also = r"(?:\s+(?:area|region))?\s+(?:too|also|as well|would (?:also )?(?:work|do))\b"
+    for listed, both in groups:
+        marks = [m for m in listed if m[0] in spots]; names = [spots[m[0]] for m in marks]
+        read = [m for m in listed if m[0] == "\uF8FF" or m[0] in regions]
+        if marks and near and not closer and not either and not read and not refused & {*names} and all(
+                not counties or any(_reaches(x, c) for c in counties) for x in names):
+            near += [x for x in names if x not in near]; continue    # "in Argyle, flat, close to Denton": near either
+        if marks and not near and not closer and not refused & {*names}:
+            # "Waco or Bell County", "Dallas, Waco": either will do; "Hill Country, Fredericksburg area": both
+            if read and (both or any(m[0] in cities() and not re.match(r"\s+(?:area|region|metro)", t[m.end():])
+                                     for m in read)):
+                near, either = names, True
+            elif counties and not {county_of(x) for x in names} & {*counties} and (
+                    re.match(also, t[marks[-1].end():]) or re.search(
+                        r"\b(?:also|would|could|might) (?:look at|consider|take|try|do)\s+(?:(?:near|around|in)\s+)?$",
+                        t[:marks[0].start()])):
+                near, either = names, True
+            elif not counties and not all(county_of(x) in REGIONS[k] for x in names for k in regions):
+                near = names                                 # "East Texas, around Jasper": the town says it closer
+                for m in [m for among, _ in groups for m in among if m[0] in regions]:
+                    tell(m)
+                regions.clear()
+            elif not counties or any(_reaches(x, c) for x in names for c in counties):
+                near = names                                 # "near Temple in McLennan County": what is both
+        if near is not names:
+            for m in marks:
+                tell(m)
+    return Places(counties, regions, near, either, re.sub(rf"\uF8FF|\b{region}(?![\w-])", " , ", t), aside)
 
 
 # -- how far --
@@ -802,6 +1533,7 @@ def _figure(m) -> str:
 def _in_figures(t: str) -> str:
     """The sentence with its miles and acres in figures: "half a mile", "two and a half miles", "1 1/2 miles", "a mile",
     "two (2) miles", "three hundred acres"."""
+    t = re.sub(rf"(?<=\d) (?:more|additional|extra) (?=acres\b)", " ", t)
     t = re.sub(r"(?<![\w.])\.(?=\d)", "0.", t)             # ".5 miles"
     t = re.sub(r"(?<![\w.,$])(\d{1,3}(?:\.\d+)?) ?k(?= ?\+? ?-? ?(?:acres?|ac)\b"
                r"| ?(?:-|to|and) ?\d+(?:\.\d+)? ?k ?-?(?:acres?|ac)\b)",
@@ -850,6 +1582,11 @@ def _in_figures(t: str) -> str:
     t = re.sub(rf"\b{_BIG}(?={to}(?:{_BIG}|\d[\d,]*))?(?: or more| plus)?[- ]acres?\b)", _figure, t)
     t = re.sub(rf"\b{_SMALL}(?= (?:to|or|and) (?:{_SMALL}|\d+)(?: or more| plus)?[- ]acres?\b)", _figure, t)
     t = re.sub(rf"\b{_SMALL}\b(?=(?: or more| plus)? acres\b|[- ]acre (?!-?\s?f(?:ee|oo)?t)[a-z])", _figure, t)
+    t = re.sub(rf"\b(?:an|one|1) acre (?:or|to) ({_SMALL})\b(?! (?:acres?|miles?|hundred|thousand|million)\b)",
+               lambda m: f"1 to {_figure([m[1]])} acres", t)
+    land = (r"(?:wooded|open|cleared|flat|level|good|nice|usable|raw|unrestricted|contiguous|rural|quiet|pretty|private"
+            r"|fenced|sandy|secluded|high|dry|irrigated|buildable|undeveloped|mostly|heavily|partially|of)")
+    t = re.sub(rf"(?<![\w.,$]){NUM} (or|to) {NUM} ((?:{land} ){{1,3}})(?=acres?\b)", r"\1 \2 \3 acres \4", t)
     # "twenty or thirty acres" is a range; "at least 200 or 300 acres" is not
     t = re.sub(rf"(?<![\w.,$])(?:(?P<than>{LEAST}|{MOST})\s*)?{NUM} or {NUM}(?=[ -]?(?:acres?|ac)\b)",
                lambda m: f"{m[2]} to {m[3]}" if not m["than"] and number(m[2]) < number(m[3]) else m[0], t)
@@ -895,6 +1632,9 @@ def _in_figures(t: str) -> str:
                lambda m: f"{640 * float(m[1]):g}" + (f"-{640 * float(m[2]):g}" if m[2] else m[3] or "") + " acres", t)
     # "a 5 mile radius of Waco" is within 5 miles of it; "Rail: within 2 miles", "a highway (within 2 miles)" one phrase
     t = re.sub(rf"(?:\ban? )?\b{NUM}[- ](?:miles?|mi)[- ]radius (?:of|from|around|to)\b", r"\1 miles of", t)
+    # "nothing within 10 miles of anywhere near Waco": the distance is to Waco
+    t = re.sub(r"\b(miles? (?:of|from)) (?:any(?:where|place| ?where|thing| place| part) )?"
+               r"(?:near|close to|around|inside|outside|in|of)(?: of)? (?=[a-z])", r"\1 ", t)
     return re.sub(rf"(?<=[a-z]) ?[(:] ?(?=(?:{MOST}|{LEAST}|within)\s*{NUM}[- ](?:miles?|mi)\b)", " ", t)
 
 
@@ -909,10 +1649,24 @@ def _berth(no: bool, cmp: str | None, more: str | None):
     return far != no
 
 
-def reach_label(thing: str, miles: float) -> str:
+def reach_label(thing: str, miles: float, t: str = "") -> str:
     """A reach in words, with how far out its layer is searched where that is less."""
-    return (f"{'freeway exit' if thing == 'exit' else thing} within {miles:g} mi" + " (the layer is searched "
-            f"{THINGS[thing][2]:g} mi out: one farther off is not found)" * (miles > THINGS[thing][2]))
+    road = any_road(thing, t)
+    return (f"{'freeway exit' if thing == 'exit' else thing} within {miles:g} mi" + f" ({road})" * bool(road)
+            + f" (the layer is searched {THINGS[thing][2]:g} mi out: one farther off is not found)"
+            * (miles > THINGS[thing][2]))
+
+
+def any_road(thing: str, t: str) -> str:
+    """What is said where a sentence names its road by a number: "within 5 miles of I-35"."""
+    road = {"interstate": r"\b(?:i|ih|interstate)[ -]?\d{1,3}[cew]?\b",
+            "highway": r"\b(?:highway|hwy)[ -]?\d"}.get(thing)
+    return f"the index measures the nearest {thing}, not which one" if road and re.search(road, t) else ""
+
+
+def in_miles(miles: float) -> str:
+    """"1 mile", "2.5 miles"."""
+    return f"{miles:g} mile" + "s" * (miles != 1)
 
 
 def berth_label(thing: str, miles: float, unit: str) -> str:
@@ -924,21 +1678,24 @@ def berth_label(thing: str, miles: float, unit: str) -> str:
 
 class Distances(NamedTuple):
     """The distances of a sentence: `reach` ("within 2 miles of a highway") and `berth` ("at least 2 miles from a
-    highway", "no highway within 2 miles") by thing, `near` and `away` a city's (name, miles), `aside` what a distance
-    that was read says besides ("north of Austin"), `rest` the sentence without its berths and its cities', and `unread`
-    the sentence without any distance that was read."""
+    highway", "no highway within 2 miles") by thing, `near` and `away` the (name, miles) of cities and towns (near any
+    of the first, and away from all of the second), `sides` the side of one ("20 miles north of Austin"; _sides()),
+    `aside` what a distance that was read says besides, `rest` the sentence without its berths and its cities', and
+    `unread` the sentence without any distance that was read."""
     reach: dict
     berth: dict
-    near: tuple | None
+    near: list
     away: list
+    sides: list
     aside: list
     rest: str
     unread: str
 
 
-def distances(t: str) -> Distances:
-    """Every distance the sentence gives to a thing the index measures one to, or to a city."""
+def distances(t: str, towns: frozenset = frozenset()) -> Distances:
+    """Every distance the sentence gives to a thing the index measures one to, or to a city or one of these towns."""
     reach: dict = {}; berth: dict = {}; near: list = []; away: list = []; aside: list = []; held: list = []
+    sides: list = []; wards: list = []
 
     def keep(things: list, miles: float, far: bool, said: str) -> str:
         """The distance put down; what stands in its place (a reach leaves a mark, to be set back for other rules)."""
@@ -1047,29 +1804,37 @@ def distances(t: str) -> Distances:
         if far is None and not m["no"]:                      # "30 miles from Austin": near it
             # ("at least 10 miles from Waco and 20 from")
             far = bool(away) and m.string[:m.start()].endswith(" and ")
-        names, rest = (_towns if far else _town)(m["what"].replace("dallas-fort", "dallas or fort"), m.string[m.end():])
-        if not names or far is None or near and not far or not m["no"] and denied(m.string[:m.start()]) is not False:
+        names, rest = _towns(m["what"].replace("dallas-fort", "dallas or fort"), m.string[m.end():], towns, not far)
+        # "within 10 miles of Waco or within 5 of Temple": either will do
+        also = bool(near and names) and far is False and bool(re.search(r",\s*or\s+$", m.string[:m.start()]))
+        if not names or far is None or near and not far and not also or not m["no"] and not also and denied(
+                m.string[:m.start()]) is not False:
             return m[0]
         if _NO_AFTER.match(rest + m.string[m.end():]):       # "within 10 miles of Waco is not required"
             return m[0]
         if far:                                              # "at least 10 miles from Waco or Temple": from both
             away.extend((name, number(m["n"])) for name in names)
-        else:
-            near.append((names, number(m["n"])))
-        if m["way"]:
-            aside.append(f"{m['way']} {m['of']} {names if isinstance(names, str) else names[0]}")
+        else:                                                # "within 10 miles of Waco or Temple": of either
+            near.extend((name, number(m["n"])) for name in names)
+        if m["way"]:                                         # "20 miles north of Austin"
+            sides.append((*_way(m["way"]), *places()[names[0]][:2])); wards.append(f"{m['way']} {m['of']} {names[0]}")
+        if sides and not far and near[1:]:                   # (a side is one place's, and narrows it alone)
+            aside.extend(wards); wards.clear(); sides.clear()
         return " , " + rest
 
     def ring(m) -> str:                                      # "between 1 and 5 miles from an interstate"
         lo, hi = number(m["lo"]), number(m["n"]); found = items(m["what"]) if m["what"] else []
-        name, rest = _town(m["place"] or "", m.string[m.end():])
+        name, rest = _town(m["place"] or "", m.string[m.end():], towns=towns)
         if (m["no"] or lo >= hi or denied(m.string[:m.start()]) is not False or not found and (not name or near)
+                or found and m["way"]
                 or m["to"] == "and" and m["cmp"] != "between"):      # "rail within 1 mile and 20 miles from Waco"
             return m[0]
         if not found:
             near.append((name, hi))
             if m["cmp"] != "within":
                 away.append((name, lo))
+            if m["way"]:                                     # "5 to 10 miles south of Waco"
+                sides.append((*_way(m["way"]), *places()[name][:2])); wards.append(f"{m['way']} of {name}")
             return " , " + rest
         thing, _, _, cut = found[0]
         if m["cmp"] != "within":
@@ -1077,15 +1842,16 @@ def distances(t: str) -> Distances:
         return keep([thing], hi, False, m[0][:m.start("what") - m.start() + cut]) + m["what"][cut:]
     lo, n = NUM.replace("(", "(?P<lo>", 1), NUM.replace("(", "(?P<n>", 1)
     far, of, lead = _FAR.replace(NUM, n, 1), r"\s+(?P<of>of|from|to)\s+", rf"(?:(?P<no>{_NO}{_FILL})\s+)?"
+    way = r"(?:\s+(?:due\s+)?(?P<way>(?:north|south)?(?:east|west)?(?<=t|h)))?"
     s = re.sub(rf"{lead}(?:(?P<cmp>between|within|from)\s+)?{lo}\s*(?:(?:miles?|mi)\s+)?(?P<to>and|to|-)"
-               rf"\s*{n}\s*(?:miles?|mi)\b\.?(?:\s+away)?{of}"
+               rf"\s*{n}\s*(?:miles?|mi)\b\.?(?:\s+away)?{way}{of}"
                rf"(?:(?P<what>{_LIST})|(?:downtown\s+)?(?P<place>[a-z][a-z.' -]*))", ring, t)
     s = re.sub(r"(?P<of>(?:miles?|mi)\b\.?\s*(?:(?:or (?:more|less|farther|further|closer)|plus)\s+)?(?:away\s+)?"
                rf"(?:of|from|to)\s+)?{lead}(?P<what>{_LIST})"
                rf"(?:\s+(?:is|are|lies?|that|which|located|lying|access))*\s+(?:(?P<not>{_NO})\s+)?{far}"
                rf"(?!\s+(?:of|from)\s+(?!{_HERE})|\s+to\s+{_LIST})(?:\s+(?:of|from|to)\s+{_HERE})?", ahead, s)
     s = re.sub(rf"{lead}{far}{of}(?P<what>{_LIST})", after, s)
-    way, was = r"(?:\s+(?:due\s+)?(?P<way>(?:north|south)?(?:east|west)?(?<=t|h)))?", ""
+    was = ""
     other = rf"(?<![\w-])(?:{_NO}|{_NEARER}|{_FARTHER})\b"   # (the next phrase's own: "waco and at least 20 miles")
     while s != was:                                          # (a match takes the words up to the next figure with it)
         was = s
@@ -1094,14 +1860,16 @@ def distances(t: str) -> Distances:
 
     def back(with_reaches: bool) -> str:
         return re.sub(r"[\uE000-\uEFFF]", lambda m: held[ord(m[0]) - 0xE000] if with_reaches else " , ", s)
-    return Distances(reach, berth, near[0] if near else None, away, aside, back(True), back(False))
+    return Distances(reach, berth, near, away, sides, aside, back(True), back(False))
 
 
-def _left_over(unread: str) -> tuple:
+def _left_over(unread: str, towns: frozenset | None = None) -> tuple:
     """(the distances of a sentence that nothing read, in its own words; the sentence without them; the words of those
     that keep away from a thing, as far as it goes): a distance to what the index measures none to, or one with no word
-    for which way."""
+    for which way. Without `towns` no town is read by the drive to it, since a closer place is asked for."""
     out: list = []; away: list = []; region = _names()[1]
+    by = (rf"\s+(?:(?P<side>(?:north|south)?(?:east|west)?(?<=[ht]))\s+|outside\s+)?(?:of|from|to|off|outside)\s+"
+          rf"(?:(?:the|downtown|greater|city of)\s+)*(?P<town>{_every_place()})(?![\w'-])")
 
     def phrase(m) -> str:
         # "at least 5 miles from a data center" asks for none ("at least 2 miles of highway frontage" is a length)
@@ -1111,11 +1879,19 @@ def _left_over(unread: str) -> tuple:
         if not m["to"]:                                      # "a creek within 2 miles": what it is to stands first
             before = re.split(r"[,;.:(]|\b(?:and|but|with|or|acres?|ac)\b", m.string[:m.start()])[-1].split()
             before = before[-4 if before[-4:-3] == ["no"] else -3:]
-        out.append(" ".join([*before, *m[0].split()]))
+        out.append(" ".join([*before, *m[0].split()]).rstrip(" .,"))
         # "within 40 miles of DFW", "30 minutes from Dallas": the region is read, though the distance is not
         near = re.search(rf"\b{region}(?![\w-])(?! count)", m["to"] or "")
         far = "or more" in m[0] or not re.match(rf"{_NEARER}|{_NO}{_FILL}\s+(?:{_FARTHER})", m[0]) and re.match(
             rf"no matter|{_NO}|{_FARTHER}|(?!(?:an?|one|1|half)\b)[\w.]+[ -]?h(?:ou)?rs?\b", m[0])
+        # "30 minutes from Waco" is near it, by the clock (an hour goes further than _spots reads a town)
+        at = re.match(by, m["to"] or ""); time = re.search(rf"(?:{NUM}|({_SMALL}))[ -]?min|half[ -](?:an[ -])?h", m[0])
+        if towns is not None and at and time and not near and not far and number(
+                time[1] or time[2] and _figure([time[2]]) or "30") <= 45 and not re.search(
+                r"(?<!half )(?<!half an )\bh(?:ou)?rs?\b", m[0]):
+            name, _ = _town(m["to"][at.start("town"):], m.string[m.end():], towns=towns)
+            if name and not (name in _A_WORD | _A_CREEK and name not in towns):
+                return f" , {at['side'] + ' of' if at['side'] else 'near'} {name} , "
         return f" , {near[0]} , " if near and not far else " , "
     way = r"(?:north|south)?(?:east|west)?(?<=[ht])"
     word = (rf"\s+(?<![a-z]{{3}}\.\s)(?!{_ON}|{_NO}\b|(?:close|next|prefer\w*|we|i(?!-)|skip|anywhere|{way} of"
@@ -1127,7 +1903,8 @@ def _left_over(unread: str) -> tuple:
     ahead = rf"(?:no matter\s+|{_NO}{_FILL}\s+)?(?:(?:{_NEARER}|{_FARTHER}|between)\s*)?"
     left = re.sub(rf"{ahead}(?:{NUM}\s*(?:and|to|-)\s*)?{NUM}\s*\+?\s*-?\s*(?:miles?|mi|feet|foot|ft|yards?|km"
                   rf"|kilomet(?:er|re)s?)\b\.?(?:\s+(?:or more|or less|away|radius))*{to}?", phrase, unread)
-    left = re.sub(rf"{ahead}(?:an?\s+)?(?:(?:{NUM}\s*(?:or|to|-)\s*)?{NUM}|(?:a )?half(?: an?)?|an?|{_SMALL})[ -]?"
+    left = re.sub(rf"{ahead}(?:(?:an?|\d+|{_SMALL})[ -]?(?:hours?|hrs?)\s+(?:and\s+)?(?=\d|{_SMALL}))?"
+                  rf"(?:an?\s+)?(?:(?:{NUM}\s*(?:or|to|-)\s*)?{NUM}|(?:a )?half(?: an?)?|an?|{_SMALL})[ -]?"
                   rf"(?:minutes?|mins?|hours?|hrs?)\b\.?"
                   rf"(?:\s+(?:or more|or less|away|drive|commute|ride))*{to}", phrase, left)
     return out, left, [x for x in away if x]
@@ -1813,23 +2590,31 @@ _BY_CAPITALS = re.compile(
 
 # "40 acres near a data center", "close to the Tesla plant": what stands beside the land is not what it is for
 _BESIDE = re.compile(r"\b(?:near|close to|next (?:door )?to|adjacent to|beside|by|bordering|around)\s+"
-                     r"(?:(?:(?:an?|the|our|my|some|any|other|existing|new|planned|future|big|large|major|where)"
-                     r"\s+){1,3}(?:[a-z'-]+\s+)?)?$")
+                     r"(?:(?:(?:an?|the|our|my|some|any|other|existing|new|planned|future|big|large|major|where|all"
+                     r"|these|those|this|that|several|many)\s+){1,3}(?:[a-z'-]+\s+)?)?$")
+
+
+# behind a name: "a Waco company", "for a Dallas-based buyer", "Kyle and I", "Taylor is looking"
+_WHO = (r"(?:[- ]based)?(?:\s+(?:and (?:i|me)|is|wants?|needs?|has|here|compan(?:y|ies)|developers?|buyers?|investors?"
+        r"|clients?|groups?|firms?|(?:home)?builders?|brokers?|offices?|residents?|famil(?:y|ies)|couple)\b)")
 
 
 class Sentence:
     """A search sentence made ready for the rules of criteria.parse(). `far` holds its distances (Distances), `kept_out`
-    the places it keeps out of, `between` two cities it lies between, `t` the words that a rule reads, `left` the same
-    with no distance in them, and `where` those that may name a place."""
+    the places it keeps out of, `between` two cities it lies between, `counties`, `regions` and `near` the places it
+    asks for (Places), `sides` on which side of a place (_sides), `t` the words that a rule reads, `left` the same with
+    no distance in them, and `where` those that may name a place."""
 
     def __init__(self, text: str):
         self._said = text; t = re.sub("[‘’ʼ´`]", "'", text.lower())   # (phones and Word type a curly one)
         t = " " + re.sub(r"[\s\uE000-\uF8FF]+", " ", _parted(re.sub("[–—]", "-", t))) + " "
+        t = re.sub(r"\d[\d,.]{23,}", " ", t)                 # (a string of digits is no figure)
         t = re.sub(r"\b(do|does|did|is|are|was|ca|wo|would|could|should|must|has|have|need)nt\b", r"\1n't", t)
         t = re.sub(r"\bi(m|ve)\b", r"i'\1", re.sub(r"\b(there|that|what)s\b", r"\1's", t))
         # shorthand: "nr Seguin", "xcl: homes", "sub <2mi", "100a+", "btwn"
         t = re.sub(r"\bnr\.?(?= [a-z\d])", "near", re.sub(r"\b(?:xcl|excl?)\b\.?(?= ?[:a-z])", "exclude", t))
         t = re.sub(r"\boutta\b", "out of", re.sub(r"(?<= )-(?=city\b(?! limits))", "-in ", t))
+        t = re.sub(r"\bacs\b", "acres", _full_names(t))
         # "an hour out of Austin", "just beyond Waco"
         t = re.sub(rf"\b(hours?|hrs?|minutes?|mins?|miles?|mi|drive|ways|bit|little|just|right) (?:out of|beyond)"
                    rf"(?= (?:{_names()[1]}|{_names()[2]})\b)", r"\1 outside of", t)
@@ -1862,7 +2647,11 @@ class Sentence:
         t = re.sub(r"\bw/ ?", "with ", re.sub(r"\bw(?:/o(?:ut)?\b|\.o\b\.?|o\b|ith out\b)", "without", t))
         t = re.sub(r"\b(more|less|greater|larger|bigger|smaller|farther|further|closer) then (?=\$?\d|an? )",
                    r"\1 than ", t)
-        t = _LOATH.sub("near", t); far: list = []           # "without being too far from Austin"
+        self._short = [" ".join(m[0].split()) for m in re.finditer(_SHORT_DRIVE, t)]
+        t = re.sub(_SHORT_DRIVE, "near", _LOATH.sub("near", t))      # ("without being too far")
+        towns = _towns_in(text); work = [m[0] for m in _AT_WORK.finditer(t)]
+        t, self._home, far = _at_home(_AT_WORK.sub(lambda m: m["work"], t), towns); self._work = work
+        t, aside = _set_aside(t, towns); far += aside; t = _in_full(t)
 
         def far_is(m) -> str:
             if re.search(rf"{_NO}{_SAID}\s+$", m.string[:m.start()] + " "):
@@ -1870,7 +2659,8 @@ class Sentence:
             far.extend([m[0]] if m["fine"] else [])
             return " , " if m["fine"] else f"near {m['x']}"
         t = _of_each(_listed(_of_each(_avoided(_FAR_IS.sub(far_is, t)))))
-        t, against = _against(_shared(_one_way(_in_figures(t)))); t = _one_way(_plainly(t))
+        typed = _names_typed(text)
+        t, against = _against(_shared(_one_way(_in_figures(t), typed))); t = _one_way(_plainly(t), typed)
         parts = [m[0] for m in _PART.finditer(t)]; t = _PART.sub(" , ", t)
         if _LOTS.search(t) and re.search(rf"{NUM}\+? ?-?acres?\b", _LOTS.sub(" , ", t)):
             parts += [m[0] for m in _LOTS.finditer(t)]; t = _LOTS.sub(" , ", t)
@@ -1882,20 +2672,36 @@ class Sentence:
         odd += [" ".join(m[0].split()) for m in _NO_MATTER.finditer(t)]; t = _NO_MATTER.sub(" , ", t)
         for refused, said in _REFUSED:
             t = refused.sub(said, t)
-        self.far = distances(t); (lost, left, away), rest = _left_over(self.far.unread), self.far.rest
+        t = _out_from(t, towns)
+        self.far = distances(t, towns); rest = self.far.rest
+        lost, left, away = _left_over(self.far.unread, None if self.far.near else towns)
         for x in away:
             rest = rest.replace(x, " , ")
         if self.far.near:                                    # "within 30 miles of Austin, not in Austin": the city
             for m in re.finditer(rf"\bnot in ({_names()[2]})\b(?!\s+(?:area|region|metro|count))", left):
-                if m[1] == self.far.near[0]:
+                if any(m[1] == name for name, _ in self.far.near):
                     lost.append(m[0]); left = left.replace(m[0], " , ", 1)
-        self.kept_out, self.left, open_ = _kept_out(left)
+        # (a place without a distance is read where no closer one is asked for)
+        closer = self.far.near or _between(left, towns)[0]; spots: dict = {}
+        if not closer:
+            left, spots = _spots(left, towns, self._said.lower())
+        self.kept_out, self.left, open_ = _kept_out(left, spots)
         self.t, vague = _spread(_kept_out(rest)[1])
-        self.between, where, not_there = _between(self.left)
-        self.counties, self.regions, self.where, beside = _asked(
-            where, (self.between or ()) + ((self.far.near[0],) if self.far.near else ()))
+        self.sides, where, ways = _sides(self.left, spots); self.sides += self.far.sides
+        self.between, where, not_there = _between(where, towns)
+        not_there += [m[0] for x in self.between or ()
+                      for m in re.finditer(rf"\b(?:closer|nearer) to {re.escape(x)}\b", t)]
+        self.counties, self.regions, self.near, self.either, self.where, beside = _asked(
+            where, (self.between or ()) + tuple(name for name, _ in self.far.near), spots,
+            {name for mark, name in spots.items() if mark not in self.left
+             or re.search(rf"\bnot {name}\b(?! count)", self.left)},
+            {name for name, at in places().items() if any(x[2:] == at[:2] for x in self.sides)}
+            if self.sides else set())
+        if self.either or len(self.near) > 1 or self.between:    # (a side is one place's, and narrows it alone)
+            ways += [side_label(*x).lower() for x in self.sides]; self.sides = []
         # what may mean either of two
-        self.vague = against + parts + far + odd + vague + open_ + self.far.aside + not_there + beside
+        self.vague = [re.sub(rf"{_MARK}[a-z]", lambda m: spots.get(m[0], m[0]), x) for x in
+                      against + parts + far + odd + vague + open_ + self.far.aside + ways + not_there + beside]
         self._lost = lost                                    # the distances that nothing read
         self._no: list = []                                  # what is said with a "no" and not asked for
         self._gone: list = []                                # what of it rid() read
@@ -1913,6 +2719,19 @@ class Sentence:
             elif first is None:
                 first = m
         return first
+
+    def met(self, into: list) -> str:
+        """The words that the rules met, with the names of places that ask for nothing more: a region round the counties
+        read ("Hays County, near Austin"), and the one that says who asks ("for a Dallas developer")."""
+        _, region, city = _names(); said = self._text + " | " + self._said.lower()
+        out = [self.t[a:b] for a, b in self._met] + self._home + self._work + re.findall(
+            r"\b(?:of|from|to) (?:the )?(downtown|center|middle)\b", said)
+        out += re.findall(rf"(?<![\w'-])(?:{_in_two_words()[1]})(?![\w'-])", self._said.lower())
+        for m in re.finditer(rf"\b(?:(?P<region>{region})|{city})\b(?:[ -]area\b)?"
+                             r"(?: (?:suburbs?|towns?|cities|communit(?:y|ies))\b)?", said):
+            if into and m["region"] and set(into) <= set(REGIONS[m["region"]]) or re.match(_WHO, said[m.end():]):
+                out.append(m[0])
+        return " ".join(out)
 
     def beside(self, m) -> bool:
         """Whether it only wants to be near what m matched; then that goes down as not read."""
@@ -1985,9 +2804,10 @@ class Sentence:
             if number(m[1]) in held or road or re.match(r"\s*(?:-?\s*(?:year|phase|day|hour)|st|nd|rd|th|am"
                                                         r"|pm)\b", after):
                 continue
-            ahead = clause.split()[-3:]; more = re.match(r"%?(?:\s+(?!(?:and|or|but|with|in"
-                                                         r"|near)\b)[a-z'-]+){0,2}", after)
-            kept.append(" ".join([*ahead, m[1] + (more[0] if more else "")]))
+            ahead = clause.split()[-3:]; more = re.match(r"[%+]?(?:\s+(?!(?:and|or|but|with|in|near)\b)[a-z'-]+){0,2}"
+                                                         r"(?:(?:(?<= of)|(?<= per)|(?<= an?)|(?<= the))\s+[a-z'-]+)?"
+                                                         .replace("(?<= an?)", "(?<= an)|(?<= a)"), after)
+            kept.append(" ".join([*ahead, m[1].rstrip(",") + (more[0] if more and m[1][-1] != "," else "")]))
         return kept + [m[0] for m in re.finditer(
             rf"\b(?:{_BIG}|{_SMALL})[- ](?:acres?|million|thousand)\b(?!-)"
             r"|\b(?:an? few|several|a dozen|(?:hundred|thousand)s of)(?: (?:hundred|thousand|dozen))? acres\b",
@@ -1997,8 +2817,12 @@ class Sentence:
         """The places that no list holds: what it wants to be near ("near Salado", "close to the coast"), and a town of
         under 5,000 where nothing else can be meant ("in Marfa", "Happy, 100 acres")."""
         county, region, city = _names(); small, plain = _small_towns()
-        out: list = []; told = [x.lower() for x in p["ignored"] + p["understood"] + p["counties"] + p["not_counties"]]
-        t = re.sub(rf"\b(?:{region}|{city}|{county}(?:\s+count(?:y|ies))?)\b", lambda m: "\0".ljust(len(m[0])), self.t)
+        out: list = []; told = [x.lower() for x in p["ignored"] + p["understood"] + p["counties"] + p["not_counties"]
+                                + self._home]
+        read = "|".join(re.escape(x) for x in [*self.near, *(x for x, _ in self.far.near + self.far.away),
+                                               *(self.between or ())]) or "\0"
+        t = re.sub(rf"\b(?:{read}|{region}|{city}|{county}(?:\s+count(?:y|ies))?)\b",
+                   lambda m: "\0".ljust(len(m[0])), self.t)
         met = [x for x in self._met if x not in self._wished]
         end = rf"(?=(?:(?:,|(?<!west)) (?:texas|tx)\b\.?| area\b)?\s*(?:$|[,;.\0]|{_ON}))"
         stop = (rf"(?:{_ON}|(?:if|please|would|only|so|because|has|have|while|term|future|ideally|prefer\w*|it|one|them"
@@ -2010,7 +2834,7 @@ class Sentence:
                 r"|(?:within |walking )(?:distance|reach) (?:of|from|to))"
                 rf"(?:\s+(?!{stop}|(?:an?|the)\s+\d)[a-z][\w'&-]*){{1,5}}"
                 r"(?:(?:(?<=\b[a-z]{2})|(?<=\b(?:loop|spur|road))|(?<=\bhwy)) \d+[a-z]?\b)?"
-                rf"|\b(?:in|at)\s+{small}{end}"
+                rf"|\b(?:in|at)\s+{small}(?:{_AND}(?:{small}|{county}\b))*{end}"
                 r"|(?:^ ?|(?<=[,;.] ))(?!(?:an?|any|this|that|the|rural|quiet|nice|good|safe|growing)\b)"
                 r"[a-z][\w'&-]*(?: [a-z][\w'&-]*)? area(?=\s*(?:$|[,;.]))"
                 rf"|(?:^ ?|(?<=[,;.] )){plain}(?:{end}|(?=\s+[\d,.]+\+?\s*-?ac))|(?<=acres ){plain}{end}", t):
@@ -2022,7 +2846,8 @@ class Sentence:
                     w in x or len(x) > 3 and x in w for w in words for x in told + out):
                 out.append(said)
         # a name by its capitals, where the sentence has small letters too: "in Ozona", "the Davis Mountains"
-        held = [x.span() for x in re.finditer(rf"\b(?:{region}|{city}|ft\.? worth)\b", self._said.lower())]
+        held = [x.span() for x in re.finditer(rf"\b(?:{read}|{region}|{city}|{_in_two_words()[1]}|ft\.? worth)\b",
+                                              self._said.lower())]
         for m in _BY_CAPITALS.finditer(self._said if re.search(r"[a-z]{3}", self._said) else ""):
             name = m[1].lower().replace("’", "'")
             if not (any(a < m.end() and b > m.start() for a, b in held)
@@ -2037,10 +2862,21 @@ class Sentence:
         ways = [said.replace("no matter", way) for way in self._ways if "no matter" in said]
         return next((x for x in ways if x in self._text), ways[0] if ways else said)
 
+    def as_typed(self, told: list) -> list:
+        """What is told, without the word that _counties_alone() has put behind a county's name, and with "a few miles
+        from" in the place of the "near" that was read for it."""
+        said = " ".join(self._said.lower().split()); out = []
+        for x in told:
+            x = re.sub(rf"\b({_names()[0]}) count(?:y|ies)\b", lambda m: m[0] if m[0] in said else m[1], x)
+            out.append(next((way + x[4:] for way in self._short if x.startswith("near ") and way + x[4:] in said), x))
+        return out
+
     def named(self, p: dict) -> list:
         """What it names and nothing read, but for what the profile names already: a thing the index measures a distance
         to, with none that was read; a city; and a part of the State that is none of REGIONS."""
-        out: list = []; left = self.where
+        # (where the one who asks lives, where nothing says that the land is to be elsewhere)
+        out: list = [] if p["counties"] or p["circle"] or p["bbox"] or p["near_any"] else list(self._home)
+        left = self.where
         for m in _EACH.finditer(left):
             thing = str(m.lastgroup)
             read = (p.get(f"{thing}_max_mi"), p.get(f"{thing}_min_mi"), thing == "pipeline" and p["exclude_pipelines"],
@@ -2060,6 +2896,8 @@ class Sentence:
             if names:
                 said = m[0] + m[1][:len(m[1]) - len(rest)] + (area[0] if area else "")
                 out += [" ".join(said.split())] * (not any(" ".join(said.split()) in x for x in out))
+        for x in self.between or ():                         # ("Boerne, Bandera or anywhere between them")
+            left = re.sub(rf"\b{re.escape(x)}\b", " ", left)
         out += [m[1] for m in re.finditer(rf"(?:^ ?|(?<=[,;.] ))({_names()[2]}(?:{_AND}{_names()[2]})*)"
                                           r"(?:,? (?:texas|tx)\b\.?)?"
                                           rf"(?=\s*(?:$|[,;.]))",
@@ -2067,7 +2905,7 @@ class Sentence:
         # a county's name alone may be a town's: "in Mason", "hays, comal, guadalupe"
         county = _names()[0]
         out += [_denial(left, m.start(), m.end())[0] or " ".join(m[0].strip(" ,;").split()) for m in re.finditer(
-            rf"\b(?:in|near|around|outside)\s+{county}\b(?!['-]|\s+(?!{_ON}|texas\b|tx\b)[a-z])"
+            rf"\b(?:in|near|around|outside)\s+{county}\b(?:{_AND}{county}\b)*(?!['-]|\s+(?!{_ON}|texas\b|tx\b)[a-z])"
             rf"|\b(?:out of|from|is|are|like|love|want|prefer|hate|refuse|consider|but|only|maybe)\s+{_plain()}\b"
             rf"(?!['-]|\s+(?!{_ON}|texas\b|tx\b)[a-z])"
             rf"|\b{county}(?:{_AND}{county}\b)+(?!['-]|\s+(?!{_ON})[a-z])"

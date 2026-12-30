@@ -12,10 +12,11 @@ Two halves. PARSE turns the sentence into a structured profile (acreage
 range, voltage and distance, floodplain cap, interstate and rail distance,
 grade, city limits, water and sewer, the target load and water, a region:
 counties, "between San Antonio and Austin", "within 40 miles of Dallas",
-"DFW"). What it says with a "no" is read for what it is ("no rail line within
-2 miles", "not in Travis County") or named as not read, never as asked for:
-sentence.py, which says how far that goes. It is a rule-based reader of the
-vocabulary acquisition teams actually use, so the product works with no key.
+"DFW", "near Marfa"). What it says with a "no" is read for what it is ("no
+rail line within 2 miles", "not in Travis County") or named as not read, never
+as asked for: sentence.py, which says how far that goes. What no rule reads is
+named in the sentence's own words: leftover.py. It is a rule-based reader of
+the vocabulary acquisition teams actually use, so the product works with no key.
 The parsed profile is shown back to the user — what the engine understood is
 never hidden.
 
@@ -29,14 +30,17 @@ readiness, so a line like "this property ranks in the top 0.08% of Texas
 parcels meeting Acme's criteria" is arithmetic, not marketing.
 """
 from __future__ import annotations
-import argparse, json, math, os, sys
+import argparse, copy, functools, json, math, os, sys
 from typing import NamedTuple
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 import kept_patterns as re                                          # noqa: E402
+import leftover                                                     # noqa: E402
 import readiness as rd                                              # noqa: E402
-from sentence import (LEAST, MOST, NUM as _NUM, OR_LESS, REGIONS, THINGS, USES, Sentence, berth_label,  # noqa: E402
-                      cities as _cities, county_names as _county_names, number as _n, reach_label)
+from sentence import (LEAST, MOST, NEAR_MI, NUM as _NUM, OR_LESS, REGIONS, THINGS, USES, any_road,  # noqa: E402
+                      Sentence,
+                      berth_label, called, cities as _cities, county_names as _county_names, in_miles,
+                      number as _n, place_at, places as _places, reach_label, side_label)
 
 INDEX = os.path.join(ROOT, "cad_local", "index")
 MI = 1609.344
@@ -51,7 +55,20 @@ def _ac(v: float) -> str:
 def parse(text: str) -> dict:
     """The sentence → a profile. Every key the funnel reads, with None where
     the sentence said nothing; `understood` lists what was read, `ignored`
-    what looked like a requirement but was not understood."""
+    what was not: requirements that no layer answers, and every part of the
+    text that says nothing to the rules (leftover.py)."""
+    return copy.deepcopy(_parsed(text))
+
+
+@functools.lru_cache(maxsize=256)                                   # (a page asks for one text's reading several times)
+def _parsed(text: str) -> dict:
+    p, s = _read(text)
+    leftover.unread(text, p, lambda t: _read(t)[0], s.met(p["counties"]))
+    return p
+
+
+def _read(text: str) -> tuple:
+    """(the profile of a sentence by the rules alone, the Sentence that they read)."""
     s = Sentence(text); t, reach, asks, denies, rid = s.t, s.far.reach, s.asks, s.denies, s.rid
     p = {"text": text, "use": None, "load_mw": None, "water_afy": None, "acres_min": None, "acres_max": None,
          "transmission_max_mi": None, "transmission_min_kv": None, "substation_max_mi": None, "flood_max_pct": None, "floodway_max_pct": None, "exclude_floodway": True,
@@ -61,7 +78,8 @@ def parse(text: str) -> dict:
          "single_owner": False, "min_tenure_years": None, "exclude_recent_buyers": False, "max_price_per_acre": None,
          "special_appraisal": None, "homestead": None, "structures": None,
          "strategy": None, "min_strategy_score": None, "strategy_strict": True, "understood": [], "ignored": [],
-         **{f"{thing}_min_mi": None for thing in THINGS}, "away_from": None, "not_counties": []}
+         **{f"{thing}_min_mi": None for thing in THINGS}, "away_from": None, "not_counties": [],
+         "near_any": None, "near_or_counties": False, "sides": None}
     # the use
     for key, words in USES.items():                          # (all are asked, so that one said with a "no" is named)
         m = asks(rf"\b(?:{words})(?:\s+(?:is |are )?allowed\b)?")
@@ -168,7 +186,7 @@ def parse(text: str) -> dict:
     for thing in ("interstate", "exit", "highway", "rail", "airport", "fiber", "pipeline", "hospital"):
         if thing in reach:
             p[f"{thing}_max_mi"] = reach[thing]
-            p["understood"].append(reach_label(thing, reach[thing])
+            p["understood"].append(reach_label(thing, reach[thing], t)
                                    + " (by drive time where the exit distance is not stamped)" * (thing == "exit"))
     for thing, miles in s.far.berth.items():
         p[f"{thing}_min_mi"] = miles; p["understood"].append(berth_label(thing, miles, "mi"))
@@ -185,7 +203,9 @@ def parse(text: str) -> dict:
     if p["highway_max_mi"] is None and asks(
             r"\b(?:on|fronting|frontage on|along)\s*(?:a |the )?(?:state |us |u\.s\. |farm[- ]to[- ]market )?highway"
             r"|highway frontage"):
-        p["highway_max_mi"] = 0.25; p["understood"].append("highway frontage (within a quarter mile of a state highway)")
+        which = any_road("highway", t); p["highway_max_mi"] = 0.25
+        p["understood"].append("highway frontage (within a quarter mile of a state highway"
+                               + (which and "; " + which) + ")")
     if p["fiber_max_mi"] is None and asks(
             r"fiber(?:-| )?(?:served|available|service|to the block|on the block|lit)|(?:lit|dark) fiber"):
         p["fiber_max_mi"] = 0.5; p["understood"].append("a fiber-served block within 0.5 mi (FCC Form 477, June 2021)")
@@ -230,7 +250,8 @@ def parse(text: str) -> dict:
         p["strong_water"] = True; p["understood"].append("strong water (water readiness 60+)")
     if asks(r"single owner|(?<!than )\bone owner\b(?! or )"):
         p["single_owner"] = True; p["understood"].append("single owner preferred (every index row is one account; assemblage is not screened)")
-    held = r"(?:held|owned)(?: by the same (?:owners?|family|people|folks))? (?:for )?"
+    held = (r"(?:(?:held|owned)(?: by the same (?:owners?|family|people|folks))? (?:for )?"
+            r"|\bowners? (?:of|for) |\bsame (?:owners?|family) (?:for )?)")
     m = asks(rf"{held}(?:{LEAST}\s*)?{_NUM}\s*(?:\+\s*)?years|{_NUM}\s*\+\s*years? (?:of )?(?:ownership|tenure)")
     short = re.search(rf"{held}{MOST}\s*{_NUM}\s*years?", t)
     if short:                                                # ("held less than 5 years": the rolls tell only a floor)
@@ -292,27 +313,36 @@ def parse(text: str) -> dict:
     # where — a "between A and B" or "within N miles of X" phrase is consumed before
     # the region words are read, so "between San Antonio and Austin" is a band, not
     # also the Austin counties; and so is a place to be kept out of ("not in Travis County")
-    cities = _cities()
+    cities = _places()
     if s.between:
         a, b = (cities[name] for name in s.between)
         pad = 25 * MI / 111320.0
         p["bbox"] = [min(a[0], b[0]) - pad, min(a[1], b[1]) - pad, max(a[0], b[0]) + pad, max(a[1], b[1]) + pad]
         p["region_label"] = f"between {s.between[0].title()} and {s.between[1].title()} (a 25-mile band)"
         p["understood"].append(p["region_label"])
-    if s.far.near:
-        name, miles = s.far.near; said = f"within {miles:g} miles of {name.title()}"
+    near = s.far.near or [(name, NEAR_MI) for name in s.near]
+    if near:                                                 # (several: near any of them)
+        said = " or ".join(f"within {in_miles(miles)} of {called([name for name, far in near if far == miles])}"
+                           for miles in dict.fromkeys(far for _, far in near)) + " (no distance named)" * bool(s.near)
+        spots = [[*cities[name][:2], miles] for name, miles in near]
         if p["bbox"]:
             p["ignored"].append(said)
         else:
-            p["circle"] = [*cities[name][:2], miles]; p["region_label"] = said; p["understood"].append(said)
+            said = "or " * s.either + said
+            p["circle"], p["near_any"] = (None, spots) if spots[1:] or s.either else (spots[0], None)
+            p["near_or_counties"] = s.either; p["region_label"] = said
+            p["understood"] += [said][s.either:]             # (told behind the counties that would do as well)
     if s.far.away:
         p["away_from"] = [[*cities[name][:2], miles] for name, miles in s.far.away]
-        p["understood"] += [f"at least {miles:g} miles from {name.title()}" for name, miles in s.far.away]
+        p["understood"] += [f"at least {in_miles(miles)} from {called([name])}" for name, miles in s.far.away]
+    if s.sides:
+        p["sides"] = [list(x) for x in s.sides]; p["understood"] += [side_label(*x) for x in s.sides]
     p["counties"] = list(dict.fromkeys([*s.counties, *(c for key in s.regions for c in REGIONS[key])]))
     p["understood"] += [f"{c} County" for c in dict.fromkeys(s.counties)]
     label = [key.upper() if key == "dfw" else key.title() for key in s.regions]
     p["understood"] += [f"region: {name} ({len(REGIONS[key])} counties)" for name, key in zip(label, s.regions)]
-    p["region_label"] = " or ".join(label) or p["region_label"]
+    p["understood"] += [p["region_label"]] if p["near_or_counties"] else []
+    p["region_label"] = p["region_label"] or " or ".join(label) or None
     for said, names in s.kept_out:
         if p["counties"] and set(p["counties"]) <= set(names):
             p["ignored"].append(said)                        # "in Travis County, not in Austin": it would find nothing
@@ -401,11 +431,24 @@ def parse(text: str) -> dict:
         if any(t.startswith(word, at) for at in begun) and not any(
                 word in u.lower() for u in p["understood"] + p["ignored"]):
             p["ignored"].append(word)
-    where = s.nowhere(p); p["ignored"] = [x for x in p["ignored"] if not any(x in y for y in where)] + where
+    where = s.nowhere(p)
+    p["ignored"] = s.as_typed([x for x in p["ignored"] if not any(x in y for y in where)] + where)
     p["use_stated"] = bool(p["use"])
     if not p["use"]:
         p["use"] = "industrial"; p["understood"].append("use not stated — screened as industrial")
-    return p
+    return p, s
+
+
+def inside(p: dict, area: dict) -> None:
+    """The profile with the map's own area ({"bbox"} or {"circle"}) in place of the one that its sentence drew, chip
+    and all. A county list is narrowed by it, and so are its side and the places that would do as well ("Dallas or
+    Waco")."""
+    p["bbox"], p["circle"] = (list(area[k]) if area.get(k) else None for k in ("bbox", "circle")); gone = []
+    if not p.get("near_or_counties"):
+        p["near_any"] = None; gone.append(p.get("region_label"))
+    if p.get("sides") and not p.get("counties"):
+        gone += [side_label(*x) for x in p["sides"]]; p["sides"] = None
+    p["understood"] = [x for x in p["understood"] if x not in gone]
 
 
 def read_otherwise(was: dict | None, now: dict) -> str:
@@ -479,10 +522,11 @@ def _numeric_profile(p: dict) -> dict:
             if len(vals) != n:
                 raise ValueError(f"profile term {k} needs {n} numbers")
             out[k] = tuple(float(v) for v in vals)
-    if out.get("away_from"):
-        if any(len(c) != 3 for c in out["away_from"]):
-            raise ValueError("each city of the profile's away_from needs 3 numbers")
-        out["away_from"] = [tuple(float(v) for v in c) for c in out["away_from"]]
+    for k, n in (("away_from", 3), ("near_any", 3), ("sides", 4)):
+        if out.get(k):
+            if any(len(c) != n for c in out[k]):
+                raise ValueError(f"each place of the profile's {k} needs {n} numbers")
+            out[k] = [tuple(float(v) for v in c) for c in out[k]]
     for k in ("counties", "not_counties"):
         if out.get(k):
             out[k] = [str(c) for c in out[k]]
@@ -639,9 +683,16 @@ def terms(p: dict) -> list:
         op = ">" if p.get("strategy_strict", True) else ">="
         t.append((f'a {word} {"above" if op == ">" else "of at least"} {p["min_strategy_score"]:g}', f'"{col}" {op} {p["min_strategy_score"]}', f'"{col}"',
                   f'{p["min_strategy_score"]} - coalesce("{col}", 0)', "points", p["min_strategy_score"]))
-    if p.get("counties"):
-        t.append(("in " + ", ".join(p["counties"][:6]) + (" and others" if len(p["counties"]) > 6 else ""),
-                  "county in (" + ",".join("'" + c.replace("'", "''") + "'" for c in p["counties"]) + ")", None))
+    into = p.get("counties") or []
+    place = [("in " + ", ".join(into[:6]) + (" and others" if len(into) > 6 else ""),
+              "county in (" + ",".join("'" + c.replace("'", "''") + "'" for c in into) + ")")] * bool(
+                  p.get("counties"))
+    if spots := p.get("near_any"):                           # near any of several places, or in a county instead
+        place.append((" or ".join(f"within {in_miles(r)} of {place_at(x, y)}" for x, y, r in spots),
+                      "(" + " or ".join(_in_circle(*c) for c in spots) + ")"))
+    if len(place) > 1 and p.get("near_or_counties"):
+        place = [(" or ".join(label for label, _ in place), "(" + " or ".join(sql for _, sql in place) + ")")]
+    t += [(label, sql, None) for label, sql in place]
     if p.get("not_counties"):
         outs = ",".join("'" + c.replace("'", "''") + "'" for c in p["not_counties"])
         t.append(("not in " + ", ".join(p["not_counties"][:6]) + (" and others" if len(p["not_counties"]) > 6 else ""),
@@ -651,15 +702,19 @@ def terms(p: dict) -> list:
         t.append(("inside the area on the map", f'"location.lon" between {x0} and {x1} and "location.lat" between {y0} and {y1}', None))
     if p.get("circle"):
         cx, cy, r = p["circle"]
-        t.append((f'within {r:g} miles of the point on the map', _in_circle(cx, cy, r), None))
+        t.append((f"within {in_miles(r)} of {place_at(cx, cy)}", _in_circle(cx, cy, r), None))
+    for dx, dy, cx, cy in p.get("sides") or ():
+        ways = [f'"location.{axis}" {">" if d > 0 else "<"} {at}' for axis, d, at in (("lon", dx, cx), ("lat", dy, cy))
+                if d]
+        t.append((side_label(dx, dy, cx, cy), " and ".join(ways), None))
     for thing, (_, column, _, _) in THINGS.items():
         n = p.get(f"{thing}_min_mi")
         if n:
             t.append((berth_label(thing, n, "miles"), f'("{column}" is null or "{column}" >= {n * MI})',
                       f'"{column}" / {MI}', f'{n} - "{column}" / {MI}', "miles", n))
     for cx, cy, r in p.get("away_from") or ():
-        town = next((name.title() for name, at in _cities().items() if (at[0], at[1]) == (cx, cy)), "a city")
-        t.append((f"at least {r:g} miles from the middle of {town}", f"not ({_in_circle(cx, cy, r)})", None))
+        t.append((f"at least {in_miles(r)} from the middle of {place_at(cx, cy)}",
+                  f"not ({_in_circle(cx, cy, r)})", None))
     # a value screen never rescues a parcel the roll says is public or protected land
     t.append(("not public or protected land held in fee", 'coalesce("parcel.protected_area_kind", \'\') not in (\'fee\')', None))
     return [x if isinstance(x, Term) else Term(*x) for x in t]

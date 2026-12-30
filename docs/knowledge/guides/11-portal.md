@@ -17,7 +17,8 @@ Caddy for HTTPS; nightly backups).
 ## What it is built on
 
 The statewide index (DuckDB over `cad_local/index/*.parquet`), the readiness engine (`readiness.py`), the criteria
-parser and funnel (`criteria.py`, which reads a sentence through `sentence.py`), the site sentences
+parser and funnel (`criteria.py`, which reads a sentence through `sentence.py` and names through `leftover.py` what
+nothing read), the site sentences
 (`platform/etl/sitelines.py`), personas, the industrial card, the price card, the county gates (`county_rules.yaml`),
 the develop-lots score (`strategyscore.py`), and the site engines in `10-site-intelligence-engines.md`. **What never
 leaves**: owner names, mailing addresses, situs and legal descriptions are not in the index and are never served; site

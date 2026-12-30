@@ -1,0 +1,23 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Austin County Regulation Revisions, Change Sheet (posted as “Proposed Changes to Subdivision Regulations”;
+           the copy on the county's home page is named 12.22.26)
+Served at: https://newtools.cira.state.tx.us/upload/page/0130/Austin_County_Consolidated_Change_Sheet.pdf
+Read on:   2026-12-29: 67 pages, 508,647 bytes
+sha256:    0630e0243bfb76c139ab41e15262fdedcf608119ef70eaf858342832d46e2b4d
+Not here:  the 133 changes themselves but for the cells below.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 1 ------------------------------------------------------------
+All 133 change entries (items 1–53). Added text is in red; deleted text is in red strikethrough. Existing regulation text is in black. Page numbers in the Location column refer to the printed pages of the Austin
+                                                                                 County regulations (effective December 22, 2025).
+
+Cells of the tables above, each read alone (the text layer in its own order):
+
+page 1: Approved in Commissioners' Court: To Be Determined | Effective Date: To Be Determined
+page 12: prepared and sealed by a Registered Professional Engineer or Registered Sanitarian, shall be submitted with the preliminary plat application
+page 15: Any subdivision of land that creates four (4) or more lots, tracts, or reserves shall provide an internal roadway system that serves every lot.
+page 15: No lot in such a subdivision shall have direct driveway access to a County road.
+page 43: Purpose: Make the statutory plat exemptions mandatory (LGC §232.0015).
+page 64: Purpose: Require sewer connection within 300 ft where the provider agrees to serve.
+page 66: Purpose: Conform the 150-ft OSSF-lot frontage to the 50-ft minimum lot width kept in the special-district table (item 34).

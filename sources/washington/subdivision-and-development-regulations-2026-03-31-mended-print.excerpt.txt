@@ -1,0 +1,91 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Washington County Subdivision and Development Regulations (adopted March 31, 2026; the county's file of
+           3.24.26 - Update)
+Served at: https://www.co.washington.tx.us/upload/page/0939/docs/Washington%20County%20Subdivision%20and%20Development%20Regulations%203.24.26%20-%20Update.pdf
+Read on:   2026-12-29: 67 pages, 2,237,484 bytes
+sha256:    308bb25b10f348a6e2e22716e03bf44a93b0ee1f088001099ee3b72fb4c1ca32
+Not here:  everything else, among it the plat applications, private subdivisions, road acceptance, variances, plat
+           notes and the forms (whose signature lines are blank).
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 16 (13) ------------------------------------------------------------
+6. Construction Surety (If Applicable) -The owner or developer of the proposed subdivision shall file
+   a construction/performance bond or a Letter of Credit as to form and surety and sureties on such bond
+   guaranteeing the completion of such improvements (in addition to road construction cost, bridges and
+   any other structures must be included in the security amount) and as are required to be constructed
+   by the owner or developer under county policies in effect, and as required by this article. Such bond
+   or letter of credit shall be in an amount equal to one hundred twenty percent (120%) of the estimated
+   construction cost at the time of submittal, and the County Engineer shall approve the amount of the
+   bond. Such bond shall be payable to the County and shall guarantee completion of all required
+   improvements within two (2) years from the date of final approval of such plat.
+    Where for good cause shown to the satisfaction of the Commissioners Court, the developer or owner
+    has not completed the required site improvements within the two (2) years from the date of approval
+    of the final plat, the Commissioners Court, upon a written request, may grant additional time, not to
+    exceed a period of one (1) year, within which to complete said improvements. A written request for
+    an extension must be requested prior to expiration of initial two-year construction term. No such
+    extension shall be granted unless the developer or owner has filed new bond or letter of credit in
+    conformance with the conditions applied to the original bond or letter of credit. Proposed bonds
+
+---- page 25 (22) ------------------------------------------------------------
+1. Urban Subdivisions
+   Urban Subdivisions contain lots less than one (1) acre in size and infrastructure appropriate to an urban
+   setting (community/public wastewater). Urban subdivisions shall incorporate a public or community
+   water and wastewater system.
+
+[…]
+viii. Lots must have a minimum road frontage of sixty (60) feet except in the turnaround of a cul-de-
+      sac where they must meet a minimum of forty (40) feet of frontage (arc length) at the right-of-
+      way and sixty (60) feet of frontage (arc length) at the front setback line. Flag lot minimum
+      frontage and flag pole width shall be no less than sixty (60) feet with the full width flag width
+      shall be no less than sixty (60) feet.
+ix. Minimum lot area shall be no less than 7,000 square feet.
+
+---- page 26 (23) ------------------------------------------------------------
+2. Rural Subdivisions
+   Rural Subdivisions contain all lots equal to or greater than one (1) acre in size and infrastructure
+   appropriate to a rural setting (private/individual lot on site sewer facility). Rural Subdivisions shall
+
+[…]
+i. Lots must have a minimum road frontage of sixty (60) feet.
+ii. Lots must front on a public road unless the lot is within a private subdivision and fronts on a
+    privately maintained road as defined in Section 7, Private Subdivisions.
+
+---- page 33 (30) ------------------------------------------------------------
+1. Fiscal surety is a financial commitment provided to the County to ensure that the infrastructure required
+   to support the associated subdivision will be constructed as outlined in TLGC 232.004. In approving the
+   creation of new lots, the County will require that appropriate fiscal surety be posted prior to recordation
+   of the plat unless the applicant elects to have the plat held in abeyance and to construct the improvement
+   prior to recordation.
+2. Construction bond – If the applicant elects to file the plat prior to construction, then in order to assure
+   that the roads, drainageways and other public improvements are constructed in a timely manner and in
+   accordance with these regulations, the owner of the subdivision shall file a construction/performance
+   bond per the requirements listed in Section 8.02.
+3. Maintenance Period Surety – In order to guarantee that roads, drainageways and other public
+   improvements have been maintained in good condition for two (2) years following initial approval of the
+   public infrastructure, the owner/developer shall deposit cash, file a maintenance bond.
+
+---- page 34 (31) ------------------------------------------------------------
+1. The owner shall provide a construction bond or letter of credit as guarantee of development
+   improvements. The amount of the construction surety shall be in the amount of one hundred twenty
+   percent (120%) of the estimated cost of construction of the roads, drainageways and other public
+   improvements. The estimate will be based on construction plans which are acceptable to the County and
+
+[…]
+4. The construction surety shall require that the owner of the subdivision begin construction of roads,
+   drainage ways and other public improvements shown on the subdivision plat, or otherwise located, as
+   soon as possible after the date of approval of the plat by the Commissioner’s Court, or as directed, and
+   shall diligently complete such construction in accordance with County standards and specifications within
+   a period agreed to between the owner and the County Engineer, not to exceed two (2) years.
+
+---- page 35 (32) ------------------------------------------------------------
+   The maintenance surety shall be in an amount no less than fifty percent (50%) of the construction cost of
+   the improvements.
+2. If cash surety is elected by the owner, it shall remain as security for a period of twenty-four (24) months
+   unless it is required longer as stated below. If a bond or letter of credit is elected by the owner, it shall
+   remain as security for a period of twenty-four (24) months unless it is required longer as stated below.
+3. The subdivision will not begin the required two (2) year maintenance period until such cash, bond or
+
+[…]
+7. Developers choosing to hold the plat filing in abeyance until construction is complete must still meet the
+   maintenance surety requirements at the completion of construction of the infrastructure.

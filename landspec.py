@@ -12,7 +12,7 @@ Design rule carried from the spec: refuse rather than guess.
 """
 
 from __future__ import annotations
-import re, os, sys, math, yaml
+import json, re, os, sys, math, yaml
 from dataclasses import dataclass, field, replace
 from datetime import date, datetime
 from typing import Any
@@ -80,9 +80,41 @@ PUBLIC_OWNER = re.compile(
 
 # ---------------------------------------------------------------- loading ----
 
+# What the documents behind the blocking rules last answered (platform/bulk/check_county_sources.py).
+CHECKS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "crawl", "county_rule_checks.json")
+
+
+def confirmations(path: str | None = None) -> dict[str, str]:
+    """{address of a document: the last day on which it was still the file that was read, and its publisher's own pages
+    listed it and no document of rules that nobody has read}."""
+    try:
+        with open(path or CHECKS, encoding="utf-8") as fh:
+            doc = json.load(fh)
+    except FileNotFoundError:
+        return {}
+    days: dict[str, str] = {}
+    for e in (doc.get("publishers") or {}).values():
+        for address, d in (e.get("documents") or {}).items():
+            if d.get("confirmed"):
+                days[address] = max(d["confirmed"], days.get(address, ""))
+    return days
+
+
 def load(path: str) -> dict:
+    """The ruleset, each verified rule with the day its document was last `confirmed`, where it has been. The day is
+    kept beside the record and not in it: the record says what somebody read and when."""
     with open(path) as fh:
-        return yaml.safe_load(fh)
+        return confirm(yaml.safe_load(fh))
+
+
+def confirm(spec: dict) -> dict:
+    """The ruleset with those days written to its rules (load)."""
+    days = confirmations()
+    for where, prov in walk_provenance(spec) if days else ():
+        day = days.get(prov.get("source_url") or "")
+        if day and prov.get("status") == "VERIFIED" and not is_live_condition(prov, where):
+            prov["confirmed"] = day
+    return spec
 
 
 def walk_provenance(node: Any, path: str = ""):
@@ -97,12 +129,26 @@ def walk_provenance(node: Any, path: str = ""):
             yield from walk_provenance(v, f"{path}[{i}]")
 
 
-def age_days(prov: dict) -> int | None:
+def last_seen(prov: dict) -> date | None:
+    """The day a fact's age counts from: when somebody read it, or when its document was last found unchanged on the
+    publisher's page, whichever is later."""
     raw = prov.get("as_of")
     if not raw:
         return None
-    d = raw if isinstance(raw, date) else datetime.strptime(str(raw), "%Y-%m-%d").date()
-    return (TODAY - d).days
+    days = [d if isinstance(d, date) else datetime.strptime(str(d), "%Y-%m-%d").date()
+            for d in (raw, prov.get("confirmed")) if d]
+    return max(days)
+
+
+def read_on(prov: dict) -> str | None:
+    """The day a fact was read, as a page shows it: with the later day on which its document was found unchanged."""
+    day, again = prov.get("as_of"), prov.get("confirmed")
+    return f"{day}, unchanged {again}" if day and again and str(again) > str(day) else day
+
+
+def age_days(prov: dict) -> int | None:
+    seen = last_seen(prov)
+    return None if seen is None else (TODAY - seen).days
 
 
 def is_stale(prov: dict) -> bool:
@@ -609,7 +655,7 @@ def well_minimums(county: dict, parcel: Parcel | None = None) -> list[dict]:
         undrawn = " ".join(str(r.get("undrawn") or "").split()) or None
         out.append({"district": r["district"], "acres": acres, "aquifer": r.get("aquifer"), "since": since,
                     "undrawn": undrawn,
-                    "status": pv.get("status"), "as_of": pv.get("as_of"), "source": pv.get("source_url"),
+                    "status": pv.get("status"), "as_of": read_on(pv), "source": pv.get("source_url"),
                     "said": (f"{acres:g} acre{'' if acres == 1 else 's'} for a well"
                              + (f" into the {str(r['aquifer']).capitalize()} Aquifer" if r.get("aquifer") else "")
                              + (f" on a lot platted since {since}" if since else " on a new lot")

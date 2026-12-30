@@ -1,0 +1,105 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Wood County, Texas Subdivision Rules and Regulations, Revised and Amended 2026
+Served at: https://www.mywoodcounty.com/upload/page/0147/Revised%20Subdivision%20Rules%20and%20Regs%20-2026.pdf
+Read on:   2026-12-29: 60 pages, 1,625,424 bytes
+sha256:    82eababcf180ebc39688472ae4ae3a5617b337045c437aa132c981967d070ee0
+Not here:  everything else, among it the plat forms, the road specifications, the exemptions of Appendix A and the
+           drawings.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 1 ------------------------------------------------------------
+WOOD COUNTY, TEXAS
+SUBDIVISION RULES AND
+    REGULATIONS
+
+  REVISED AND AMENDED
+          2026
+
+---- page 7 ------------------------------------------------------------
+TOTAL ACREAGE: Refers to the entire legal, surveyed footprint of a property.
+
+USEABLE ACREAGE: Refers to the portion of property useable for septic purposes. Any
+existing structures, ponds, lakes, creeks, wells, septic systems, utilities, utility easements, building
+setbacks and/or oil/gas pipeline easements take away from the useable property.
+
+---- page 12 ------------------------------------------------------------
+The plat shall be accompanied by a Corporate Surety Bond or an Irrevocable Letter of Credit as
+provided for in Section 232.004 and Section 232.0045, Texas Local Government Code in the
+minimum amount of five dollars ($5.00 / or such greater amount as set by Commissioners Court)
+for each lineal foot of road or street within such subdivision. The corporate Surety Bond shall be
+executed by a surety company authorized to do business in the State of Texas. The Corporate Surety
+Bond or Irrevocable Letter of Credit shall be that the Developer of the tract of land to be subdivided
+will construct the roads or streets within each subdivision in accordance with the specifications as
+set forth in the Wood County Subdivision Regulation and that the term of the Bond or Letter of
+Credit shall, whichever is of longer duration to exceed two (2) years, from the date of said Bond
+or Letter of Credit, or his successor in interest, in writing request release of said Bond or Letter of
+Credit from Commissioners Court, and Commissioners Court by formal vote, grants said release
+
+---- page 13 ------------------------------------------------------------
+of credit by the Commissioners Court. A Maintenance Bond or Irrevocable letter of Credit which
+shall be made payable to the County Judge or his successors in office in the sum of six dollars
+($6.00/or such greater amount as set by Commissioners Court) per lineal foot of road or street shall
+accompany the request for release of Construction Bond or Letter of Credit. The condition of the
+Maintenance Bond or Letter of Credit shall be that the Developer will for two (2) years from the
+time the Construction Bond or Letter of Credit is released, repair and correct any and all defects in
+the streets, drainage ditches and drainage structures within the dedicated right-of-way before the
+Commissioners Court by formal vote accepts the streets, drainage ditches and drainage structures
+within the dedicated right of way.
+
+---- page 24 ------------------------------------------------------------
+                    LAND PLANNING AND SITE EVALUATION (OSSF)
+
+1.        Property that will use an OSSF for sewage and disposal shall be evaluated for overall site
+          suitability. The following requirements apply to all sites where an OSSF may be located:
+          A.       Residential Lot Sizing
+
+                      i. Subdivisions of single-family dwellings platted or created after the
+                         effective date of this section, served by a public water supply and using
+                         individual OSSF for sewage disposal shall have lots of at least 1/2-acre
+                         usable property. (No easements/right of way/save and except property)
+                      ii. Subdivisions of single-family dwellings platted or created after the
+                         effective date of this section, not served by a public water supply and using
+
+---- page 25 ------------------------------------------------------------
+individual OSSF, shall have lots of at least I-acre usable property. (No
+easements/right-of-way/save and except property)
+
+[…]
+2.    Approval of OSSF systems on existing small lots or tracts
+
+Existing small lots or tracts, that do not meet the minimum lot size requirements under this section
+and were either subdivided before January 1, 1988, or had a site-specific sewage disposal plan
+approved between January 1, 1988, and the effective date of this section, may be approved for an
+OSSF provided:
+
+            A. Minimum separation distances in Section 285.31(d) relating to General Criteria for
+               Treatment and Disposal Systems are maintained.
+            B. The site has been evaluated according to Section 285.30 relating to Site Evaluation;
+               and
+            C. All other requirements of this order regarding treatment and disposal are met.
+
+---- page 26 ------------------------------------------------------------
+ 4.    Review of Subdivision or Development Plans
+
+Before the permit process for individual OSSF can begin, persons proposing residential
+subdivisions, manufactured housing communities, multi-unit residential developments, business
+parks, or other similar uses and using OSSF for sewage disposal shall submit planning materials
+for these developments to the permitting authority. The planning materials shall be prepared by a
+professional engineer or professional sanitarian and shall include an overall site plan, topographic
+map, 100-year floodplain map, soil survey, location of water wells, locations of easements as
+identified in Section 285.4 relating to Tables, and a complete report detailing the types of OSSF
+to be considered and their compatibility with area-wide drainage and groundwater. A
+comprehensive drainage plan shall also be included in these planning materials. The permitting
+authority will either approve or deny the planning materials, in writing, within forty-five (45) days
+of receipt.
+
+---- page 37 ------------------------------------------------------------
+B.     When a developer has designated a subdivision private, has established a
+       subdivision association as a corporate enterprise, has provided in the subdivision
+       restrictions that property owners must become members of the association, and has
+       recorded the subdivision regulations in the Wood County Deed Records, the
+       Commissioners Court will not require that subdivision roads be constructed or bond
+       be made for construction of roads prior to approval of the plat by Commissioners
+       Court. The construction and maintenance of such roads shall be the entire
+       responsibility of the developer and the association.

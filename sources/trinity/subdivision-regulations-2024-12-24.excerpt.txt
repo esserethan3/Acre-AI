@@ -1,0 +1,216 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Trinity County Subdivision Regulations, updated, approved and accepted by the Commissioners Court on
+           December 24, 2024 (the text layer is a scanner's, so words run together or apart now and then)
+Served at: https://www.co.trinity.tx.us/upload/page/3743/2025/20241231_091244.pdf
+Read on:   2026-12-29: 95 pages, 10,569,527 bytes
+sha256:    5ef9847030f89345af868b3562920c374bcbd88235d588df5ab72855d2c417e1
+Not here:  everything else: the authority, the other divisions that need no plat, the process, the design of roads and
+           drainage, the forms and the signatures.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 1 ------------------------------------------------------------
+Trinity County
+Subdivision Regulations
+
+Updated, Approved and Accepted by
+Trinity County Commissioners Court
+On
+December 24, 2024
+
+INTRODUCTION
+
+The purposes of these Subdivision Regulations are to provide for the safety, health and well-being
+of the general public by requiring that adequate roads and streets, storm drainage,
+water, sewage,
+and electrical facilities be installed in all residential subdivisions and to provide guidelines for the
+constniction and installation of such roads and streets and facilities in a manner that will allow for
+the efficient maintenance and upkeep without imposing an extraordinary burden on the taxpayers
+of Trinity County, Texas.
+
+In specific cases where a literal interpretation of any section
+would create an undue economic
+hardship on the builder or developer, variances
+may be sought, provided the overall performance
+standards are met. It should not be inferred, however,
+that specific requirements might be ignored.
+Enforcement authority and penalties for violations are outlined and the Commissioners Court will
+pursue its legal rights to gain compliance.
+
+In any case where questions arise as to the interpretation of the language in any section(s) of these
+regulations, then such question(s) will be directed to the County Comrnissionerhaving
+jurisdiction,
+forresolution. If aresolution is not forthcoming the Applicant can appear before the Trinity County
+Commissioners Court for a final resolution.
+
+Applications for any subdivision approval shall be processed on a case-by-case basis and
+a given
+application may name only one (1) Subdivision as the subject for approval. The Commissioners
+Courtmay amendthis Subdivision Rules Regulations Orderto make non-substantive changes from
+time-to-time following notice and the vote of a simple majority of the Commissioners Court, and
+may adopt new, substantive requirements pursuant to this Order following public notice, hearing
+and compliance with requirement of law.
+
+1
+
+---- page 7 ------------------------------------------------------------
+A division of a tract of land into rural home tracts is exempt if:
+
+All of the divided tracts are more than ten (10) acres in area; and,
+
+---- page 9 ------------------------------------------------------------
+A RURAL (w/ROAD) development
+is any subdivision of a tract of land which lays
+out all of divided tracts which
+are more than ten (10) acres in area and that lays out
+a part of the tract as street or road intended to be dedicated
+to public use or for the
+use of purchasers or owners of lots fronting on or adjacent to such internal street or
+road. ELECTRIC SERVICE M[JST BE PROVIDED FOR A RURAL (w/ROAD)
+DEVELOPMENT.
+
+[…]
+All requirements in these regulations, except Chapter 2, are applicable to RURAL
+
+---- page 13 ------------------------------------------------------------
+The Trinity County Commissioners Court has adopted the Texas Water Development Board
+Model Subdivision Rules, Minimum Standards, Subchapter A and B (Counties) and Appendices
+as attached hereto. The most current revision of the Rules will be used should any discrepancy
+exist.
+
+The purpose of these rules is to promote public health of the county residents, to ensure that
+adequate water and wastewater facilities are provided in subdivisions within the jurisdiction of
+Trinity County, and to apply the minimum state standard for water and wastewater facilities to
+these subdivisions.
+
+The Model Subdivision Rules will apply only to subdivisions of land into two or more lots of ten
+(10) acres or less intended for residential purposes. Lots of five acres or less are presumed to be
+for residential purposes unless the land is restricted to nonresidential uses on the final plat and in
+all deeds and contracts for deeds. The Model Subdivision Rules will governrequirements for water
+
+---- page 14 ------------------------------------------------------------
+Exemptions to Water Availability Regulations:
+
+a. Subdivision of property where platting is not required by the Trinity County
+Subdivision Regulations;
+
+b. Subdivisionofpropertyinwhichalllotsaremorethanten(10)acres.
+
+2.2 Adoption of Model Rules under Chapter 16 of the Texas Water Code
+
+General Platting Requirements apply when the provisions of the General Platting
+Requirements are equal to or more restrictive than the Model Rules. To the maximum
+extent possible, the Texas Model Subdivision Rules, 31 Texas Administrative Code 364
+are incorporated into this subdivision regulation, unless the General Platting Requirements
+exceed the requirements of the Model Subdivision Rules, in which case the more stringent
+rule shall apply.
+
+The type of development and use contemplated will determine the size,
+width, depth, shape,
+and orientation of tracts or lots. Tracts or lots shall be appropriate
+for the area of the
+County, and the type of development contemplated, as follows:
+
+a. When a private water well and an approved on-site sewage facility is used, a
+minimum tract size of two (2.0) acres is required to lessen the accidental
+contamination of adjacent water wells.
+
+b. When a TCEQ approved public ground water supply system and an approved on-
+site sewage facility is used, a minimum tract size of one (1.0) acre is required to
+limit the possible accidental contamination of public water supplies.
+
+C. When an owner/subdivider/developer proposes to supply drinking water by
+connection to any existing public water system, they must provide a written
+agreement with the retail public utility providing that the water utility will
+have the
+ability to supply the total flow anticipated from the ultimate development and
+occupancy of the proposed subdivision for a minimum of thirty (30) years. The
+
+---- page 15 ------------------------------------------------------------
+1. Where individual wells or other non-public water systems are proposed for
+the supply of drinking water to residential establishments, a test well or
+wells, one for every 100 acres, located so as to be representative of the
+quantity and quality of water generally available from the supplying aquifer
+shall be drilled by the Owner/subdivider/developer and the produced waters
+sampled and submitted to a private laboratory for a complete chemical and
+bacteriological analysis of the parameters on which there are drinking water
+standards. The Owner/subdivider/developer shall have complied with the
+requirements of the Groundwater District with jurisdiction. The water
+quality of the water produced fromthe test well must meet the standards of
+
+[…]
+2. Owner/subdivider/developer may use existing wells or test wells if
+supported by a signed statement from an engineer currently licensed in the
+State of Texas that they are representative of the quantity and quality of
+water generally available from the aquifer to supply each lot of the
+subdivision.
+
+---- page 16 ------------------------------------------------------------
+Lot sizes for owner/subdivider/developers who provide an organized
+wastewater collection and treatment system under paragraphs (a) or (b) of
+this section shall be not less than one-half (0.5) acre, within the wastewater
+disposal capacity, or no less than one-acre (1.0) where capacity cannot be
+guaranteed for greater densities of population or construction.
+
+---- page 18 ------------------------------------------------------------
+A sixty-foot (60') right-of-way is required for all roads and streets, notwithstanding
+
+---- page 31 ------------------------------------------------------------
+The Developer shall request in writing a meeting with the Precinct Commissioner in
+sufficient time to allow a meeting with a developer at least fifteen (15) days prior to
+submission of an application to the Cornrnissioners Court, to visually inspect the property,
+
+---- page 36 ------------------------------------------------------------
+a. The Commissioners Court must approve, approve with conditions, or disapprove
+an application not later than the 30th day after the date the completed application is
+
+---- page 37 ------------------------------------------------------------
+b. A deadline for completion may not exceed twenty-four (24) months and must be
+
+---- page 38 ------------------------------------------------------------
+In its order granting approval of a subdivision, the Commissioners Co'iut will
+require a developer to provide a financial guarantee sufficient to cover the cost of
+construction of all the improvements to be constructed per the Plat application. A
+required financial guarantee may be by bond, letter of credit, or deposit of cash for
+100% of the estimated cost of constnuction estimated by the engineer.
+
+---- page 40 ------------------------------------------------------------
+guarantees to maintain, to the satisfaction of the Precinct Commissioner, all the
+streets, roads, drainage structures and drainage ditches and channels as described
+in the plat application, in a good state of repair for a period of two (2) years from
+the date of official release of constnxction security.
+
+---- page 41 ------------------------------------------------------------
+Where good cause exists, the Commissioners Court may extend the deadline for
+completion of construction for additional periods of time not to exceed six (6)
+months.
+
+---- page 78 ------------------------------------------------------------
+Initial Application Fees:
+
+New Major Subdivision: $750.00
+
+New Rural (w/Road) Subdivision: $750.00
+
+New Minor Subdivision $500.00
+
+Replat of Existing Subdivision $250.00 plus actual cost of postage and publishing
+
+Approved Subdivision Fees:
+
+Major Subdivision: $750.00
+
+New Rural (w/Road) Subdivision: $750.00
+
+Minor Subdivision $500.00
+
+Replat of Existing Subdivision $250.00
+
+Recording of Approved Plat: $250.00
+
+---- page 79 ------------------------------------------------------------
+Minor Subdivisions: $3,000.00
+
+Rural Subdivisions (w/Road): $5,000.00
+
+Major Subdivisions: $6,000.00

@@ -6211,7 +6211,7 @@ def county_rules_standing(county: str) -> dict:
         pv = m.get("provenance") or {}
         lot.append({"water": r_.get("water_source"), "sewer": r_.get("sewer_source"),
                     "acres": m.get("value"), "measured_on": r_.get("measured_on") or "gross", "place": landspec.rule_place(r_),
-                    "source_type": pv.get("source_type"), "as_of": pv.get("as_of")})
+                    "source_type": pv.get("source_type"), "as_of": landspec.read_on(pv)})
         if pv.get("source_type") not in (None, "state_rule"):
             floor_only = False
         if pv.get("floor_basis") == "assumed":

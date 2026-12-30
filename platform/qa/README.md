@@ -489,7 +489,8 @@ merge (2026-12-12: the scratch helpers of the earlier merges had been lost with 
    `build_salinity_trends.py`) and re-read the salinity rows on that download.
 7. **Write and check:** `python3 platform/etl/goldenparcels.py --write`, then `--check`: every row as checked by hand,
    none stale. Then `water_freshness.py --check --as-of` a week on, `platform/checks.sh`, one push, and the batch's
-   record.
+   record. Where `ACRE_TODAY` two months on makes `python3 landspec.py` list county rules as stale, run
+   `platform/bulk/check_county_sources.py --due 60` in the same batch (`docs/spec-freshness.md`).
 
 `merge_refresh.sh` is held to its cases on a stand-in repository by the ETL suite, and `golden_moved.py`'s alignment
 and refusals on made-up rows.

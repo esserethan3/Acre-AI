@@ -1,0 +1,27 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Collin County, Development Services: On-Site Sewage Facilities (questions and answers)
+Served at: https://www.collincountytx.gov/Services/Engineering/Development-Services/on-site-sewage-facilities
+Read on:   2026-12-29: 1 page, 55,490 bytes
+sha256:    6141ca457a1c010da3f1d57886a7b6772daa08b7f82a5b5911758994e67bf9b8
+Not here:  everything else on the page.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 1 ------------------------------------------------------------
+What is the minimum lot size to utilize an OSSF on a property?
+Any lot divided between 1983 and 2008 (contact Development Services if exact dates in 1983 or 2008 are critical to
+your project) must start with a minimum of 1 acre (or 1.5 acres if there is a water well on the property) and any lot
+divided in 2008 or later must start with 1 usable acre (1.5 acres minimum with 1 acre usable if there is a water well
+on the property). “Usable” means usable for OSSF components/disposal area (excluding most easements, ponds, etc.).
+ On Site Sewage Facilities (AKA “Septic”)
+ OSSF
+What if my lot is smaller than required for OSSF?
+If the small lot existed as the same small lot prior to 1983, you will need to conduct your own research to find proof
+ that the lot existed before that time and present the documentation to Development Services. If the designed and
+ installed OSSF complies with all requirements set forth in the State and County OSSF regulations, it may be allowed.
+Whether an OSSF can be designed and installed in compliance with all current State and County OSSF regulations for a
+ specific lot cannot be determined until you hire a third-party
+ Registered Sanitarian or Professional Engineer
+ to evaluate the site and design the system.
+If the property was made smaller than the required acreage after the applicable dates, the property is ineligible for
+ an OSSF. Please note that properties affected by a government taking (for a roadway, etc.) may still be eligible for

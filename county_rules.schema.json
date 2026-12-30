@@ -150,7 +150,9 @@
           "authority_statute": { "type": "string", "default": "Tex. Loc. Gov't Code ch. 232" },
           "regulations_url": { "type": "string" },
           "last_amended": { "$ref": "#/$defs/Fact" },
-          "amendment_in_progress": { "$ref": "#/$defs/Fact" },
+          "amendment_in_progress": { "$ref": "#/$defs/Fact", "description": "true: the county is rewriting its rules. The rules on file stay in force until then; the entitlement score takes 18 points off." },
+          "county_instrument_read": { "$ref": "#/$defs/Fact", "description": "Whether somebody read the county's own regulations, or only the State's floor stands here." },
+          "road_frontage_min_ft": { "$ref": "#/$defs/Fact", "description": "The feet of road or street that a lot has to front. Told on a tract's page; no score reads it." },
           "groundwater_cert_required": { "$ref": "#/$defs/Fact" },
           "exemptions_available": {
             "description": "The county's own print of what it frees from platting. State law's exemptions hold in every county (state_rules.county_platting_exemptions), so these score nothing.",

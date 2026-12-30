@@ -1,0 +1,107 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Navarro County Subdivision Manual (the county's file of October 7, 2026; the title page says "Revised July
+           13th, 2026")
+Served at: https://www.co.navarro.tx.us/upload/page/0113/docs/Planning_Development/2026/NAVARRO%20COUNTY%20SUBDIVISION%20MANUAL%20-%2010-7-2026_.pdf
+Read on:   2026-12-29: 79 pages, 1,430,401 bytes
+sha256:    8d74986e393f888acd6eb46ad06bf86174015ca2d2fa4db97406fd303c89f44a
+Not here:  everything else, among it the plat forms, the road specifications and the State's Chapter 230 as the manual
+           reprints it.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 1 ------------------------------------------------------------
+Revised July 13th, 2026
+
+---- page 13 ------------------------------------------------------------
+FORM OF SALE: If a plat is required under these guidelines, it is immaterial that the sale or conveyance of tracts of land
+or lots within the subdivision is by contract, option, long-term lease, or lease-purchase, rather than by deed, or that the
+daughter tracts are described by metes and bounds rather than lot and block.
+
+DEVELOPMENT: Unless otherwise specifically exempted, a plat is always required when two or more tracts of land or lots
+are sold from a larger tract of land as part of a unified plan for development of the property. The existence of such a plan
+may be inferred from circumstances, such as the form of advertising or the sale of multiple tracts within a one-year period.
+
+A plat is always required, even if all lots are over 10 acres in size or are to be used for agriculture or veteran’s tracts, if any
+lot or tract is created that does not have at least 150 feet of frontage on and direct access to a public road, or if any streets,
+alleys, squares, parks, or other parts of the tract are to be dedicated to public use or for the use of purchasers or owners of
+lots fronting on or adjacent to such parts. Private roads and easements are not public roads; rights-of-way that have been
+dedicated to the public remain private until accepted by the County for maintenance. A driveway that is owned or used in
+common with other tracts is a private road. This section requires each separate tract to have 150 feet of separate frontage
+on a public road, to be used for access by that tract alone. If any lot or tract is out of compliance with this requirement, the
+subdivider must plat the entire subdivision. Any tract that has less than 150 feet of frontage to a public road is restricted
+from any further subdivision.
+
+---- page 17 ------------------------------------------------------------
+2. A maintenance bond is required for the warranty period to begin. In lieu of the bond an owner may
+deposit cash, a letter of credit issued by a federally insured financial institution, or another acceptable
+financial guarantee. If a letter of credit is used, it must, list the sole beneficiary the county judge of County
+and be conditioned that the owner of the tract of land to be subdivided will construct any roads or streets in
+the subdivision in accordance with the Development Requirements, including the Subdivision Regulations
+adopted by the commissioners' court and within a reasonable time set by the Court.
+
+---- page 18 ------------------------------------------------------------
+to the penal amount of the bond. The term of the bond will continue for a period of at least 2 years in
+length, plus additional time to allow for at least 50% of the homes or buildings in the subdivision to be
+completed in compliance with the Development Requirements. Once the roads and drainage
+
+---- page 20 ------------------------------------------------------------
+Completion of Improvements
+The County reserves the right to conduct periodic inspections during all construction activities. Once
+construction is completed to satisfaction of the Planning & Development Department, the Property Owner
+and/or developer's engineer shall request that the final plat be released for recordation.
+If a Property Owner or developer desires to file the Plat prior to roads and drainage improvements being
+completed, then the Property Owner or developer shall provide a bond of 150% of cost of all remaining roads,
+drainage elements and other improvements to be constructed as identified by the developer’s engineers. The
+Property Owner or developer will be responsible for any fees incurred during this process.
+
+The request must contain:
+       1.      A letter requesting the release;
+       2.      The 150% construction bond must be provided to the County. The bond will be held for a
+       specified warranty period which must be at least 2 years and until 50% of the homes are complete;
+
+[…]
+SECTION D. SMALL SUBDIVISIONS (MINOR PLAT)
+The County Planning & Development Administrator will recommend that the Court approve a small subdivision
+if:
+      1.      The Property Owner and/or developer does not lay out streets, alleys, squares, parks, or other
+      parts of the tract intended to be dedicated to public use or for the use of purchasers or owners of lots
+      fronting on or adjacent to the street, alley, square, park, or other parts;
+      2.      No more than four (4) Lots result from the subdivision of a tract of land and each Lot is at least
+      one (1) net acre in area; (i.e. easements do not count as part of tract). Subdivision of a tract of land
+      resulting in each parcel being 10 acres or more is exempt from the minor plat requirements if developer
+      does not lay out streets, alleys, squares, parks, or other parts of the tract intended to be dedicated to
+      public use.
+      3.      The original parcel to be divided cannot be the result of a division using the small subdivision
+      process within five (5) years from the date of application;
+
+---- page 21 ------------------------------------------------------------
+4.       Each Lot has adequate, separate (not shared) access to a publicly-maintained road, with at least
+150 feet of frontage along such road;
+
+---- page 35 ------------------------------------------------------------
+B1.1. For determining the area required for an on-site sewage facility, the minimum lot size shall be in
+accordance with the current regulations of the Texas Commission on Environmental Quality and Appendix D.
+Always use most stringent requirement when requirements contradict.
+B1.2. Minimum lot width requirements shall be in accordance with Appendix D.
+
+---- page 36 ------------------------------------------------------------
+B3.6. Local Roads shall be designed as follows:
+        •        B3.6.1. The minimum right-of-way width shall be 60 feet for rural residential subdivisions with
+        public water and sewer, 60 feet for rural residential subdivisions without public water and sewer and 60
+        feet for urban residential subdivisions and all nonresidential subdivisions.
+
+---- page 55 ------------------------------------------------------------
+                          APPENDIX D: LOT REQUIREMENTS
+D1. LOT DIMENSIONS
+Minimum Lot size is one acre net. Lots with Curb and Gutter Streets shall be a minimum of 150 feet in width
+as measured at the front property line. Lots with open ditch streets shall be a minimum of 150 feet in width as
+measured at the front property line.
+
+Minimum road frontage on all TxDOT highways and major roads shall be established and approved by
+TxDOT.
+
+For determining the area required for an on-site sewage facility, the minimum lot size shall be in accordance
+with the current regulations of Texas Commission On Environmental Quality or with the requirements of any
+other agency responsible for issuing permits for on-site sewage disposal as may be designated by the
+Navarro County Commissioner’s Court. Drainage easements, beds and banks of wet weather creeks, bodies
+of water, and road widening easements shall not be included when calculating the lot area.

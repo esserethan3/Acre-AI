@@ -1,0 +1,131 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Fannin County Subdivision Regulations, updated December 8, 2026
+Served at: https://www.co.fannin.tx.us/upload/page/7057/docs/Regulations/Updated%20Subdivision%20Regulations%2012-08-2026.pdf
+Read on:   2026-12-29: 63 pages, 745,438 bytes
+sha256:    55bd39014f3a7adbcb92a99850354e555d046e2167ec6fa078639c26c1ef6116
+Not here:  everything else: the names of the court on the first pages, the definitions, the design of roads and
+           drainage, the forms.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 5 ------------------------------------------------------------
+3.1.1                              Lot size exemption to platting increased from 5+ acres to 10+ acres           1/20/2026 Item 33
+                                   Concrete curb & gutter streets that may have a Minimum ROW of thirty          1/20/2026 Item 34
+5.1.g i                            (30) feet with a rounded curb, or forty (40) feet with a square curb, to be
+                                   fully paved from Curb to curb.
+Definition Sec 2                   Remove the One-time Exemption to plat.                                        3/3/2026 Item 8
+Form-6 Appendix A
+Fees Appendix B.
+
+---- page 6 ------------------------------------------------------------
+I-h. Complete and submit a Traffic study performed and stamped by licensed engineer
+
+---- page 15 (8) ------------------------------------------------------------
+with the qualifications of the exception. The documentation will include an affidavit claiming the exception to
+platting, to be filed at the County Clerks office with the survey and property deed. The affidavit will include a
+detailed basis for the exception, under penalties of perjury, and copies of deeds or other instruments creating
+the daughter tracts.
+
+3.1.1 Lot Size
+      A plat is not required if:
+      1. All of the daughter tracts are more than ten (10) acres in area; and
+
+---- page 18 (11) ------------------------------------------------------------
+f. Approval letter from any adjacent Lake Authority that the subdivision meets all easement &
+    drainage requirements per the Lake Authority’s lawful requirements, under their jurisdiction.
+
+---- page 21 (14) ------------------------------------------------------------
+g. For subdivisions proposing to use individual on-site septic systems for sewage treatment, a suitability
+   study will be performed on the property and the study will be submitted with the preliminary plat. The
+   purpose of the study is to verify that all of the proposed lots in the subdivision will comply with the Fannin
+   County regulations for on-site sewage facilities. The individual or company performing the study must be
+   qualified to perform site evaluations under the rules for on-site sewage facilities. Minimum lot size is one
+   (1) Acre per the Fannin County On-Site Sewage Facility Regulations.
+h. If the proposed subdivision is a portion of a larger tract, which will be subdivided later, a master plan of
+   the entire subdivision will be submitted with the preliminary plat of the first proposed subdivision.
+i.   For subdivisions proposing individual water wells for water service, an engineer's report may be required
+     to certify that an adequate supply of groundwater exists to serve the subdivision.
+
+---- page 23 (16) ------------------------------------------------------------
+2.    Maximum of 5 lots, if any lot is less than 2 acres. Maximum 10 lots if all lots are 2+ acres. No drainage
+     study required, unless deemed necessary due to topography and/or location.
+
+---- page 25 (18) ------------------------------------------------------------
+4.2.6 Construction Bonds
+Prior to approval and recording a final plat the following financial securities are required:
+    a. Construction Bonds
+        All construction shall be complete within two (2) years after approval of a final plat in a timely manner,
+        and in accordance with the terms and specifications contained in these Regulations. The owner/developer
+        shall file a construction bond, executed by a surety company authorized to do business in the State of
+        Texas, and made payable to the County Judge of Fannin County, Texas.
+        The bond amount shall be equal to one hundred (100) percent of the estimated cost of construction of
+        roads, streets, drainage structures, underground utilities and all other construction. A written estimate of
+        the cost shall be provided by the owner's engineer or contractor. The construction bond shall remain in
+
+---- page 26 (19) ------------------------------------------------------------
+full force and in effect until all of the roads/streets, underground utilities, drainage structures and all other
+construction have been completed. Should any or all of the streets/roads, drainage structures and/or
+
+[…]
+A cash deposit or other acceptable financial guarantee may be substituted in lieu of a construction bond.
+
+[…]
+d. All proposed streets/roads within a subdivision shall connect to an existing County Road. A maximum of
+   30 homes may be served by a roadway with a single point of access. Where a proposed access road will
+   serve more than 30 homes, two points of access to an existing County Road are required. Connections to
+   a dedicated street shall be separated by a minimum of 0.25 mile.
+
+---- page 29 (22) ------------------------------------------------------------
+a. Size: The minimum lot size for subdivisions utilizing individual on-site sewage facilities shall be one (1)
+   acre. The minimum lot size for lots with a water well and an on-site sewage facility shall be two (2) acres.
+   The net area for calculating lot size shall not include any drainage easements or floodplains.
+
+[…]
+d. Setbacks: Building setback lines shall be fifty (50) feet from the edge of the right-of-way along all state or
+   federal roads and highways. The building setback line from all other streets and roads shall be twenty-five
+   (25) feet from edge of right-of-way. Building setback lines shall be shown on the preliminary and final
+
+---- page 30 (23) ------------------------------------------------------------
+     plats. For property located within any Lake Authority, the provisions of the Lake Authority and the Fannin
+     County Commissioner's shall apply for building setback requirements.
+e. Lot Frontage: Lots shall be a minimum of sixty (60) feet in width as measured along the front property
+
+---- page 34 (27) ------------------------------------------------------------
+shown, to waive a requirement or any portion thereof which is shown to be unduly burdensome for the proposed
+development presented for approval by the court except any fees paid. There will also be no waiver on any road
+bonds (or letter of credit) or streets and no waiver on roads being built, whether private or public, according to
+
+---- page 60 (53) ------------------------------------------------------------
+*Preliminary Plat
+              o   County Base fee          $500 + $50/Lot
+              o   Engineering Fees
+              o   1-20 Lots                $800
+              o   21-50 Lots               $950
+              o   50-100 Lots              $1100
+              o   100+ lots               $1400
+Phased developments will be assessed on the master lot layout for all phases in the subdivision, and will include
+the base fee plus the per lot fee for all lots in the master plan of the subdivision for the preliminary plat.
+Subsequent phases will be assessed based on the number of lots for that phase.
+*Civil Plan review                        $3000
+*Final Plat
+              o   County Base fee        $250 + $50/Lot
+              o   Engineering Fees
+              o   1-20 Lots             $800
+              o   21-50 Lots            $950
+              o   50-100 Lots           $1100
+              o   100+ lots             $1300
+
+Short/Minor Plat
+              o   Base fee             $250 + $50/Lot
+              o   Plus, Engineer fees
+              o   Drainage plan Review $800
+
+Replat:
+              o   Base fee                 $250 + $50/Lot
+              o   Plus, any Engineering Fees
+
+Amending Plat (for correction of errors only)
+              o   Base fee               $75
+
+Flood study Review Fee
+           o Base fee                $2,000

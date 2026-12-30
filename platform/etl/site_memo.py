@@ -69,15 +69,16 @@ _SPEC: dict = {}
 
 
 def _rules_spec() -> dict:
-    """county_rules.yaml parsed once per file version (path, mtime, size) —
-    the file is ~7 s to parse, and a report must not pay that per county."""
+    """county_rules.yaml, with the days on which its documents were found unchanged (landspec.confirm), parsed once per
+    version of the two files (path, mtime, size): it takes ~7 s, and a report must not pay that per county."""
     import yaml
     import gate_table as gt
-    st = os.stat(gt.RULES)
-    key = (str(gt.RULES), st.st_mtime_ns, st.st_size)
+    import landspec
+    key = tuple((str(p), st.st_mtime_ns, st.st_size) for p in (gt.RULES, landspec.CHECKS)
+                if os.path.exists(p) and (st := os.stat(p)))
     if _SPEC.get("key") != key:
         with open(gt.RULES, encoding="utf-8") as fh:
-            _SPEC.update(key=key, spec=yaml.safe_load(fh) or {})
+            _SPEC.update(key=key, spec=landspec.confirm(yaml.safe_load(fh) or {}))
     return _SPEC["spec"]
 
 

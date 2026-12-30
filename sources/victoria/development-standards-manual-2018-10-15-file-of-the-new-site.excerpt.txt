@@ -1,0 +1,98 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Victoria County Development Standards Manual (effective October 15, 2018)
+Served at: https://www.victoriacountytx.gov/DocumentCenter/View/2296
+Read on:   2026-12-30: 70 pages, 15,510,978 bytes
+sha256:    d38fecb9e706c9f688454fbc411a1ac9796570ac4cba0b66414e92d85b3dee5c
+Not here:  everything else, among it the contents of plats and plans, road and drainage standards, home communities,
+           fees and forms.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 1 ------------------------------------------------------------
+DEVELOPMENT STANDARDS MANUAL
+
+            Effective Date:
+
+           October 15, 2018
+
+---- page 7 (6) ------------------------------------------------------------
+The County shall review plat applications for completeness and notify an applicant of missing
+documentation within 10 days of receipt of the application.
+
+The application shall expire 45 days after the date of the application if the applicant fails to
+provide the documents or other required information.
+
+The County shall review the plat application within 30 days, once a complete submittal is
+received. The County shall review the entire plat application within 60 days, including appeals.
+
+The preliminary plat shall expire after two years. If the final plat has not been submitted for
+approval and/or substantial progress has not been made within such time, the preliminary
+plat shall be deemed null and void, unless the Commissioner approves an extension of time.
+A formal request for an extension shall be required to be submitted prior to the two-year
+deadline.
+
+---- page 10 (9) ------------------------------------------------------------
+The owner of the platted property shall be required to notify subdivisions and/or property
+owners within 500 feet that a preliminary plat application has been submitted. The
+
+---- page 19 (18) ------------------------------------------------------------
+Lot sizes shall comply with the requirements provided in Table 1.
+
+                            Table 1 – Lot Size Requirements
+  Water Supply System             Wastewater Service        Minimum Lot Size (ac)
+  Public Well                     OSSF                      0.50
+  Private Well                    OSSF                      1.00
+  Public Well                     TCEQ Permitted            None
+                                  Public System
+  Private Well                    TCEQ Permitted            None
+                                  Public System
+  Public Well                     TCEQ Permitted            None
+                                  Private System
+  Private Well                    TCEQ Permitted            None
+                                  Private System
+
+Lot sizes shall also comply with regulations of the Public Health Department. In the event of
+a conflict between this Manual and Public Health Department OSSF regulations, the Public
+Health Department OSSF regulations shall control the lot size.
+
+The lot size shall be calculated free and clear of any easements.
+
+Private wells are those wells which meet the Victoria County Groundwater Conservation
+District definition of an exempt use well.
+
+---- page 22 (21) ------------------------------------------------------------
+A Professional Engineer or Professional Geoscientist shall demonstrate and certify the water
+availability for each individual lot within the subdivision.
+
+---- page 25 (24) ------------------------------------------------------------
+Roadway dedication shall not necessarily be effective when the record document is recorded.
+
+Initially, all roadways shall be deemed private and the responsibility of the property owners. County
+acceptance of maintenance is not guaranteed, nor implied. Roadways shall be subject to individual
+consideration for public maintenance under separate Order of the Commissioners Court, if the County
+deems a sufficient public purpose exists.
+
+---- page 34 (33) ------------------------------------------------------------
+ (a)   A fully funded Trust Agreement, with an entity acceptable to the County serving as
+       Trustee;
+
+(b)    A bond issued by a surety acceptable to the County and listed as an acceptable surety
+       on Federal bonds in Circular 570 of the United States Department of the Treasury; or,
+
+ (c)   An irrevocable standby letter of credit, issued by a surety acceptable to the County.
+
+---- page 35 (34) ------------------------------------------------------------
+      In general, the County shall not accept public infrastructure prior to construction. In the rare
+      circumstance where the County would accept infrastructure or allow for lot development
+      prior to the completion of infrastructure construction, a performance assurance shall be
+      provided by the owner. The performance assurance shall be provided in an amount equal to
+      110% of the estimated construction cost of the public infrastructure.
+
+      Following the completion of the public infrastructure construction and submission of as-built
+      construction plans to the Commissioner, the applicant may submit a written request to release
+      the performance assurance.
+
+(3)   Maintenance Assurance
+      Maintenance assurance shall be provided in an amount equal to 10% of the total construction
+      costs of the public infrastructure and related improvements. The maintenance assurance shall
+      have a minimum term of two years following acceptance by the County.

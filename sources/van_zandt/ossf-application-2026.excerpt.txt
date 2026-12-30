@@ -1,0 +1,18 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Van Zandt County, OSSF Application (the county's file of 2026)
+Served at: https://newtools.cira.state.tx.us/upload/page/2712/2026/OSSF_Application.pdf
+Read on:   2026-12-30: 10 pages, 444,280 bytes
+sha256:    6181538f82f129c2f8b7bf85faede32ef0643ff7225a0d030ce9979106ad5791
+Not here:  whom to call, the fees, the steps of a permit and the forms to fill in.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 1 ------------------------------------------------------------
+                                            OSSF Application
+
+How to obtain a Van Zandt Count permit for an On-Site Sewage Facility (OSSF)
+                  Minimum lot size: One (1) acre property:
+
+[…]
+o    Lots that do not meet the above criteria
+          • Lots under one (1) acre, must provide a variance with date of Plat

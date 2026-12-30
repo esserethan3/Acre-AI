@@ -1,0 +1,88 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Cameron County Subdivision Rules and Regulations (adopted July 5, 2022, Order No. 2022-006030; the county's
+           file of September 2025)
+Served at: https://www.cameroncountytx.gov/wp-content/uploads/2025/10/Subdivison-Rules-Regulations_v2025.09-4.pdf
+Read on:   2026-12-30: 287 pages, 30,796,609 bytes
+sha256:    b81610108b6a47e898c5eba017c33bb143ef6ca33d8da94c385e83a7df1a933c
+Not here:  everything else, among it the title page's names, plat procedures, road and drainage standards, rules for
+           home communities, fees and forms.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 1 ------------------------------------------------------------
+ADOPTED BY COMMISSIONER’S COURT
+
+      July 5, 2022
+ Order No. 2022-006030
+
+---- page 5 (1) ------------------------------------------------------------
+A. Subdivision Plat: Notwithstanding any provision to the contrary, all subdivisions that create two or
+   more lots, where at least one of the lots less than five acres, must comply with the general provisions
+   of this chapter and the appropriate provisions contained within Chapter 3.
+B. Landholding Plat: Notwithstanding any provision to the contrary, subdivisions that create two or more
+   lots, where all of the lots are five acres or more, must comply with the general provisions of this chapter
+   and the appropriate provisions contained within Chapter 2.
+
+---- page 6 (2) ------------------------------------------------------------
+SUBSECTION 1.1.3 EFFECTIVE DATE
+These rules become effective on the 5th day of July 2022.
+
+SUBSECTION 1.1.4 REPEALER
+Provisions of Order(s) Number 1995-1, adopted on the 22nd day of December 2001, are hereby repealed,
+except as to such sections which are retained herein.
+
+---- page 20 (16) ------------------------------------------------------------
+C. The affidavit under Subsection 1.3.4.B must include language substantially similar to the following: “I
+   understand that the seller of my lot is obligated to install an on-site sewage facility on the lot or maintain
+   a bond for the installation of an on-site sewage facility for a period of 60 months after the date I
+   purchased the lot. I affirm that I have not resided on my lot for the previous 60 months. I understand
+
+---- page 34 (30) ------------------------------------------------------------
+A. Applicability
+   This Chapter and Subdivision Plat requirements apply to any Subdivision of land within the jurisdiction
+   of Cameron County when:
+        1. The land is divided into two or more lots for sale or lease, and
+        2. At least one of the lots is smaller than five (5) acres, regardless of the method of conveyance.
+
+---- page 45 (41) ------------------------------------------------------------
+3. The final engineering report shall include a ground water availability study that complies with
+     the requirements of 30 TAC §230.1 through 230.11 for water availability for individual water
+     supply wells on individual lots and certify the long term (30 year) quantity and quality of
+     available ground water supplies relative to the ultimate needs of the subdivision. The
+     description of the required sanitary control easement shall be included.
+
+---- page 46 (42) ------------------------------------------------------------
+C. Performance Bond
+       1. The subdivider has filed with the County a bond executed by a surety company holding a
+           license to do business in the State of Texas that is acceptable to the County, in the form
+           approved by the County, in an amount equal to a sum of money equal to the estimated cost of
+           installation of all improvements for which the subdivider is responsible under these
+           Subdivision Regulations, and setting out the time of completion of such improvements as are
+           as approved by the County.
+
+---- page 47 (43) ------------------------------------------------------------
+SUBSECTION 3.2.5 MAINTENANCE BOND
+The subdivider shall provide or cause to be provided to the County a maintenance bond upon completion of
+the construction of roadways & drainage improvements to be dedicated to the County. The subdivider shall
+provide a maintenance bond for each type of improvement in the amount equal to the total cost of that
+improvement.
+The maintenance bond shall be in the form of a letter of credit from an acceptable financial institution, a bond
+from an approved bonding agency, or a cash deposit. These instruments shall meet the same quality
+requirements of performance bonds and letters of credit as determined in Chapter 1, Section 1.3.3. The
+maintenance bond shall be in effect for a minimum time period of two years, or a time period in excess of two
+years as determined by the Commissioners Court, with option for County to discontinue after one year if there
+is no history of repairs with formal request from Applicant.
+
+---- page 48 (44) ------------------------------------------------------------
+C. Where on-site sewage disposal systems are proposed, the subdivider shall provide evidence that the
+   system is in compliance with the Texas Health and Safety Code, Chapter 366 and rules in 30 TAC
+   Chapter 285, and in particular §285.4, 285.5 and 285.30 through 285.39.
+
+---- page 62 (58) ------------------------------------------------------------
+           4. Lot frontages on existing County roads shall be a minimum of 50 feet.
+
+SUBSECTION 4.4.2 DESIGN STANDARDS
+    A. Single-Family and Duplexes
+            1. Minimum area for lots not served by a public sanitary sewer system shall be as required by the
+                Commissioners Court or the County's On-Site Sewage Facility Order, whichever is more
+                restrictive. Minimum area for lots served by a public sanitary system shall be 5,000 square feet.

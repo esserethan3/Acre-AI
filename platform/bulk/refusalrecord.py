@@ -13,20 +13,23 @@ nine again; the live-feed poller (landfeeds.py, 2026-11-15) and the rainfall bui
 2026-11-16) kept their own refusals, and the crawlers kept none. The poller and the rainfall builder read the record
 too, from later the same day, in front of their own: a host one of the ten readers was refused is asked by none of
 them, and each puts on it what it is refused. Each one's --again lifts only its own state's refusals: a host this
-record holds as well stays unasked until it comes off it with --forget.
+record holds as well stays unasked until it comes off it with --forget. The county-rule checker
+(check_county_sources.py, 2026-12-30) is the eleventh: it asks the counties' own sites.
 
 WHAT A REFUSAL IS. A robots.txt answered 401, 403 or 407 (robotsrule's refused), and any address answered 401, 403,
 406 or 407, or 202, the answer a bot challenge gives in place of a page (landfeeds.py's REFUSALS and CHALLENGE). It is
-the site's word, and is not tried again or another way. A rate limit, a server error, a 404 or no answer at all is no
-refusal: the site may be reached later, and robotsrule files a robots.txt that cannot be reached apart from a refused
-one. A robots.txt that disallows a page is a rule, kept by robotsrule at every run; nothing of it is put on record.
+the site's word, and is not tried again or another way. So is a page that tries out the reader's browser before it
+shows anything ("Checking your browser"), whatever its status: a reader that knows one says so (Held.checked). A rate
+limit, a server error, a 404 or no answer at all is no refusal: the site may be reached later, and robotsrule files a
+robots.txt that cannot be reached apart from a refused one. A robots.txt that disallows a page is a rule, kept by
+robotsrule at every run; nothing of it is put on record.
 
 WHAT IS BARRED. A host that refuses its robots.txt or its home page (the path /) has refused the crawler: the host is
 barred, its robots.txt with the rest, so nothing of it is asked. A refusal of any other address bars that address
 alone: a document a site keeps private, or a page of a host a district's site only links to, says nothing of the rest
-of the host (a Google Drive file that is not shared answers 403, and Drive holds other districts' rulebooks). A host is
-its name as asked, in any letter case and on any scheme or port: www.example.org and example.org are two hosts, as a
-site's robots.txt sees them.
+of the host (a Google Drive file that is not shared answers 403, and Drive holds other districts' rulebooks). A
+browser check stands in front of a whole site and bars the host. A host is its name as asked, in any letter case and
+on any scheme or port: www.example.org and example.org are two hosts, as a site's robots.txt sees them.
 
 WHERE IT IS KEPT. data/crawl/site_refusals.json, in the repository: each entry the day, the answer, where it was
 given and to whom, and the host's other refusals beside it. Each crawler reads it at its first request and adds what it
@@ -76,15 +79,17 @@ CRAWLERS = {
     "build_dfc_district_tracking": "the DFC tracking builder (build_dfc_district_tracking.py)",
     "build_district_rainfall": "the rainfall builder (build_district_rainfall.py)",
     "landfeeds": "the live-feed poller (landfeeds.py)",
+    "check_county_sources": "the county-rule checker (check_county_sources.py)",
 }
 
 META = {
-    "what": ("hosts and addresses that refused a crawler of district sites: none of the crawlers that keep this record "
-             "asks them again until a person takes them off it (platform/bulk/refusalrecord.py)"),
+    "what": ("hosts and addresses that refused a crawler of the districts' or the counties' sites: none of the "
+             "crawlers that keep this record asks them again until a person takes them off it "
+             "(platform/bulk/refusalrecord.py)"),
     "a_refusal": ("a robots.txt answered 401, 403 or 407; any address answered 401, 403, 406 or 407, or 202, the "
-                  "answer of a bot challenge"),
-    "what_is_barred": ("a host, where it refused its robots.txt or its home page (the path /); otherwise the address "
-                       "alone (a key with a path)"),
+                  "answer of a bot challenge; a page that tries out the reader's browser first"),
+    "what_is_barred": ("a host, where it refused its robots.txt or its home page (the path /) or checks browsers; "
+                       "otherwise the address alone (a key with a path)"),
     "crawlers": sorted(CRAWLERS),
 }
 
@@ -238,6 +243,15 @@ class Held(robotsrule.Robots):
         answer = f"HTTP {status}" + (" (a challenge)" if status == CHALLENGE else "")
         self.noted[key] = {"on": _today(), "answer": answer, "at": at, "url": url, "to": self.crawler}
         self.refusals.note(key, self.noted[key])
+
+    def checked(self, url: str) -> None:
+        """An address answered with a page that tries out the reader's browser first: the site's no to a program,
+        whatever its status, and one that stands in front of all its pages. The host is barred."""
+        h = host(url)
+        if h and self.barred(url, whole_host=True) is None:
+            self.noted[h] = {"on": _today(), "answer": "a browser check", "at": where(url), "url": url,
+                             "to": self.crawler}
+            self.refusals.note(h, self.noted[h])
 
     def rule(self, url: str) -> dict:
         o = robotsrule.origin(url)

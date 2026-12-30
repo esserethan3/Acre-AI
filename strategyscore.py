@@ -201,7 +201,7 @@ def develop_lots(county: str, apn: str, rec: dict) -> dict:
             "products": fin.get("products") or [], "chosen": (fin.get("chosen") or {}).get("product"),
             "legal_lot_ceiling": (r.get("yield") or {}).get("underwritable_lots"),
             # the day the county's own rules were last read, where that is too long ago to count lots by them
-            "rules_lapsed": (cty.get("_lapsed") or {}).get("as_of"),
+            "rules_lapsed": landspec.read_on(cty.get("_lapsed") or {}),
             # the groundwater districts' minimum tracts for a new lot's well here, whatever water the count assumed
             "well_minimums": landspec.well_minimums(cty, parcel),
             # the lot rules that hold at the tract, for a page that lists them. None where that is not known: a county

@@ -24,6 +24,8 @@ try:
 except ImportError:
     raise SystemExit("PyYAML missing — pip install PyYAML")
 
+import landspec  # noqa: E402
+
 RULES = os.path.join(ROOT, "county_rules.yaml")
 DEST = os.path.join(ROOT, "platform", "docs", "gates.md")
 
@@ -44,7 +46,7 @@ def walk(node, path: str, out: list) -> None:
                         break
             out.append({"path": path, "value": value, "status": prov.get("status"), "severity": prov.get("severity"),
                         "source_type": prov.get("source_type"), "source": prov.get("source_url") or prov.get("source_note") or prov.get("note", "")[:80],
-                        "as_of": prov.get("as_of")})
+                        "as_of": landspec.read_on(prov)})
         for k, v in node.items():
             if k != "provenance":
                 walk(v, f"{path}.{k}" if path else str(k), out)

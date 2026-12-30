@@ -1,0 +1,40 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Tarrant Regional Water District, order on on-site sewage facilities around Eagle Mountain Lake (adopted
+           December 21, 2010; approved by TCEQ, April 8, 2011)
+Served at: https://www.trwd.com/wp-content/uploads/2019/07/2011emwco.pdf
+Read on:   2026-12-30: 14 pages, 362,839 bytes
+sha256:    0a1078baf89b2f11fd878e750f5f99c711ebab5718a1c194ad35c355ebb97532
+Not here:  everything else, among it TCEQ's own order at its head and the signatures.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 6 ------------------------------------------------------------
+SECTION 6. AREA OF JURISDICTION.
+
+(A) The Rules shall apply to all the area lying below the 668.00 foot mean
+sea level (“msl”) contour line surrounding Eagle Mountain Lake shall be referred
+to herein as the Eagle Mountain Lake Flood Pool. The area lying below the
+649.10 foot msl contour line surrounding Eagle Mountain Lake shall be referred
+to herein as the Eagle Mountain Lake Conservation Pool. The area lying below
+the 657.35 foot msl contour line surrounding Eagle Mountain Lake shall be
+referred to herein as the Eagle Mountain Lake 100 Year Flood Plain. The rules
+described below shall apply to all the area lying within 2,000 linear feet of
+the Eagle Mountain Lake Conservation Pool, except for the area regulated under
+an existing Rule and the areas within incorporated cities. The area of
+jurisdiction shall be referred to herein as the District’s Regulated Area.
+
+---- page 7 ------------------------------------------------------------
+tract size, must be approved and permitted by the District. This includes
+tracts larger than ten (10) acres.
+
+(0) All tracts of land utilizing 05SF that are subdivided and/or platted
+within the District’s area of jurisdiction surrounding Eagle Mountain Lake after
+the effective date of this Order must contain 1.0 acre if the property is to be
+served by a public water supply and must contain 2.0 acres if the property is to
+be served private water wells.
+
+(8) All new 08SF utilizing surface irrigation for effluent disposal are
+prohibited after the effective date of this Order within the District’s area of
+jurisdiction surrounding Eagle Mountain Lake. All existing surface irrigation
+systems permitted under prior waste control order rules will be allowed to
+remain in use, but are required to operate with a current maintenance contract

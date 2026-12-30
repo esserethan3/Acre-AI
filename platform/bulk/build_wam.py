@@ -73,6 +73,7 @@ UA = "ACRE-AI research crawler (contact via repository)"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT_PATH = os.path.join(ROOT, "data", "water", "wam.json")
 RAW_DIR = os.path.join(ROOT, "data", "water", "raw", "wam")
+RIGHTS = os.path.join(ROOT, "data", "water", "water_rights.json")      # build_water_rights.py
 PAGE_URL = ("https://www.tceq.texas.gov/permitting/water_rights/"
             "wr_technical-resources/wam.html")
 BASE = "https://www.tceq.texas.gov"
@@ -314,6 +315,9 @@ def build(download: bool, refresh: bool, only: str | None) -> dict:
               f"cp={rec.get('control_points','-')} wr={rec.get('water_right_records','-')} "
               f"series={rec.get('flow_series_with_a_varying_record','-')}", flush=True)
     read = [r for r in done if r.get("read")]
+    records = sum(r.get("water_right_records", 0) for r in read)
+    with open(RIGHTS, encoding="utf-8") as fh:
+        rights = len(json.load(fh)["rights"])
     return {
         "meta": {
             "version": VERSION,
@@ -322,7 +326,7 @@ def build(download: bool, refresh: bool, only: str | None) -> dict:
             "models_listed": len(rows),
             "models_read": len(read),
             "control_points_total": sum(r.get("control_points", 0) for r in read),
-            "water_right_records_total": sum(r.get("water_right_records", 0) for r in read),
+            "water_right_records_total": records,
             "flow_series_total": sum(
                 r.get("flow_series_with_a_varying_record", 0) for r in read),
             "what_these_are": (
@@ -352,7 +356,7 @@ def build(download: bool, refresh: bool, only: str | None) -> dict:
                 "56-year record against a 79-year one. Every model carries its own first "
                 "and last year for that reason"),
             "a_water_right_RECORD_is_not_a_water_right": (
-                "these decks hold 10,570 WR records against the 6,529 rights in "
+                f"these decks hold {records:,} WR records against the {rights:,} rights in "
                 "data/water/water_rights.json, because one right is modelled as several "
                 "records when it carries several lines of authorization or use types. The "
                 "counts here are records, and they must not be reported as a number of "

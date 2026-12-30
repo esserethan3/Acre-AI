@@ -2548,7 +2548,8 @@ def water_quality_monitoring_line(r: dict) -> str | None:
 def surface_rights_line(r: dict) -> str | None:
     """The nearest mapped point of a surface-water right (environment_bulk,
     from TCEQ's Water Rights Viewer) and the right's terms from TCEQ's
-    water-rights workbook, read at render time (waterrights.py): instrument,
+    water-rights workbook, read at render time (waterrights.py) by the
+    right's instrument and number (P5452 and C5452 are two rights):
     issue date, the authorized diversion as the sum of its authorization
     lines, uses, priority date or Rio Grande class, basin, watermaster area.
     A neighbour's right: it confers nothing on this parcel, and the line
@@ -2566,7 +2567,7 @@ def surface_rights_line(r: dict) -> str | None:
         vint = f" of {d['vintage']}" if d.get("vintage") else ""
         return head + f" (TCEQ Water Rights Viewer) — not in TCEQ's active or inactive water-rights workbook{vint}, so its terms are unread; a diversion permitted nearby, not this parcel's"
     e = d["entry"]
-    bits = [waterrights.type_words(e.get("types")) + (f" issued {e['issued']}" if e.get("issued") else "")]
+    bits = [waterrights.type_words(e.get("type")) + (f" issued {e['issued']}" if e.get("issued") else "")]
     if e.get("status") == "inactive":
         bits.insert(0, f"listed INACTIVE ({e.get('sub_status') or 'inactive'}" + (f", {e['cancelled']}" if e.get("cancelled") else "") + ")")
     af = lambda v: f"{v:,.0f}" if float(v) == int(float(v)) else f"{v:,.1f}"     # 368.5 stays 368.5, never a rounded 368
@@ -2590,7 +2591,7 @@ def surface_rights_line(r: dict) -> str | None:
         bits.append("not in a watermaster area" if "NOT IN" in str(e["wm_area"]).upper() else f"{str(e['wm_area']).title()} watermaster area")
     return (head + ": " + ", ".join(bits) + f" (TCEQ water-rights database, {d.get('vintage') or 'undated'}) — a right held by its holder at its own point; "
             "it confers nothing on this parcel, and whether water is available to appropriate or a right is for sale is a TCEQ and Water Availability Model question"
-            + waterrightsuse.clause(d.get("number")))
+            + waterrightsuse.clause(d.get("key")))
 
 
 def watermaster_line(r: dict) -> str | None:
@@ -3712,8 +3713,9 @@ def pws_sources_line(r: dict) -> str | None:
     """TCEQ-mapped public water system sources near the centroid
     (pwssources.py, read at render time from location.lat, location.lon;
     the county named from parcel.county): the nearest source — a well with
-    its system, aquifer, depth and status, or a surface intake with its
-    water body — and how many sources and systems lie within a mile and
+    its system, aquifer, depth, year drilled (TCEQ's, or that of TWDB's
+    record of the well) and status, or a surface intake with its water
+    body — and how many sources and systems lie within a mile and
     within five. Where a system draws water, as TCEQ recorded it; never a
     yield, never spare capacity, never water under this parcel."""
     lat, lon = r.get("location.lat"), r.get("location.lon")
@@ -3742,6 +3744,8 @@ def pws_sources_line(r: dict) -> str | None:
             bits.append(f"{src['depth_ft']:,.0f} ft deep")
         if src.get("drilled"):
             bits.append(f"drilled {src['drilled'][:4]}")
+        elif src.get("drilled_twdb"):
+            bits.append(f"drilled {src['drilled_twdb'][:4]} by TWDB's record of it")
         if src.get("status"):
             bits.append(f"status {src['status']}")
         what = f"well of {sysname}" + (f" ({', '.join(bits)})" if bits else "")

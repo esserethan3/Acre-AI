@@ -285,20 +285,37 @@ builder against the 2026 summaries, once published, is the refresh.
   Verify the statute at statutes.capitol.texas.gov before reliance.
 - **Surface-water rights — joined; WAM — research.** TCEQ's water-rights
   database (`wractive.xlsx`, 1.0 MB, and `wrinactive.xlsx`; TCEQ's
-  Last-Modified 2026-11-02, read 2026-11-07) is read by `build_water_rights.py` into
-  `data/water/water_rights.json`: one entry per water right number,
+  Last-Modified 2026-12-21, read 2026-12-30) is read by `build_water_rights.py` into
+  `data/water/water_rights.json`: one entry per water right,
   aggregated from its authorization lines per the data dictionary (Seq
   numbers the lines; Divert Amt is the amount authorized for diversion per
   year in acre-feet; priority is a date, or a class on the Rio Grande below
-  Amistad), with the instrument types, issue date, the sum of the lines'
+  Amistad), with the instrument, issue date, the sum of the lines'
   diversion, consumptive and storage amounts, uses, earliest and latest
   priority dates, basin, watermaster area and, for inactive rights, the
   status and cancellation date. The owner column is never written. The
   points the environment pass already stamps (`parcel.water_right_m`,
   `parcel.water_right_id`, the viewer's WR_ID such as "P4288" or "C3795")
-  join by the number: of the 6,207 distinct ids on the 15,787 points, 6,197
-  are in the active workbook, 8 in the inactive one and 2 in neither (said
-  as "terms unread"). TCEQ's republication of 2026-11-02, 49 days after the
+  join by the instrument AND the number: of the 6,207 distinct ids on the
+  15,787 points, 6,190 are in the active workbook, 12 in the inactive one and
+  5 in neither (said as "terms unread").
+  **A number alone names no right** (found 2026-12-30). TCEQ numbers its
+  permits, its certificates of adjudication and its contracts each in a
+  series of its own: permit 5452 is a lake in the Colorado basin, certificate
+  5452 irrigates on the Rio Grande. Until then the store was kept by the bare
+  number, so such pairs were told as one right with their amounts summed. The
+  7,693 rights of the two workbooks carry 6,539 numbers, 1,152 of them more
+  than one right; of the 842 numbers that a permit shares with a certificate
+  762 lie in two river basins. 1,976 of the 6,207 mapped ids, with 5,229 of
+  the 15,787 points, carry such a number, and 5,125 points read other terms
+  now: 3,864 another diversion, 4,098 another priority date, 2,059 another
+  river. The check is TCEQ's own: a mapped point's eleven-digit id begins with
+  its right's instrument (1 a permit, 6 a certificate) and basin (two
+  digits), and the right lies in that basin for 15,764 of 15,781 points,
+  against 13,711 when it was read by the number.
+  TCEQ's republication of 2026-12-21 itself moved little: nine rights added,
+  two moved to the inactive workbook, and the lines, uses or amounts of nine
+  others changed. That of 2026-11-02, 49 days after the
   2026-09-14 version, moved 78 rights from the active workbook to the
   inactive one (73 water supply contracts and 5 temporary permits, 77
   marked expired and one cancelled, between 2014 and 2026), added one (a
@@ -2473,16 +2490,18 @@ system sources (developed for the Source Water Assessment and Protection
 program): 18,595 wells with the system id and name, the aquifer code TCEQ
 assigns, the depth and who reported it, the drill date and the operating
 status, and 527 surface intakes with their water body, for 6,207 systems
-(read 2026-09-16) into `data/water/pws_sources.json`. `pwssources.py`
+(read 2026-09-18) into `data/water/pws_sources.json`. `pwssources.py`
 finds the nearest source at render time and the `pws_sources` site line
-reads "public water sources: nearest TCEQ-mapped source 615 m of the
-centroid in Harris County is a well of 1010013 CITY OF HOUSTON (aquifer
-121EVGL, 2,025 ft deep, drilled 1970, status P); 11 sources of 1 system
-within 1 mi; 70 of 5 within 5 mi (TCEQ SWAP source layer, read
-2026-09-16) — where a system draws water as TCEQ recorded it; not a
-yield, not spare capacity to serve anyone, and not a statement about
-water under this parcel". Codes are TCEQ's own (aquifer and status) and
-stay as codes where the agency publishes no legend. No score reads it.
+reads "public water sources: nearest TCEQ-mapped source 616 m of the
+centroid is a well of 1010013 CITY OF HOUSTON (aquifer 121EVGL (Gulf
+Coast), 2,025 ft deep, status P); 11 sources of 1 system within 1 mi;
+70 of 5 within 5 mi (TCEQ SWAP source layer, read 2026-09-18) — where a
+system draws water as TCEQ recorded it; not a yield, not spare capacity
+to serve anyone, and not a statement about water under this parcel".
+Codes are TCEQ's own (aquifer and status) and stay as codes where the
+agency publishes no legend. The year a well was drilled is told where
+TCEQ or TWDB dates it (`platform/docs/pws-source-wells.md`, "The day a
+well was drilled"). No score reads it.
 
 ## Source-water capture zones (TCEQ SWAP) — whose well's zone a parcel sits in
 

@@ -50,7 +50,14 @@ def _load() -> tuple[dict, dict]:
     if not os.path.exists(PATH):
         return {}, {}
     d = packedrows.load(PATH, "systems")
-    return d.get("meta") or {}, d.get("systems") or {}
+    return d.get("meta") or {}, {_key(k): v for k, v in (d.get("systems") or {}).items()}
+
+
+def _key(pwsid) -> str:
+    """A public water system's number without its State: TCEQ's layer of wells writes 1010013 where TWDB's service
+    areas and SDWIS write TX1010013. Asked under the number as the areas write it, this store answered for none of the
+    4,590 areas, so the water-system line told of no system's own wells until 2026-12-30."""
+    return str(pwsid or "").strip().upper().removeprefix("TX")
 
 
 def reload() -> None:
@@ -63,7 +70,7 @@ def meta() -> dict:
 
 def system(pwsid) -> dict | None:
     """The stored record for one PWS id, or None where the store has none."""
-    return _load()[1].get(str(pwsid or "").strip()) or None
+    return _load()[1].get(_key(pwsid)) or None
 
 
 def _n(v, d=0) -> str:
@@ -156,6 +163,12 @@ def clause(pwsid) -> str:
     if ds:
         bits.append("drilled to a median of " + _n(statistics.median(ds)) + " ft"
                     + (f", deepest {_n(max(ds))} ft" if len(ds) > 1 else ""))
+    ys = sorted(int(day[:4]) for w in res if (day := (w.get("gwdb") or {}).get("drilled")))
+    if ys:
+        when = f"in {ys[0]}" if ys[0] == ys[-1] else f"from {ys[0]} to {ys[-1]}"
+        bits.append((f"the {len(ys):,} that TWDB dates were" if len(ys) > 1 else "the one that TWDB dates was")
+                    + f" drilled {when}" + (f", half of them by {statistics.median_low(ys)}" if len(ys) > 3
+                                            and ys[0] != ys[-1] else ""))
     aq = [(w.get("gwdb") or {}).get("aquifer") for w in res]
     aq = sorted({a for a in aq if a})
     if aq:

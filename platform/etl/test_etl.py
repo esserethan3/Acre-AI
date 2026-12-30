@@ -9450,7 +9450,8 @@ if os.path.exists(_mg.CSV_PATH):
     check(_mm.get("rows", 0) >= 980 and _mm.get("counties", 0) >= 225 and all(not e.get("unparsed") for n, e in _mm["gmas"].items() if n not in ("7", "10")),
           f"the committed build is whole: {_mm.get('rows')} rows, {_mm.get('counties')} counties, only GMA 7's and GMA 10's totals-block fragments unparsed")
 
-# ---------------------------------------------------------------- water rights: the workbook joined by number, the owner never read, a neighbour's right said as one
+# ---------------------------------------------------------------- water rights: the workbook joined by instrument and
+# number, the owner never read
 print("build_water_rights / waterrights: TCEQ's water-rights terms beside the stamped diversion point")
 import build_water_rights as _bwr                                    # noqa: E402
 import waterrights as _wr                                            # noqa: E402
@@ -9460,39 +9461,67 @@ _WTMP = tempfile.mkdtemp()
 _wb = _ox.Workbook(); _ws = _wb.active; _ws.title = "WR Active"
 _ws.append(["WR No", "WR Typ", "Seq", "App No", "WR Issue Date", "Amend", "Owners", "Divert Amt", "Use", "Prio Dt", "Prio Class", "Consumptive Amt", "Stor Amt", "Basin", "WM Area"])
 _ws.append([4288, "WRPERM", "1.0", "4288", _wdt.datetime(1964, 10, 5), None, "SOMEONE, PRIVATE", 300, "MUNICIPAL/DOMESTIC", "10/05/1964", None, None, None, "Trinity", "NOT IN WM AREA"])
-_ws.append([4288, "ADJ", "2.0", "4288A", _wdt.datetime(1970, 1, 1), "A", "SOMEONE, PRIVATE", 68.5, "AGRICULTURE - IRRIGATION\nRECREATION", "01/01/1970", None, 40, 12, "Trinity", "NOT IN WM AREA"])
+_ws.append([4288, "WRPERM", "2.0", "4288A", _wdt.datetime(1970, 1, 1), "A", "SOMEONE, PRIVATE", 68.5,
+            "AGRICULTURE - IRRIGATION\nRECREATION", "01/01/1970", None, 40, 12, "Trinity", "NOT IN WM AREA"])
+_ws.append([4288, "ADJ", "1.0", None, _wdt.datetime(1985, 3, 1), None, "A FAMILY", 25, "MINING", "06/30/1911", None,
+            None, 900, "Neches", "NOT IN WM AREA"])
 _ws.append([7, "ADJ", "1.0", "7", _wdt.datetime(1971, 9, 7), None, "A FAMILY", 242.5, "AGRICULTURE - IRRIGATION", None, "B", None, None, "Rio Grande", "RIO GRANDE"])
+_ws.append([77, None, "1.0", "77", _wdt.datetime(1950, 1, 1), None, "A FAMILY", 10, "MINING", "01/01/1950", None, None,
+            None, "Trinity", "NOT IN WM AREA"])              # a line that names no instrument is no right
 _wb.save(os.path.join(_WTMP, "wractive.xlsx"))
 _wb2 = _ox.Workbook(); _ws2 = _wb2.active; _ws2.title = "WR Inactive"
 _ws2.append(["WR No", "WR Typ", "Seq", "App No", "WR Issue Dt", "Amend", "Status", "Owners", "Divert Amt", "Use", "Prio Dt", "Prio Class", "Date Cancelled", "Consumptive Amt", "Stor Amt", "Basin", "WM Area"])
-_ws2.append([21, "WSC", "1.0", "21", _wdt.datetime(1965, 9, 15), None, "EXPIRED", "A DISTRICT", 2000, "MUNICIPAL/DOMESTIC", None, None, _wdt.datetime(2006, 1, 1), None, None, "Trinity", "NOT IN WM AREA"])
+_ws2.append([21, "ADJ", "1.0", "21", _wdt.datetime(1965, 9, 15), None, "EXPIRED", "A DISTRICT", 2000,
+             "MUNICIPAL/DOMESTIC", None, None, _wdt.datetime(2006, 1, 1), None, None, "Trinity", "NOT IN WM AREA"])
 _ws2.append([4288, "WSC", "1.0", "4288", _wdt.datetime(1960, 1, 1), None, "CANCELED", "SOMEONE ELSE", 1, "MINING", None, None, _wdt.datetime(1999, 1, 1), None, None, "Trinity", "NOT IN WM AREA"])
+_ws2.append([4288, "WRPERM", "1.0", "4288", _wdt.datetime(1960, 1, 1), None, "CANCELED", "SOMEONE ELSE", 9, "MINING",
+             None, None, _wdt.datetime(1999, 1, 1), None, None, "Trinity", "NOT IN WM AREA"])
 _wb2.save(os.path.join(_WTMP, "wrinactive.xlsx"))
 _wout = os.path.join(_WTMP, "water_rights.json")
 _wmeta = _bwr.build(raw_dir=_WTMP, out_path=_wout, do_download=False)
 _wdoc = json.load(open(_wout, encoding="utf-8")); _wraw = open(_wout, encoding="utf-8").read().lower()
 check("owner" not in _wraw and "someone" not in _wraw and "family" not in _wraw, "no owner name and no owner column reaches the file")
-_e = _wdoc["rights"]["4288"]
-check(_e["status"] == "active" and _e["lines"] == 2 and sorted(_e["types"]) == ["ADJ", "WRPERM"] and _e["issued"] == "1964-10-05" and _e["divert_af"] == 368.5
+_e = _wdoc["rights"]["P4288"]
+check(_e["status"] == "active" and _e["lines"] == 2 and _e["type"] == "WRPERM" and _e["issued"] == "1964-10-05"
+      and _e["divert_af"] == 368.5
       and _e["consumptive_af"] == 40 and _e["storage_af"] == 12 and _e["uses"] == ["MUNICIPAL/DOMESTIC", "AGRICULTURE - IRRIGATION", "RECREATION"]
       and _e["priority"] == "1964-10-05" and _e["priority_latest"] == "1970-01-01" and _e["basin"] == "Trinity",
       f"a right's lines sum to its diversion, its uses split on the cell's newlines, its priority text becomes ISO, and the active workbook wins over the inactive one ({_e})")
-check(_wdoc["rights"]["7"]["prio_class"] == "B" and "priority" not in _wdoc["rights"]["7"] and _wdoc["rights"]["21"]["status"] == "inactive"
-      and _wdoc["rights"]["21"]["sub_status"] == "EXPIRED" and _wdoc["rights"]["21"]["cancelled"] == "2006-01-01" and _wmeta["rights"] == 3,
+_e2, _e3 = _wdoc["rights"]["C4288"], _wdoc["rights"]["WSC4288"]
+check([_e2[k] for k in ("divert_af", "storage_af", "basin", "priority", "lines")]
+      == [25, 900, "Neches", "1911-06-30", 1]
+      and (_e3["status"], _e3["divert_af"]) == ("inactive", 1)
+      and list(_wdoc["rights"]) == ["C7", "C21", "C4288", "P4288", "WSC4288"]
+      and _wmeta["rights"] == 5 and _wmeta["numbers_that_several_rights_carry"] == 1,
+      "a permit, a certificate and a contract of one number are three rights, each with its own river, "
+      f"dates and amounts ({_e2})")
+check(_wdoc["rights"]["C7"]["prio_class"] == "B" and "priority" not in _wdoc["rights"]["C7"]
+      and _wdoc["rights"]["C21"]["status"] == "inactive"
+      and _wdoc["rights"]["C21"]["sub_status"] == "EXPIRED" and _wdoc["rights"]["C21"]["cancelled"] == "2006-01-01",
       "a Rio Grande right carries its class and no date; an inactive right carries its status and cancellation")
 _wr_path = _wr.PATH; _wr.PATH = _wout; _wr.reload()
 import waterrightsuse as _wru0                                          # noqa: E402
 _wru0_path = _wru0.PATH; _wru0.PATH = os.path.join(os.path.dirname(_wru0_path), "no-such-use.json"); _wru0.reload()   # the fixture rights are not the real ones, so their real reported use must not attach
-check(_wr.number("P4288") == "4288" and _wr.number("C03795") == "3795" and _wr.number("p13234") == "13234" and _wr.number("4288") == "4288" and _wr.number("") is None and _wr.number("Diversion") is None,
-      "the viewer's id joins by its number whatever the letter or the zero padding")
+check([_wr.key(x) for x in ("P4288", "C03795", "p13234", "4288", "", None, "Diversion")]
+      == ["P4288", "C3795", "P13234", None, None, None, None]
+      and _wr.lookup("P4288")["basin"] == "Trinity" and _wr.lookup("C4288")["basin"] == "Neches"
+      and _wr.lookup("4288") is None,
+      "the viewer's id joins by its letter and its number whatever the zero padding, and a number alone names no right")
 _l1 = _slg.LINES["water_rights"]({"parcel.water_right_m": 1900.0, "parcel.water_right_id": "P4288"})
-check("surface-water right P4288 has a mapped point 1.2 mi" in _l1 and "permit and certificate of adjudication issued 1964-10-05" in _l1 and "authorized diversion 368.5 acre-ft/yr over 2 authorization lines" in _l1
+check("surface-water right P4288 has a mapped point 1.2 mi: permit issued 1964-10-05" in _l1
+      and "authorized diversion 368.5 acre-ft/yr over 2 authorization lines" in _l1
       and "consumptive 40 acre-ft/yr" in _l1 and "storage 12 acre-ft" in _l1 and "for municipal/domestic, agriculture - irrigation, recreation" in _l1 and "priority 1964-10-05 to 1970-01-01" in _l1
       and "Trinity basin, not in a watermaster area" in _l1 and "confers nothing on this parcel" in _l1 and "Water Availability Model question" in _l1, f"the line says the right's terms and what they are not: {_l1}")
 _l2 = _slg.LINES["water_rights"]({"parcel.water_right_m": 50.0, "parcel.water_right_id": "C7"})
 check("priority class B (Rio Grande below Amistad)" in _l2 and "Rio Grande basin, Rio Grande watermaster area" in _l2, f"a Rio Grande right is placed by class: {_l2}")
 _l3 = _slg.LINES["water_rights"]({"parcel.water_right_m": 300.0, "parcel.water_right_id": "C21"})
-check(_l3.startswith("surface-water right C21 has a mapped point 300 m: listed INACTIVE (EXPIRED, 2006-01-01), water supply contract issued 1965-09-15"), f"an inactive right leads with that: {_l3}")
+check(_l3.startswith("surface-water right C21 has a mapped point 300 m: listed INACTIVE (EXPIRED, 2006-01-01), "
+                     "certificate of adjudication issued 1965-09-15"),
+      f"an inactive right leads with that: {_l3}")
+_l5 = _slg.LINES["water_rights"]({"parcel.water_right_m": 1900.0, "parcel.water_right_id": "C4288"})
+check("certificate of adjudication issued 1985-03-01, authorized diversion 25 acre-ft/yr, storage 900 acre-ft, for "
+      "mining, priority 1911-06-30, Neches basin" in _l5
+      and "permit" not in _l5.split(" (TCEQ")[0], f"the certificate of the same number is told by its own terms: {_l5}")
 _l4 = _slg.LINES["water_rights"]({"parcel.water_right_m": 120.0, "parcel.water_right_id": "P99999"})
 check("not in TCEQ's active or inactive water-rights workbook" in _l4 and "terms are unread" in _l4 and "not this parcel's" in _l4 and _slg.LINES["water_rights"]({}) is None,
       "an id the workbook lacks is said as unread, and no point is no line")
@@ -9500,12 +9529,26 @@ check(all(k not in (_l1 + _l2 + _l3 + _l4).lower() for k in ("this parcel's righ
 _wr.PATH = _wr_path; _wr.reload(); _wru0.PATH = _wru0_path; _wru0.reload()
 if os.path.exists(_wr.PATH):
     _wm = _wr.meta()
-    check(_wm.get("rights", 0) >= 6000 and _wm.get("vintage") and "owner" not in open(_wr.PATH, encoding="utf-8").read().lower(),
+    check(_wm.get("rights", 0) >= 7000 and _wm.get("vintage")
+          and "owner" not in open(_wr.PATH, encoding="utf-8").read().lower(),
           f"the committed table holds the state's rights ({_wm.get('rights')}, {_wm.get('vintage')}) and no owner")
-    _ids = {str(f["properties"].get("NAME")) for f in json.load(open(os.path.join(os.path.dirname(BULK), "..", "data", "facilities", "tceq_water_rights.geojson"), encoding="utf-8"))["features"]} if os.path.exists(os.path.join(os.path.dirname(BULK), "..", "data", "facilities", "tceq_water_rights.geojson")) else set()
-    if _ids:
+    _p54, _c54 = _wr.lookup("P5452") or {}, _wr.lookup("C5452") or {}
+    check((_p54.get("basin"), _p54.get("uses"), _p54.get("divert_af"), _c54.get("basin"))
+          == ("Colorado", ["RECREATION"], None, "Rio Grande")
+          and _c54.get("priority") == "1915-11-13" and (_wm.get("numbers_that_several_rights_carry") or 0) > 900,
+          f"permit 5452 is a lake on the Colorado and certificate 5452 irrigates on the Rio Grande ({_p54}, {_c54})")
+    _wpts = os.path.join(_REPO, "data", "facilities", "tceq_water_rights.geojson")
+    if os.path.exists(_wpts):
+        # A POINT'S OWN NUMBER says its right's instrument (1 a permit, 6 a certificate) and river basin (two digits).
+        from build_water_rights_use import BASINS as _basins             # noqa: E402
+        _wp = [f["properties"] for f in json.load(open(_wpts, encoding="utf-8"))["features"]]
+        _ids = {str(p.get("NAME")) for p in _wp}
         _hit = sum(1 for i in _ids if _wr.lookup(i))
         check(_hit / len(_ids) >= 0.99, f"the stamped points' ids join the workbook: {_hit:,} of {len(_ids):,}")
+        _same = [_wr.lookup(p["NAME"])["basin"] == _basins.get(int(p["ID"][1:3])) for p in _wp if _wr.lookup(p["NAME"])]
+        check(sum(_same) >= 0.995 * len(_same) > 15000,
+              f"each right lies in the basin that its points' own numbers name: {sum(_same):,} of {len(_same):,} "
+              "points (13,711 when a right was read by its number alone)")
 
 # ---------------------------------------------------------------- CCN release: the statute's tests screened, never an entitlement
 print("build_ccn_release / ccnrelease: Water Code §13.254 and §13.2541 as a screening")
@@ -13027,6 +13070,9 @@ _pafeats = _bpa.normalize([{"attributes": {"PWSId": "tx0220001", "PWSName": "CIT
                            {"attributes": {"PWSId": "", "PWSName": "x"}, "geometry": {"rings": [_pasq]}}])
 check(len(_pafeats) == 1 and _pafeats[0]["properties"] == {"PWSID": "TX0220001", "NAME": "CITY OF ALPINE", "ACTIVE": 1, "SOURCE": "System", "UPDATED": "2025-08-18", "SUBMITTED": "2020-11-19"}
       and _pafeats[0]["bbox"] == [-98.0, 30.0, -97.0, 30.5], f"the feature carries the id upper-cased, the flags and the dates, with a bbox; a blank id is dropped: {_pafeats[0]['properties'] if _pafeats else _pafeats}")
+check([_bpa._day(v) for v in (1755524360000, -2209161600000, -2208988800000, None, "", "n/a")]
+      == ["2025-08-18", None, None, None, None, None],
+      "the empty date of TWDB's database (1899-12-30, 1900-01-01) is no day a boundary was updated")
 _pasys = _bpa.systems([{"pwsid": "TX0220001", "pws_name": "CITY OF ALPINE", "pws_type_code": "CWS", "pws_activity_code": "A", "gw_sw_code": "GW", "owner_type_code": "L",
                         "population_served_count": "6035", "service_connections_count": "2911", "is_wholesaler_ind": "N", "primary_source_code": "GW"}, {"pwsid": ""}])
 check(_pasys == {"TX0220001": {"name": "CITY OF ALPINE", "type": "CWS", "activity": "A", "gw_sw": "GW", "owner_type": "L", "population": 6035, "connections": 2911, "wholesaler": False, "primary_source": "GW"}},
@@ -13047,6 +13093,8 @@ check(_pa.describe_system(_pa.system("tx0220001")) == "community system, groundw
       "the system's facts read in order by id, case-insensitively; an unknown id is None")
 import pwsrestrict as _pwr0                                              # noqa: E402
 _pwr0_path = _pwr0.PATH; _pwr0.PATH = os.path.join(os.path.dirname(_pwr0_path), "no-such-restrictions.json"); _pwr0.reload()   # the fixture's system may sit on TCEQ's live list
+import pwswells as _ps0                                               # noqa: E402  (it has real wells of its own)
+_ps0_path = _ps0.PATH; _ps0.PATH = os.path.join(os.path.dirname(_ps0_path), "no-such-wells.json"); _ps0.reload()
 import waterloss as _wl0                                              # noqa: E402
 _wl0_path = _wl0.PATH; _wl0.PATH = os.path.join(os.path.dirname(_wl0_path), "no-such-audits.json"); _wl0.reload()               # and may have filed a water loss audit
 import ucmrresults as _uc0                                            # noqa: E402
@@ -13068,7 +13116,8 @@ _cp0_path = _cp0.PATH; _cp0.PATH = os.path.join(os.path.dirname(_cp0_path), "no-
 import pwsenforcement as _en0                                         # noqa: E402
 _en0_path = _en0.PATH; _en0.PATH = os.path.join(os.path.dirname(_en0_path), "no-such-enforcement.json"); _en0.reload()         # and may have been ordered to act
 _pwl1 = _slg.LINES["water_system"]({"location.lat": 30.1, "location.lon": -97.9, "parcel.water_ccn": "10001"})
-_pwr0.PATH = _pwr0_path; _pwr0.reload(); _wl0.PATH = _wl0_path; _wl0.reload(); _uc0.PATH = _uc0_path; _uc0.reload()
+_pwr0.PATH = _pwr0_path; _pwr0.reload(); _ps0.PATH = _ps0_path; _ps0.reload()
+_wl0.PATH = _wl0_path; _wl0.reload(); _uc0.PATH = _uc0_path; _uc0.reload()
 _cv0.PATH = _cv0_path; _cv0.reload(); _pf0.PATH = _pf0_path; _pf0.reload()
 _pc0.PATH = _pc0_path; _pc0.reload(); _mi0.PATH = _mi0_path; _mi0.reload()
 _lc0.PATH = _lc0_path; _lc0.reload(); _sv0.PATH = _sv0_path; _sv0.reload(); _cp0.PATH = _cp0_path; _cp0.reload(); _en0.PATH = _en0_path; _en0.reload()
@@ -13180,12 +13229,67 @@ import build_gw_contamination as _bgc                                   # noqa: 
 import pwssources as _pws                                               # noqa: E402
 import outfalls as _ofl                                                 # noqa: E402
 import gwcontam as _gwc                                                 # noqa: E402
-_wr = _bps.normalize_wells([{"attributes": {"OBJECTID": 1, "PWS_ID": "TX1010013", "SYS_NAME": "CITY OF FIXTURE", "AQUIFER": "121EVGL", "WELL_DEPTH": 2025, "DRILL_DATE": 0, "OPSTAT": "A", "ST_WELL_NO": "6512345"}, "geometry": {"x": -95.3698, "y": 29.7660}},
-                           {"attributes": {"OBJECTID": 2, "PWS_ID": "TX1010013", "SYS_NAME": "CITY OF FIXTURE", "AQUIFER": "121EVGL", "WELL_DEPTH": 2025, "DRILL_DATE": 0, "OPSTAT": "A", "ST_WELL_NO": "6512345"}, "geometry": {"x": -95.3698, "y": 29.7660}},
+_wr = _bps.normalize_wells([{"attributes": {"OBJECTID": 1, "PWS_ID": "TX1010013", "SYS_NAME": "CITY OF FIXTURE",
+                                            "AQUIFER": "121EVGL", "WELL_DEPTH": 2025, "DRILL_DATE": "19720215",
+                                            "OPSTAT": "A", "ST_WELL_NO": "6512345"},
+                             "geometry": {"x": -95.3698, "y": 29.7660}},
+                           {"attributes": {"OBJECTID": 2, "PWS_ID": "TX1010013", "SYS_NAME": "CITY OF FIXTURE",
+                                           "AQUIFER": "121EVGL", "WELL_DEPTH": 2025, "DRILL_DATE": "19720215",
+                                           "OPSTAT": "A", "ST_WELL_NO": "6512345"},
+                            "geometry": {"x": -95.3698, "y": 29.7660}},
                            {"attributes": {"OBJECTID": 3, "PWS_ID": "", "SYS_NAME": "NOBODY"}, "geometry": {"x": -95.0, "y": 29.0}},
                            {"attributes": {"OBJECTID": 4, "PWS_ID": "TX0000001", "SYS_NAME": "OUT OF STATE"}, "geometry": {"x": -80.0, "y": 29.0}}])
-check(len(_wr) == 1 and _wr[0]["pws_id"] == "TX1010013" and _wr[0]["depth_ft"] == 2025.0 and _wr[0]["drilled"] == "1970-01-01" and _wr[0]["kind"] == "well",
-      f"duplicate points, blank system ids and out-of-state points are dropped; the epoch drill date reads as a date: {_wr}")
+check(len(_wr) == 1 and _wr[0]["pws_id"] == "TX1010013" and _wr[0]["depth_ft"] == 2025.0
+      and _wr[0]["drilled"] == "1972-02-15" and _wr[0]["kind"] == "well",
+      "duplicate points, blank system ids and out-of-state points are dropped; the drill date reads "
+      f"as TCEQ writes it: {_wr}")
+# THE DRILL DATE IS TEXT, YYYYMMDD: read as milliseconds since 1970 it had nearly every public supply well "drilled
+# 1970". (Milliseconds are read too, should the layer ever carry them.)
+_wdays = {"19720215": "1972-02-15", 19720215: "1972-02-15", "19720200": "1972-02", "19720231": "1972-02",
+          "19720000": "1972", "19721301": "1972", "99999999": None, "20991231": None, "17991231": None,
+          "196?0622": None, "121EVGL": None, "1972": None, "0": None, 0: None, "": None, None: None,
+          157766400000: "1975-01-01", "-157766400000": "1965-01-01"}
+check({k: _bps._day(k) for k in _wdays} == _wdays, "a drill date is read as far as it is known, and what is no date "
+                                                   f"is none ({ {k: _bps._day(k) for k in _wdays} })")
+_wk = [{"aquifer": "121EVGL", "state_well_no": n, "lat": 29.766, "lon": -95.3698, "drilled": "1970-01-01"}
+       for n in ("6512345", "6512346", "6512347", "")]
+_wnames, _wtwdb = {"121EVGL": "Gulf Coast"}, {"6512345": ("1951-12-15", 29.7665, -95.3698),
+                                              "6512346": ("1960-01-02", 29.7760, -95.3698),
+                                              "": ("1899-01-01", 29.766, -95.3698)}
+_bps.join_twdb(_wk, _wnames, _wtwdb)
+check([w["drilled_twdb"] for w in _wk] == ["1951-12-15", None, None, None]
+      and all(w["aquifer_name"] == "Gulf Coast" for w in _wk),
+      "TWDB's drilling day is taken for the well of the same number that TWDB puts at the same place: not for one 1.1 "
+      "km off, not for a number TWDB does not date, and not for a well without a number")
+with _tfw.TemporaryDirectory() as _wkt:
+    from unittest import mock as _wkmock                                 # noqa: E402
+    _wkp = os.path.join(_wkt, "pws_sources.json")
+    def _wk_build(version, drilled):
+        with open(_wkp, "w", encoding="utf-8") as fh:
+            _jw.dump({"meta": {"version": version, "retrieved": "2026-09-18"}, "intakes": [],
+                      "wells": [{**_wr[0], "drilled": drilled}, {**_wr[0], "drilled": drilled, "status": "O",
+                                                                 "state_well_no": ""}]}, fh)
+        _wkpull = _wkmock.Mock(side_effect=AssertionError("the server was asked"))
+        with _wkmock.patch.multiple(_bps, aquifer_names_from_gwdb=lambda p: _wnames, days_from_gwdb=lambda p: _wtwdb,
+                                    AP=_wkmock.Mock(pull=_wkpull)):
+            _bps.build(out_path=_wkp, kept=True)
+        with open(_wkp, encoding="utf-8") as fh:
+            return _jw.load(fh)
+    _wk1, _wk2 = _wk_build("pws-sources-1", "1970-01-01"), _wk_build(_bps.VERSION, "1972-02-15")
+    check([(w["drilled"], w["drilled_twdb"]) for w in _wk1["wells"]] == [(None, "1951-12-15"), (None, None)]
+          and _wk1["meta"]["retrieved"] == "2026-09-18"
+          and "misread as clock counts" in _wk1["meta"]["drill_dates"] and _wk1["meta"]["wells_dated_by_twdb"] == 1,
+          "--kept takes TCEQ's rows from the store, keeps the day they were read, and drops the first version's false "
+          f"dates ({_wk1['meta']['drill_dates']})")
+    check([w["drilled"] for w in _wk2["wells"]] == ["1972-02-15"] * 2 and "misread" not in _wk2["meta"]["drill_dates"],
+          "a date read as TCEQ writes it stays")
+    with _wkmock.patch.multiple(_bps, aquifer_names_from_gwdb=lambda p: {}, days_from_gwdb=lambda p: {}):
+        try:
+            _bps.build(out_path=_wkp, kept=True); _wkno = ""
+        except SystemExit as exc:
+            _wkno = str(exc)
+    check("--kept joins TWDB's tables anew" in _wkno, "without TWDB's tables a store on file is not stripped of their "
+                                                      f"names and days ({_wkno})")
 _ir = _bps.normalize_intakes([{"attributes": {"PWS_ID": "TX1010013", "SYS_NAME": "CITY OF FIXTURE", "WATERBODY": "LAKE FIXTURE", "OPSTAT": "A"}, "geometry": {"x": -95.5, "y": 29.9}}])
 check(_ir == [{"pws_id": "TX1010013", "system": "CITY OF FIXTURE", "kind": "intake", "waterbody": "LAKE FIXTURE", "status": "A", "lat": 29.9, "lon": -95.5}], f"an intake keeps its water body and status: {_ir}")
 _wtmp = _tfw.mkdtemp()
@@ -13197,13 +13301,32 @@ check(_ph["nearest"]["source"]["pws_id"] == "TX1010013" and 600 < _ph["nearest"]
       f"the nearest source, its distance and the counts: {_ph}")
 _pl = _slg.LINES["pws_sources"]({"location.lat": 29.7604, "location.lon": -95.3698, "parcel.county": "Harris"})
 # 621 m along the GRS80 ellipsoid, 0.0056° due north; the sphere made it 623 m (round 7, step 62)
-check(_pl.startswith("public water sources: nearest TCEQ-mapped source 621 m of the centroid in Harris County is a well of TX1010013 CITY OF FIXTURE (aquifer 121EVGL, 2,025 ft deep, drilled 1970, status A); 1 source of 1 system within 1 mi; 1 of 1 within 5 mi")
+check(_pl.startswith("public water sources: nearest TCEQ-mapped source 621 m of the centroid in Harris County is a "
+                     "well of TX1010013 CITY OF FIXTURE (aquifer 121EVGL, 2,025 ft deep, drilled 1972, status A); 1 "
+                     "source of 1 system within 1 mi; 1 of 1 within 5 mi")
       and "not a yield, not spare capacity" in _pl and "not a statement about water under this parcel" in _pl and "owner" not in _pl.lower(), f"the line names the system's well and says what it is not: {_pl}")
 check(_slg.LINES["pws_sources"]({"location.lat": 31.0, "location.lon": -100.0}).startswith("public water sources: no TCEQ-mapped public water system well or intake within 5 mi of the centroid (TCEQ SWAP source layer, read 2026-09-16)")
       and _slg.LINES["pws_sources"]({}) is None and _pws.nearby(None, 1) is None, "none within the radius is said so; no coordinates is no line")
+for _wd, _wsay in (({"drilled": None, "drilled_twdb": "1951-12-15"},
+                    "2,025 ft deep, drilled 1951 by TWDB's record of it, status A)"),
+                   ({"drilled": "1972", "drilled_twdb": "1951-12-15"}, "2,025 ft deep, drilled 1972, status A)"),
+                   ({"drilled": None, "drilled_twdb": None}, "2,025 ft deep, status A)")):
+    with open(os.path.join(_wtmp, "pws_sources.json"), "w", encoding="utf-8") as fh:
+        _jw.dump({"meta": {"retrieved": "2026-09-16"}, "wells": [{**_wr[0], **_wd}], "intakes": []}, fh)
+    _pws.reload()
+    check(_wsay in _slg.LINES["pws_sources"]({"location.lat": 29.7604, "location.lon": -95.3698}),
+          f"the year drilled is TCEQ's, else TWDB's by name, else not told: {_wsay}")
 _pws.PATH = _pws_path; _pws.reload()
 if os.path.exists(_pws_path):
     check(_pws.meta().get("wells", 0) >= 18000 and (_pws.nearby(29.7604, -95.3698) or {}).get("within_1mi", 0) >= 1, "the committed store carries the mapped sources and finds them in Houston")
+    import collections as _wcoll                                        # noqa: E402
+    with open(_pws_path, encoding="utf-8") as fh:
+        _wall = _jw.load(fh)["wells"]
+    _wdc = _wcoll.Counter(d for w in _wall for d in (w["drilled"], w["drilled_twdb"]) if d)
+    check(sum(_wdc.values()) >= 6000 and _wdc.most_common(1)[0][1] < 60
+          and _pws.meta()["wells_dated_by_twdb"] == sum(1 for w in _wall if w["drilled_twdb"]),
+          f"no one day is told for well after well: {sum(_wdc.values()):,} dates, the commonest {_wdc.most_common(1)} "
+          "(1970-01-01 on 16,159 until 2026-12-30)")
 
 print()
 print("a water system's own source wells, joined to TWDB by the state well number TCEQ publishes")
@@ -13212,10 +13335,11 @@ import build_pws_source_wells as _bpsw                                  # noqa: 
 check(round(_bpsw.separation_m(30.0, -98.0, 30.0009, -98.0)) == 100 and _bpsw.separation_m(30.0, -98.0, None, -98.0) is None,
       "the corroboration distance is metres on the ground, and a missing coordinate is no distance")
 
+# TCEQ's layer of wells writes a system's number without the TX that the service areas and SDWIS write before it.
 _fix = {"meta": {"tceq_retrieved": "2026-09-18"}, "systems": {
-    "TX9990001": {"system": "CITY OF FIXTURE", "wells": [
+    "9990001": {"system": "CITY OF FIXTURE", "wells": [
         {"kind": "well", "status": "O", "state_well_no": "6512345", "depth_tceq_ft": 800.0,
-         "gwdb": {"aquifer": "Gulf Coast", "depth_ft": 802.0, "depth_agreement_ft": 2.0,
+         "gwdb": {"aquifer": "Gulf Coast", "depth_ft": 802.0, "depth_agreement_ft": 2.0, "drilled": "1951-12-15",
                   "coord_separation_m": 18.0, "open_intervals_ft": [[600, 780, "screen"]],
                   "levels": {"n": 12, "first": "1975-03-01", "last": "2025-08-14",
                              "last_depth_to_water_ft": 240.0, "last_flagged_questionable": False}}},
@@ -13223,12 +13347,12 @@ _fix = {"meta": {"tceq_retrieved": "2026-09-18"}, "systems": {
          "gwdb": {"aquifer": "Gulf Coast", "depth_ft": 600.0, "depth_agreement_ft": 300.0}},
         {"kind": "well", "status": "A", "state_well_no": "6512347", "depth_tceq_ft": 100.0, "gwdb": None,
          "gwdb_note": "TWDB's groundwater database holds no well under this number"}]},
-    "TX9990002": {"system": "RETIRED ONLY", "wells": [
+    "9990002": {"system": "RETIRED ONLY", "wells": [
         {"kind": "well", "status": "A", "state_well_no": "7000001", "depth_tceq_ft": 2200.0,
          "gwdb": {"aquifer": "Carrizo-Wilcox", "depth_ft": 2227.0, "depth_agreement_ft": 27.0}}]},
-    "TX9990003": {"system": "NO NUMBERS", "wells": [
+    "9990003": {"system": "NO NUMBERS", "wells": [
         {"kind": "well", "status": "O", "depth_tceq_ft": 410.0}]},
-    "TX9990004": {"system": "BUYS EVERY DROP", "wells": [
+    "9990004": {"system": "BUYS EVERY DROP", "wells": [
         {"kind": "intake", "status": "O", "water_body": "LAKE FIXTURE"}]}}}
 _pswtmp = _tfw.mkdtemp()
 with open(os.path.join(_pswtmp, "pws_source_wells.json"), "w", encoding="utf-8") as fh:
@@ -13239,6 +13363,22 @@ _c1 = _psw.clause("TX9990001")
 check("3 source wells for it, 2 of them coded operational" in _c1 and "2 reach TWDB's own record" in _c1
       and "median of 802 ft" not in _c1 and "median of 701 ft" in _c1 and "Gulf Coast" in _c1,
       f"operational wells are counted apart from the rest and the depths are TWDB's: {_c1}")
+check("; the one that TWDB dates was drilled in 1951; in Gulf Coast" in _c1,
+      f"the year a well was drilled is told by TWDB's date alone: {_c1}")
+_pswy = {f"999001{i}": {"system": "DATED", "wells": [{"kind": "well", "status": s,
+                                                      "gwdb": {"depth_ft": 100.0, "drilled": y}} for y, s in ys]}
+         for i, ys in enumerate(([("1951", "O"), ("1977-05", "O"), ("1960-01-02", "O"), ("2004-01-15", "O"),
+                                  (None, "O"), ("1901", "A")],
+                                 [("1951", "O"), ("1977", "O")], [("1951-02-01", "O"), ("1951-12-15", "O"),
+                                                                  ("1951", "O"), ("1951", "O")], [(None, "O")]))}
+with _wkmock.patch.object(_psw, "_load", lambda: ({}, _pswy)):
+    _pswc = [_psw.clause("TX" + k) for k in _pswy]
+check("; the 4 that TWDB dates were drilled from 1951 to 2004, half of them by 1960 — " in _pswc[0]
+      and "; the 2 that TWDB dates were drilled from 1951 to 1977 — " in _pswc[1]
+      and "; the 4 that TWDB dates were drilled in 1951 — " in _pswc[2] and "drilled in" not in _pswc[3]
+      and "TWDB dates" not in _pswc[3],
+      "how old a system's operational wells are, as far as TWDB dates them: "
+      f"{[c[c.index('drilled to'):][:130] for c in _pswc]}")
 check("open to the aquifer at 600\u2013780 ft (screen)" in _c1 and "12 times, most recently 240 ft below land surface on 2025-08-14" in _c1,
       f"the completion interval and the measured water level travel with the well: {_c1}")
 check("1 of them carries depths from the two agencies that differ by more than 50 ft" in _c1
@@ -13260,6 +13400,8 @@ check(_psw.clause("TX9990004") == "" and _psw.clause("TX0000000") == "" and _psw
 for _c in (_c1, _c2, _c3):
     check("not a yield, not a capacity to serve and not a statement about water under this parcel" in _c,
           "every rendering says what a source well is not")
+check(_psw.clause("9990001") == _c1 and _psw.clause(" tx9990001 ") == _c1,
+      "a system is found with and without the TX before its number")
 check(len(_psw.resolved("TX9990001", operational_only=True)) == 2 and len(_psw.wells("TX9990001")) == 3
       and [a for _, a in _psw.depths("TX9990001")] == ["TWDB", "TWDB"],
       "the agency that published each depth is kept beside it")
@@ -13268,6 +13410,16 @@ _psw.PATH = _psw_path; _psw.reload()
 if os.path.exists(_psw_path):
     _m = _psw.meta()
     _j, _cor, _cv = _m["join"], _m["corroboration"], _m["coverage"]
+    # A LOOKUP THAT NEVER FINDS SAYS NOTHING, and nobody misses it: the wells were asked for as TX1010013 and kept as
+    # 1010013, so none of the 4,590 service areas was told of its system's own wells. Each clause of the line is held to
+    # the areas' own ids.
+    import inspect as _psi, importlib as _psm                            # noqa: E402
+    _psids = {f["properties"]["PWSID"] for f in _slg.pwsarea._ov()._features(_slg.pwsarea.LAYER)}
+    _psfns = sorted(set(_re.findall(r'\b(\w+)\.(\w*clause)\(a\["pwsid"\]\)', _psi.getsource(_slg.water_system_line))))
+    _pshit = {m: sum(1 for i in _psids if getattr(_psm.import_module(m), f)(i)) for m, f in _psfns}
+    check(len(_psids) > 4000 and len(_pshit) >= 15 and min(_pshit.values()) >= 5 and _pshit["pwswells"] > 3000,
+          f"every clause of the water-system line finds systems under the ids that the {len(_psids):,} "
+          f"service areas carry: {_pshit}")
     # The join is only worth having because it is corroborated OUTSIDE the
     # identifier: two agencies independently describing the same holes.
     check(_cor["depth_identical_within_1ft"] >= 70 and _cor["depth_within_50ft"] >= 90
@@ -13275,6 +13427,10 @@ if os.path.exists(_psw_path):
           f"the committed join is corroborated: {_cor['depth_identical_within_1ft']}% of depths agree to the foot, "
           f"{_cor['depth_within_50ft']}% within 50 ft, median coordinate separation "
           f"{_cor['coord_median_separation_m']:,.0f} m")
+    check(_cor["wells_dated_by_twdb"] >= 6000
+          and not any(w.get("drilled") == "1970-01-01" for s in _psw._load()[1].values() for w in s["wells"]),
+          f"TWDB dates {_cor['wells_dated_by_twdb']:,} of them, and the empty date of a computer clock "
+          "is none of TCEQ's dates")
     check(_j["wells_resolved_in_gwdb"] >= 10000 and _cv["systems_with_a_well_source"] > _cv["systems_with_a_resolved_well"]
           and _cv["denominator"].startswith("systems with at least one mapped WELL source"),
           f"{_cv['systems_with_a_resolved_well']:,} of {_cv['systems_with_a_well_source']:,} well-source systems reach "
@@ -25161,9 +25317,15 @@ if os.path.exists(_wamp):
     # The periods differ, so the store must say so before anyone ranks basins.
     check("1934" in (_wm.get("the_periods_of_record_are_NOT_the_same_across_basins") or ""),
           "  the differing periods of record are recorded as a comparability warning")
-    # A record is not a right — the cross-check against the rights store.
-    check("6,529" in (_wm.get("a_water_right_RECORD_is_not_a_water_right") or ""),
-          "  and a WR record is distinguished from a water right, against the rights store")
+    # A record is not a right — the cross-check against the rights store, as it stood when the decks were read (the
+    # workbooks move by a few rights a month).
+    _wmsaid = _re.search(r"hold ([\d,]+) WR records against the ([\d,]+) rights in data/water/water_rights\.json",
+                         _wm.get("a_water_right_RECORD_is_not_a_water_right") or "")
+    _wmsaid = [int(x.replace(",", "")) for x in _wmsaid.groups()] if _wmsaid else [0, 0]
+    with open(os.path.join(_REPO, "data", "water", "water_rights.json"), encoding="utf-8") as _fh:
+        _wmheld = len(json.load(_fh)["rights"])
+    check(_wmsaid[0] == _wm.get("water_right_records_total") and abs(_wmsaid[1] - _wmheld) <= 0.05 * _wmheld,
+          f"  and a WR record is distinguished from a water right, against the rights store ({_wmsaid}, {_wmheld:,})")
     # Every model must carry its own period, or the warning above is unusable.
     _noper = [m["basin_slug"] for m in _wmods
               if m.get("read") and not m.get("first_year_of_the_period_of_record")]
@@ -27324,7 +27486,60 @@ else:
     print("  (data/water/pws_enforcement.json absent — the enforcement checks need the built store)")
 
 print("build_water_rights_use / waterrightsuse: authorized is not used, a missing report is not zero, and no name comes along")
+from unittest import mock as _wumock                                   # noqa: E402
+import build_water_rights_use as _bwu                                 # noqa: E402
 import waterrightsuse as _wru                                         # noqa: E402
+with tempfile.TemporaryDirectory() as _wut:
+    # Three made-up workbooks under the State's own headings. Number 712 is a permit's, a certificate's and an
+    # application's.
+    def _wu_book(name, layout, rows):
+        lay = _bwu.LAYOUT[layout]
+        cols = [lay[k] for k in ("no", "type", "year", "use", "basin", "permit", "received", "twdb") if lay[k]]
+        wb = _ox.Workbook()
+        wb.active.append([*cols, *lay["months"], *([lay["total"]] if lay["total"] else []), "OwnerName"])
+        for right, year, use, basin, amount, more in rows:
+            typ, no = right
+            cell = {lay["no"]: no, lay["type"]: typ, lay["year"]: year, lay["use"]: use, lay["basin"]: basin,
+                    lay["received"]: "Yes", lay["total"]: amount, **more}
+            wb.active.append([cell.get(c) for c in cols] + [amount] + [0] * 11
+                             + ([amount] if lay["total"] else []) + ["SOMEONE"])
+        wb.save(os.path.join(_wut, name))
+    def _wu_build(old, mid, late):
+        for (name, layout), rows in zip(_bwu.FILES, (old, mid, late)):
+            _wu_book(name, layout, rows)
+        json.dump({"rights": {"P712": {"type": "WRPERM", "basin": "Colorado", "divert_af": 100.0},
+                              "C712": {"type": "ADJ", "basin": "Rio Grande"},
+                              "WSC5": {"type": "WSC", "basin": "Brazos"}}},
+                  open(os.path.join(_wut, "rights.json"), "w"))
+        with _wumock.patch.multiple(_bwu, RAW=_wut, RIGHTS=os.path.join(_wut, "rights.json")):
+            meta = _bwu.build(os.path.join(_wut, "use.json"))
+        return meta, json.load(open(os.path.join(_wut, "use.json"), encoding="utf-8"))["rights"]
+    _wu_old = [(("1", 748), 1960, "3", 14, 40, {"PermitNo": "000712"}), (("1", 712), 1960, "3", 8, 7000,
+                                                                         {"PermitNo": "000690"}),
+               (("2", 712), 1960, "3", 12, 500, {}), (("1", 713), 1960, "3", 14, 9, {"PermitNo": "000000"}),
+               (("4", 712), 1960, "3", 14, 9, {})]
+    _wu_mid = [(("1", 712), 1995, "3", 14, 30, {}), (("1", 712), 1995, "7", 14, 5, {}),
+               (("6", 712), 1995, "3", 23, 900, {})]
+    _wu_late = [(("1", 712), 2010, "3", 14, 0, {"WURReceived": "No"}), (("6", 712), 2010, "3", 23, 800, {}),
+                (("9", 5), 2010, "1", 12, 60, {})]
+    _wum, _wur = _wu_build(_wu_old, _wu_mid, _wu_late)
+    check(_wur["P712"]["annual_diverted_af"] == {"1960": 40.0, "1995": 35.0, "2010": None}
+          and _wur["C712"]["annual_diverted_af"] == {"1995": 900.0, "2010": 800.0}
+          and set(_wur) == {"P712", "C712", "WSC5"},
+          "a permit's rows before 1990 go by its permit number and not by its application's, two uses of a year are "
+          "summed, and a certificate, a claim or an application of the same number is another right "
+          f"({ {k: v['annual_diverted_af'] for k, v in _wur.items()} })")
+    check(_wum["counts"]["rights_no_longer_listed"] == {"WRPERM": 1, "CL": 1}
+          and [f["rows_of_no_right"] for f in _wum["files"]] == [2, 0, 0]
+          and "SOMEONE" not in json.dumps([_wum, _wur]),
+          "a right that the workbooks no longer list is counted and left out, and an application without a permit is "
+          f"no right ({_wum['counts']})")
+    try:
+        _wu_build(_wu_old, [(("1", 712), 1995, "3", 23, 30, {}), *_wu_mid[1:]], _wu_late); _wu_bad = ""
+    except _bwu.SourceNotAsDeclared as exc:
+        _wu_bad = str(exc)
+    check("in the basin of the right" in _wu_bad, "rows that lie in another basin than their right stop the "
+                                                  f"build ({_wu_bad[:90]})")
 if os.path.exists(_wru.PATH):
     _wud = json.load(open(_wru.PATH, encoding="utf-8"))
     _wuc, _wus = _wud["meta"]["counts"], _wud["rights"]
@@ -27351,9 +27566,15 @@ if os.path.exists(_wru.PATH):
           and _wuc["rights_reporting_over_twice_authorized_since_recent"]
           == sum(1 for r in _wus.values() if r.get("reported_over_twice_authorized")),
           "the over-twice flag is exactly a recent report above twice the authorization, and the count is recomputed")
+    _wur0 = json.load(open(_bwu.RIGHTS, encoding="utf-8"))["rights"]
     check(_wuc["rights_with_at_least_one_report"] == sum(1 for r in _wus.values() if r.get("latest_report"))
-          and _wuc["rights_in_the_rights_store"] == sum(1 for r in _wus.values() if r["in_rights_store"]),
-          "the headline counts are recomputed from the rights")
+          and _wuc["rights"] == len(_wus) and set(_wus) <= set(_wur0)
+          and all(r["authorized_af"] == _wur0[k].get("divert_af") for k, r in _wus.items()),
+          "the headline counts are recomputed from the rights, and each stands under its own key in the rights store "
+          "with that right's amount")
+    check(_wuc["rows_in_their_rights_basin"] >= 0.99 * _wuc["rows_with_a_basin_from_both"] > 100000,
+          "the rows lie in the basin that the rights workbook gives their right "
+          f"({_wuc['rows_in_their_rights_basin']:,} of {_wuc['rows_with_a_basin_from_both']:,})")
     # THE UNIT IS FROM TCEQ'S OWN FORM, cited, not assumed.
     check("(AF)" in _wud["meta"]["unit"] and "325,851" in _wud["meta"]["unit"] and len(_wud["meta"]["unit_sources"]) == 2,
           "the unit cites the template's column headings and the filing instructions' gallons-to-acre-feet factor")
@@ -27372,7 +27593,7 @@ if os.path.exists(_wru.PATH):
           "a right on file with no report received says so and prints no amount")
     check("no water use report row for this right" in _wru.clause("9999999") and "never a finding of no use" in _wru.clause("9999999")
           and _wru.clause(None) == "" and _wru.clause("") == "",
-          "a right the files lack is an absence of a published report; no number is no clause")
+          "a right the files lack is an absence of a published report; no right is no clause")
     # NO NAME COMES ALONG: the projection names the dropped columns and the
     # published store carries no name, owner, facility or remark key.
     _wraw = json.dumps(_wus).lower()
@@ -27389,12 +27610,13 @@ if os.path.exists(_wru.PATH):
           f"every restored survey number is seven digits, the distinct count is recomputed, and TWDB's own crosswalk "
           f"resolves {_wux['survey_numbers_in_the_survey_to_pws_crosswalk']} of them to a PWS")
     import pwsconnections as _wupc                                    # noqa: E402
-    _wu5 = next((k for k, r in _wus.items() if r.get("twdb_survey_no") and _wupc.pwsid_for_survey(r["twdb_survey_no"])), None)
+    _wu5 = next((k for k, r in _wus.items() if r.get("latest_report")
+                 and _wupc.pwsid_for_survey(r.get("twdb_survey_no"))), None)
     check(_wu5 is None or ("files TWDB's water use survey as entity" in _wru.clause(_wu5)
                            and "TWDB's own SurveyNo↔PWS crosswalk ties to public water system TX" in _wru.clause(_wu5)),
           "a right whose holder's survey number TWDB ties to a PWS says so, and names the join as TWDB's own")
     # THE LINE CARRIES IT: a real right's line ends with the reported-use clause.
-    _wrl = _slg.LINES["water_rights"]({"parcel.water_right_m": 400.0, "parcel.water_right_id": "P" + _wu1})
+    _wrl = _slg.LINES["water_rights"]({"parcel.water_right_m": 400.0, "parcel.water_right_id": _wu1})
     check("reported use (TCEQ water use reports" in _wrl and "confers nothing on this parcel" in _wrl,
           "the surface-water-rights line carries the reported-use clause after the right's terms")
 else:

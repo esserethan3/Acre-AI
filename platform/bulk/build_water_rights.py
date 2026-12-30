@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """TCEQ's water-rights database → data/water/water_rights.json: one entry per
-water right (WR No), aggregated from the authorization lines of the active
-and inactive workbooks, without the owner column.
+water right, aggregated from the authorization lines of the active and
+inactive workbooks, without the owner column.
 
 Why. environment_bulk stamps the nearest mapped point of a surface-water
 right on every parcel (parcel.water_right_m, parcel.water_right_id — the
@@ -12,11 +12,21 @@ inactive rights in wrinactive.xlsx): the instrument type, issue date, each
 line of authorization with its diversion, consumptive and storage amounts in
 acre-feet a year, its use, its priority date (or, on the Rio Grande below
 Amistad, its priority class), the basin and the watermaster area. Joined by
-the number, the site line can say what the nearby right authorizes — and
-what that does not mean for the parcel: the right belongs to its holder at
-its own point, it confers nothing on a neighbour, and whether unappropriated
-water exists to permit or a right is for sale is a TCEQ and Water
-Availability Model question this file cannot answer.
+the instrument and the number, the site line can say what the nearby right
+authorizes — and what that does not mean for the parcel: the right belongs to
+its holder at its own point, it confers nothing on a neighbour, and whether
+unappropriated water exists to permit or a right is for sale is a TCEQ and
+Water Availability Model question this file cannot answer.
+
+A NUMBER ALONE NAMES NO RIGHT. TCEQ numbers its permits, its certificates of
+adjudication and its contracts each in a series of its own: permit 5452 is a
+lake in the Colorado basin, certificate 5452 irrigates on the Rio Grande.
+Until 2026-12-30 this file was kept by the number alone and told such pairs as
+one right, their amounts summed: 1,100 of the active workbook's 6,169 numbers
+are carried by rights of two or three instruments, and of the 829 that a
+permit shares with a certificate 749 lie in two river basins. key() names a
+right as the viewer does, P for a permit and C for a certificate; the other
+instruments keep TCEQ's own code (WSC1234, WRTP567).
 
 The data dictionary (ddiction_new_wractive.pdf, read 2026-09-15): "Seq —
 numbers the lines of authorization data in each water right"; "Divert Amt —
@@ -36,6 +46,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import collections
 import datetime as _dt
 import hashlib
 import json
@@ -49,7 +60,7 @@ import warnings
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import storeio
 
-VERSION = "wr-1"
+VERSION = "wr-2"
 UA = "Mozilla/5.0 (ACRE AI; surface-water rights)"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 WATER_DIR = os.path.join(ROOT, "data", "water")
@@ -57,10 +68,14 @@ RAW_DIR = os.path.join(WATER_DIR, "raw")
 OUT_PATH = os.path.join(WATER_DIR, "water_rights.json")
 BASE = "https://www.tceq.texas.gov/downloads/permitting/water-rights/pending/"
 FILES = (("wractive.xlsx", "active"), ("wrinactive.xlsx", "inactive"))
-TYPE_NAMES = {"WRPERM": "permit", "ADJ": "certificate of adjudication", "CF": "certified filing",
-              "WRTP": "temporary permit", "WSC": "water supply contract", "CL": "claim"}
-PRIO_CLASS = {"M": "municipal", "D": "domestic and livestock", "A": "class A", "B": "class B"}
+VIEWER = {"WRPERM": "P", "ADJ": "C"}      # the letter the Water Rights Viewer puts before the number
 DROP = {"owners"}   # never read into the output
+
+
+def key(instrument: str, number) -> str:
+    """A right's own name: its instrument and its number ("P4288", "C3795", "WSC1234")."""
+    no = str(int(number)) if isinstance(number, (int, float)) else str(number).strip()
+    return VIEWER.get(instrument, instrument) + (no.lstrip("0") or no)
 
 
 def _day(v) -> str | None:
@@ -116,21 +131,18 @@ def read_workbook(path: str) -> list[dict]:
 
 
 def aggregate(rows: list[dict], status: str) -> dict[str, dict]:
-    """One entry per WR No from its authorization lines."""
+    """One entry per right (its instrument and its number) from its authorization lines."""
     rights: dict[str, dict] = {}
     for r in rows:
-        no = r.get("wr no")
-        if no is None:
-            continue
-        key = str(int(no)) if isinstance(no, (int, float)) else str(no).strip()
-        e = rights.setdefault(key, {"no": key, "status": status, "types": [], "issued": None, "lines": 0,
-                                    "divert_af": None, "consumptive_af": None, "storage_af": None, "uses": [],
-                                    "priority": None, "priority_latest": None, "prio_class": None,
-                                    "basin": None, "wm_area": None, "cancelled": None, "sub_status": None})
-        e["lines"] += 1
         t = (r.get("wr typ") or r.get("wr type") or "").strip()
-        if t and t not in e["types"]:
-            e["types"].append(t)
+        if r.get("wr no") is None or not t:
+            continue
+        e = rights.setdefault(key(t, r["wr no"]),
+                              {"type": t, "status": status, "issued": None, "lines": 0,
+                               "divert_af": None, "consumptive_af": None, "storage_af": None, "uses": [],
+                               "priority": None, "priority_latest": None, "prio_class": None,
+                               "basin": None, "wm_area": None, "cancelled": None, "sub_status": None})
+        e["lines"] += 1
         issued = _day(r.get("wr issue date") or r.get("wr issue dt"))
         if issued and (e["issued"] is None or issued < e["issued"]):
             e["issued"] = issued
@@ -165,7 +177,7 @@ def aggregate(rows: list[dict], status: str) -> dict[str, dict]:
         if e.get("priority_latest") == e.get("priority"):
             e["priority_latest"] = None
         for f in [k for k, v in e.items() if v is None or v == []]:
-            e.pop(f)                                   # absent, not null: the file is read by number, and smaller
+            e.pop(f)                                   # absent, not null: the file is smaller
     return rights
 
 
@@ -207,7 +219,7 @@ def build(raw_dir: str = RAW_DIR, out_path: str = OUT_PATH, do_download: bool = 
     files = download(raw_dir, do_download)
     rights: dict[str, dict] = {}
     meta = {"version": VERSION, "retrieved": _dt.date.today().isoformat(), "source_base": BASE, "files": {}}
-    for status in ("inactive", "active"):          # active last: it wins if a number is in both
+    for status in ("inactive", "active"):          # active last: it wins if a right is in both
         f = files.get(status)
         if not f:
             meta["files"][status] = {"status": "source unavailable"}
@@ -220,10 +232,16 @@ def build(raw_dir: str = RAW_DIR, out_path: str = OUT_PATH, do_download: bool = 
     vintages = [m.get("last_modified") for m in meta["files"].values() if m.get("last_modified")]
     meta["vintage"] = max(vintages) if vintages else None
     meta["rights"] = len(rights)
+    numbers = collections.Counter(re.sub(r"^\D+", "", k) for k in rights)
+    meta["numbers_that_several_rights_carry"] = sum(1 for n in numbers.values() if n > 1)
+    meta["key"] = ("a right's instrument and number: P a permit and C a certificate of adjudication, as TCEQ's Water "
+                   "Rights Viewer names its points, and TCEQ's own code before the number for the rest (WSC, WRTP, "
+                   "CF, CL). Each instrument has its own series of numbers, so a number alone names no right")
     meta["dictionary"] = ("Seq numbers the lines of authorization in a right; divert_af is the sum of the lines' authorized "
                           "diversion per year in acre-feet; priority is the earliest line's seniority date, or a class on the "
                           "Rio Grande below Amistad (TCEQ data dictionary, read 2026-09-15)")
-    doc = {"meta": meta, "rights": dict(sorted(rights.items(), key=lambda kv: int(kv[0]) if kv[0].isdigit() else 10**9))}
+    doc = {"meta": meta, "rights": dict(sorted(rights.items(), key=lambda kv: (int(re.sub(r"\D", "", kv[0]) or 0),
+                                                                               kv[0])))}
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path + ".tmp", "w", encoding="utf-8") as fh:
         json.dump(doc, fh, separators=(",", ":"), sort_keys=False)

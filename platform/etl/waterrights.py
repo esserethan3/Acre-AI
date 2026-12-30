@@ -1,11 +1,12 @@
-"""The terms of a surface-water right, looked up at render time by the
-number the Water Rights Viewer gives its points (parcel.water_right_id:
-"P4288", "C3795"), from data/water/water_rights.json (build_water_rights.py,
-TCEQ's active and inactive workbooks with the owner column dropped).
+"""The terms of a surface-water right, looked up at render time by the id
+the Water Rights Viewer gives its points (parcel.water_right_id: "P4288",
+"C3795"), from data/water/water_rights.json (build_water_rights.py, TCEQ's
+active and inactive workbooks with the owner column dropped).
 
-The letter on the viewer's id is the instrument the point was mapped under
-(P a permit, C a certificate of adjudication); the number is the water right
-number, which is what joins. The workbook's own type list is what is said.
+The letter is part of the name. It is the instrument (P a permit, C a
+certificate of adjudication), and each instrument has its own series of
+numbers: P5452 and C5452 are two rights on two rivers. An id without its
+letter names no right.
 """
 from __future__ import annotations
 
@@ -20,7 +21,7 @@ TYPE_NAMES = {"WRPERM": "permit", "ADJ": "certificate of adjudication", "CF": "c
               "WRTP": "temporary permit", "WSC": "water supply contract", "CL": "claim"}
 PRIO_CLASS = {"M": "municipal priority class (Rio Grande below Amistad)", "D": "domestic and livestock priority class (Rio Grande below Amistad)",
               "A": "priority class A (Rio Grande below Amistad)", "B": "priority class B (Rio Grande below Amistad)"}
-_ID = re.compile(r"^\s*([A-Za-z]{0,2})\s*0*(\d+)\s*$")
+_ID = re.compile(r"^\s*([A-Za-z]{1,4})\s*0*(\d+)\s*$")
 
 
 @functools.lru_cache(maxsize=1)
@@ -39,24 +40,21 @@ def meta() -> dict:
     return _load().get("meta") or {}
 
 
-def number(right_id) -> str | None:
-    """"P4288" → "4288"; "C03795" → "3795"; a bare number stays; anything else is None."""
+def key(right_id) -> str | None:
+    """The right's key in the store: "P4288" as it is, "C03795" → "C3795", "p13234" → "P13234"; else None."""
     m = _ID.match(str(right_id or ""))
-    return m.group(2) if m else None
+    return m.group(1).upper() + m.group(2) if m else None
 
 
 def lookup(right_id) -> dict | None:
-    n = number(right_id)
-    if n is None:
-        return None
-    return (_load().get("rights") or {}).get(n)
+    return (_load().get("rights") or {}).get(key(right_id) or "")
 
 
 def describe(right_id) -> dict:
-    """{"found": bool, "number": str|None, "entry": dict|None, "vintage": str|None}."""
+    """{"found": bool, "key": str|None, "entry": dict|None, "vintage": str|None}."""
     e = lookup(right_id)
-    return {"found": e is not None, "number": number(right_id), "entry": e, "vintage": meta().get("vintage")}
+    return {"found": e is not None, "key": key(right_id), "entry": e, "vintage": meta().get("vintage")}
 
 
-def type_words(types) -> str:
-    return " and ".join(str(TYPE_NAMES.get(t, t.lower())) for t in (types or [])) or "water right"
+def type_words(instrument) -> str:
+    return TYPE_NAMES.get(instrument, "water right")

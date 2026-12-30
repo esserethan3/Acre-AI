@@ -201,10 +201,14 @@ def rings_to_geometry(rings) -> dict | None:
 
 
 def _day(ms) -> str | None:
+    """The service's milliseconds as a day. An empty date comes from its database as 1899-12-30 (the database's zero) or
+    1900-01-01, and those are no day on which anyone drew a boundary: None (82 areas were told as "boundary updated
+    1899-12-30" until 2026-12-30)."""
     try:
-        return _dt.datetime.fromtimestamp(int(ms) / 1000, _dt.timezone.utc).date().isoformat() if ms not in (None, "") else None
+        day = _dt.datetime.fromtimestamp(int(ms) / 1000, _dt.timezone.utc).date().isoformat()
     except (TypeError, ValueError, OSError, OverflowError):
         return None
+    return day if day >= "1901" else None
 
 
 def normalize(feats: list[dict]) -> list[dict]:
@@ -265,7 +269,10 @@ def build(out_path: str = OUT_PATH, meta_path: str = META_PATH, systems_path: st
             "active": sum(1 for f in feats if f["properties"]["ACTIVE"]), "simplify_tolerance_m": 50, "served": len(raw),
             "reread_at_full_precision": len(fixes), "dropped_without_geometry": len(raw) - len(feats),
             "without_geometry": without,
-            "note": "PWSID is the TCEQ public water system id, NAME the system's name, ACTIVE TWDB's flag, SOURCE who drew the boundary, UPDATED when. Where a utility reports serving — never a will-serve, a capacity figure or a tap. Read at render time by pwsarea.py for the water-system line."}
+            "note": "PWSID is the TCEQ public water system id, NAME the system's name, ACTIVE TWDB's flag, SOURCE who "
+                    "drew the boundary, UPDATED when (null where TWDB holds no date). Where a utility reports serving "
+                    "— never a will-serve, a capacity figure or a tap. Read at render time by pwsarea.py for "
+                    "the water-system line."}
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path + ".tmp", "w", encoding="utf-8") as fh:
         json.dump({"type": "FeatureCollection", "features": feats}, fh, separators=(",", ":"))

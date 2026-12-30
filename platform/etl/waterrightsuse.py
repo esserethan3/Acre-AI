@@ -41,8 +41,8 @@ def meta() -> dict:
     return _load().get("meta") or {}
 
 
-def right(number) -> dict | None:
-    return (_load().get("rights") or {}).get(str(number or "").strip())
+def right(key) -> dict | None:
+    return (_load().get("rights") or {}).get(str(key or "").strip())
 
 
 def _af(v) -> str:
@@ -50,13 +50,13 @@ def _af(v) -> str:
     return f"{v:,.0f}" if v == int(v) or v >= 100 else f"{v:,.1f}"
 
 
-def clause(number) -> str:
-    """The reported-use record of one right, by its bare number, for the rights line."""
+def clause(key) -> str:
+    """The reported-use record of one right, by its instrument and number (waterrights.key), for the rights line."""
     if not _load():
         return ""
-    rec = right(number)
+    rec = right(key)
     if rec is None:
-        if number is None or str(number).strip() == "":
+        if key is None or str(key).strip() == "":
             return ""
         return ("; no water use report row for this right in TCEQ's published files (1906–2014) — it may post-date "
                 "2014, or its reports may be in a watermaster's own accounting rather than these files; that is an "

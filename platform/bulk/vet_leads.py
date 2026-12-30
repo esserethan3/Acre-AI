@@ -41,6 +41,7 @@ sys.path.insert(0, ROOT)
 from landspec import load, places_for, run_gates, Parcel, Ownership, GateResult   # noqa: E402
 from landscore import _terrain_class, holders, holders_said     # noqa: E402
 from landfeeds import apply_overlay, load_state                  # noqa: E402
+from landingest import outline_rings                             # noqa: E402
 from landoverlay import Overlays                                 # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -258,6 +259,7 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
             # TxDOT project, growth, grid), carried so export_leads can render
             # the shared site lines without re-reading cad_local.
             "site": ({**site_fields(r), "parcel.county": county} if site_fields(r) else None),
+            "outline": outline_rings(r) or None,               # its own line, for the rows that measure from it
             "gcd": gcd,
             "edwards_recharge": recharge or None,
             "sfha_fraction": sfha,

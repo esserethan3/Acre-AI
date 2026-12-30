@@ -24,8 +24,11 @@ screen answers in a few seconds on one core.
 
 Nothing licensed leaves the county file: owner names, mailing addresses,
 situs and legal descriptions are not indexed. The index carries the
-ownership FLAGS (entity, out-of-state, tenure years) and the public-source
-site fields.
+ownership FLAGS (entity, out-of-state, tenure years), the public-source
+site fields, and of every tract of 40 acres or more the outline (`rings`,
+JSON), so that a site page measures from the tract's own line on the first
+look and an address leads to the tract that it stands on
+(platform/portal/locate.py); no search reads that column.
 
 Types are decided by a rule, not by the first value seen, so every county's
 file has the same schema and DuckDB unions them. kind() applies three tests in
@@ -58,8 +61,11 @@ from __future__ import annotations
 import argparse, hashlib, json, os, re, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
 sys.path.insert(0, ROOT)
 import cadio                                                       # noqa: E402
+from landingest import outline_rings                               # noqa: E402
+from stratmap_convert import OUTLINE_ACRES, thinned                # noqa: E402
 
 INDEX = os.path.join(ROOT, "cad_local", "index")
 META = os.path.join(INDEX, ".meta.json")
@@ -194,7 +200,8 @@ KEEP_TOP = ("location.lon", "location.lat", "ownership.owner_is_entity", "owners
             # The develop-and-sell-lots inputs that are flags derived from the
             # licensed owner fields, never the fields themselves (strategyscore.flags),
             # so the index copy of a parcel scores exactly as the county record does.
-            "ownership.owner_occupied", "ownership.owner_public", "ownership.owner_on_record")
+            "ownership.owner_occupied", "ownership.owner_public", "ownership.owner_on_record",
+            "rings")                                         # a large tract's outline, as outline() below gives it
 
 # The develop-and-sell-lots score, written by --strategy-scores from
 # strategyscore.develop_lots: the number the site page and the memo show, so the
@@ -398,6 +405,13 @@ from slope_bulk import FIELDS as _SLOPE                           # noqa: E402
 ACREAGE_WINDOWED: tuple[str, ...] = tuple(sorted(set(_BLDG) | set(_FUEL) | set(_COVER) | set(_SLOPE)))
 
 
+def outline(rec: dict) -> list | None:
+    """A large tract's outline for the index: all its rings in one list, thinned (a file made before 2026-12-30 can hold
+    them in full). A smaller parcel's stays in the county's file, as does one whose acreage was refused."""
+    acres = _num(rec.get("parcel.gross_acres"))
+    return thinned(outline_rings(rec)) or None if acres and acres >= OUTLINE_ACRES and rec.get("rings") else None
+
+
 def build_county(path: str, fields: list, out_dir: str = INDEX, strategy_scores: bool = False) -> dict:
     import pyarrow as pa, pyarrow.parquet as pq
     county = os.path.basename(path).split(".")[0]
@@ -463,7 +477,7 @@ def build_county(path: str, fields: list, out_dir: str = INDEX, strategy_scores:
                     score_errors[k] = score_errors.get(k, 0) + 1
         apns.append(str(apn))
         for f in fields:
-            cols[f].append(conv[f](rec.get(f)))
+            cols[f].append(conv[f](outline(rec) if f == "rings" else rec.get(f)))
         n += 1
         if len(apns) >= CHUNK:
             flush()

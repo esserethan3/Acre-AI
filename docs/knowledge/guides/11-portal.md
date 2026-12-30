@@ -30,7 +30,7 @@ a name — its own contacts on its own deal — read by the acquisition routes a
 | Feature | What it does | Code |
 |---|---|---|
 | **Home / AI Search** | "What are you trying to find?" — a sentence becomes a parsed profile (shown back), the funnel runs over 12.1M parcels in about two seconds: analysed → meet the hard requirements → qualified → Tier 1 | `criteria.py`, `/api/search` |
-| **Address search** | a street address (Census geocoder) or coordinates → the nearest parcels → the site page | `locate.py`, `/api/locate` |
+| **Address search** | a street address (Census geocoder) or coordinates → the tract of 40 acres or more that the point lies on, by its outline in the index, then the nearest parcels by centroid → the site page | `locate.py`, `/api/locate` |
 | **Map** | every parcel of an acre or more from the PMTiles archive, read by byte range | `build_tiles.py`, `platform/app/vendor/pmtiles.js` |
 | **Site Intelligence page** | one parcel, every read: readiness by use with fact / estimate / confirm, the develop-lots score with its model version, the industrial card, the price card and value ledger, water desk, geometry, pads, concept, budget and residual, timeline, incentives, power economics, encumbrances, change detection, environmental screen, records, research plan | `/api/site/...` (34 routes) |
 | **Compare** | up to eight sites side by side on the same reads (incentives, readiness, the evidence records) | `/api/incentives/compare`, `evidence.py` |

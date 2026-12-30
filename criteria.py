@@ -740,7 +740,9 @@ def tenure_sql(n: float) -> str:
 def connect(index_dir: str = INDEX):
     import duckdb
     con = duckdb.connect()
-    con.execute(f"create view parcels as select * from read_parquet('{index_dir}/*.parquet', union_by_name=true)")
+    # Every column but the tracts' outlines: a search reads up to 15,000 rows whole, and measures nothing inside one.
+    con.execute("create view parcels as select columns(c -> c <> 'rings') "
+                f"from read_parquet('{index_dir}/*.parquet', union_by_name=true)")
     return con
 
 

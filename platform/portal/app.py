@@ -90,6 +90,7 @@ import sdrwell                                                             # noq
 from personas import fits, fit_line                                       # noqa: E402
 import industrialscore as isc                                             # noqa: E402
 import landspec                                                          # noqa: E402
+from landingest import outline_geometry                                  # noqa: E402
 import strategyscore as sts                                              # noqa: E402
 from pricecard import price_card, load_market, market_path                # noqa: E402
 import values                                                             # noqa: E402
@@ -1562,10 +1563,11 @@ async def password(request: Request):
 
 @app.get("/api/locate")
 def locate_parcel(request: Request, q_: str = Query("", alias="q")):
-    """A street address or a pair of coordinates → the point and the parcels of the index whose centroids lie nearest it.
-    An address is one public request to the Census Bureau's geocoder (the typed line and nothing else); coordinates in
-    either order are read here. The index holds centroids, not outlines, so the answer is the closest centroids within a
-    radius with the distance to each — the site page settles which tract the point is on."""
+    """A street address or a pair of coordinates → the point, the tract that it lies on, and the parcels of the index
+    whose centroids lie nearest it. An address is one public request to the Census Bureau's geocoder (the typed line and
+    nothing else); coordinates in either order are read here. The index holds the outline of a tract of 40 acres and
+    more (`on_it` marks one that the point is on); a smaller parcel is found by its centroid alone, within a radius and
+    with the distance to it, and the site page settles which of them the point is on."""
     current(request)
     text = (q_ or "").strip()
     if not text:
@@ -1580,9 +1582,13 @@ def locate_parcel(request: Request, q_: str = Query("", alias="q")):
         raise HTTPException(404, "no address matched — check the street, the city and the state, or type coordinates")
     if pt.get("outside_texas"):
         raise HTTPException(404, f"{pt['address']} is outside Texas; the index covers Texas parcels")
-    parcels, radius = locate.nearest(index_con(), pt["lon"], pt["lat"])
-    return {"query": text, "point": pt, "parcels": parcels, "radius_m": radius,
-            "note": "the nearest parcel centroids on the statewide index — the index holds no outlines, so a large tract can sit closer than its centroid says; the site page's outline settles it"}
+    files = [(c, _county_file(c)) for c in locate.counties(pt["lon"], pt["lat"])]
+    with _index_lock:            # one connection serves every reader, and two at once could be handed each other's rows
+        on = locate.holding(index_con(), files, pt["lon"], pt["lat"])
+        near, radius = locate.nearest(index_con(), pt["lon"], pt["lat"])
+    under = {(p["county"], p["apn"]) for p in on or []}
+    parcels = [*(on or []), *(p for p in near if (p["county"], p["apn"]) not in under)][:locate.LIMIT]
+    return {"query": text, "point": pt, "parcels": parcels, "radius_m": radius, "note": locate.note(on)}
 
 
 @app.get("/api/sessions")
@@ -3081,7 +3087,8 @@ def _aerial_of(county: str, apn: str, fetch: bool):
     lon, lat, ac = rec.get("location.lon"), rec.get("location.lat"), rec.get("parcel.gross_acres")
     if lon is None or lat is None:
         return rec, None
-    o = outline.fetch(rec["parcel.county"], apn, float(lon), float(lat)) if fetch else outline.cached(rec["parcel.county"], apn)
+    co = rec["parcel.county"]
+    o = outline.fetch(co, apn, float(lon), float(lat), rec=rec) if fetch else outline.cached(co, apn)
     m = aerial.fetch(rec["parcel.county"], apn, float(lon), float(lat), ac, outline=o) if fetch else aerial.cached(rec["parcel.county"], apn)
     return rec, m
 
@@ -3135,28 +3142,31 @@ def site_evidence(request: Request, county: str, apn: str, use: str | None = Non
 
 @app.get("/api/site/{county}/{apn}/outline.json")
 def site_outline(request: Request, county: str, apn: str, fetch: int = 1):
-    """The parcel's polygon from TxGIO's StratMap layer, as GeoJSON with what
-    it says: the drawn area against the roll, the district's legal area, the
-    footprints inside it; and "lines", the page's rows that measure from the
-    tract's line, read from this outline: a page drawn before the outline's
-    first fetch measured them from a circle. {"outline": null} when the
-    service has none."""
+    """The parcel's polygon from TxGIO's StratMap layer, or the one that the
+    county file holds for a large tract where the service gives none of its
+    own, as GeoJSON with what it says: the drawn area against the roll, the
+    district's legal area, the footprints inside it; and "lines", the page's
+    rows that measure from the tract's line, read from this outline: a page
+    drawn before the outline's first fetch may have measured them from a
+    circle. {"outline": null} when neither holds one."""
     current(request)
     rec = index_row(county, apn)
     if rec is None:
         raise HTTPException(404, "no such parcel")
     lon, lat = rec.get("location.lon"), rec.get("location.lat")
-    o = None
+    o, co = None, rec["parcel.county"]
     if lon is not None and lat is not None:
-        o = outline.fetch(rec["parcel.county"], apn, float(lon), float(lat)) if fetch else outline.cached(rec["parcel.county"], apn)
+        o = outline.fetch(co, apn, float(lon), float(lat), rec=rec) if fetch else outline.cached(co, apn)
     if not o:
         return {"outline": None, "why": "no polygon under the centroid on TxGIO's StratMap layer, or the service is out of reach from this server"}
     own = own_outline(o, rec)
     return {"outline": {"type": "Feature", "properties": {k: o.get(k) for k in ("prop_id", "matched", "gis_acres", "drawn_acres", "legal_acres", "tax_year", "source", "vertices", "footprints")},
-                        "geometry": {"type": "Polygon", "coordinates": o["rings"]}},
+                        "geometry": outline_geometry(o)},
             "facts": outline.facts(o, rec.get("parcel.gross_acres")),
             "lines": {k: LINES[k]({**rec, **own}) for k in OUTLINE_LINES} if own else {},
-            "source": "TxGIO StratMap land parcels (most recent), identify at the centroid"}
+            "source": ("the county file, converted from TxGIO StratMap land parcels"
+                       if o.get("source") == outline.ON_FILE
+                       else "TxGIO StratMap land parcels (most recent), identify at the centroid")}
 
 
 @app.get("/api/site/{county}/{apn}/geometry.json")
@@ -3202,7 +3212,8 @@ def site_pads(request: Request, county: str, apn: str):
     feats = [{"type": "Feature", "properties": {"rank": x["rank"], "acres": x["acres"], "long_ft": x["long_ft"], "short_ft": x["short_ft"], "heading_deg": x["heading_deg"], "piece": x["piece"]},
               "geometry": {"type": "Polygon", "coordinates": x["rings"]}} for x in p.get("pads") or []]
     return {"pads": pads.summary(p), "facts": pads.facts(p), "features": {"type": "FeatureCollection", "features": feats},
-            "outline": {"type": "Polygon", "coordinates": o.get("rings") or []}, "net": {"type": "MultiPolygon", "coordinates": g.get("net_rings") or []},
+            "outline": outline_geometry(o) or {"type": "Polygon", "coordinates": []},
+            "net": {"type": "MultiPolygon", "coordinates": g.get("net_rings") or []},
             "excluded": {"type": "MultiPolygon", "coordinates": g.get("excluded_rings") or []}}
 
 
@@ -7185,7 +7196,7 @@ async def v1_project_import(request: Request, pid: int):
 
 @app.get("/api/v1/locate")
 def v1_locate(request: Request, q_: str = Query("", alias="q")):
-    """A street address or coordinates → the nearest parcels of the index."""
+    """A street address or coordinates → the tract under the point and the nearest parcels of the index."""
     return locate_parcel(request, q_)
 
 

@@ -51,6 +51,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 for _p in (ROOT, os.path.join(ROOT, "platform", "portal"), os.path.dirname(os.path.abspath(__file__))):
     sys.path.insert(0, _p)
 import cadio                                                       # noqa: E402
+from landingest import outline_pieces                              # noqa: E402
 
 M_TO_FT = 3.28084
 
@@ -67,9 +68,8 @@ def measure(county: str, apns: list, cache_dir: str, path: str) -> int:
         r = data.get(apn)
         if not isinstance(r, dict) or not r.get("rings"):
             json.dump({"apn": apn, "why_none": "no polygon"}, open(dest, "w")); continue
-        pieces = [r["rings"]] + list(r.get("parcel.part_rings") or [])
         res = []
-        for k, rings in enumerate(pieces):
+        for k, rings in enumerate(outline_pieces(r)):
             try:
                 g = G.measure(county, f"{apn}#{k}", rec={"parcel.gross_acres": None}, o={"rings": rings},
                               root=os.path.join(cache_dir, ".cache"))

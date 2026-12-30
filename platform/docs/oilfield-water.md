@@ -6971,6 +6971,14 @@ record cites by hash is on `main`.
   UTC: every suite and the type check passed, in 22.1 minutes against the 25.3 of run 3881. The ETL suite took 9.9 of
   them against 11.6, the portal's browser smoke 5.2 and the tenancy suite 1.6. The job ended 7.9 minutes inside its
   limit of 30.
+- *2026-12-30, #385:* what the public registers place on a tract and at its fence, measured from its own line,
+  `298a2d8c`. The first run of `checks.sh` stopped at the parity step after 14 minutes: the pass on file for the
+  earthquakes refresh was of the text before a last correction. With that step run again it passed in full, ending at
+  14:01 UTC, in 28.7 minutes and with 12,484 checks. Its smoke job, tests run 3885 (id 52765573550), passed every step
+  from 14:02 to 14:06 UTC, in 4.0 minutes, on its first attempt. #385 merged with a merge commit, `fd68c86e`, at 14:08
+  UTC. The push that merged it ran the full job, run 3886 (id 52766552293), from 14:08 to 14:29 UTC: every suite and
+  the type check passed, in 20.9 minutes against the 22.1 of run 3884. The ETL suite took 9.3 of them against 9.9, the
+  portal's browser smoke 5.0 and the tenancy suite 1.5. The job ended 9.1 minutes inside its limit of 30.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

@@ -268,15 +268,16 @@ def tract(county: str, apn: str) -> dict | None:
             path = cand; break
     if path:
         import cadio
+        from landingest import outline_rings
         for key, rec in cadio.iter_records(path):
             if str(key) != str(apn) or not isinstance(rec, dict):
                 continue
             lon, lat = rec.get("location.lon"), rec.get("location.lat")
             acres = rec.get("parcel.acquisition_acres") or rec.get("parcel.gross_acres")
             if not rings:
-                r = rec.get("rings") or rec.get("parcel.rings")
+                r = outline_rings(rec) or rec.get("parcel.rings")
                 if r:
-                    rings, src = r, "district boundary (StratMap large-tract pull)"
+                    rings, src = r, "the county file's boundary (TxGIO StratMap)"
             legal = rec.get("_legal") or ""
             _TRACT[k] = {"county": county, "apn": str(apn), "rings": rings, "lon": lon, "lat": lat, "acres": acres,
                          "source": src, "_legal": legal, "_owner": rec.get("_owner") or ""}

@@ -119,6 +119,8 @@ whose file came from another source, as Burnet's did, is left as it is and has t
 each file, and with it what other passes stamped on it, so those passes have to be run again:
 
 - `statewide_screen.py local --all` for the screen's own. It sees for itself which counties were pulled anew.
+- `rings_bulk.py --all` for the outlines of tracts of 40 to 500 acres (this pull keeps those of its own tracts), before
+  the passes that read an outline (guide 07 names them).
 - `intake_chain.py --redo <passes>` for the intake's. Without `--redo` its ledger takes them for done. Its grid pass
   has a second ledger: a county in `cad_local/.grid_play.json` needs `grid_bulk.py --county` as well.
 - the screen's slow passes on a shortlist cut anew, into a folder of its own: `shortlist` refuses one that holds an

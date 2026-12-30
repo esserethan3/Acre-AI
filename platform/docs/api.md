@@ -121,8 +121,11 @@ size for a concept, the years for a change comparison, the loads and waters
 for a scenario grid). `outline.json` also carries `lines`: the page's two rows
 measured from the tract's own line (`property_line`, `property_line_wells`),
 read from the outline it gives, for a page drawn before the outline was held;
-`{}` where neither the outline's number nor its acres tie it to the account. In
-a presentation `incentives.json`, `power.json` and
+`{}` where neither the outline's number nor its acres tie it to the account. Its
+`geometry` and the `outline` of `pads.json` are a Polygon, or a MultiPolygon for
+a tract drawn in several pieces, and its `source` says whether TxGIO's service
+gave it or the county file, which holds the outline of a tract of 40 acres and
+more. In a presentation `incentives.json`, `power.json` and
 `GET /api/incentives/compare`, which are worked out from an assumed load,
 answer `{"why": "not part of this presentation"}`.
 
@@ -148,13 +151,17 @@ target and answers with the usual one of its use.
 order). An address is one request to the US Census Bureau's geocoder — the
 typed line and nothing else; coordinates are read here. The answer is
 `point` (`kind` `address` or `coordinates`, `lon`, `lat`, the matched
-`address`, the `source`) and `parcels`: the nearest parcel centroids of the
-index within `radius_m` (1,200 m, widened once to 5,000 m when nothing is
-found), nearest first, each with `county`, `apn`, `acres`, `lon`, `lat` and
-`distance_m`. The index holds centroids, not outlines, so the first row is
-the closest centroid, not always the tract under the point; the site page's
-outline settles it. `400` for an empty or overlong line, `404` for no match
-or an address outside Texas, `502` when the geocoder does not answer.
+`address`, the `source`) and `parcels`, up to eight, each with `county`,
+`apn`, `acres`, `lon`, `lat` and `distance_m`, the distance to its centroid.
+First comes the tract that the point lies on, marked `on_it`: the index holds
+the outline of every tract of 40 acres and more. Where several lie over each
+other the smallest is first. After it, or alone where the point is on none, come
+the nearest parcel centroids of the index within `radius_m` (1,200 m, widened
+once to 5,000 m when nothing is found), nearest first: of smaller parcels the
+closest centroid is not always the one under the point, and the site page's
+outline settles it. `note` says which of the two the first row is. `400` for an
+empty or overlong line, `404` for no match or an address outside Texas, `502`
+when the geocoder does not answer.
 
 ## POST /api/v1/readiness — the engine on a record you hold
 

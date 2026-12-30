@@ -2,13 +2,26 @@
 
 An address goes to the US Census Bureau's geocoder (one public request, the
 typed address and nothing else); a pair of numbers inside Texas is read as
-coordinates without any request. The point is then matched to the nearest
-parcels of the statewide index by their centroids — the index holds no
-outlines, so the answer is the closest centroids within a radius, with the
-distance to each, and the site page settles which tract the point is on.
+coordinates without any request. The statewide index holds the outline of every
+tract of 40 acres and more (build_index.py), so the tract that the point lies on
+comes first (`holding`); after it the closest centroids within a radius, with
+the distance to each. For a smaller parcel those are the whole answer, and the
+site page settles which of them the point is on.
+
+Until 2026-12-30 the centroids answered alone. Of 6,000 points strewn over the
+tracts of 40 acres and more in Llano County, and as many in Burnet's, the first
+row was the tract under the point at 52% and 48%, and it was not among the eight
+rows at all at 10% and 18%; on tracts of 2,000 acres and more at 75% and 62%.
 """
 from __future__ import annotations
-import json, math, os, re, ssl, urllib.parse, urllib.request
+import json, math, os, re, ssl, sys, urllib.parse, urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+for _p in (ROOT, os.path.join(ROOT, "platform", "bulk")):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+from county_shapes import county_of                          # noqa: E402
+from landingest import _inside_any                           # noqa: E402
 
 GEOCODER = "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress"
 BENCHMARK = "Public_AR_Current"
@@ -18,6 +31,7 @@ TX_LAT = (25.6, 36.6)
 TX_LON = (-106.8, -93.4)
 RADIUS_M = 1200.0            # the first look: centroids within this of the point
 WIDE_M = 5000.0              # the second look when the first finds nothing — a large tract's centroid can sit a mile from its gate
+LINE_M = 2000.0              # a county whose line is this close is looked in too: a tract can reach over it
 LIMIT = 8
 MAX_LEN = 200
 COORDS = re.compile(r"^\s*(-?\d{1,3}(?:\.\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:\.\d+)?)\s*$")
@@ -70,6 +84,48 @@ def _haversine_m(lon1: float, lat1: float, lon2: float, lat2: float) -> float:
     p1, p2 = math.radians(lat1), math.radians(lat2)
     a = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(lon2 - lon1) / 2) ** 2
     return 6371008.8 * 2 * math.asin(math.sqrt(a))
+
+
+def counties(lon: float, lat: float) -> list[str]:
+    """The county that a point lies in, first, and any that begins within LINE_M of it to the four sides."""
+    dlat = LINE_M / 111320.0; dlon = dlat / max(0.2, math.cos(math.radians(lat)))
+    found = (county_of(lon + x, lat + y) for x, y in ((0, 0), (dlon, 0), (-dlon, 0), (0, dlat), (0, -dlat)))
+    return list(dict.fromkeys(c for c in found if c))
+
+
+def holding(con, files: list[tuple[str, str | None]], lon: float, lat: float) -> list[dict] | None:
+    """The tracts that the point lies on by their own outlines, the smallest first. `files` names each county to look in
+    and its file of the index, the point's own county first; in a tract's hole a point is not on it. An empty list says
+    that it lies on none, and None that nothing is known: the county's file is missing, or was built before 2026-12-30
+    and holds no outline."""
+    out: list[dict] = []; known = False
+    for i, (county, path) in enumerate(files):
+        if not path or not con.execute("select 1 from parquet_schema(?) where name = 'rings'", (path,)).fetchone():
+            continue
+        known = known or not i
+        rows = con.execute('select apn, "parcel.gross_acres", "location.lon", "location.lat", rings '
+                           'from read_parquet(?) where rings is not null and "location.lon" is not null '
+                           'and "location.lat" is not null', (path,)).fetchall()
+        for apn, acres, plon, plat, rings in rows:
+            if _inside_any(lon, lat, [json.loads(rings)]):
+                out.append({"county": county, "apn": apn, "acres": float(acres), "lon": float(plon), "lat": float(plat),
+                            "distance_m": round(_haversine_m(lon, lat, float(plon), float(plat)), 1), "on_it": True})
+    out.sort(key=lambda p: (p["acres"], p["distance_m"], p["county"], p["apn"]))
+    return out if out or known else None
+
+
+def note(on: list[dict] | None) -> str:
+    """What the rows are, for `holding`'s answer: the tracts under the point first, or the nearest centroids alone."""
+    if on:
+        first = ("first tract, by the outline that the statewide index holds of it" if len(on) == 1 else
+                 f"first {len(on)} tracts, by the outlines that the statewide index holds of them")
+        return f"the point lies on the {first}; after that come the nearest parcel centroids"
+    if on is None:
+        return ("the nearest parcel centroids on the statewide index; no tract's outline is held here, so a large "
+                "tract can sit closer than its centroid says, and the site page's outline settles it")
+    return ("the nearest parcel centroids on the statewide index; it holds the outlines of tracts of 40 acres and "
+            "more, and the point lies on none of them, so which smaller parcel it is on is for the site page's outline "
+            "to settle")
 
 
 def nearest(con, lon: float, lat: float, n: int = LIMIT, radius_m: float = RADIUS_M) -> tuple[list[dict], float]:

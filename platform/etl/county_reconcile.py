@@ -98,6 +98,7 @@ def stratmap_shapes(zip_path: str, to_alb) -> dict:
 
 def regrid_shapes(cad_path: str, to_alb) -> dict:
     import cadio
+    from landingest import outline_pieces
     from shapely.geometry import Polygon
     from shapely.ops import unary_union
     out = {}
@@ -108,9 +109,7 @@ def regrid_shapes(cad_path: str, to_alb) -> dict:
         if len(key) == 36 and key.count("-") == 4:                 # county_inventory keys a numberless row by its uuid
             key = f"uuid:{key}"
         polys = []
-        for rings in [rec.get("rings")] + list(rec.get("parcel.part_rings") or []):
-            if not rings:
-                continue
+        for rings in outline_pieces(rec):
             try:
                 p = Polygon([to_alb(x, y) for x, y in rings[0]], [[to_alb(x, y) for x, y in h] for h in rings[1:] if len(h) >= 4])
                 polys.append(p if p.is_valid else p.buffer(0))

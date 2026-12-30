@@ -43,7 +43,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..",
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cadio                                                       # noqa: E402
 from landingest import (_http_get_json, _inside_any, _points_in_parcel,     # noqa: E402
-                        _ring_area_m2, FemaNfhlConnector, UsgsSlopeConnector)
+                        _ring_area_m2, FemaNfhlConnector, UsgsSlopeConnector, outline_pieces, outline_rings)
 from arcgis_pull import query as arcgis_query                             # noqa: E402  (the network rule)
 from netrule import Refused                                               # noqa: E402
 
@@ -255,8 +255,8 @@ class FloodIndex:
         from shapely.ops import unary_union as _uu
         try:
             pieces = []
-            for rg in [rings] + [x for x in (parts or []) if x]:
-                q = Polygon(rg[0], [r for r in rg[1:] if len(r) >= 4])
+            for rg in outline_pieces({"rings": rings, "parcel.part_rings": parts}):
+                q = Polygon(rg[0], rg[1:])
                 if not q.is_valid:
                     q = _valid(q)
                 if q is not None and not q.is_empty:
@@ -432,7 +432,7 @@ def points_in_parcel_fast(rings: list, ladder=(9, 17, 33), want: int = 12) -> li
 
 def slope_points(rec: dict) -> list:
     """The points to sample for one parcel: inside its polygon when we have one."""
-    rings = rec.get("rings")
+    rings = outline_rings(rec)
     lon, lat = rec.get("location.lon"), rec.get("location.lat")
     if rings:
         pts = _points_in_parcel(rings, want=4)[:SLOPE_PTS_PER_PARCEL]
@@ -591,7 +591,7 @@ def apply_slope(data: dict, elev: dict) -> int:
         if not isinstance(rec, dict) or apn not in elev:
             continue
         lo, hi = elev[apn]
-        rings = rec.get("rings")
+        rings = outline_rings(rec)
         if rings:
             m2 = _ring_area_m2(rings, rec["location.lat"])
         else:

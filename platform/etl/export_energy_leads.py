@@ -44,6 +44,7 @@ APP = os.path.join(ROOT, "platform", "app")
 
 import energyscore as es                                          # noqa: E402
 import pooledunits                                                # noqa: E402
+from landingest import outline_geometry                                  # noqa: E402
 from export_leads import write_manifest, slug                           # noqa: E402
 from enrich_legal import subdivision_of                                 # noqa: E402
 
@@ -325,9 +326,7 @@ def feature(apn: str, rec: dict, sc: dict, rank: int, ang: str | None = None) ->
     # change and show a buyer the 630-acre section rather than a dot on it.
     # A centroid is a placeholder for a boundary; where the boundary exists,
     # drawing the placeholder instead is throwing away the better answer.
-    rings = rec.get("rings")
-    geom = ({"type": "Polygon", "coordinates": rings} if rings
-            else {"type": "Point", "coordinates": [round(lon, 6), round(lat, 6)]})
+    geom = outline_geometry(rec) or {"type": "Point", "coordinates": [round(lon, 6), round(lat, 6)]}
     return {"type": "Feature", "geometry": geom,
             "properties": {k: v for k, v in props.items() if v is not None}}
 
@@ -428,7 +427,7 @@ def export(county: str, top_n: int = TOP_N) -> dict | None:
     for f in feats:
         a = f["properties"].get("angle")
         mix[a] = mix.get(a, 0) + 1
-    npoly = sum(1 for f in feats if f["geometry"]["type"] == "Polygon")
+    npoly = sum(1 for f in feats if f["geometry"]["type"] != "Point")
     geom = ("Polygon" if npoly == len(feats) else
             "Point" if npoly == 0 else "Mixed")
     print(f"  {county}: {len(feats):,} of {len(ranked):,} scored "

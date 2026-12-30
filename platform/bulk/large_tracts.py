@@ -836,7 +836,7 @@ def converted(county: str, z: zipfile.ZipFile, table: Table, accounts: list[tupl
                     zo.write(base + ext, "sel" + ext)
         conv = os.path.join(tmp, f"{county}.json")
         with contextlib.redirect_stdout(io.StringIO()):
-            convert(county, sel_zip, dest=conv)
+            convert(county, sel_zip, dest=conv, outlines=False)        # each tract gets its own (tract_record)
         with open(conv, encoding="utf-8") as fh:
             data = json.load(fh)
     records: dict[str, dict] = {}

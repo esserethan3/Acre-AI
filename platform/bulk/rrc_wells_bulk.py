@@ -55,7 +55,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import cadio                                                       # noqa: E402
 
-from landingest import _inside_any                                # noqa: E402
+from landingest import _inside_any, outline_rings                 # noqa: E402
 
 BASE = ("https://gis.rrc.texas.gov/server/rest/services/rrc_public/"
         "RRC_Public_Viewer_Srvs/MapServer")
@@ -219,7 +219,7 @@ def main() -> None:
             continue
         lon, lat = rec["location.lon"], rec["location.lat"]
         n += 1
-        rings = rec.get("rings")
+        rings = outline_rings(rec)
         # ON the parcel is only answerable with a boundary. Without one the
         # field is left ABSENT rather than guessed from the centroid — a well
         # 300 m from a centroid may be on the parcel or on the neighbour's.

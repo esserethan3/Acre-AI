@@ -38,6 +38,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cadio                                                       # noqa: E402
+from landingest import outline_pieces, outline_rings               # noqa: E402
 from landoverlay import Overlays                                   # noqa: E402
 from polytree import PolyTree                                     # noqa: E402
 
@@ -107,8 +108,8 @@ def share(path: str, ov: Overlays, min_acres: float = 0.0) -> dict:
     if not recs:
         return {"parcels": 0}
     to_alb = pyproj.Transformer.from_crs("EPSG:4326", "EPSG:5070", always_xy=True).transform
-    lons = [p[0] for r in recs.values() for p in r["rings"][0]]
-    lats = [p[1] for r in recs.values() for p in r["rings"][0]]
+    lons = [p[0] for r in recs.values() for ring in outline_rings(r) for p in ring]
+    lats = [p[1] for r in recs.values() for ring in outline_rings(r) for p in ring]
     bb = (min(lons) - 0.05, min(lats) - 0.05, max(lons) + 0.05, max(lats) + 0.05)
     layers = {}
     for kind in ("water", "sewer"):
@@ -128,11 +129,10 @@ def share(path: str, ov: Overlays, min_acres: float = 0.0) -> dict:
         layers[kind] = (STRtree(geoms), geoms)
     updates = {}
     for apn, r in recs.items():
-        pieces = [r["rings"]] + list(r.get("parcel.part_rings") or [])
         polys = []
-        for rings in pieces:
+        for rings in outline_pieces(r):
             try:
-                p = Polygon(rings[0], [h for h in rings[1:] if len(h) >= 4] or None)
+                p = Polygon(rings[0], rings[1:])
                 p = sh_transform(to_alb, p if p.is_valid else make_valid(p))
                 polys.append(p if p.is_valid else make_valid(p))
             except Exception:

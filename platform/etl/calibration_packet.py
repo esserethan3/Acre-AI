@@ -140,7 +140,7 @@ def main():
     from landspec import Parcel, Ownership
     from landscore import score
     from landlocation import LocationInputs
-    from landingest import (ParcelRef, FemaNfhlConnector, UsgsSlopeConnector,
+    from landingest import (ParcelRef, FemaNfhlConnector, UsgsSlopeConnector, outline_rings,
                             TceqCcnConnector, OsrmDriveTimeConnector)
     import score_to_db as s2d
     from contact_sheet import PUBLIC_OWNER
@@ -198,7 +198,7 @@ def main():
     print(f"deep-scoring {len(picked)} parcels (live flood/slope/water/drive)...")
     for n, (bulk, apn, rec, row) in enumerate(picked, 1):
         ref = ParcelRef(county=args.county, apn=apn, lat=row["lat"], lon=row["lon"],
-                        acres=rec.get("parcel.gross_acres"), rings=rec.get("rings"))
+                        acres=rec.get("parcel.gross_acres"), rings=outline_rings(rec) or None)
         e = {}
         for c in conns:
             try:

@@ -97,7 +97,8 @@ parcel's polygon on demand from TxGIO's statewide layer; the county file's own s
 draws another tract) and `outline_bulk.py` (a list of parcels measured on their own outlines with the portal's
 geometry module). `zonal_slope_bulk.py` takes the 3DEP slope inside each polygon (model dsl-2).
 `platform/etl/propertyline.py` measures the public registers from a tract's own line: the portal's outline where it is
-tied to the account, else the county file's, else a circle of the acres (guide 10).
+tied to the account, else the county file's, else a circle of the acres (guide 10). `platform/etl/tractfacts.py`
+measures the map layers, the roads, the wells and the neighbours from the same line, for the property report.
 
 ## The statewide index (`cad_local/index/<County>.parquet`)
 

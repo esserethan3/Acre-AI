@@ -37,6 +37,7 @@ a name — its own contacts on its own deal — read by the acquisition routes a
 | **Assemble** | contiguous assemblages of adjoining tracts for an acreage and a radius | `assembly.py`, `/api/assemble` |
 | **Scenarios** | change the ask (load, water, acres, distances, ceilings) and see what moves | `/api/search/scenarios` |
 | **Acquisition memo** | "the document a customer would pay a consultant $5,000 and three weeks for", in about a minute — an executive recommendation and twenty numbered sections in the order a buyer reads (overview, ownership flags, power, water, sewer, transportation, development, environmental, flood, hazard history, topography, restrictions and the county's gates, market, comparable land and price, land fit, the development budget and residual value, potential problems, outstanding diligence, next actions, the evidence register); every figure keeps its tier; PDF (headless Chromium), markdown, share link (`/r/{id}`) | `memo.py`, `/api/reports` |
+| **Property report** | one tract in plain words for somebody who develops land: a short version, the lots its acres could hold under the rules on file, whom to call in which order, nineteen sections in tables that say what they mean, a source on every row, what no public record can tell, and at the end the full record line by line; measured from the tract's own line and written of the public record alone, with no score, no price and nothing that the workspace has on file; PDF, markdown, share link, and `--out` on the command line | `propertyreport.py`, `tractfacts.py`, `/api/reports/property` |
 | **Projects and the pipeline** | sites move identified → viewed → contacted → interested → LOI → diligence → rejected / closed, and a site leaving carries **why** (`stage_reason`) — the outcome dataset | `db.py`, `/api/projects`, `/api/pipeline` |
 | **Outcomes** | what happened to every site Acre recommended; a success-probability model that fits once 200 outcomes exist (leave-one-project-out accuracy beside the base rate) and says "not yet calibrated" until then | `outcomes.py` |
 | **Saved searches, monitoring, alerts** | saved searches re-run every six hours, each inside the map area it was saved with; a parcel entering or leaving Tier 1, or a watched site whose readiness or verdict moved, becomes an alert; `movement.py` says whether the record, the target or Acre's engine moved it; a saved search or a project whose sentence a newer version of the reader takes otherwise says so once, and its runs are compared from the next one on | `monitor.py`, `/api/alerts` |
@@ -75,14 +76,15 @@ whose names a page holds, the page is covered whole (`platform/docs/martin-archi
 `ACRE_PRESENTATION=developer python3 platform/portal/app.py --port 8320` (`present.py`) — for demonstrations to land
 developers. **Only the responses change**; nothing stored is touched. The scoring model's fields leave every response
 (readiness, verdicts, weights, strategy/industrial/acquisition scores, ranks, success probability), so no screen, memo
-or export shows one; oil, gas and mineral subjects leave the fact lists (a pipeline that crosses the tract stays, as the
-corridor it is); a search lists tracts meeting the stated requirements by county and acreage instead of ranking them;
-the memo is the fact memo. Every figure that stays keeps its source, date and tier. The developer films use this mode.
-Start `monitor.py` with the same variable (`deploy/docker-compose.yml` gives both the one in `.env`): a pass re-runs
-the saved searches for the portal it was started for, and the Data page and Saved searches say so when the last pass,
-and every other of the last day and a half, was the other portal's. (That no pass has come for twelve hours is said on
-the Data page alone.) A value that is no mode (`dev`, `oil`) stops both with the ones it may be; it used to start the
-portal with its scores and say nothing.
+or export shows one; oil, gas and mineral subjects leave the fact lists (a pipeline that crosses the tract stays, as
+the corridor it is); a search lists tracts meeting the stated requirements by county and acreage instead of ranking
+them; the memo is the fact memo, and the property report stands beside it. Every figure that stays keeps its source,
+date and tier. The developer films use this mode. Start `monitor.py` with the same variable
+(`deploy/docker-compose.yml` gives both the one in `.env`): a pass re-runs the saved searches for the portal it was
+started for, and the Data page and Saved searches say so when the last pass, and every other of the last day and a
+half, was the other portal's. (That no pass has come for twelve hours is said on the Data page alone.) A value that is
+no mode (`dev`, `oil`) stops both with the ones it may be; it used to start the portal with its scores and say
+nothing.
 
 Its oilfield counterpart, `ACRE_PRESENTATION=oilfield`, keeps the same fact-only screens with the scoring model out but
 the oil and gas subjects in. The tract page and the fact memo open on the oilfield lens (`platform/etl/oilfieldlens.py`):
@@ -100,6 +102,11 @@ What the two leave out, and how they say so (2026-12-26):
   (`power.json`, `incentives.json` and the comparison of incentives) say that they are not part of it, and the Data
   page's lists of routes leave out what would be refused. A memo written with the scores is only counted; so is one
   that opens on the oilfield lens, in the developer mode.
+- **The property report is the developer mode's too** (2026-12-30), as a "property fact report". It holds no score and
+  no price in any mode. What the ground holds of oil and gas, the pipelines and the old wells, stays in the one section
+  named for it, since the lots are laid out round them and a developer asks for them first; its appendix, the record
+  line by line, leaves out what the mode's pages leave out. The oilfield mode, which shows no lots, has no button for
+  it and answers the route with the reason (409).
 - **What a person typed is never lost to it.** A note, an answer or a project's criteria is read by the same rules
   as any other line, and is shown whole or as "not shown in this presentation", never with a phrase cut out of it.
   The rules read a text as its reader does, whatever stands between its words (the end of a line, a tab, a blank or

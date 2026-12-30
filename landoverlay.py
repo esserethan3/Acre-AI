@@ -153,37 +153,44 @@ class Overlays:
     # cell. A statewide layer (4,000 CCN polygons, 1,200 cities) tested every
     # feature's bbox for every one of 12 million parcels; the bucket cuts that
     # to the handful that share a 0.05-degree cell. Results are identical.
+    # A feature whose bbox covers more than _WIDE cells stands in none and is
+    # tested every time, like one without a bbox: 18 species ranges that reach
+    # far beyond Texas took 814,000 cells and 100 MB (2026-12-30).
     _CELL = 0.05
+    _WIDE = 1600
 
-    def _index(self, name: str) -> dict:
+    def _index(self, name: str) -> tuple[dict, list[int], list[int]]:
+        """The layer's grid, the features too wide for it and those without a bbox."""
         key = "__index__" + name
         if key not in self._layers:
             grid: dict = {}
+            wide, unboxed, c = [], [], self._CELL
             for i, f in enumerate(self._features(name)):
                 bb = f.get("bbox")
                 if not bb:
+                    unboxed.append(i)
                     continue
-                c = self._CELL
-                for ci in range(int(bb[0] // c), int(bb[2] // c) + 1):
-                    for cj in range(int(bb[1] // c), int(bb[3] // c) + 1):
+                across = range(int(bb[0] // c), int(bb[2] // c) + 1)
+                up = range(int(bb[1] // c), int(bb[3] // c) + 1)
+                if len(across) * len(up) > self._WIDE:
+                    wide.append(i)
+                    continue
+                for ci in across:
+                    for cj in up:
                         grid.setdefault((ci, cj), []).append(i)
-            self._layers[key] = grid
+            self._layers[key] = grid, wide, unboxed
         return self._layers[key]
 
     def hits(self, lat: float, lon: float, layer: str) -> list[dict]:
         """Feature properties for every polygon in `layer` containing the point."""
         out = []
         feats = self._features(layer)
-        # Features without a bbox are never in the index, so they are tested
-        # every time; everything else comes from the cell the point falls in.
-        grid = self._index(layer)
+        # Wide features and those without a bbox are never in the grid, so they
+        # are tested every time; everything else comes from the point's cell.
+        grid, wide, unboxed = self._index(layer)
         c = self._CELL
         cand = grid.get((int(lon // c), int(lat // c)), ())
-        unboxed = self._layers.get("__unboxed__" + layer)
-        if unboxed is None:
-            unboxed = [i for i, f in enumerate(feats) if not f.get("bbox")]
-            self._layers["__unboxed__" + layer] = unboxed
-        for i in list(cand) + unboxed:
+        for i in (sorted([*cand, *wide]) if wide else list(cand)) + unboxed:
             f = feats[i]
             g = f.get("geometry")
             if not g:
@@ -203,16 +210,12 @@ class Overlays:
         of long boundaries that are only asked _in_geom and
         coastalbarrier.edge_m."""
         feats = self._features(layer)
-        grid = self._index(layer)
+        grid, wide, unboxed = self._index(layer)
         c = self._CELL
-        idx: set = set()
+        idx = set(wide)
         for ci in range(int((lon - dlon) // c), int((lon + dlon) // c) + 1):
             for cj in range(int((lat - dlat) // c), int((lat + dlat) // c) + 1):
                 idx.update(grid.get((ci, cj), ()))
-        unboxed = self._layers.get("__unboxed__" + layer)
-        if unboxed is None:
-            unboxed = [i for i, f in enumerate(feats) if not f.get("bbox")]
-            self._layers["__unboxed__" + layer] = unboxed
         out = []
         for i in sorted(idx) + unboxed:
             f = feats[i]

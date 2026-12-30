@@ -843,6 +843,56 @@ def its_own_line(st: Stage) -> None:
           f"too, and no other of the page's {len(was[0])} rows and {len(was[1])} findings")
 
 
+def in_plain_words(st: Stage) -> None:
+    """The property report from the tract's page. A browser opens a tab only right after the click, so the tab is there
+    first, says what it waits for and is led to the report; where none opens, a link stands beside the button, one
+    however often it is pressed; and a refusal closes the tab and is told (2026-12-30)."""
+    ev, button = st.ev, "document.querySelector('#btnProperty')"
+    def reports() -> list[dict]:
+        return [r for r in st.api.call("GET", "/api/reports")["reports"] if r["kind"] == "property"]
+    st.go("#/home", "!!document.querySelector('#homeForm')"); ok = st.go("#/site/Bell/DEMO-1", f"!!{button}", 90)
+    word = ev(f"{button}.textContent"); st.tap()
+    ev(f"window.__open = window.open; window.open = () => null; {button}.click(); true")
+    ok = ok and st.until("!!document.querySelector('#propertyLink')", 110); made = reports()
+    got = ev("(a => [a.getAttribute('href'), a.textContent, document.querySelector('#toast').textContent])"
+             "(document.querySelector('#propertyLink'))")
+    check(ok and len(made) == 1 and got[:2] == [f"/r/{made[0]['token']}", "Open the property report"]
+          and got[2].startswith("Property report ready in ") and "DEMO-1" in made[0]["title"]
+          and ev(f"idle().then(() => [{button}.textContent, {button}.disabled])") == [word, False],
+          f"the property report is written from the tract's page, and where the browser opens no tab a link beside the "
+          f"button leads to it ({got}, {word})")
+    ev("next('^POST /api/reports/property$', {body: {url: '/r/another', seconds: 1}}); "
+       f"{button}.click(); idle()")
+    links = ev("[...document.querySelectorAll('#propertyLink')].map(a => a.getAttribute('href'))")
+    sites = ev("__asked.filter(x => x[0] === 'POST /api/reports/property').map(x => [x[1].county, x[1].apn, "
+               "typeof x[1].site_id])")
+    check(links == ["/r/another"] and sites == [["Bell", "DEMO-1", "number"]] * 2,
+          f"  pressed again, the newer report's link takes the older one's place, and each names the saved site "
+          f"({links}, {sites})")
+    ev("window.open = () => window.__tab = {document: {title: '', body: {textContent: ''}}, closed: false, "
+       "close() { this.closed = true; }}; next('^POST /api/reports/property$', "
+       f"{{wait: 700, body: {{url: '/r/made-up', seconds: 1}}}}); {button}.click(); true")
+    held = ev(f"[__tab.document.title, __tab.document.body.textContent, {button}.textContent, {button}.disabled]")
+    led = st.until("__tab.location === '/r/made-up' && !__tab.closed", 20)
+    ev("idle().then(() => { next('^POST /api/reports/property$', {status: 400}); "
+       f"{button}.click(); return idle(); }})")
+    shut = ev(f"[__tab.closed, __tab.location === undefined, {button}.textContent, "
+              "document.querySelector('#toast').textContent]")
+    check(led and held[0] == "Property report" and "take a minute" in held[1]
+          and held[2:] == ["Writing the report…", True] and shut == [True, True, word, "no"],
+          "a tab says what it waits for and is led to the report; a refusal closes it and is told "
+          f"({held[2:]}, {shut})")
+    ok = st.go("#/reports", "!!document.querySelector('#rpKind')", 60)
+    ev("(s => { s.value = 'property'; s.dispatchEvent(new Event('change')); return true; })("
+       "document.querySelector('#rpKind'))")
+    said = ev("[document.querySelector('#rpKind').selectedOptions[0].textContent, "
+              "[...document.querySelectorAll('#view tbody tr')].filter(r => r.offsetParent)"
+              ".map(r => r.cells[1].textContent)]")
+    check(ok and said == ["Property reports (1)", ["Property report"]],
+          f"the Reports page lists it as its own kind ({said})")
+    st.api.call("DELETE", f"/api/reports/{made[0]['id']}"); ev("window.open = __open; true")
+
+
 def left_by_one(st: Stage) -> None:
     """What signing out leaves on the screen and in the browser: nothing of the person's. (Until 2026-12-27 the letter
     that stood open stayed readable, and the next person's Home offered the last one's searches.)"""
@@ -1043,7 +1093,7 @@ def main() -> None:
         check(ev("!!document.querySelector('#noteCard') && !!document.querySelector('#sNoteGo')") is True, "the site page offers a note on a parcel already in a pipeline")
         ev("document.querySelector('#noteCard').open = true; document.querySelector('#noteCard').dispatchEvent(new Event('toggle')); document.querySelector('#sNote').value = 'Smoke note: the district was called.'; document.querySelector('#sNoteGo').click(); true")
         check(until("document.querySelector('#sNoteList').textContent.includes('the district was called')", 30), "the note lands on the parcel's record and the card lists it")
-        a_letter_not_read(st); a_paper_with_a_no(st); its_own_line(st)
+        a_letter_not_read(st); a_paper_with_a_no(st); its_own_line(st); in_plain_words(st)
         # the project board and the bulk-move bar
         check(go("#/projects", "!!document.querySelector('#funnel')", 60) and ev("document.querySelector('#funnel').textContent.includes('live') && document.querySelector('#funnel').textContent.includes('Identified')") is True, "the Projects page opens with the funnel across the pipelines")
         check(go(f"#/project/{pid}", "document.querySelectorAll('.scard').length >= 2", 60), "the project page renders the board with both sites")

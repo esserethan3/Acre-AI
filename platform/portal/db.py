@@ -180,7 +180,7 @@ def connect(path: str | None = None) -> sqlite3.Connection:
         con.execute("alter table users add column totp_last integer"); con.commit()
     if "cal_token" not in {r[1] for r in con.execute("pragma table_info(users)")}:      # the calendar feed's link: its hash and when it was issued; null is no feed
         con.execute("alter table users add column cal_token text"); con.execute("alter table users add column cal_issued real"); con.commit()
-    if "kind" not in {r[1] for r in con.execute("pragma table_info(reports)")}:      # which memo a report is: site, pipeline, comparison or shortlist (inferred for the ones written before)
+    if "kind" not in {r[1] for r in con.execute("pragma table_info(reports)")}:      # which memo a report is: site, property, pipeline, comparison, shortlist, county, counties or packet (inferred for the ones written before)
         con.execute("alter table reports add column kind text")
         con.execute("update reports set kind = case when apn is not null then 'site' when project_id is not null then 'pipeline' else 'comparison' end"); con.commit()
     if "access" not in {r[1] for r in con.execute("pragma table_info(reports)")}:    # who a share link opens for — 'link' (anyone holding it, as every link did before) or 'workspace' (its signed-in members) — and when it stops

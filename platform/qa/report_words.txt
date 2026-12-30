@@ -1,0 +1,1191 @@
+# What the property report says of thirteen made-up tracts, its figures and days masked. Written by
+# platform/qa/report_words.py --write, whose head tells when; held by platform/etl/test_etl.py.
+## The short version
+Burnet: A low tract in south ITS County, outside every city, with growing traffic beside it. Zoning doesn't limit it. The floodplain, septic and water do. With a well and septic on every lot, the rules allow lots of # acres or more, and about # of those fit if every acre can be used. Anything smaller needs a public water supply, and no company has the duty to bring #.
+Dallas: A tract in central ITS County, inside Dallas. We give no lot count, because Dallas decides how small a lot can be, and we don't hold its rules.
+Bell: A tract in northwest ITS County, partly inside Killeen. We give no lot count, because Killeen decides how small a lot can be, and we don't hold its rules.
+Hays: A tract in central ITS County, outside every city. Zoning doesn't limit it. Water does. With a well and septic on every lot, the rules allow lots of # acres or more, and about # of those fit if every acre can be used. Anything smaller needs a public water supply, and no company has the duty to bring #.
+Anderson: A tract in central ITS County, outside every city. With a well and septic on every lot, the State allows lots of # acre or more, and about # of those fit if every acre can be used. Anything smaller needs a public water supply, and Lone Pine WSC has the duty to bring it to # percent of the tract. We haven't read ITS County's own rules, which may ask for more.
+Aransas: A low tract in central ITS County, partly inside Rockport. City zoning applies to that part, and so do limits of the land: the floodplain and septic. With a well and septic on every lot, the rules allow lots of # acre or more, by a study we have, and about # of those fit if every acre can be used. Anything smaller needs a public water supply, and City of Rockport has the duty to bring it to # percent of the tract. We haven't read ITS County's own rules, which may ask for more.
+Webb: A big and low tract in central ITS County, outside every city. Zoning doesn't limit it. The floodplain, septic and water do. With a well and septic on every lot, the rules allow lots of # acre or more, and about # of those fit if every acre can be used. Anything smaller needs a public water supply, and no company has the duty to bring #.
+Cameron: A tract in central ITS County, outside every city, with growing traffic beside it. With a well and septic on every lot, the rules allow lots of # acre or more, and about # of those fit if every acre can be used. Anything smaller needs a public water supply, and East Rio Hondo WSC has the duty to bring it.
+Nueces: A tract in west ITS County, outside every city. With a well and septic on every lot, the State allows lots of # acre or more, and about # of those fit if every acre can be used. Anything smaller needs a public water supply, and Nueces WSC has the duty to bring it. We haven't read ITS County's own rules, which may ask for more.
+El Paso: A big tract in southeast ITS County, outside every city. With a well and septic on every lot, the rules allow lots of # acre or more, and about # of those fit if every acre can be used. Anything smaller needs a public water supply, and Lower Valley Water District is the # to ask.
+Reeves: A big tract in central ITS County, outside every city. With a well and septic on every lot, the rules allow lots of # acre or more, and about # of those fit if every acre can be used. Anything smaller needs a public water supply, and Madera Valley WSC has the duty to bring it to # percent of the tract.
+Harris: A tract in northwest ITS County, outside every city. With a well and septic on every lot, the rules allow lots of # acre or more, and about # of those fit if every acre can be used. Anything smaller needs a public water supply, and no company has the duty to bring #.
+measured: A big and steep tract in south ITS County, outside every city, with long road frontage and growing traffic beside it. Zoning doesn't limit it. Slope does. With a well and septic on every lot, the rules allow lots of # acres or more, and about # of those fit. Anything smaller needs a public water supply, and Aqua Texas Inc has the duty to bring it to # percent of the tract.
+## What helps
+Burnet, Webb, Nueces, El Paso, Reeves, measured: Outside every city, so no city zoning or city platting.
+Burnet, measured: Traffic on RM # grew from # to # vehicles a day in ten years.
+Burnet: No tank site, leaking tank, cleanup site or landfill on the State's lists within # mile.
+Burnet, Aransas, Webb: A company reports fiber in this block.
+Dallas, Aransas, Nueces, Reeves, Harris: Strong wells: the ones tested nearby typically make # gallons a minute.
+Dallas: By the State's map, Dallas Water Utility already serves all of it with water.
+Dallas: I-# is # feet away.
+Dallas, Aransas, Webb, Cameron, Nueces, El Paso: No groundwater district, so no district rule on wells.
+Dallas, Bell, Hays, Reeves: # percent of it is in a federal Opportunity Zone.
+Bell: City of Killeen has the duty to provide sewer service to # percent of it.
+Bell: City of Killeen has the duty to provide public water to # percent of it.
+Hays, Cameron, Nueces, Reeves, Harris: No tank site, leaking tank, cleanup site or landfill on the State's lists within # miles.
+Anderson: Lone Pine WSC has the duty to provide public water to # percent of it.
+Anderson: Loop # is # mile away.
+Aransas: City of Rockport has the duty to provide public water to # percent of it.
+Aransas: SH # is # mile away.
+Aransas: In a federal Opportunity Zone.
+Webb: US # is at its edge.
+Cameron: East Rio Hondo WSC has the duty to provide sewer service to all of it.
+Cameron: East Rio Hondo WSC has the duty to provide public water to all of it.
+Cameron: Traffic on FM # grew from # to # vehicles a day in ten years.
+Nueces: Nueces WSC has the duty to provide public water to all of it.
+El Paso: By the State's map, Lower Valley Water District already serves all of it with water.
+El Paso: I-# is # mile away.
+Reeves: Madera Valley WSC has the duty to provide public water to # percent of it.
+Reeves, Harris: SH # is at its edge.
+measured: Only # acres of floodplain.
+measured: Long frontage: # feet on # public road.
+measured: Aqua Texas Inc has the duty to provide public water to # percent of it.
+## What hurts
+Burnet, measured: The groundwater district wants # acres for each lot with its own well.
+Burnet, Aransas, Webb: About # percent of it is in the #-year floodplain.
+Burnet, Aransas: A hard layer at about # inches. An ordinary septic drainfield needs # inches of soil.
+Burnet, measured: A second permit, from the river authority, on top of the county's plat.
+Burnet, Hays, Webb, Harris: No water company has the duty to serve this land.
+Burnet, measured: A flood within # miles of the middle killed # person.
+Dallas, Anderson: An open groundwater contamination case # feet from the edge.
+Dallas: # reported tank leaks on the tract.
+Dallas, Anderson: A corrective-action site # feet from the edge.
+Dallas: Inside Dallas: the city's zoning and its own subdivision rules apply. We don't hold them.
+Dallas, El Paso: The State lists it as an area where groundwater runs short (a Priority Groundwater Management Area).
+Dallas, Aransas: A cleanup site on the tract.
+Bell: Fort Cavazos covers # percent of it.
+Bell: A reported tank leak on the tract.
+Bell: # percent of the tract lies inside Killeen, so part of it is under city zoning.
+Bell: Water levels in the county's Trinity wells are dropping about # feet a year.
+Bell: A flood within # miles of the middle killed # people.
+Bell: A registered tank site # mile from the edge.
+Hays: It lies in the Edwards Aquifer's recharge zone, where the State has to approve a plan before ground is broken.
+Hays: Part of it may lie in the outer area (ETJ) of Kyle, where the city can review a plat.
+Hays, Reeves, Harris, measured: No sewer service.
+Hays, Cameron, Nueces, El Paso, Harris: If it is taxed as open space, turning it into lots brings a bill for # years of saved taxes.
+Anderson: A reported tank leak # feet from the edge.
+Anderson, Aransas, Webb, Nueces, Reeves: # oil or gas well holes on the tract, by the State's records.
+Anderson, measured: A cemetery is mapped on the tract.
+Anderson: Water levels in the county's Carrizo-Wilcox wells are dropping about # feet a year.
+Aransas: # percent of the tract lies inside Rockport, so part of it is under city zoning.
+Aransas: Aransas airport is # mile away, so almost any building needs a notice to the FAA.
+Webb: A reported tank leak # mile from the edge.
+Webb, Cameron, Nueces, El Paso: Near the border, so State law asks more of small home lots.
+Webb: The tax roll says # acres and the county's map draws #. Get a survey before you agree on a price per acre.
+Cameron: Wind turbines # feet from the edge.
+Cameron: Part of it may lie in the outer area (ETJ) of Brownsville, where the city can review a plat.
+Cameron, Harris: The State's plan has rural ITS County short of water by #.
+Nueces: South Texas Water Authority can tax this land.
+El Paso: Water levels in the county's Hueco-Mesilla Bolson wells are dropping about # feet a year.
+El Paso: Lower Valley Water District can tax this land.
+El Paso: A high-hazard dam # mile from the edge.
+Reeves: # injection or disposal wells on the tract.
+Reeves: ITS County is not in the federal flood insurance program.
+Reeves: A railroad crosses it or runs along its edge.
+Reeves: The nearest fire station on the map is # miles away.
+Harris: Part of it may lie in the outer area (ETJ) of Houston, where the city can review a plat.
+Harris: ITS County MUD # can tax this land.
+measured: About half of the ground is steeper than # percent.
+## Lots
+Burnet, Hays, Anderson, Aransas, Webb, Cameron, Nueces, El Paso, Reeves, Harris, measured: Lot size | Lots that fit | Miles of new road | What the rules say
+Burnet, Webb, El Paso, Harris: Half an acre | # | # | Only with public water. No company has to bring it.
+Burnet, measured: # acre | # | # | The county says yes with a well and septic. The groundwater district says no. With public water it works.
+Burnet, Hays, Webb, Cameron, El Paso, Reeves, Harris, measured: # acres | # | # | Meets the rules with a well and septic on every lot.
+Burnet, Hays, Webb, Cameron, El Paso, Reeves, Harris, measured: # acres | # | # | Meets the rules with a well and septic on every lot. Lots over # acres with no new road need no plat at all.
+Burnet, Hays, Anderson, Aransas, Webb, Cameron, Nueces, El Paso, Reeves, Harris: How we count: # acres, less a #-foot strip for streets, divided by the lot size. This is arithmetic and not a layout. Nobody has measured the floodplain, wetlands and steep ground inside its line yet, so the real numbers will be lower. Road miles are a rule of thumb, about # feet for each #-acre lot.
+Anderson: Half an acre | # | # | Only with public water. Lone Pine WSC has the duty to serve # percent of the tract.
+Anderson, Nueces: # acre | # | # | Meets the State's minimum. We haven't read ITS County's own.
+Anderson, Nueces: # acres | # | # | Meets the State's minimum. We haven't read ITS County's own.
+Anderson, Nueces: # acres | # | # | Meets the State's minimum. We haven't read ITS County's own. Lots over # acres with no new road need no plat at all.
+Aransas: Half an acre | # | # | Only with public water. City of Rockport has the duty to serve # percent of the tract.
+Aransas: # acre | # | # | Meets the minimum that a study gives for ITS County, whose rules we haven't read.
+Aransas: # acres | # | # | Meets the minimum that a study gives for ITS County, whose rules we haven't read.
+Aransas: # acres | # | # | Meets the minimum that a study gives for ITS County, whose rules we haven't read. Lots over # acres with no new road need no plat at all.
+Webb, Cameron, El Paso, Reeves, Harris: # acre | # | # | Meets the rules with a well and septic on every lot.
+Cameron: Half an acre | # | # | Only with public water. East Rio Hondo WSC has the duty to serve all of the tract.
+Nueces: Half an acre | # | # | Only with public water. Nueces WSC has the duty to serve all of the tract.
+Reeves: Half an acre | # | # | Only with public water. Madera Valley WSC has the duty to serve # percent of the tract.
+measured: Half an acre | # | # | Only with public water. Aqua Texas Inc has the duty to serve # percent of the tract.
+measured: How we count: # usable acres, less a #-foot strip for streets, divided by the lot size. This is arithmetic and not a layout. Steep ground can sit inside a bigger lot, so a drawn plan may do better on the large sizes. Road miles are a rule of thumb, about # feet for each #-acre lot.
+## Call: Central Texas Groundwater Conservation District
+Burnet, measured: Would you sign a plat here with a well on each lot? What size lot and what test wells do you want? What are your fees?
+## Call: The river authority (LCRA)
+Burnet, measured: Does your watershed ordinance cover all of this tract? Can we use the low-density standards? Would you sell water here?
+## Call: Whitewater Springs WSC
+Burnet, measured: Do you have water to spare, would you extend your lines to this land, and what would that cost?
+## Call: ITS County's subdivision office
+Burnet, Bell, Hays, Anderson, Aransas, Webb, Cameron, Nueces, El Paso, Reeves, Harris, measured: Can we meet about this land before we draw anything? What do you want for roads and drainage, what do you charge, and are your rules about to change?
+## Call: Pedernales Electric Cooperative
+Burnet: Is this land yours to serve? What does it cost to bring power to these lots, which substation would feed them, and does it have room?
+## Call: A licensed septic site evaluator
+all: Dig a few holes on the flat ground, the slopes and near the creeks. What kind of system fits each?
+## Call: An environmental firm
+Burnet, Hays, Cameron, Nueces, El Paso, Reeves, Harris, measured: Would you do a Phase I on this land? Look first at old dumps, tanks and stock pens.
+Dallas: Would you do a Phase I on this land? Look first at the registered tank site, the reported tank leak, the cleanup site and the corrective-action site.
+Bell: Would you do a Phase I on this land? Look first at the registered tank site and the reported tank leak.
+Anderson: Would you do a Phase I on this land? Look first at the reported tank leak and the corrective-action site.
+Aransas: Would you do a Phase I on this land? Look first at the cleanup site.
+Webb: Would you do a Phase I on this land? Look first at the reported tank leak.
+## Call: A title company and a surveyor
+all: Is there legal access from each road? What easements, leases, mineral rights and restrictions are recorded?
+## The tract
+Burnet, Dallas, Bell, Hays, Anderson, Aransas, Cameron, Nueces, Harris: A tract of about # acres.
+Webb, El Paso, Reeves, measured: A tract of about # acres. It has room to build in phases.
+## The tract / Size
+Burnet, Aransas, Webb: # acres on the tax roll. # acres measured on the county's drawn outline, # percent apart. Neither # is a survey. [State parcel files; our measurement]
+Dallas, Bell, Hays, Anderson, Cameron, Nueces, El Paso, Reeves, Harris, measured: # acres measured on the county's drawn outline. That is not a survey. [State parcel files; our measurement]
+## The tract / Shape
+Burnet, Bell, Hays, Anderson, Aransas, Webb, Cameron, Nueces, El Paso, Reeves, measured: # piece. The boundary runs # miles. [Same]
+Dallas, Harris: # piece. The boundary runs # mile. [Same]
+## The tract / County account
+all: R-# at the ITS County appraisal district. [Same]
+## The tract / Where
+Burnet, measured: South ITS County. Center point #, −#. [Same]
+Dallas, Hays, Anderson, Aransas, Webb, Cameron, Reeves: Central ITS County. Center point #, −#. [Same]
+Bell, Harris: Northwest ITS County. Center point #, −#. [Same]
+Nueces: West ITS County. Center point #, −#. [Same]
+El Paso: Southeast ITS County. Center point #, −#. [Same]
+## The tract / Nearest towns
+Burnet, measured: Miles from the edge of the tract to the city limit: Lago Vista (#), Marble Falls (#), Leander (#), Bertram (#), Liberty Hill (#), Jonestown (#), Austin (#). [TxDOT city limits, read DAY]
+Dallas: Miles from the edge of the tract to the city limit: Highland Park (#), University Park (#), Cockrell Hill (#), Irving (#), Mesquite (#), Grand Prairie (#). [TxDOT city limits, read DAY]
+Bell: Miles from the edge of the tract to the city limit: Harker Heights (#), Nolanville (#), Copperas Cove (#), Temple (#), Belton (#), Morgan's Point Resort (#), Austin (#). [TxDOT city limits, read DAY]
+Hays: Miles from the edge of the tract to the city limit: Kyle (#), Wimberley (#), San Marcos (#), Woodcreek (#), Mountain City (#), Buda (#), Austin (#). [TxDOT city limits, read DAY]
+Anderson: Miles from the edge of the tract to the city limit: Palestine (#), Elkhart (#), Oakwood (#), Frankston (#), Poynor (#), Cuney (#), Tyler (#), Dallas (#). [TxDOT city limits, read DAY]
+Aransas: Miles from the edge of the tract to the city limit: Fulton (#), Bayside (#), Aransas Pass (#), Corpus Christi (#), Ingleside (#), Port Aransas (#). [TxDOT city limits, read DAY]
+Webb: Miles from the edge of the tract to the city limit: Laredo (#), Rio Bravo (#), El Cenizo (#). [TxDOT city limits, read DAY]
+Cameron: Miles from the edge of the tract to the city limit: Bayview (#), Brownsville (#), Indian Lake (#), Rio Hondo (#), Los Fresnos (#), Laguna Vista (#), Corpus Christi (#). [TxDOT city limits, read DAY]
+Nueces: Miles from the edge of the tract to the city limit: Robstown (#), Driscoll (#), Petronila (#), Corpus Christi (#), Agua Dulce (#), Bishop (#). [TxDOT city limits, read DAY]
+El Paso: Miles from the edge of the tract to the city limit: Socorro (#), Clint (#), Horizon City (#), San Elizario (#), El Paso (#). [TxDOT city limits, read DAY]
+Reeves: Miles from the edge of the tract to the city limit: Pecos (#), Toyah (#), Balmorhea (#), Barstow (#), Odessa (#). [TxDOT city limits, read DAY]
+Harris: Miles from the edge of the tract to the city limit: Houston (#), Tomball (#), Stagecoach (#), Waller (#), Magnolia (#), Prairie View (#). [TxDOT city limits, read DAY]
+## The tract / City rules
+Burnet, Webb, Nueces, El Paso, Reeves, measured: None. The tract is outside every city limit and outside the area around a city where that city can control platting (the ETJ). There is no city zoning. The county's subdivision, septic and floodplain rules apply. [Same; widest ETJ the law allows]
+Dallas: Inside Dallas. The city's zoning and its subdivision rules apply. Ask its planning office for both. [Same; widest ETJ the law allows]
+Bell: # percent of the tract lies inside Killeen, where the city's zoning and subdivision rules apply. The county's subdivision, septic and floodplain rules apply on the rest. [Same; widest ETJ the law allows]
+Hays: Outside every city limit, so there is no city zoning. Kyle (# miles) is close enough that a city that size may control platting on part of it (its ETJ). Ask the city. The county's subdivision, septic and floodplain rules apply. [Same; widest ETJ the law allows]
+Anderson: Outside every city limit, so there is no city zoning. Palestine (# mile) is close enough that a city that size may control platting on part of it (its ETJ). Ask the city. The county's subdivision, septic and floodplain rules apply. [Same; widest ETJ the law allows]
+Aransas: # percent of the tract lies inside Rockport, where the city's zoning and subdivision rules apply. The county's subdivision, septic and floodplain rules apply on the rest. [Same; widest ETJ the law allows]
+Cameron: Outside every city limit, so there is no city zoning. Brownsville (# miles) is close enough that a city that size may control platting on part of it (its ETJ). Ask the city. The county's subdivision, septic and floodplain rules apply. [Same; widest ETJ the law allows]
+Harris: Outside every city limit, so there is no city zoning. Houston (# miles) is close enough that a city that size may control platting on part of it (its ETJ). Ask the city. The county's subdivision, septic and floodplain rules apply. [Same; widest ETJ the law allows]
+## The tract / What is on it
+Burnet, Aransas, Webb: The tax roll carries $# of improvements. Maps drawn from aerial photos show # building within # mile of the middle. [Tax roll; Overture Maps]
+## The tract / What grows on it
+Burnet, Aransas, Webb: Shrub # percent, pasture # percent. Read from satellite pictures of #. [National Land Cover Database]
+## Ground you can build on
+Burnet, Aransas: This is a first look at the ground around the middle. The usable acres still have to be measured. Rock or hard ground sits close to the surface, which matters for roads, slabs and septic.
+Dallas, Bell, Hays, Anderson, Webb, Cameron, Nueces, El Paso, Reeves, Harris: This is a first look at the ground around the middle. The usable acres still have to be measured.
+measured: About half of the tract is left after the floodplain, wetlands and steep slopes come out. Slope takes most of it.
+## Ground you can build on / Floodplain
+Burnet, Aransas: FEMA's #-year floodplain covers about # percent in a square of the tract's acres around its middle. The tract's own line was not measured yet. [FEMA flood map in effect since DAY, panel #C#G]
+Webb: FEMA's #-year floodplain covers about # percent in a square of the tract's acres around its middle. The tract's own line was not measured yet. [FEMA flood map in effect since DAY, panel #C#C]
+measured: # acres in FEMA's #-year floodplain. No floodway is mapped on the tract. [FEMA flood map in effect since DAY, panel #C#G]
+## Ground you can build on / Wetlands
+Burnet, Aransas, Webb: The nearest mapped wetland is # feet from the middle. [National Wetlands Inventory]
+measured: # acres mapped from aerial photos. That is not a field study. [National Wetlands Inventory]
+## Ground you can build on / Slope
+Burnet, Aransas, Webb: # percent on average in a square of the tract's acres around its middle. [USGS elevation data]
+## Ground you can build on / Soil
+Burnet, Aransas: Brackett-Rock outcrop-Real complex, # to # percent slopes. Rated “very limited” for septic drainfields. Rated “somewhat limited” for houses on slabs. A hard layer starts about # inches down. The soil soaks up little rain (runoff group D). [USDA soil survey, read at the middle of the tract]
+Webb: Brackett-Rock outcrop-Real complex, # to # percent slopes. Rated “very limited” for septic drainfields. Rated “somewhat limited” for houses on slabs. A hard layer starts about # inches down. [USDA soil survey, read at the middle of the tract]
+## Ground you can build on / Rock and faults
+Burnet: The map shows Glen Rose Limestone (limestone) at the surface. The nearest mapped fault is # miles from the edge. [Geologic Atlas of Texas]
+Dallas, Bell, Nueces, Reeves, Harris, measured: The nearest mapped fault is # miles from the edge. [Geologic Atlas of Texas]
+Hays, Anderson, El Paso: The nearest mapped fault is # mile from the edge. [Geologic Atlas of Texas]
+Aransas: The map shows Glen Rose Limestone (limestone) at the surface. No mapped fault within # miles of the edge. [Geologic Atlas of Texas]
+Webb: The map shows Glen Rose Limestone (limestone) at the surface. A mapped fault crosses the tract. [Geologic Atlas of Texas]
+Cameron: No mapped fault within # miles of the edge. [Geologic Atlas of Texas]
+## Getting a subdivision approved
+Burnet, measured: Commissioners Court approves the plat. Roads and drainage will cost far more than the fees. The groundwater district has to sign too when lots use wells.
+Dallas: The city approves the plat and not the county. Call its planning office before anything else, because the zoning decides how many homes can go here.
+Bell: Commissioners Court approves the plat, and Killeen on the land inside the city. Roads and drainage will cost far more than the fees.
+Hays, Anderson, Reeves, Harris: Commissioners Court approves the plat. Roads and drainage will cost far more than the fees.
+Aransas: Commissioners Court approves the plat, and Rockport on the land inside the city. Roads and drainage will cost far more than the fees.
+Webb, Cameron, Nueces, El Paso: Commissioners Court approves the plat. Roads and drainage will cost far more than the fees. This close to the border the State asks more of small home lots.
+## Getting a subdivision approved / The county's rules
+Burnet, measured: ITS County Subdivision and Development Regulations. We last read them on DAY. [ITS County rules, read DAY]
+Bell: County of Bell Subdivision Regulations (adopted DAY). We last read them on DAY. [ITS County rules, read DAY]
+Hays, Reeves: We have read how small ITS County lets a lot be. We last read them on DAY. [ITS County rules, read DAY]
+Anderson, Nueces: We haven't read ITS County's subdivision rules. Ask the county for its rule book, its fees and its road standards. [Our record of county rules]
+Aransas: We haven't read ITS County's subdivision rules. The lot sizes here come from a study that did. Ask the county for its rule book, its fees and its road standards. [Our record of county rules]
+Webb: ITS County Model Subdivision Rules and Subdivision Regulations (adopted DAY, as amended). We last read them on DAY. [ITS County rules, read DAY]
+Cameron: ITS County Subdivision Rules and Regulations (adopted DAY). We last read them on DAY. [ITS County rules, read DAY]
+El Paso: Subdivision Regulations of ITS County, Texas (effective DAY, revised DAY). We last read them on DAY. [ITS County rules, read DAY]
+Harris: Regulations of ITS County, Texas for the Approval and Acceptance of Infrastructure (adopted DAY, amended DAY). We last read them on DAY. [ITS County rules, read DAY]
+## Getting a subdivision approved / Preliminary plat
+Burnet, measured: The county hears a preliminary plat before the final #. [ITS County rules, read DAY]
+Hays: The county doesn't require a preliminary plat before the final #. [ITS County rules, read DAY]
+## Getting a subdivision approved / How fast the county must act
+Burnet, Bell, Hays, Anderson, Aransas, Webb, Cameron, Nueces, El Paso, Reeves, Harris, measured: # business days to tell you what is missing. Then # days to approve a complete application, approve it with conditions, or turn it down. If it misses the # days, the plat counts as approved. [Local Government Code #]
+## Getting a subdivision approved / Rules that apply to you
+all: The rules in force on the day you file your first application, for the whole project. [Local Government Code ch. #]
+## Getting a subdivision approved / When no plat is needed
+Burnet, Bell, Hays, Anderson, Aransas, Webb, Cameron, Nueces, El Paso, Reeves, Harris, measured: You lay out no road, and # of these is true: every lot is over ten acres, the land stays in farm or ranch use, or you split it in # or fewer parts for close family. [Local Government Code #]
+## Getting a subdivision approved / Smallest lot, county
+Burnet, Webb, Cameron, Harris, measured: Half an acre with public water and a septic system. # acre with a well and a septic system. [ITS County rules, read DAY]
+Bell: Half an acre with public water and a septic system. # acres with a well and a septic system. [ITS County rules, read DAY]
+Hays: # acres with a well and a septic system, over the Edwards Aquifer's recharge zone. # acres with a well and a septic system, over the Edwards Aquifer's contributing zone. # acres with a well and a septic system, over the Edwards Aquifer's contributing zone and in the Priority Groundwater Management Area. # acres with a well and a septic system, outside the Edwards Aquifer's recharge and contributing zones. # acres with a well and a septic system, outside the Edwards Aquifer's recharge and contributing zones and in the Priority Groundwater Management Area. # acres with public water and a septic system, over the Edwards Aquifer's recharge zone. # acres with public water and a septic system, over the Edwards Aquifer's contributing zone. # acres with public water and a septic system, outside the Edwards Aquifer's recharge and contributing zones. # acres with public water and a sewer line, over the Edwards Aquifer's recharge zone. [ITS County rules, read DAY]
+Aransas: A quarter of an acre with public water and a sewer line. # acre with a well and a septic system. Half an acre with public water and a septic system. [A study of county rules]
+El Paso, Reeves: # acre with a well and a septic system. Half an acre with public water and a septic system. [ITS County rules, read DAY]
+## Getting a subdivision approved / Frontage
+Burnet, Cameron, measured: Every lot needs # feet on a road or street. [ITS County rules, read DAY]
+## Getting a subdivision approved / Groundwater proof
+Burnet, Bell, Hays, Anderson, Aransas, Webb, Cameron, Nueces, El Paso, Reeves, Harris, measured: If the lots use groundwater, the plat needs a statement from a licensed engineer or geoscientist that there is enough. The county can waive it in some cases, such as ten lots or fewer. [Local Government Code #]
+Dallas: If the lots use groundwater, the plat needs a statement from a licensed engineer or geoscientist that there is enough. The city can waive it in some cases, such as ten lots or fewer. [Local Government Code #]
+## Getting a subdivision approved / Water district signs
+Burnet, measured: A plat on groundwater needs the signed approval of the Central Texas Groundwater Conservation District before the County takes it up for final platting, and the State's certificate under # TAC # (Appendix G). [ITS County rules, read DAY]
+## Getting a subdivision approved / Without a plat
+Burnet, measured: No septic permit and no development permit for land in a subdivision that isn't recorded. [ITS County rules, read DAY]
+## Getting a subdivision approved / Completion bond
+Burnet, measured: # percent of the estimated cost of roads, signs, water and wastewater utilities, drainage and all other construction. It takes a subdivision completion bond or cash bond by agreement. Everything has to be built within # months. [ITS County rules, read DAY]
+Bell, Hays, Anderson, Aransas, Webb, Nueces, El Paso, Reeves, Harris: A county can ask for a bond, cash or a letter of credit for the roads, streets and drainage, up to what they cost. Ask what this # wants. [Local Government Code #]
+Cameron: The estimated cost of installing all improvements the subdivider is responsible for. It takes a performance bond, irrevocable letter of credit or trust account under a construction agreement. [ITS County rules, read DAY]
+## Getting a subdivision approved / Upkeep bond
+Burnet, Cameron, measured: # percent of the cost, for # months after the county accepts the work. [ITS County rules, read DAY]
+## The river authority's watershed permit
+Burnet, measured: This is a second approval on top of the county's, and it is easy to miss. The Lower Colorado River Authority (LCRA) protects the lakes. Keep the hard surface low and you skip the costly water-quality basins and pay a far smaller fee.
+## The river authority's watershed permit / Does it reach this tract?
+Burnet, measured: Yes, by our map: the land drains to Lake Travis. LCRA's own map settles it. [LCRA watershed ordinance, DAY]
+## The river authority's watershed permit / What triggers it
+Burnet, measured: More than # square feet of roof, paving and other hard surface, or more than # acre of ground disturbed. A new road would do it. [LCRA watershed ordinance, DAY]
+## The river authority's watershed permit / First step
+Burnet, measured: A meeting with LCRA before you apply. It is required for homes on more than # acres. [LCRA watershed ordinance, DAY]
+## The river authority's watershed permit / The low-density way
+Burnet, measured: Hard surface covers no more than # percent of the site, and rain runs off in sheets over grass. Then no basins are needed. [LCRA watershed ordinance, DAY]
+## The river authority's watershed permit / Creeks
+Burnet, measured: Nothing built within # feet of the bank of a creek or swale that drains more than # acres. [LCRA technical manual]
+## The river authority's watershed permit / How long
+Burnet, measured: Up to # days to say whether the application is complete, then up to # to review it, or # the low-density way. A round of corrections adds up to # more. [LCRA watershed ordinance, DAY]
+## The river authority's watershed permit / Fee
+Burnet, measured: For a #-acre phase: $#, or $# the low-density way. [LCRA fee schedule, DAY; our arithmetic]
+## Septic rules
+Burnet, Aransas: Plan on treated systems with spray or drip on most lots. An ordinary drainfield needs about # times the soil depth the survey shows here. Dig test holes early, because soil changes from lot to lot.
+Dallas, Bell, Hays, Anderson, Cameron, Nueces, El Paso, Reeves, Harris, measured: Nobody can say which systems fit until holes are dug. Dig test holes early, because soil changes from lot to lot.
+Webb: The soil survey rates this soil very limited for ordinary drainfields. Expect dearer systems on many lots. Dig test holes early, because soil changes from lot to lot.
+## Septic rules / Who issues permits
+Burnet, Bell, Hays, Anderson, Aransas, Webb, Cameron, Nueces, El Paso, Reeves, Harris, measured: ITS County, or the office it names for it. [State septic rules, # TAC ch. #]
+Dallas: The city or the county, whichever the State has named for this land. Ask the city first. [State septic rules, # TAC ch. #]
+## Septic rules / Sewer
+Burnet, Hays, Anderson, Reeves, measured: No company holds the right or duty to provide sewer service here. [State utility maps (PUC), read DAY]
+Dallas: No company holds a certificate here, and a city doesn't need #. Ask Dallas whether it has a sewer near the land. [State utility maps (PUC), read DAY; Water Code #]
+Bell: City of Killeen holds the certificate (CCN #) for # percent of the tract. It has the duty to serve there. Ask what a line to the land would cost, and who pays. Nobody has the duty to serve the rest. [State utility maps (PUC), read DAY]
+Aransas: No company holds the right or duty to provide sewer service here. The nearest that does, City of Rockport, starts # mile away. [State utility maps (PUC), read DAY]
+Webb: No company holds the right or duty to provide sewer service here. The nearest that does, City of Laredo, starts # mile away. [State utility maps (PUC), read DAY]
+Cameron: East Rio Hondo WSC holds the certificate (CCN #) for all of the tract. It has the duty to serve there. Ask what a line to the land would cost, and who pays. [State utility maps (PUC), read DAY]
+Nueces: No company holds a certificate here, and a water district doesn't need #. Ask South Texas Water Authority whether it has a sewer near the land. [State utility maps (PUC), read DAY; Water Code #]
+El Paso: No company holds a certificate here, and a water district doesn't need #. Ask Lower Valley Water District whether it has a sewer near the land. [State utility maps (PUC), read DAY; Water Code #]
+Harris: No company holds the right or duty to provide sewer service here. The nearest that does, Quadvest LP, starts # mile away. [State utility maps (PUC), read DAY]
+## Septic rules / Smallest lot, State
+all: Half an acre with public water, # acre with a well. [# TAC #]
+## Septic rules / Ordinary drainfield
+Burnet, Aransas, Webb: The trench is at least # inches deep with # inches of good soil under it. That is # inches. The soil survey shows a hard layer at about #. [# TAC #; USDA soil survey]
+Dallas, Bell, Hays, Anderson, Cameron, Nueces, El Paso, Reeves, Harris, measured: The trench is at least # inches deep with # inches of good soil under it. That is # inches. [# TAC #]
+## Septic rules / Low-pressure drainfield
+all: Trenches # inches to # feet deep with # foot of good soil below. [# TAC #]
+## Septic rules / Drip
+all: Needs # inches of soil between the drip line and solid rock. [# TAC #]
+## Septic rules / Spray
+all: Allowed on ground of # percent slope or less, and on steeper ground only if it is landscaped and terraced. The water must be treated and disinfected. [# TAC #]
+## Septic rules / Testing each lot
+all: # soil borings or backhoe pits, read by a licensed site evaluator or engineer. [# TAC #]
+## Groundwater rules
+Burnet, measured: The groundwater district decides the lot count here. A new lot with its own well has to be # acres, and the county asks # acre.
+Dallas, Aransas, Webb, Cameron, Nueces, El Paso: No local district regulates wells here. The plat still needs proof that there is enough groundwater.
+Bell, Hays, Anderson, Reeves: A groundwater district registers wells here and can limit them. Meet it before you draw lots.
+Harris: A subsidence district limits wells here, because heavy pumping makes the ground sink. Ask it about a shared well before you draw lots.
+## Groundwater rules / Who makes the rules
+Burnet: The Central Texas Groundwater Conservation District covers all of the tract. [TWDB district map, read DAY]
+Dallas, Aransas, Webb, Cameron, Nueces, El Paso: No groundwater district covers the tract. No district permit, spacing rule or limit applies to a well here. [TWDB district map, read DAY]
+Bell: The Clearwater Underground Water Conservation District covers all of the tract. [TWDB district map, read DAY]
+Hays: The Barton Springs/Edwards Aquifer Conservation District covers all of the tract. [TWDB district map, read DAY]
+Hays: The Edwards Aquifer Authority covers all of the tract. [TWDB district map, read DAY]
+Anderson: The Neches & Trinity Valleys Groundwater Conservation District covers all of the tract. [TWDB district map, read DAY]
+Reeves: The ITS County Groundwater Conservation District covers all of the tract. [TWDB district map, read DAY]
+Harris: The Harris-Galveston Subsidence District covers all of the tract. [TWDB district map, read DAY]
+measured: The Central Texas Groundwater Conservation District covers # percent of the tract. [TWDB district map, read DAY]
+## Groundwater rules / Smallest lot for a well
+Burnet, measured: # acres for a Trinity well if the lot was platted after DAY. # acres on a lot platted since DAY inside its Northeast ITS County Trinity Aquifer Management Zone (not drawn here: ask the District). [District rules, read DAY]
+## Groundwater rules / House well on a large lot
+Burnet, Bell, Hays, Anderson, Reeves, measured: On more than # acres, no permit if it can't make more than # gallons a day. The district can still ask you to register it and to keep its spacing. A well that supplies a subdivision with a plat doesn't get this exemption by State law. [District rules, read DAY; Water Code #]
+## Groundwater rules / Distance from wells and lines
+Burnet, measured: At least # feet from your property line for the smallest well, of # gallons a minute or less. By the capacity a well is equipped for, the district sets a minimum tract and its distances from the nearest registered or permitted well or authorized well site in the same aquifer and from the property line: in the Trinity outside the Northeast ITS County zone a tract of # acres if platted after September #, #, and # feet from wells and # from the line at # gallons a minute or less, rising to # and # feet at # or more. [District rules, read DAY]
+Bell: A non-exempt well drilled since November #, # meets its management zone's minimum spacing, maximum column pipe size, minimum tract size and property-line setback, set out in # figures of the rules that are images, not text. Ask for the spacing, column pipe size, tract size and property-line setback that Figures # to # of Rule # set in the management zone this tract lies in. [District rules, read DAY]
+Hays: At least # feet from your property line for a well in the Upper, Middle or Lower Trinity zone. A well drilled or modified on or after October #, # meets the spacing of its management zone: in the Upper, Middle and Lower Trinity zones it stands # feet from the nearest property line and # feet from other wells or approved well sites in the same zone, pressure cemented or not, and farther where its effect on the available drawdown at a property line would pass # percent, twice that from another well in the zone. [District rules, read DAY]
+Hays: At least # feet from your property line for a well. The rules set no spacing between wells and no tract size; for water quality a well stands # feet from any property line where it also stands at the set distances from sources of contamination, # feet from a watertight sewage or liquid-waste collection facility and # feet from concentrated sources of contamination and septic absorption fields, on a site not generally subject to flooding. [District rules, read DAY]
+Anderson: At least # feet from your property line for every new well, farther by its capacity. Every new well but a mining well under chapter # meets the state's location rules and stands from the perimeter of its property the greater of # feet or # foot for each gallon a minute of its authorized maximum capacity, a retail public utility measuring from its service boundary, and # feet for each gallon a minute from any existing well, approved well site or proposed well in the same aquifer. [District rules, read DAY]
+## Groundwater rules / Special zones
+Burnet, measured: The district has special zones: #, the Northeast ITS County Trinity Aquifer Management Zone, bounded in § # and mapped in its Figure #. Ask whether this tract lies in the Northeast ITS County Trinity Aquifer Management Zone (Figure # of § #). A Trinity well there has spacing and production limits of its own. [District rules, read DAY]
+Bell: The district has special zones: #, drawn in the rules and in force since November #, #: # over the Trinity Aquifer, bounded by road centerlines and the ITS County line, and # over the Edwards (Balcones Fault Zone) Aquifer as TWDB delineates it. Ask which of its # management zones this tract lies in, on the map in Figures # and # of its rules. The zone sets a well's spacing, tract size and column pipe size. [District rules, read DAY]
+Hays: The district has special zones: zones by aquifer, the Western and Eastern Freshwater Edwards, the Saline Edwards, the Upper, Middle and Lower Trinity, and the Austin Chalk and Alluvial Management Zones. Ask which of its management zones a well here would be completed in. The per-acre figure holds in the Trinity zones, and an aggregate ceiling in the Freshwater Edwards zones. [District rules, read DAY]
+Hays: The district has special zones: # pools of the aquifer, the Uvalde Pool under Uvalde County and the San Antonio Pool under the rest of the Authority, each with critical period stages of its own that cut withdrawals: from #% at Stage I to #% at Stage V in the San Antonio Pool, set by the flows of Comal and San Marcos Springs and the level of index well J-#, and from #% at Stage II to #% at Stage V in the Uvalde Pool, set by index well J-#. Ask which of its # pools this tract lies over. The Uvalde Pool is the aquifer under Uvalde County. [District rules, read DAY]
+## Groundwater rules / In a shortage
+Burnet, measured: Where a formation's Available Sustainable Yield in a management zone falls below zero the Board may order every permitted withdrawal from it reduced proportionally, and a permit that would leave a formation with none brings a proportional cut of the existing non-exempt wells around it, Grandfathered Use Permits excepted. Ask whether an order under § # is in force. [District rules, read DAY]
+Bell: By proportional adjustment, where production from an aquifer in a management zone exceeds what the District finds available every # years, the Board cuts permits by rule after a hearing, Operating Permits first and then Historic and Existing Use Permits, each class by an equal percentage. Ask whether proportional adjustment regulations are in force in the management zone this tract lies in. [District rules, read DAY]
+Hays: The cuts go by drought stage; in Stage # Alarm Drought a Conditional Trinity Production Permit takes a mandatory monthly curtailment of # percent of its permitted pumpage, and from Stage # Critical through Stage # a Historical or Conditional Trinity Production Permit takes # percent. Ask which drought stage the District has declared. [District rules, read DAY]
+## Groundwater rules / Bigger wells
+Burnet, measured: Above # acre-feet a year, the district wants a hydrogeologic investigation and report once the well is completed, notice by mail to the owner of each property within half a mile or posted in # places, published notice, and action by the Board where the General Manager may act on a Small Well. [District rules, read DAY]
+Bell: From # acre-feet a year, the district wants a Well Completion Report with a lithology log, a geophysical log, the pump curve, a #-hour pumping test, a water quality analysis and the predicted impacts of the production. [District rules, read DAY]
+Hays: Above # gallons a year, the district wants a single well pump test and a hydrogeologic report of a well in a Trinity aquifer, and no test of # in the Edwards Aquifer. [District rules, read DAY]
+## Groundwater rules / Most it allows
+Burnet, Hays, Reeves, measured: # acre-feet of water a year for each acre you control. That is a ceiling and not a promise. An acre-foot is # gallons. [District rules, read DAY]
+## Groundwater rules / Its tax
+Burnet, Bell, Hays, Reeves, measured: By law it can tax at most # cents per $# of value. [Special District Local Laws Code]
+## Groundwater rules / State water-shortage area
+Burnet, Bell, Hays, Anderson, Aransas, Webb, Cameron, Nueces, Reeves, Harris, measured: No. The tract is outside every Priority Groundwater Management Area. [TCEQ, read DAY]
+Dallas: Yes. All of the tract lies in the North-Central Texas Trinity and Woodbine Aquifers PGMA, where the State expects water shortages. [TCEQ, read DAY; Water Code #]
+El Paso: Yes. All of the tract lies in the ITS County PGMA, where the State expects water shortages. The county may ask for proof of water with the plat. [TCEQ, read DAY; Water Code #]
+## Groundwater rules / Who plans the aquifer
+Burnet, measured: Groundwater Management Area #. Its plan accepts that water levels in ITS County fall by an average of: Hickory Aquifer # feet by #. [Texas Water Development Board (TWDB), # plans]
+Dallas, Bell, Hays, Aransas, Webb, Cameron, El Paso, Harris: Groundwater Management Area #. [Texas Water Development Board (TWDB), # plans]
+Anderson: Groundwater Management Area #. Its plan accepts that water levels in ITS County fall by an average of: Queen City # feet by #; Carrizo-Wilcox # feet by #. [Texas Water Development Board (TWDB), # plans]
+Nueces: Groundwater Management Area #. Its plan accepts that water levels in ITS County fall by an average of: Gulf Coast Aquifer System # feet by the plan year. [Texas Water Development Board (TWDB), # plans]
+Reeves: Groundwater Management Area #. Its plan accepts that water levels in ITS County fall by an average of: Edwards-Trinity (Plateau) and Pecos Valley # feet by #; Rustler # feet by #. [Texas Water Development Board (TWDB), # plans]
+## Wells nearby and the aquifer
+Burnet: Wells within a mile typically make about # gallons a minute. That runs a house with a storage tank. It won't run a neighborhood without a lot of wells.
+Dallas: Wells within # miles typically make about # gallons a minute. That is plenty for a house, and a shared system needs fewer wells.
+Bell, Cameron, El Paso: Too few wells nearby were tested to say what a well here would make. Drill a test well before you count on groundwater.
+Hays, measured: Wells within half a mile typically make about # gallons a minute, and the ones tested on the tract made # to #. That runs a house with a storage tank. It won't run a neighborhood without a lot of wells.
+Anderson: Wells within half a mile typically make about # gallons a minute. That runs a house with a storage tank. It won't run a neighborhood without a lot of wells.
+Aransas, Reeves: Wells within half a mile typically make about # gallons a minute, and the ones tested on the tract made # to #. That is plenty for a house, and a shared system needs fewer wells.
+Webb: Wells within # miles typically make about # gallons a minute. That runs a house with a storage tank. It won't run a neighborhood without a lot of wells.
+Nueces: Wells within a mile typically make about # gallons a minute. That is plenty for a house, and a shared system needs fewer wells.
+Harris: Wells within half a mile typically make about # gallons a minute. That is plenty for a house, and a shared system needs fewer wells.
+## Wells nearby and the aquifer / What drillers reported to the State
+all: Distance from the edge | Wells reported | Tested | Typical depth of those | Typical yield
+Burnet, Dallas, Nueces: On the tract | # | # | not told | not told
+Burnet, Nueces: Within half a mile | # | # | # ft (# to #) | # gallons a minute (# to #)
+Burnet, Hays, Anderson, Aransas, Nueces, Reeves, Harris, measured: Within a mile | # | # | # ft (middle half # to #) | # gallons a minute (middle half # to #)
+Burnet, Hays, Anderson, Aransas, Nueces, Reeves, Harris, measured: Within # miles | # | # | # ft (middle half # to #) | # gallons a minute (middle half # to #)
+Burnet, Hays, Anderson, Aransas, Webb, Harris, measured: Typical means half are lower and half are higher. Most of these yields are the driller's short test or estimate. A long pumping test can come out lower.
+Dallas, Bell, Webb, Cameron, El Paso: Within half a mile | # | # | not told | not told
+Dallas, Webb: Within a mile | # | # | # ft | # gallons a minute
+Dallas: Within # miles | # | # | # ft (# to #) | # gallons a minute (# to #)
+Dallas, Bell, Cameron, Nueces, El Paso, Reeves: Typical means half are lower and half are higher. Most of these yields are the driller's short test or estimate. A long pumping test can come out lower. Drillers report monitoring wells and soil borings too, so the first count holds wells that never supplied water.
+Bell, Cameron, El Paso: Within a mile | # | # | not told | not told
+Bell, Cameron, El Paso: Within # miles | # | # | not told | not told
+Hays, Aransas, Reeves, measured: On the tract | # | # | # ft (middle half # to #) | # gallons a minute (middle half # to #)
+Hays, Anderson, Aransas, Reeves, Harris, measured: Within half a mile | # | # | # ft (middle half # to #) | # gallons a minute (middle half # to #)
+Anderson: On the tract | # | # | # ft | # gallons a minute
+Webb: Within # miles | # | # | # ft | # gallons a minute
+## Wells nearby and the aquifer / Water level
+Burnet, Dallas, Hays, Anderson, Aransas, Nueces, Reeves, Harris, measured: In the # tested wells within # miles that report it, water typically stands # feet down. [State drillers' reports, read DAY; our count from the edge]
+Webb: Fewer than # of the tested wells within # miles report how far down the water stands. [State drillers' reports, read DAY; our count from the edge]
+## Wells nearby and the aquifer / Dry holes
+Burnet, Hays, Aransas, Webb, Nueces, Reeves, Harris: No well within # miles was reported as making no water. [State drillers' reports, read DAY; our count from the edge]
+Dallas, Anderson: # well within # miles was reported as making no water. [State drillers' reports, read DAY; our count from the edge]
+measured: # wells within # miles were reported as making no water. [State drillers' reports, read DAY; our count from the edge]
+## Wells nearby and the aquifer / The tested well nearest the middle
+Burnet, Dallas, Anderson, Nueces, Reeves, Harris, measured: # feet deep, # mile from the middle. It made # gallons a minute. [State report #]
+Hays, Aransas: # feet deep, # feet from the middle. It made # gallons a minute. [State report #]
+Webb: # feet deep, # miles from the middle. It made # gallons a minute. [State report #]
+## Wells nearby and the aquifer / Public supply wells
+Burnet, Anderson, Aransas: # public supply wells within # miles of the edge. The nearest is # mile away. [TCEQ]
+Dallas, Bell, Webb, Cameron, Reeves: None within # miles of the edge. [TCEQ]
+Hays, El Paso, Harris: # public supply wells within # miles of the edge. The nearest is # miles away. [TCEQ]
+Nueces: # public supply well within # miles of the edge. The nearest is # miles away. [TCEQ]
+measured: # public supply wells within # miles of the edge. # stands on the tract. The State wants # feet of protected ground around such a well, with no septic drainfield inside. [TCEQ; # TAC #(c)(#)]
+## Wells nearby and the aquifer / Aquifer under the tract
+Burnet: Trinity under all of it, at the surface. Hickory under all of it, below other rock. [TWDB aquifer maps, read DAY]
+Dallas: Trinity under all of it, below other rock. Woodbine under all of it, below other rock. [TWDB aquifer maps, read DAY]
+Bell: Trinity under all of it, below other rock. [TWDB aquifer maps, read DAY]
+Hays: Trinity under all of it, below other rock. Edwards (Balcones Fault Zone) under all of it, at the surface. [TWDB aquifer maps, read DAY]
+Anderson: Carrizo-Wilcox under all of it, below other rock. Queen City under all of it, at the surface. [TWDB aquifer maps, read DAY]
+Aransas, Nueces, Harris: Gulf Coast under all of it, at the surface. [TWDB aquifer maps, read DAY]
+Webb: Yegua-Jackson under all of it, at the surface. [TWDB aquifer maps, read DAY]
+Cameron: The State maps no major or minor aquifer here. Wells may still find water in smaller layers. [TWDB aquifer maps, read DAY]
+El Paso: Hueco-Mesilla Bolson under all of it, at the surface. [TWDB aquifer maps, read DAY]
+Reeves: Pecos Valley under all of it, at the surface. Edwards-Trinity (Plateau) under # percent of it, below other rock. Rustler under all of it, below other rock. [TWDB aquifer maps, read DAY]
+measured: Trinity under all of it, at the surface on # percent. Hickory under all of it, below other rock. [TWDB aquifer maps, read DAY]
+## Wells nearby and the aquifer / Is the level dropping?
+Burnet, Hays, measured: Yes. In # measured Trinity wells in the county the depth to water grows by a typical # foot a year. # wells are falling and # are rising. [TWDB well measurements]
+Dallas: It is mixed. In # measured Trinity wells in the county the depth to water grows by a typical # foot a year. # wells are falling and # are rising. [TWDB well measurements]
+Bell: Yes. In # measured Trinity wells in the county the depth to water grows by a typical # feet a year. # wells are falling and # is rising. [TWDB well measurements]
+Anderson: Yes. In # measured Carrizo-Wilcox wells in the county the depth to water grows by a typical # feet a year. # wells are falling and # is rising. [TWDB well measurements]
+Aransas: Not known. Fewer than # wells in the county have been measured often enough to tell. [TWDB well measurements]
+Webb: Yes. In # measured wells in the county the depth to water grows by a typical # foot a year. # wells are falling and # are rising. [TWDB well measurements]
+Cameron: Hardly. In # measured wells in the county the depth to water grows by a typical # foot a year. # wells are falling and # are rising. [TWDB well measurements]
+Nueces: Yes. In # measured Gulf Coast wells in the county the depth to water grows by a typical # foot a year. # wells are falling and # is rising. [TWDB well measurements]
+El Paso: Yes. In # measured Hueco-Mesilla Bolson wells in the county the depth to water grows by a typical # foot a year. # wells are falling and # are rising. [TWDB well measurements]
+Reeves: Yes. In # measured Pecos Valley wells in the county the depth to water grows by a typical # foot a year. # wells are falling and # are rising. [TWDB well measurements]
+Harris: No. In # measured Gulf Coast wells in the county the depth to water shrinks by a typical # feet a year. # wells are falling and # are rising. [TWDB well measurements]
+## Wells nearby and the aquifer / How much is pumped
+Burnet, Bell, measured: ITS County pumped # acre-feet of groundwater in #, # of it from the Trinity. The State's planning number for that aquifer is # a year. [TWDB]
+Dallas: ITS County pumped # acre-feet of groundwater in #, # of it from the Woodbine. The State's planning number for that aquifer is # a year. [TWDB]
+Hays: ITS County pumped # acre-feet of groundwater in #, # of it from the Edwards (Balcones Fault Zone). The State's planning number for that aquifer is # a year. [TWDB]
+Anderson: ITS County pumped # acre-feet of groundwater in #, # of it from the Carrizo-Wilcox. The State's planning number for that aquifer is # a year. [TWDB]
+Aransas, Nueces, Harris: ITS County pumped # acre-feet of groundwater in #, # of it from the Gulf Coast. The State's planning number for that aquifer is # a year. [TWDB]
+Webb: ITS County pumped # acre-feet of groundwater in #, # of it from the Yegua-Jackson. [TWDB]
+Cameron: ITS County pumped # acre-feet of groundwater in #. [TWDB]
+El Paso: ITS County pumped # acre-feet of groundwater in #, # of it from the Hueco-Mesilla Bolson. [TWDB]
+Reeves: ITS County pumped # acre-feet of groundwater in #, # of it from the Edwards-Trinity (Plateau) and Pecos Valley. The State's planning number for those aquifers is # a year. [TWDB]
+## Wells nearby and the aquifer / Water in storage
+Burnet, Dallas, Bell, measured: About # million acre-feet in the county's Trinity, of which # million to # million could be recovered. This is not a yearly supply. [TWDB, #]
+Hays: About # million acre-feet in the county's Trinity, of which # to # million could be recovered. This is not a yearly supply. [TWDB, #]
+Anderson: About # million acre-feet in the county's Carrizo-Wilcox, of which # million to # million could be recovered. This is not a yearly supply. [TWDB, #]
+Aransas, Nueces, Harris: About # million acre-feet in the county's Gulf Coast, of which # million to # million could be recovered. This is not a yearly supply. [TWDB, #]
+Webb: About # million acre-feet in the county's Yegua-Jackson, of which # million to # million could be recovered. This is not a yearly supply. [TWDB, #]
+Reeves: About # million acre-feet in the county's Pecos Valley, of which # million to # million could be recovered. This is not a yearly supply. [TWDB, #]
+## Wells nearby and the aquifer / Groundwater contamination
+Burnet, Reeves, measured: No open case on the State's list within # miles of the edge. [TCEQ joint groundwater report, read DAY]
+Dallas, Anderson: The nearest open case on the State's list is # feet from the edge. [TCEQ joint groundwater report, read DAY]
+Bell, Hays, Webb, Cameron, Nueces, El Paso, Harris: The nearest open case on the State's list is # miles from the edge. [TCEQ joint groundwater report, read DAY]
+Aransas: The nearest open case on the State's list is # mile from the edge. [TCEQ joint groundwater report, read DAY]
+## Water company or shared system
+Burnet, Hays: Lots under # acres need a public water supply, and nobody has to bring #. The choices are to build your own system or to get a nearby # to extend its lines.
+Dallas: Ask Dallas Water Utility for water first. Find out whether a main reaches the land, what it would cost, and how many homes it can take now.
+Bell: City of Killeen has the duty to bring water to most of it. Ask what it costs to get a main here, and how many homes it can take now.
+Anderson: Lone Pine WSC and Norwood WSC have to bring water to # percent of the land, and nobody to the rest. There the choices are a well on each lot, your own system, or a nearby # that extends its lines.
+Aransas: City of Rockport has the duty to bring water to most of it. Ask what it costs to get a main here, and how many homes it can take now.
+Webb, Harris: Lots under # acre need a public water supply, and nobody has to bring #. The choices are to build your own system or to get a nearby # to extend its lines.
+Cameron: East Rio Hondo WSC has the duty to bring water to this land. Ask what it costs to get a main here, and how many homes it can take now.
+Nueces: Nueces WSC has the duty to bring water to this land. Ask what it costs to get a main here, and how many homes it can take now.
+El Paso: Ask Lower Valley Water District for water first. Find out whether a main reaches the land, what it would cost, and how many homes it can take now.
+Reeves: Madera Valley WSC has the duty to bring water to most of it. Ask what it costs to get a main here, and how many homes it can take now.
+measured: Aqua Texas Inc has to bring water to # percent of the land, and nobody to the rest. There the choices are a well on each lot, your own system, or a nearby # that extends its lines.
+## Water company or shared system / Who has to serve this land
+Burnet: Nobody. No water company holds a certificate (CCN) here, except Aqua Texas Inc over # percent at the edge (CCN #). [State utility maps (PUC), read DAY]
+Dallas: No water company holds a certificate (CCN) here. But the State's map shows the Dallas Water Utility system serving all of the tract. A city or a water district doesn't need a certificate. [State utility maps (PUC), read DAY; Water Code #]
+Bell: City of Killeen holds the certificate (CCN #) for # percent of the tract. A certificate is the right and the duty to serve. It doesn't mean a pipe is there. Nobody has the duty to serve the rest. [State utility maps (PUC), read DAY]
+Hays, Webb, Harris: Nobody. No water company holds a certificate (CCN) here. [State utility maps (PUC), read DAY]
+Anderson: Lone Pine WSC holds the certificate (CCN #) for # percent of the tract and Norwood WSC holds the certificate (CCN #) for # percent of the tract. A certificate is the right and the duty to serve. It doesn't mean a pipe is there. Nobody has the duty to serve the rest. [State utility maps (PUC), read DAY]
+Aransas: City of Rockport holds the certificate (CCN #) for # percent of the tract. A certificate is the right and the duty to serve. It doesn't mean a pipe is there. Nobody has the duty to serve the rest. [State utility maps (PUC), read DAY]
+Cameron: East Rio Hondo WSC holds the certificate (CCN #) for all of the tract. A certificate is the right and the duty to serve. It doesn't mean a pipe is there. [State utility maps (PUC), read DAY]
+Nueces: Nueces WSC holds the certificate (CCN #) for all of the tract. A certificate is the right and the duty to serve. It doesn't mean a pipe is there. [State utility maps (PUC), read DAY]
+El Paso: No water company holds a certificate (CCN) here. But the State's map shows the Lower Valley Water District system serving all of the tract. A city or a water district doesn't need a certificate. [State utility maps (PUC), read DAY; Water Code #]
+Reeves: Madera Valley WSC holds the certificate (CCN #) for # percent of the tract. A certificate is the right and the duty to serve. It doesn't mean a pipe is there. Nobody has the duty to serve the rest. [State utility maps (PUC), read DAY]
+measured: Aqua Texas Inc holds the certificate (CCN #) for # percent of the tract. A certificate is the right and the duty to serve. It doesn't mean a pipe is there. Nobody has the duty to serve the rest. [State utility maps (PUC), read DAY]
+## Water company or shared system / Neighbors with water
+Burnet: Whitewater Springs WSC (CCN #) starts # mile away; the Canyon Ridge Springs system reaches into the tract. Ask what they have to spare. [State utility maps (PUC), read DAY; TWDB service maps]
+Dallas, Aransas, Cameron, Nueces, El Paso, Reeves: No other within a mile of the edge on the State's maps. [State utility maps (PUC), read DAY; TWDB service maps]
+Bell: The US Army South Fort Cavazos system reaches into the tract. Ask what they have to spare. [State utility maps (PUC), read DAY; TWDB service maps]
+Hays: None within a mile of the edge on the State's maps. [State utility maps (PUC), read DAY; TWDB service maps]
+Anderson: The City of Palestine system serves homes # mile away. Ask what they have to spare. [State utility maps (PUC), read DAY; TWDB service maps]
+Webb: City of Laredo (CCN #) starts # mile away. Ask what they have to spare. [State utility maps (PUC), read DAY; TWDB service maps]
+Harris: Quadvest LP (CCN #) starts # mile away; Arch Utility (CCN #) starts # mile away; Rosehill Ranchettes Water System (CCN #) starts # mile away; the ITS County MUD # system serves homes # mile away; the Hamilton Estates Water system serves homes # mile away. Ask what they have to spare. [State utility maps (PUC), read DAY; TWDB service maps]
+measured: Whitewater Springs WSC (CCN #) borders the tract; the Canyon Ridge Springs system reaches into the tract. Ask what they have to spare. [State utility maps (PUC), read DAY; TWDB service maps]
+## Water company or shared system / Utility districts (MUDs)
+Burnet, measured: None covers the tract. The nearest active # is # miles from the edge. # districts within # miles are listed as inactive. A developer can ask the State to form #. It sells bonds to pay for water, sewer and drainage and repays them with a property tax. [TCEQ district map, read DAY]
+Dallas: New Park MMD, a municipal management district (MMD), covers # percent of the tract. Ask what it supplies here and what its tax is. The nearest other active # is # miles from the edge. # districts within # miles are listed as inactive. [TCEQ district map, read DAY]
+Bell: ITS County WCID #, a water control district (WCID), covers # percent of the tract. ITS County WCID #, a water control district (WCID), covers # percent of the tract. Ask what each supplies here and what its tax is. [TCEQ district map, read DAY]
+Hays: None covers the tract. # districts within # miles are listed as inactive. A developer can ask the State to form #. It sells bonds to pay for water, sewer and drainage and repays them with a property tax. [TCEQ district map, read DAY]
+Anderson: None covers the tract. # district within # miles is listed as inactive. A developer can ask the State to form #. It sells bonds to pay for water, sewer and drainage and repays them with a property tax. [TCEQ district map, read DAY]
+Aransas: None covers the tract. The nearest active # is # miles from the edge. # district within # miles is listed as inactive. A developer can ask the State to form #. It sells bonds to pay for water, sewer and drainage and repays them with a property tax. [TCEQ district map, read DAY]
+Webb, Cameron, Reeves: None covers the tract. A developer can ask the State to form #. It sells bonds to pay for water, sewer and drainage and repays them with a property tax. [TCEQ district map, read DAY]
+Nueces: South Texas Water Authority, a municipal utility district (MUD), covers all of the tract. Ask what it supplies here and what its tax is. The nearest other active # is # miles from the edge. [TCEQ district map, read DAY]
+El Paso: Lower Valley Water District, a municipal utility district (MUD), covers all of the tract. Ask what it supplies here and what its tax is. The nearest other active # is # miles from the edge. # district within # miles is listed as inactive. [TCEQ district map, read DAY]
+Harris: ITS County MUD #, a municipal utility district (MUD), covers # percent of the tract. Ask what it supplies here and what its tax is. The nearest other active # is # feet from the edge. # districts within # miles are listed as inactive. [TCEQ district map, read DAY]
+## Water company or shared system / Is the area short of water?
+Burnet, Hays, measured: Rural ITS County has # acre-feet a year against a need of # in #, and runs # short by #. Across the county, the users who run short lack # in # and # in #. [# State Water Plan data]
+Dallas, Bell, Webb, Cameron, Harris: Rural ITS County has # acre-feet a year against a need of # in #, so it runs # short. Across the county, the users who run short lack # in # and # in #. [# State Water Plan data]
+Anderson, Nueces, El Paso, Reeves: Rural ITS County has # acre-feet a year against a need of # in #, and the plan shows no shortage through #. Across the county, the users who run short lack # in # and # in #. [# State Water Plan data]
+Aransas: Rural ITS County has # acre-feet a year against a need of # in #, and the plan shows no shortage through #. No user in the county runs short in the plan. [# State Water Plan data]
+## Water company or shared system / River and lake rights
+Burnet, Dallas, Anderson: The nearest # on the map is # miles from the edge. It lets its holder keep # acre-feet in a lake for recreation. Pumping from a creek, river or lake takes a right from the State. [TCEQ, read DAY]
+Bell: The nearest # on the map is # miles from the edge. It is for farming, industry, mining, towns, homes and recreation. Pumping from a creek, river or lake takes a right from the State. [TCEQ, read DAY]
+Hays, El Paso, measured: The nearest # on the map is # mile from the edge. It lets its holder keep # acre-feet in a lake for recreation. Pumping from a creek, river or lake takes a right from the State. [TCEQ, read DAY]
+Aransas: The nearest # on the map is # miles from the edge. It lets its holder keep # acre-feet in a lake for fish farming and industry. Pumping from a creek, river or lake takes a right from the State. [TCEQ, read DAY]
+Webb, Harris: The nearest # on the map is # miles from the edge. It lets its holder keep # acre-feet in a lake for irrigation. Pumping from a creek, river or lake takes a right from the State. [TCEQ, read DAY]
+Cameron: The nearest # on the map is # miles from the edge. It lets its holder keep # acre-feet in a lake for irrigation, homes and livestock. Pumping from a creek, river or lake takes a right from the State. [TCEQ, read DAY]
+Nueces, Reeves: The nearest # on the map is # miles from the edge. It is for irrigation. Pumping from a creek, river or lake takes a right from the State. [TCEQ, read DAY]
+## Water company or shared system / Watermaster
+Burnet, Dallas, Anderson, El Paso, Reeves, Harris, measured: None. No State watermaster runs river water here. [TCEQ, read DAY]
+Bell: Yes. The State's Brazos watermaster meters and polices river water here. [TCEQ, read DAY]
+Hays, Aransas, Nueces: Yes. The State's South Texas watermaster meters and polices river water here. [TCEQ, read DAY]
+Webb, Cameron: Yes. The State's Rio Grande watermaster meters and polices river water here. [TCEQ, read DAY]
+## Water company or shared system / Springs
+Burnet, Bell, Anderson, Webb, Reeves, measured: The nearest registered spring is # miles from the edge. [USGS, read DAY]
+Dallas, Hays: The nearest registered spring is # feet from the edge. [USGS, read DAY]
+Aransas, Cameron, Nueces, El Paso, Harris: None is registered within # miles of the edge. [USGS, read DAY]
+## Water company or shared system / Water used in the county
+Burnet, Hays, Webb, Nueces, El Paso, Harris, measured: # acre-feet in #: # percent from rivers and lakes, # percent from wells and # percent reused. [TWDB]
+Dallas, Bell: # acre-feet in #: # percent from rivers and lakes, # percent reused and # percent from wells. [TWDB]
+Anderson: # acre-feet in #: # percent from wells and # percent from rivers and lakes. [TWDB]
+Aransas, Cameron: # acre-feet in #: # percent from rivers and lakes and # percent from wells. [TWDB]
+Reeves: # acre-feet in #: # percent from wells, # percent reused and # percent from rivers and lakes. [TWDB]
+## Water company or shared system / What a shared system on wells needs before the State approves it
+Burnet, Anderson, Aransas, Webb, Nueces, Reeves, measured: Homes | Lot size | Wells must make | Wells needed at # gallons a minute each | Storage
+Burnet, Anderson, Aransas, Webb, Nueces, Reeves, measured: # | half an acre | # gallons a minute | about # | # gallons
+Burnet, Anderson, Aransas, Webb, Nueces, Reeves, measured: # | # acre | # gallons a minute | about # | # gallons
+Burnet, Anderson, Aransas, Webb, Nueces, Reeves, measured: # | # acres | # gallons a minute | about # | # gallons
+Burnet, Anderson, Aransas, Webb, Cameron, Nueces, El Paso, Reeves, measured: The State asks for # gallon a minute and # gallons of storage for each home, and at least # wells once there are more than # homes. # TAC #; our arithmetic.
+Cameron, El Paso: Homes | Lot size | Wells must make | Wells needed | Storage
+Cameron, El Paso: # | half an acre | # gallons a minute | not known | # gallons
+Cameron, El Paso: # | # acre | # gallons a minute | not known | # gallons
+El Paso: # | # acres | # gallons a minute | not known | # gallons
+## Electric service
+Burnet: Pedernales Electric Cooperative is the # utility our map lists for this county, so call it first. Ask whether the land is its to serve, and then what the lines cost.
+Dallas, Bell, Hays, Anderson, Webb, Nueces, El Paso, Reeves, Harris, measured: # utilities work in this county. Find out early whose lines reach this land.
+Aransas: San Patricio Electric Cooperative is the # utility our map lists for this county, so call it first. Ask whether the land is its to serve, and then what the lines cost.
+Cameron: Magic Valley Electric Cooperative is the # utility our map lists for this county, so call it first. Ask whether the land is its to serve, and then what the lines cost.
+## Electric service / Who serves it
+Burnet: The federal map lists Pedernales Electric Cooperative (# customers) here. That map goes by whole counties, and it leaves out # large companies, AEP Texas and SWEPCO. So it can't say whose lines reach this land. [Federal utility territory map, read DAY]
+Dallas: The federal map lists Trinity Valley Electric Cooperative (# customers), Texas-New Mexico Power Company, Oncor Electric Delivery Company, Farmers Electric Cooperative (# customers) and HILCO Electric Cooperative (# customers) here. That map goes by whole counties, and it leaves out # large companies, AEP Texas and SWEPCO. So it can't say whose lines reach this land. [Federal utility territory map, read DAY]
+Bell: The federal map lists Bartlett Electric Cooperative (# customers), City of Bartlett (# customers), Pedernales Electric Cooperative (# customers), Oncor Electric Delivery Company and Heart of Texas Electric Cooperative (# customers) here. That map goes by whole counties, and it leaves out # large companies, AEP Texas and SWEPCO. So it can't say whose lines reach this land. [Federal utility territory map, read DAY]
+Hays, measured: The federal map lists Pedernales Electric Cooperative (# customers) and Bluebonnet Electric Cooperative (# customers) here. That map goes by whole counties, and it leaves out # large companies, AEP Texas and SWEPCO. So it can't say whose lines reach this land. [Federal utility territory map, read DAY]
+Anderson: The federal map lists Lyntegar Electric Cooperative (# customers), Trinity Valley Electric Cooperative (# customers), Oncor Electric Delivery Company and Houston County Electric Cooperative (# customers) here. That map goes by whole counties, and it leaves out # large companies, AEP Texas and SWEPCO. So it can't say whose lines reach this land. [Federal utility territory map, read DAY]
+Aransas: The federal map lists San Patricio Electric Cooperative (# customers) here. That map goes by whole counties, and it leaves out # large companies, AEP Texas and SWEPCO. So it can't say whose lines reach this land. [Federal utility territory map, read DAY]
+Webb: The federal map lists Medina Electric Cooperative (# customers) and Rio Grande Electric Cooperative (# customers) here. That map goes by whole counties, and it leaves out # large companies, AEP Texas and SWEPCO. So it can't say whose lines reach this land. [Federal utility territory map, read DAY]
+Cameron: The federal map lists Magic Valley Electric Cooperative (# customers) here. That map goes by whole counties, and it leaves out # large companies, AEP Texas and SWEPCO. So it can't say whose lines reach this land. [Federal utility territory map, read DAY]
+Nueces: The federal map lists Nueces Electric Cooperative (# customers) and San Patricio Electric Cooperative (# customers) here. That map goes by whole counties, and it leaves out # large companies, AEP Texas and SWEPCO. So it can't say whose lines reach this land. [Federal utility territory map, read DAY]
+El Paso: The federal map lists Rio Grande Electric Cooperative (# customers) and El Paso Electric Company (# customers) here. That map goes by whole counties, and it leaves out # large companies, AEP Texas and SWEPCO. So it can't say whose lines reach this land. [Federal utility territory map, read DAY]
+Reeves: The federal map lists Rio Grande Electric Cooperative (# customers) and Texas-New Mexico Power Company here. That map goes by whole counties, and it leaves out # large companies, AEP Texas and SWEPCO. So it can't say whose lines reach this land. [Federal utility territory map, read DAY]
+Harris: The federal map lists San Bernard Electric Cooperative (# customers), Entergy Texas (# customers) and CenterPoint Energy here. That map goes by whole counties, and it leaves out # large companies, AEP Texas and SWEPCO. So it can't say whose lines reach this land. [Federal utility territory map, read DAY]
+## Electric service / Big power lines
+Burnet, Aransas, Webb: The nearest #-kilovolt line is # miles from the middle and the nearest substation # miles. Lines that size feed substations. They don't feed houses. [Federal and open line maps]
+## Electric service / Which grid
+Burnet, Dallas, Bell, Hays, Aransas, Webb, Cameron, Nueces, Reeves, measured: ERCOT, the grid that serves most of Texas. [Public Utility Commission of Texas]
+Anderson, El Paso, Harris: The record doesn't settle it: the utilities here can be on either of # grids. Ask the # that serves the land. [Public Utility Commission of Texas]
+## Electric service / Wind and solar
+Burnet, Dallas, Bell, Anderson, Aransas, Webb, Nueces, El Paso, Harris, measured: The nearest wind turbine is # miles from the edge. The nearest solar plant is # miles away (# megawatts). [USGS and Berkeley Lab]
+Hays, Reeves: No wind turbine within # miles. The nearest solar plant is # miles away (# megawatts). [USGS and Berkeley Lab]
+Cameron: The nearest wind turbine is # feet from the edge. The nearest solar plant is # miles away (# megawatts). [USGS and Berkeley Lab]
+## Gas lines, oil lines and oil and gas
+Burnet, Dallas, Bell, Hays, Cameron, El Paso, Harris: Check for pipelines before you draw lots.
+Anderson, Aransas, Webb, Nueces, Reeves: Check for pipelines before you draw lots. Old oil or gas wells limit where houses can go.
+measured: No pipeline we measured crosses the tract, so none limits your layout.
+## Gas lines, oil lines and oil and gas / Natural gas
+Burnet, Aransas, Webb: The nearest natural gas pipeline is # feet from the middle. Ask the gas company whether anyone would extend a line to homes. A big pipeline is not a tap. [Railroad Commission of Texas pipeline map]
+## Gas lines, oil lines and oil and gas / Old oil and gas wells
+Burnet, Dallas, Bell, Hays, El Paso, Harris, measured: The State has no record of # on the tract or within half a mile. [Railroad Commission of Texas well records]
+Anderson, Aransas, Webb, Nueces, Reeves: The State has # records of a well hole on the tract and # more within half a mile. Find each # before you draw lots, because a house can't stand on an old well. [Railroad Commission of Texas well records]
+Cameron: None on the tract. The State has # record of a well hole within half a mile. [Railroad Commission of Texas well records]
+## Gas lines, oil lines and oil and gas / Orphaned wells
+Burnet, Dallas, Bell, El Paso, measured: None on the tract or within # miles of it. [Railroad Commission of Texas, read DAY]
+Hays, Anderson, Aransas, Webb, Cameron, Nueces, Reeves, Harris: None on the tract. The nearest # is # miles from the edge. [Railroad Commission of Texas, read DAY]
+## Gas lines, oil lines and oil and gas / Injection and disposal wells
+Burnet, Dallas, Bell, Hays, El Paso, measured: None on the tract or within # miles of it. [Railroad Commission of Texas, read DAY]
+Anderson, Webb, Cameron, Nueces, Harris: None on the tract. The nearest # is # miles from the edge. [Railroad Commission of Texas, read DAY]
+Aransas: None on the tract. The nearest # is # feet from the edge. [Railroad Commission of Texas, read DAY]
+Reeves: # injection or disposal wells on the tract. The nearest other # is # feet from the edge. [Railroad Commission of Texas, read DAY]
+## Gas lines, oil lines and oil and gas / Oilfield waste sites
+Burnet, Dallas, Bell, Webb, Cameron, El Paso, Harris, measured: None on the tract or within # miles of it. [Railroad Commission of Texas, read DAY]
+Hays, Anderson, Aransas, Nueces, Reeves: None on the tract. The nearest # is # miles from the edge. [Railroad Commission of Texas, read DAY]
+## Gas lines, oil lines and oil and gas / Minerals
+all: Who owns them is a title question. It isn't on any public map. [Title company]
+## Internet
+all: Ask before you promise it to buyers.
+## Internet / Fiber
+Burnet, Aransas, Webb: Spectrum reported fiber in the block around the middle, up to # megabits a second. # connected house is enough for a block to count. [FCC broadband filing, DAY]
+Dallas, Bell, Hays, Anderson, Cameron, Nueces, El Paso, Reeves, Harris, measured: The federal broadband file isn't loaded for this tract, so we have nothing to report. [FCC broadband map, not loaded]
+## Roads and traffic
+Burnet, Dallas, Bell, Hays, Anderson, Aransas, Webb, Cameron, Nueces, El Paso, Reeves, Harris: We haven't measured the frontage yet. Frontage on a map is not proof of legal access, so have the title company confirm it.
+measured: The tract has # feet on public roads. Frontage on a map is not proof of legal access, so have the title company confirm it.
+## Roads and traffic / Nearest road
+Burnet, Aransas, Webb: FM #, # feet from the middle. Frontage isn't measured yet. [TxDOT road map]
+## Roads and traffic / Driveways and entrances
+all: The State's highway department (TxDOT) issues the permits on State roads: FM, RM, SH and US. The county or city does it for its own. [TxDOT; the county]
+## Roads and traffic / Main highways
+Burnet, measured: Miles from the edge: Spur # (#), SH # (#), SH # (#), US # (#), US # (#), toll road #A (#), I-# (#). The nearest freeway exit is # miles away. [TxDOT, read DAY; OpenStreetMap]
+Dallas: Miles from the edge: I-# (#), I-#E (#), I-# (#), Spur # (#), I-# (#), US # (#), I-# (#). The nearest freeway exit is # feet away. [TxDOT, read DAY; OpenStreetMap]
+Bell: Miles from the edge: Business US #F (#), SH # (#), I-# (#), Spur # (#), SH # (#), Business US #E (#), I-# (#). The nearest freeway exit is # miles away. [TxDOT, read DAY; OpenStreetMap]
+Hays: Miles from the edge: Loop # (#), I-# (#), SH # (#), Business I-#J (#), SH # (#), SH # (#), I-# (#). The nearest freeway exit is # miles away. [TxDOT, read DAY; OpenStreetMap]
+Anderson: Miles from the edge: Loop # (#), US # (#), SH # (#), SH # (#), US # (#), Loop # (#). The nearest freeway exit is # mile away. [TxDOT, read DAY; OpenStreetMap]
+Aransas: Miles from the edge: SH # (#), Business SH #L (#), Loop # (#), SH # (#), Loop # (#), SH # (#), I-# (#). The nearest freeway exit is # miles away. [TxDOT, read DAY; OpenStreetMap]
+Webb: Miles from the edge: US # (#), SH # (#), Business US #Z (#), Loop # (#), Spur # (#), Spur # (#), I-# (#). The nearest freeway exit is # miles away. [TxDOT, read DAY; OpenStreetMap]
+Cameron: Miles from the edge: SH # (#), SH # (#), Business US #X (#), I-#E (#), Spur # (#), I-# (#), I-# (#). The nearest freeway exit is # miles away. [TxDOT, read DAY; OpenStreetMap]
+Nueces: Miles from the edge: US # (#), I-#E (#), Business US # (#), SH # (#), Business US #U (#), Business SH #C (#), I-# (#). The nearest freeway exit is # miles away. [TxDOT, read DAY; OpenStreetMap]
+El Paso: Miles from the edge: I-# (#), SH # (#), toll road # (#), Loop # (#), toll road # (#), toll road # (#), I-# (#). The nearest freeway exit is # mile away. [TxDOT, read DAY; OpenStreetMap]
+Reeves: Miles from the edge: SH # (#), I-# (#), US # (#), Business I-#B (#), I-# (#), Business I-#F (#). The nearest freeway exit is # miles away. [TxDOT, read DAY; OpenStreetMap]
+Harris: Miles from the edge: SH # (#), US # (#), Business US #H (#), Business US #L (#), SH # (#), toll road # (#), I-# (#). The nearest freeway exit is # mile away. [TxDOT, read DAY; OpenStreetMap]
+## Roads and traffic / Weak or low bridges
+Burnet, Hays, Webb, Cameron, El Paso, Reeves, measured: None closed, load-posted or low within # miles of the edge. [National Bridge Inventory]
+Dallas: # bridges within # miles are closed, posted with a load limit or low. The nearest is # mile from the edge, over I-# US # Dart Rail. Check the route for trucks. [National Bridge Inventory]
+Bell: # bridges within # miles are closed, posted with a load limit or low. The nearest is # mile from the edge, over storm drainage. Check the route for trucks. [National Bridge Inventory]
+Anderson: # bridge within # miles is closed, posted with a load limit or low. It is # miles from the edge, over Wolf Creek. Check the route for trucks. [National Bridge Inventory]
+Aransas: # bridge within # miles is closed, posted with a load limit or low. It is # miles from the edge, over Neptune Harbor Canal. Check the route for trucks. [National Bridge Inventory]
+Nueces: # bridges within # miles are closed, posted with a load limit or low. The nearest is # miles from the edge, over Petronila Creek. Check the route for trucks. [National Bridge Inventory]
+Harris: # bridges within # miles are closed, posted with a load limit or low. The nearest is # miles from the edge, over Lake Apache Spillway. Check the route for trucks. [National Bridge Inventory]
+## Roads and traffic / Low-water crossings
+Burnet, Dallas, Anderson, measured: # low-water crossings within # miles of the edge. The nearest is # miles away. They flood in hard rain. [Regional flood plans, #]
+Bell, El Paso: # low-water crossings within # miles of the edge. The nearest is on the tract. They flood in hard rain. [Regional flood plans, #]
+Hays, Harris: # low-water crossings within # miles of the edge. The nearest is # mile away. They flood in hard rain. [Regional flood plans, #]
+Aransas, Webb, Cameron, Nueces, Reeves: None is mapped within # miles of the edge. [Regional flood plans, #]
+## Roads and traffic / Railroad
+Burnet, Aransas, Nueces, measured: A branch line runs # miles from the edge. The nearest road crossing is # miles away. [Federal Railroad Administration]
+Dallas: A main line runs # feet from the edge. The nearest road crossing is # feet away. [Federal Railroad Administration]
+Bell, Hays, Anderson, Webb, Cameron, El Paso, Harris: A main line runs # miles from the edge. The nearest road crossing is # miles away. [Federal Railroad Administration]
+Reeves: A main line crosses or touches the tract. The nearest road crossing is # feet away. [Federal Railroad Administration]
+## Roads and traffic / Airports
+Burnet, Dallas, Bell, Hays, Anderson, Aransas, Cameron, Nueces, Harris, measured: Miles from the edge: A PLACE (#), A PLACE (#), A PLACE (#), A PLACE (#). [TxDOT]
+Webb, Reeves: Miles from the edge: A PLACE (#). [TxDOT]
+El Paso: Miles from the edge: A PLACE (#), A PLACE (#), A PLACE (#). [TxDOT]
+## Roads and traffic / Evacuation route
+Burnet, Dallas, Hays, Anderson, Cameron, Nueces, Harris, measured: The nearest hurricane evacuation route is # miles from the middle. [TxDOT]
+Aransas, Webb: The nearest hurricane evacuation route is # mile from the middle. [TxDOT]
+## Roads and traffic / Vehicles a day
+all: Counting spot | Miles from the edge | # | # | # | #
+Burnet, Hays, measured: RM # | # | # | # | # | #
+Burnet, measured: Business FM #J | # | not counted | # | # | #
+Burnet, measured: Spur # | # | # | # | # | #
+all: TxDOT yearly counts. The file was read DAY.
+Dallas: A STREET | # | not counted | # | not counted | #
+Dallas: A STREET | # | not counted | not counted | not counted | #
+Bell: #th | # | not counted | not counted | # | #
+Bell, Hays, Webb, Harris: A STREET | # | not counted | # | # | #
+Bell: A local road | # | not counted | # | # | #
+Bell, Anderson, Aransas, Cameron, Nueces, El Paso, Reeves, Harris: FM # | # | # | # | # | #
+Hays: RM # | # | not counted | not counted | not counted | #
+Hays, Anderson, Aransas, Nueces, El Paso, Reeves: SH # | # | # | # | # | #
+Anderson: Loop # | # | # | # | # | #
+Anderson, Webb: US # | # | # | # | # | #
+Aransas: Loop # | # | not counted | # | # | #
+Aransas: Business SH #L | # | # | # | # | #
+Webb, Harris: A STREET | # | not counted | not counted | # | #
+Cameron: FM # | # | not counted | # | # | #
+Nueces: US # | # | not counted | not counted | not counted | #
+Nueces: Business US #U | # | # | # | # | #
+El Paso: I-# | # | # | # | # | #
+El Paso: FM # | # | not counted | not counted | # | #
+Reeves: FM # | # | not counted | not counted | not counted | #
+Harris: SH # | # | not counted | not counted | # | #
+Harris: US # | # | not counted | not counted | # | #
+## Next door
+all: Drive the fence before you buy. Maps miss what a neighbor built last year.
+## Next door / Parks, refuges and easements
+Burnet, Aransas, Webb: None on the map at the middle of the tract. [USGS Protected Areas Database]
+## Next door / Towers
+Burnet, Cameron, El Paso, Harris: The nearest stand # miles away (# feet), # miles away (# feet) and # miles away (# feet). [FAA obstacle file, read DAY]
+Dallas: The nearest stand # feet away (# feet), # feet away (# feet) and # feet away (# feet). [FAA obstacle file, read DAY]
+Bell, Nueces, measured: The nearest stand # mile away (# feet), # miles away (# feet) and # miles away (# feet). [FAA obstacle file, read DAY]
+Hays: The nearest stand # feet away (# feet), # miles away (# feet) and # miles away (# feet). [FAA obstacle file, read DAY]
+Anderson: # stands on the tract (# feet). Ask for its lease and its easements. Others stand # mile away (# feet), # mile away (# feet) and # mile away (# feet). [FAA obstacle file, read DAY]
+Aransas: The nearest stand # miles away (# feet) and # miles away (# feet). [FAA obstacle file, read DAY]
+Webb: The nearest stand # mile away (# feet), # mile away (# feet) and # miles away (# feet). [FAA obstacle file, read DAY]
+Reeves: The nearest stands # mile away (# feet). [FAA obstacle file, read DAY]
+## Next door / Height limit
+Burnet, Dallas, Bell, Hays, Anderson, Webb, Cameron, Nueces, El Paso, Reeves, Harris, measured: Anything taller than about # feet needs a notice to the FAA. [# CFR #]
+Aransas: Aransas airport is # mile away. This close, almost any building needs a notice to the FAA first. [# CFR #]
+## Next door / Quarries
+Burnet, measured: The nearest active # is # miles from the edge: limestone, # acres. [TCEQ quarry register, read DAY]
+Dallas: The nearest active # is # miles from the edge: sand and soil, # acres. [TCEQ quarry register, read DAY]
+Bell, Anderson: No active # within # miles of the edge. [TCEQ quarry register, read DAY]
+Hays, Cameron, Nueces: The nearest active # is # miles from the edge: soil, # acres. [TCEQ quarry register, read DAY]
+Aransas: The nearest active # is # miles from the edge: sand, # acres. [TCEQ quarry register, read DAY]
+Webb: The nearest active # is # miles from the edge: # acres. [TCEQ quarry register, read DAY]
+El Paso, Harris: The nearest active # is # miles from the edge: gravel, sand and soil, # acres. [TCEQ quarry register, read DAY]
+Reeves: The nearest active # is # miles from the edge: gravel and sand, # acres. [TCEQ quarry register, read DAY]
+## Wildlife, wetlands and history
+Burnet, Bell, Hays, Aransas, Webb, Cameron, Nueces, El Paso, Reeves, Harris: Nothing here is mapped as a stop sign, but the maps are thin. Walk the land with someone who knows.
+Dallas: The land touches a place on the National Register. Ask the Texas Historical Commission what that means for your plans. The maps are thin, so walk the land with someone who knows.
+Anderson, measured: A cemetery is mapped on the tract. Have the surveyor mark it before anyone draws lots. The maps are thin, so walk the land with someone who knows.
+## Wildlife, wetlands and history / Mapped critical habitat
+Burnet, Dallas, Bell, Anderson, Webb, Cameron, Nueces, El Paso, Reeves, Harris, measured: None on the tract or within # miles of it. [U.S. Fish and Wildlife Service, read DAY]
+Hays: None on the tract. The nearest is # mile away, for the Comal Springs dryopid beetle. [U.S. Fish and Wildlife Service, read DAY]
+Aransas: None on the tract. The nearest is # miles away, for the whooping crane. [U.S. Fish and Wildlife Service, read DAY]
+## Wildlife, wetlands and history / Protected animals and plants
+all: Our maps don't show where they live outside mapped habitat. Clearing the habitat of a listed species can take a federal permit. A biologist's survey shows whether there is any. [Endangered Species Act]
+## Wildlife, wetlands and history / Wetlands
+Burnet, Aransas, Webb: The nearest mapped # is # feet from the middle. Filling any can take an Army Corps permit. [National Wetlands Inventory]
+measured: # acres mapped. Filling any of it can take an Army Corps permit. [National Wetlands Inventory]
+## Wildlife, wetlands and history / Historic places
+Burnet, Bell, Hays, Anderson, Aransas, Webb, Cameron, Nueces, El Paso, Reeves, Harris, measured: None on the National Register within a mile of the middle. Archeological sites are kept off the public map. [National Park Service]
+Dallas: The middle of the tract lies in or at the edge of a place on the National Register. Archeological sites are kept off the public map. [National Park Service]
+## Wildlife, wetlands and history / Cemeteries
+Burnet: # is mapped # mile outside the edge. [USGS place names]
+Dallas, Bell: # is mapped # feet outside the edge. Map points are rough, so have the surveyor find its real edge. [USGS place names]
+Hays, Webb, El Paso, Reeves: None is mapped on the tract or within # miles of it. [USGS place names]
+Anderson, measured: # is mapped on the tract. Graves keep their ground, and families keep the right to reach them. Map points are rough, so have the surveyor find its real edge. [USGS place names; Health & Safety Code #, #]
+Aransas, Cameron, Nueces, Harris: # is mapped # miles outside the edge. [USGS place names]
+## Wildlife, wetlands and history / Edwards Aquifer rules
+Burnet, Dallas, Bell, Anderson, Aransas, Webb, Cameron, Nueces, El Paso, Reeves, Harris, measured: Do not apply. The tract is outside every Edwards zone. [TCEQ, read DAY]
+Hays: All of the tract lies in the aquifer's recharge zone. See the State's Edwards plan above. [TCEQ, read DAY]
+## Schools and services
+Burnet, Nueces, Reeves, measured: # school districts split the tract, so lots across the line will pay different taxes and go to different schools. Fire response is a long drive.
+Dallas, Bell, Hays, Anderson, Aransas, Harris: A fire station is close.
+Webb, Cameron: Fire response is a long drive.
+El Paso: # school districts split the tract, so lots across the line will pay different taxes and go to different schools. A fire station is close.
+## Schools and services / School districts
+Burnet, Nueces, El Paso, Reeves: ITS ISD # percent and ITS ISD # percent. [Census district maps]
+measured: ITS ISD # percent, ITS ISD # percent and ITS ISD # percent. [Census district maps]
+## Schools and services / Ratings
+Burnet: ITS ISD: C, # out of #, # students. ITS ISD: C, # out of #, # students. [Texas Education Agency, #-#]
+Dallas, Hays, Cameron: ITS ISD: B, # out of #, # students. [Texas Education Agency, #-#]
+Bell, Anderson, Aransas, Harris: ITS ISD: C, # out of #, # students. [Texas Education Agency, #-#]
+Webb: ITS ISD: A, # out of #, # students. [Texas Education Agency, #-#]
+Nueces, Reeves: ITS ISD: D, # out of #, # students. ITS ISD: B, # out of #, # students. [Texas Education Agency, #-#]
+El Paso: ITS ISD: C, # out of #, # students. ITS ISD: B, # out of #, # students. [Texas Education Agency, #-#]
+measured: ITS ISD: C, # out of #, # students. ITS ISD: C, # out of #, # students. ITS ISD: B, # out of #, # students. [Texas Education Agency, #-#]
+## Schools and services / Nearest schools
+Burnet, Dallas, Hays, Anderson, Aransas, Webb, Cameron, Nueces, El Paso, Reeves, Harris, measured: Miles from the edge: A PLACE (#), A PLACE (#), A PLACE (#). [USGS, read DAY]
+Bell: Miles from the edge: A PLACE (under #), A PLACE (#), A PLACE (#). [USGS, read DAY]
+## Schools and services / Fire stations
+Burnet, Bell, Hays, Anderson, Aransas, Webb, Cameron, Nueces, El Paso, Reeves, Harris, measured: Miles from the edge: A PLACE (#), A PLACE (#), A PLACE (#). The federal map can miss volunteer stations. [USGS, read DAY]
+Dallas: Miles from the edge: A PLACE (under #), A PLACE (#), A PLACE (#). The federal map can miss volunteer stations. [USGS, read DAY]
+## Schools and services / Hospitals
+Burnet, Dallas, Bell, Hays, Anderson, Aransas, Webb, Cameron, Nueces, El Paso, Harris, measured: Miles from the edge: A PLACE (#), A PLACE (#), A PLACE (#). [USGS, read DAY]
+Reeves: Miles from the edge: A PLACE (#). [USGS, read DAY]
+## Taxes and market
+Burnet, Aransas, Webb: The land is probably taxed as open space now. When you turn it into lots, the county collects # years of the taxes that were saved.
+Dallas, Bell, Hays, Anderson, Cameron, Nueces, El Paso, Reeves, Harris, measured: Check how the land is taxed now. Open-space land that becomes lots owes # years of saved taxes.
+## Taxes and market / Tax rate
+Burnet, Nueces, El Paso, Reeves: Per $# of value in #: ITS County # plus ITS ISD #, # percent together. In the ITS ISD part the school rate is #. Emergency, hospital, water and other districts come on top. [Texas Comptroller, # rates]
+Dallas: Per $# of value in #: ITS County # plus ITS ISD # plus the city of Dallas #, # percent together. Emergency, hospital, water and other districts come on top. [Texas Comptroller, # rates]
+Bell: Per $# of value in #: ITS County # plus ITS ISD #, # percent together. The part inside Killeen pays the city's # on top. Emergency, hospital, water and other districts come on top. [Texas Comptroller, # rates]
+Hays, Anderson, Webb, Cameron, Harris: Per $# of value in #: ITS County # plus ITS ISD #, # percent together. Emergency, hospital, water and other districts come on top. [Texas Comptroller, # rates]
+Aransas: Per $# of value in #: ITS County # plus ITS ISD #, # percent together. The part inside Rockport pays the city's # on top. Emergency, hospital, water and other districts come on top. [Texas Comptroller, # rates]
+measured: Per $# of value in #: ITS County # plus ITS ISD #, # percent together. In the ITS ISD part the school rate is #. In the ITS ISD part the school rate is #. Emergency, hospital, water and other districts come on top. [Texas Comptroller, # rates]
+## Taxes and market / On the tax roll
+Burnet, Aransas, Webb: Land $#, improvements $#. These are the appraisal district's figures for taxes. They are not a price. [Tax roll]
+## Taxes and market / Land use on the roll
+Burnet, Aransas, Webb: State code D#, open-space land taxed on what it can grow; D#, farm and ranch buildings on open-space land. Confirm the land's status with the appraisal district. [Tax roll]
+## Taxes and market / Rollback tax
+all: When open-space land changes use, the owner owes the tax that was saved in each of the last # years, only on the part that changes. It becomes a lien on that land. [Tax Code #]
+## Taxes and market / Homes in the county
+all: # lived in, # percent by their owners. Half are worth more than $#. Half were built after #. The typical household earns $# a year. [U.S. Census, # to #]
+## Taxes and market / House prices in the county
+Burnet, Dallas, Bell, Hays, Aransas, measured: Down # percent since #, up # percent since # and up # percent since #, as of #. [Federal Housing Finance Agency]
+Anderson, Webb, Cameron, Nueces, El Paso, Harris: Up # percent since #, up # percent since # and up # percent since #, as of #. [Federal Housing Finance Agency]
+Reeves: The federal house price index has no figure for this county. [Federal Housing Finance Agency]
+## Taxes and market / New houses permitted
+all: # in #, # in #, # in #, whole county. [Census Building Permits Survey]
+## Taxes and market / Farms in the county
+all: # farms and ranches on # acres in #. [USDA Census of Agriculture]
+## Taxes and market / Rural home loans
+Burnet, Hays, Anderson, Aransas, Webb, Cameron, Nueces, El Paso, Reeves, Harris, measured: The area is eligible for USDA rural housing programs. [USDA]
+Dallas, Bell: This area is too built up for USDA rural housing loans. [USDA]
+## Taxes and market / Tax-credit areas
+Burnet, Anderson, Webb, Cameron, Nueces, El Paso, Harris, measured: None. It is not an Opportunity Zone. [U.S. Treasury, read DAY]
+Dallas, Bell, Hays, Reeves: # percent of the tract is a federal Opportunity Zone. [U.S. Treasury, read DAY]
+Aransas: All of the tract is a federal Opportunity Zone. [U.S. Treasury, read DAY]
+## Flooding and storm water
+Burnet, Dallas, Bell, Hays, Anderson, Aransas, Webb, Cameron, Nueces, El Paso, Reeves, Harris: Read this with the floodplain figures above. Size the drainage for a big storm and keep houses well above the creeks.
+measured: Little of the tract is in the floodplain, but storms still have to be planned for. Size the drainage for a big storm and keep houses well above the creeks.
+## Flooding and storm water / Drainage
+Burnet: The nearest creek on the map is Chalk Knob Branch, # mile from the middle. The land drains through the Austin-Travis Lakes watershed. [USGS]
+Dallas: The land drains through the Upper Trinity watershed. [USGS]
+Bell: The land drains through the Leon watershed. [USGS]
+Hays: The land drains through the San Marcos watershed. [USGS]
+Anderson: The land drains through the Upper Neches and Lower Trinity-Tehuacana watersheds. [USGS]
+Aransas: The nearest creek on the map is Chalk Knob Branch, # mile from the middle. The land drains through the Aransas Bay watershed. [USGS]
+Webb: The nearest creek on the map is Chalk Knob Branch, # mile from the middle. The land drains through the San Ambrosia-Santa Isabel and International Falcon Reservoir watersheds. [USGS]
+Cameron: The land drains through the South Laguna Madre watershed. [USGS]
+Nueces: The land drains through the Baffin Bay watershed. [USGS]
+El Paso: The land drains through the Rio Grande-Fort Quitman watershed. [USGS]
+Reeves: The land drains through the Toyah and Salt Draw watersheds. [USGS]
+Harris: The land drains through the Spring watershed. [USGS]
+measured: The land drains through the Austin-Travis Lakes watershed. [USGS]
+## Flooding and storm water / Design storms, 24 hours
+all: #-year # inches, #-year #, #-year #. Engineers size ditches, culverts and ponds for these. [NOAA Atlas #]
+## Flooding and storm water / Floods nearby
+Burnet, measured: # flood report within # miles of the middle since #, with # death. It was on DAY. [NOAA Storm Events]
+Dallas: # flood reports within # miles of the middle since #, with # death. The latest was on DAY. [NOAA Storm Events]
+Bell: # flood reports within # miles of the middle since #, with # deaths. The latest was on DAY. [NOAA Storm Events]
+Hays, Anderson, Aransas, Cameron, Nueces, El Paso: # flood report within # miles of the middle since #. It was on DAY. [NOAA Storm Events]
+Reeves: # flood reports within # miles of the middle since #. The latest was on DAY. [NOAA Storm Events]
+## Flooding and storm water / County record
+Burnet, Dallas, Bell, Hays, Anderson, Nueces, El Paso, Harris, measured: # flood events in # storms since #, with # deaths. The latest was on DAY. [NOAA Storm Events]
+Aransas, Cameron, Reeves: # flood events in # storms since #. The latest was on DAY. [NOAA Storm Events]
+Webb: # flood events in # storms since #, with # death. The latest was on DAY. [NOAA Storm Events]
+## Flooding and storm water / Flash-flood index
+Burnet, Reeves, measured: # on a scale of # to #, the State's low class. [TWDB, provisional]
+## Flooding and storm water / Flood insurance
+Burnet, measured: ITS County has been in the federal flood insurance program since #. Its rating is #, which gives no discount. [FEMA]
+Dallas: Dallas has been in the federal flood insurance program since #. Its rating is #, which takes # percent off in the floodplain. [FEMA]
+Bell: Killeen has been in the federal flood insurance program since #. It has no rating, so buyers get no discount. [FEMA]
+Hays, Anderson, Aransas, Webb, Cameron, Nueces, El Paso: ITS County has been in the federal flood insurance program since #. It has no rating, so buyers get no discount. [FEMA]
+Reeves: ITS County is not in the federal flood insurance program. Buyers can't get federal flood insurance, and lenders may refuse land in the floodplain. [FEMA]
+Harris: ITS County has been in the federal flood insurance program since #. Its rating is #, which takes # percent off in the floodplain. [FEMA]
+## Flooding and storm water / Building in the floodplain
+Burnet, Hays, Anderson, Aransas, Webb, Cameron, Nueces, El Paso, Reeves, Harris, measured: Takes a floodplain permit from the county before you start. [# CFR #]
+Dallas, Bell: Takes a floodplain permit from the city before you start. [# CFR #]
+## Flooding and storm water / Dams
+Burnet: # dams within # miles. The nearest is # miles from the edge on Belvin Creek (# feet high, low hazard). Check whether the land is below #. [National Inventory of Dams, read DAY]
+Dallas: # dams within # miles. The nearest is # miles from the edge on a tributary of the Trinity River (# feet high, high hazard). Check whether the land is below #. [National Inventory of Dams, read DAY]
+Bell: # dams within # miles, # of them on the tract, on Long Branch (# feet high, high hazard). Check whether the land is below #. [National Inventory of Dams, read DAY]
+Hays: # dams within # miles. The nearest is # mile from the edge on Sycamore Creek (# feet high, low hazard). The nearest # rated high hazard, where a failure would likely kill, is # miles away. Check whether the land is below #. [National Inventory of Dams, read DAY]
+Anderson: # dams within # miles. The nearest is # miles from the edge on a tributary of Basset Creek (# feet high, high hazard). Check whether the land is below #. [National Inventory of Dams, read DAY]
+Aransas: # dam within # miles. It is # miles from the edge (# feet high, low hazard). Check whether the land is below #. [National Inventory of Dams, read DAY]
+Webb: # dams within # miles. The nearest is # mile from the edge on a tributary of Tios Creek (# feet high, low hazard). Check whether the land is below #. [National Inventory of Dams, read DAY]
+Cameron: # dams within # miles. The nearest is # miles from the edge on Resaca De La Fresnos (# feet high, low hazard). Check whether the land is below #. [National Inventory of Dams, read DAY]
+Nueces, Reeves: None within # miles of the edge. [National Inventory of Dams, read DAY]
+El Paso: # dams within # miles, # of them on the tract. The riskiest is on San Felipe Arroyo (# feet high, low hazard). The nearest # rated high hazard, where a failure would likely kill, is # mile away. Check whether the land is below #. [National Inventory of Dams, read DAY]
+Harris: # dams within # miles. The nearest is # miles from the edge beside Little Cypress Creek (# feet high, low hazard). The nearest # rated high hazard, where a failure would likely kill, is # miles away. Check whether the land is below #. [National Inventory of Dams, read DAY]
+measured: # dams within # miles. The nearest is # mile from the edge on Belvin Creek (# feet high, low hazard). Check whether the land is below #. [National Inventory of Dams, read DAY]
+## Flooding and storm water / Levees
+Burnet, Bell, Hays, Anderson, Aransas, Webb, Cameron, Nueces, El Paso, Reeves, Harris, measured: None within # miles of the middle. [Army Corps of Engineers]
+Dallas: The middle of the tract lies behind a levee. Ask who keeps it up and what FEMA says of it. [Army Corps of Engineers]
+## Flooding and storm water / Polluted streams
+Burnet, Webb, El Paso, Reeves, measured: None on the State's list within # miles of the middle. [TCEQ, #]
+Dallas: On the State's list of polluted waters: Upper Trinity River, # miles from the middle. [TCEQ, #]
+Bell: On the State's list of polluted waters: Long Branch, # feet from the middle. [TCEQ, #]
+Hays: On the State's list of polluted waters: Upper Blanco River, # mile from the middle. [TCEQ, #]
+Anderson: On the State's list of polluted waters: Bassett Creek, # miles from the middle. [TCEQ, #]
+Aransas: On the State's list of polluted waters: Copano Bay/Port Bay/Mission Bay, at the middle. [TCEQ, #]
+Cameron: On the State's list of polluted waters: Drainage ditches flowing into Lower Laguna Madre, # miles from the middle. [TCEQ, #]
+Nueces: On the State's list of polluted waters: Petronila Creek Above Tidal, # mile from the middle. [TCEQ, #]
+Harris: On the State's list of polluted waters: Little Cypress Creek, # miles from the middle. [TCEQ, #]
+## Weather, fire and earthquakes
+Burnet, Aransas, Reeves, measured: Expect hail, dry spells and brush to clear around houses. The federal index rates no hazard high here.
+Dallas: Plan for flooding, heat waves and hail. The federal index rates them high here.
+Bell: Plan for lightning, tornadoes and cold waves. The federal index rates them high here.
+Hays: Plan for tornadoes, hail and lightning. The federal index rates them high here.
+Anderson: Plan for tornadoes, strong winds and ice storms. The federal index rates them high here.
+Webb: Plan for cold waves and heat waves. The federal index rates them high here.
+Cameron: Plan for hurricanes, cold waves and heat waves. The federal index rates them high here.
+Nueces: Plan for hurricanes, cold waves and flooding. The federal index rates them high here.
+El Paso: Plan for hail, lightning and winter weather. The federal index rates them high here.
+Harris: Plan for flooding, hurricanes and tornadoes. The federal index rates them high here.
+## Weather, fire and earthquakes / Rain
+Burnet, Hays, Nueces, measured: About # inches in a normal year. The wettest months are May, September and October. [PRISM]
+Dallas, Bell, Anderson, Harris: About # inches in a normal year. The wettest months are May, June and October. [PRISM]
+Aransas, Cameron: About # inches in a normal year. The wettest months are June, September and October. [PRISM]
+Webb: About # inches in a normal year. The wettest months are May, June and September. [PRISM]
+El Paso, Reeves: About # inches in a normal year. The wettest months are July, August and September. [PRISM]
+## Weather, fire and earthquakes / Evaporation
+all: A pond loses about # inches a year. [TWDB]
+## Weather, fire and earthquakes / Drought
+Burnet, measured: Half the county or more has been in at least moderate drought in # percent of the weeks since #. On DAY, # percent of the county was abnormally dry and none was in drought. [U.S. Drought Monitor]
+Dallas, Bell, Hays, Anderson, Webb, Harris: Half the county or more has been in at least moderate drought in # percent of the weeks since #. On DAY, # percent of the county was in drought. [U.S. Drought Monitor]
+Aransas, Cameron, Nueces, El Paso, Reeves: Half the county or more has been in at least moderate drought in # percent of the weeks since #. On DAY, none of the county was in drought. [U.S. Drought Monitor]
+## Weather, fire and earthquakes / Nearest lake
+Burnet, measured: Lake Marble Falls, # miles from the middle, # percent full on DAY. [TWDB]
+Dallas: Mountain Creek Lake, # miles from the middle, # percent full on DAY. [TWDB]
+Bell: Stillhouse Hollow Lake, # miles from the middle, # percent full on DAY. [TWDB]
+Hays: Canyon Lake, # miles from the middle, # percent full on DAY. [TWDB]
+Anderson: Lake Jacksonville, # miles from the middle, # percent full on DAY. [TWDB]
+Aransas, Webb, Cameron, El Paso, Reeves: None of the water-supply lakes that the State measures lies within # miles of the middle. [TWDB]
+Nueces: Lake Corpus Christi, # miles from the middle, # percent full on DAY. [TWDB]
+Harris: Addicks Reservoir, # miles from the middle. [TWDB]
+## Weather, fire and earthquakes / Hail
+all: # reports within # miles of the middle since #. The largest stone was # inches. [NOAA]
+## Weather, fire and earthquakes / Wind and tornadoes
+Burnet, Bell, Anderson, measured: # damaging-wind reports since # and # tornado tracks since #, all within # miles of the middle. The closest passed # mile from it in #. [NOAA]
+Dallas, Hays, Aransas, Cameron, Nueces, Reeves, Harris: # damaging-wind reports since # and # tornado tracks since #, all within # miles of the middle. The closest passed # miles from it in #. [NOAA]
+Webb: # damaging-wind reports since # and no tornado tracks since #, all within # miles of the middle. [NOAA]
+El Paso: # damaging-wind reports since # and # tornado track since #, all within # miles of the middle. The closest passed # miles from it in #. [NOAA]
+## Weather, fire and earthquakes / Wildfire
+Burnet, Aransas, Webb: Federal rating at the middle: low. [U.S. Forest Service, #]
+## Weather, fire and earthquakes / All natural hazards together
+Burnet, Aransas, measured: The county rates “relatively low” among all U.S. counties, at # out of # on the federal index. [FEMA National Risk Index]
+Dallas: The county rates “very high” among all U.S. counties, at # out of # on the federal index. Inland flooding, heat wave, hail, tornado and cold wave rate high. [FEMA National Risk Index]
+Bell: The county rates “relatively moderate” among all U.S. counties, at # out of # on the federal index. Lightning, tornado, cold wave, hail and winter weather rate high. [FEMA National Risk Index]
+Hays: The county rates “relatively moderate” among all U.S. counties, at # out of # on the federal index. Tornado, hail, lightning, strong wind and winter weather rate high. [FEMA National Risk Index]
+Anderson: The county rates “relatively low” among all U.S. counties, at # out of # on the federal index. Tornado, strong wind and ice storm rate high. [FEMA National Risk Index]
+Webb: The county rates “relatively moderate” among all U.S. counties, at # out of # on the federal index. Cold wave and heat wave rate high. [FEMA National Risk Index]
+Cameron: The county rates “relatively high” among all U.S. counties, at # out of # on the federal index. Hurricane, cold wave, heat wave, hail and strong wind rate high. [FEMA National Risk Index]
+Nueces: The county rates “relatively high” among all U.S. counties, at # out of # on the federal index. Hurricane, cold wave, inland flooding, tornado and heat wave rate high. [FEMA National Risk Index]
+El Paso: The county rates “relatively high” among all U.S. counties, at # out of # on the federal index. Hail, lightning, winter weather, inland flooding and heat wave rate high. [FEMA National Risk Index]
+Reeves: The county rates “very low” among all U.S. counties, at # out of # on the federal index. [FEMA National Risk Index]
+Harris: The county rates “very high” among all U.S. counties, at # out of # on the federal index. Inland flooding, hurricane, tornado, cold wave and heat wave rate high. [FEMA National Risk Index]
+## Weather, fire and earthquakes / Earthquakes
+Burnet, Dallas, El Paso, Reeves, measured: # earthquakes on file within # miles of the middle, the largest of magnitude #. [USGS, read DAY]
+Bell, Hays, Anderson, Aransas, Webb, Cameron, Harris: No earthquakes on file within # miles of the middle. [USGS, read DAY]
+Nueces: # earthquake on file within # miles of the middle, the largest of magnitude #. [USGS, read DAY]
+## Weather, fire and earthquakes / Radon
+Burnet, Dallas, Bell, Hays, Anderson, Aransas, Webb, Cameron, Nueces, El Paso, Harris, measured: Low zone. [EPA]
+Reeves: Middle zone. [EPA]
+## Weather, fire and earthquakes / Air rules
+Burnet, Bell, Hays, Aransas, Webb, Cameron, Nueces, Reeves, measured: The area meets every federal air standard. [EPA, read DAY]
+Dallas, Harris: The tract lies in a federal nonattainment area for #-hour ozone. That mostly touches large plants, not homes. [EPA, read DAY]
+Anderson: The tract lies in a federal nonattainment area for sulfur dioxide. That mostly touches large plants, not homes. [EPA, read DAY]
+El Paso: The tract lies in a federal nonattainment area for dust (PM-#) and #-hour ozone. That mostly touches large plants, not homes. [EPA, read DAY]
+## Contamination and unwanted neighbors
+Burnet, Hays, Cameron, Nueces, El Paso, Reeves, Harris, measured: Nothing listed is close by. This is a first look and not an environmental study. A lender will want a Phase I.
+Dallas: # things near the fence need a look: a registered tank site, a reported tank leak, a cleanup site and a corrective-action site. This is a first look and not an environmental study. A lender will want a Phase I.
+Bell: # things near the fence need a look: a registered tank site and a reported tank leak. This is a first look and not an environmental study. A lender will want a Phase I.
+Anderson: # things near the fence need a look: a reported tank leak and a corrective-action site. This is a first look and not an environmental study. A lender will want a Phase I.
+Aransas: # thing near the fence needs a look: a cleanup site. This is a first look and not an environmental study. A lender will want a Phase I.
+Webb: # thing near the fence needs a look: a reported tank leak. This is a first look and not an environmental study. A lender will want a Phase I.
+## Contamination and unwanted neighbors / Fuel tanks
+Burnet, Hays, Anderson, Aransas, Webb, Cameron, Nueces, Harris: The nearest # is # miles from the edge. The State's map leaves out tank sites it has no position for, so ask locally too. [TCEQ, read DAY]
+Dallas: The nearest # is # feet from the edge. The State's map leaves out tank sites it has no position for, so ask locally too. [TCEQ, read DAY]
+Bell, El Paso, measured: The nearest # is # mile from the edge. The State's map leaves out tank sites it has no position for, so ask locally too. [TCEQ, read DAY]
+Reeves: None within # miles of the edge. The State's map leaves out tank sites it has no position for, so ask locally too. [TCEQ, read DAY]
+## Contamination and unwanted neighbors / Leaking tanks
+Burnet, Hays, Aransas, Cameron, Nueces, Harris, measured: The nearest # is # miles from the edge. [TCEQ, read DAY]
+Dallas: # reported tank leaks on the tract. The nearest other # is # feet from the edge. [TCEQ, read DAY]
+Bell: # reported tank leak on the tract. The nearest other # is # feet from the edge. [TCEQ, read DAY]
+Anderson: The nearest # is # feet from the edge. [TCEQ, read DAY]
+Webb, El Paso: The nearest # is # mile from the edge. [TCEQ, read DAY]
+Reeves: None within # miles of the edge. [TCEQ, read DAY]
+## Contamination and unwanted neighbors / Voluntary cleanups
+Burnet, Bell, Hays, Anderson, Webb, Cameron, Nueces, El Paso, Harris, measured: The nearest # is # miles from the edge. [TCEQ, read DAY]
+Dallas: # cleanup site on the tract. The nearest other # is # feet from the edge. [TCEQ, read DAY]
+Aransas: # cleanup site on the tract. The nearest other # is # miles from the edge. [TCEQ, read DAY]
+Reeves: None within # miles of the edge. [TCEQ, read DAY]
+## Contamination and unwanted neighbors / Industrial cleanups
+Burnet, Bell, Hays, Webb, Cameron, Nueces, El Paso, Reeves, Harris, measured: The nearest # is # miles from the edge. [TCEQ, read DAY]
+Dallas, Anderson: The nearest # is # feet from the edge. [TCEQ, read DAY]
+Aransas: The nearest # is # mile from the edge. [TCEQ, read DAY]
+## Contamination and unwanted neighbors / Superfund sites
+Burnet, Dallas, Bell, Hays, Anderson, Aransas, Cameron, Nueces, El Paso, Harris, measured: The nearest # is # miles from the edge. [EPA and TCEQ, read DAY]
+Webb, Reeves: None within # miles of the edge. [EPA and TCEQ, read DAY]
+## Contamination and unwanted neighbors / Landfills and waste plants
+all: The nearest # is # miles from the edge. [TCEQ, read DAY]
+## Contamination and unwanted neighbors / Wastewater outfalls
+Burnet, Dallas, Bell, Hays, Anderson, Aransas, Webb, Cameron, El Paso, Reeves, measured: The nearest # is # miles from the edge. [TCEQ, read DAY]
+Nueces, Harris: The nearest # is # mile from the edge. [TCEQ, read DAY]
+## Not known: Whether it is for sale, or at what price
+all: We don't know. This report leaves prices out on purpose.
+## Not known: Title, easements, minerals and a boundary survey
+all: A title company and a surveyor answer these.
+## Not known: Whether a well on this land will make enough water
+all: A test well answers it. Neighbors' wells only give you the odds.
+## Not known: What kind of septic system each lot can have
+all: Holes in the ground answer it.
+## Not known: Whether the utilities will serve it, and for how much
+all: Each # tells you in a letter.
+## Not known: How much of the tract is floodplain, wetland or steep ground
+Burnet, Dallas, Bell, Hays, Anderson, Aransas, Webb, Cameron, Nueces, El Paso, Reeves, Harris: Nobody has had this tract measured inside its own line yet. The program can do that on the tract's page.
+## Not known: Whose power lines reach the land
+all: The map we have goes by whole counties. The Public Utility Commission of Texas keeps the exact lines.
+## Not known: Planned highway work
+all: TxDOT's project list isn't loaded for this tract. TxDOT's Project Tracker shows it on a map.
+## Not known: The size of the parcels next door
+all: This report was made without the statewide parcel list.
+## Not known: Protected animals and plants
+Burnet, Dallas, Bell, Anderson, Aransas, Webb, Cameron, Nueces, El Paso, Reeves, Harris, measured: A biologist's survey answers it.
+## Not known: Which emergency services district covers it
+all: It isn't on our map. The county can say, and some counties want its signature on the plat.
+## Rule: ITS County subdivision rules
+Burnet, measured: https://www.burnetcountytexas.org/DocumentCenter/View/#/Subdivision-Regulations-PDF
+Bell: https://www.bellcountytx.com/departments/engineer_#/subdivision_regulations.php
+Hays: https://irp.cdn-website.com/ca#d#/files/uploaded/#_Hays_County_Development_Regulations.pdf
+Webb: https://www.webbcountytx.gov/#/Development-Regulations
+Cameron: https://www.cameroncountytx.gov/engineering/
+El Paso: https://www.epcountytx.gov/#/Land-Use-Subdivision
+Harris: https://www.eng.hctx.net/portals/#/infraregs-effect#.pdf
+## Rule: How fast a county must act, Local Government Code 232.0025
+Burnet, Bell, Hays, Anderson, Aransas, Webb, Cameron, Nueces, El Paso, Reeves, Harris, measured: https://tcss.legis.texas.gov/resources/LG/htm/LG.#.htm
+## Rule: Which rules hold for a project, Local Government Code ch. 245
+all: https://tcss.legis.texas.gov/resources/LG/htm/LG.#.htm
+## Rule: When a plat is needed, Local Government Code 232.0015
+Burnet, Bell, Hays, Anderson, Aransas, Webb, Cameron, Nueces, El Paso, Reeves, Harris, measured: https://tcss.legis.texas.gov/resources/LG/htm/LG.#.htm
+## Rule: Proof of groundwater for a plat, Local Government Code 232.0032
+Burnet, Bell, Hays, Anderson, Aransas, Webb, Cameron, Nueces, El Paso, Reeves, Harris, measured: https://tcss.legis.texas.gov/resources/LG/htm/LG.#.htm
+## Rule: LCRA watershed ordinance, manual and fees
+Burnet, measured: https://www.lcra.org/water/permits-contracts/watershed-management-ordinance/
+## Rule: Smallest lot for a septic system, 30 TAC 285.4
+all: https://www.law.cornell.edu/regulations/texas/#-Tex-Admin-Code-SS-#-#
+## Rule: Septic drainfields, 30 TAC 285.33
+all: https://www.law.cornell.edu/regulations/texas/#-Tex-Admin-Code-SS-#-#
+## Rule: Testing a septic site, 30 TAC 285.30
+all: https://www.law.cornell.edu/regulations/texas/#-Tex-Admin-Code-SS-#-#
+## Rule: Central Texas Groundwater Conservation District
+Burnet, measured: https://www.centraltexasgcd.org
+## Rule: Wells that need no permit, Water Code 36.117
+Burnet, Bell, Hays, Anderson, Reeves, measured: https://tcss.legis.texas.gov/resources/WA/htm/WA.#.htm
+## Rule: What a shared water system needs, 30 TAC 290.45
+Burnet, Anderson, Aransas, Webb, Cameron, Nueces, El Paso, Reeves, measured: https://www.law.cornell.edu/regulations/texas/#-Tex-Admin-Code-SS-#-#
+## Rule: Taxes when farm land changes use, Tax Code 23.55
+all: https://tcss.legis.texas.gov/resources/TX/htm/TX.#.htm
+## The full record
+Burnet: Central Texas Groundwater Conservation District: distance from wells and lines
+Burnet: Central Texas Groundwater Conservation District: special zones
+Burnet: Central Texas Groundwater Conservation District: in a shortage
+Burnet: utilities
+Burnet: road
+Burnet: evacuation
+Burnet: wildfire
+Burnet: floodzones
+Burnet: flood map status
+Burnet: incentive geography
+Burnet: housing market
+Burnet: agriculture
+Burnet: historic
+Burnet: mineral sites
+Burnet: aggregate sites
+Burnet: groundwater planning
+Burnet: brackish evidence
+Burnet: aquifer geology
+Burnet: desired future conditions
+Burnet: watermaster
+Burnet: water system
+Burnet: water district
+Burnet: water use
+Burnet: groundwater pumpage
+Burnet: entity pumpage
+Burnet: usgs groundwater
+Burnet: water plan
+Burnet: water planning area
+Burnet: gauge
+Burnet: reservoir
+Burnet: dams
+Burnet: drought
+Burnet: impaired
+Burnet: flood history
+Burnet: nfip community
+Burnet: flood plan
+Burnet: low water crossings
+Burnet: springs
+Burnet: watershed
+Burnet: highland lakes
+Burnet: drillers reports
+Burnet: disposal wells
+Burnet: pws sources
+Burnet: source water protection
+Burnet: water quality monitoring
+Burnet: wastewater capacity
+Burnet: outfalls
+Burnet: general permits
+Burnet: tri releases
+Burnet: gw contamination
+Burnet: salinity trend
+Burnet: desal plant
+Burnet: seismicity
+Burnet: state easement rates
+Burnet: orphan wells
+Burnet: commercial waste sites
+Burnet: groundwater model
+Burnet: streams
+Burnet: power
+Burnet: property line wells
+Burnet: leaking tanks
+Burnet: cleanup programs
+## Call: Dallas planning office
+Dallas: What is this land zoned? What would the city want before it lets you split it, and does its water and sewer reach here?
+## Call: Dallas Water Utility
+Dallas: Does your water main reach this land, how many homes can you serve now, and who pays for the line?
+## Call: The electric utility
+Dallas, Bell, Hays, Anderson, Webb, Nueces, El Paso, Reeves, Harris, measured: A neighbor can tell you who sends the bill. Then ask that utility: what does it cost to bring power to these lots, which substation would feed them, and does it have room?
+## Getting a subdivision approved / Who approves it
+Dallas: The planning office of Dallas, and not ITS County. A city has its own zoning, its own subdivision rules and its own fees. We don't hold them. [TxDOT city limits, read DAY]
+## Schools and services / School district
+Dallas, Bell, Hays, Anderson, Aransas, Webb, Cameron, Harris: ITS ISD covers the whole tract. [Census district maps]
+## Not known: What the soil is like
+Dallas, Bell, Hays, Anderson, Cameron, Nueces, El Paso, Reeves, Harris, measured: The soil survey isn't loaded for this tract. The county's soil survey is free online, and holes in the ground settle it.
+## Not known: What the city asks of a subdivision
+Dallas: The tract is inside a city, and we don't hold cities' own rules.
+Bell, Aransas: Part of the tract is inside a city, and we don't hold cities' own rules.
+## Not known: Whether water and sewer pipes reach the land
+Dallas: The maps show who can serve it and not where the pipes lie. Ask Dallas Water Utility.
+El Paso: The maps show who can serve it and not where the pipes lie. Ask Lower Valley Water District.
+## Not known: Gas and oil pipelines
+Dallas, Bell, Hays, Anderson, Cameron, Nueces, El Paso, Reeves, Harris, measured: The State's pipeline map isn't loaded for this tract. It is free on the Railroad Commission's website.
+## Not known: Internet by address
+Dallas, Bell, Hays, Anderson, Cameron, Nueces, El Paso, Reeves, Harris, measured: The federal broadband file isn't loaded for this tract. The FCC's map shows it address by address.
+## Not known: Road frontage
+Dallas, Bell, Hays, Anderson, Cameron, Nueces, El Paso, Reeves, Harris: The road map isn't loaded for this tract.
+## Not known: Parks, refuges and conservation easements next door
+Dallas, Bell, Hays, Anderson, Cameron, Nueces, El Paso, Reeves, Harris, measured: The federal map of protected land isn't loaded for this tract.
+## Rule: Proof of groundwater for a city plat, Local Government Code 212.0101
+Dallas: https://tcss.legis.texas.gov/resources/LG/htm/LG.#.htm
+## Rule: Who can serve water without a certificate, Water Code 13.242
+Dallas, Nueces, El Paso: https://tcss.legis.texas.gov/resources/WA/htm/WA.#.htm
+## Call: Killeen planning office
+Bell: Which part of this land is inside the city, and how is it zoned? Who reviews # plat that crosses the city limit?
+## Call: Clearwater Underground Water Conservation District
+Bell: Would you sign a plat here with a well on each lot? What size lot and what test wells do you want? What are your fees?
+## Call: City of Killeen
+Bell: How far is your nearest main, how many homes can you serve now, and who pays for the line? How far is your nearest sewer main, does it have room for these homes, and who pays for the line?
+## Getting a subdivision approved / Inside the city
+Bell: # percent of the tract lies inside Killeen, and there the city approves the plat. The county's rules here are for the rest. [TxDOT city limits, read DAY]
+Aransas: # percent of the tract lies inside Rockport, and there the city approves the plat. The county's rules here are for the rest. [TxDOT city limits, read DAY]
+## Next door / Military bases
+Bell: Fort Cavazos covers # percent of the tract. Check that this land is for sale at all. [Federal map of military land]
+## Rule: Bonds for roads, Local Government Code 232.004
+Bell, Hays, Anderson, Aransas, Webb, Nueces, El Paso, Reeves, Harris: https://tcss.legis.texas.gov/resources/LG/htm/LG.#.htm
+## Rule: Clearwater Underground Water Conservation District
+Bell: https://www.cuwcd.org
+## Call: A wildlife biologist
+Hays: Does any protected animal or plant live on the tract, and where? This can change the whole plan, so do it before you pay an engineer.
+## Call: Barton Springs/Edwards Aquifer Conservation District
+Hays: Would you sign a plat here with a well on each lot? What size lot and what test wells do you want? What are your fees?
+## Call: Edwards Aquifer Authority
+Hays: What permit and pumping rights would Edwards wells for these homes need, and what do the rights cost now?
+## Call: Kyle planning office
+Hays: Does your outer area (ETJ) reach this land? Do you review the plat, or does the county, or both?
+## Call: TCEQ's Edwards Aquifer program
+Hays: What plan does this project need, and what do you want to see for the runoff?
+## The State's Edwards Aquifer plan
+Hays: The State has to approve a plan for the runoff before any ground is broken here, because the land feeds the Edwards Aquifer.
+## The State's Edwards Aquifer plan / Why here
+Hays: All of the tract lies in the aquifer's recharge zone. [TCEQ zone map, read DAY]
+## The State's Edwards Aquifer plan / How long
+Hays: Plan on about # months: # days to say whether the application is complete and # more to review it. [# TAC ch. #]
+## The State's Edwards Aquifer plan / Fee
+Hays: $# for homes on this many acres. [TCEQ fee form #]
+## The State's Edwards Aquifer plan / Geology
+Hays: A geologist has to look the ground over for caves and sinkholes, and the report goes in with the plan. [# TAC ch. #]
+## Groundwater rules / Its fees
+Hays: Its schedule, effective September #, #: $#, $# and $# per # gallons; $# per acre-foot for pumping; $# per # gallons for pumping and for taking it out of the district. What a well pays depends on its permit and on how much it pumps. [The district's fee schedule]
+## Groundwater rules / House well
+Hays: In the Edwards Aquifer, no permit if the well is only for a home or livestock, can't make more than # gallons a day and doesn't serve a subdivision that needs a plat. The owner has to register it. [District rules, read DAY]
+Harris: No permit if the well serves only # house and its casing is under # inches wide. [Special District Local Laws Code # and #]
+## Groundwater rules / A shared well
+Hays: Pumping from the Edwards is capped by law. A new well for a subdivision needs pumping rights that somebody already holds. [District rules, read DAY]
+Harris: Takes a permit. On a platted lot that no water utility serves, the district has to give # for a new well. [Special District Local Laws Code # and #]
+## Rule: State Edwards Aquifer rules, 30 TAC 213
+Hays: https://www.law.cornell.edu/regulations/texas/#-Tex-Admin-Code-SS-#-#
+## Rule: TCEQ's Edwards Aquifer review
+Hays: https://www.tceq.texas.gov/permitting/eapp/review.html
+## Rule: Barton Springs/Edwards Aquifer Conservation District
+Hays: https://www.bseacd.org/
+## Rule: Edwards Aquifer Authority
+Hays: https://www.edwardsaquifer.org
+## Call: Neches & Trinity Valleys Groundwater Conservation District
+Anderson: Would you sign a plat here with a well on each lot? What size lot and what test wells do you want? What are your fees?
+## Call: Lone Pine WSC
+Anderson: How far is your nearest main, how many homes can you serve now, and who pays for the line?
+## Call: Palestine planning office
+Anderson: Does your outer area (ETJ) reach this land? Do you review the plat, or does the county, or both?
+## Call: City of Palestine
+Anderson: Do you have water to spare, would you extend your lines to this land, and what would that cost?
+## Not known: ITS County's own subdivision rules
+Anderson, Nueces: We haven't read them yet. This report gives the State's rules alone.
+Aransas: We haven't read them yet. This report gives the State's rules and what a study says of the county's lot sizes.
+## Rule: Neches & Trinity Valleys Groundwater Conservation District
+Anderson: https://www.ntvgcd.org
+## Rule: Cemeteries, Health & Safety Code 711.035, 711.041
+Anderson, measured: https://tcss.legis.texas.gov/resources/HS/htm/HS.#.htm
+## Call: Rockport planning office
+Aransas: Which part of this land is inside the city, and how is it zoned? Who reviews # plat that crosses the city limit?
+## Call: City of Rockport
+Aransas: How far is your nearest main, how many homes can you serve now, and who pays for the line?
+## Call: San Patricio Electric Cooperative
+Aransas: Is this land yours to serve? What does it cost to bring power to these lots, which substation would feed them, and does it have room?
+## Flooding and storm water / Sea level
+Aransas, Cameron, Nueces, Harris: The middle of the tract stays dry with # feet of sea level rise. [NOAA]
+## Call: City of Laredo
+Webb: Do you have water to spare, would you extend your lines to this land, and what would that cost?
+## Getting a subdivision approved / Rules near the border
+Webb, El Paso: ITS County lies within # miles of Mexico, so State law has its own rules for home lots here, unless every lot is over # acres. # lot of # acres or less is enough to need a plat. An engineer certifies that the water and sewer meet the State's model rules, and what they cost. Both have to be built, or a bond or cash put up, before the final plat. No lot can be sold before the court approves the plat. The State's other plat rules below are written for land elsewhere, so ask which ones the county uses. [Local Government Code ch. #, subchapters B and G]
+Cameron: ITS County borders both Mexico and the Gulf, so State law has its own rules for subdivisions here, unless every lot is # acres or more. # lot under # acres is enough to need a plat. An engineer certifies that the water and sewer meet the State's model rules, and what they cost. Both have to be built, or a bond or cash put up, before the final plat. No lot can be sold before the court approves the plat. The State's other plat rules below are written for land elsewhere, so ask which ones the county uses. [Local Government Code ch. #, subchapters B and G]
+Nueces: ITS County lies within # miles of Mexico and holds most of Corpus Christi, so State law has its own rules for home lots here, unless every lot is over # acres. # lot of # acres or less is enough to need a plat. An engineer certifies that the water and sewer meet the State's model rules, and what they cost. Both have to be built, or a bond or cash put up, before the final plat. No lot can be sold before the court approves the plat. The State's other plat rules below are written for land elsewhere, so ask which ones the county uses. [Local Government Code ch. #, subchapters B and G]
+## Rule: Home lots near the border, Local Government Code ch. 232, subchapters B and G
+Webb, Cameron, Nueces, El Paso: https://tcss.legis.texas.gov/resources/LG/htm/LG.#.htm
+## Call: East Rio Hondo WSC
+Cameron: How far is your nearest main, how many homes can you serve now, and who pays for the line? How far is your nearest sewer main, does it have room for these homes, and who pays for the line?
+## Call: Brownsville planning office
+Cameron: Does your outer area (ETJ) reach this land? Do you review the plat, or does the county, or both?
+## Call: Magic Valley Electric Cooperative
+Cameron: Is this land yours to serve? What does it cost to bring power to these lots, which substation would feed them, and does it have room?
+## Call: Nueces WSC
+Nueces: How far is your nearest main, how many homes can you serve now, and who pays for the line?
+## Call: Lower Valley Water District
+El Paso: Does your water main reach this land, how many homes can you serve now, and who pays for the line?
+## Call: ITS County Groundwater Conservation District
+Reeves: Would you sign a plat here with a well on each lot? What size lot and what test wells do you want? What are your fees?
+## Call: Madera Valley WSC
+Reeves: How far is your nearest main, how many homes can you serve now, and who pays for the line?
+## Rule: ITS County Groundwater Conservation District
+Reeves: https://reevescountygcd.org/
+## Call: Harris-Galveston Subsidence District
+Harris: What permit does a shared well for these homes need, how much may it pump, and what do you charge? Do you ask new homes here to use river or lake water?
+## Call: Houston planning office
+Harris: Does your outer area (ETJ) reach this land? Do you review the plat, or does the county, or both?
+## Call: Quadvest LP
+Harris: Do you have water to spare, would you extend your lines to this land, and what would that cost?
+## Not known: The rules of the Harris-Galveston Subsidence District
+Harris: We don't hold them. Ask the district what it wants for a well on each lot.
+## Rule: Harris-Galveston Subsidence District
+Harris: https://hgsubsidence.org
+## Rule: Wells in the Harris-Galveston Subsidence District, Special District Local Laws Code 8801.151 and 8801.152
+Harris: https://tcss.legis.texas.gov/resources/SD/htm/SD.#.htm
+## Call: Aqua Texas Inc
+measured: How far is your nearest main, how many homes can you serve now, and who pays for the line?
+## Ground you can build on / Steep ground
+measured: # acres steeper than # percent. [USGS elevation data]
+## Ground you can build on / Power line easements
+measured: None of the tract lies under a mapped transmission line easement. [Transmission and pipeline maps, with usual widths]
+## Ground you can build on / Pipeline easements
+measured: None of the tract lies under a mapped pipeline easement. [Transmission and pipeline maps, with usual widths]
+## Ground you can build on / Usable acres
+measured: # acres, # percent of the tract. Some of the areas above overlap, so they don't add up to the difference. [Our measurement]
+## Roads and traffic / Frontage
+measured: RM #: # feet. [Mapped roads within # meters of the line; our measurement]
+## Rule: The ground around a public supply well, 30 TAC 290.41(c)(1)
+measured: https://www.law.cornell.edu/regulations/texas/#-Tex-Admin-Code-SS-#-#

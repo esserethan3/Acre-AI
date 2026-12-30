@@ -1,0 +1,32 @@
+EXCERPT. Passages of the rule named here, copied from the page that prints it. It is not the whole rule.
+
+Document:  Special District Local Laws Code, Chapter 8801, Harris-Galveston Subsidence District (parts of Sections
+           8801.102, 8801.151 and 8801.152)
+Served at: https://tcss.legis.texas.gov/resources/SD/htm/SD.8801.htm
+Read on:   2026-12-30 (the Legislature's own print of the code: a web page of 94,468 bytes)
+sha256:    cd57a139bb3cf58062cff81e596381690bda5355fa33d54ac9d432a27199e9d5 (of the page as served that day)
+Not here:  the rest of the chapter, and the district's own rules and regulatory plan.
+
+Sec. 8801.102. NONAPPLICABILITY OF OTHER LAW. (a) Other laws governing the administration or operation of conservation
+and reclamation districts created under Section 52, Article III, or Section 59, Article XVI, Texas Constitution,
+including Chapters 36 and 49, Water Code, do not apply to the district.
+(b) Notwithstanding Section 36.052, Water Code, this chapter prevails over any other law in conflict or inconsistent
+with this chapter.
+
+[…]
+
+Sec. 8801.151. GROUNDWATER WITHDRAWALS SUBJECT TO BOARD RULE. (a) Groundwater withdrawals governed by this chapter,
+including withdrawals of injected water, are subject to reasonable board rules and orders, taking into account all
+factors, including availability of surface water or alternative water supplies, economic impact on persons and the
+community, degree and effect of subsidence on the surface of land, and differing topographical and geophysical
+characteristics of land areas in the district.
+(b) The board may issue permits to drill new wells and may, by rule, provide exemptions from the permit requirements.
+The district shall grant a permit to drill and operate a new well inside a platted subdivision if water service from a
+local retail public utility is not available to the lot where the well is to be located.
+
+[…]
+
+Sec. 8801.152. CERTAIN GROUNDWATER USES EXEMPT. The permit requirements of this chapter do not apply to:
+(1) a well regulated under Chapter 27, Water Code;
+(2) a well with a casing diameter of less than five inches that serves only a single-family dwelling; and
+(3) any other well as provided by board rule.

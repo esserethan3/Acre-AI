@@ -1,0 +1,30 @@
+EXCERPT. Passages of the rule named here, copied from the page that prints it. It is not the whole rule.
+
+Document:  30 Texas Administrative Code § 290.45, Minimum Water System Capacity Requirements (parts of (b)(1),
+           community systems on groundwater)
+Served at: https://www.law.cornell.edu/regulations/texas/30-Tex-Admin-Code-SS-290-45
+Read on:   2026-12-29 (the Legal Information Institute's print of the Code: a web page of 86,998 bytes)
+sha256:    dc157cf07509c2bd4bd19b6c66a602ff50669ced7e42811f0afa637a33fc54b9 (of the page as served that day)
+Not here:  systems of fewer than 50 homes with storage, pumps and pressure tanks, and systems on surface water.
+
+(A) If fewer than 50 connections without ground storage, the system must meet the following requirements:
+(i) a well capacity of 1.5 gallons per minute (gpm) per connection; and
+(ii) a pressure tank capacity of 50 gallons per connection.
+
+[…]
+
+(C) For 50 to 250 connections, the system must meet the following requirements:
+(i) a well capacity of 0.6 gpm per connection;
+(ii) a total storage capacity of 200 gallons per connection;
+
+[…]
+
+(D) For more than 250 connections, the system must meet the following requirements:
+(i) two or more wells having a total capacity of 0.6 gpm per connection. Where an interconnection is provided with
+another acceptable water system capable of supplying at least 0.35 gpm for each connection in the combined system
+under emergency conditions, an additional well will not be required as long as the 0.6 gpm per connection requirement
+is met for each system on an individual basis.
+
+[…]
+
+(ii) a total storage capacity of 200 gallons per connection;

@@ -1,0 +1,101 @@
+EXCERPT. Passages of the rule named here, copied from the page that prints it. It is not the whole rule.
+
+Document:  Texas Local Government Code, chapter 232, subchapters B and G: §§ 232.022, 232.023, 232.024, 232.027,
+           232.031, 232.202, 232.203, 232.209 and 232.214 (parts)
+Served at: https://tcss.legis.texas.gov/resources/LG/htm/LG.232.htm
+Read on:   2026-12-29 (the Legislature's print of the Code: a web page of 380,316 bytes)
+sha256:    0708ec2aae2283f5ec800492547f5f3c875c10275165263183dd515a4bda404e (of the page as served that day)
+Not here:  the rest of these sections and of the two subchapters: gifts within a family, extraterritorial
+           jurisdiction, what else a plat must show, streets, utility connections, advertising and penalties.
+
+Sec. 232.022. APPLICABILITY. (a) Except as provided by Subsection (a-1), this subchapter applies only to:
+(1) a county any part of which is located within 50 miles of an international border; or
+(2) a county:
+(A) any part of which is located within 100 miles of an international border;
+(B) that contains the majority of the area of a municipality with a population of more than 250,000; and
+(C) to which Subdivision (1) does not apply.
+(a-1) This subchapter does not apply to a county to which Subchapter G applies.
+(b) This subchapter applies only to land that is subdivided into two or more lots that are intended primarily for
+residential use in the jurisdiction of the county. A lot is presumed to be intended for residential use if the lot is
+five acres or less.
+
+[…]
+
+(d) This subchapter does not apply if all of the lots of the subdivision are more than 10 acres.
+
+[…]
+
+Sec. 232.023. PLAT REQUIRED. (a) A subdivider of land must have a plat of the subdivision prepared if at least one of
+the lots of the subdivision is five acres or less. A commissioners court by order may require each subdivider of land
+to prepare a plat if none of the lots is five acres or less but at least one of the lots of a subdivision is more than
+five acres but not more than 10 acres.
+
+[…]
+
+(6) include or have attached a document containing a description in English and Spanish of the water and sewer
+facilities and roadways and easements dedicated for the provision of water and sewer facilities that will be
+constructed or installed to service the subdivision and a statement specifying the date by which the facilities will
+be fully operable;
+(7) have attached a document prepared by an engineer registered to practice in this state certifying that the water
+and sewer service facilities proposed under Subdivision (6) are in compliance with the model rules adopted under
+Section 16.343, Water Code, and a certified estimate of the cost to install water and sewer service facilities;
+
+[…]
+
+Sec. 232.024. APPROVAL BY COUNTY REQUIRED. (a) A plat filed under Section 232.023 is not valid unless the
+commissioners court of the county in which the land is located approves the plat by an order entered in the minutes of
+the court. The commissioners court shall refuse to approve a plat if it does not meet the requirements prescribed by
+or under this subchapter or if any bond required under this subchapter is not filed with the county clerk.
+
+[…]
+
+Sec. 232.027. BOND REQUIREMENTS. (a) Unless a person has completed the installation of all water and sewer service
+facilities required by this subchapter on the date that person applies for final approval of a plat under Section
+232.024, the commissioners court shall require the subdivider of the tract to execute and maintain in effect a bond
+or, in the alternative, a person may make a cash deposit in an amount the commissioners court determines will ensure
+compliance with this subchapter. A person may not meet the requirements of this subsection through the use of a letter
+of credit unless that letter of credit is irrevocable and issued by an institution guaranteed by the FDIC. The
+subdivider must comply with the requirement before subdividing the tract.
+
+[…]
+
+Sec. 232.031. REQUIREMENTS PRIOR TO SALE OR LEASE. (a) Except as provided by Subsection (d), a subdivider may not sell
+or lease land in a subdivision first platted or replatted after July 1, 1995, unless the subdivision plat is approved
+by the commissioners court in accordance with Section 232.024.
+
+[…]
+
+Sec. 232.202. APPLICABILITY. (a) This subchapter applies only to a county that borders:
+(1) the United Mexican States; and
+(2) the Gulf of Mexico.
+(b) This subchapter applies only to land that is subdivided into two or more lots of which at least one lot is less
+than five acres in area.
+
+[…]
+
+(e) This subchapter does not apply if all of the lots of the subdivision are five acres or more in area.
+
+[…]
+
+Sec. 232.203. PLAT REQUIRED. (a) A subdivider of land must have a plat of the subdivision prepared if at least one of
+the lots of the subdivision is less than five acres.
+
+[…]
+
+(7) have attached a document prepared by an engineer registered to practice in this state certifying that the water
+and sewer service facilities proposed under Subdivision (6) are in compliance with the model rules adopted under
+Section 16.343, Water Code, and a certified estimate of the cost to install water and sewer service facilities;
+
+[…]
+
+Sec. 232.209. BOND REQUIREMENTS. (a) Except as provided by Subsection (c), unless a person has completed the
+installation of all water and sewer service facilities required by this subchapter on the date that person applies for
+final approval of a plat under Section 232.205, the commissioners court shall require the subdivider of the tract to
+execute and maintain in effect a bond or, in the alternative, a person may make a cash deposit in an amount the
+commissioners court determines will ensure compliance with this subchapter.
+
+[…]
+
+Sec. 232.214. REQUIREMENTS PRIOR TO SALE OR LEASE. (a) A subdivider may not sell or lease land in a subdivision first
+platted or replatted after July 1, 1995, unless the subdivision plat is approved by the commissioners court in
+accordance with Section 232.205.

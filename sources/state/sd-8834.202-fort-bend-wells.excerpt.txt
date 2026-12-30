@@ -1,0 +1,31 @@
+EXCERPT. Passages of the rule named here, copied from the page that prints it. It is not the whole rule.
+
+Document:  Special District Local Laws Code, Chapter 8834, Fort Bend Subsidence District (parts of Sections 8834.006,
+           8834.201 and 8834.202)
+Served at: https://tcss.legis.texas.gov/resources/SD/htm/SD.8834.htm
+Read on:   2026-12-30 (the Legislature's own print of the code: a web page of 97,551 bytes)
+sha256:    48056a595f4451a85314bbd2f3b42b66cbdf5c7770aa414593f2391aca3bd435 (of the page as served that day)
+Not here:  the rest of the chapter, among it the exemption of shallow wells that supply no drinking water, and the
+           district's own rules and regulatory plan.
+
+Sec. 8834.006. CERTAIN OTHER STATUTES INAPPLICABLE. (a) Other laws governing the administration or operation of a
+conservation and reclamation district created under Section 52, Article III, or Section 59, Article XVI, Texas
+Constitution, including Chapters 36 and 49, Water Code, do not apply to the district.
+(b) Notwithstanding Section 36.052, Water Code, this chapter prevails over any other law in conflict or inconsistent
+with this chapter.
+
+[…]
+
+Sec. 8834.201. GROUNDWATER WITHDRAWALS SUBJECT TO BOARD RULE. (a) Groundwater withdrawals governed by this chapter,
+including withdrawals of injected water, are subject to reasonable board rules and orders.
+(b) The board may issue permits to drill new wells and by rule may provide exemptions from the permit requirements.
+The district shall grant a permit to drill and operate a new well inside a platted subdivision if water service from a
+retail public utility is not available to the lot where the well is to be located.
+
+[…]
+
+Sec. 8834.202. CERTAIN GROUNDWATER USES EXEMPT. The permit requirements of this chapter do not apply to:
+(1) a well regulated under Chapter 27, Water Code;
+(2) a well that:
+(A) has a casing with an inside diameter of not more than five inches; and
+(B) serves only a single-family dwelling; or

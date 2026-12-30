@@ -1524,6 +1524,34 @@ class Room:
         self.held(f"source {NOT_SHOWN} · licence {NOT_SHOWN}" in text and "a broker's sheet" in text,
                   "and that a price's source and licence are not shown")
 
+    def reported(self) -> None:
+        """The property report. The developer mode writes it from the tract's page: no score and no price, and of oil
+        and gas what stands on the ground, the pipelines and the old wells, in the one section named for it, since a
+        developer lays the lots out round them. The oilfield mode, which leaves lots out, has no button (2026-12-30)."""
+        ev, want = self.st.ev, {"county": COUNTY, "apn": APN}; self.look(f"#/site/{COUNTY}/{APN}")
+        button, path = "document.querySelector('#btnProperty')", "/api/reports/property"
+        if not self.dev:
+            code, why = self.refused("POST", path, want)
+            self.held(ev(f"{button} === null") is True and code == 409 and "presentation" in why,
+                      f"the tract's page offers no property report, and none is written ({code}: {why})")
+            return
+        ev(f"window.open = () => null; {button}.click(); true")
+        ok = self.st.until("!!document.querySelector('#propertyLink')", 110)
+        at = ev("(document.querySelector('#propertyLink') || {getAttribute: () => ''}).getAttribute('href')")
+        mine = [r for r in self.api("GET", "/api/reports")["reports"] if at == f"/r/{r['token']}"]
+        parts = re.split(r"(?m)^(?=## )", self.text(at + ".md") if ok else "")
+        pipes = [p for p in parts if p.split("\n")[0].endswith("Gas lines, oil lines and oil and gas")]
+        title = "easements, "                                 # (both questions for the title company name the minerals)
+        bad = [*wrong([x for p in parts if p not in pipes for x in p.splitlines() if title not in x], True, self.told),
+               *wrong([x for p in pipes for x in p.splitlines()], False, self.told)]
+        self.held(ok and [r["title"].split(" — ")[-1] for r in mine] == ["property fact report"] and len(parts) > 15
+                  and len(pipes) == 1 and not bad,
+                  f"the tract's page writes a property fact report ({len(parts)} parts), and it says what the pages say"
+                  f"{'; it says ' + ' | '.join(bad[:4]) if bad else ''}")
+        self.look("#/reports"); kinds = ev("[...document.querySelectorAll('#rpKind option')].map(x => x.textContent)")
+        self.held("Property reports (1)" in kinds, f"and the Reports page counts it ({kinds})")
+        self.api("DELETE", f"/api/reports/{mine[0]['id']}")
+
     def answered(self) -> None:
         """A paper in the data room raises its question to “received”. The answer is still to be typed in; it is not
         lost where it is refused for want of its source, and is verified with it."""
@@ -1733,7 +1761,7 @@ class Room:
             if not landed:                                   # (no page opens then, and each would wait its 25 seconds)
                 return
             for part in (self.pages, self.outlined, self.area, self.forms, self.kept, self.counted, self.papers,
-                         self.printed, self.answered, self.desk, self.again, self.blurred):
+                         self.printed, self.reported, self.answered, self.desk, self.again, self.blurred):
                 try:
                     part()
                 except Broken:

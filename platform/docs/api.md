@@ -248,6 +248,13 @@ once — a site already with them is left as it is — and answers with
 `assigned`, `skipped` and the `assignee`; each hand-over writes the site's
 history and the person's own alert, as the single site's `assigned_to` does.
 
+`POST /api/reports/property {county, apn, site_id?, short?, access?, expires_days?}` writes the **property report**: the
+tract in plain words, of the public record alone, under the same share token, PDF and markdown as a memo. `site_id` is a
+saved site of the workspace, whose project's consultants then read the same text; `short` leaves out the full record at
+the end. It answers `id`, `token`, `url`, `title`, `seconds` and `pdf`; a viewer is refused (403), a tract with no
+position on file is a 400, an account that the index does not hold a 404, and in the oilfield presentation it is a 409
+with the reason. One report is written at a time, in one to ten seconds, the first after a start in up to a minute.
+
 ## Being told, instead of asking
 
 Webhooks post every alert — a parcel entering or leaving a saved search's

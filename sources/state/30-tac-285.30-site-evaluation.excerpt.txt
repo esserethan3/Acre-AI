@@ -1,0 +1,19 @@
+EXCERPT. Passages of the rule named here, copied from the page that prints it. It is not the whole rule.
+
+Document:  30 Texas Administrative Code § 285.30, Site Evaluation (subsection (b), opening and part of (1))
+Served at: https://www.law.cornell.edu/regulations/texas/30-Tex-Admin-Code-SS-285-30
+Read on:   2026-12-29 (the Legal Information Institute's print of the Code: a web page of 34,666 bytes)
+sha256:    e45b7a1522b139bb6fb00a5b09d5042e37880ccaba1457be603e1c8001808878 (of the page as served that day)
+Not here:  what else a site evaluation records: groundwater, surface drainage, separation and the drawing.
+
+(b) Site evaluation criteria. All aspects of the site evaluation shall be performed by either a site evaluator or a
+professional engineer according to this section. The information obtained during the site evaluation shall be used to
+determine the type and size of the OSSF.
+
+[…]
+
+(1) Soil analysis. The site evaluator or the professional engineer shall either drill two soil borings or excavate two
+backhoe pits at opposite ends of the proposed disposal area to determine the characteristics of the soil. In areas of
+high soil variability, the permitting authority may require additional borings or backhoe pits. The borings or backhoe
+pits shall either be excavated to a depth of two feet below the adopted excavation of the disposal area, or to a
+restrictive horizon, whichever is less.

@@ -52,6 +52,31 @@ NOT_ALL = ("in USACE's words, \"The NID does not yet contain all dams in the U.S
            "ponds are not in it")
 
 
+def stream(raw) -> str | None:
+    """Where a dam stands, by the inventory's river: "on a tributary of Lake Ray Hubbard" for its 'Tr-Lake Ray Hubbard',
+    "beside Cedar Creek" for 'Off Ch-Cedar Creek', a lake next to the channel. None where it names no water."""
+    s = " ".join(str(raw or "").split()).rstrip(".")
+    off = re.match(r"Off[- ]?Ch(?:an+el)?\b[-, ]*", s, re.I)
+    s = s[off.end():] if off else s
+    s = re.sub(r"^\((.+?)(?:\s+\d\S*-Mi\b.*)?\)$", r"\1", s)     # '(Choctaw Creek 1/3-Mi Downstream)'
+    s = re.sub(r"^(?:upstream of|adjacent to|near|of)\s+", "", s, flags=re.I) if off else s
+    small = False
+    while m := re.match(r"(?:Un(?:-?n?am+ed)?\s+|West\s+(?=Tr-))?(?:Tr(?:ib[a-z]*)?\b|Br(?=-))\.?(?:s\b)?"
+                        r"(?:\s*-\s*|\s+|$)(?:(?:of|to)\s+)*", s, re.I):
+        small, s = True, s[m.end():]
+    # What a stream runs into is not its name: 'Spring Creek-Tr of N Bosque River', 'Red Draw Tributary of Beals Creek'.
+    s = re.sub(r"(?<=\w)(?:-Tr\b.*|\W+Tr(?:ib[a-z]*)?\b(?:\W+(?:of|to)\b.*|-.*|$))", "", s)
+    s = re.sub(r"^the\s+", "", s, flags=re.I)
+    s = s.title() if s.islower() else s
+    if not s or s == "None" or s.startswith("N/A"):
+        return "on a small stream without a name" if small else None
+    for short, word in ((r"\bC[rk]$", "Creek"), (r"\bR(?:iv)?$", "River"), (r"\bFk\b", "Fork"),
+                        (r"\bMtn\b", "Mountain")):
+        s = re.sub(short, word, s)
+    named = ("the " if s.endswith(("River", "Rio Grande")) else "") + s
+    return ("beside " if off else "on ") + ("a tributary of " if small else "") + named
+
+
 def _key(name) -> str:
     return re.sub(r"[^a-z]", "", str(name or "").lower())
 
@@ -102,7 +127,7 @@ def dam(r: dict, m: float) -> str:
     who = (f"\"{r['name']}\", {owner}" if r.get("name") else
            "owned privately, not named here" if "Private" in (r.get("owner_types") or [])
            else "its owning party not listed, not named here")
-    s = f"{sid} ({who}), {_dist(m)} away" + (f" on {r['river']}" if r.get("river") else "")
+    s = f"{sid} ({who}), {_dist(m)} away" + (f" {at}" if (at := stream(r.get("river"))) else "")
     size = []
     if r.get("height_ft"):
         size.append(_num(r["height_ft"], "ft") + " high")

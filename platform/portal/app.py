@@ -96,6 +96,7 @@ from pricecard import price_card, load_market, market_path                # noqa
 import values                                                             # noqa: E402
 import incentives                                                         # noqa: E402
 import power_econ                                                         # noqa: E402
+import propertyreport                                                     # noqa: E402
 import market_import as mkimp                                             # noqa: E402
 from site_memo import gates_for, _rules_spec                              # noqa: E402
 from export_industrial_leads import screen_bands                          # noqa: E402
@@ -279,6 +280,7 @@ _dbcon = _Serialised(db.connect(), _dblock)
 _dbcon.create_function("said", 1, guest.said)            # (guest.ALERT_TEXT)
 _index_con = None
 _index_lock = threading.Lock()
+_report_lock = threading.Lock()                            # one property report at a time: each reads whole map layers
 _gates_cache: dict = {}
 _market_cache: dict = {}
 _search_cache: dict = {}
@@ -652,22 +654,6 @@ def alert(ws_id: int, kind: str, text: str, data: dict | None, site_id: int | No
     return aid
 
 
-def _decode(rec: dict) -> dict:
-    """An index row back into the record the engines read: JSON strings to
-    lists and dicts, NULLs dropped."""
-    out = {}
-    for k, v in rec.items():
-        if v is None:
-            continue
-        if isinstance(v, str) and v[:1] in "[{":
-            try:
-                v = json.loads(v)
-            except ValueError:
-                pass
-        out[k] = v
-    return out
-
-
 def _county_file(county: str) -> str | None:
     """The county's own Parquet file, matched without regard to case — or None where there is none."""
     want = str(county or "").strip().lower() + ".parquet"
@@ -694,7 +680,7 @@ def index_row(county: str, apn: str) -> dict | None:
         row = cur.fetchone()
     if not row:
         return None
-    rec = _decode({c: v for c, v in zip(cols, row)})
+    rec = cr.decoded({c: v for c, v in zip(cols, row)})
     rec["parcel.county"] = rec.get("county") or county
     return rec
 
@@ -1928,14 +1914,6 @@ def read_again(project_id: int | None = None, workspace_id: int | None = None) -
     return n
 
 
-def own_outline(o: dict | None, rec: dict) -> dict:
-    """The fields that hand a held outline to the rows that measure from the tract's own line (propertyline.py), where
-    its number or its acres tie it to this account; a neighbour's polygon is no line of this tract's."""
-    if not o or not o.get("rings") or not outline.confirmed(o, rec.get("parcel.gross_acres")):
-        return {}
-    return {"geometry.rings": o["rings"], "geometry.rings_year": o.get("tax_year") or None}
-
-
 def overlay(rec: dict, ws_id: int | None, county: str, apn: str) -> dict:
     """What the workspace knows that the index does not: the verified answers,
     the outline's measurement, the pads, the data room's findings — laid over
@@ -1947,7 +1925,7 @@ def overlay(rec: dict, ws_id: int | None, county: str, apn: str) -> dict:
         found["docs"] = _doc_rows(ws_id, county, apn)
         rec.update(diligence.overlay(found["docs"]))
     o = outline.cached(county, apn)
-    rec.update(own_outline(o, rec))
+    rec.update(outline.own(o, rec))
     geo = geometry.cached(county, apn)
     if geo and geo.get("complete") and geo.get("net_developable_acres") is not None:
         rec["geometry.gross_acres"] = geo.get("gross_acres"); rec["geometry.net_developable_acres"] = geo["net_developable_acres"]
@@ -3159,7 +3137,7 @@ def site_outline(request: Request, county: str, apn: str, fetch: int = 1):
         o = outline.fetch(co, apn, float(lon), float(lat), rec=rec) if fetch else outline.cached(co, apn)
     if not o:
         return {"outline": None, "why": "no polygon under the centroid on TxGIO's StratMap layer, or the service is out of reach from this server"}
-    own = own_outline(o, rec)
+    own = outline.own(o, rec)
     return {"outline": {"type": "Feature", "properties": {k: o.get(k) for k in ("prop_id", "matched", "gis_acres", "drawn_acres", "legal_acres", "tax_year", "source", "vertices", "footprints")},
                         "geometry": outline_geometry(o)},
             "facts": outline.facts(o, rec.get("parcel.gross_acres")),
@@ -5711,6 +5689,56 @@ async def report_create(request: Request):
     return {"id": rid, "token": token, "url": f"/r/{token}", "title": title, "seconds": round(now() - t0, 1), "pdf": bool(CHROME)}
 
 
+def _property_report(rec: dict, county: str, apn: str, more: bool) -> tuple[str, str]:
+    """A tract's property report as HTML and Markdown (propertyreport.py). It is written of the public record alone, on
+    the outline and the measured acreage where a person has had them made: nothing that the workspace has on file is
+    in it."""
+    geo = propertyreport.lay(rec, county, apn)
+    with _index_lock:
+        con = index_con().cursor()                         # (its own: no search waits for the neighbours' rows)
+    with _report_lock:
+        r = propertyreport.build(rec, county, apn, geo, (con, propertyreport.files_near(INDEX, rec)), more=more)
+    return propertyreport.html(r), propertyreport.markdown(r)
+
+
+@app.post("/api/reports/property")
+async def property_report(request: Request):
+    """The property report: a tract in plain words, measured from its own line, with the source of each figure, whom to
+    call and what is not known. It holds no score, no price, no owner's name and nothing the workspace has on file, so
+    that it can be handed to a developer, a buyer or a lender as it is. {short: true} leaves the full record off."""
+    u = current(request); require(u, "admin", "analyst"); d = await body(request)
+    if present.OILFIELD:                                   # (whose pages leave lots out: this report is about lots)
+        raise HTTPException(409, f"the property report is {present.NOT_PART}")
+    county, apn = _s(d.get("county"), 60), _s(d.get("apn"), 80)
+    if not county or not apn:
+        raise HTTPException(400, "county and apn")
+    t0 = now(); site_row = client_site(u, d.get("site_id"))
+    await run_in_threadpool(await_stores)
+    rec = index_row(county, apn)
+    if rec is None:
+        raise HTTPException(404, f"no parcel {apn} in {county} County in the index{_listed_under(county, apn)[0]}")
+    county = str(rec["parcel.county"])
+    try:
+        kept = await run_in_threadpool(_property_report, rec, county, apn, not d.get("short"))
+    except ValueError as e:                                # (a tract without a position)
+        raise HTTPException(400, str(e))
+    token, path = _kept_memo(*kept)
+    # the consultants of a saved site's project read the same text: there is nothing in it to keep from them
+    guests = _kept_memo(*kept)[0] if site_row and site_row.get("project_id") else None
+    title = f"{county} County {apn} — {present.FACT_REPORT if present.ON else 'property report'}"
+    rid = x("insert into reports (workspace_id, site_id, county, apn, token, created_by, created, path, title, kind, "
+            "guest_token) values (?,?,?,?,?,?,?,?,?,'property',?)",
+            (u["workspace_id"], site_row["id"] if site_row else None, county, apn, token, u["id"], now(), path, title,
+             guests))
+    apply_share(rid, d)
+    if site_row:
+        x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)",
+          (site_row["id"], u["id"], now(), "report", f"property report generated (report {rid})"))
+    db.log(_dbcon, u["workspace_id"], u["id"], f"property report: {title}")
+    return {"id": rid, "token": token, "url": f"/r/{token}", "title": title, "seconds": round(now() - t0, 1),
+            "pdf": bool(CHROME)}
+
+
 PACKET_SITES = 12                  # what a person actually reads in one sitting, and what a browser prints without dying
 
 
@@ -6509,7 +6537,9 @@ def report_pdf(request: Request, token: str):
         if not os.path.exists(pdf):
             raise HTTPException(500, "the browser did not produce a PDF")
     with open(pdf, "rb") as fh:
-        name = (f"acre-pipeline-memo-{r['project_id']}" if r.get("project_id") else "acre-comparison-memo") if not r.get("apn") else f"acre-memo-{r['county']}-{r['apn']}"
+        name = f"{'property-report' if r.get('kind') == 'property' else 'acre-memo'}-{r['county']}-{r['apn']}"
+        if not r.get("apn"):
+            name = f"acre-pipeline-memo-{r['project_id']}" if r.get("project_id") else "acre-comparison-memo"
         return Response(fh.read(), media_type="application/pdf", headers=_file(f"{name}.pdf", "inline"))
 
 
@@ -6520,7 +6550,7 @@ def report_md(request: Request, token: str):
     if os.path.exists(mdp):                                             # written beside the HTML at generation, against the same target
         with open(mdp, encoding="utf-8") as fh:
             return PlainTextResponse(fh.read())
-    if not r.get("apn"):                                                # a pipeline or comparison memo without its twin
+    if not r.get("apn") or r.get("kind") == "property":                 # a pipeline or comparison memo without its twin
         raise HTTPException(404, "no such report")
     # A site memo from before the twin was written: regenerated against the workspace default target,
     # which is the only target this table records. The HTML and PDF are the memo of record. It tells what is on file

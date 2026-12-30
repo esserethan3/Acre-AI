@@ -1,0 +1,25 @@
+EXCERPT. Passages of the rule named here, copied from the page that prints it. It is not the whole rule.
+
+Document:  Texas Tax Code § 23.55, Change of Use of Land (subsections (a), (b) and (d), parts)
+Served at: https://tcss.legis.texas.gov/resources/TX/htm/TX.23.htm
+Read on:   2026-12-29 (the Legislature's print of the Code: a web page of 416,854 bytes)
+sha256:    83762d69ad6e57c4a31f87a01573efa11cd43b4ebd74d43006ce723edbaae7b6 (of the page as served that day)
+Not here:  how the change is determined and protested, the sales and uses that bring no such tax, and the lands with
+           rules of their own.
+
+Sec. 23.55. CHANGE OF USE OF LAND. (a) If the use of land that has been appraised as provided by this subchapter
+changes, an additional tax is imposed on the land equal to the difference between the taxes imposed on the land for
+each of the three years preceding the year in which the change of use occurs that the land was appraised as provided
+by this subchapter and the tax that would have been imposed had the land been taxed on the basis of market value in
+each of those years.
+
+[…]
+
+(b) A tax lien attaches to the land on the date the change of use occurs to secure payment of the additional tax
+imposed by this section and any penalties and interest incurred if the tax becomes delinquent.
+
+[…]
+
+(d) If the change of use applies to only part of a parcel that has been appraised as provided by this subchapter, the
+additional tax applies only to that part of the parcel and equals the difference between the taxes imposed on that
+part of the parcel and the taxes that would have been imposed had that part been taxed on the basis of market value.

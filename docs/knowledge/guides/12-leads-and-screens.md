@@ -28,6 +28,9 @@ them (2026-08-26, from the operator): sophisticated land buyers already know the
 - **Clusters** (`lead_clusters.py`): 3+ leads in one subdivision are one negotiation; one owner holding ≥2 lots and half
   the cluster is flagged by *count only*; a 20+ cluster with no concentrated owner usually means the area is assessed
   low, and the popup says so. Motivation signals: tenure and the out-of-state flag.
+- **The popup** tells what the site page tells of the same tract, row for row. Until 2026-12-30 the export handed the
+  rows no position, and 65 of its 141 (levees, dams, springs, flood maps, wells, watersheds) never appeared. A lead
+  takes 0.15 to 0.3 seconds since then, and 300 leads 0.3 to 0.8 MB on disk.
 - **Assessed is not asking.** Every output says "lead, not price". First run: ~6,400 leads across 13 counties.
 
 Buyer-facing outputs: `digest_leads.py` (the morning call sheet — top gate-clear leads per county, `cad_local/digest.{csv,md}`),

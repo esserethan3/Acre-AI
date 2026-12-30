@@ -177,7 +177,7 @@ def _r(v, n=1):
 
 def develop_lots(county: str, apn: str, rec: dict) -> dict:
     """The full develop-and-sell-lots payload for one parcel."""
-    import landscore, landspec, score_to_db as s2d
+    import edwardsplan, landscore, landspec, lcra, score_to_db as s2d
     spec = _spec()
     row = row_of(county, apn, rec)
     cty, provisional = s2d.county_for(spec, county)
@@ -241,6 +241,11 @@ def develop_lots(county: str, apn: str, rec: dict) -> dict:
             "lots": lots, "inputs": {"slope_pct": parcel.avg_slope_pct, "slope_method": parcel.slope_method,
                                      "water_strategy": parcel.water_strategy, "flood_measured": parcel.flood_measured,
                                      "water_ccn": parcel.water_ccn_name, "water_ccn_share": parcel.water_ccn_share}}
+    # who must approve before ground is broken, beside the plat: LCRA about the Highland Lakes, TCEQ over the Edwards
+    # Aquifer (2026-12-30); and who permits a septic system where the county does not
+    at = {**rec, "parcel.county": rec.get("parcel.county") or county}
+    out["permits"] = [x for x in (lcra.next_step(at), edwardsplan.next_step(at)) if x]
+    out["septic_permits"] = lcra.septic(at)
     out["next_steps"] = next_steps(out)
     return out
 
@@ -318,7 +323,10 @@ def next_steps(p: dict) -> list:
                    "wastewater service, and at what capacity and connection cost.")
     else:
         rating = sp.get("value") if sp and sp.get("value") else "not rated"
-        out.append(f"Wastewater: no sewer certificate, and the soil survey rates septic fields '{rating}'. Have an engineer scope on-site treatment or a package plant.")
+        out.append(f"Wastewater: no sewer certificate, and the soil survey rates septic fields '{rating}'. Have an "
+                   "engineer scope on-site treatment or a package plant."
+                   + (f" Septic permits come from {p['septic_permits']}." if p.get("septic_permits") else ""))
+    out += p.get("permits") or []
     fr = _ev(p, "road frontage, ft")
     if fr and fr.get("value") is not None and fr.get("status") != "unknown":
         out.append(f"Confirm legal access with a title commitment and survey: about {float(fr['value']):,.0f} ft of mapped road frontage is not proof of legal access.")

@@ -19,8 +19,10 @@ a table.
 | Rezoning or specific use permit; site plan | the city's P&Z and council (LGC 211) | inside a city; a stamped zoning code means a rezoning, none means a confirmation on a default basis | 3/5/9 · 2/4/8 |
 | The county's own rules on data centers | the commissioners court, after a public hearing | a data center in a county that is known to have any (Austin, Hood), outside a city; the plat and the civil design wait for it | Austin: its own target dates · Hood: 3/6/12 |
 | Subdivision plat | the city (LGC 212, the 30-day clock), the city and the county under their ETJ agreement (212.007), or commissioners court (232) | always; the ETJ version adds a development agreement (212.172) | 2/3/6 · 3/5/9 · 2/4/8 |
+| LCRA's watershed development permit | the Lower Colorado River Authority, or a city that has taken its ordinance over | the land drains to the Highland Lakes in Burnet, Travis or Llano County; the civil design waits for it | 1/2.3/6 |
+| TCEQ's approval of the Edwards Aquifer plan | TCEQ's Edwards Aquifer Protection Program (30 TAC 213) | the tract's centre lies over the recharge zone, or in the contributing zone on five acres or more; the civil design waits for it | 1.4/3.9/5.8 |
 | Water will-serve · groundwater operating permit · test well · a surface or reuse contract | the CCN holder · the district's board · a hydrogeologist · a river authority or city (TCEQ ch. 297) | the target asks for water: the CCN holder when one covers the tract, else the district (with a test well beside it), else a test well alone; a large data center adds the contract | 1/3/6 · 3/6/12 · 2/3/5 · 6/12/24 |
-| Sewer will-serve · TPDES permit · OSSF permits | the sewer CCN holder · TCEQ Water Quality (30 TAC 305) · the county as TCEQ's agent (ch. 285) | a sewer CCN; else an on-site plant for a data center or industrial program; else septic | 1/3/6 · 9/15/30 · 1/2/4 |
+| Sewer will-serve · TPDES permit · OSSF permits | the sewer CCN holder · TCEQ Water Quality (30 TAC 305) · the county as TCEQ's agent (ch. 285), or LCRA along the Highland Lakes | a sewer CCN; else an on-site plant for a data center or industrial program; else septic | 1/3/6 · 9/15/30 · 1/2/4 |
 | Large-load interconnection and the utility's studies → new substation or bay → a line extension | the utility and ERCOT, or outside ERCOT the utility and its grid's operator; the PUC for a new line's CCN (PURA 37.056) | 75 MW and above; the line when the nearest HV line is over 3 miles off; a verified utility answer's in-service date is read into the step | counted from the day on ERCOT's grid (16/25/37 at the end of 2026), 12/24/36 elsewhere · 18/30/48 · 18/30/48 |
 | Electric service request | the utility | under 75 MW | 4/9/18 |
 | Floodplain development permit → CLOMR/LOMR | the county floodplain administrator (44 CFR 60.3) → FEMA (65.12) | any 1% floodplain on the tract; a floodway adds the letters | 1/2/4 · 6/12/18 |
@@ -29,7 +31,7 @@ a table.
 | Air permit | TCEQ Air Permits (30 TAC 116) | a data center's generators (a standard permit) anywhere; a nonattainment area lifts it to NSR for a plant | 2/4/8 · 6/12/18 |
 | TxDOT access permit and turn lanes | the TxDOT district | a state highway within 400 m | 2/3/6 |
 | Contract, diligence and closing | the parties | always, after the title and the Phase I | 2/3/6 |
-| Civil design and construction permits → site work → vertical → energised | the engineer and the building official; the contractor; the utility | always; civil waits on the plat, the zoning, the floodplain permit, the 404, the consultation, the access permit and the closing; energising waits on the vertical and the power step | 3/5/8 · 6/9/14 · by program · 1/2/4 |
+| Civil design and construction permits → site work → vertical → energised | the engineer and the building official; the contractor; the utility | always; civil waits on the plat, the zoning, LCRA's permit, TCEQ's plan, the floodplain permit, the 404, the consultation, the access permit and the closing; energising waits on the vertical and the power step | 3/5/8 · 6/9/14 · by program · 1/2/4 |
 
 A land hold is the diligence and the closing only.
 
@@ -59,6 +61,30 @@ again; past that day it is told with the day it was last read, and
   concept plan after a hearing. They hold outside a city's limits. Another
   county may have orders that nobody has read here, so the readiness read
   asks.
+
+## Two approvals before ground is broken
+
+Both hold for every use but a land hold, and their months are the days their
+own rules give, not planning ranges.
+
+- **LCRA's permit** (`platform/etl/lcra.py`). The Highland Lakes Watershed
+  Ordinance asks it from 10,000 square feet of impervious cover or an acre
+  disturbed: 10 days to find an application complete, 21 or 30 to review it, 30
+  more where the plans are revised, six months at most for the applicant's
+  answers. It holds in the Lake Travis watershed in Travis County, in the
+  Colorado River's watershed in Burnet County and in a portion of Llano County.
+  The program draws the first two from TCEQ's watersheds of the lakes; which
+  part of Llano County is in stands on LCRA's own map alone, so there, near the
+  watershed's line and inside a city the step says "where its ordinance holds".
+- **TCEQ's plan** (`platform/etl/edwardsplan.py`). Two weeks until an
+  application is taken up, 30 days for comments and to find it complete, 90 to
+  review it, 14 to answer each of two letters. The zone is the one at the
+  tract's centre, in the eight counties the rule names. In Comal County, outside
+  the cities, the plat starts only with TCEQ's word that the application is
+  accepted, so the plat's months grow by that wait: half a month, one or two.
+
+Neither is a county's rule, so neither rests on a default. A check holds every
+figure to the passage it was read from (`sources/lcra/`, `sources/state/`).
 
 ## Scheduling
 

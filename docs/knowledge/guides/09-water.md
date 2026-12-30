@@ -17,10 +17,10 @@ number means, 2026-09-22), `water-evidence.md`, `water-freshness.md`, `groundwat
   `data/gwdb/*.parquet` (TWDB Groundwater Database, 144 MB), `data/pws/` (public water systems), `data/mag/`, and water
   polygons in `data/overlays/`.
 - **Builders** (`platform/bulk/build_*.py`, ~100 of them for water) pull each source once; **parcel passes**
-  (`gwdb_bulk`, `twdb_wells_bulk`, `ccn_bulk`, `gwcontext_bulk`, `wellstatus_bulk`, `districts_bulk`, `overlay_bulk`)
-  stamp the fields that screens need; **render-time readers** (`platform/etl/*.py`, one per store — `aquifercondition`,
-  `gwdbchem`, `sdrwell`, `districtfees`, `pwscompliance`, `wwcapacity`, …) look the rest up when a site page or memo is
-  drawn, through a shared bucket grid (`pointgrid.py`) for "nearest within a radius".
+  (`gwdb_bulk`, `twdb_wells_bulk`, `ccn_bulk`, `gwcontext_bulk`, `wellstatus_bulk`, `districts_bulk`,
+  `designations_bulk`) stamp the fields that screens need; **render-time readers** (`platform/etl/*.py`, one per store
+  — `aquifercondition`, `gwdbchem`, `sdrwell`, `districtfees`, `pwscompliance`, `wwcapacity`, …) look the rest up
+  when a site page or memo is drawn, through a shared bucket grid (`pointgrid.py`) for "nearest within a radius".
 - **Status words** used throughout: *integrated* (a site line, pass or export reads it), *acquired* (on disk, not yet on
   a line), *partial*, *stale*, *researched*, *blocked*, *request-only*, *not applicable*.
 - **A coverage number below 254 is not automatically a gap.** `build_water_gaps.py` makes every dataset declare what its

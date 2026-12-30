@@ -1599,8 +1599,8 @@ def checklist(site: dict) -> list[dict]:
     add("Wastewater pathway", CONFIRM,
         (f"inside {_areas(o.get('sewer_ccn'), 'sewer')} (PUC CCN) — capacity and collection route not confirmed" if sw
          else "no certificated sewer service area at the tract; on-site septic or a permitted package plant would be the path"),
-        sw or "the county (on-site sewage facilities) and TCEQ",
-        "Capacity and extension request" if sw else "Soils and lot-size check under the county's on-site sewage rules; a TCEQ permit question if a plant is needed")
+        sw or f"{o.get('septic_permits') or 'the county'} (on-site sewage facilities) and TCEQ",
+        "Capacity and extension request" if sw else f"Soils and lot-size check under {_septic_rules(o)}; a TCEQ permit question if a plant is needed")
     e = _named(o.get("electric_utility"))
     add("Electric service", CONFIRM if e else MISSING,
         (f"retail service territory of {e} (HIFLD)" if e else "the electric service territory was not read for this tract") + "; nearby transmission is not distribution service to lots",
@@ -1661,6 +1661,8 @@ def checklist(site: dict) -> list[dict]:
         "a geotechnical report is in the data room; drainage, traffic and utility studies are not on file"
         if "geotech" in room_has else "geotechnical, drainage, traffic and utility studies are not on file",
         "the project's engineers", "Scope the studies once the concept plan is set")
+    for a in site.get("approvals") or []:                      # LCRA's and TCEQ's, before any ground is broken
+        add(a["item"], CONFIRM, a["evidence"], a["authority"], a["next"])
     add("Plat approval", CONFIRM, f"a subdivision plat goes to {county} County" + (f" and the City of {etj}" if etj else f" and the City of {city}" if city else ""),
         f"{county} County" + (f" / City of {etj or city}" if (etj or city) else ""), "Pre-application meeting with the county engineer or planning staff")
     return out
@@ -2141,6 +2143,12 @@ def _holds(v, kind: str) -> str:
             else f"{ccnprovider.said(v)} holds the {kind} service area")
 
 
+def _septic_rules(o: dict) -> str:
+    """Whose on-site sewage rules hold at the tract: the county's, or LCRA's along the Highland Lakes (lcra.septic)."""
+    who = o.get("septic_permits")
+    return f"the on-site sewage rules of {who}" if who else "the county's on-site sewage rules"
+
+
 def _path_open(rule: dict, o: dict) -> tuple[bool, str]:
     """(computed?, why): a path that needs a provider is computed only where the record names one, and then as a
     candidate, never a commitment."""
@@ -2171,7 +2179,7 @@ def _path_open(rule: dict, o: dict) -> tuple[bool, str]:
                       "each lot's well with no groundwater district at the tract (the rule of capture: no district permit, and no district limit on a neighbour's pumping)")
                      + "; the county must certify groundwater availability for the plat")
     if sw == "ossf_septic":
-        notes.append("each lot's septic system sized to its soils under the county's on-site sewage rules")
+        notes.append(f"each lot's septic system sized to its soils under {_septic_rules(o)}")
     return True, "; ".join(notes)
 
 
@@ -2233,7 +2241,7 @@ def scenario_yield(site: dict, net: float, row_ft: float) -> dict:
     conditions = [{"item": c["item"], "status": c["status"], "evidence": c["evidence"]} for c in (site.get("checklist") or [])
                   if c.get("status") in (CONFIRM, MISSING) and c.get("item") in
                   ("Access", "Water pathway", "Wastewater pathway", "Electric service", "Title and survey", "County clerk real-property records",
-                   "Wetlands", "Plat approval")]
+                   "Wetlands", "Plat approval", *(a["item"] for a in site.get("approvals") or []))]
     return {"label": "Preliminary scenario yield",
             "walk": walk, "held": held,
             "held_why": (f"the appraisal roll's {legal:,.1f} acres and the drawn outline's {poly:,.1f} acres are {float(disc):.0f}% apart; no lot "

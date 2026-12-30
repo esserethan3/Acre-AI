@@ -80,7 +80,7 @@ python3 platform/bulk/refresh_exports.py [--skip C ...] [--export-only --countie
 # or step by step:
 python3 platform/bulk/value_screen.py --all        # mispricing screen
 python3 platform/bulk/vet_leads.py --all           # engine gates, local-only
-python3 platform/etl/export_leads.py --all         # -> app/leads_*.geojson
+python3 platform/etl/export_leads.py --all         # -> app/leads_*.geojson (0.15 to 0.3 s a lead)
 python3 platform/etl/digest_leads.py --top 25      # -> cad_local/digest.{csv,md}
 python3 platform/etl/lead_delta.py                 # -> cad_local/delta.md (what changed)
 

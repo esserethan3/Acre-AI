@@ -71,7 +71,8 @@ python3 platform/bulk/build_index.py --stale    # then refresh the statewide ind
 
 Also stamped outside the chain: `ccn_bulk` (water and sewer CCN holder and, with `--share`, how much of the polygon each
 CCN covers — on 100% of parcels), `districts_bulk` (the special-purpose district over a parcel, or the nearest),
-`overlay_bulk` (aquifer, GCD, PGMA, Edwards zone, LCRA zone, reservoir band), `rrc_wells_bulk`, `rrc_cleanup_bulk`,
+`overlay_bulk` (the same layers as `designations`, read as lists and yes-or-no fields; where it has not run, the lots
+score reads the `designations` stamps by their legal names, `gcdnames.stamped`), `rrc_wells_bulk`, `rrc_cleanup_bulk`,
 `play_bulk`, `isopach_bulk`, `cotenancy_bulk` (energy counties), `wellstatus_bulk` (a well on the parcel and whether it
 is plugged), `wildfire_bulk` (USFS Wildfire Hazard Potential), `zonal_slope_bulk` (slope inside the polygon),
 `frontage_bulk` (boundary frontage on a mapped road), `access_bulk` (distance to a mapped public road for leads),
@@ -91,7 +92,9 @@ The authoritative meaning, unit and caveat of every field is in `ref-site-fields
 (3,542 lines) holds **one sentence per field** — the wording every lead export, popup, site page and memo uses — and
 `sitelines.SITE_FIELDS` is the allowlist of public-source fields that travel with a site (into the vet files, lead
 exports, the `parcels.site` JSONB column and `enrichment_snapshot`). The map-build suite enforces that every `LINES`
-row reaches the map popup.
+row reaches the map popup. Two rows in five look the tract up in a store by its place; the document does not hold the
+place, so an export hands it over beside the document (`export_leads.py`), and a check holds a lead's rows to the site
+page's.
 
 ## Rules every pass follows
 

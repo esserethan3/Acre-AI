@@ -1,7 +1,7 @@
 {
  "meta": {
   "version": "water-gaps-2",
-  "built": "2026-12-29",
+  "built": "2026-12-30",
   "datasets": 183,
   "by_state": {
    "NOT_APPLICABLE": 80,
@@ -645,7 +645,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": "FRESH"
+   "freshness": "DUE"
   },
   {
    "key": "water_loss",
@@ -3981,7 +3981,7 @@
    "layer": "lcra_wqz",
    "state": "COMPLETE",
    "gap": null,
-   "why": "The LCRA water-quality zone, where that authority's own ordinances apply.",
+   "why": "LCRA's Water Quality Zone along the Highland Lakes, where LCRA and not the county permits septic systems. Its watershed ordinance holds in a larger area, which platform/etl/lcra.py draws from TCEQ's watersheds of the lakes; which portion of Llano County it takes in stands on LCRA's own map alone.",
    "next": null
   },
   {

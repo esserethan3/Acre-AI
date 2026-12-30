@@ -1,0 +1,18 @@
+EXCERPT. Passages of the rule named here, copied from the page that prints it. It is not the whole rule.
+
+Document:  30 Texas Administrative Code § 213.21, Applicability and Person or Entity Required to Apply (subsections
+           (b) and (d))
+Served at: https://www.law.cornell.edu/regulations/texas/30-Tex-Admin-Code-SS-213-21
+Read on:   2026-12-30 (the Legal Information Institute's print of the Code: a web page of 35,563 bytes)
+sha256:    3b8bf307b5ec61a5fa4baaabef38a7d673560497070bd811be544443c3ad56c3 (of the page as served that day)
+Not here:  the contributing zone within the transition zone, projects under way when the maps change, and the cities
+           that may take the program over.
+
+(b) This subchapter applies only to regulated activities disturbing at least five acres, or regulated activities
+disturbing less than five acres which are part of a larger common plan of development or sale with the potential to
+disturb cumulatively five or more acres.
+
+[…]
+
+(d) Unless otherwise provided under this subchapter, executive director approval of a contributing zone plan must be
+obtained prior to beginning construction of a new or additional regulated activity.

@@ -283,8 +283,8 @@ and the gate does not pass.
 when they assemble a parcel, and `overlay_bulk`'s stored fields carry it once
 it is run again. It travels with the site document, and the database scoring
 path (`score_to_db.py`) hands it to the engine; a row whose site document does
-not carry it reads county-wide, as before. That path never reads the site's
-`gcd`: `designations_bulk` writes the layer's SHORTNAMs there, joined with
+not carry it reads county-wide, as before. That path did not read the site's
+`gcd` until 2026-12-30 (the last section): `designations_bulk` writes the layer's SHORTNAMs there, joined with
 " / ", and the gate's matcher pairs 6 of the 28 names in the county records
 with their SHORTNAMs, against all 28 with their DISTNAMEs. Measured on a
 40-acre well row in every county, on the spec alone: a row whose site document
@@ -372,6 +372,37 @@ so the sub-score is `None` with its rows shown, 25 is held in its place, the
 band widens, and the page says "no new lot by right". Without a land value such
 a tract takes the anchor of 25 less 12 for its lots an acre, at a quarter of the
 confidence.
+
+## The districts and the management area of a tract, from its stamps (2026-12-30)
+
+Every county file carries two stamps of `designations_bulk`, read at the tract's
+centre: `parcel.gcd`, TCEQ's short names of the districts there, and
+`parcel.pgma`, the Priority Groundwater Management Area. The lots score read
+neither. `parcel.gcds` and `parcel.in_pgma`, which it asked for, come from
+`overlay_bulk`, which the intake chain does not run, so in every county file
+each district that the county's record names counted everywhere in the county,
+and no tract ever lost the 12 water points that the engine takes in a management
+area.
+
+- **The districts** are now read from the stamp by their legal names
+  (`gcdnames.stamped`; TCEQ's layer holds 101 districts, no two under one name).
+  "NONE" is the layer's word for a tract outside them all.
+- **The area's 12 points** are taken of the water sub-score of a tract on wells,
+  in a district and outside them all (`landscore._management_area`). A tract on a
+  certificated public supply loses none.
+- **Measured** on 2,020 tracts of 253 counties, eight a county: 246 scores move
+  and no verdict does. 179 lose 2.4 points (the area), 62 lose 1.0 (tracts outside
+  every district in a county that has one, which now take the no-district path).
+  Three of the eight in Hays gain 10.0: they lie in Barton Springs/Edwards Aquifer
+  CD, and Hays Trinity GCD's moratorium had blocked them. One in Liberty gains 1.0
+  and one in Robertson 0.5, whose lot ceiling goes from 269 to 539 with Brazos
+  Valley GCD's rule off it.
+- **The energy score** takes 15 points of its own water part in a management area
+  and asked the same unwritten field. It reads the stamp now: the 233 of those
+  tracts that lie in one lose 5.6 to 5.7 points there, and no other tract moves
+  (`platform/docs/energy-product.md`).
+- **By the centre.** Of 24 tracts outside every district that lie within 3 km of
+  one, about 11 have the district's line inside a circle of their own acreage.
 
 ## Reproduce
 

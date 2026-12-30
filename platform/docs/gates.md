@@ -6,8 +6,8 @@ Generated 2026-12-30 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 
 | section | cited nodes | verified | not verified | not verified and load-bearing |
 |---|---:|---:|---:|---:|
-| State rules | 20 | 20 | 0 | 0 |
-| Travis County (48453) | 12 | 11 | 1 | 1 |
+| State rules | 21 | 21 | 0 | 0 |
+| Travis County (48453) | 14 | 13 | 1 | 1 |
 | Hays County (48209) | 31 | 31 | 0 | 0 |
 | Blanco County (48031) | 8 | 8 | 0 | 0 |
 | Burnet County (48053) | 14 | 13 | 1 | 1 |
@@ -20,7 +20,7 @@ Generated 2026-12-30 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 | Comal County (48091) | 14 | 14 | 0 | 0 |
 | Williamson County (48491) | 8 | 8 | 0 | 0 |
 | Guadalupe County (48187) | 9 | 9 | 0 | 0 |
-| Llano County (48299) | 7 | 7 | 0 | 0 |
+| Llano County (48299) | 8 | 8 | 0 | 0 |
 | Montgomery County (48339) | 3 | 3 | 0 | 0 |
 | Hidalgo County (48215) | 1 | 1 | 0 | 0 |
 | Cameron County (48061) | 4 | 4 | 0 | 0 |
@@ -262,11 +262,11 @@ Generated 2026-12-30 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 | Yoakum County (48501) | 4 | 1 | 3 | 3 |
 | Zavala County (48507) | 5 | 1 | 4 | 4 |
 
-Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 357, VERIFIED 725.
+Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 357, VERIFIED 729.
 
 ## State rules
 
-20 cited nodes — VERIFIED 20
+21 cited nodes — VERIFIED 21
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
@@ -275,6 +275,7 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 357, VERIFIED 725.
 | `model_subdivision_rules` |  | VERIFIED | BLOCKING | statute | [https://www2.texasattorneygeneral.gov/files/cpd/2000rules.pd…](https://www2.texasattorneygeneral.gov/files/cpd/2000rules.pdf) | 2026-07-21 |
 | `legacy_lot_strategy` |  | VERIFIED | MATERIAL | statute | [https://www.law.cornell.edu/regulations/texas/30-Tex-Admin-C…](https://www.law.cornell.edu/regulations/texas/30-Tex-Admin-Code-SS-285-4) | 2026-12-29 |
 | `priority_groundwater_management_areas` |  | VERIFIED | MATERIAL | primary_agency | [https://www.twdb.texas.gov/mapping/gisdata/doc/pgmas_DD_NAD8…](https://www.twdb.texas.gov/mapping/gisdata/doc/pgmas_DD_NAD83.zip) | 2026-09-23 |
+| `edwards_aquifer_protection_plans` | 30 Tex. Admin. Code chapter 213 | VERIFIED | MATERIAL | state_rule | [https://www.law.cornell.edu/regulations/texas/30-Tex-Admin-C…](https://www.law.cornell.edu/regulations/texas/30-Tex-Admin-Code-SS-213-4) | 2026-12-30 |
 | `failed_legislation_89R` |  | VERIFIED | MATERIAL | statute | [https://statutes.capitol.texas.gov/Docs/LG/htm/LG.232.htm](https://statutes.capitol.texas.gov/Docs/LG/htm/LG.232.htm) | 2026-12-29 |
 | `reference_documents[0]` | Texas Association of Counties, County Subdivision Handbook ( | VERIFIED | ADVISORY | secondary | [https://countyorgprodblob2023.blob.core.usgovcloudapi.net/cm…](https://countyorgprodblob2023.blob.core.usgovcloudapi.net/cms/tac/media/default/member-services/legal/legal-publications/county-subdivision-handbook.pdf) | 2026-12-29 |
 | `exempt_well_statute.domestic_livestock_exemption` |  | VERIFIED | BLOCKING | statute | [https://statutes.capitol.texas.gov/Docs/WA/htm/WA.36.htm#36.…](https://statutes.capitol.texas.gov/Docs/WA/htm/WA.36.htm#36.117) | 2026-12-30 |
@@ -293,7 +294,7 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 357, VERIFIED 725.
 
 ## Travis County (48453)
 
-12 cited nodes — NOT_APPLICABLE 1, VERIFIED 11
+14 cited nodes — NOT_APPLICABLE 1, VERIFIED 13
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
@@ -308,6 +309,8 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 357, VERIFIED 725.
 | `platting` |  | VERIFIED | MATERIAL | primary_ordinance | [https://www.traviscountytx.gov/images/commissioners_court/Do…](https://www.traviscountytx.gov/images/commissioners_court/Doc/county-code/subtitle19/Ch.482_Development_Regulations.pdf) | 2026-12-29 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | primary_ordinance | [https://www.traviscountytx.gov/images/commissioners_court/Do…](https://www.traviscountytx.gov/images/commissioners_court/Doc/county-code/subtitle19/Ch.482_Development_Regulations.pdf) | 2026-12-29 |
 | `gates[0]` |  | VERIFIED | BLOCKING | primary_ordinance | [https://www.traviscountytx.gov/images/commissioners_court/Do…](https://www.traviscountytx.gov/images/commissioners_court/Doc/county-code/subtitle19/Ch.482_Development_Regulations.pdf) | 2026-12-29 |
+| `gates[1]` |  | VERIFIED | MATERIAL | primary_agency | [https://www.lcra.org/download/highland-lakes-watershed-ordin…](https://www.lcra.org/download/highland-lakes-watershed-ordinance/?wpdmdl=11765) | 2026-12-29 |
+| `gates[2]` |  | VERIFIED | MATERIAL | primary_agency | [https://www.lcra.org/download/water_ossforderandfee-pdf/?wpd…](https://www.lcra.org/download/water_ossforderandfee-pdf/?wpdmdl=12215) | 2026-12-30 |
 | `fiscal_surety` |  | VERIFIED | MATERIAL | primary_ordinance | [https://www.traviscountytx.gov/images/commissioners_court/Do…](https://www.traviscountytx.gov/images/commissioners_court/Doc/county-code/subtitle19/Ch.482_Development_Regulations.pdf) | 2026-12-29 |
 
 ## Hays County (48209)
@@ -541,7 +544,7 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 357, VERIFIED 725.
 
 ## Llano County (48299)
 
-7 cited nodes — VERIFIED 7
+8 cited nodes — VERIFIED 8
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
@@ -551,7 +554,8 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 357, VERIFIED 725.
 | `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.llanocounty.gov/upload/page/0085/2026/Final%20LL…](https://www.llanocounty.gov/upload/page/0085/2026/Final%20LLANO%20COUNTY%20SUB%20REGS%20-%2005-12-2025.pdf) | 2026-08-26 |
 | `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.llanocounty.gov/upload/page/0085/2026/Final%20LL…](https://www.llanocounty.gov/upload/page/0085/2026/Final%20LLANO%20COUNTY%20SUB%20REGS%20-%2005-12-2025.pdf) | 2026-08-26 |
 | `ossf_order` |  | VERIFIED | MATERIAL | primary_ordinance | [https://www.llanocounty.gov/upload/page/0085/docs/LandDevAnd…](https://www.llanocounty.gov/upload/page/0085/docs/LandDevAndEmerg/Order%20On-Site%20Sewage.pdf) | 2026-08-26 |
-| `gates[0]` |  | VERIFIED | MATERIAL | primary_agency | [https://www.lcra.org/water/permits-contracts/watershed-manag…](https://www.lcra.org/water/permits-contracts/watershed-management-ordinance/) | 2026-08-26 |
+| `gates[0]` |  | VERIFIED | MATERIAL | primary_agency | [https://www.lcra.org/download/water_ossforderandfee-pdf/?wpd…](https://www.lcra.org/download/water_ossforderandfee-pdf/?wpdmdl=12215) | 2026-12-30 |
+| `gates[1]` |  | VERIFIED | MATERIAL | primary_agency | [https://www.lcra.org/water/permits-contracts/watershed-manag…](https://www.lcra.org/water/permits-contracts/watershed-management-ordinance/) | 2026-12-29 |
 
 ## Montgomery County (48339)
 

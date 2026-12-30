@@ -35,6 +35,18 @@ import packedrows
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "overlays", "gcd.geojson")
 FIELDS = ("SHORTNAM", "DISTNAME")
+# The Priority Groundwater Management Areas by the names TCEQ's own page and its report to the 89th Legislature
+# (SFR-053/24) give them, read 2026-12-30 (sources/state/tceq-groundwater-management-areas-2026-12-30.excerpt.txt).
+# The layer (data/overlays/pgma.geojson, 2009) writes "Regan, Upton, Midland County PGMA" and "Central Texas Trinity
+# Aquifer Aquifer"; the stamp (parcel.pgma) keeps the layer's words, a sentence uses these. By _area_key().
+PGMA_NAMES = {
+    "briscoe swisher hale": "Briscoe, Hale and Swisher Counties PGMA",
+    "central texas trinity": "Central Texas Trinity Aquifer PGMA",
+    "dallam": "Dallam County PGMA",
+    "el paso": "El Paso County PGMA",
+    "hill country": "Hill Country PGMA",
+    "north central trinity woodbine": "North-Central Texas Trinity and Woodbine Aquifers PGMA",
+    "regan upton midland": "Reagan, Upton and Midland Counties PGMA"}
 FORMER = "FORMER_NAMES"                                     # build_gcd_overlay.py: earlier names of the same district
 SUCCEEDS = "SUCCEEDS"                                      # ...and the district an enabling act replaced: never paired
 _SUFFIX = ((re.compile(r"\bunderground water conservation district\b"), "uwcd"),
@@ -72,9 +84,17 @@ def _pairs() -> dict:
     return out
 
 
+@functools.lru_cache(maxsize=1)
+def _legal() -> dict:
+    """{comparison key of every name _pairs() takes: the DISTNAME of its row}."""
+    return {canon(n): str(p["DISTNAME"]).strip() for p in _rows() if str(p.get("DISTNAME") or "").strip()
+            for n in [p.get(k) for k in FIELDS] + list(p.get(FORMER) or []) if str(n or "").strip()}
+
+
 def reload() -> None:
     _rows.cache_clear()
     _pairs.cache_clear()
+    _legal.cache_clear()
 
 
 def succeeds(district) -> dict | None:
@@ -116,6 +136,40 @@ def names(district) -> list[str]:
             if n and n not in out:
                 out.append(n)
     return out
+
+
+def stamped(stamp) -> list[str] | None:
+    """Every district a parcel's stamp names (parcel.gcd, "A / B"), by its legal name as a sentence writes it. [] for
+    "NONE", the pass's answer that the parcel's centre lies outside them all. None without a stamp, and where a part of
+    it is no name on the layer (a district an enabling act replaced, say): to leave that one out would say that it does
+    not reach the parcel."""
+    s = str(stamp or "").strip()
+    if not s:
+        return None
+    if s.upper() == "NONE":
+        return []
+    legal = _legal()
+    found = [legal.get(canon(part)) for part in ([s] if canon(s) in legal else re.split(r"\s+/\s+", s))]
+    return sorted({spelled(n) for n in found if n}) if all(found) else None
+
+
+def spelled(legal_name: str) -> str:
+    """The layer's capitals as a sentence writes a name: "McMullen Groundwater Conservation District"."""
+    t = re.sub(r"\bMc([a-z])", lambda m: "Mc" + m.group(1).upper(), str(legal_name or "").title())
+    return re.sub(r"(?<=\s)(And|Of|The)(?=\s)", lambda m: m.group(1).lower(), t)
+
+
+def _area_key(name) -> str:
+    """The layer's PGMA_NAME and PGMA_SHORT under one key: small letters, without what both do not hold."""
+    return " ".join(w for w in re.findall(r"[a-z]+", str(name or "").lower())
+                    if w not in ("pgma", "county", "aquifer"))
+
+
+def pgma_name(stamp) -> str:
+    """A management area's stamp ("A / B" where two reach the point) by the name the State gives it; a name that is
+    none of the seven as it stands, its runs of spaces closed."""
+    return " and ".join(PGMA_NAMES.get(_area_key(p), " ".join(p.split()))
+                        for p in re.split(r"\s+/\s+", str(stamp or "").strip()) if p)
 
 
 def match(district, keys) -> str | None:

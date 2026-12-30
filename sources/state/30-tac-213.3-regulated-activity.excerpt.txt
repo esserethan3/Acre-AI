@@ -1,0 +1,50 @@
+EXCERPT. Passages of the rule named here, copied from the page that prints it. It is not the whole rule.
+
+Document:  30 Texas Administrative Code § 213.3, Definitions (items (8), Edwards Aquifer, (28), regulated activity,
+           and (31), site)
+Served at: https://www.law.cornell.edu/regulations/texas/30-Tex-Admin-Code-SS-213-3
+Read on:   2026-12-30 (the Legal Information Institute's print of the Code: a web page of 45,496 bytes)
+sha256:    6a9a913e47b6012ccca3d00277eb8182c149af55f238024c79dc12a4c7c29d6e (of the page as served that day)
+Not here:  the section's other definitions; the recharge and transition zones are those on TCEQ's official maps.
+
+(8) Edwards Aquifer--That portion of an arcuate belt of porous, waterbearing, predominantly carbonate rocks known as
+the Edwards (Balcones Fault Zone) Aquifer trending from west to east to northeast in Kinney, Uvalde, Medina, Bexar,
+Comal, Hays, Travis, and Williamson Counties; and composed of the Salmon Peak Limestone, McKnight Formation, West
+Nueces Formation, Devil's River Limestone, Person Formation, Kainer Formation, Edwards Group, and Georgetown
+Formation.
+
+[…]
+
+(28) Regulated activity--
+(A) Any construction-related or post-construction activity on the recharge zone of the Edwards Aquifer having the
+potential for polluting the Edwards Aquifer and hydrologically connected surface streams. These activities include,
+but are not limited to:
+(i) construction of buildings, utility stations, utility lines, roads, highways, or railroads;
+(ii) clearing, excavation, or any other activities that alter or disturb the topographic, geologic, or existing
+recharge characteristics of a site;
+(iii) any installation of aboveground or underground storage tank facilities on the recharge or transition zone of the
+Edwards Aquifer; or
+(iv) any other activities that may pose a potential for contaminating the Edwards Aquifer and hydrologically connected
+surface streams.
+(B) Regulated activity does not include:
+(i) clearing of vegetation without soil disturbance;
+(ii) agricultural activities, except feedlots/concentrated animal feeding operations that are regulated under Chapter
+321 of this title (relating to Control of Certain Activities by Rule);
+(iii) activities associated with the exploration, development, and production of oil, gas, or geothermal resources
+under the jurisdiction of the Railroad Commission of Texas;
+(iv) routine maintenance of existing structures that does not involve additional site disturbance, such as, but not
+limited to:
+(I) the resurfacing of existing paved roads, parking lots, sidewalks, or other development-related impervious
+surfaces; and
+(II) the building of fences, or other similar activities in which:
+(-a-) there is little or no potential for contaminating groundwater; or
+(-b-) there is little or no change to the topographic, geologic, or existing sensitive features; or
+(v) construction of single-family residences on lots that are larger than five acres, where no more than one
+single-family residence is located on each lot.
+
+[…]
+
+(31) Site--The entire area included within the legal boundaries of the property described in the application.
+Regulated activities on a site that is located partially on the recharge zone and transition zone, where the natural
+drainage in the transition zone flows back to the recharge zone, will be treated as if the entire site is located on
+the recharge zone.

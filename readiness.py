@@ -40,7 +40,10 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, "platform", "bulk")); sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
 from industrialscore import _num, clamp, _named                    # noqa: E402
 from landscore import acres_phrase, figure, holders, holders_said, searched, volts        # noqa: E402
+import edwardsplan                                                # noqa: E402
+import gcdnames                                                   # noqa: E402
 import largeload                                                  # noqa: E402
+import lcra                                                       # noqa: E402
 try:                                                              # noqa: E402
     from facilities_bulk import FAR_M as RAIL_FAR_M, AIRPORT_FAR_M  # noqa: E402
 except Exception:                                                 # pragma: no cover
@@ -1272,7 +1275,8 @@ def water_readiness(rec: dict, target: dict) -> dict:
             c["estimates"].append("no permit does not mean no limit: a neighbour's pumping and the well's own yield still bound it")
     if rec.get("parcel.pgma"):
         s -= 8.0
-        c["facts"].append(f"{rec['parcel.pgma']} — a TCEQ priority groundwater management area (expected critical groundwater problems)")
+        c["facts"].append(f"{gcdnames.pgma_name(rec['parcel.pgma'])} — a TCEQ priority groundwater management area "
+                          "(expected critical groundwater problems)")
         c["penalties"].append("inside a priority groundwater management area")
     if rec.get("parcel.edwards_zone"):
         s -= 5.0
@@ -1478,6 +1482,9 @@ def development_readiness(rec: dict, target: dict) -> dict:
     if dw:
         c["facts"].append(f"SSURGO rates dwellings on slab '{dw}'" + (f" — {rec.get('parcel.dwelling_limitation')}" if rec.get("parcel.dwelling_limitation") else ""))
     city, etj, zc = rec.get("parcel.in_city"), rec.get("parcel.etj_of"), rec.get("parcel.zoning_class")
+    # the two approvals that stand before any work on the ground about the Highland Lakes and over the Edwards Aquifer
+    # (2026-12-30): told and asked, never scored, for the lots score and the cost model hold what they weigh
+    first = [x for x in (lcra.read(rec), edwardsplan.read(rec, homes=target.get("use") == "residential")) if x]
     if city is not None:
         measured += 1
         if _named(city):
@@ -1493,13 +1500,19 @@ def development_readiness(rec: dict, target: dict) -> dict:
                 c["confirm"].append(f"{city}'s zoning for this parcel — the city's map (not on file here)")
         elif _named(etj):
             s += 4.0
-            c["facts"].append(f"unincorporated, inside {etj}'s ETJ — the city plats, the county permits septic; no zoning (TxDOT city limits, LGC 212.001)")
+            agent = lcra.septic(rec)
+            c["facts"].append(f"unincorporated, inside {etj}'s ETJ — the city plats, "
+                              + (f"septic permits come from {agent}" if agent else "the county permits septic")
+                              + "; no zoning (TxDOT city limits, LGC 212.001)")
         else:
             s += 8.0
             c["facts"].append("unincorporated and outside every ETJ — "
                               + ("the county's rules, its own on data centers among them" if own
-                                 else "county subdivision rules only")
+                                 else "the county's subdivision rules" if first else "county subdivision rules only")
                               + ", no zoning (TxDOT city limits, LGC 212.001)")
+    for asked in first:
+        for k, said in asked.items():
+            c[k] += said
     pa, pk = rec.get("parcel.protected_area"), rec.get("parcel.protected_area_kind")
     if pa and pk in ("fee", "easement"):
         s -= 40.0

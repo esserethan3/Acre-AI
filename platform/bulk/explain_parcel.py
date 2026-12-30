@@ -171,7 +171,7 @@ def explain(county: str, apn: str) -> list[str]:
             out.append(f"    UNCHECKED    {', '.join(vet['unknown_gates'])} "
                        f"(no input for these — not passed, unknown)")
         for k, label in (("gcd", "district"), ("pgma", "PGMA"),
-                         ("aquifer", "aquifer"), ("lcra_zone", "LCRA zone")):
+                         ("aquifer", "aquifer"), ("lcra_zone", "LCRA septic")):
             if vet.get(k):
                 v = vet[k]
                 out.append(f"  {label:<14} {', '.join(v) if isinstance(v, list) else v}")

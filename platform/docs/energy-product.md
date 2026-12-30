@@ -182,18 +182,24 @@ Deliberately NOT a single number. The engine's existing discipline applies — a
 bound, not a point estimate, and an unmeasured input reduces confidence rather
 than scoring as zero.
 
-**Built** (`energyscore.py`, five sub-scores, weights in brackets):
+**Built** (`energyscore.py`, seven sub-scores, weights in brackets):
 
-- **Resource** [0.35] — plays present × thickness × depth. Stacked pay is worth
+- **Resource** [0.26] — plays present × thickness × depth. Stacked pay is worth
   more than a single bench. Thickness stays a *bracket*, because isopachs are
   contour lines and a midpoint would launder a contour map into a measurement.
-- **Proven** [0.20] — offset wells and their status. Production history is not
+- **Proven** [0.15] — offset wells and their status. Production history is not
   licensed, so this says so on every parcel.
-- **Availability** [0.25] — visible encumbrance only. Private severance is
+- **Availability** [0.19] — visible encumbrance only. Private severance is
   unknown and reported as unknown; a high score here means *nothing visible
   holds it*.
-- **Water** [0.10] — named aquifers, groundwater district, PGMA. An asset here.
-- **Liability** [0.10] — orphan wells, inactive pads, and **contaminated
+- **Scale** [0.15] — how much land the interest covers, kept apart from how good
+  it is.
+- **Water** [0.09] — named aquifers, groundwater district, PGMA. An asset here,
+  less 15 points in a management area. Until 2026-12-30 those were taken by a
+  field that no pass of the intake chain writes; the stamp `parcel.pgma` is read
+  now. That is 1.4 points of the whole where every part is measured, and 5.6 on a
+  record that holds little besides its acres and its stamps.
+- **Liability** [0.08] — orphan wells, inactive pads, and **contaminated
   sites**: the RRC's Operator Cleanup (3,432), Voluntary Cleanup (186) and
   Brownfield (42) registers, pulled once statewide rather than 109 times. Open
   and closed cases score separately — 549 open against 3,111 closed — because an
@@ -203,7 +209,7 @@ than scoring as zero.
   groundwater rather than borrowed from the 1,600 m pooling radius. A register
   is not an assessment: absence means none reported, not clean ground.
 
-- **Takeaway** [0.10] — distance to a pipeline, and to a **gas** pipeline
+- **Takeaway** [0.08] — distance to a pipeline, and to a **gas** pipeline
   separately. Stranded gas is discounted gas.
 
 Weights sum to one and every weight has a sub-score, checked rather than

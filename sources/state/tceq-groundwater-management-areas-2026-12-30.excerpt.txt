@@ -1,0 +1,23 @@
+EXCERPT. Passages of the page named here, copied from it. It is not the whole page.
+
+Document:  Texas Commission on Environmental Quality, Priority Groundwater Management Areas
+Served at: https://www.tceq.texas.gov/groundwater/groundwater-planning-assessment/pgma.html
+Read on:   2026-12-30 (a web page of 167,443 bytes)
+sha256:    310050d78356aa795f2fe39f91931dbb893331d06a154c9977b5c5638b2f58b6 (of the page as served that day)
+Not here:  the areas studied and not designated, the reports, the orders and the map.
+
+A Priority Groundwater Management Area (PGMA) is an area designated and delineated by TCEQ that is experiencing, or is
+expected to experience, within 50 years, critical groundwater problems including shortages of surface water or
+groundwater, land subsidence resulting from groundwater withdrawal, or contamination of groundwater supplies.
+
+[…]
+
+As of July 2009, 18 PGMA studies and five PGMA update studies have been completed. Eight study areas were determined
+to have, or were expected to have, critical groundwater problems and were designated as PGMAs: Bandera, Blanco,
+Gillespie, Kendall, Kerr, and parts of Comal, Hays, and Travis counties — the Hill Country PGMA; Parts of Reagan,
+Upton, and Midland counties — the Reagan, Upton, and Midland Counties PGMA; Swisher and parts of Briscoe and Hale
+counties — the Briscoe, Hale, and Swisher Counties PGMA; Parts of Dallam County — the Dallam County PGMA; Parts of El
+Paso County — the El Paso County PGMA; Northern Bexar County — added to the Hill Country PGMA; Bosque, Coryell, Hill,
+McLennan, and Somervell counties — the Central Texas – Trinity Aquifer – PGMA; and, Collin, Cooke, Dallas, Denton,
+Ellis, Fannin, Grayson, Hood, Johnson, Montague, Parker, Tarrant, and Wise counties — the North-Central Texas –
+Trinity and Woodbine Aquifers – PGMA.

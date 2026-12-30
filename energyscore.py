@@ -220,7 +220,7 @@ def score_water(rec: dict) -> SubScore:
     """
     aqs = rec.get("parcel.aquifers")
     gcd = rec.get("parcel.gcd")
-    pgma = rec.get("parcel.in_pgma")
+    pgma = rec.get("parcel.in_pgma") or rec.get("parcel.pgma")   # overlay_bulk's flag, or designations_bulk's name
     # over_trinity_or_edwards is landscore's question — Travis's well floor —
     # and reads False over Ogallala, Pecos Valley, Carrizo and Gulf Coast,
     # which is most of the Permian, the Eagle Ford and the Haynesville. It is

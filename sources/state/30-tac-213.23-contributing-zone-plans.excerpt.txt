@@ -1,0 +1,28 @@
+EXCERPT. Passages of the rule named here, copied from the page that prints it. It is not the whole rule.
+
+Document:  30 Texas Administrative Code § 213.23, Plan Processing and Approval (subsections (a)(1), (e) and (g))
+Served at: https://www.law.cornell.edu/regulations/texas/30-Tex-Admin-Code-SS-213-23
+Read on:   2026-12-30 (the Legal Information Institute's print of the Code: a web page of 40,121 bytes)
+sha256:    202921eef4bf917ce6c6cfe8b4cb0e61c8faf11c41cb40f2ed157487ac983b2a (of the page as served that day)
+Not here:  the application's contents and signatures, the extensions and the transfer of the plan with the land.
+
+(1) No person may begin the construction of any regulated activity until a contributing zone plan or modification to a
+plan as required by § 213.21 of this title (relating to Applicability and Persons or Entity Required to Apply) has
+been:
+(A) filed with the appropriate regional office, and
+(B) the application has been reviewed and approval letter issued by the executive director.
+
+[…]
+
+(e) Executive director review. The executive director must complete the review of an application within 90 days after
+determining that it is administratively complete. The executive director must declare that the application is
+administratively complete or deficient within 30 days of receipt by the appropriate regional office. Grounds for a
+deficient application include, but are not limited to, failure to include all information listed in this section and
+failure to pay all applicable application fees.
+
+[…]
+
+(g) Term of approval. The executive director's approval of a contributing zone plan will expire two years after the
+date of initial issuance, unless prior to the expiration date, substantial construction related to the approved plan
+has commenced. For purposes of this subsection, substantial construction is where more than ten percent of total
+construction has commenced.

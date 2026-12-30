@@ -6954,6 +6954,15 @@ record cites by hash is on `main`.
   3879 (id 52704568126), from 07:37 to 07:57 UTC: every suite and the type check passed, in 19.4 minutes against the
   21.3 of run 3877. The ETL suite took 8.4 of them against 9.7, the portal's browser smoke 4.8 and the tenancy suite
   1.4. The job ended 10.6 minutes inside its limit of 30.
+- *2026-12-30, #382:* data centers: the State's rule on large loads and ERCOT's batches told where they hold, and the
+  counties with rules of their own, `94cf44b2`. `checks.sh` passed in full, ending at 08:55 UTC, in 25.4 minutes and
+  with 12,397 checks; a first run had stopped after 72 seconds, since `.gitignore` had kept the new record
+  `data/ercot/large_load.yaml` out of the commit. Its smoke job, tests run 3880 (id 52716153572), passed every step
+  from 08:56 to 09:00 UTC, in 4.3 minutes, on its first attempt. #382 merged with a merge commit, `028607e8`, at 09:00
+  UTC. The push that merged it ran the full job, run 3881 (id 52716888269), from 09:00 to 09:26 UTC: every suite and
+  the type check passed, in 25.3 minutes against the 19.4 of run 3879. The ETL suite took 11.6 of them against 8.4,
+  the portal's browser smoke 5.6 and the tenancy suite 1.9: the machine was a slower one, since the type check, which
+  this change hardly touched, took 78 seconds against 53. The job ended 4.7 minutes inside its limit of 30.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

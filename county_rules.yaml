@@ -211,8 +211,10 @@ state_rules:
   priority_groundwater_management_areas:
     description: >
       A PGMA is a geographic area designated by TCEQ that is experiencing, or is
-      expected to experience within the following 25 years, critical groundwater
-      problems. Defined at 30 TAC ch. 294 and referenced in county regulations.
+      expected to experience within the following 50 years, critical groundwater
+      problems (Water Code 35.007(a); 30 TAC 294.41). In a county that holds one the
+      commissioners court may ask, before it approves a plat, for proof of water
+      enough for the lots proposed (Water Code 35.019).
     known_designations_in_corridor:
       - area: "Hill Country (designated June 6, 1990; North Bexar study area added since)"
         counties: "Bandera, Blanco, Gillespie, Kendall and Kerr whole; 59 percent of Comal, 55 of Hays, 21 of Travis, 15 of Bexar"
@@ -222,15 +224,55 @@ state_rules:
       groundwater problems. It is read at the tract, from data/overlays/pgma.geojson
       (TCEQ's seven areas), and not by county. One county's lot rule turns on it:
       Hays asks six acres there for a lot on a private well (its lot_size_rules,
-      `pgma: true`). The vetting pass also takes it off a well-served tract's water
-      score; the portal's score does not yet.
+      `pgma: true`). Every lots score takes 12 points of the water score of a
+      well-served tract for it (landscore._management_area), in a groundwater district
+      and outside them all; the vetting pass runs gates and scores nothing.
     provenance:
       status: VERIFIED
       severity: MATERIAL
       source_type: primary_agency
       source_url: "https://www.twdb.texas.gov/mapping/gisdata/doc/pgmas_DD_NAD83.zip"
       as_of: "2026-09-23"
-      note: "TCEQ's boundaries as the Texas Water Development Board publishes them (2009 file; no area has been designated or redrawn since). Shares of counties measured from that layer on 2026-12-29. Until then this entry rested on a newspaper report and called Hays unconfirmed."
+      note: "TCEQ's boundaries as the Texas Water Development Board publishes them (2009 file; no area has been designated or redrawn since). Shares of counties measured from that layer on 2026-12-29. Until then this entry rested on a newspaper report and called Hays unconfirmed. The period (it stood here as 25 years) and the county's power are the Water Code's, sections 35.007(a) and 35.019, and the areas' names TCEQ's own, read 2026-12-30: excerpts sources/state/wa-35.007-and-35.019.excerpt.txt and sources/state/tceq-groundwater-management-areas-2026-12-30.excerpt.txt."
+
+  edwards_aquifer_protection_plans:
+    statute: "30 Tex. Admin. Code chapter 213"
+    description: >
+      Over the Edwards Aquifer's recharge zone nobody builds, clears or lays a road before TCEQ has approved
+      a water pollution abatement plan. In the contributing zone upstream the same holds of a contributing
+      zone plan, for work that disturbs five acres or more or is part of a development that does. The rule
+      names eight counties: Kinney, Uvalde, Medina, Bexar, Comal, Hays, Travis and Williamson.
+    engine_directive: >
+      platform/etl/edwardsplan.py holds the rule's days, fees and exemptions. It tells the approval as a step
+      of the timeline, in the readiness read, on the site page and among a lot developer's next steps, by the
+      zone at the tract's centre (parcel.edwards_zone). The lots score takes 12 points of entitlement over the
+      recharge zone, and the cost model $42,000 for the plan (landscore, landcost). Septic lots of an acre
+      over the recharge zone are a rule of their own (30 TAC 285.40), which the engine holds as well.
+    provenance:
+      status: VERIFIED
+      severity: MATERIAL
+      source_type: state_rule
+      source_url: "https://www.law.cornell.edu/regulations/texas/30-Tex-Admin-Code-SS-213-4"
+      as_of: "2026-12-30"
+      ttl_days: 365
+      note: >
+        30 TAC 213.4(a)(1): "No person may commence the construction of any regulated activity until an
+        Edwards Aquifer protection plan" is filed, reviewed and approved. 213.4(e): the review is complete
+        "within 90 days after determining that it is administratively complete", which TCEQ says "within 30
+        days of receipt". 213.4(h): the approval ends two years on unless "more than 10% of total
+        construction has commenced". 213.5(b)(3) asks a geologist's report on every way into the aquifer:
+        "Single-family residential subdivisions constructed on less than ten acres are exempt from this
+        requirement." 213.21(b): the contributing zone's rules hold for "regulated activities disturbing at
+        least five acres". The fees run from $650 to $10,000 by the acres and the use (form TCEQ-0574).
+
+        Read December 30, 2026: excerpts sources/state/30-tac-213.3-regulated-activity.excerpt.txt,
+        sources/state/30-tac-213.4-edwards-plan-approval.excerpt.txt,
+        sources/state/30-tac-213.5-edwards-plans.excerpt.txt,
+        sources/state/30-tac-213.21-contributing-zone.excerpt.txt,
+        sources/state/30-tac-213.23-contributing-zone-plans.excerpt.txt,
+        sources/state/tceq-edwards-review-2026-12-30.excerpt.txt,
+        sources/state/tceq-edwards-abatement-plan-2026-12-30.excerpt.txt and
+        sources/state/tceq-0574-edwards-fees.excerpt.txt.
 
   failed_legislation_89R:
     description: "Bills of 2025 that did NOT become law and show where pressure is building. Look for them again in the 90th Legislature, which meets from January 12, 2027."
@@ -856,7 +898,7 @@ counties:
           reaches is TCEQ's district layer's, read November 6, 2026: 553.6 of the county's 2,654.4 km2
           (data/water/gcd_counties.json).
 
-  special_district_overlays: ["Edwards Aquifer Recharge Zone", "Edwards Contributing Zone", "Trinity Western Watershed"]
+  special_district_overlays: ["Edwards Aquifer Recharge Zone", "Edwards Contributing Zone", "Trinity Western Watershed", "LCRA Highland Lakes watershed ordinance area (the Lake Travis watershed)", "LCRA Water Quality Zone (septic permits around Lake Travis)"]
 
   # Two chapters of the county's code: 482.216(b) sets the acre where groundwater is the supply, 448.032(b) where there
   # is a septic system. 482.214(a) lets a subdivision draw groundwater from the Trinity and Edwards aquifers alone, so
@@ -1064,6 +1106,60 @@ counties:
           Read December 29, 2026: sha256 0c1913e753019aaa513dd174da9ee17590b03ae937f80fb71062fe22f38f5ea4 (314
           pages, amendments through October 28, 2025); excerpt
           sources/travis/county-code-482-development-regulations-2025-10-28.excerpt.txt.
+    - gate_id: TRAVIS_LCRA_HIGHLAND_LAKES
+      description: >
+        LCRA's Highland Lakes Watershed Ordinance holds in all of Travis County that drains to Lake Travis, about a quarter
+        of the county, and not only near the lake. A development with 10,000 square feet or more of impervious cover, or
+        with an acre or more disturbed, needs LCRA's permit there beside the county's own.
+      evaluation: { expression: "parcel.within_lcra_highland_lakes_watershed == true" }
+      on_fail: { action: FLAG_ONLY, reason_code: LCRA_OVERLAY, curable: false }
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: primary_agency
+        source_url: "https://www.lcra.org/download/highland-lakes-watershed-ordinance/?wpdmdl=11765"
+        as_of: "2026-12-29"
+        note: >
+          The ordinance in force since January 1, 2022, Section 1: it holds "above the Regulated Pool Elevation of
+          the Highland Lakes, including the Lake Travis watershed in Travis County". Section 4.1(b): a written
+          notice is enough for land finally platted "prior to February 1, 1990, in the Lake Travis watershed in
+          Travis County" and not replatted since. Creeks, by LCRA's technical manual, 2.4(2): strips of 25 to
+          300 feet from the centerline by the acres they drain, or 25 feet from the 100-year floodplain. The
+          application costs $1,830 and so much an acre, by the fee schedule of January 1, 2022.
+
+          Read December 29, 2026: excerpts
+          sources/lcra/highland-lakes-watershed-ordinance-2022-01-01.excerpt.txt,
+          sources/lcra/highland-lakes-technical-manual.excerpt.txt,
+          sources/lcra/highland-lakes-fee-schedule-2022-01-01.excerpt.txt and
+          sources/lcra/watershed-ordinance-page-2026-12-29.excerpt.txt.
+    - gate_id: TRAVIS_LCRA_WATER_QUALITY_ZONE
+      description: >
+        In LCRA's Water Quality Zone around Lake Travis LCRA, and not the county, permits septic systems, at the State's lot
+        sizes: half an acre on public water and an acre on a well, counted at or above the 681-foot contour. The county's
+        own acre on public water gives way there. The lot count keeps the acre, and so counts fewer lots than LCRA allows.
+      evaluation: { expression: "parcel.within_lcra_water_quality_zone == true" }
+      on_fail: { action: FLAG_ONLY, reason_code: LCRA_OVERLAY, curable: false }
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: primary_agency
+        source_url: "https://www.lcra.org/download/water_ossforderandfee-pdf/?wpdmdl=12215"
+        as_of: "2026-12-30"
+        note: >
+          LCRA's On-site Sewage Facilities Rules, in force since April 5, 2010. Section 6: the zones are "those
+          portions in the lakes' drainage areas within 2,000 feet measured horizontally away from the outer
+          boundary of the Restricted Zone", at Lake Travis "the area below the 691-foot msl contour line".
+          Section 8: the State's chapter 285, "promulgated by the TCEQ for on-site sewage facilities", is adopted
+          as it stands, its lot sizes with it (285.4: excerpt sources/state/30-tac-285.4.excerpt.txt). Section
+          10.06: "Acreage included in meeting the minimum sizes for new subdivision lots served by a public water
+          supply must be at or above the 681' msl contour on Lake Travis."
+
+          The county steps back there: its Code 448.005 leaves out "the areas regulated under an order adopted by a
+          local governmental entity other than Travis County", and 482.202(o)(3) sends a subdivision to LCRA for
+          its septic lots (excerpts sources/travis/county-code-448-on-site-sewage-2023-11-28.excerpt.txt and
+          sources/travis/county-code-482-development-regulations-2025-10-28.excerpt.txt).
+
+          Read December 30, 2026: excerpt sources/lcra/on-site-sewage-facilities-rules-2010-04-05.excerpt.txt.
 
   data_sources:
     cad_name: "Travis Central Appraisal District"
@@ -1102,11 +1198,7 @@ counties:
   completeness:
     pct_verified: 90
     blocking_unverified: ["bseacd_current_drought_stage (live feed, by design)"]
-    material_unverified:
-      - >
-        THE RIVER AUTHORITY'S SEPTIC RULES WERE NOT READ. Near the Highland Lakes the Lower Colorado River
-        Authority permits septic systems under rules of its own, which may ask for more than the county's one
-        acre. No layer here draws that area.
+    material_unverified: []
     ready_to_score: true
 
 # ------------------------------------------------------------------ HAYS -----
@@ -2169,7 +2261,7 @@ counties:
     blocking_unverified: []
     material_unverified:
       - "whether the County has amended the regulations since the order of January 11, 2011: its page lists this edition alone, and the text carries no later mark"
-      - "LCRA's official Ordinance Map is not held as a layer: the one held here (data/overlays/lcra_wqz.geojson) is LCRA's Water Quality Zone along the lakes, a smaller area"
+      - "LCRA's official Ordinance Map is a picture, and no layer holds it. The program draws the ordinance's area from TCEQ's watersheds of the lakes (platform/etl/lcra.py: 536 of the county's 1,022 square miles, a tenth of a square mile less than the federal basins give); the layer data/overlays/lcra_wqz.geojson is LCRA's Water Quality Zone, where its septic rules hold, a smaller area"
     ready_to_score: true
     verified_on: "2026-12-29"
 
@@ -4862,29 +4954,69 @@ counties:
 
   gates:
     - gate_id: LLANO_LCRA_WATER_QUALITY_ZONE
-      description: "Inside the LCRA Water Quality Zone, OSSF lot sizing and permitting shift from the county to LCRA. Same watershed ordinance also requires an LCRA development permit above 10,000 sq ft impervious or 1 acre disturbed."
+      description: >
+        In LCRA's Water Quality Zone along the Highland Lakes LCRA, and not the county, permits septic systems, and the
+        county sends a subdivision to LCRA's rules for its lot sizes. Those are the State's, like the county's own: half an
+        acre on public water and an acre on a well.
       evaluation: { expression: "parcel.within_lcra_water_quality_zone == true" }
       on_fail: { action: FLAG_ONLY, reason_code: LCRA_OVERLAY, curable: false }
       provenance:
         status: VERIFIED
         severity: MATERIAL
         source_type: primary_agency
+        source_url: "https://www.lcra.org/download/water_ossforderandfee-pdf/?wpdmdl=12215"
+        as_of: "2026-12-30"
+        note: >
+          The county's regulations of May 12, 2025: "Subdivisions located wholly or partially within the LCRA
+          on-site sewage facility water quality zone shall comply with the LCRA on-site sewage facility
+          regulations." (sources/llano/subdivision-regs-2025-05-12.txt).
+
+          LCRA's On-site Sewage Facilities Rules, in force since April 5, 2010. Section 6: the zones are "those
+          portions in the lakes' drainage areas within 2,000 feet measured horizontally away from the outer
+          boundary of the Restricted Zone", itself a strip of 200 feet around each lake. Section 8: the State's
+          chapter 285, "promulgated by the TCEQ for on-site sewage facilities", is adopted as it stands, its lot
+          sizes with it (285.4: excerpt sources/state/30-tac-285.4.excerpt.txt). Section 10.05(b): "Regardless of
+          the lot or tract size, a permit is required prior to construction". Section 10.04: homes' lots recorded
+          "prior to September 17, 1971, are exempt from meeting the minimum lot sizes", which matters among
+          Kingsland's plats of the 1960s and 1970s.
+
+          Read December 30, 2026: excerpt sources/lcra/on-site-sewage-facilities-rules-2010-04-05.excerpt.txt.
+    - gate_id: LLANO_LCRA_HIGHLAND_LAKES
+      description: >
+        LCRA's Highland Lakes Watershed Ordinance holds in a portion of Llano County, which LCRA's own map alone shows: the
+        whole county drains to the lakes. Where it holds, a development with 10,000 square feet or more of impervious cover,
+        or with an acre or more disturbed, needs LCRA's permit beside the county's own.
+      evaluation: { expression: "parcel.within_lcra_highland_lakes_watershed == true" }
+      on_fail: { action: FLAG_ONLY, reason_code: LCRA_OVERLAY, curable: false }
+      provenance:
+        status: VERIFIED
+        severity: MATERIAL
+        source_type: primary_agency
         source_url: "https://www.lcra.org/water/permits-contracts/watershed-management-ordinance/"
-        as_of: "2026-08-26"
-        note: "County regs defer OSSF lot sizing to LCRA inside the zone; LCRA's page confirms the ordinance covers 'a portion of Llano County'. Boundary polygon still needed — see material_unverified."
+        as_of: "2026-12-29"
+        note: >
+          LCRA's page on the ordinance: it holds in "the Colorado River watershed in Burnet County and a portion of
+          Llano County". The ordinance in force since January 1, 2022, Section 1: "the portions of Burnet County and
+          Llano County in the Colorado River Watershed identified on the official Ordinance Map". Creeks, by LCRA's
+          technical manual, 2.4(1), as in Burnet County: "a width of 25 feet from the top of the channel bank on both
+          sides of the creek". The program asks the reader to look at LCRA's map (platform/etl/lcra.py).
+
+          Read December 29, 2026: excerpts sources/lcra/watershed-ordinance-page-2026-12-29.excerpt.txt,
+          sources/lcra/highland-lakes-watershed-ordinance-2022-01-01.excerpt.txt and
+          sources/lcra/highland-lakes-technical-manual.excerpt.txt.
 
   underwriting_flags:
-    - "Kingsland is an unincorporated CDP — no municipal ETJ overlay on the shortlist parcels; the county rules above are the whole entitlement stack outside the LCRA zone."
+    - "Kingsland is an unincorporated CDP — no municipal ETJ overlay on the shortlist parcels; beside the county rules above stand LCRA's two alone, its septic rules along the lakes and its watershed permit where its map draws it."
     - "The county floor is the state floor (1 ac / 0.5 ac), and pre-1988 platted lots may be approved for OSSF at ANY size with setbacks + site evaluation. Kingsland is carpeted with 1960s-70s lake-lot plats, which is why sub-half-acre parcels legitimately clear county rules here — the engine's wide Llano bands came from modeling this county as unknown, not from the county being restrictive."
     - "No GCD means no drought-stage curtailment feed exists for well-served parcels — nothing stops a neighbor's straw either. Price groundwater risk from TWDB well data, not district stages."
   completeness:
     pct_verified: 82
     blocking_unverified: []
     material_unverified:
-      - "LCRA OSSF lot-sizing requirements inside the zone (LCRA's ordinance PDF is bot-walled)"
+      - "which portion of Llano County LCRA's Highland Lakes Watershed Ordinance takes in: it stands on the official Ordinance Map alone, a picture that no program reads (LCRA's online map: https://waterquality.lcra.org/ossf/?layer=nps)"
     overlays_resolved:
       - "GCD absence CONFIRMED against the TWDB district polygons (data/overlays/gcd.geojson, Nov 2019 vintage): Kingsland and Llano town both fall inside no district — pinned by landbacktest"
-      - "LCRA Water Quality Zone polygon retrieved from LCRA's own jurisdiction service (data/overlays/lcra_wqz.geojson): Kingsland LAKEFRONT is INSIDE the zone (LCRA OSSF rules + HLWO permits apply); Llano town is outside"
+      - "LCRA Water Quality Zone polygon retrieved from LCRA's own jurisdiction service (data/overlays/lcra_wqz.geojson): Kingsland LAKEFRONT is INSIDE the zone (LCRA's septic rules hold); Llano town is outside"
     ready_to_score: true
     verified_on: "2026-08-26"
 

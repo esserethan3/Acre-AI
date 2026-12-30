@@ -11,7 +11,7 @@ overlays, the county spec, the live-feed overlay already on disk — so 18k
 parcels vet in seconds and the result can regenerate with every screen run.
 
 What is actually decided per target:
-  * which groundwater district / Edwards zone / LCRA zone the point sits in
+  * which groundwater district / Edwards zone / LCRA septic zone the point sits in
     (landoverlay, the same polygons the connectors use)
   * the county gates: SPEC_INCOMPLETE, the district-scoped permit moratorium
     (with today's feed overlay applied), floodplain dominance, public owner,
@@ -46,6 +46,7 @@ sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sitelines import site_fields                                # noqa: E402
 import cadio                                                     # noqa: E402
+import gcdnames                                                  # noqa: E402
 
 # Gates whose inputs this pass cannot supply. Reported UNKNOWN, never passed.
 # COMAL_ACCESS_FROM_MAINTAINED_ROAD asks whether the access road is COUNTY
@@ -133,15 +134,16 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
                     and ov.hits(lat, lon, "lcra_wqz"))
         # TCEQ Priority Groundwater Management Area — a designated
         # groundwater-stress area, and a signal independent of any district's
-        # drought stage. It costs the water sub-score 12 points in the engine;
-        # for a lead whose whole play is "drill a well and split it", the buyer
-        # should see it on the map.
+        # drought stage. This pass runs gates and scores nothing; the lots score
+        # takes 12 points of the water score for it (landscore). For a lead whose
+        # whole play is "drill a well and split it", the buyer should see it on
+        # the map, by the name TCEQ gives the area.
         pgma = None
         if lat is not None and "pgma" in layers:
             names = [str(h.get("PGMA_NAME") or h.get("NAME") or "").strip()
                      for h in ov.hits(lat, lon, "pgma")]
-            pgma = next((n for n in names if n), None) or ("designated PGMA"
-                                                           if names else None)
+            pgma = next((gcdnames.pgma_name(n) for n in names if n), None) or ("designated PGMA"
+                                                                               if names else None)
 
         own = Ownership(owner_name=r.get("_owner"),
                         tenure_years=r.get("ownership.tenure_years"),

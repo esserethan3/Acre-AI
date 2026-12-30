@@ -46,6 +46,11 @@ page in the repository (copied into `extended/` as `ref-<name>.md`). Code: `plat
 - **Environmental screen** (`envscreen.py`, `ref-environmental-screen.md`): what was searched, how far, what was found,
   what each registry is not — written after finding the old line silently dropped 77.7% of petroleum-tank findings
   beyond 500 m.
+- **At the property line** (`propertyline.py`, `ref-environmental-screen.md`): what the public registers place on the
+  tract and beside it, measured from the tract's own line at the distances a buyer's environmental review searches (40
+  CFR 312.26), with cemeteries, public supply wells, springs, dams, outfalls, quarries, towers and, in a row of its own,
+  oil and gas wells. The other rows measure from the centroid: of 2,020 tracts of 500 acres and more, 89 have a
+  leaking-tank release within half a mile of their line, and 30 of those were told of none within 2 km.
 - **Oil and gas** (`oilgas.py`, `ref-oil-and-gas.md`): twelve RRC well and cleanup fields that had been measured and
   never shown, now on the `oil_gas` site line.
 - **Zoning authority** (`zoningauthority.py`, `ref-zoning-authority.md`): what a zoning read can and cannot tell you and

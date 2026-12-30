@@ -118,7 +118,11 @@ The per-read JSON routes under `/api/site/{county}/{apn}/…` —
 `outline.json`, `aerial.json` — answer under the session and carry the same
 objects one at a time, with their own query parameters (the program and its
 size for a concept, the years for a change comparison, the loads and waters
-for a scenario grid). In a presentation `incentives.json`, `power.json` and
+for a scenario grid). `outline.json` also carries `lines`: the page's two rows
+measured from the tract's own line (`property_line`, `property_line_wells`),
+read from the outline it gives, for a page drawn before the outline was held;
+`{}` where neither the outline's number nor its acres tie it to the account. In
+a presentation `incentives.json`, `power.json` and
 `GET /api/incentives/compare`, which are worked out from an assumed load,
 answer `{"why": "not part of this presentation"}`.
 

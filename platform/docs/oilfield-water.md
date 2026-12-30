@@ -6963,6 +6963,14 @@ record cites by hash is on `main`.
   the type check passed, in 25.3 minutes against the 19.4 of run 3879. The ETL suite took 11.6 of them against 8.4,
   the portal's browser smoke 5.6 and the tenancy suite 1.9: the machine was a slower one, since the type check, which
   this change hardly touched, took 78 seconds against 53. The job ended 4.7 minutes inside its limit of 30.
+- *2026-12-30, #384:* each tract's own groundwater districts and management area in the lots score, LCRA's watershed
+  permit, TCEQ's Edwards Aquifer plan and the leads map's missing lines, `54f6f5b1`. `checks.sh` passed in full,
+  ending at 11:52 UTC, in 27.8 minutes and with 12,446 checks. Its smoke job, tests run 3883 (id 52744342998), passed
+  every step from 11:52 to 11:57 UTC, in 4.3 minutes, on its first attempt. #384 merged with a merge commit,
+  `33d14cae`, at 11:57 UTC. The push that merged it ran the full job, run 3884 (id 52745108137), from 11:57 to 12:19
+  UTC: every suite and the type check passed, in 22.1 minutes against the 25.3 of run 3881. The ETL suite took 9.9 of
+  them against 11.6, the portal's browser smoke 5.2 and the tenancy suite 1.6. The job ended 7.9 minutes inside its
+  limit of 30.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

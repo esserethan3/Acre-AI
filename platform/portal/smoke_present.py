@@ -1143,6 +1143,20 @@ class Room:
         self.held(str(got[0]).startswith("Describe the land: e.g. ") and got[1] == "present",
                   f"a page that the mode does not draw anew has its search box's hint all the same ({got})")
 
+    def outlined(self) -> None:
+        """The rows that measure from the tract's own line, drawn again once its outline has come, and no row that the
+        mode leaves out with them (2026-12-30)."""
+        from smoke_portal import OUTLINED, ROWS
+        site = f"#/site/{COUNTY}/{APN}"; self.look(site); was = self.st.ev(ROWS); self.st.ev(OUTLINED)
+        self.look("#/home"); self.look(site); now = self.st.ev(ROWS); self.st.ev("__real()")
+        want = {"property_line": "measured from the outline", "property_line_wells": "the wells likewise"}
+        if self.dev:
+            want.pop("property_line_wells")
+        self.held([set(x) for x in now] == [set(x) for x in was] and min(map(len, was)) > 40
+                  and [{k: v for k, v in b.items() if v != a[k]} for a, b in zip(was, now)] == [want, want],
+                  f"the row at the property line is drawn again once the tract's outline has come, in the evidence "
+                  f"register too, and nothing that the mode leaves out ({sorted(want)}, of {[len(x) for x in was]})")
+
     def area(self) -> None:
         """A search saved with a map area: Run, Open and the export keep to it, until the page's chip is pressed."""
         st, i = self.st, self.ids["near"]; press = "document.querySelector({}).click(); true".format
@@ -1718,8 +1732,8 @@ class Room:
             self.held(landed, "signing in lands on Home, with the presentation on")
             if not landed:                                   # (no page opens then, and each would wait its 25 seconds)
                 return
-            for part in (self.pages, self.area, self.forms, self.kept, self.counted, self.papers, self.printed,
-                         self.answered, self.desk, self.again, self.blurred):
+            for part in (self.pages, self.outlined, self.area, self.forms, self.kept, self.counted, self.papers,
+                         self.printed, self.answered, self.desk, self.again, self.blurred):
                 try:
                     part()
                 except Broken:
@@ -2206,6 +2220,9 @@ _LINES = {
     "hazard_index": ("composite risk Relatively Moderate (score 91.1 of 100); not used in ACRE's scores",
                      *["composite risk Relatively Moderate (score 91.1 of 100)"] * 2),
     "leaking_tanks": ("a petroleum storage tank 0.4 mi of the centroid, its case closed", None, None),
+    "property_line": ("the registers held here place on the tract 1 cemetery; within half a mile of its line 1 "
+                      "registered fuel tank facility (0.2 mi)", None, None),
+    "property_line_wells": ("the Railroad Commission's records place on the tract 2 oil or gas wellbores", "", None),
     "rainfall": ("an area-weighted estimate for the county from station data", None, None),
     "power": ("138 kV 0.2 mi away; hosting capacity 40 MW", "", ""),
     "mineral_sites": ("an active mine 3 mi away", "", None),

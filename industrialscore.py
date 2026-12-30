@@ -831,9 +831,9 @@ def card(rec: dict, sc: dict | None = None) -> dict:
                      ("Phase I environmental assessment" if rec.get("parcel.env_checked_m") is not None
                       else "environmental condition")]
     env_m = _num(rec.get("parcel.env_site_m"))
-    env_row = (f"{rec.get('parcel.env_site_kind') or 'listed'} site {env_m / MI:,.1f} mi — TCEQ registry, "
-               f"not a Phase I" if env_m is not None else
-               "no listed remediation, waste or contamination site within 10 km — not a Phase I"
+    env_row = (f"{rec.get('parcel.env_site_kind') or 'listed'} site {env_m / MI:,.1f} mi from the centroid — TCEQ "
+               f"registry, not a Phase I" if env_m is not None else
+               "no listed remediation, waste or contamination site within 10 km of the centroid — not a Phase I"
                if rec.get("parcel.env_checked_m") is not None else "unmeasured — environment pass not run here")
     return {
         "development_score": sc.get("score"),

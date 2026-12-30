@@ -80,7 +80,9 @@ for parcels that need them), `geom_bulk.py` (boundaries for value-screen leads),
 of 500+ acres with its boundary: 87,054 tracts by any acreage measure, `data/inventory/statewide_large_tracts.csv.gz`;
 `platform/docs/large-tracts.md`), `platform/portal/outline.py` (one parcel's polygon on demand from TxGIO's statewide
 layer) and `outline_bulk.py` (a list of parcels measured on their own outlines with the portal's geometry module).
-`zonal_slope_bulk.py` takes the 3DEP slope inside each polygon (model dsl-2).
+`zonal_slope_bulk.py` takes the 3DEP slope inside each polygon (model dsl-2). `platform/etl/propertyline.py` measures
+the public registers from a tract's own line: the portal's outline where it is tied to the account, else the county
+file's, else a circle of the acres (guide 10).
 
 ## The statewide index (`cad_local/index/<County>.parquet`)
 

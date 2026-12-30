@@ -136,11 +136,11 @@ A parcel with a tank found and no listed site:
 > petroleum storage tank (LPST) list, which the leaking tanks line reads; TCEQ's
 > tank layer gives no position for 4,383 of its 19,405 registered facilities,
 > which no distance here can find · wastewater outfall (KINGSLAND MUD) 0.4 mi —
-> a plant, not a sewer tap — TCEQ registries, not a Phase I. searched to: listed
-> remediation, waste and contamination sites 10 km, petroleum storage tanks 2 km,
-> permitted outfalls 10 km, enforcement records 5 km, and the within-count 1 km —
-> parcel.env_checked_m carries the listed-site radius only and is not the radius
-> the tanks were searched at. …
+> a plant, not a sewer tap — TCEQ registries, not a Phase I. searched from the
+> centroid to: listed remediation, waste and contamination sites 10 km, petroleum
+> storage tanks 2 km, permitted outfalls 10 km, enforcement records 5 km, and the
+> within-count 1 km — parcel.env_checked_m carries the listed-site radius only and
+> is not the radius the tanks were searched at. …
 
 A parcel where both searches found nothing:
 
@@ -378,6 +378,89 @@ either measure, so the reader asks for 2% more and holds each registration to th
 of 6,371 km. It takes nothing from the store but the county test. It agrees with the line on the count within 5 mi,
 the acres among them, the nearest, the largest and the nearest within 25 mi at 11 of the 11 points.
 
+## The rows at the property line (2026-12-30)
+
+Every distance above is measured from the centroid, the one point a county file gives. A buyer's environmental review
+does not search from there: the federal rule on "all appropriate inquiries" sets its distances "from the subject
+property boundary" (40 CFR 312.26(c) and (d); its passages are in
+`sources/epa/40-cfr-312.26-records-review.excerpt.txt`). On a large tract the two are far apart. On the 3,871-acre
+tract in Burnet County that showed it, the page told of no registered fuel tank within 2 km of the centroid, and one
+stands 0.2 mi outside the fence.
+
+The `property_line` line (`propertyline.py`, read at render time) measures from the tract's own line. It says what
+stands on the tract, then what stands beside it and how near the nearest is, then what was looked for and not found.
+The rule sets the first five distances:
+
+| looked for | from the tract's line | the register held here |
+|---|---|---|
+| Superfund (NPL) sites | 1 mile | TCEQ's Superfund points and EPA's boundaries of the sites, whichever is nearer |
+| hazardous waste facilities under corrective action | 1 mile | TCEQ's IHWCA program |
+| cleanup programs | half a mile | TCEQ's VCP and IOP programs, brownfields, dry cleaner program |
+| leaking fuel tanks | half a mile | TCEQ's LPST releases, how many still open |
+| landfills and waste facilities | half a mile | TCEQ's landfills, solid waste and hazardous waste facilities, one that two layers map counted once |
+| registered fuel tanks | half a mile (the rule: on the tract and next door) | TCEQ's registered tank facilities |
+| open groundwater contamination cases | half a mile (the rule sets none) | TCEQ's cases |
+| cemeteries, public supply wells, springs, dams, wastewater outfalls, quarries, towers of 200 ft and more | half a mile (this module's) | USGS structures, TCEQ, USGS, the National Inventory of Dams, FAA obstacles |
+
+The `property_line_wells` line does the same with the Railroad Commission's wellbores (how many have a plugging
+report, how many neither that nor casing on file), injection and disposal wells without a plugging report, wells on
+the orphan list and commercial oil and gas waste sites. It is a line of its own so that a developer's presentation,
+which leaves oil and gas out, can leave it out whole.
+
+**What the centroid missed.** Measured on 2026-12-30 over 2,020 tracts of 500 acres and more, about eight in each of
+253 counties, with their own outlines. The first two figures count tracts with the thing on them, and with it on them
+or within half a mile of their line (a mile where the table says so):
+
+| | on the tract | on it or near its line | of these, none within 2 km of the centroid | on the tract, none within 500 m of the centroid | found from a circle of the acres |
+|---|---:|---:|---:|---:|---:|
+| leaking fuel tank releases (LPST) | 14 | 89 | 30 | 10 | 58 |
+| registered fuel tank facilities | 10 | 67 | 30 | 7 | 45 |
+| cleanup programs, brownfields, dry cleaners | 0 | 16 | 6 | 0 | 11 |
+| open groundwater contamination cases | 14 | 43 | 15 | 13 | 32 |
+| landfills and waste facilities | 5 | 16 | 5 | 4 | 12 |
+| corrective action listings (a mile) | 17 | 116 | 54 | 12 | 95 |
+| Superfund sites (a mile) | 1 | 7 | 6 | 1 | 5 |
+| cemeteries | 24 | 223 | 74 | 23 | 149 |
+| public supply wells | 34 | 163 | 42 | 26 | 130 |
+| mapped springs | 18 | 49 | 13 | 14 | 42 |
+| dams | 106 | 274 | 50 | 90 | 228 |
+| wastewater outfalls | 37 | 107 | 29 | 34 | 85 |
+| quarries and pits | 10 | 54 | 19 | 7 | 37 |
+| towers of 200 ft and more | 44 | 217 | 69 | 38 | 158 |
+| oil and gas wellbores | 1,208 | 1,522 | 35 | 504 | 1,488 |
+| injection wells with no plugging report | 162 | 329 | 39 | 108 | 291 |
+| orphan wells | 39 | 123 | 24 | 27 | 102 |
+| commercial oil and gas waste sites | 0 | 1 | 0 | 0 | 1 |
+
+So of the 89 tracts with a leaking-tank release within half a mile of their line, 30 were told of none within 2 km;
+and of the 24 with a cemetery on the land, the page, which looks 500 m about the centroid, told 1.
+
+**What stands for the line.** In this order: the outline the portal holds, where its number or its acres tie it to the
+account (`outline.confirmed`; a neighbour's polygon is no line of this tract's); the outline in the county's file; a
+circle of the tract's acres about its centroid. The circle finds 58 of the 89 releases that the outlines find: a
+square's corners reach a quarter farther than its circle, and a long tract's ends farther still. So the line says
+which of the two it measured from, and of a circle never that a thing stands on the tract. The county files hold few
+outlines, so the leads map and a page drawn before the outline's first fetch measure from the circle; the site page
+draws the two rows again once the outline has come.
+
+**What two findings ask of a plan.** A cemetery on the tract: ground with burials is dedicated, may be used for
+nothing else until a court removes the dedication, no street or utility line crosses it without consent, and visitors
+may cross the land around it to reach it where no public way does (Health and Safety Code 711.035 and 711.041). A
+public supply well on the tract or within 150 ft of its line: the State asks the water system for a sanitary control
+easement over that ground, or a substitute it accepts (30 TAC 290.41(c)(1)(F)), so the title is read for one. Both
+passages are on file (`sources/state/hs-711.035-and-711.041-cemeteries.excerpt.txt`,
+`sources/state/30-tac-290.41-supply-well-sites.excerpt.txt`).
+
+**What it is not.** A register's point can be an address; a site its register does not place is not counted; a
+wellbore is placed where it ends; a closed case is not a finding of clean ground. No site, owner or operator is named,
+nothing is stamped and no score reads it. The registers take 2.6 seconds to read, once in a process; after that both
+rows take 6 milliseconds a tract from an outline and 4 from a circle.
+
+**What would carry it further.** The passes that stamp a county's parcels, and the scores that read those stamps,
+still measure from the centroid. The State's parcel files hold every outline; the converter measures each and keeps
+none. Kept for the large tracts, in a simplified form, they would let the passes, the scores, the leads map and the
+exports measure from the line too.
+
 ## Blocked
 
 **A better position for most leaking-tank releases.** Since 2026-11-07 the
@@ -467,3 +550,24 @@ Block `superfund site boundaries`:
   within 1 km or a large parcel's reach, says what a deletion from the NPL means in the NCP's words, and is silent
   beyond reach or without a position
 - the committed layer holds each Texas NPL site once, with EPA's status words and no address or contact
+
+Block `at the property line`:
+
+- a tract is read from the outline the portal holds, else its county file's with its holes and further pieces, else a
+  circle of its acres; a line that a mended outline brings along is no part of it, and without a position it is not read
+- a point in a hole stands beside the tract, one on a far piece on it, and half a mile (a mile for Superfund and
+  corrective action) is counted from the line on every side
+- a facility of two rows under one number counts once, a landfill that two layers map stands under one number, and a
+  closed case, a plugged injection well, another program's listing and a surface intake are not counted
+- the whole sentence is held for a tract with something on it, one with nothing, a circle, a point and an outline whose
+  acres differ from the record's; a register that is not held is not told as one that found nothing
+- the distances are the federal rule's, and what the line says of cemeteries and supply wells stands in the passages on
+  file
+- each of the 18 registers is read whole and from its own store: a tract laid 200 m from one of its points has it at
+  200 m, and one laid around it has it on the land; EPA's boundary of a Superfund site is measured from the line
+- the evidence register names whose registers the two rows read, and takes no figure of theirs for the tract's own
+
+`platform/portal/test_tenancy.py` holds that a neighbour's outline leaves the circle and that the outline's own answer
+reads the rows as the page does; `smoke_portal.py` and `smoke_present.py` that the page draws the two rows again, in
+its evidence register too, and no other, once the outline has come. 171 faults were planted in the module and its
+wiring, and each is noticed by a check.

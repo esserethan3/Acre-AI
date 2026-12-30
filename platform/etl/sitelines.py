@@ -53,6 +53,7 @@ import wqpermits                                                          # noqa
 import wqgeneral                                                          # noqa: E402
 import trireleases                                                        # noqa: E402
 import lpst                                                               # noqa: E402
+import propertyline                                                       # noqa: E402
 import remediation                                                        # noqa: E402
 import superfundmap                                                       # noqa: E402
 import tmdlmap                                                            # noqa: E402
@@ -549,7 +550,7 @@ def traffic_line(r: dict) -> str | None:
         return None
     if aadt is None:
         assert checked is not None  # the guard above returned when both were missing
-        return f"no TxDOT count station within {checked / 1000:,.0f} km — traffic unmeasured here"
+        return f"no TxDOT count station within {checked / 1000:,.0f} km of the centroid — traffic unmeasured here"
     year = _num(r.get("parcel.aadt_year"))
     bits = [f"{r.get('parcel.aadt_road') or 'road'} {aadt:,.0f} vehicles/day"
             + (f" ({year:.0f})" if year else "")]
@@ -1730,7 +1731,8 @@ def bridges_line(r: dict) -> str | None:
         # with no bridge fields means the pass RAN and found nothing — which is
         # a finding, and different from the pass never having run. At a bare
         # point pointsite.py stamps the reach it searched, which says the same.
-        return ("no posted, closed or low-clearance structure within 5 mi — FHWA National Bridge Inventory"
+        return ("no posted, closed or low-clearance structure within 5 mi of the centroid — FHWA National Bridge "
+                "Inventory"
                 if r.get("parcel.hospital_m") is not None or r.get("parcel.bridge_checked_m") is not None else None)
     bits = []
     if m is not None:
@@ -1773,7 +1775,7 @@ def crossings_line(r: dict) -> str | None:
     if m is None:
         # services_bulk always writes hospital_m, so its presence with no
         # crossing means the pass RAN and found none within three miles.
-        return ("no open at-grade rail crossing within 3 mi — FRA Crossing Inventory"
+        return ("no open at-grade rail crossing within 3 mi of the centroid — FRA Crossing Inventory"
                 if r.get("parcel.hospital_m") is not None else None)
     name = r.get("parcel.rail_xing") or "unnamed crossing"
     dist = _dist(m)
@@ -1953,6 +1955,37 @@ KIND_LABEL = {"superfund": "Superfund site", "brownfield": "brownfield assessmen
               "ihw": "industrial/hazardous waste facility", "msw": "solid waste facility",
               "landfill": "landfill", "drycleaner": "dry-cleaner remediation site",
               "gw_contam": "open groundwater contamination case"}
+
+
+def property_line_line(r: dict) -> str | None:
+    """What the public registers place on the tract and beside it, measured
+    from its own line and not from its centroid (propertyline.py, read at
+    render time from location.lat, location.lon, parcel.gross_acres and the
+    outline where one is held): Superfund sites and hazardous waste
+    corrective action within a mile; cleanup programs, leaking and
+    registered fuel tanks, open groundwater contamination cases, landfills
+    and waste facilities, cemeteries, public supply wells, springs, dams,
+    wastewater outfalls, quarries and tall structures within half a mile.
+    First what stands on the tract, then what stands beside it and how near
+    the nearest is, then what was looked for and not found, and whether the
+    line is the tract's own outline or a circle of its acres. The distances
+    are those the federal rule on a buyer's environmental review searches
+    from the boundary (40 CFR 312.26). Counts and distances only, no site's
+    or holder's name, and not a Phase I."""
+    return propertyline.line(r)
+
+
+def property_line_wells_line(r: dict) -> str | None:
+    """The Railroad Commission's oil and gas wellbores on the tract and
+    within half a mile of its own line, with how many have a plugging report
+    and how many have neither that nor casing on file, its injection and
+    disposal wells without a plugging report, the wells on its orphan list
+    and its commercial oil and gas waste sites, measured as the property_line
+    line measures (propertyline.py, read at render time from location.lat,
+    location.lon, parcel.gross_acres and the outline where one is held). A
+    wellbore is placed where it ends, and a plugging report is a report
+    filed, not plugs found sound. No operator or lease is named."""
+    return propertyline.wells(r)
 
 
 def environment_line(r: dict) -> str | None:
@@ -5196,6 +5229,8 @@ LINES = {
     "airport": airport_line,
     "aviation": aviation_line,
     "oil_gas": oil_gas_line,
+    "property_line": property_line_line,
+    "property_line_wells": property_line_wells_line,
     "environment": environment_line,
     "leaking_tanks": leaking_tanks_line,
     "cleanup_programs": cleanup_programs_line,

@@ -1,0 +1,52 @@
+EXCERPT. Passages of the rule named here, copied from the page that prints it. It is not the whole rule.
+
+Document:  40 CFR § 312.26, Reviews of Federal, State, Tribal, and local government records (parts of (b), (c) and
+           (d))
+Served at: https://www.law.cornell.edu/cfr/text/40/312.26
+Read on:   2026-12-30 (the Legal Information Institute's print of the Code: a web page of 36,947 bytes)
+sha256:    dc55a1ac7cc03b036a275038d1aa564ab9338a5d097e7c64ee12c96e775d3a23 (of the page as served that day)
+Not here:  the other records to be read for the property itself, and what the environmental professional may weigh in
+           changing a distance.
+
+(b) With regard to the subject property, the review of federal, tribal, and state government records or data bases of
+such government records and local government records and data bases of such records should include:
+
+[…]
+
+(2) Records of activities, conditions, or incidents likely to cause or contribute to releases or threatened releases
+as defined in § 312.1(c), including landfill and other disposal unit location records and permits, storage tank
+records and permits, hazardous waste handler and generator records and permits, federal, tribal and state government
+listings of sites identified as priority cleanup sites, and spill reporting records;
+
+[…]
+
+(c) With regard to nearby or adjoining properties, the review of federal, tribal, state, and local government records
+or databases of government records should include the identification of the following:
+(1) Properties for which there are government records of reported releases or threatened releases. Such records or
+databases containing such records and the associated distances from the subject property for which such information
+should be searched include the following:
+(i) Records of NPL sites or tribal- and state-equivalent sites (one mile);
+(ii) RCRA facilities subject to corrective action (one mile);
+(iii) Records of federally-registered, or state-permitted or registered, hazardous waste sites identified for
+investigation or remediation, such as sites enrolled in state and tribal voluntary cleanup programs and tribal- and
+state-listed brownfields sites (one-half mile);
+(iv) Records of leaking underground storage tanks (one-half mile); and
+(2) Properties that previously were identified or regulated by a government entity due to environmental concerns at
+the property. Such records or databases containing such records and the associated distances from the subject property
+for which such information should be searched include the following:
+(i) Records of delisted NPL sites (one-half mile);
+(ii) Registries or publicly available lists of engineering controls (one-half mile); and
+(iii) Records of former CERCLIS sites with no further remedial action notices (one-half mile).
+(3) Properties for which there are records of federally-permitted, tribal-permitted or registered, or state-permitted
+or registered waste management activities. Such records or data bases that may contain such records include the
+following:
+(i) Records of RCRA small quantity and large quantity generators (adjoining properties);
+(ii) Records of federally-permitted, tribal-permitted, or state-permitted (or registered) landfills and solid waste
+management facilities (one-half mile); and
+(iii) Records of registered storage tanks (adjoining property).
+
+[…]
+
+(d) The search distance from the subject property boundary for reviewing government records or databases of government
+records listed in paragraph (c) of this section may be modified based upon the professional judgment of the
+environmental professional.

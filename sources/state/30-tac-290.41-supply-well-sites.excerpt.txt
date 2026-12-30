@@ -1,0 +1,36 @@
+EXCERPT. Passages of the rule named here, copied from the page that prints it. It is not the whole rule.
+
+Document:  30 Texas Administrative Code § 290.41, Water Sources (subsection (c)(1), parts of (A) and (F))
+Served at: https://www.law.cornell.edu/regulations/texas/30-Tex-Admin-Code-SS-290-41
+Read on:   2026-12-30 (the Legal Information Institute's print of the Code: a web page of 61,102 bytes)
+sha256:    92b2f9d44b62b79bd46f2d944ad18a3348df7f9168b09b159ce8d726a6505509 (of the page as served that day)
+Not here:  the distances from sewage plants, feed lots and livestock, how the well is built, and surface water.
+
+(A) No well site which is within 50 feet of a tile or concrete sanitary sewer, sewerage appurtenance, septic tank,
+storm sewer, or cemetery; or which is within 150 feet of a septic tank perforated drainfield, areas irrigated by low
+dosage, low angle spray on-site sewage facilities, absorption bed, evapotranspiration bed, improperly constructed
+water well, or underground petroleum and chemical storage tank or liquid transmission pipeline will be acceptable for
+use as a public drinking water supply.
+
+[…]
+
+(F) A sanitary control easement or sanitary control easements covering land within 150 feet of the well, or executive
+director approval for a substitute authorized by this subparagraph, shall be obtained.
+(i) The sanitary control easement(s) secured shall provide that none of the pollution hazards covered in subparagraphs
+(A) - (E) of this paragraph, or any facilities that might create a danger of pollution to the water to be produced
+from the well, will be located thereon.
+
+[…]
+
+(iv) With the approval of the executive director, the public water system may submit any of the following as a
+substitute for obtaining, recording, and submitting a copy of the recorded sanitary control easement(s) covering land
+within 150 feet of the well:
+(I) a copy of the recorded deed and map demonstrating that the public water system owns all real property within 150
+feet of the well;
+(II) a copy of the recorded deed and map demonstrating that the public water system owns a portion of real property
+within 150 feet of the well, and a copy of the sanitary control easement(s) that the public water system has obtained,
+recorded, and submitted to the executive director applicable to the remaining portion of real property within 150 feet
+of the well not owned by the public water system; or
+(III) for a political subdivision, a copy of an ordinance or land use restriction adopted and enforced by the
+political subdivision which provides an equivalent or higher level of sanitary protection to the well as a sanitary
+control easement.

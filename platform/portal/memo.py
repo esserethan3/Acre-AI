@@ -906,7 +906,9 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
     # engine's own component order), numbered as they print, so a memo scored for a
     # residential community leads with development and a data-center memo with power.
     d = s["development"]; dl = d.get("lines") or {}
-    env = {k: dl[k] for k in ("environment", "leaking_tanks", "cleanup_programs", "superfund_site", "air", "habitat", "protected", "historic", "mineral_sites", "aggregate_sites", "wetlands", "wildfire", "landcover") if k in dl}
+    env = {k: dl[k] for k in ("property_line", "property_line_wells", "environment", "leaking_tanks",
+                              "cleanup_programs", "superfund_site", "air", "habitat", "protected", "historic",
+                              "mineral_sites", "aggregate_sites", "wetlands", "wildfire", "landcover") if k in dl}
     fld = {k: dl[k] for k in ("floodzones", "flood_map_status", "flood_elevations", "wave_action", "flood_map_changes") if k in dl}
     topo = {k: dl[k] for k in ("terrain", "soil", "geology") if k in dl}
     land = {k: dl[k] for k in ("zoning", "highland_lakes", "structures") if k in dl}
@@ -1816,8 +1818,8 @@ FACT_SECTIONS = (
         "landcover", "structures", "wildfire", "severe_weather", "hazard_index", "seismicity", "levees", "radon",
         "historic", "aggregate_sites", "air")),
     ("Environmental registries and protected land", "development", (
-        "environment", "leaking_tanks", "cleanup_programs", "superfund_site", "enforcement", "gw_contamination",
-        "protected", "habitat")),
+        "property_line", "environment", "leaking_tanks", "cleanup_programs", "superfund_site", "enforcement",
+        "gw_contamination", "protected", "habitat")),
     ("Access and transportation", "transportation", (
         "road", "highway", "evacuation", "traffic", "bridges", "crossings", "rail", "airport", "aviation")),
     ("Market, taxes and the area", "commercial", (

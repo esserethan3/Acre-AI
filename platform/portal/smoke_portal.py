@@ -271,6 +271,21 @@ TAP = r"""(() => { if (window.idle) return; const f = window.fetch, rules = []; 
       await wait(own.how.wait || 0);
       return new Response(JSON.stringify(own.how.body || {detail: 'no'}), {status: own.how.status || 200});
     } finally { out--; } }; })(); true"""
+# the tract's outline as it comes after the page was drawn (here from nobody: no service is asked), with the rows that
+# measure from the tract's own line read again; and every such row that the page shows, with the evidence register's
+# copy of it
+OUTLINED = r"""(() => {
+  const real = api, tract = '/api/site/Bell/DEMO-1/', own = {
+    'aerial.json': {aerial: {date: '2022-06-10', gsd_m: 0.6, side_m: 900, outline: true}, alt: 'a', url: 'data:,'},
+    'outline.json?fetch=0': {outline: {}, facts: ['the drawn outline'], lines: {
+      property_line: 'measured from the outline', property_line_wells: 'the wells likewise', environment: null}},
+    'geometry.json': {geometry: null, why: 'Not measured.'}};
+  api = async (at, o) => own[at.replace(tract, '')] || real(at, o);
+  window.__real = () => { api = real; return true; };
+  return true;
+})()"""
+ROWS = ("['line', 'claim'].map(k => Object.fromEntries([...document.querySelectorAll(`#view [data-${k}]`)]"
+        ".map(e => [e.dataset[k], e.textContent])))")
 DEMO = ("demo@acreai.com", "portal-test-pw")
 LETTER = "SAMPLE LETTER, typed while another answer was on its way"
 
@@ -812,6 +827,22 @@ def told_once(st: Stage) -> None:
     st.api.call("PATCH", "/api/workspace", {"name": name})
 
 
+def its_own_line(st: Stage) -> None:
+    """A page drawn before the tract's outline was on file measures two rows from a circle of its acres: the outline,
+    once it has come, replaces them, in the evidence register too, and no other (2026-12-30)."""
+    drawn = "!!document.querySelector('#acqCard') && !!document.querySelector('[data-line=\"property_line\"]')"
+    st.go("#/site/Bell/DEMO-1", drawn, 90); was = st.ev(ROWS); st.ev(OUTLINED)
+    st.go("#/home", "!!document.querySelector('#homeForm')")
+    ok = st.go("#/site/Bell/DEMO-1", "!!document.querySelector('#outlineFacts')", 90)
+    now = st.ev(ROWS); st.ev("__real()")
+    want = {"property_line": "measured from the outline", "property_line_wells": "the wells likewise"}
+    check(ok and [set(x) for x in now] == [set(x) for x in was] and min(map(len, was)) > 60
+          and "so a circle of its" in was[0]["property_line"]
+          and [{k: v for k, v in b.items() if v != a[k]} for a, b in zip(was, now)] == [want, want],
+          f"the rows at the property line are drawn again once the tract's outline has come, in the evidence register "
+          f"too, and no other of the page's {len(was[0])} rows and {len(was[1])} findings")
+
+
 def left_by_one(st: Stage) -> None:
     """What signing out leaves on the screen and in the browser: nothing of the person's. (Until 2026-12-27 the letter
     that stood open stayed readable, and the next person's Home offered the last one's searches.)"""
@@ -1012,7 +1043,7 @@ def main() -> None:
         check(ev("!!document.querySelector('#noteCard') && !!document.querySelector('#sNoteGo')") is True, "the site page offers a note on a parcel already in a pipeline")
         ev("document.querySelector('#noteCard').open = true; document.querySelector('#noteCard').dispatchEvent(new Event('toggle')); document.querySelector('#sNote').value = 'Smoke note: the district was called.'; document.querySelector('#sNoteGo').click(); true")
         check(until("document.querySelector('#sNoteList').textContent.includes('the district was called')", 30), "the note lands on the parcel's record and the card lists it")
-        a_letter_not_read(st); a_paper_with_a_no(st)
+        a_letter_not_read(st); a_paper_with_a_no(st); its_own_line(st)
         # the project board and the bulk-move bar
         check(go("#/projects", "!!document.querySelector('#funnel')", 60) and ev("document.querySelector('#funnel').textContent.includes('live') && document.querySelector('#funnel').textContent.includes('Identified')") is True, "the Projects page opens with the funnel across the pipelines")
         check(go(f"#/project/{pid}", "document.querySelectorAll('.scard').length >= 2", 60), "the project page renders the board with both sites")

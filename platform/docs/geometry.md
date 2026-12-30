@@ -57,6 +57,13 @@ are kept (simplified to 2 m) for the pad generator (`platform/docs/pads.md`) and
   record before the engine runs, so the development read states "net
   developable X of Y acres measured on the district's outline itself" as a
   fact and takes eight points off a tract under half developable.
+- **The rows at the property line** — `property_line` and
+  `property_line_wells` (`platform/etl/propertyline.py`) measure from the held
+  outline as soon as it is there, whether or not its layers have answered, and
+  only where its number or its acres tie it to this account
+  (`outline.confirmed`); until then from a circle of the tract's acres. A page
+  drawn before the outline came draws the two rows again, and the evidence
+  register's copy of them, from `outline.json`'s `lines`.
 - **The budget** — the Development Cost Estimator's developed acres are
   capped at the net where it is measured, and the note says so.
 - **The memo** — section 9 carries "Parcel geometry — net developable acres"

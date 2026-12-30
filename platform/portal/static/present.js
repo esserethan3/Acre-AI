@@ -39,7 +39,7 @@
   };
   const lines = sec => { const e = Object.entries((sec || {}).lines || {}).filter(([, v]) => v); const n = (sec || {}).not_shown || 0;
     const left = n ? `<p class="small mute" style="margin:6px 0 0">${n} ${e.length ? 'more ' : ''}source line${n === 1 ? '' : 's'} ${NOT_SHOWN}</p>` : '';
-    return e.length ? `<details class="small" style="margin-top:6px"><summary>Source lines</summary><div class="kv" style="margin-top:6px">${e.map(([k, v]) => `<div>${esc(k.replace(/_/g, ' '))}</div><div>${esc(v)}</div>`).join('')}</div>${left}</details>` : left; };
+    return e.length ? `<details class="small" style="margin-top:6px"><summary>Source lines</summary><div class="kv" style="margin-top:6px">${e.map(([k, v]) => `<div>${esc(k.replace(/_/g, ' '))}</div><div data-line="${esc(k)}">${esc(v)}</div>`).join('')}</div>${left}</details>` : left; };
   const CHECK = {documented: 'go', 'needs confirmation': 'inv', missing: 'nogo', 'not applicable': 'stage'};
   const checklistCard = s => {
     const c = s.checklist || [];
@@ -317,7 +317,7 @@
     const t = s.target || {};
     api(`${sitePath(s.county, s.apn)}/aerial.json`).then(a => { const card = $('#aerialCard'); if (!card || !a || !a.aerial) return;
       const img = $('#aerialImg'); img.alt = a.alt; img.src = a.url; $('#aerialCap').textContent = `NAIP ${a.aerial.date} at ${a.aerial.gsd_m} m, about ${fmt(a.aerial.side_m)} m across${a.aerial.outline ? '; the cyan line is the tract\'s outline from TxGIO\'s StratMap layer' : ''} — what the camera saw that day, not a survey. USDA, public domain.`; card.hidden = false; loadChanges(s);
-      api(`${sitePath(s.county, s.apn)}/outline.json?fetch=0`).then(ol => { if (!ol || !ol.outline || !(ol.facts || []).length) return; const ul = document.createElement('ul'); ul.className = 't'; ul.id = 'outlineFacts';
+      api(`${sitePath(s.county, s.apn)}/outline.json?fetch=0`).then(ol => { if (!ol || !ol.outline || !(ol.facts || []).length) return; linesAgain(ol); const ul = document.createElement('ul'); ul.className = 't'; ul.id = 'outlineFacts';
         ul.innerHTML = ol.facts.map(x => `<li><span class="tier fact">Verified fact<span class="sr">: </span></span>${esc(x)}</li>`).join(''); card.appendChild(ul); loadGeometry(s); }).catch(() => {}); }).catch(() => {});
     if (!keptBack(s)) { loadVerify(s, t); loadResearch(s, t); loadRoom(s); loadMarket(s); }
     $('#btnReport').onclick = press(async (own, b) => { b.textContent = 'Writing the memo…';

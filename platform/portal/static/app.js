@@ -73,11 +73,12 @@ const decisiveText = s => { const d = (s && s.decisive) || []; return d.length ?
 const EV_STATUS = {reported: 'Reported record', estimate: 'Acre estimate', confirm: 'Needs confirmation', conflict: 'Records disagree', unavailable: 'Not held'};
 const EV_DOMAIN = {water: 'Water', power: 'Power', access: 'Access', title: 'Title and acreage', valuation: 'Valuation', flood: 'Flood', incentives: 'Incentives', other: 'Other'};
 // The evidence register: one record per finding, the decision domains first; conflicts and gaps are never folded away.
+const claimShort = c => c.length > 170 ? c.slice(0, 170) + '…' : c;
 const evidenceCard = s => { const fs = s.evidence || []; if (!fs.length) return '';
   const sm = s.evidence_summary || {}; const b = sm.by_status || {};
   const key = ['water', 'power', 'access', 'title', 'valuation'];
   const lead = fs.filter(f => key.includes(f.domain) || f.status === 'conflict' || f.status === 'unavailable');
-  const row = f => `<details class="ev"><summary><span class="pill ${f.status === 'conflict' || f.status === 'unavailable' ? 'nogo' : f.status === 'confirm' ? 'inv' : 'stage'}">${esc(EV_STATUS[f.status] || f.status)}</span> <b>${esc(EV_DOMAIN[f.domain] || f.domain)}</b> · ${esc(f.claim.length > 170 ? f.claim.slice(0, 170) + '…' : f.claim)}</summary>
+  const row = f => `<details class="ev"><summary><span class="pill ${f.status === 'conflict' || f.status === 'unavailable' ? 'nogo' : f.status === 'confirm' ? 'inv' : 'stage'}">${esc(EV_STATUS[f.status] || f.status)}</span> <b>${esc(EV_DOMAIN[f.domain] || f.domain)}</b> · <span data-claim="${esc(f.key)}">${esc(claimShort(f.claim))}</span></summary>
     <dl class="small ev-dl"><dt>Finding id</dt><dd class="mono">${esc(f.id)}</dd>
     ${f.value != null ? `<dt>Value</dt><dd>${esc(fmt(f.value, Math.abs(f.value) < 100 ? 2 : 0))} ${esc(f.unit || '')}</dd>` : ''}
     <dt>Scope</dt><dd>${esc(f.scope || '—')}</dd>
@@ -761,7 +762,13 @@ function tiered(sec) {
   const items = [...(sec.facts || []).map(t => ['fact', 'Verified fact', t]), ...(sec.estimates || []).map(t => ['est', 'Acre estimate', t]), ...(sec.confirm || []).map(t => ['conf', 'Requires confirmation', t]), ...(sec.penalties || []).map(t => ['pen', 'Against it', t])];
   return items.length ? `<ul class="t">${items.map(([k, l, t]) => `<li><span class="tier ${k}">${l}<span class="sr">: </span></span>${esc(t)}</li>`).join('')}</ul>` : '<p class="mute small">Not measured here yet.</p>';
 }
-function linesTable(lines) { const e = Object.entries(lines || {}); return e.length ? `<div class="kv" style="margin-top:8px">${e.map(([k, v]) => `<div>${esc(k)}</div><div>${esc(v)}</div>`).join('')}</div>` : ''; }
+function linesTable(lines) { const e = Object.entries(lines || {}); return e.length ? `<div class="kv" style="margin-top:8px">${e.map(([k, v]) => `<div>${esc(k)}</div><div data-line="${esc(k)}">${esc(v)}</div>`).join('')}</div>` : ''; }
+// The rows that measure from the tract's own line, read again from the outline that this page has just had fetched; and
+// the evidence register's copy of each.
+function linesAgain(o) {
+  for (const [k, v] of Object.entries(o.lines || {})) if (v) document.querySelectorAll('[data-line], [data-claim]').forEach(at => {
+    if (at.dataset.line === k) at.textContent = v; else if (at.dataset.claim === k) at.textContent = claimShort(v); });
+}
 function section(title, sec, n) { return `<div class="card" id="sec-${n}"><div class="row"><h2 style="margin:0">${title}</h2><b class="n right" style="font-size:22px">${sc(sec.score)}<span class="mute" style="font-size:12px">/100</span></b></div><div class="small mute">inputs measured ${sec.coverage != null ? Math.round(sec.coverage * 100) + '%' : '—'}</div>${tiered(sec)}${linesTable(sec.lines)}</div>`; }
 async function site(county, apn) {
   const qi = apn.indexOf('?'); const hashQS = qi >= 0 ? apn.slice(qi + 1) : ''; if (qi >= 0) apn = apn.slice(0, qi);
@@ -877,7 +884,7 @@ async function site(county, apn) {
   </div>`;
   api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/aerial.json`).then(a => { const card = $('#aerialCard'); if (!card || !a || !a.aerial) return;
     const img = $('#aerialImg'); img.alt = a.alt; img.src = a.url; $('#aerialCap').textContent = `NAIP ${a.aerial.date} at ${a.aerial.gsd_m} m, about ${fmt(a.aerial.side_m)} m across; the yellow circle is the parcel's own area on its centroid${a.aerial.outline ? ', the cyan line the parcel\'s outline from TxGIO\'s StratMap layer' : ''} — what the camera saw that day, not a survey. USDA, public domain, via the Planetary Computer.`; card.hidden = false; loadChanges(s);
-    api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/outline.json?fetch=0`).then(o => { if (!o || !o.outline || !o.facts.length) return; const ul = document.createElement('ul'); ul.className = 't'; ul.id = 'outlineFacts';
+    api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/outline.json?fetch=0`).then(o => { if (!o || !o.outline || !o.facts.length) return; linesAgain(o); const ul = document.createElement('ul'); ul.className = 't'; ul.id = 'outlineFacts';
       ul.innerHTML = o.facts.map(t => `<li><span class="tier fact">Verified fact<span class="sr">: </span></span>${esc(t)}</li>`).join(''); card.appendChild(ul); loadGeometry(s); }).catch(() => {}); }).catch(() => {});
   if (!keptBack(s)) {
     loadVerify(s, t);

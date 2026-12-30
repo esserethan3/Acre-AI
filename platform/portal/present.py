@@ -127,6 +127,8 @@ OILGAS_KEYS = frozenset({"mineral_sites", "disposal_wells", "pipelines", "pipeli
                          "oil_gas_wellbores", "usable_water_bound",
                          # the wells the Commission lists as orphaned (inactive, the operator's P-5 delinquent)
                          "orphan_wells",
+                         # and its wells on the tract and at its line (the property_line row beside it stays)
+                         "property_line_wells",
                          # the frac jobs operators disclosed to FracFocus, and the daily injection operators report to TexNet
                          "frac_activity", "daily_injection",
                          # and the wells permitted to inject for secondary or tertiary recovery, with their H-10 reports

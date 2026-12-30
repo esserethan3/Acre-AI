@@ -38,7 +38,8 @@ Skips (exit 0, one line) when the optional stack is not installed, like the
 portal suite, so the pinned CI run is not held to it.
 """
 from __future__ import annotations
-import base64, calendar, contextlib, importlib.util, io, itertools, json, os, re, sqlite3, sys, tempfile, time, zipfile
+import base64, calendar, contextlib, importlib.util, io, itertools, json, os, re, socket, sqlite3, sys, tempfile, time
+import zipfile
 import urllib.parse
 from html import unescape
 import gc
@@ -1623,6 +1624,97 @@ def at_the_line(A) -> None:
           f"tract's, whether or not it has been measured, and its own answer reads the rows as the page does ({got})")
 
 
+def kept_outline(A) -> None:
+    """A large tract's outline stands in its row of the index (platform/bulk/build_index.py): the first look at its page
+    measures from it, the outline's own answer needs no service, and every piece of it is drawn with its holes. The row
+    is the server's own: of all that the portal tells of a tract, the answers that draw it alone hold a corner of it
+    (2026-12-30)."""
+    print("\na large tract's outline in the index is measured on the first look, and handed out to be drawn alone")
+    c = signed_in(A, A.DEMO_EMAIL, "a-password")
+    page, at = "/api/site/Bell/DEMO-5", A.outline.paths("Bell", "DEMO-5")
+
+    def ring(west, south, east, north):
+        return [[west, south], [west, north], [east, north], [east, south], [west, south]]
+    land, hole = ring(-97.461234, 31.041234, -97.441234, 31.061234), ring(-97.455, 31.045, -97.452, 31.048)
+    far = ring(-97.46, 31.2, -97.45, 31.21)
+    rings = [land, hole, far]
+    row = {**A.index_row("Bell", "DEMO-5"), "rings": rings, "parcel.gross_acres": A.outline.drawn_acres(rings)}
+    made = {"type": "MultiPolygon", "coordinates": [[land, hole], [far]]}
+    measured = {"complete": True, "net_rings": [], "excluded_rings": []}
+
+    def silent(*_a, **_k):
+        raise socket.gaierror("no host is looked up in this check")
+
+    def forget() -> None:
+        """What an earlier check, or this one, left of the tract for whoever asks next."""
+        if os.path.exists(at):
+            os.remove(at)
+        for held in (A.landrecords._TRACT, A._RECORDS_ZONES):
+            for k in [k for k in held if "DEMO-5" in k]:
+                del held[k]
+    paths = sorted({r.path for r in A.app.routes if "GET" in (getattr(r, "methods", None) or ())
+                    and re.fullmatch(r"/api/(site|records/tract)/\{county\}/\{apn\}(/[\w.]+)?", r.path)})
+    forget()
+    try:
+        with mock.patch.object(A, "index_row", lambda county, apn: dict(row)), \
+                mock.patch.object(socket, "getaddrinfo", silent), \
+                mock.patch.object(A.waterdesk, "water_wells", lambda *_a: {"wells": [], "summary": None}), \
+                mock.patch.object(A.landrecords, "_gis", lambda *_a, **_k: {"count": 0, "features": []}):
+            first = ok(c.get(page))["sections"]["development"]["lines"]
+            none = ok(c.get(page + "/outline.json?fetch=0"))["outline"]
+            its = ok(c.get(page + "/outline.json"))
+            with mock.patch.object(A.geometry, "cached", lambda county, apn: measured), \
+                    mock.patch.object(A.pads, "build", lambda county, apn, g=None: {"pads": []}), \
+                    mock.patch.object(A.pads, "summary", lambda p: {}), \
+                    mock.patch.object(A.pads, "facts", lambda p: []):
+                pads = ok(c.get(page + "/pads.json"))
+            answers = {p: c.get(p.format(county="Bell", apn="DEMO-5") + "?fetch=0") for p in paths}
+    finally:
+        forget()
+    rows = [first[k] for k in ("property_line", "property_line_wells")]
+    check(all("Measured from the tract's own outline;" in t for t in rows) and none is None
+          and its["outline"]["geometry"] == made and its["source"].startswith("the county file")
+          and [its["lines"][k] for k in ("property_line", "property_line_wells")] == rows and pads["outline"] == made,
+          f"it is measured before anything is fetched, stands in for a service that does not answer, and both maps "
+          f"draw its two pieces and the hole ({[t[:60] for t in rows]}; {its['outline']['geometry']['type']}, "
+          f"{pads['outline']['type']})")
+    telling = sorted(p.rsplit("/", 1)[-1] for p, r in answers.items() if "31.041234" in r.text or '"rings"' in r.text)
+    mute = sorted(p.rsplit("/", 1)[-1] for p, r in answers.items() if r.status_code != 200)
+    check(len(answers) >= 25 and mute == ["aerial.png", "changes.png"]
+          and telling == ["outline.json", "water", "wells"],
+          f"of the portal's {len(answers)} answers on a tract the outline's own and the records desk's two maps alone "
+          f"hold a corner of it ({telling}; without an answer: {mute})")
+    # a place typed in the search box: at the tract's corner, a mile from its centroid and 110 m from a small
+    # neighbour's, which was the first answer until the index held outlines
+    held, asked = [], {"holding": A.locate.holding, "nearest": A.locate.nearest}
+
+    def watched(name):
+        def call(*a, **k):
+            held.append(A._index_lock.locked())
+            return asked[name](*a, **k)
+        return call
+    with tempfile.TemporaryDirectory() as index:
+        table = pq.read_table(os.path.join(os.environ["ACRE_INDEX"], "Bell.parquet"))
+        rows = table.to_pylist()[:3]
+        rows[0].update(apn="LARGE", rings=json.dumps(rings), **{"parcel.gross_acres": 900.0})
+        rows[1].update({"apn": "NEXT", "parcel.gross_acres": 2.0, "location.lat": 31.0615, "location.lon": -97.4605})
+        rows[2].update({"apn": "OTHER", "parcel.gross_acres": 3.0, "location.lat": 31.0665, "location.lon": -97.4605})
+        pq.write_table(pyarrow.Table.from_pylist(rows, schema=table.schema), os.path.join(index, "Bell.parquet"))
+        with mock.patch.object(A, "INDEX", index), mock.patch.object(A, "_index_con", A.cr.connect(index)), \
+                mock.patch.object(A.locate, "holding", watched("holding")), \
+                mock.patch.object(A.locate, "nearest", watched("nearest")):
+            got = {k: c.get(f"/api/locate?q={at}") for k, at in {
+                "corner": "31.0605,-97.4605", "centroid": "31.05,-97.45", "hole": "31.0465,-97.4535"}.items()}
+    said = {k: [(p["apn"], p.get("on_it")) for p in ok(r)["parcels"]] for k, r in got.items()}
+    check(said == {"corner": [("LARGE", True), ("NEXT", None), ("OTHER", None)], "centroid": [("LARGE", True)],
+                   "hole": [("LARGE", None)]}
+          and [ok(r)["note"] for r in got.values()] == [A.locate.note(on) for on in ([{}], [{}], [])]
+          and held == [True] * 6 and not any("31.041234" in r.text for r in got.values()),
+          f"a place typed in the search box leads to the tract that it lies on, before a small neighbour whose "
+          f"centroid is nearer, it is named once, and no corner of it is handed out ({said}; read while no other "
+          f"reader is: {held})")
+
+
 def main() -> None:
     numbers()
     make_index()
@@ -1856,6 +1948,7 @@ def main() -> None:
     letters_and_looks(A)
     rules_by_place(A)
     at_the_line(A)
+    kept_outline(A)
 
     print("\nall tenancy tests passed" if not _fails else f"\n{_fails} tenancy test(s) failed")
     sys.exit(1 if _fails else 0)

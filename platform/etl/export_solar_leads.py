@@ -41,6 +41,7 @@ sys.path.insert(0, ROOT)
 APP = os.path.join(ROOT, "platform", "app")
 
 import solarscore as ss                                            # noqa: E402
+from landingest import outline_geometry                                   # noqa: E402
 from export_leads import write_manifest, slug                            # noqa: E402
 from enrich_legal import subdivision_of                                 # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, "platform", "bulk"))
@@ -117,9 +118,7 @@ def feature(apn: str, rec: dict, sc: dict, rank: int) -> dict | None:
             # 65.3264479018664, which is precision the inputs do not have and
             # bytes the map does not need.
             props[f"s_{k}"] = round(v.value, 1)
-    rings = rec.get("rings")
-    geom = ({"type": "Polygon", "coordinates": rings} if rings
-            else {"type": "Point", "coordinates": [round(lon, 6), round(lat, 6)]})
+    geom = outline_geometry(rec) or {"type": "Point", "coordinates": [round(lon, 6), round(lat, 6)]}
     return {"type": "Feature", "geometry": geom,
             "properties": {k: v for k, v in props.items() if v is not None}}
 
@@ -196,7 +195,7 @@ def export(county: str, top_n: int = TOP_N) -> dict | None:
     for f in feats:
         a = f["properties"]["angle"]
         mix[a] = mix.get(a, 0) + 1
-    npoly = sum(1 for f in feats if f["geometry"]["type"] == "Polygon")
+    npoly = sum(1 for f in feats if f["geometry"]["type"] != "Point")
     geom = "Polygon" if npoly == len(feats) else "Point" if npoly == 0 else "Mixed"
     print(f"  {county}: {len(feats):,} of {len(ranked):,} scored -> "
           f"{os.path.basename(dest)}  (score {lo:.0f}–{hi:.0f}, {npoly:,} with "

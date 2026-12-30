@@ -10,6 +10,11 @@ addresses; only the id, the areas, the tax year, the source district and
 the rings are kept, cached per parcel under ACRE_OUTLINES
 (cad_local/outlines; never in git).
 
+A county file holds the outline of its large tracts itself, since 2026-12-30
+(stratmap_convert.py). Where the service does not answer, or answers with a
+polygon that nothing ties to the account, that one is kept: a neighbour's
+outline is no ground to measure this tract on.
+
 With an outline the page can say two things the circle could not: the GIS
 area of the drawn polygon against the roll's acreage (and the district's
 own legal area, which disagrees more often than one would think), and how
@@ -142,13 +147,9 @@ def _num(v):
 
 
 def inside(rings, lon: float, lat: float) -> bool:
-    """Point in the outer ring (even-odd), holes ignored — enough to choose a result."""
-    ring = rings[0]; n = len(ring); hit = False
-    for i in range(n):
-        x1, y1 = ring[i][0], ring[i][1]; x2, y2 = ring[(i + 1) % n][0], ring[(i + 1) % n][1]
-        if (y1 > lat) != (y2 > lat) and lon < (x2 - x1) * (lat - y1) / ((y2 - y1) or 1e-12) + x1:
-            hit = not hit
-    return hit
+    """Whether a point lies on a polygon, in whichever of its pieces (even-odd over every ring)."""
+    from landingest import _inside_any
+    return _inside_any(lon, lat, [rings])
 
 
 def bbox(rings) -> tuple[float, float, float, float]:
@@ -172,15 +173,34 @@ def cached(county: str, apn: str, root: str | None = None) -> dict | None:
     return None
 
 
-def fetch(county: str, apn: str, lon: float, lat: float, root: str | None = None) -> dict | None:
+ON_FILE = "the county file"                                  # the source of an outline that the parcel's record holds
+
+
+def of_record(rec: dict) -> dict | None:
+    """The outline that a county file holds for a large tract, in the form of a fetched one: the State's drawing that
+    the record's own acres were measured on, its corners thinned to two metres (stratmap_convert.py)."""
+    from landingest import outline_rings
+    rings = outline_rings(rec)
+    if not rings:
+        return None
+    return {"prop_id": str(rec.get("apn") or ""), "matched": True, "gis_acres": rec.get("parcel.gross_acres"),
+            "legal_acres": rec.get("parcel.legal_acres"), "drawn_acres": drawn_acres(rings), "tax_year": "",
+            "source": ON_FILE, "rings": rings, "vertices": sum(len(r) for r in rings)}
+
+
+def fetch(county: str, apn: str, lon: float, lat: float, root: str | None = None,
+          rec: dict | None = None) -> dict | None:
     """The cached outline, fetched if it is not there; None when the service
-    has no polygon there or is out of reach — 'no outline', never an error."""
+    has no polygon there or is out of reach — 'no outline', never an error.
+    `rec`, the parcel's record, may hold the tract's own outline: it stands in
+    for a polygon that the service does not give, or that is not this tract's."""
     hit = cached(county, apn, root)
     if hit:
         return hit
+    own, o = of_record(rec or {}), None
     try:
         res = identify(lon, lat)
-        if not any(_is_account(x, _digits(apn)) for x in res):
+        if not own and not any(_is_account(x, _digits(apn)) for x in res):
             # The roll's point can fall outside the tract (a ranch drawn round a neighbour, a centroid off a long
             # strip): look a little wider for the polygon that carries the account's own number before settling
             # for the one under the point.
@@ -190,8 +210,10 @@ def fetch(county: str, apn: str, lon: float, lat: float, root: str | None = None
                 near = []
             res = near + res
         o = pick(res, apn, lon, lat)
-    except Exception:
-        return None
+    except Exception:                                       # out of reach: the tract's own, or none
+        pass
+    if own and not (o and confirmed(o, own["gis_acres"])):
+        o = own
     if not o:
         return None
     o["fetched"] = time.strftime("%Y-%m-%d")
@@ -214,15 +236,14 @@ def footprints_inside(rings, parts: str | None = None) -> dict | None:
         return None
     try:
         import duckdb
+        from landingest import outline_pieces
         from shapely.geometry import Point, Polygon
     except ImportError:
         return None
     x0, y0, x1, y1 = bbox(rings)
     rows = duckdb.sql(f"SELECT lon, lat, area_m2 FROM read_parquet('{parts}/*.parquet') WHERE lon BETWEEN {x0} AND {x1} AND lat BETWEEN {y0} AND {y1} AND area_m2 >= 10 AND isfinite(area_m2)").fetchall()
-    poly = Polygon(rings[0], holes=[r for r in rings[1:]] or None)
-    if not poly.is_valid:
-        poly = poly.buffer(0)
-    areas = [a for lon, lat, a in rows if poly.contains(Point(lon, lat))]
+    polys = [p if p.is_valid else p.buffer(0) for p in (Polygon(q[0], q[1:]) for q in outline_pieces({"rings": rings}))]
+    areas = [a for lon, lat, a in rows if any(p.contains(Point(lon, lat)) for p in polys)]
     return {"count": len(areas), "footprint_m2": round(sum(areas)), "largest_m2": round(max(areas)) if areas else 0}
 
 
@@ -278,7 +299,7 @@ def facts(o: dict, roll_acres) -> list:
         return out
     ga = o.get("drawn_acres") if o.get("drawn_acres") is not None else o.get("gis_acres")
     la = o.get("legal_acres")
-    src = f"TxGIO StratMap {o.get('tax_year') or ''} from {o.get('source') or 'the district'}".strip()
+    src = " ".join(f"TxGIO StratMap {o.get('tax_year') or ''} from {o.get('source') or 'the district'}".split())
     if ga is not None:
         out.append(f"the drawn outline measures {ga:,.1f} acres ({src}, {o.get('vertices', 0)} vertices)")
         if la is not None and ga:

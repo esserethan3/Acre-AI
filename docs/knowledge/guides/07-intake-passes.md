@@ -76,7 +76,15 @@ score reads the `designations` stamps by their legal names, `gcdnames.stamped`),
 `play_bulk`, `isopach_bulk`, `cotenancy_bulk` (energy counties), `wellstatus_bulk` (a well on the parcel and whether it
 is plugged), `wildfire_bulk` (USFS Wildfire Hazard Potential), `zonal_slope_bulk` (slope inside the polygon),
 `frontage_bulk` (boundary frontage on a mapped road), `access_bulk` (distance to a mapped public road for leads),
-`outline_bulk` (outline measurements), `terrain_bulk --slope` (sampled slope for shortlists).
+`outline_bulk` (outline measurements), `terrain_bulk --slope` (sampled slope for shortlists), `rings_bulk` (the outlines
+of tracts of 40 acres and more in county files made before 2026-12-30, and of smaller parcels near a well).
+
+**Which passes read a tract's own outline** where the county file holds one (guide 06): `flood`, `floodzones` and
+`ble` (a share of the land; else of a square of its acres about the centroid), `rrc_wells_bulk` (whether a well stands
+on the tract), `ccn_bulk --share`, `zonal_slope_bulk`, `frontage_bulk` and `outline_bulk`. They add up every piece of
+a tract and leave its holes out. So after `rings_bulk --all`, or a county pulled anew, these run again and then the
+index. All other passes read at the centroid or in a circle about it, and the distances they stamp are distances from
+it.
 
 ## Coverage (the ledger block in `data-intake-plan.md`, 2026-09-16)
 

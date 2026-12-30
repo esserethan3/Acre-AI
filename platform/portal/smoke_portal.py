@@ -1078,6 +1078,21 @@ def main() -> None:
         ev("document.querySelector('#topQ').value = " + json.dumps(f"{_site['lat']:.5f}, {_site['lon']:.5f}") + "; document.querySelector('#topSearch').requestSubmit(); true")
         check(until("location.hash.startsWith('#/locate/') && document.querySelectorAll('#view tbody tr').length >= 1", 60) and ev("document.querySelector('#view tbody tr').textContent.includes('DEMO-1') && document.querySelector('#view h1').textContent.includes('Find a parcel')") is True,
               "a pair of coordinates in the search box finds the parcel under it")
+        # the same page where the index holds the outline of the tract under the point (the made-up index holds none)
+        _words = ("[[...document.querySelectorAll('#view tbody tr')].map(r => r.lastElementChild.textContent), "
+                  "document.querySelector('#view .tbl + p').textContent]")
+        _by_centroid = ev(_words)
+        ev("(() => { const ask = api; api = async (p, o) => { if (!p.startsWith('/api/locate')) return ask(p, o); "
+           "api = ask; const r = await ask(p, o), first = r.parcels[0]; r.note = 'the point lies on the first tract'; "
+           "r.parcels = [{...first, on_it: true}, first]; return r; }; "
+           "location.hash = '#/locate/31.05,-97.45'; })(); true")
+        until("document.querySelectorAll('#view tbody tr').length === 2", 20)
+        _by_outline = ev(_words)
+        check(_by_centroid[0][0].endswith(" ft") and "not always the parcel under the point" in _by_centroid[1]
+              and _by_outline[0][0] == "the point is on it" and _by_outline[0][1].endswith(" ft")
+              and _by_outline[1].startswith("The point lies on the first tract. The centroids within ")
+              and "not always" not in _by_outline[1],
+              f"the page says whether the point lies on the first tract or only near its centroid ({_by_outline})")
         check(go("#/sites", "document.querySelectorAll('.ssel').length >= 2 && !!document.querySelector('#asgBar') && document.querySelectorAll('#asgWho option').length >= 2", 60)
               and ev("(() => { document.querySelector('.ssel').click(); const b = document.querySelector('#asgBar'); return !b.hidden && document.querySelector('#asgN').textContent.startsWith('1 selected') && location.hash.startsWith('#/sites'); })()") is True,
               "the Sites page lists a checkbox per site; ticking one shows the assign bar with the team listed and does not open the site")

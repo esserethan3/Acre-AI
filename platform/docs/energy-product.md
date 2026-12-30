@@ -117,7 +117,10 @@ catalogue, one schema, rather than `geom_bulk`'s per-county services, of which
 two are registered and each new one is its own research job. It is selective:
 a boundary only changes an answer where a well is near enough to be arguably on
 the parcel, and the reach **scales with the parcel**, because a fixed 400 m
-radius would exclude exactly the large tracts a mineral buyer wants.
+radius would exclude exactly the large tracts a mineral buyer wants. (Since
+2026-12-30 the converter itself keeps the outline of every tract of 40 acres
+and more, wells or none, so this pass serves older county files and the
+smaller parcels.)
 
 108 of 109 counties, 1,340,301 boundaries. Collin is the exception and not for
 want of trying: its 211 MB archive truncates at 195–204 MB on every attempt.

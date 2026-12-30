@@ -253,6 +253,52 @@ def shape_rings(shape) -> list:
     return [[(p[0], p[1]) for p in points[a:b]] for a, b in zip(ends, ends[1:])]
 
 
+def outline_rings(rec: dict) -> list:
+    """Every ring of the outline that a county file holds for a tract, in one list: those of `rings`, then those of
+    `parcel.part_rings`, where a tract is drawn in several shapes (large_tracts.py). A place lies on the tract where an
+    odd number of them goes round it."""
+    return [ring for rings in (rec.get("rings"), *(rec.get("parcel.part_rings") or ())) for ring in rings or ()]
+
+
+def ring_size(ring: list) -> float:
+    """What a ring encloses, in square degrees."""
+    return abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(ring, ring[1:] + ring[:1]))) / 2
+
+
+def _within(ring: list) -> tuple:
+    """A place inside a ring that encloses something: the middle of its widest stretch, about halfway up."""
+    ys = sorted({p[1] for p in ring})
+    y = (ys[len(ys) // 2 - 1] + ys[len(ys) // 2]) / 2
+    xs = sorted(a[0] + (y - a[1]) * (b[0] - a[0]) / (b[1] - a[1])
+                for a, b in zip(ring, ring[1:] + ring[:1]) if (a[1] > y) != (b[1] > y))
+    west, east = max(zip(xs[::2], xs[1::2]), key=lambda s: s[1] - s[0])
+    return (west + east) / 2, y
+
+
+def outline_pieces(rec: dict) -> list:
+    """The same outline as polygons, [[the ring round the land, a ring round each hole, ...], ...], the largest first.
+    A ring that lies in another one is a hole in it, and one that lies in a hole is land again."""
+    rings = sorted((r for r in outline_rings(rec) if ring_size(r) > 0), key=ring_size, reverse=True)
+    pieces, around = [], []                                  # around: each ring so far, and the piece that it opens
+    for ring in rings:
+        x, y = _within(ring) if around else (0, 0)
+        of = next((piece for other, piece in reversed(around) if _inside_any(x, y, [[other]])), None)
+        if of:
+            of.append(ring)                                  # the smallest ring round this one has land in it
+        else:
+            pieces.append([ring])
+        around.append((ring, None if of else pieces[-1]))
+    return pieces
+
+
+def outline_geometry(rec: dict) -> dict | None:
+    """The same outline as GeoJSON: a polygon, or several; None where the record holds none."""
+    pieces = outline_pieces(rec)
+    if len(pieces) > 1:
+        return {"type": "MultiPolygon", "coordinates": pieces}
+    return {"type": "Polygon", "coordinates": pieces[0]} if pieces else None
+
+
 def shapefiles(names) -> list[str]:
     """The shapefiles among an archive's `names`, without their endings, in one
     order. A county can be filed in several: Harris is, east and west, and read

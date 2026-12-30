@@ -102,7 +102,7 @@ repair re-run, not a county never measured; a failed pass names its reason and i
 
 | # | Category | Status | Today | Bring it in | Effort |
 |---:|---|---|---|---|---|
-| 1 | Ownership / parcel boundaries | **Have** | StratMap centroids and owners statewide; boundaries (`rings`) only where `rings_bulk` ran | Run `rings_bulk` for the counties the product targets; boundaries also unlock frontage, flood-by-polygon and slope-by-polygon | days |
+| 1 | Ownership / parcel boundaries | **Have** | StratMap centroids and owners statewide; boundaries (`rings`) of every tract of 40 acres and more in a county file converted since 2026-12-30, in an older one where `rings_bulk` ran | Pull the county files anew, or run `rings_bulk --all` over the older ones; boundaries also unlock frontage, flood-by-polygon and slope-by-polygon | days |
 | 2 | Asking price or assessed value | **Partial** | Assessed land value on 72% of parcels; the value screen ranks on local $/acre medians. No asking prices anywhere | Assessed is the free half. Asking prices are listing data (MLS, LandWatch, Crexi, LoopNet) under licence or terms of service; a decision, not a connector | decision |
 | 3 | Water availability | **Have** | County lot rules, GCD overlay, drought feeds (EAA, HTGCD), well evidence on leads; water CCN on every parcel (`ccn_bulk`, done 2026-09-02). `value_screen` and `vet_leads` now score a tract inside a water CCN on a public supply and say so on the map | Run `twdb_wells_bulk` beyond leads | days |
 | 4 | Groundwater | **Have** | Aquifer overlay, GCD rules read for 20+ districts, PGMA, well depth and count on leads | Nothing new; keep reading district rules off the call sheet | — |

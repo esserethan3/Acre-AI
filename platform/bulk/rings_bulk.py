@@ -4,6 +4,8 @@ rings_bulk — recover parcel BOUNDARIES from StratMap, for the parcels that nee
 
     python3 platform/bulk/rings_bulk.py --county Karnes
     python3 platform/bulk/rings_bulk.py --play-counties
+    python3 platform/bulk/rings_bulk.py --counties Burnet,Llano
+    python3 platform/bulk/rings_bulk.py --all            # every county that has a file here
 
 WHY THIS RATHER THAN geom_bulk. geom_bulk asks each county's own ArcGIS service
 and is the right tool where one is registered — but it has exactly two, and
@@ -24,12 +26,17 @@ WHAT A BOUNDARY BUYS, and why it is worth a re-download:
   * sfha_fraction stops being a square centred on the centroid.
 
 SELECTIVE BY DESIGN. Rings for 5.1M play-county parcels would be gigabytes to
-serve a question most of them cannot answer. A boundary only changes an answer
-where something is near enough to be arguably on it, so the default scope is
-parcels with a well within reach — and REACH SCALES WITH THE PARCEL. A 600-acre
-tract is about 1.5 km across, so a well 900 m from its centroid may sit squarely
-on it; a fixed 400 m radius would quietly exclude exactly the large tracts a
-mineral buyer is most interested in.
+serve a question most of them cannot answer. Two kinds of parcel get one:
+
+  * A TRACT OF 40 ACRES OR MORE (stratmap_convert.OUTLINE_ACRES), since
+    2026-12-30: its flood share, the share of it inside a water certificate and
+    what stands at its fence are not to be read from a square about its
+    centroid. A county converted since that day has these already; this brings
+    them to a file made before it, and leaves every other field as it stands.
+    The passes that read an outline then have to run again.
+  * A SMALLER PARCEL WITH A WELL WITHIN REACH, where a boundary says whether the
+    well is on it. REACH SCALES WITH THE PARCEL, and never falls below the
+    wells pass's own radius (reach_m).
 
 THE ZIP IS DELETED AFTER USE, as in statewide_pull: peak disk is one county's
 archive, not the state's. Downloads verify magic AND size, because a truncated
@@ -46,16 +53,13 @@ sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import cadio                                                       # noqa: E402
-from landingest import normalise_lonlat                            # noqa: E402
+from landingest import normalise_lonlat, outline_rings             # noqa: E402
 from statewide_pull import catalogue, county_of, fetch             # noqa: E402
-from stratmap_convert import archive_rows, geom_id, source_apn     # noqa: E402
+from stratmap_convert import OUTLINE_ACRES, archive_rows, geom_id, rings_from, source_apn, thinned  # noqa: E402
 
 SRC = os.path.join(ROOT, "cad_local", "src")
 SQM_PER_ACRE = 4046.8564224
 MIN_REACH_M = 400.0        # the wells pass's own radius; never search less
-# ~2 m at Texas latitudes. Fine enough for a point-in-polygon and for flood
-# clipping, coarse enough that a county of rings stays in single-digit MB.
-ROUND = 5
 SAME_PLOT_M = 15.0         # a record's point is its drawing's middle; drawn anew it moves by less (roll_diff.MATCH_M)
 
 
@@ -73,15 +77,23 @@ def reach_m(rec: dict) -> float:
     return max(MIN_REACH_M, math.sqrt(ac * SQM_PER_ACRE) / 2.0)
 
 
+def large(rec: dict) -> bool:
+    ac = rec.get("parcel.gross_acres")
+    return isinstance(ac, (int, float)) and ac >= OUTLINE_ACRES
+
+
 def wants_rings(rec: dict) -> bool:
     """Does a boundary change any answer for this parcel?
 
-    Only where something is near enough to be arguably ON it. A parcel with no
-    well within its own reach gets the same answer from a polygon as from a
+    A tract of OUTLINE_ACRES or more is measured inside its own. Of a smaller
+    one only where something is near enough to be arguably ON it: a parcel with
+    no well within its own reach gets the same answer from a polygon as from a
     point, and the polygon costs bytes to store and time to test.
     """
     if rec.get("rings"):
         return False
+    if large(rec):
+        return True
     d = rec.get("parcel.nearest_well_m")
     return isinstance(d, (int, float)) and d <= reach_m(rec)
 
@@ -98,7 +110,7 @@ def off_m(rec: dict, x0: float, y0: float, x1: float, y1: float) -> float:
 def astray(rec: dict) -> bool:
     """Whether the outline on file is not the record's own: the middle of its box is not the record's point. Until
     2026-12-28 the bare number of several plots was given the outlines of them all."""
-    at = [p for ring in rec.get("rings") or [] for p in ring]
+    at = [p for ring in outline_rings(rec) for p in ring]
     return bool(at) and off_m(rec, min(p[0] for p in at), min(p[1] for p in at),
                               max(p[0] for p in at), max(p[1] for p in at)) > SAME_PLOT_M
 
@@ -117,31 +129,6 @@ def record_of(shape, pieces: list, data: dict) -> str:
     return apn if far <= SAME_PLOT_M else ""
 
 
-def rings_from(shape) -> list[list[list[float]]] | None:
-    """Shapefile parts -> the ring format landingest._points_in_parcel expects.
-
-    Coordinates are normalised individually rather than by bounding box: 51 of
-    253 counties arrive in Web Mercator, and a ring half converted is worse
-    than one not converted at all, because nothing downstream rejects it.
-    """
-    pts = getattr(shape, "points", None)
-    if not pts:
-        return None
-    parts = list(getattr(shape, "parts", [0])) or [0]
-    out = []
-    for i, start in enumerate(parts):
-        end = parts[i + 1] if i + 1 < len(parts) else len(pts)
-        ring = []
-        for x, y in pts[start:end]:
-            lon, lat = normalise_lonlat(x, y)
-            if lon is None:
-                return None                 # refuse a partly-converted ring
-            ring.append([round(lon, ROUND), round(lat, ROUND)])
-        if len(ring) >= 4:
-            out.append(ring)
-    return out or None
-
-
 def pull(county: str, res: dict, force_all: bool = False) -> tuple[int, int]:
     """Merge rings into one county. Returns (wanted, written)."""
     path = os.path.join(ROOT, "cad_local", f"{county}.json")
@@ -150,7 +137,7 @@ def pull(county: str, res: dict, force_all: bool = False) -> tuple[int, int]:
         return (0, 0)
     # Streamed: the want test reads three fields, and the boundaries are
     # stamped onto the file as it streams past a second time.
-    data, stamp = cadio.read_lite(path, ("parcel.gross_acres", "rings", "parcel.nearest_well_m",
+    data, stamp = cadio.read_lite(path, ("parcel.gross_acres", "rings", "parcel.part_rings", "parcel.nearest_well_m",
                                          "parcel.source_apn", "_geom_id", "location.lon", "location.lat"))
     # A RECORD IS ONE PIECE OF GROUND UNDER A NUMBER (stratmap_convert): "123" and
     # "123~1" are two drawings that the district numbered alike, and each gets its
@@ -209,7 +196,10 @@ def pull(county: str, res: dict, force_all: bool = False) -> tuple[int, int]:
                 if h not in marks:
                     marks.add(h)
                     bucket.append(ring)
-        cadio.stamp(path, {apn: {"rings": rg} for apn, rg in by_apn.items()}, stamp)
+        # all of a drawing's rings lie in `rings`: the pieces that another reader filed beside them go
+        cadio.stamp(path, {apn: {"rings": thinned(rg) if large(data[apn]) else rg,
+                                 **({"parcel.part_rings": None} if data[apn].get("parcel.part_rings") else {})}
+                           for apn, rg in by_apn.items()}, stamp)
         return (len(want), len(by_apn))
     finally:
         # The zip is the bulk of the disk cost and is re-downloadable; the
@@ -223,20 +213,24 @@ def pull(county: str, res: dict, force_all: bool = False) -> tuple[int, int]:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--county")
+    ap.add_argument("--counties", help="several by name, parted by commas")
+    ap.add_argument("--all", action="store_true", help="every county that has a file here")
     ap.add_argument("--play-counties", action="store_true",
                     help="every county the energy enrichment has completed")
     ap.add_argument("--all-parcels", action="store_true",
-                    help="rings for every parcel, not only those a well can reach")
+                    help="rings for every parcel, not only the large ones and those a well can reach")
     ap.add_argument("--limit", type=int)
     args = ap.parse_args()
 
     if args.play_counties:
         with open(os.path.join(ROOT, "cad_local", ".energy_enrich.json")) as fh:
             counties = sorted(json.load(fh))
-    elif args.county:
-        counties = [args.county]
+    elif args.all:
+        counties = [os.path.basename(p)[:-5] for p in cadio.county_paths(os.path.join(ROOT, "cad_local"))]
+    elif args.county or args.counties:
+        counties = [c.strip() for c in (args.county or args.counties).split(",") if c.strip()]
     else:
-        sys.exit("--county <name> or --play-counties")
+        sys.exit("--county NAME, --counties NAME,NAME, --all or --play-counties")
 
     print("resolving StratMap catalogue...", flush=True)
     cat = {county_of(r): r for r in catalogue()}

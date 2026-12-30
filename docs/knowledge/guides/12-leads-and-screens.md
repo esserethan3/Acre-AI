@@ -30,9 +30,12 @@ them (2026-08-26, from the operator): sophisticated land buyers already know the
   low, and the popup says so. Motivation signals: tenure and the out-of-state flag.
 - **The popup** tells what the site page tells of the same tract, row for row. Until 2026-12-30 the export handed the
   rows no position, and 65 of its 141 (levees, dams, springs, flood maps, wells, watersheds) never appeared. A lead
-  takes 0.15 to 0.3 seconds since then, and 300 leads 0.3 to 0.8 MB on disk. The two rows at the property line differ
-  where the portal holds the tract's outline: a lead carries none, so the popup measures from a circle of its acres and
-  says so.
+  takes 0.15 to 0.3 seconds since then, and 300 leads 0.3 to 0.8 MB on disk. The two rows at the property line are
+  measured on the tract's outline where the county file holds it (40 acres and more, guide 06): the vet hands it over
+  beside the lead's fields, and the map's file holds none of it. A smaller lead's are measured from a circle of its
+  acres, and say so.
+- **The maps of industrial, energy and solar leads** draw a tract with that outline, every piece and hole of it, and one
+  without as a point.
 - **Assessed is not asking.** Every output says "lead, not price". First run: ~6,400 leads across 13 counties.
 
 Buyer-facing outputs: `digest_leads.py` (the morning call sheet — top gate-clear leads per county, `cad_local/digest.{csv,md}`),

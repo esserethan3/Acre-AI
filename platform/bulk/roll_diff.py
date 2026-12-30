@@ -168,7 +168,7 @@ def older_roll(county: str, vintage: int, keep: bool = False) -> tuple[dict, str
         if not fetch(res["resource"], zp, expect=res.get("filesize")):
             raise SystemExit(f"{county}: the {vintage} file would not download")
         try:
-            convert(county, zp, dest, keep_unkeyed=True)
+            convert(county, zp, dest, keep_unkeyed=True, outlines=False)
         except Exception as e:                                  # noqa: BLE001 — a corrupt shapefile at the source
             # Harris's 2024 file is truncated inside the zip (a record the
             # reader cannot unpack); the vintage before it reads, and a diff

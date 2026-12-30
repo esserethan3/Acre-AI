@@ -75,14 +75,29 @@ mile. `roll_map.py` / `roll_page.py` aggregate it into "Where the Roll Is Moving
 
 ## Boundaries (polygons)
 
-Most work runs on centroids; polygons are recovered where the product needs them: `rings_bulk.py` (StratMap boundaries
-for parcels that need them), `geom_bulk.py` (boundaries for value-screen leads), `large_tracts.py` (every Texas tract
-of 500+ acres with its boundary: 87,054 tracts by any acreage measure, `data/inventory/statewide_large_tracts.csv.gz`;
-`platform/docs/large-tracts.md`), `platform/portal/outline.py` (one parcel's polygon on demand from TxGIO's statewide
-layer) and `outline_bulk.py` (a list of parcels measured on their own outlines with the portal's geometry module).
-`zonal_slope_bulk.py` takes the 3DEP slope inside each polygon (model dsl-2). `platform/etl/propertyline.py` measures
-the public registers from a tract's own line: the portal's outline where it is tied to the account, else the county
-file's, else a circle of the acres (guide 10).
+Most work runs on centroids. **Since 2026-12-30 a county file keeps the outline of every tract of 40 acres and more**:
+the converter reads each outline to measure it, and writes the large ones as `rings`, all of a tract's rings in one
+list, the largest first, their corners thinned to within two metres of the State's drawing. Over the whole State that
+is 782,287 tracts with 187.7 million acres, 31,167 of them drawn in several pieces and 38,786 with a hole, 294 bytes
+each and 230 MB together. `rings_bulk.py --all` brings them to county files made before that day, and to smaller
+parcels where a well stands near enough to lie on them. Every reader takes the list through one function,
+`landingest.outline_pieces`: a ring inside another is a hole in it, and one inside a hole is land again, whichever way
+it was drawn. Outlines stay in the county files and the index, never in git.
+
+What they are for: of the square of a tract's acres about its centroid, which the flood and slope passes read where no
+outline is held, the tract's own land is 83% at the median of 2,020 tracts of 500 acres and more, and half or less at
+101 of them; the rest is a neighbour's. And the nearest centroid is a poor guide to the tract under an address: at
+half of 12,000 points strewn over the large tracts of Llano and Burnet counties it was another tract's
+(`platform/portal/locate.py`, guide 11).
+
+Other ways to a boundary: `geom_bulk.py` (value-screen leads, from a county's own service), `large_tracts.py` (every
+Texas tract of 500+ acres with its boundary: 87,054 tracts by any acreage measure,
+`data/inventory/statewide_large_tracts.csv.gz`; `platform/docs/large-tracts.md`), `platform/portal/outline.py` (one
+parcel's polygon on demand from TxGIO's statewide layer; the county file's own stands in where that does not answer or
+draws another tract) and `outline_bulk.py` (a list of parcels measured on their own outlines with the portal's
+geometry module). `zonal_slope_bulk.py` takes the 3DEP slope inside each polygon (model dsl-2).
+`platform/etl/propertyline.py` measures the public registers from a tract's own line: the portal's outline where it is
+tied to the account, else the county file's, else a circle of the acres (guide 10).
 
 ## The statewide index (`cad_local/index/<County>.parquet`)
 
@@ -90,8 +105,10 @@ file's, else a circle of the acres (guide 10).
 screen reads only the columns it names (DuckDB) instead of walking 253 county files: **12,122,481 parcels in 253
 counties, 248 engine fields each** (README; before the Burnet purge). Columns: apn, county, lon, lat, the ownership
 flags and every `parcel.*` field the passes stamped, plus the develop-lots score columns (`score.dsl*`, from
-`strategyscore.index_fields`) so the search ranks on exactly the number the site page shows. Owner names, addresses and
-legal descriptions are **not** in the index. `--stale` rebuilds only the counties whose file is newer than their index
+`strategyscore.index_fields`) so the search ranks on exactly the number the site page shows, and `rings`, the outline
+of a tract of 40 acres and more. The searches' view leaves that column out: it is read with one tract's row, and by
+the address lookup. It makes a county's file about 18% larger (Llano, Burnet). Owner names, addresses and legal
+descriptions are **not** in the index. `--stale` rebuilds only the counties whose file is newer than their index
 entry; `.meta.json` records the column set, type rule, counts and when each county was indexed. A half-rebuilt index
 is never read as a whole one.
 

@@ -17,6 +17,14 @@ its own, until 2026-12-28; it downloads the archive and calls this now.
     row has no outline.
   * EVERY SHAPEFILE of the archive is read. Harris is filed in two, and by the
     first alone it was short of two thirds of its rows.
+  * A TRACT OF OUTLINE_ACRES OR MORE KEEPS ITS OUTLINE (`rings`), thinned to
+    within OUTLINE_M of the State's drawing. Until 2026-12-30 every outline was
+    measured and thrown away, and the passes over a county read a square of the
+    tract's acres about its centroid instead: on 2,020 tracts of 500 acres and
+    more a fifth of that square is somebody else's land. The flood, flood zone
+    and Base Level Engineering shares, the share inside a water or sewer
+    certificate and the wells on the tract are read inside the outline where a
+    record holds one. A smaller parcel's can be fetched by bulk/rings_bulk.py.
   * The centroid is the shape's bbox midpoint, not a true centroid — off by yards
     on an irregular tract, which is inside the error of every box-estimating
     connector that consumes it; noted in the record confidence, not hidden.
@@ -87,11 +95,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, ROOT)
 
 from landingest import (STRATMAP_ACRE_FIX, _looks_entity, money,   # noqa: E402
-                        normalise_lonlat, outline_acres, shape_rings, shapefiles, unit_acres)
+                        normalise_lonlat, outline_acres, ring_size, shape_rings, shapefiles, unit_acres)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from regrid_pull import PLACEHOLDER_APNS      # noqa: E402  (one list, two converters)
 sys.path.insert(0, os.path.join(ROOT, "platform", "bulk"))
 import county_shapes                          # noqa: E402
+from tx_geom import M_PER_DEG, _dp            # noqa: E402
 
 # What is read of a row. The tables are read as streams, and of each row these alone.
 COLUMNS = frozenset({"GEO_ID", "PROP_ID", "OWNER_NAME", "SITUS_ADDR", "LEGAL_DESC", "LEGAL_AREA", "LGL_AREA_U",
@@ -174,6 +183,42 @@ def geom_id(shape) -> str | None:
     for x, y in pts:
         h.update(f"{x:.7f},{y:.7f};".encode())
     return h.hexdigest()[:16]
+
+
+OUTLINE_ACRES = 40.0        # a tract of so many acres keeps its outline in the county's file, and in the index
+OUTLINE_M = 2.0             # thinned to within so many metres of the State's drawing
+ROUND = 5                   # its corners' decimals of a degree: about a metre
+
+
+def rings_from(shape) -> list[list[list[float]]] | None:
+    """A shapefile's outline as rings of [lon, lat], the ones with land and the ones around a hole in one list, each as
+    the file runs it. None where there is nothing to draw.
+
+    Coordinates are normalised individually rather than by bounding box: 51 of
+    253 counties arrive in Web Mercator, and a ring half converted is worse
+    than one not converted at all, because nothing downstream rejects it.
+    """
+    if not getattr(shape, "points", None):
+        return None
+    out = []
+    for ring in shape_rings(shape):
+        placed = []
+        for x, y in ring:
+            lon, lat = normalise_lonlat(x, y)
+            if lon is None or lat is None:
+                return None                 # refuse a partly-converted ring
+            placed.append([round(lon, ROUND), round(lat, ROUND)])
+        if len(placed) >= 4:
+            out.append(placed)
+    return out or None
+
+
+def thinned(rings: list) -> list:
+    """An outline without the corners that lie within OUTLINE_M of the line between the ones that stay: a third of the
+    points draws the same tract. A ring that comes to nothing goes. The largest is put first: it has land in it, and a
+    reader that takes the first ring for the land and the others for its holes reads the tract right."""
+    out = [few for few in (_dp(ring, OUTLINE_M / M_PER_DEG) for ring in rings) if len(few) >= 4]
+    return sorted(out, key=ring_size, reverse=True)
 
 
 LEDGER = os.path.join(ROOT, "cad_local", "conversion.json")
@@ -382,10 +427,12 @@ def _no_identity(row: dict, apn: str) -> bool:
     return s.startswith("_row:") or (s.isdigit() and len(s) <= 8)
 
 
-def convert(county: str, zip_path: str, dest: str | None = None, keep_unkeyed: bool = False) -> str:
+def convert(county: str, zip_path: str, dest: str | None = None, keep_unkeyed: bool = False,
+            outlines: bool = True) -> str:
     """The county's parcels in the dotted cad_local shape, written to `dest`
     (default cad_local/<County>.json — a roll diff passes a scratch path so an
-    older vintage never lands on the enriched file).
+    older vintage never lands on the enriched file). `outlines`: whether the
+    large tracts keep theirs (a roll diff asks for none).
 
     A row with neither GEO_ID nor PROP_ID is dropped from a county file —
     nothing downstream can address it — but kept as `_row:N` when `keep_unkeyed`
@@ -417,7 +464,7 @@ def convert(county: str, zip_path: str, dest: str | None = None, keep_unkeyed: b
                 if not keep_unkeyed:
                     continue
                 apn = f"_row:{i}"
-            row = {"_owner": g("OWNER_NAME"), "_situs": g("SITUS_ADDR"),
+            row: dict = {"_owner": g("OWNER_NAME"), "_situs": g("SITUS_ADDR"),
                    "_legal": g("LEGAL_DESC")}
             # Four of the fourteen county files carry records whose polygon is
             # written with no points at all; pyshp raises mid-iteration and one
@@ -443,6 +490,8 @@ def convert(county: str, zip_path: str, dest: str | None = None, keep_unkeyed: b
             #
             # LEGAL_AREA is a different measurement, the district's own record, and
             # stands in only where there is no outline to measure.
+            if outlines and acres and acres >= OUTLINE_ACRES and (drawn := thinned(rings_from(shp_i) or [])):
+                row["rings"] = drawn
             if acres is None:
                 acres = legal_acres(g("LEGAL_AREA"), g("LGL_AREA_U"))
             if acres and acres > 0.001:

@@ -180,6 +180,11 @@ Both ends of the contract already existed — `landingest._points_in_parcel` and
 — and nothing had ever populated it. A designed slot left empty, like
 `measured_on` and the `RUNTIME_DATA_MISSING` gate that was never written.
 
+(Since 2026-12-30 a county file keeps the outline of every tract of 40 acres and
+more from its conversion on, so this pass is for smaller leads. The A/B below
+stands for them; over 2,020 tracts of 500 acres and more the tract's own land is
+83% of the box at the median, and half of it or less at 101.)
+
 It pulls **leads only** (~18.6k of 1.2M), batched 100 APNs per POST against the
 county's own parcel service: 99 features in 1.3s for 36 KB, so a 987-lead county
 is ten requests rather than a thousand. Re-downloading fourteen counties of

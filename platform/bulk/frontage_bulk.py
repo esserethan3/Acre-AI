@@ -71,6 +71,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import cadio                                                       # noqa: E402
 
+from landingest import outline_pieces                              # noqa: E402
 from access_bulk import cached_roads, county_bbox, _seg_dist_m, OFFSET_FRONTAGE  # noqa: E402
 
 CELL = 0.005                 # ~550 m index cell; frontage searches are local
@@ -117,18 +118,16 @@ def _len_m(ax, ay, bx, by) -> float:
     return math.hypot((bx - ax) * kx, (by - ay) * 110540.0)
 
 
-def frontage_m(rings: list, idx: FineRoadIndex, d_m: float = FRONTAGE_M,
+def frontage_m(rec: dict, idx: FineRoadIndex, d_m: float = FRONTAGE_M,
                step: float = STEP_M) -> float:
     """Metres of exterior boundary running within d_m of a road centreline.
 
-    Only the exterior ring: a hole is an interior courtyard or an excluded
-    inholding, and its edge is not frontage on anything. Pure; unit-tested.
+    Only the exterior ring, of every piece the tract is drawn in: a hole is an
+    interior courtyard or an excluded inholding, and its edge is not frontage on
+    anything. Pure; unit-tested.
     """
-    if not rings:
-        return 0.0
-    ring = rings[0]
     total = 0.0
-    for a, b in zip(ring, ring[1:]):
+    for a, b in (side for piece in outline_pieces(rec) for side in zip(piece[0], piece[0][1:])):
         seg = _len_m(a[0], a[1], b[0], b[1])
         if seg <= 0:
             continue
@@ -173,7 +172,7 @@ def main() -> None:
         # this says so instead of picking one and moving on.
         print("\n  threshold   median ft   zero-frontage   under 50 ft")
         for d in (6.0, 9.0, 12.0, 18.0, 25.0, 40.0):
-            vals = sorted(frontage_m(data[a]["rings"], idx, d) / M_PER_FT
+            vals = sorted(frontage_m(data[a], idx, d) / M_PER_FT
                           for a in have)
             z = sum(1 for v in vals if v <= 0)
             u = sum(1 for v in vals if v < 50)
@@ -183,7 +182,7 @@ def main() -> None:
 
     vals, zero = [], 0
     for a in have:
-        ft = round(frontage_m(data[a]["rings"], idx, args.threshold) / M_PER_FT, 1)
+        ft = round(frontage_m(data[a], idx, args.threshold) / M_PER_FT, 1)
         if ft > 0:
             data[a]["parcel.road_frontage_ft"] = ft
             vals.append(ft)

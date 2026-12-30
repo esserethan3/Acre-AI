@@ -439,9 +439,14 @@ and of the 24 with a cemetery on the land, the page, which looks 500 m about the
 account (`outline.confirmed`; a neighbour's polygon is no line of this tract's); the outline in the county's file; a
 circle of the tract's acres about its centroid. The circle finds 58 of the 89 releases that the outlines find: a
 square's corners reach a quarter farther than its circle, and a long tract's ends farther still. So the line says
-which of the two it measured from, and of a circle never that a thing stands on the tract. The county files hold few
-outlines, so the leads map and a page drawn before the outline's first fetch measure from the circle; the site page
-draws the two rows again once the outline has come.
+which of the two it measured from, and of a circle never that a thing stands on the tract. Since 2026-12-30 a county
+file and the index hold the outline of every tract of 40 acres and more, so the first look at a page and the leads map
+measure from it too; a smaller tract's rows measure from the circle until the site page has fetched its outline, and
+are then drawn again.
+
+**What the thinning costs.** Those outlines have their corners thinned to within two metres of the State's drawing.
+Over the 2,020 tracts the register row reads otherwise from the thinned outline at 18 and the wells row at 59, by ten
+feet at most, but for one supply well and one wellbore that stand on the line itself.
 
 **What two findings ask of a plan.** A cemetery on the tract: ground with burials is dedicated, may be used for
 nothing else until a court removes the dedication, no street or utility line crosses it without consent, and visitors
@@ -456,10 +461,12 @@ wellbore is placed where it ends; a closed case is not a finding of clean ground
 nothing is stamped and no score reads it. The registers take 2.6 seconds to read, once in a process; after that both
 rows take 6 milliseconds a tract from an outline and 4 from a circle.
 
-**What would carry it further.** The passes that stamp a county's parcels, and the scores that read those stamps,
-still measure from the centroid. The State's parcel files hold every outline; the converter measures each and keeps
-none. Kept for the large tracts, in a simplified form, they would let the passes, the scores, the leads map and the
-exports measure from the line too.
+**What would carry it further.** The distances that the passes stamp on a county's parcels, and the scores that read
+them, still measure from the centroid. The outlines are in the county files now, so those passes could measure from
+the line; it would move scores, and is to be measured first. So could the rows that say in which district, water
+certificate, city or zone a tract lies: they ask at the centroid, and over the same 2,020 tracts 141 have land inside
+a water certificate that their centroid is not in, 25 inside city limits, 18 inside a groundwater district and 43
+inside critical habitat.
 
 ## Blocked
 
@@ -571,3 +578,10 @@ Block `at the property line`:
 reads the rows as the page does; `smoke_portal.py` and `smoke_present.py` that the page draws the two rows again, in
 its evidence register too, and no other, once the outline has come. 171 faults were planted in the module and its
 wiring, and each is noticed by a check.
+
+Block `a large tract keeps its own outline` holds the outlines themselves: which tracts keep one, how far thinning may
+move it, how its rings are sorted into pieces and holes (against shapely, over fifteen shapes), that every pass, export
+and page that reads a boundary reads every piece and no hole, that no search reads the column, and that a lead's two
+rows are those of its own line. `test_tenancy.py` holds that the first look measures from the index's outline, that
+of the portal's answers on a tract only those that draw it hold a corner of it, and that an address leads to the
+tract it lies on before a smaller neighbour whose centroid is nearer.

@@ -41,20 +41,12 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cadio                                                       # noqa: E402
 import slope_bulk as S                                             # noqa: E402
+from landingest import outline_pieces                              # noqa: E402
 from access_bulk import county_bbox                                # noqa: E402
 
 FIELDS = ("parcel.slope_pct", "parcel.slope_p90_pct", "parcel.slope_over8_share", "parcel.slope_over15_share",
           "parcel.slope_cells", "parcel.slope_coverage", "parcel.slope_res_m", "parcel.slope_method")
 SQM_PER_ACRE = 4046.8564224
-
-
-def polygons(rec: dict) -> list:
-    """Every polygon of a record as ring lists: the main `rings` and any parts."""
-    out = []
-    if rec.get("rings"):
-        out.append(rec["rings"])
-    out.extend(p for p in (rec.get("parcel.part_rings") or []) if p)
-    return out
 
 
 def zonal(slope, transform, polys_albers: list, area_m2: float, res: float) -> dict | None:
@@ -107,8 +99,10 @@ def run(path: str, cad_dir: str, res: float = S.PX_M, dry: bool = False, only: s
     if not lite:
         raise SystemExit("no coordinates")
     # the box covers every polygon, not only every centroid
-    lons = [p[0] for r in recs.values() for poly in polygons(r) for p in poly[0]] or [v["location.lon"] for v in lite.values()]
-    lats = [p[1] for r in recs.values() for poly in polygons(r) for p in poly[0]] or [v["location.lat"] for v in lite.values()]
+    drawn = {apn: outline_pieces(r) for apn, r in recs.items()}
+    corners = [p for polys in drawn.values() for poly in polys for p in poly[0]]
+    lons = [p[0] for p in corners] or [v["location.lon"] for v in lite.values()]
+    lats = [p[1] for p in corners] or [v["location.lat"] for v in lite.values()]
     bb = (min(lons), min(lats), max(lons), max(lats))
     bx0, by0, bx1, by1 = S.albers_box(bb)
     plan = S.tiles(bx0, by0, bx1, by1, res, S.TILE_PX, pad_px=3)
@@ -135,10 +129,10 @@ def run(path: str, cad_dir: str, res: float = S.PX_M, dry: bool = False, only: s
     updates, means, low_cov, none = {}, [], 0, 0
     for apn, r in recs.items():
         polys = []
-        for rings in polygons(r):
+        for rings in drawn[apn]:
             try:
                 ext = [to_alb.transform(x, y) for x, y in rings[0]]
-                holes = [[to_alb.transform(x, y) for x, y in h] for h in rings[1:] if len(h) >= 4]
+                holes = [[to_alb.transform(x, y) for x, y in h] for h in rings[1:]]
                 p = Polygon(ext, holes or None)
                 polys.append(p if p.is_valid else make_valid(p))
             except Exception:

@@ -6,6 +6,13 @@ not the parcel". Where the district's outline is held — `outline.py` caches
 it on the site page's first look — `platform/portal/geometry.py` measures
 the tract itself, and the headline is **net developable acres**.
 
+The outline is asked of TxGIO's map service. Since 2026-12-30 the index holds
+one of its own for every tract of 40 acres and more, thinned to within two
+metres (`landingest.outline_pieces` sorts its rings into pieces and holes), and
+it stands in where the service does not answer or draws another tract than this
+one: a centroid that lies in a neighbour's bend used to leave the page with the
+neighbour's polygon, or with none.
+
 ## What is measured
 
 | Layer | Source | What the polygon gets | Subtracted from the net? |
@@ -61,9 +68,10 @@ are kept (simplified to 2 m) for the pad generator (`platform/docs/pads.md`) and
   `property_line_wells` (`platform/etl/propertyline.py`) measure from the held
   outline as soon as it is there, whether or not its layers have answered, and
   only where its number or its acres tie it to this account
-  (`outline.confirmed`); until then from a circle of the tract's acres. A page
-  drawn before the outline came draws the two rows again, and the evidence
-  register's copy of them, from `outline.json`'s `lines`.
+  (`outline.confirmed`); until then from the index's own outline, or from a
+  circle of the acres for a tract under 40. A page drawn before the outline
+  came draws the two rows again, and the evidence register's copy of them, from
+  `outline.json`'s `lines`.
 - **The budget** — the Development Cost Estimator's developed acres are
   capped at the net where it is measured, and the note says so.
 - **The memo** — section 9 carries "Parcel geometry — net developable acres"
@@ -72,7 +80,8 @@ are kept (simplified to 2 m) for the pad generator (`platform/docs/pads.md`) and
   measures on the first look and reads the cache after; `fetch=0` reads the
   cache only; `{"geometry": null, "why": ...}` without an outline. The answer
   carries the measurement, the facts, and the net and excluded polygons as
-  GeoJSON MultiPolygons.
+  GeoJSON MultiPolygons. `outline.json` and `pads.json` draw the outline as a
+  Polygon, or as a MultiPolygon where the tract is drawn in several pieces.
 
 ## Cache and failure
 

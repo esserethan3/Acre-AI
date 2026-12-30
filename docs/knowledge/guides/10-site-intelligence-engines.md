@@ -9,7 +9,7 @@ page in the repository (copied into `extended/` as `ref-<name>.md`). Code: `plat
 
 | Engine | File | What it answers |
 |---|---|---|
-| **Geometry** | `platform/portal/geometry.py` (`ref-geometry.md`) | The tract on its own outline (cached by `outline.py` from TxGIO): floodway, 1% floodplain, 0.2% zone (FEMA NFHL), mapped wetlands (NWI), ground over 8% and 15% (3DEP 10 m, Horn), transmission easements by voltage (345 kV 150 ft, 230 kV 125 ft, 138/115 kV 100 ft, 69 kV 80 ft, distribution 60 ft), pipeline corridors (50 ft), building footprints, road frontage. Headline: **net developable acres**. |
+| **Geometry** | `platform/portal/geometry.py` (`ref-geometry.md`) | The tract on its own outline (cached by `outline.py` from TxGIO; the county file's own stands in where TxGIO does not answer or draws another tract): floodway, 1% floodplain, 0.2% zone (FEMA NFHL), mapped wetlands (NWI), ground over 8% and 15% (3DEP 10 m, Horn), transmission easements by voltage (345 kV 150 ft, 230 kV 125 ft, 138/115 kV 100 ft, 69 kV 80 ft, distribution 60 ft), pipeline corridors (50 ft), building footprints, road frontage. Headline: **net developable acres**. |
 | **Usable acreage** | `geometry.py` `CONSTRAINT_CLASS` / `PROFILES` (`ref-usable-acreage.md`) | Four classes instead of one subtraction: only some constraints forbid building (the floodway); a 1% floodplain is buildable with fill and a LOMR, an NWI polygon is an inventory not a jurisdictional determination, steep ground is gradeable; FEMA's Base Level Engineering estimate, read only where FEMA has no digital map, is listed and never subtracted. |
 | **Pads** | `platform/portal/pads.py` (`ref-pads.md`) | The largest rectangles a building can stand on: 10 m setback, 5 m grid, 36 headings, 15 m separation between pads — "largest pad 89 acres, 2,133 × 1,821 ft; second 22". |
 | **Concept** | `platform/portal/concept.py` (`ref-concept.md`) | A data center (9,000 sq ft per MW), distribution building, manufacturing plant or solar array (6.5 acres per MWac) laid out on the pads with yards, parking, an on-site substation by the transmission corridor, detention, buffer and drive — **always labelled conceptual**. |
@@ -49,8 +49,9 @@ page in the repository (copied into `extended/` as `ref-<name>.md`). Code: `plat
 - **At the property line** (`propertyline.py`, `ref-environmental-screen.md`): what the public registers place on the
   tract and beside it, measured from the tract's own line at the distances a buyer's environmental review searches (40
   CFR 312.26), with cemeteries, public supply wells, springs, dams, outfalls, quarries, towers and, in a row of its own,
-  oil and gas wells. The other rows measure from the centroid: of 2,020 tracts of 500 acres and more, 89 have a
-  leaking-tank release within half a mile of their line, and 30 of those were told of none within 2 km.
+  oil and gas wells. A tract of 40 acres and more is measured from its outline on the first look, since the index holds
+  it (guide 06). The other rows measure from the centroid: of 2,020 tracts of 500 acres and more, 89 have a leaking-tank
+  release within half a mile of their line, and 30 of those were told of none within 2 km.
 - **Oil and gas** (`oilgas.py`, `ref-oil-and-gas.md`): twelve RRC well and cleanup fields that had been measured and
   never shown, now on the `oil_gas` site line.
 - **Zoning authority** (`zoningauthority.py`, `ref-zoning-authority.md`): what a zoning read can and cannot tell you and

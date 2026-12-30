@@ -350,7 +350,7 @@
       m.addSource('excluded', {type: 'geojson', data: {type: 'Feature', properties: {}, geometry: p.excluded}}); m.addLayer({id: 'excluded-fill', type: 'fill', source: 'excluded', paint: {'fill-color': '#b3261e', 'fill-opacity': 0.3}});
       m.addSource('net', {type: 'geojson', data: {type: 'Feature', properties: {}, geometry: p.net}}); m.addLayer({id: 'net-fill', type: 'fill', source: 'net', paint: {'fill-color': '#1f7a4d', 'fill-opacity': 0.18}});
       m.addSource('outline', {type: 'geojson', data: {type: 'Feature', properties: {}, geometry: p.outline}}); m.addLayer({id: 'outline-line', type: 'line', source: 'outline', paint: {'line-color': '#0aa', 'line-width': 2.2}});
-      const b = new maplibregl.LngLatBounds(); (p.outline.coordinates[0] || []).forEach(x => b.extend(x)); if (!b.isEmpty()) m.fitBounds(b, {padding: 30, maxZoom: 16, duration: 0}); });
+      const b = new maplibregl.LngLatBounds(); const walk = c => Array.isArray(c[0]) ? c.forEach(walk) : c.length && b.extend(c); walk(p.outline.coordinates); if (!b.isEmpty()) m.fitBounds(b, {padding: 30, maxZoom: 16, duration: 0}); });
     window.__padMap = m;
   };
 

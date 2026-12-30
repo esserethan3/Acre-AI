@@ -522,7 +522,8 @@ def feature(t: dict, rank: int, vet: dict | None = None,
             # The tract's place and acres, which the vet's document does not hold. Two lines in five look a place up in
             # a store of their own (levees, springs, dams, flood maps, wells); none of those reached a lead's popup
             # until 2026-12-30.
-            site = {**site, "location.lat": t["lat"], "location.lon": t["lon"], "parcel.gross_acres": t.get("acres")}
+            site = {**site, "location.lat": t["lat"], "location.lon": t["lon"], "parcel.gross_acres": t.get("acres"),
+                    "rings": vet.get("outline")}
             if t.get("value_basis") == "assessed_land":        # (else the figure counts the buildings as well)
                 site["parcel.land_value"] = t.get("land_value")
         # Observations from the intake passes that are not gates but change

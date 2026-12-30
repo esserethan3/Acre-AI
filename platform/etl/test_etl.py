@@ -62139,11 +62139,11 @@ def _archive33(name, *parts, gone=(), columns=_COLS33):
     return path
 
 
-def _convert33(name, *parts, **how):
+def _convert33(name, *parts, outlines=True, **how):
     """{number: record} of a county made of `parts`, and what the ledger says of it."""
     dest = os.path.join(_dir33, name + ".json")
     with _ctx33.redirect_stdout(_io33.StringIO()):
-        _sc33.convert(name, _archive33(name, *parts, **how), dest)
+        _sc33.convert(name, _archive33(name, *parts, **how), dest, outlines=outlines)
     with open(dest, encoding="utf-8") as fh, open(os.path.join(_dir33, "conversion.json"), encoding="utf-8") as led:
         return json.load(fh), json.load(led)["counties"][name]
 
@@ -62438,12 +62438,12 @@ check("Comal: 1 parcels" in _saw33.getvalue() and ", 1 SHAPEFILE(S) WITHOUT THEI
       f"  and neither a shapefile without its table nor a Mac's shadow of one stops a county, and the first is told "
       f"({_saw33.getvalue().strip()[-90:]})")
 
-# the outlines kept for a county: each drawing to the parcel that was made from it
+# the outlines kept for a county whose file was made without them: each drawing to the parcel that was made from it
 _plots33 = {"A": _sq33(-98.0, 30.0), "B": _sq33(-97.9, 30.0), "C": _sq33(-97.8, 30.0), "D": _sq33(-97.7, 30.0)}
 _rows33 = ([({"GEO_ID": "7"}, [_plots33["A"]]), ({"GEO_ID": "7"}, [_plots33["B"]]),
             ({"PROP_ID": "8"}, [_plots33["C"]])],
            [({"GEO_ID": "9"}, [_plots33["D"]]), ({"GEO_ID": "9"}, [_plots33["D"]])])
-_convert33("Ringed", *_rows33, columns=tuple((c[0].upper(), *c[1:]) for c in _COLS33))
+_convert33("Ringed", *_rows33, outlines=False, columns=tuple((c[0].upper(), *c[1:]) for c in _COLS33))
 
 
 def _rings33(change=lambda county: county, force_all=True):
@@ -62484,10 +62484,11 @@ _mixed33 = _rings33(lambda c: {"7~2": {**c["9"], "parcel.source_apn": "7"},
                                **{k: {**r, "rings": [_box33[p] for p in ("AB" if k == "7" else _at33.get(k, "D"))]}
                                   for k, r in c.items() if k != "9"}}, force_all=False)
 check(all(v == _now33 for v in _again33.values()) and _gone33 == [((4, 3), {**_now33[1], "7~1": []})] * 2
-      and _mixed33 == ((1, 1), {"7~2": [], "7": [_at33["7"]], "7~1": [_at33["7~1"]], "8": ["D"]}),
+      and _mixed33 == ((2, 1), {"7~2": [], "7": [_at33["7"]], "7~1": [_at33["7~1"]], "8": ["D"]}),
       f"  a county that the State has drawn anew since, or one from before the hashes, gives each of a number's tracts "
       f"the outline that lies on it, a drawing that lies on none goes to none, and a number that was given the "
-      f"outlines of all its tracts is asked for anew ({_again33}; {_gone33[0][1]}; {_mixed33})")
+      f"outlines of all its tracts is asked for anew, as a large tract without one is ({_again33}; "
+      f"{_gone33[0][1]}; {_mixed33})")
 
 # a county's file may hold the State's own figure, and the older roll beside it is measured
 _acr33 = [5.0, 10.0, 20.0, 40.0, 80.0]
@@ -66098,6 +66099,521 @@ _point40["usgs_groundwater"] = _sl40.LINES["usgs_groundwater"]({**_empty40, "loc
 check(all(re.search(r"\bwithin \d+ (?:km|mi)\b.*centroid", s) for s in _point40.values()),
       f"and a row that looked no farther than so many miles from the centroid says that it is the centroid "
       f"({[k for k, s in _point40.items() if 'centroid' not in s]})")
+
+
+# ---------------------------------------------------------------- the outline of a large tract (2026-12-30)
+# The converter measured every outline and threw it away, so the flood share and the rows at the property line of a
+# large tract were read off a square or a circle about its centroid. A tract of 40 acres or more keeps its outline now,
+# in the county's file, in the index and beside a lead, and every pass tells its pieces from its holes in one way. The
+# tracts here are made up: rectangles in metres about one place, with a second piece five miles off and a hole in the
+# first.
+import contextlib as _ctx41
+import io as _io41
+import shutil as _sh41
+import tempfile as _tf41
+import zipfile as _zip41
+from unittest import mock as _mock41
+import duckdb as _dk41
+import rasterio as _ras41
+import rasterio.transform
+import shapefile as _shp41
+import shapely as _geo41
+import shapely.geometry
+import build_index as _bi41
+import ccn_bulk as _cb41
+import county_reconcile as _cr41
+import criteria as _cri41
+import energyscore as _es41
+import export_energy_leads as _xe41
+import export_industrial_leads as _xi41
+import export_leads as _xl41
+import export_solar_leads as _xs41
+import frontage_bulk as _fb41
+import geometry as _gm41
+import industrialscore as _is41
+import landingest as _li41
+import landrecords as _lr41
+import locate as _loc41
+import outline as _ol41
+import outline_bulk as _ob41
+import pointgrid as _pg41
+import propertyline as _pl41
+import rings_bulk as _rb41
+import rrc_wells_bulk as _rw41
+import sitelines as _sl41
+import solarscore as _ss41
+import strategyscore as _sts41
+import stratmap_convert as _sc41
+import swapwatershed as _sw41
+import terrain_bulk as _tb41
+import vet_leads as _vl41
+import zonal_slope_bulk as _zs41
+
+print("\na large tract keeps its own outline: in the county's file, in the index and beside a lead")
+_dir41 = _tf41.mkdtemp(prefix="outline41-")
+_KX41, _KY41 = _pg41.local_m_per_deg(31.0)
+
+
+def _box41(x0, y0, x1, y1, hole=False):
+    """A rectangle in metres about 31 north, 98 west, closed, in degrees: run clockwise, as a shapefile runs a ring
+    round land, or the other way, as it runs one round a hole."""
+    ring = [[-98.0 + x / _KX41, 31.0 + y / _KY41] for x, y in ((x0, y0), (x0, y1), (x1, y1), (x1, y0), (x0, y0))]
+    return ring[::-1] if hole else ring
+
+
+def _rough41(x0, y0, side, off):
+    """A square with a corner every tenth of its side, each off the line by `off` metres, and a notch 9 m deep."""
+    n = [(k * side / 10, off * (-1) ** k if 0 < k < 10 else 0.0) for k in range(11)]
+    at = ([(-o, d) for d, o in n] + [(d, side + o) for d, o in n[1:]] + [(side + o, side - d) for d, o in n[1:]]
+          + [(side * 0.6, 0), (side * 0.6, 9), (side * 0.4, 9), (side * 0.4, 0), (0, 0)])
+    return [[-98.0 + (x0 + x) / _KX41, 31.0 + (y0 + y) / _KY41] for x, y in at]
+
+
+def _even41(rings):
+    """The ground an odd number of the rings goes round, by shapely, in square degrees."""
+    got = _geo41.Polygon()
+    for ring in rings:
+        got = got.symmetric_difference(_geo41.make_valid(_geo41.Polygon(ring)))
+    return got
+
+
+def _archive41(name, rows):
+    """An archive as the State publishes one, of `rows`: (number, its rings or None, the acres its row says)."""
+    shp, shx, dbf = _io41.BytesIO(), _io41.BytesIO(), _io41.BytesIO()
+    with _shp41.Writer(shp=shp, shx=shx, dbf=dbf, shapeType=_shp41.POLYGON) as w:
+        w.field("Prop_ID", "C", 12)
+        w.field("LEGAL_AREA", "C", 14)
+        for number, rings, acres in rows:
+            if rings:
+                w.poly(rings)
+            else:
+                w.null()
+            w.record(number, acres)
+    path = os.path.join(_dir41, name + ".zip")
+    with _zip41.ZipFile(path, "w") as z:
+        for ext, b in ((".shp", shp), (".shx", shx), (".dbf", dbf)):
+            z.writestr("shp/parcels" + ext, b.getvalue())
+    return path
+
+
+def _county41(name, rows, folder="", **how):
+    """{number: record} of the county file that the converter makes of `rows`."""
+    dest = os.path.join(_dir41, folder, name + ".json")
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    with _ctx41.redirect_stdout(_io41.StringIO()):
+        _sc41.convert(name, _archive41(name, rows), dest, **how)
+    with open(dest, encoding="utf-8") as fh:
+        return {k: r for k, r in json.load(fh).items() if isinstance(r, dict)}
+
+
+def _write41(folder, name, records):
+    path = os.path.join(_dir41, folder, name + ".json")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(records, fh)
+    return path
+
+
+def _read41(path):
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+# ---- the converter: which tracts keep one, and how much of it
+_LAND41, _GAP41, _FAR41 = _box41(0, 0, 1000, 1000), _box41(200, 200, 600, 600, hole=True), _box41(0, 8000, 500, 8800)
+_ROWS41 = [("ROUGH", [_rough41(2000, 0, 1000, 1.2)], ""), ("HOLE", [_GAP41, _LAND41], ""),
+           ("PIECES", [_FAR41, _LAND41, _GAP41], ""), ("FORTY", [_box41(4000, 0, 4404, 404)], ""),
+           ("LESS", [_box41(5000, 0, 5400, 400)], ""), ("SMALL", [_rough41(6000, 0, 200, 1.0)], ""),
+           ("BARE", None, "500"), ("LOST", [[*_LAND41[:2], [200.0, 95.0], *_LAND41[2:]]], "500")]
+_made41 = _county41("Outline", _ROWS41)
+_older41 = _county41("Outline", _ROWS41, folder="older", outlines=False)
+_kept41 = {k: r["rings"] for k, r in _made41.items() if "rings" in r}
+check(set(_kept41) == {"ROUGH", "HOLE", "PIECES", "FORTY"}
+      and [round(_made41[k]["parcel.gross_acres"], 1) for k in ("FORTY", "LESS", "BARE", "LOST")] == [
+          40.3, 39.5, 500.0, 500.0]
+      and {k: {f: v for f, v in r.items() if f != "rings"} for k, r in _made41.items()} == _older41,
+      f"a tract of 40 acres or more keeps its outline, a smaller one and one whose drawing cannot be read keep none, "
+      f"and every other field is what it was ({sorted(_kept41)})")
+_sent41 = {k: [[[round(c, 5) for c in p] for p in ring] for ring in rings] for k, rings, _ in _ROWS41 if rings}
+_was41, _is41b = (_geo41.LinearRing([(x * _KX41, y * _KY41) for x, y in ring]) for ring in (
+    _ROWS41[0][1][0], _kept41["ROUGH"][0]))
+check(len(_ROWS41[0][1][0]) == 36 and len(_kept41["ROUGH"][0]) == 9 and _was41.hausdorff_distance(_is41b) < 2.0
+      and _kept41["HOLE"] == _sent41["HOLE"][::-1] and _kept41["PIECES"] == [_sent41["PIECES"][k] for k in (1, 0, 2)],
+      f"it is thinned to within two metres: {len(_ROWS41[0][1][0])} corners that waver by a metre become "
+      f"{len(_kept41['ROUGH'][0])}, the notch of 9 m among them, {_was41.hausdorff_distance(_is41b):.1f} m off at "
+      "most; its pieces and its holes stay, the largest ring first")
+
+# ---- pieces and holes, told by where a ring lies
+_TWO41, _ISLE41 = _box41(200, 200, 800, 800), _box41(400, 400, 600, 600)
+_STRIP41 = [[-98.0 + x / _KX41, 31.0 + y / _KY41] for x, y in (
+    (-100, 1100), (1100, 1100), (1100, -100), (1200, -100), (1200, 1200), (-100, 1200), (-100, 1100))]
+_shapes41 = {
+    "one ring": ({"rings": [_LAND41]}, [0]), "a hole run the other way": ({"rings": [_LAND41, _GAP41]}, [1]),
+    "a hole run the same way": ({"rings": [_LAND41, _GAP41[::-1]]}, [1]),
+    "the hole first": ({"rings": [_GAP41, _LAND41]}, [1]), "two pieces": ({"rings": [_FAR41, _LAND41]}, [0, 0]),
+    "a hole in the second": ({"rings": [_FAR41, _LAND41, _GAP41]}, [1, 0]),
+    "land in a hole": ({"rings": [_LAND41, _TWO41, _ISLE41]}, [1, 0]),
+    "a hole at the edge": ({"rings": [_LAND41, _box41(1000, 300, 800, 700)]}, [1]),
+    "a hole at the top": ({"rings": [_LAND41, _box41(300, 1000, 700, 800)]}, [1]),
+    "a strip round two sides": ({"rings": [_LAND41, _STRIP41]}, [0, 0]),
+    "in parts": ({"rings": [_FAR41], "parcel.part_rings": [[_LAND41, _GAP41], None, [], [_STRIP41]]}, [1, 0, 0]),
+    "left open": ({"rings": [_LAND41[:-1], _GAP41[:-1]]}, [1]),
+    "without land": ({"rings": [[_LAND41[0], _LAND41[1]] * 2]}, []),
+    "none": ({}, []), "empty": ({"rings": None, "parcel.part_rings": None}, [])}
+_got41 = {k: _li41.outline_pieces(rec) for k, (rec, _) in _shapes41.items()}
+_land41 = {k: sum(_geo41.Polygon(p[0], p[1:]).area for p in pieces) for k, pieces in _got41.items()}
+check({k: [len(p) - 1 for p in pieces] for k, pieces in _got41.items()} == {k: n for k, (_, n) in _shapes41.items()}
+      and all(abs(_land41[k] - _even41(_li41.outline_rings(rec)).area) < 1e-12 for k, (rec, _) in _shapes41.items()),
+      f"a ring inside another is a hole in it, and one inside a hole is land, whichever way it runs and wherever it "
+      f"stands in the file ({ {k: [len(p) - 1 for p in v] for k, v in _got41.items()} })")
+_drawn41 = {k: _li41.outline_geometry(rec) for k, (rec, _) in _shapes41.items()}
+check({k: (g or {}).get("type") for k, g in _drawn41.items()} == {
+          k: "MultiPolygon" if len(n) > 1 else "Polygon" if n else None for k, (_, n) in _shapes41.items()}
+      and _drawn41["one ring"]["coordinates"] == [_LAND41] and all(
+          abs(_geo41.geometry.shape(g).area - _land41[k]) < 1e-15 for k, g in _drawn41.items() if g),
+      "  a map draws it as one polygon or as several, each with its own holes")
+
+# ---- a county file made before: rings_bulk.py brings it what the converter gives today
+_old41 = {k: {**r, "parcel.nearest_well_m": {"SMALL": 90.0, "LESS": 5000.0}.get(k)} for k, r in _older41.items()}
+_old41["PIECES"] |= {"rings": [_sent41["PIECES"][1]], "parcel.part_rings": [[_sent41["PIECES"][0]]]}
+
+
+def _pulled41(**how):
+    """What rings_bulk.pull says, and the county's file after it."""
+    root = _tf41.mkdtemp(dir=_dir41)
+    path = _write41(os.path.join(root, "cad_local"), "Outline", _old41)
+    with _mock41.patch.multiple(_rb41, ROOT=root, SRC=os.path.join(root, "src"),
+                                fetch=lambda url, to, expect=None: _sh41.copy(os.path.join(_dir41, "Outline.zip"), to)):
+        said = _rb41.pull("Outline", {"resource": "https://example.test/Outline.zip"}, **how)
+    return said, _read41(path)
+
+
+_some41, _all41 = _pulled41(), _pulled41(force_all=True)
+_same41 = {k: {f: v for f, v in r.items() if f not in ("rings", "parcel.part_rings")} for k, r in _old41.items()}
+check(_some41[0] == (6, 4) and {k: r.get("rings") for k, r in _some41[1].items()} == {
+          **{k: _kept41[k] for k in ("ROUGH", "HOLE", "FORTY")}, "PIECES": _old41["PIECES"]["rings"],
+          "SMALL": _sent41["SMALL"], "LESS": None, "BARE": None, "LOST": None}
+      and _all41[0] == (8, 6) and _all41[1]["PIECES"]["rings"] == _kept41["PIECES"]
+      and not _all41[1]["PIECES"].get("parcel.part_rings") and _all41[1]["LESS"]["rings"] == _sent41["LESS"]
+      and {k for k, r in _all41[1].items() if "parcel.part_rings" in r} <= {"PIECES"}
+      and all({k: {f: v for f, v in r.items() if f not in ("rings", "parcel.part_rings")} for k, r in got.items()}
+              == _same41 for _, got in (_some41, _all41)),
+      f"a county file made before gets the large tracts' outlines as the converter keeps them, a small one's whole "
+      f"where a well is near enough to lie on it, and nothing else of it changes; an outline drawn anew takes the "
+      f"place of the pieces that stood beside the old one ({_some41[0]}, {_all41[0]})")
+_named41 = []
+for _words41 in (["--all"], ["--counties", "Llano, Burnet"], ["--county", "Llano"]):
+    with _mock41.patch.object(_rb41, "ROOT", _dir41), _mock41.patch.object(sys, "argv", ["rings_bulk.py", *_words41]), \
+            _mock41.patch.object(_rb41, "catalogue", lambda: ["Llano", "Burnet", "Comal"]), \
+            _mock41.patch.object(_rb41, "county_of", lambda r: r), \
+            _mock41.patch.object(_rb41.cadio, "county_paths", lambda d: ["x/Comal.json", "x/Llano.json"]), \
+            _mock41.patch.object(_rb41, "pull", lambda c, r, whole: _asked41.append(c) or (1, 1)), \
+            _ctx41.redirect_stdout(_io41.StringIO()):
+        _asked41: list = []
+        _rb41.main()
+        _named41.append(_asked41)
+check(_named41 == [["Comal", "Llano"], ["Llano", "Burnet"], ["Llano"]],
+      f"  for one county, for several by name, or for every county that has a file ({_named41})")
+
+# ---- the index
+_file41 = {"T1": {**_old41["PIECES"], "rings": [_ROWS41[0][1][0]], "parcel.part_rings": [[_FAR41]]},
+           "T2": _made41["HOLE"], "T3": {**_made41["LESS"], "rings": _sent41["LESS"]}, "T4": _made41["BARE"],
+           "T5": {**_made41["HOLE"], "_acres_impossible": True}}
+_path41 = _write41("cad", "Burnet", _file41)
+_few41 = ["location.lon", "location.lat", "rings", "parcel.gross_acres"]
+_rows41, _view41 = {}, {}
+for _k41, _cols41 in (("with", _few41), ("without", [f for f in _few41 if f != "rings"])):
+    _bi41.build_county(_path41, _cols41, os.path.join(_dir41, "index-" + _k41))
+    _rows41[_k41] = _dk41.connect().execute("select * from read_parquet(?) order by apn", [
+        os.path.join(_dir41, "index-" + _k41, "Burnet.parquet")]).fetchall()
+    _cur41 = _cri41.connect(os.path.join(_dir41, "index-" + _k41)).execute("select * from parcels")
+    _view41[_k41] = [d[0] for d in _cur41.description], len(_cur41.fetchall())
+_held41 = {r[1]: r[4] and json.loads(r[4]) for r in _rows41["with"]}
+check("rings" in _bi41.field_set() and _bi41.kind("rings") == "string"
+      and _held41 == {"T1": _sc41.thinned([_ROWS41[0][1][0], _FAR41]), "T2": _kept41["HOLE"], "T3": None, "T4": None,
+                      "T5": None} and len(_held41["T1"][0]) == 9,
+      f"the index holds the outline of a large tract, thinned, all its rings in one list, and none for a small one or "
+      f"where the acreage was refused ({ {k: v and [len(r) for r in v] for k, v in _held41.items()} })")
+check(_view41["with"] == _view41["without"] == (["county", "apn", *(f for f in _few41 if f != "rings")], 5),
+      f"  and no search reads it, whether the index was built with the column or before it ({_view41})")
+_tract41 = _pl41.tract({"location.lon": _rows41["with"][1][2], "location.lat": _rows41["with"][1][3],
+                        "parcel.gross_acres": _rows41["with"][1][5], "rings": _held41["T2"]})
+check(_tract41["basis"] == "outline" and 700 < _tract41["reach_m"] < 760,
+      f"  a site page measures from it on the first look ({_tract41['basis']}, {_tract41['reach_m']:.0f} m to the "
+      "farthest corner)")
+
+# ---- a place typed in the search box: the tract that it lies on, before the nearest centroid
+_bi41.build_county(_write41("over", "Burnet", {
+    "WIDE": {**_made41["HOLE"], "rings": [_box41(-500, -500, 1500, 1500)], "parcel.gross_acres": 988.4},
+    "HOLE": _made41["HOLE"], "AGAIN": _made41["HOLE"], "ASIDE": {**_made41["HOLE"], "location.lat": 31.0}}),
+    _few41, os.path.join(_dir41, "index-over"))
+_con41 = _cri41.connect(os.path.join(_dir41, "index-with"))
+
+
+def _on41(x, y, *files):
+    """What the lookup says of a place in metres about 31 N, 98 W: the numbers of the tracts it lies on, in order."""
+    lon, lat = -98.0 + x / _KX41, 31.0 + y / _KY41
+    got = _loc41.holding(_con41, [(county, folder and os.path.join(_dir41, "index-" + folder, "Burnet.parquet"))
+                                  for county, folder in files or [("Burnet", "with")]], lon, lat)
+    for p in got or []:
+        away = _pg41.distance_m(lat, lon, p["lat"], p["lon"])
+        assert p["on_it"] is True and p["county"] == "Burnet" and abs(p["distance_m"] - away) < 0.005 * away + 0.1, p
+    return got if got is None else [p["apn"] for p in got]
+
+
+_places41 = {"its land": (950, 950), "its hole": (400, 400), "another's land": (2500, 500),
+             "its far piece": (250, 8400), "a small tract": (5200, 200), "no tract": (3500, 3500)}
+_found41 = {k: _on41(*at) for k, at in _places41.items()}
+_near41, _ = _loc41.nearest(_con41, -98.0 + 2500 / _KX41, 31.0 + 500 / _KY41)
+check(_found41 == {"its land": ["T2"], "its hole": [], "another's land": ["T1"], "its far piece": ["T1"],
+                   "a small tract": [], "no tract": []} and _near41[0]["apn"] == "T2" and "on_it" not in _near41[0],
+      f"a place typed in the search box lies on the tract whose outline goes round it, in whichever piece and never in "
+      f"a hole ({_found41}), where the nearest centroid was another's ({_near41[0]['apn']}, "
+      f"{_near41[0]['distance_m']:,.0f} m)")
+_order41 = _on41(800, 800, ("Burnet", "over"))
+_unknown41 = [_on41(950, 950, ("Burnet", "without")), _on41(950, 950, ("Burnet", None)),
+              _on41(3500, 3500, ("Bell", None), ("Burnet", "with")),
+              _on41(950, 950, ("Bell", None), ("Burnet", "with"))]
+check(_order41 == ["AGAIN", "HOLE", "ASIDE", "WIDE"] and _unknown41 == [None, None, None, ["T2"]],
+      f"  the smallest of several first, and of two alike always the same; a county built before outlines were kept "
+      f"answers nothing, and a neighbour's tract across the line is found all the same ({_order41}, {_unknown41})")
+_sides41 = [_loc41.counties(*at) for at in ((-97.95, 30.9), (-97.9, 31.0), (-98.0, 31.02), (-94.0, 27.5))]
+_notes41 = [_loc41.note(on) for on in ([{}], [{}, {}], [], None)]
+check(_sides41 == [["Burnet"], ["Burnet", "Bell"], ["Burnet", "Lampasas"], []]
+      and ["lies on the first tract," in _notes41[0], "first 2 tracts" in _notes41[1], "lies on none" in _notes41[2],
+           "no tract's outline is held here" in _notes41[3]] == [True] * 4 and len(set(_notes41)) == 4,
+      f"  the counties looked in are its own and one whose line is near, and each answer says how it was found "
+      f"({_sides41})")
+
+# ---- the passes over a county: each reads every piece, and no hole
+_PIECES41 = {"rings": [_FAR41, _LAND41, _GAP41], "parcel.gross_acres": 306.4, "location.lon": -98.0 + 500 / _KX41,
+             "location.lat": 31.0 + 500 / _KY41, "parcel.land_value": 1.0}
+_PARTS41 = {**_PIECES41, "rings": [_LAND41, _GAP41], "parcel.part_rings": [[_FAR41]]}
+_ONE41, _BOTH41 = 1000 * 1000 - 400 * 400, 1000 * 1000 - 400 * 400 + 500 * 800         # square metres
+_FORMS41 = {"in one list": _PIECES41, "in parts": _PARTS41}
+_road41 = _fb41.FineRoadIndex([[[-98.0 + x / _KX41, 31.0 + y / _KY41] for x, y in at] for at in (
+    ((-300, 1005), (1300, 1005)), ((-300, 7995), (800, 7995)), ((180, 595), (620, 595)))])
+_front41 = {k: _fb41.frontage_m(r, _road41) for k, r in _FORMS41.items()}
+check(all(1500 <= v < 1560 for v in _front41.values()) and _fb41.frontage_m({"rings": []}, _road41) == 0.0,
+      f"road frontage counts the edge of either piece, 1,000 and 500 m, and not the road in the hole "
+      f"({[round(v) for v in _front41.values()]})")
+_wet41 = _tb41.FloodIndex([[_box41(-50, 7900, 700, 8900)], [_box41(250, 250, 550, 550)]])
+_fl41 = {k: _wet41.fractions_many([(r["rings"], r["location.lon"], r["location.lat"], r["parcel.gross_acres"],
+                                    r.get("parcel.part_rings"))])[0] for k, r in _FORMS41.items()}
+check(set(_fl41.values()) == {round(400_000 / _BOTH41, 3)},
+      f"the flood share is that of the land: the whole second piece, and not the pond in the hole ({_fl41})")
+
+
+class _Layers41:
+    """A water certificate over the second piece alone, and a sewer certificate over half of the first."""
+    def _layer(self, name):
+        ring = _box41(-50, 7900, 700, 8900) if name == "ccn_water" else _box41(-50, -50, 1100, 100)
+        return {"features": [{"geometry": {"type": "Polygon", "coordinates": [ring]}}]}
+
+
+_cc41 = {}
+for _k41, _r41 in _FORMS41.items():
+    _p41 = _write41("ccn", "Outline", {"T": _r41, "S": {**_r41, "parcel.gross_acres": 39.0}})
+    _cb41.share(_p41, _Layers41(), 40.0)
+    _c41 = _read41(_p41)
+    _cc41[_k41] = ([_c41["T"][f"parcel.{w}_ccn_share"] for w in ("water", "sewer")],
+                   "parcel.water_ccn_share" in _c41["S"])
+check(all(abs(w - 400_000 / _BOTH41) < 0.002 and abs(s - 100_000 / _BOTH41) < 0.002 and not small
+          for (w, s), small in _cc41.values()),
+      f"so is the share inside a water or a sewer certificate, one that covers the far piece alone too ({_cc41})")
+
+
+def _dem41(_bb, dest, res=30.0, albers=(0, 0, 0, 0), **_how):
+    """Ground that is flat but for the far piece, which rises one metre in ten."""
+    import numpy as np
+    import pyproj
+    x0, y0, x1, y1 = albers
+    w, h = int((x1 - x0) / res) + 1, int((y1 - y0) / res) + 1
+    foot = pyproj.Transformer.from_crs("EPSG:4326", "EPSG:5070", always_xy=True).transform(
+        -98.0, 31.0 + 5000 / _KY41)[1]
+    north = y1 - (np.arange(h) + 0.5) * res
+    z = np.repeat(np.maximum(0.0, (north - foot) * 0.1)[:, None], w, axis=1).astype("float32")
+    with _ras41.open(dest, "w", driver="GTiff", width=w, height=h, count=1, dtype="float32", crs="EPSG:5070",
+                     transform=_ras41.transform.from_origin(x0, y1, res, res), nodata=_zs41.S.NODATA) as f:
+        f.write(z, 1)
+    return dest
+
+
+_steep41 = {}
+for _k41, _r41 in _FORMS41.items():
+    _p41 = _write41("slope", "Outline", {"T": _r41})
+    with _mock41.patch.object(_zs41.S, "fetch", _dem41):
+        _zs41.run(_p41, os.path.dirname(_p41))
+    _steep41[_k41] = _read41(_p41)["T"]["parcel.slope_over8_share"]
+check(all(abs(v - 400_000 / _BOTH41) < 0.01 for v in _steep41.values()),
+      f"the slope is read over both pieces: the share of steep ground is the second's of the whole ({_steep41}, "
+      f"{400_000 / _BOTH41:.3f})")
+_pts41 = {k: _tb41.slope_points(r) for k, r in _FORMS41.items()}
+_rise41 = {k: {"T": dict(r)} for k, r in _FORMS41.items()}
+for _v41 in _rise41.values():
+    _tb41.apply_slope(_v41, {"T": (100.0, 200.0)})
+check(len(_pts41["in parts"]) >= 4 and _pts41["in parts"] == _pts41["in one list"]
+      and all(_li41._inside_any(x, y, [_PIECES41["rings"]]) for x, y in _pts41["in parts"])
+      and {v["T"]["parcel.avg_slope_pct"] for v in _rise41.values()} == {round(100 / _BOTH41 ** 0.5 * 100, 1)},
+      f"  and so are the points that the older slope pass samples, and the acres that it sets the relief against "
+      f"({ {k: v['T']['parcel.avg_slope_pct'] for k, v in _rise41.items()} })")
+_well41 = [{"x": -98.0 + x / _KX41, "y": 31.0 + y / _KY41, "GIS_SYMBOL_DESCRIPTION": s} for x, y, s in (
+    (100, 100, "Oil Well"), (400, 400, "Oil Well"), (250, 8400, "Plugged Oil Well"), (3000, 3000, "Oil Well"))]
+_on41 = {}
+for _k41, _r41 in _FORMS41.items():
+    _p41 = _write41("wells", "Outline", {"T": _r41, "NONE": {k: v for k, v in _r41.items() if "rings" not in k}})
+    _write41("wells", ".wells_Outline", {"wells": _well41, "orphans": []})
+    with _mock41.patch.object(sys, "argv", ["rrc_wells_bulk.py", "--county", "Outline", "--cad-dir",
+                                            os.path.dirname(_p41)]), _ctx41.redirect_stdout(_io41.StringIO()):
+        _rw41.main()
+    _c41 = _read41(_p41)
+    _on41[_k41] = ([_c41["T"].get(f"parcel.wells_{w}on_site") for w in ("", "live_")],
+                   "parcel.wells_on_site" in _c41["NONE"])
+check(all(v == ([2, 1], False) for v in _on41.values()),
+      f"a well on either piece is on the tract, one in the hole is not, and without an outline nothing is said "
+      f"({_on41})")
+_asked41 = []
+with _mock41.patch.object(_gm41, "measure", lambda county, apn, rec=None, o=None, root=None: _asked41.append(
+        (apn, (o or {})["rings"])) or {"why_none": "not asked here"}), _ctx41.redirect_stdout(_io41.StringIO()):
+    for _k41, _r41 in _FORMS41.items():
+        _ob41.measure("Outline", ["T"], os.path.join(_dir41, "measured " + _k41),
+                      _write41("ob", "Outline", {"T": _r41}))
+check(_asked41 == [("T#0", [_LAND41, _GAP41]), ("T#1", [_FAR41])] * 2,
+      f"the detailed measure takes each piece with its own hole, once ({[(k, len(r)) for k, r in _asked41]})")
+_plane41 = {k: _cr41.regrid_shapes(_write41("cr", "Outline", {"T": r}), lambda x, y: (x * _KX41, y * _KY41))["T"][
+            "geom"] for k, r in _FORMS41.items()}
+check(all(abs(g.area - _BOTH41) < 1 for g in _plane41.values()),
+      f"  and so does the comparison of two sources' drawings ({[round(g.area) for g in _plane41.values()]} square "
+      f"metres of {_BOTH41})")
+
+# ---- a lead, and the maps of leads
+_LL41 = 31.60, -101.55
+_mv41 = [[[x + 98.0 + _LL41[1], y - 31.0 + _LL41[0]] for x, y in ring] for ring in (_LAND41, _GAP41, _FAR41)]
+_whole41 = {"parcel.gross_acres": 306.4, "parcel.land_value": 300000.0, "location.lat": _LL41[0] + 500 / _KY41,
+            "location.lon": _LL41[1] + 500 / _KX41, "parcel.gcd": "NONE", "rings": _mv41[:2],
+            "parcel.part_rings": [[_mv41[2]]]}
+_write41("lead/cad_local", "Reagan", {"T-1": _whole41, "T-2": {k: v for k, v in _whole41.items() if "rings" not in k}})
+_write41("lead/cad_local", "Reagan.value_screen", {"targets": [
+    {"apn": k, "acres": 306.4, "lat": _whole41["location.lat"], "lon": _whole41["location.lon"]}
+    for k in ("T-1", "T-2")]})
+with _mock41.patch.object(_vl41, "ROOT", os.path.join(_dir41, "lead")):
+    _vl41.vet_county("Reagan", _sts41._spec(), _sw41._ov())
+_vet41 = _read41(os.path.join(_dir41, "lead", "cad_local", "Reagan.vet.json"))["parcels"]
+_pop41 = {k: _xl41.feature({"apn": k, "acres": 306.4, "land_value": 300000.0, "value_basis": "assessed_land",
+                            "lat": _whole41["location.lat"], "lon": _whole41["location.lon"], "value_ratio": 0.31,
+                            "area_value_pct": 0.92, "local_comps": 44, "vpa": 979, "play": "subdivide",
+                            "by_right_lots": 0, "assessed_basis_per_lot": None, "ag_suspect": False}, 1, _vet41[k])
+          for k in ("T-1", "T-2")}
+_fence41 = "property_line", "property_line_wells"
+_line41 = {k: [_sl41.LINES[w]({**_whole41, "parcel.county": "Reagan", **more}) for w in _fence41]
+           for k, more in (("T-1", {}), ("T-2", {"rings": None, "parcel.part_rings": None}))}
+check(_vet41["T-1"]["outline"] == _mv41 and not _vet41["T-2"].get("outline")
+      and all([p["properties"].get(w) for w in _fence41] == _line41[k]
+              for k, p in _pop41.items())
+      and "the tract's own outline" in _line41["T-1"][0] and "a circle of its 306 acres" in _line41["T-2"][0]
+      and not {"rings", "outline"} & set(_pop41["T-1"]["properties"]) and _pop41["T-1"]["geometry"]["type"] == "Point",
+      f"a lead's two rows at the property line are measured on the outline that its vetting carries, as on the site "
+      f"page, and the map of leads is handed no outline ({[v[0][:60] for v in _line41.values()]})")
+_LEAD41 = {"parcel.gross_acres": 306.4, "location.lat": 31.0, "location.lon": -98.0, "parcel.grid_line_m": 1041.0,
+           "parcel.grid_line_kv": 138, "parcel.grid_hv_m": 1041.0, "parcel.grid_hv_kv": 138,
+           "parcel.substation_m": 1400.0, "parcel.highway_m": 300.0, "parcel.plays": ["Spraberry"],
+           "parcel.wells_checked_m": 400.0,
+           "parcel.aquifers": ["Pecos Valley"], "parcel.gcd": "NONE", "parcel.sfha_fraction": 0.0}
+_maps41 = {}
+for _x41, _score41 in ((_xe41, _es41), (_xi41, _is41), (_xs41, _ss41)):
+    _shown41 = [_x41.feature("T", {**_LEAD41, **more}, _score41.score({**_LEAD41, **more}), 1)["geometry"] for more in (
+        {}, {"rings": [_LAND41, _GAP41]}, {"rings": _PIECES41["rings"]},
+        {k: v for k, v in _PARTS41.items() if "rings" in k})]
+    os.makedirs(os.path.join(_dir41, "app"), exist_ok=True)
+    _say41 = []
+    for _some in ([{"rings": [_LAND41]}, {"rings": _PIECES41["rings"]}], [{}, {"rings": _PIECES41["rings"]}], [{}, {}]):
+        _write41("maps/cad_local", "Outline", {f"T{n}": {**_LEAD41, **more} for n, more in enumerate(_some)})
+        with _mock41.patch.multiple(_x41, ROOT=os.path.join(_dir41, "maps"), APP=os.path.join(_dir41, "app")), \
+                _ctx41.redirect_stdout(_io41.StringIO()):
+            _say41.append((_x41.export("Outline") or {}).get("geometry"))
+    _maps41[_x41.__name__] = _shown41, _say41
+_land_41 = {"type": "Polygon", "coordinates": [_LAND41, _GAP41]}
+_many_41 = {"type": "MultiPolygon", "coordinates": [[_LAND41, _GAP41], [_FAR41]]}
+check(all(shown == [{"type": "Point", "coordinates": [-98.0, 31.0]}, _land_41, _many_41, _many_41]
+          and said == ["Polygon", "Mixed", "Point"] for shown, said in _maps41.values()),
+      f"the maps of energy, industrial and solar leads draw a tract with every piece and hole, or its point where no "
+      f"outline is held, and the list of maps says which ({ {k: v[1] for k, v in _maps41.items()} })")
+
+# ---- the portal: whose outline is measured
+_REC41 = {"apn": "77", "parcel.county": "Burnet", "rings": _PIECES41["rings"], "parcel.gross_acres": 306.4,
+          "location.lon": -98.0 + 100 / _KX41, "location.lat": 31.0 + 100 / _KY41}
+
+
+def _polygon41(number, rings):
+    return {"attributes": {"PROP_ID": number, "TAX_YEAR": "2025", "SOURCE": "BURNET CAD", "GIS_AREA": "1"},
+            "geometry": {"rings": rings}}
+
+
+def _fetched41(answer, rec, near=()):
+    """(the outline kept, how it is known to be the tract's, how often the wider search was asked, asked again?)"""
+    root, asked = _tf41.mkdtemp(dir=_dir41), []
+
+    def there(lon, lat):
+        asked.append("point")
+        if answer is None:
+            raise RuntimeError("out of reach")
+        return answer
+
+    def wide(*box):
+        asked.append("wide")
+        return list(near)
+    with _mock41.patch.multiple(_ol41, identify=there, identify_envelope=wide, footprints_inside=lambda rings: None):
+        o = _ol41.fetch("Burnet", "77", _REC41["location.lon"], _REC41["location.lat"], root=root, rec=rec)
+        n = len(asked)
+        again = _ol41.fetch("Burnet", "77", _REC41["location.lon"], _REC41["location.lat"], root=root, rec=rec)
+    return (o and (o["source"], len(o["rings"])), o and _ol41.confirmed(o, _REC41["parcel.gross_acres"]),
+            asked[:n].count("wide"), again == o)
+
+
+_REC41["parcel.gross_acres"] = _li41.outline_acres(_PIECES41["rings"])
+_near41 = _polygon41("78", [_box41(-100, -100, 300, 300)])
+_BARE41 = {k: v for k, v in _REC41.items() if k != "rings"}
+_whose41 = {
+    "the service has the tract": _fetched41([_near41, _polygon41("77", [_LAND41])], _REC41),
+    "under another number": _fetched41([_polygon41("900", _PIECES41["rings"])], _REC41),
+    "a neighbour's": _fetched41([_near41], _REC41), "none there": _fetched41([], _REC41),
+    "out of reach": _fetched41(None, _REC41), "out of reach, none on file": _fetched41(None, _BARE41),
+    "a neighbour's, none on file": _fetched41([_near41], _BARE41),
+    "none on file, a little farther": _fetched41([_near41], _BARE41, near=[_near41, _polygon41("77", [_LAND41])])}
+check(_whose41 == {
+          "the service has the tract": (("Burnet Cad", 1), "id", 0, True),
+          "under another number": (("Burnet Cad", 3), "area", 0, True),
+          "a neighbour's": (("the county file", 3), "id", 0, True),
+          "none there": (("the county file", 3), "id", 0, True),
+          "out of reach": (("the county file", 3), "id", 0, True), "out of reach, none on file": (None, None, 0, True),
+          "a neighbour's, none on file": (("Burnet Cad", 1), None, 1, True),
+          "none on file, a little farther": (("Burnet Cad", 1), "id", 1, True)},
+      f"the State's service is asked first; where it is silent or draws another tract, the tract's own outline on "
+      f"file is kept and not a neighbour's ({_whose41})")
+_own41 = _ol41.of_record(_REC41) or {}
+check(abs(_own41["drawn_acres"] - _REC41["parcel.gross_acres"]) < 0.01 and _ol41.of_record(_BARE41) is None
+      and (_ol41.of_record(_PARTS41) or {})["rings"] == [_LAND41, _GAP41, _FAR41]
+      and _ol41.facts(_own41, _REC41["parcel.gross_acres"])[0].endswith(
+          "acres (TxGIO StratMap from the county file, 15 vertices)")
+      and [_ol41.inside(_PIECES41["rings"], -98.0 + x / _KX41, 31.0 + y / _KY41) for x, y in (
+          (100, 100), (400, 400), (250, 8400), (1500, 500))] == [True, False, True, False],
+      f"  it says where it is from, and a point is on it in either piece and not in the hole "
+      f"({_ol41.facts(_own41, _REC41['parcel.gross_acres'])[0]})")
+os.makedirs(os.path.join(_dir41, "prints"))
+_dk41.connect().execute(f"""copy (select * from (values {', '.join(
+    f'({-98.0 + x / _KX41}, {31.0 + y / _KY41}, {a}.0)' for x, y, a in (
+        (100, 100, 200), (400, 400, 5000), (250, 8400, 300), (1500, 500, 900)))}) t(lon, lat, area_m2))
+    to '{_dir41}/prints/a.parquet' (format parquet)""")
+check(_ol41.footprints_inside(_PIECES41["rings"], os.path.join(_dir41, "prints")) == {
+          "count": 2, "footprint_m2": 500, "largest_m2": 300},
+      "  and the buildings inside it are those on its two pieces")
+_write41("desk/cad_local", "Burnet", {"77": _PARTS41, "78": {"parcel.rings": [_FAR41], "parcel.gross_acres": 98.8}})
+with _mock41.patch.object(_lr41, "ROOT", os.path.join(_dir41, "desk")), _mock41.patch.dict(_lr41._TRACT, clear=True), \
+        _mock41.patch.object(_ol41, "OUTLINES", os.path.join(_dir41, "desk", "outlines")):
+    _desk41 = [_lr41.tract("Burnet", k) or {} for k in ("77", "78")]
+check([t["rings"] for t in _desk41] == [[_LAND41, _GAP41, _FAR41], [_FAR41]],
+      "  and the records desk draws the county file's, every piece")
+_sh41.rmtree(_dir41, ignore_errors=True)
 
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates

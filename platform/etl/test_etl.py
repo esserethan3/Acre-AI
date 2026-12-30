@@ -4737,7 +4737,7 @@ _bl = _sl.bridges_line
 check(_bl({}) is None,
       "no bridge fields and no services pass is silence, not a claim of clear roads")
 check(_bl({"parcel.hospital_m": 9000.0}) ==
-      "no posted, closed or low-clearance structure within 5 mi — FHWA National Bridge Inventory",
+      "no posted, closed or low-clearance structure within 5 mi of the centroid — FHWA National Bridge Inventory",
       "the pass having RUN and found nothing is a finding, and reads differently "
       "from the pass never having run")
 _bon = _bl({"parcel.bridge_posted": "CR 402 over NAVASOTA RIVER", "parcel.bridge_posted_m": 598.0,
@@ -4842,7 +4842,7 @@ _xl = _sl.crossings_line
 check(_xl({}) is None,
       "no crossing fields and no services pass is silence")
 check(_xl({"parcel.hospital_m": 900.0}) ==
-      "no open at-grade rail crossing within 3 mi — FRA Crossing Inventory",
+      "no open at-grade rail crossing within 3 mi of the centroid — FRA Crossing Inventory",
       "the pass having run and found none is a finding of its own")
 _xp = _xl({"parcel.rail_xing": "CR 402 \u00d7 UP", "parcel.rail_xing_m": 410.0,
            "parcel.rail_xing_access": "Private", "parcel.rail_xing_devices": "passive \u2014 crossbucks only",
@@ -19062,7 +19062,9 @@ _ugl = _slg.LINES["usgs_groundwater"]({"location.lat": 30.2105, "location.lon": 
 _ugl_c = _slg.LINES["usgs_groundwater"]({"location.lat": 30.2105, "location.lon": -97.7812, "parcel.gw_level_well": "5850301"})
 check(", the well the groundwater evidence line cites (state well 5850301)," in _ugl_c and "the same hole" not in _ugl_c, "when the GWDB evidence line cites the same state well number, the line says so instead of counting a second witness")
 _ugl_usgs = ("USGS groundwater: the nearest USGS-measured site 128 m away (USGS-301237097464801, the same hole the GWDB store holds as state well 5850301, USGS aquifer code S500EDRTRN, constructed depth 388 ft) has 3 depth-to-water readings 1949–2026, "
-             "latest 196 ft below land surface on 2026-09-01; annual medians 1949–2026 (2 years with readings): 209 ft then 198 ft, shallower; 2 such sites within 2 mi (USGS Water Data API, readings through 2026-09-01, read 2026-09-16) — "
+             "latest 196 ft below land surface on 2026-09-01; annual medians 1949–2026 (2 years with readings): 209 "
+             "ft then 198 ft, shallower; 2 such sites within 2 mi of the centroid (USGS Water Data API, readings "
+             "through 2026-09-01, read 2026-09-16) — "
              "field readings at a USGS well, not this parcel's water, not today's level, not a yield or a supply")
 _ugl_rest = _ugl[len(_ugl_usgs):] if _ugl.startswith(_ugl_usgs) else None
 # Since batch 27 TWDB's automated recorder in the SAME hole (state well 5850301, a USGS-operated recorder on Water Data for Texas) renders between
@@ -19070,7 +19072,8 @@ _ugl_rest = _ugl[len(_ugl_usgs):] if _ugl.startswith(_ugl_usgs) else None
 check(_ugl_rest is not None and (_ugl_rest == "" or (_ugl_rest.startswith("; TWDB's automated recorder well 5850301 (") and "; Barton Springs/EACD's monitoring network (" in _ugl_rest and "carries no reading here" in _ugl_rest)),
       f"the line names the nearest site, its GWDB cross-reference, record, latest reading, median change and the count within 2 mi, then the recorder in the same hole and the District's own monitoring network beside it: {_ugl}")
 _ugl2 = _slg.LINES["usgs_groundwater"]({"location.lat": 31.0, "location.lon": -100.0})
-check(_ugl2.startswith("USGS groundwater: no USGS-measured groundwater site within 2 mi — the USGS network is sparse and this is not evidence about the water here")
+check(_ugl2.startswith("USGS groundwater: no USGS-measured groundwater site within 2 mi of the centroid — the USGS "
+                       "network is sparse and this is not evidence about the water here")
       and _slg.LINES["usgs_groundwater"]({}) is None, "absence is said as absence of a site, never as evidence about the water; no coordinates, no line")
 _ug.PATH = _ug_path0; _ug.reload()
 if os.path.exists(_ug.PATH):
@@ -38532,7 +38535,8 @@ check("parcel.electric_utility" not in _d268 and _ps268.ELECTRIC not in _ds268 a
 check(abs(_a268["parcel.aadt_m"] - 0.01 * 110540.0) < 2.0 and (_a268["parcel.aadt"], _a268["parcel.aadt_year"], _a268["parcel.aadt_road"]) == (500, 2025, "FM 0000")
       and _a268["parcel.aadt_5yr_pct"] == 25.0 and "parcel.aadt_10yr_pct" not in _a268 and _a268["parcel.aadt_trend_yr"] == 5
       and _c268["parcel.aadt_checked_m"] == 3000.0 and "parcel.aadt" not in _c268
-      and _sl268.LINES["traffic"](_c268) == "no TxDOT count station within 3 km — traffic unmeasured here"
+      and _sl268.LINES["traffic"](_c268)
+      == "no TxDOT count station within 3 km of the centroid — traffic unmeasured here"
       and (_sl268.LINES["traffic"](_a268) or "").startswith("FM 0000 500 vehicles/day (2025) · station 1,105 m away · +25% over 5 yr — TxDOT annual count"),
       "  the nearest count station within the traffic pass's 3 km gives its road, its count and the changes that pass keeps, "
       "a base under 100 vehicles a day giving none; past that reach traffic is said to be unmeasured")
@@ -38568,7 +38572,8 @@ check(_c268["parcel.highway_checked_m"] == 40000.0 and not any(k in _c268 for k 
       "where it was silent; a highway with no interstate in reach says that of the interstate")
 check(_sl268.LINES["highway"]({}) is None and _sl268.LINES["highway"]({"parcel.interchange_m": 900.0}) is None
       and _sl268.LINES["bridges"]({}) is None
-      and _sl268.LINES["bridges"]({"parcel.hospital_m": 5000.0}) == "no posted, closed or low-clearance structure within 5 mi — FHWA National Bridge Inventory",
+      and _sl268.LINES["bridges"]({"parcel.hospital_m": 5000.0})
+      == "no posted, closed or low-clearance structure within 5 mi of the centroid — FHWA National Bridge Inventory",
       "  a parcel's record never carries the searched reach: a parcel the highway pass has not reached stays silent, and a "
       "parcel's own absence of a bridge is said as it was")
 
@@ -38588,7 +38593,8 @@ check(_bl268.startswith("CR 0 over Fixture Draw ") and "POSTED FOR LOAD, rated 1
       and "it carries" not in _bl268 and _bl268.endswith("neither a posted bridge nor its absence says what a truck must cross"),
       "  and the bridges line says of them what it says of a parcel's: a point near, not a proven route")
 check(_c268["parcel.bridge_checked_m"] == 5 * 1609.344 and not any(k.startswith("parcel.bridge_posted") or k.startswith("parcel.bridge_low") for k in _c268)
-      and _sl268.LINES["bridges"](_c268) == "no posted, closed or low-clearance structure within 5 mi — FHWA National Bridge Inventory"
+      and _sl268.LINES["bridges"](_c268)
+      == "no posted, closed or low-clearance structure within 5 mi of the centroid — FHWA National Bridge Inventory"
       and "parcel.hospital_m" not in _c268,
       "  with none within five miles the point carries the reach that was searched, and the line says none: an absence in "
       "the inventory, said as one")
@@ -54216,8 +54222,8 @@ check("mean grade 1.6% over the parcel window, relief 14 m (3DEP at 10 m)" in _f
       and "a natural gas pipeline (Example Pipeline) crosses within 60 m — an easement on the plat (RRC)"
       in _factssw15(**dict(_DEVsw15, **{"parcel.pipeline_commodity": "natural gas",
                                         "parcel.pipeline_operator": "Example Pipeline"}))
-      and "a listed site 600 m away (TCEQ) — a Phase I question" in _factssw15(**_DEVsw15)
-      and "LPST site Example site 600 m away (TCEQ) — a Phase I question"
+      and "a listed site 600 m from the centroid (TCEQ) — a Phase I question" in _factssw15(**_DEVsw15)
+      and "LPST site Example site 600 m from the centroid (TCEQ) — a Phase I question"
       in _factssw15(**dict(_DEVsw15, **{"parcel.env_site_kind": "LPST", "parcel.env_site_name": "Example site"}))
       and "centroid inside a mapped wetland (NWI)" in _factssw15(**_DEVsw15)
       and "centroid inside a mapped wetland (2 ac, NWI)"
@@ -64176,6 +64182,7 @@ from unittest import mock as _mock35
 import landcost as _lc35
 import landscore as _ls35
 import landspec as _sp35
+import propertyline as _pl35
 import score_to_db as _sd35
 import strategyscore as _sts35
 
@@ -64276,6 +64283,7 @@ _named35 |= set(re.findall(r"sources/[\w./-]+\.txt", json.dumps(_spec35["state_r
 for _p35 in ("large_load.yaml", "power_economics.yaml"):      # the papers on large loads and the grids (2026-12-30)
     with open(os.path.join(_REPO, "data", "ercot", _p35), encoding="utf-8") as _fh35:
         _named35 |= set(re.findall(r"sources/[\w./-]+\.txt", _fh35.read()))
+_named35 |= {r["excerpt"] for r in _pl35.RULES.values()}                          # and the laws a site line names
 _ex35 = sorted(os.path.relpath(p, _REPO) for p in _glob35.glob(os.path.join(_REPO, "sources", "*", "*.excerpt.txt")))
 for _p35 in _ex35:
     with open(os.path.join(_REPO, _p35), encoding="utf-8") as _fh35:
@@ -65724,6 +65732,372 @@ check("groundwater" in _scored39 and "highland_lakes" not in _scored39
       and all(v == _sl39.LINES[k](_told39["Burnet"][2]) for k, v in _scored39.items()),
       f"a scored map, plain text kept in git, tells the document's own {len(_scored39)} rows and none that looks a "
       "place up")
+
+
+# ---------------------------------------------------------------- at the property line (2026-12-30)
+# A tract's other rows measure from its centroid. propertyline.py measures from the tract's own line, so that what
+# stands on a large tract or at its fence is told. Made-up registers hold the shapes and the words; the real ones are
+# held by laying a tract beside a point of each, and then around it.
+import collections
+import evidence as _ev40
+from unittest import mock as _mock40
+import pointgrid as _pg40
+import present as _pr40
+import propertyline as _pl40
+import shapely as _shp40
+import shapely.geometry
+import sitelines as _sl40
+import wellbores as _wb40
+
+print("\nwhat stands on a tract and at its fence, measured from its own line")
+_KX40, _KY40 = _pg40.local_m_per_deg(31.0)
+_KINDS40 = _pl40.RECORDS + _pl40.BESIDE + _pl40.WELLS
+
+
+def _ring40(x0, y0, x1, y1, lat=31.0, lon=-98.0):
+    """A rectangle in metres about the centroid, closed, in the degrees an outline holds."""
+    kx, ky = _pg40.local_m_per_deg(lat)
+    return [[lon + x / kx, lat + y / ky] for x, y in ((x0, y0), (x0, y1), (x1, y1), (x1, y0), (x0, y0))]
+
+
+def _rec40(**more):
+    return {"location.lat": 31.0, "location.lon": -98.0, **more}
+
+
+def _over40(fn, rec, drawn=(), without=(), **registers):
+    """fn over made-up registers, {kind: [(metres east, metres north, row), ...]}: every one is held but those named in
+    `without`, and those not named at all have one point, far off."""
+    def held(key):
+        return None if key in without else _pl40._held([dict(r, lat=31.0 + y / _KY40, lon=-98.0 + x / _KX40)
+                            for x, y, r in [*registers.get(key, ()), (1e6, 0, {})]])
+
+    def tally(rows):
+        return {"w3": sum(r["w3"] for r in rows), "casing": sum(r["csg"] for r in rows),
+                "neither": sum(1 for r in rows if not r["w3"] and not r["csg"])}
+    with _mock40.patch.object(_pl40, "_register", held), _mock40.patch.object(_wb40, "tally", tally), \
+            _mock40.patch.object(_pl40, "_boundaries", lambda t, far_m: list(drawn)):
+        return fn(rec)
+
+
+_SQ40 = _ring40(-500, -500, 500, 500)                      # a square of 1,000 m: 247 acres
+_FAR40 = _ring40(900, 0, 1100, 200)
+_KNOT40 = [_SQ40[0], _SQ40[2], _SQ40[3], _SQ40[1], _SQ40[0]]
+_SPIKE40 = [*_SQ40[:3], [-98.0 + 1500 / _KX40, 31.0 + 500 / _KY40], *_SQ40[2:]]        # out along a line, and back
+_shapes40 = {k: _pl40.tract(_rec40(**v)) for k, v in {
+    "held": {"geometry.rings": [_SQ40], "geometry.rings_year": "2025", "rings": [_FAR40], "parcel.gross_acres": 247.0},
+    "file": {"rings": [_SQ40, _ring40(-100, -100, 100, 100)], "parcel.part_rings": [[_FAR40]]},
+    "two": {"geometry.rings": [_SQ40, _FAR40]},
+    "knot": {"geometry.rings": [_KNOT40]},
+    "spike": {"geometry.rings": [_SPIKE40]},
+    "scrap": {"geometry.rings": [_SQ40[:2], _SQ40[:2] + _SQ40[:1]], "geometry.rings_year": "2025", "rings": [_SQ40]},
+    "circle": {"parcel.gross_acres": 640.0}, "no number": {"parcel.gross_acres": float("nan")},
+    "bought": {"parcel.gross_acres": None, "parcel.acquisition_acres": 640.0},
+    "point": {}}.items()}
+_read40 = {k: (t["basis"], t["drawn"] and round(t["drawn"], 1), round(t["reach_m"]), t["year"])
+           for k, t in _shapes40.items()}
+check(_read40 == {"held": ("outline", 247.1, 707, "2025"), "file": ("outline", 247.1, 1118, None),
+                  "two": ("outline", 257.0, 1118, None), "knot": ("outline", 123.6, 707, None),
+                  "spike": ("outline", 247.1, 707, None), "scrap": ("outline", 247.1, 707, None),
+                  "circle": ("circle", None, 908, None), "bought": ("circle", None, 908, None),
+                  "no number": ("point", None, 0, None), "point": ("point", None, 0, None)}
+      and _pl40.tract({"parcel.gross_acres": 640.0}) is None and _pl40.line({"rings": [_SQ40]}) is None
+      and _pl40.wells({"rings": [_SQ40]}) is None,
+      f"a tract is read from the outline the portal holds, else from its county file's, holes and further pieces with "
+      f"it, else from a circle of its acres; without a position it is not read ({_read40})")
+
+
+def _hits40(rec, kinds=_KINDS40, **registers):
+    """{kind: (how many on the tract, metres to each beside it)}"""
+    found = _over40(lambda r: _pl40.search(_pl40.tract(r), kinds), rec, **registers)
+    return {f["kind"].key: (len(f["on"]), [round(m) for m, _ in f["near"]]) for f in found if f["on"] or f["near"]}
+
+
+_spots40 = [(0, 0, {}), (600, 0, {}), (1000, 100, {}), (1304, -450, {}), (1306, -450, {})]
+_file40 = {"rings": [_SQ40, _ring40(-100, -100, 100, 100)], "parcel.part_rings": [[_FAR40]]}
+_found40 = {k: _hits40(_rec40(**r), dams=_spots40)["dams"] for k, r in {
+    "square": {"geometry.rings": [_SQ40]}, "hole and piece": _file40, "circle": {"parcel.gross_acres": 247.0},
+    "point": {}}.items()}
+check(_found40 == {"square": (1, [100, 500, 804]), "hole and piece": (1, [100, 100, 494, 495]),
+                   "circle": (1, [36, 441]), "point": (1, [600])},
+      f"a point in a hole of the tract stands beside it, one on its far piece on it, and half a mile is counted from "
+      f"the line ({_found40})")
+_round40 = _hits40(_rec40(**{"geometry.rings": [_SQ40]}), dams=[
+    (x, y, {}) for x, y in ((0, 600), (0, -700), (-800, 0), (900, 0), (800, 900), (1200, -1200))])
+check(_round40 == {"dams": (0, [100, 200, 300, 400, 500])},
+      f"on every side of the tract, and past its corner no farther than half a mile ({_round40})")
+_wide40 = _hits40(_rec40(**{"geometry.rings": [_SQ40]}), **{k.key: [(500 + 1600, 0, {}), (500 + 1610, 0, {})]
+                                                            for k in _KINDS40})
+check(_wide40 == {"superfund": (0, [1600]), "corrective": (0, [1600])},
+      f"Superfund sites and corrective action are looked for a mile out, everything else half a mile ({_wide40})")
+_twice40 = _hits40(_rec40(**{"geometry.rings": [_SQ40]}), registered=[
+    (700, 0, {"same": "RN1"}), (550, 0, {"same": "RN1"}), (560, 0, {}), (560, 0, {}), (580, 0, {"same": "RN2"})])
+check(_twice40 == {"registered": (0, [50, 60, 60, 80])},
+      f"a facility that stands twice under one number counts once, at its nearest point ({_twice40})")
+_epa40 = [_over40(lambda r: _pl40.search(_pl40.tract(r), _pl40.RECORDS[:1])[0], _rec40(**{"geometry.rings": [_SQ40]}),
+                  drawn, superfund=[(1000, 0, {})]) for drawn in ((), (0.0,), (700.0,), (300.0, 900.0))]
+check([(len(f["on"]), [round(m) for m, _ in f["near"]]) for f in _epa40]
+      == [(0, [500]), (1, []), (0, [500]), (0, [300, 900])],
+      "a Superfund site stands where the boundary that EPA draws of it begins, if that is nearer than its point")
+
+_sites40 = [{"geometry": {"type": "Polygon", "coordinates": [_ring40(500 + m, 0, 600 + m, 50)]}}
+            for m in (900, 300, 1700)]
+with _mock40.patch.object(_pl40.superfundmap, "_ov", lambda: _mock40.Mock(near=lambda *a: _sites40)), \
+        _mock40.patch.object(_pl40.superfundmap, "has_layer", lambda: True):
+    _drawn40 = [round(m) for m in _pl40._boundaries(_shapes40["held"], 1609.0)]
+check(_drawn40 == [300, 900], f"and of several such boundaries within reach the nearest comes first ({_drawn40})")
+
+# ---- the words
+_ON40 = {"geometry.rings": [_SQ40], "geometry.rings_year": "2025", "parcel.gross_acres": 247.0}
+_many40 = dict(
+    superfund=[(1000, 0, {})], corrective=[(1100, 0, {}), (1200, 0, {})],
+    tanks=[(0, 0, {"open": True}), (600, 0, {"open": False}), (610, 0, {"open": True})],
+    cleanup=[(700, 0, {}), (710, 0, {})], contamination=[(0, 0, {})], waste=[(510, 0, {})],
+    registered=[(0, 1, {}), (5, 5, {})], cemetery=[(10, 10, {})],
+    supply=[(0, 100, {"status": "O"}), (520, 0, {"status": "A"}), (900, 0, {"status": "O"})],
+    springs=[(560, 0, {})], dams=[(570, 0, {"hazard": "High"}), (580, 0, {"hazard": "Low"})],
+    outfalls=[(590, 0, {})], quarries=[(600, 0, {})], towers=[(1, 1, {"ft": 260}), (2, 2, {"ft": 480})])
+_told40 = {k: _over40(_pl40.line, _rec40(**r), **reg) for k, r, reg in (
+    ("on", _ON40, _many40), ("none", _ON40, {}), ("apart", {**_ON40, "parcel.gross_acres": 300.0}, {}),
+    ("circle", {"parcel.gross_acres": 247.0}, {"cemetery": [(300, 0, {})], "tanks": [(700, 0, {"open": False})]}),
+    ("point", {}, {"tanks": [(700, 0, {"open": True})]}))}
+_tail40 = (" — the distances are those a buyer's environmental review searches from the boundary (40 CFR 312.26); a "
+           "register's point can be an address, a site its register does not place is not counted, a closed case is "
+           "not a finding of clean ground, and this is not a Phase I")
+_burial40 = (". Ground with burials may be used for nothing else until a court removes its dedication, no street or "
+             "utility line may cross it without consent, and visitors may cross the land around it to reach it where "
+             "no public way does (Health & Safety Code 711.035, 711.041)")
+_easement40 = (". The State asks for an easement over the 150 ft around a public supply well, or a substitute it "
+               "accepts, that keeps septic drainfields, fuel tanks and other hazards off that ground (30 TAC "
+               "290.41(c)(1)(F)): read the title for one")
+_from40 = ("; its farthest corner lies 0.4 mi from the centroid, the point the other rows here measure their "
+           "distances from")
+_none40 = ("cleanup program listing, open groundwater contamination case, landfill or waste facility, registered fuel "
+           "tank facility, {}public supply well, mapped spring, dam, wastewater outfall, registered quarry or pit, or "
+           "tower or structure of 200 ft or more within half a mile of {}, and no Superfund site or hazardous waste "
+           "corrective action listing within a mile of {}")
+_want40 = {
+    "on": "property line: the registers held here place on the tract 1 leaking fuel tank release (still open), 1 open "
+          "groundwater contamination case, 2 registered fuel tank facilities, 1 cemetery, 1 public supply well "
+          "(operational) and 2 towers or structures of 200 ft or more (the tallest 480 ft high); within half a mile of "
+          "its line 2 more leaking fuel tank releases (the nearest 330 ft; 1 still open), 2 cleanup program listings "
+          "(the nearest 0.1 mi), 1 landfill or waste facility (30 ft), 2 more public supply wells (the nearest 70 ft; "
+          "1 operational), 1 mapped spring (200 ft), 2 dams (the nearest 230 ft; 1 of the high hazard class), 1 "
+          "wastewater outfall (300 ft) and 1 registered quarry or pit (330 ft); within a mile of its line 1 Superfund "
+          "site (0.3 mi) and 2 hazardous waste corrective action listings (the nearest 0.4 mi)" + _burial40
+          + _easement40 + ". Measured from the tract's own outline on the 2025 roll" + _from40 + _tail40,
+    "none": "property line: the registers held here place nothing on the tract. They place no leaking fuel tank "
+            "release, " + _none40.format("cemetery, ", *["its line"] * 2)
+            + ". Measured from the tract's own outline on the 2025 roll" + _from40 + _tail40,
+    "circle": "property line: no outline tied to this account is held here, so a circle of its 247 acres about the "
+              "centroid, 0.4 mi to its edge, stands for the tract. The registers held here place inside it 1 cemetery; "
+              "within half a mile of it 1 leaking fuel tank release (450 ft; closed). They place no "
+              + _none40.format("", "it", "it") + _burial40 + ". A square's corners reach a quarter farther than its "
+              "circle and a long tract's ends more, so only the outline tells what stands on the tract" + _tail40,
+    "point": "property line: neither an outline nor an acreage of this account is held here, so the centroid alone "
+             "stands for the tract. The registers held here place nothing at that point; within half a mile of it 1 "
+             "leaking fuel tank release (0.4 mi; still open). They place no " + _none40.format("cemetery, ", "it", "it")
+             + ". How far the tract reaches from that point is not known here" + _tail40}
+_want40["apart"] = _want40["none"].replace("2025 roll", "2025 roll, which draws 247 acres against the record's 300")
+for _k40, _w40 in _want40.items():
+    check(_told40[_k40] == _w40, f"the row's words, {_k40}: {_told40[_k40]}")
+_wells40 = _over40(_pl40.wells, _rec40(**_ON40), injection=[(650, 0, {})], orphans=[(0, 5, {}), (0, 9, {})], wellbores=[
+    (0, 0, {"w3": 1, "csg": 0}), (5, 0, {"w3": 0, "csg": 0}), (600, 0, {"w3": 0, "csg": 1})])
+check(_wells40 == (
+    "wells at the property line: the Railroad Commission's records place on the tract 2 oil or gas wellbores (1 with a "
+    "plugging report, 1 with neither that nor casing on file) and 2 wells on its list of orphans; within half a mile "
+    "of its line 1 more oil or gas wellbore (330 ft; with casing on file and no plugging report) and 1 injection or "
+    "disposal well with no plugging report (490 ft). They place no commercial oil and gas waste site within half a "
+    "mile of its line. Measured from the tract's own outline on the 2025 roll" + _from40
+    + " — a wellbore is placed where it ends, which for a horizontal well can be a mile from where it was drilled, "
+      "and a plugging report is a report filed, not plugs found sound"), f"and the oil and gas wells' row: {_wells40}")
+check("against the record" not in _over40(_pl40.line, _rec40(**{"geometry.rings": [_SQ40]}))
+      and "2025 roll; its farthest" in _told40["on"], "an outline is held to the record's acres only where it has them")
+_less40 = [_over40(_pl40.line, _rec40(**_ON40), without=x) for x in (
+    ("dams", "waste"), [k.key for k in _pl40.BESIDE], [k.key for k in _pl40.RECORDS])]
+check("dam," not in _less40[0] and "landfill" not in _less40[0] and "cemetery, public supply well" in _less40[0]
+      and "registered fuel tank facility within half a mile" in _less40[1] and _less40[2] is None
+      and _over40(_pl40.wells, _rec40(**_ON40), without=[k.key for k in _pl40.WELLS]) is None,
+      f"a register that is not held here is not told as one that found nothing ({_less40[0][60:400]})")
+_states40 = {k: [_pl40._state(k, r) for r in rows] for k, rows in {
+    "tanks": ([{"open": False}], [{"open": False}] * 3),
+    "supply": (*([{"status": s}] for s in "OAPET"), [{}], [{"status": "O"}] * 2, [{"status": "A"}] * 2),
+    "dams": ([{"hazard": "High"}], [{"hazard": "Low"}]), "towers": ([{"ft": 1204}], [{"ft": None}]),
+    "springs": ([{}],)}.items()}
+check(_states40 == {"tanks": ["closed", "none still open"], "supply": [
+    "operational", "abandoned", "proposed", "for emergencies", "status code T", "no status given", "all operational",
+    "none operational"],
+    "dams": ["of the high hazard class", ""], "towers": ["1,204 ft high", ""], "springs": [""]}
+      and [_pl40.far(m) for m in (0.4, 45.7, 160.0, 161.0, 804.0)] == ["10 ft", "150 ft", "520 ft", "0.1 mi", "0.5 mi"],
+      f"what a register says of a row's state, and a distance, in words ({_states40})")
+_bores40 = [_over40(lambda _r: _pl40._state("wellbores", [{"w3": w, "csg": c} for w, c in rows]), {}) for rows in (
+    [(1, 0)], [(0, 1)], [(0, 0)], [(0, 1)] * 2, [(0, 1), (0, 0)], [(1, 1), (1, 0), (0, 1)])]
+check(_bores40 == ["with a plugging report", "with casing on file and no plugging report",
+                   "with neither a plugging report nor casing on file", "none with a plugging report",
+                   "none with a plugging report, 1 with neither that nor casing on file", "2 with a plugging report"],
+      f"and what the Commission's files say of wellbores ({_bores40})")
+_laws40 = [(_burial40 in s, _easement40 in s) for s in (_over40(_pl40.line, _rec40(**_ON40), **r) for r in (
+    {"cemetery": [(0, 0, {})]}, {"cemetery": [(525, 0, {})]}, {"supply": [(0, 0, {"status": "P"})]},
+    {"supply": [(545, 0, {"status": "O"})]}, {"supply": [(546, 0, {"status": "O"})]},
+    {"supply": [(0, 0, {"status": "A"})]}))]
+check(_laws40 == [(True, False), (False, False), (False, True), (False, True), (False, False), (False, False)],
+      f"the law on burial grounds is told of a cemetery on the tract, the State's easement of a supply well on it or "
+      f"within 150 ft of its line that is not abandoned ({_laws40})")
+
+# ---- the laws, against their passages on file
+_law40 = {}
+for _k40, _p40 in _pl40.RULES.items():
+    with open(os.path.join(_REPO, _p40["excerpt"]), encoding="utf-8") as _fh40:
+        _law40[_k40] = " ".join(_fh40.read().split())
+_miles40 = {k: re.search(re.escape(w) + r" \((one mile|one-half mile|adjoining property)\)", _law40["records"])
+            for k, w in {"superfund": "Records of NPL sites or tribal- and state-equivalent sites",
+                         "corrective": "RCRA facilities subject to corrective action",
+                         "cleanup": "voluntary cleanup programs and tribal- and state-listed brownfields sites",
+                         "tanks": "Records of leaking underground storage tanks",
+                         "waste": "landfills and solid waste management facilities",
+                         "registered": "Records of registered storage tanks"}.items()}
+_asks40 = {k: m and {"one mile": 1.0, "one-half mile": 0.5}.get(m[1]) for k, m in _miles40.items()}
+check(_asks40 == {**{k.key: k.miles for k in _pl40.RECORDS if k.key != "contamination"}, "registered": None}
+      and "The search distance from the subject property boundary" in _law40["records"],
+      f"each kind is looked for as far as the federal rule says, and tanks in the ground, which it asks for next door, "
+      f"half a mile ({_asks40})")
+check(all(p["url"] in _law40[k] for k, p in _pl40.RULES.items())
+      and all(w in _law40["cemetery"] for w in (
+          "shall be used exclusively for cemetery purposes until the dedication is removed by court order",
+          "one or more human burials are present on the property", "electric line, wind turbine",
+          "may not be placed through, over, or across a part of a dedicated cemetery without the consent of",
+          "for which no public ingress or egress is available shall have the right to reasonable ingress and egress"))
+      and all(w in _law40["supply"] for w in (
+          "covering land within 150 feet of the well, or executive director approval for a substitute",
+          "none of the pollution hazards covered in subparagraphs (A) - (E)", "septic tank perforated drainfield",
+          "underground petroleum and chemical storage tank"))
+      and round(_pl40.WELL_EASEMENT_M * _pl40.FT_PER_M) == 150,
+      "and what the row says of burial grounds and of supply wells stands in the State's own words on file")
+
+# ---- the registers themselves: a tract laid 200 m beside a point of each, then around it
+_real40, _wrong40 = {}, []
+for _kind40 in _KINDS40:
+    _reg40 = _pl40._register(_kind40.key)
+    _i40 = next((i for i in range(len(_reg40.lats)) if _reg40.keep is None or _reg40.keep(_reg40.row(i))), None) \
+        if _reg40 else None
+    if _i40 is None:
+        _wrong40.append(f"{_kind40.key}: not held")
+        continue
+    _la40, _lo40 = float(_reg40.lats[_i40]), float(_reg40.lons[_i40])
+    _real40[_kind40.key] = []
+    for _east40, _half40 in ((700, 500), (0, 50)):
+        _c40 = _lo40 + _east40 / _pg40.local_m_per_deg(_la40)[0]
+        _h40 = _pl40.search(_pl40.tract({"location.lat": _la40, "location.lon": _c40, "geometry.rings": [
+            _ring40(-_half40, -_half40, _half40, _half40, _la40, _c40)]}), (_kind40,))[0]
+        _real40[_kind40.key].append(len(_h40["on"]) if not _east40 else any(abs(m - 200) < 1 for m, _ in _h40["near"]))
+_wrong40 += [k for k, (beside, on) in _real40.items() if not on or not (beside or k == "superfund")]
+check(len(_real40) == len(_KINDS40) == 18 and not _wrong40,
+      f"each of the {len(_KINDS40)} registers is read: a tract laid 200 m from one of its points has it at 200 m, and "
+      f"a tract laid around it has it on the land ({_wrong40})")
+_off40 = {k.key: n for k in _KINDS40 if (r := _pl40._register(k.key)) and (
+    n := int((abs(r.lats - 31.2) > 6.3).sum() + (abs(r.lons + 100.1) > 7.6).sum()))}
+check(not _off40, f"none of their points lies far outside Texas, where a row without a position would stand ({_off40})")
+_tceq40, _held40 = _pl40._layer("tceq_sites"), {k.key: len(_pl40._register(k.key).lats) for k in _KINDS40}
+_size40 = {"superfund": len(_tceq40["superfund"]), "registered": len(_tceq40["pst"]),
+           "corrective": len(_pl40.remediation._load()[1]), "tanks": len(_pl40.lpst._load()[1]),
+           "contamination": len(_pl40.gwcontam._load()[1]), "cemetery": len(_pl40._layer("structures")["cemetery"]),
+           "supply": len(_pl40.pwssources._load()[1]), "springs": len(_pl40.springs._load()["springs"]),
+           "dams": len(_pl40.nidams._load()[1]), "outfalls": len(_pl40.outfalls._load()[1]),
+           "quarries": len(_pl40.aggregates._load()[1]), "towers": len(_pl40._layer("obstacles")["obstacle"]),
+           "injection": len(_pl40.uic._load()[1]), "orphans": len(_pl40.orphanwells._load()[1]),
+           "oil_waste": len(_pl40.wastesites._load()[1]), "wellbores": len(_wb40._load()[1]["lat_deg"])}
+_size40 = {k: (n, _held40[k]) for k, n in _size40.items() if n != _held40[k]}
+check(not _size40 and len(set(_held40.values())) == 18 and _pl40._held([]) is None
+      and min(r["ft"] for r in _pl40._layer("obstacles")["obstacle"]) >= 200,
+      f"each kind is read from its own register, whole, and an empty one is none; the towers' are 200 ft and more "
+      f"({_size40})")
+_more40 = [len(_pl40._register("cleanup").lats),
+           sum(1 for r in _pl40.remediation._load()[1] if r["program"] != "ihwca"),
+           *(len(_pl40._layer("tceq_sites")[k]) for k in ("brownfield", "drycleaner"))]
+check(_more40[0] == sum(_more40[1:]) and all(_more40),
+      f"cleanup programs, brownfields and dry cleaners are one register ({_more40})")
+_npl40 = [_shp40.geometry.shape(f["geometry"]) for f in _pl40.superfundmap._ov().near(
+    31.2, -100.1, _pl40.superfundmap.LAYER, 6.3, 7.6)]
+_x40, _y40, _z40, _w40 = next(g for g in _npl40 if max(g.bounds[2] - g.bounds[0], g.bounds[3] - g.bounds[1]) < 0.01
+                              and sum(_shp40.distance(g, o) < 0.05 for o in _npl40) == 1).bounds       # (one alone)
+_la40, _lo40 = (_y40 + _w40) / 2, _z40 + 1300 / _pg40.local_m_per_deg((_y40 + _w40) / 2)[0]
+_beside40 = [_pl40._boundaries(_pl40.tract({"location.lat": _la40, "location.lon": _lo40, "geometry.rings": [
+    _ring40(x, -1000, 1000, 1000, _la40, _lo40)]}), 1609.0) for x in (-1000, -1310, 400)]
+check([len(x) for x in _beside40] == [1, 1, 0] and abs(_beside40[0][0] - 300) < 3 and _beside40[1] == [0.0],
+      f"EPA's boundary of a Superfund site is measured from the tract's line ({_beside40})")
+_keep40 = {k: _pl40._register(k).keep for k in ("contamination", "injection", "corrective", "supply")}
+check([_keep40["contamination"]({"active": a}) for a in (True, False)] == [True, False]
+      and [bool(_keep40["injection"]({"plugged": p})) for p in (None, "2001-05-01")] == [True, False]
+      and [_keep40["corrective"]({"program": p}) for p in ("ihwca", "vcp")] == [True, False]
+      and [_keep40["supply"]({"kind": k}) for k in ("well", "intake")] == [True, False],
+      "a closed contamination case, a plugged injection well, another program's listing and a surface intake are not "
+      "what is looked for")
+
+
+def _about40(key, lat, lon):
+    """What a square of 100 m about a place has on it of one kind."""
+    return _pl40.search(_pl40.tract({"location.lat": lat, "location.lon": lon, "geometry.rings": [
+        _ring40(-50, -50, 50, 50, lat, lon)]}), tuple(k for k in _KINDS40 if k.key == key))[0]["on"]
+
+
+_stray40 = {}
+for _k40, _keeps40 in _keep40.items():
+    _reg40 = _pl40._register(_k40)
+    _out40 = next(i for i in range(len(_reg40.lats)) if not _keeps40(_reg40.row(i)))
+    _stray40[_k40] = [bool(_keeps40(r))
+                      for r in _about40(_k40, float(_reg40.lats[_out40]), float(_reg40.lons[_out40]))]
+check(all(all(v) for v in _stray40.values()), f"and where one of them stands it is not counted ({_stray40})")
+_rows40 = collections.Counter(r["same"] for r in _tceq40["pst"])
+_often40 = max(_tceq40["pst"], key=lambda r: _rows40[r["same"]])
+_once40 = _about40("registered", _often40["lat"], _often40["lon"])
+check(None not in _rows40 and _rows40[_often40["same"]] > 1
+      and [r["same"] for r in _once40].count(_often40["same"]) == 1,
+      f"a tank facility that the layer holds in several rows is one facility ({len(_once40)})")
+_pairs40, _land40 = _pl40._waste(), _tceq40["landfill"]
+_lone40 = {r["same"] for r in _land40} & {r["same"] for r in _pairs40[-len(_land40):]}
+_twin40 = [(min((_pg40.distance_m(r["lat"], r["lon"], m["lat"], m["lon"]), str(m["same"])) for m in _tceq40["msw"]),
+            r["same"], g["same"]) for r, g in zip(_land40, _pairs40[-len(_land40):])]
+check(len(_pairs40) == sum(len(_tceq40[k]) for k in ("msw", "ihw", "landfill"))
+      and all(str(told) == (other if m <= 1000 else str(own)) for (m, other), own, told in _twin40)
+      and 0 < len(_lone40) < len(_land40) / 10,
+      f"a landfill that two layers map stands under one number ({len(_lone40)} of {len(_land40)} have no facility of "
+      "the other layer within a kilometre)")
+
+# ---- where the rows stand, and the point that the others measure from
+_src40 = {}
+for _p40 in ("platform/app/index.html", "platform/etl/export_leads.py", "platform/portal/app.py",
+             "platform/portal/memo.py", "platform/portal/static/app.js", "platform/portal/static/present.js"):
+    with open(os.path.join(_REPO, _p40), encoding="utf-8") as _fh40:
+        _src40[_p40] = _fh40.read()
+_two40 = ("property_line", "property_line_wells")
+_page40 = [re.search(start + r"\((.*?)\)", _src40[f"platform/portal/{f}.py"], re.S) for f, start in (
+    ("app", '"development": '), ("memo", r"env = \{k: dl\[k\] for k in "))]
+check([_sl40.LINES[k](_rec40(**_ON40)) for k in _two40] == [_pl40.line(_rec40(**_ON40)), _pl40.wells(_rec40(**_ON40))]
+      and all(f"p.{k})" in _src40["platform/app/index.html"]
+              and f'props["{k}"] = LINES["{k}"](site)' in _src40["platform/etl/export_leads.py"] for k in _two40)
+      and all("data-line=" in _src40[f"platform/portal/static/{f}.js"]
+              and "linesAgain(o" in _src40[f"platform/portal/static/{f}.js"] for f in ("app", "present")),
+      "both rows stand in the leads map's popup, and a page draws them again once it has had the tract's outline "
+      "fetched")
+_said40 = {f["key"]: f for f in _ev40.findings({"county": "Bell", "apn": "X", "overview": {}, "lines": dict(zip(
+    _two40, (_pl40.line(_rec40(**_ON40)), _pl40.wells(_rec40(**_ON40)))))}) if f["key"] in _two40}
+check([(f["registered"], f["value"], f["unit"], "line" in str(f["scope"])) for f in _said40.values()]
+      == [(True, None, None, True)] * 2 and "Quality" in _said40[_two40[0]]["publisher"]
+      and "Railroad" in _said40[_two40[1]]["publisher"] and not _pr40.OILGAS.search(str(_ev40.SOURCES.get(_two40[0]))),
+      "the evidence register names whose registers they are and takes no figure of theirs for the tract's own")
+check(all(m and f'"{k}"' in m[1] for k in _two40 for m in _page40),
+      "and with the development reads on the site page and in the memo's environmental part")
+check(_two40[1] in _pr40.OILGAS_KEYS and _two40[0] not in _pr40.OILGAS_KEYS
+      and not [k for k, s in _told40.items() if _pr40.OILGAS.search(s) or _pr40.line(_two40[0], s) != s]
+      and _pr40.OILGAS.search(_wells40),
+      "a developer's presentation leaves the oil and gas wells out and tells the other row whole")
+_empty40 = _rec40(**{"parcel.hospital_m": 5000.0, "parcel.aadt_checked_m": 3000.0, "parcel.env_checked_m": 10000.0,
+                     "parcel.county": "Bell"})
+_point40 = {k: _sl40.LINES[k](_empty40) or "" for k in ("bridges", "crossings", "traffic", "environment")}
+_point40["usgs_groundwater"] = _sl40.LINES["usgs_groundwater"]({**_empty40, "location.lat": 27.0,
+                                                                "location.lon": -95.0}) or ""
+check(all(re.search(r"\bwithin \d+ (?:km|mi)\b.*centroid", s) for s in _point40.values()),
+      f"and a row that looked no farther than so many miles from the centroid says that it is the centroid "
+      f"({[k for k, s in _point40.items() if 'centroid' not in s]})")
 
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates

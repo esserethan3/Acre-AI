@@ -1587,6 +1587,42 @@ def rules_by_place(A) -> None:
           "the county brief, as a page and as text, says where each rule holds and what the district asks")
 
 
+def at_the_line(A) -> None:
+    """Two rows of a tract measure from its own line (platform/etl/propertyline.py): the outline on file is that line
+    where its number or its acres tie it to the account, else a circle of the acres stands for the tract; and the
+    outline's own answer reads both rows again, for a page drawn before the outline came (2026-12-30)."""
+    print("\na tract's rows at the property line are measured on its own outline, never on a neighbour's")
+    c = signed_in(A, A.DEMO_EMAIL, "a-password")
+    page, at = "/api/site/Bell/DEMO-5", A.outline.paths("Bell", "DEMO-5")
+    rings = [[[-97.46, 31.04], [-97.46, 31.06], [-97.44, 31.06], [-97.44, 31.04], [-97.46, 31.04]]]
+    row, acres = A.index_row("Bell", "DEMO-5"), A.outline.drawn_acres(rings)
+
+    def look(roll, **o) -> tuple[list, dict | None]:
+        """How each of the two rows of the page was measured, and the rows of the outline's own answer."""
+        if o:
+            os.makedirs(os.path.dirname(at), exist_ok=True)
+            with open(at, "w", encoding="utf-8") as fh:
+                json.dump({"rings": rings, "source": "s", **o}, fh)
+        with mock.patch.object(A, "index_row", lambda county, apn: {**row, "parcel.gross_acres": roll}):
+            told = ok(c.get(page))["sections"]["development"]["lines"]
+            again = ok(c.get(page + "/outline.json?fetch=0"))
+        rows = {k: told[k] for k in ("property_line", "property_line_wells")}
+        how = [next((w for w in ("so a circle of its 423 acres", "the tract's own outline on the 2025 roll",
+                                 "the tract's own outline;") if w in t), t[:80]) for t in rows.values()]
+        return how, again.get("lines") == rows if again.get("lines") else again.get("lines")
+    circle, own = ["so a circle of its 423 acres"] * 2, ["the tract's own outline on the 2025 roll"] * 2
+    try:
+        got = [look(423.0), look(423.0, prop_id="77", matched=False, tax_year="2025"),
+               look(423.0, prop_id="5", matched=True, tax_year="2025"),
+               look(acres, prop_id="77", matched=False, tax_year="2025"), look(acres, prop_id="77", matched=False)]
+    finally:
+        if os.path.exists(at):
+            os.remove(at)
+    check(got == [(circle, None), (circle, {}), (own, True), (own, True), (["the tract's own outline;"] * 2, True)],
+          f"none on file and a neighbour's leave the circle; the account's number or its acres make the outline the "
+          f"tract's, whether or not it has been measured, and its own answer reads the rows as the page does ({got})")
+
+
 def main() -> None:
     numbers()
     make_index()
@@ -1819,6 +1855,7 @@ def main() -> None:
     papers_and_days(A)
     letters_and_looks(A)
     rules_by_place(A)
+    at_the_line(A)
 
     print("\nall tenancy tests passed" if not _fails else f"\n{_fails} tenancy test(s) failed")
     sys.exit(1 if _fails else 0)

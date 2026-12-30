@@ -1535,9 +1535,9 @@ def development_readiness(rec: dict, target: dict) -> dict:
             s -= 8.0
             ekind, ename = rec.get("parcel.env_site_kind"), rec.get("parcel.env_site_name")
             c["facts"].append(f"{ekind or 'a listed'} site" + (f" {ename}" if ename else "")
-                              + f" {em:,.0f} m away (TCEQ) — a Phase I question")
+                              + f" {em:,.0f} m from the centroid (TCEQ) — a Phase I question")
         else:
-            c["facts"].append("no listed remediation, waste or contamination site within 1 km (TCEQ)")
+            c["facts"].append("no listed remediation, waste or contamination site within 1 km of the centroid (TCEQ)")
     if rec.get("parcel.critical_habitat"):
         s -= 10.0
         c["facts"].append(f"USFWS critical habitat: {rec['parcel.critical_habitat']} — ESA consultation")

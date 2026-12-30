@@ -863,13 +863,16 @@ SECTION_LINES = {
     "development": ("floodzones", "flood_map_status", "flood_elevations", "wave_action", "flood_map_changes", "terrain",
                     "soil", "geology", "landcover", "wildfire", "severe_weather", "hazard_index", "seismicity",
                     "shaking", "levees", "sea_level", "tide_station", "storm_surge", "radon", "protected", "historic",
-                    "mineral_sites", "aggregate_sites", "oil_wells", "offset_design", "ul_surface", "state_lease_bids",
-                    "state_minerals", "state_lease_terms", "pooled_units", "state_easement_rates", "habitat",
-                    "environment", "leaking_tanks", "cleanup_programs", "superfund_site", "air", "highland_lakes",
-                    "zoning"),
+                    "mineral_sites", "aggregate_sites", "property_line_wells", "oil_wells", "offset_design",
+                    "ul_surface", "state_lease_bids", "state_minerals", "state_lease_terms", "pooled_units",
+                    "state_easement_rates", "habitat", "property_line", "environment", "leaking_tanks",
+                    "cleanup_programs", "superfund_site", "air", "highland_lakes", "zoning"),
     "transportation": ("road", "highway", "evacuation", "traffic", "rail", "airport"),
     "commercial": ("growth", "project", "incentives", "incentive_geography", "housing_market", "agriculture", "cropland", "tax", "deeds", "city", "schools", "services"),
 }
+
+
+OUTLINE_LINES = ("property_line", "property_line_wells")   # measured from the tract's own line where one is held
 
 
 def strategy_payload(county: str, apn: str, rec: dict) -> dict:
@@ -1919,6 +1922,14 @@ def read_again(project_id: int | None = None, workspace_id: int | None = None) -
     return n
 
 
+def own_outline(o: dict | None, rec: dict) -> dict:
+    """The fields that hand a held outline to the rows that measure from the tract's own line (propertyline.py), where
+    its number or its acres tie it to this account; a neighbour's polygon is no line of this tract's."""
+    if not o or not o.get("rings") or not outline.confirmed(o, rec.get("parcel.gross_acres")):
+        return {}
+    return {"geometry.rings": o["rings"], "geometry.rings_year": o.get("tax_year") or None}
+
+
 def overlay(rec: dict, ws_id: int | None, county: str, apn: str) -> dict:
     """What the workspace knows that the index does not: the verified answers,
     the outline's measurement, the pads, the data room's findings — laid over
@@ -1929,6 +1940,8 @@ def overlay(rec: dict, ws_id: int | None, county: str, apn: str) -> dict:
         rec.update(verify.confirmations(found["verifications"], rec.get("parcel.water_ccn")))
         found["docs"] = _doc_rows(ws_id, county, apn)
         rec.update(diligence.overlay(found["docs"]))
+    o = outline.cached(county, apn)
+    rec.update(own_outline(o, rec))
     geo = geometry.cached(county, apn)
     if geo and geo.get("complete") and geo.get("net_developable_acres") is not None:
         rec["geometry.gross_acres"] = geo.get("gross_acres"); rec["geometry.net_developable_acres"] = geo["net_developable_acres"]
@@ -1939,7 +1952,6 @@ def overlay(rec: dict, ws_id: int | None, county: str, apn: str) -> dict:
         if pd and pd.get("pads"):
             rec["geometry.largest_pad_acres"] = pd["pads"][0]["acres"]; rec["geometry.largest_pad_ft"] = f"{pd['pads'][0]['long_ft']:,} × {pd['pads'][0]['short_ft']:,} ft"; rec["geometry.pads"] = len(pd["pads"])
             found["pads"] = pd
-        o = outline.cached(county, apn)
         try:
             enc = encumbrances.build(county, apn, geo, found["docs"], (o or {}).get("rings"), fetch=False)
         except Exception:
@@ -3125,7 +3137,10 @@ def site_evidence(request: Request, county: str, apn: str, use: str | None = Non
 def site_outline(request: Request, county: str, apn: str, fetch: int = 1):
     """The parcel's polygon from TxGIO's StratMap layer, as GeoJSON with what
     it says: the drawn area against the roll, the district's legal area, the
-    footprints inside it. {"outline": null} when the service has none."""
+    footprints inside it; and "lines", the page's rows that measure from the
+    tract's line, read from this outline: a page drawn before the outline's
+    first fetch measured them from a circle. {"outline": null} when the
+    service has none."""
     current(request)
     rec = index_row(county, apn)
     if rec is None:
@@ -3136,9 +3151,12 @@ def site_outline(request: Request, county: str, apn: str, fetch: int = 1):
         o = outline.fetch(rec["parcel.county"], apn, float(lon), float(lat)) if fetch else outline.cached(rec["parcel.county"], apn)
     if not o:
         return {"outline": None, "why": "no polygon under the centroid on TxGIO's StratMap layer, or the service is out of reach from this server"}
+    own = own_outline(o, rec)
     return {"outline": {"type": "Feature", "properties": {k: o.get(k) for k in ("prop_id", "matched", "gis_acres", "drawn_acres", "legal_acres", "tax_year", "source", "vertices", "footprints")},
                         "geometry": {"type": "Polygon", "coordinates": o["rings"]}},
-            "facts": outline.facts(o, rec.get("parcel.gross_acres")), "source": "TxGIO StratMap land parcels (most recent), identify at the centroid"}
+            "facts": outline.facts(o, rec.get("parcel.gross_acres")),
+            "lines": {k: LINES[k]({**rec, **own}) for k in OUTLINE_LINES} if own else {},
+            "source": "TxGIO StratMap land parcels (most recent), identify at the centroid"}
 
 
 @app.get("/api/site/{county}/{apn}/geometry.json")

@@ -156,7 +156,7 @@ def geotechnical(_rec: dict | None = None) -> dict:
 
 def radii_sentence() -> str:
     """The radii, spelled out. parcel.env_checked_m is only one of them."""
-    return ("searched to: listed remediation, waste and contamination sites "
+    return ("searched from the centroid to: listed remediation, waste and contamination sites "
             f"{RADII['listed_sites_m'] / 1000:g} km, petroleum storage tanks "
             f"{RADII['petroleum_tanks_m'] / 1000:g} km, permitted outfalls "
             f"{RADII['outfalls_m'] / 1000:g} km, enforcement records "

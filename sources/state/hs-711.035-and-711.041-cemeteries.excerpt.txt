@@ -1,0 +1,38 @@
+EXCERPT. Passages of the rule named here, copied from the page that prints it. It is not the whole rule.
+
+Document:  Texas Health and Safety Code § 711.035, Effect of Dedication (subsections (d), (f) and (g)), and § 711.041,
+           Access to Cemetery (subsections (a), (b) and (d))
+Served at: https://tcss.legis.texas.gov/resources/HS/htm/HS.711.htm
+Read on:   2026-12-30 (the Legislature's print of the Code: a web page of 169,932 bytes)
+sha256:    403dfa8478de058342598484186ffc554fad3753c85282b64b738668ac282ed8 (of the page as served that day)
+Not here:  the rest of the two sections, the notice for a visit at another hour, and the chapter's rules on unknown
+           and abandoned cemeteries.
+
+(d) A railroad, street, road, alley, pipeline, telephone, telegraph, electric line, wind turbine, cellular telephone
+tower, or other public utility or thoroughfare may not be placed through, over, or across a part of a dedicated
+cemetery without the consent of:
+(1) the directors of the cemetery organization that owns or operates the cemetery; or
+(2) at least two-thirds of the owners of plots in the cemetery.
+
+[…]
+
+(f) Dedicated cemetery property shall be used exclusively for cemetery purposes until the dedication is removed by
+court order or until the maintenance of the cemetery is enjoined or abated as a nuisance under Section 711.007.
+(g) Property is considered to be dedicated cemetery property if:
+(1) one or more human burials are present on the property; or
+(2) a dedication of the property for cemetery use is recorded in the deed records of the county where the land is
+located.
+
+[…]
+
+Sec. 711.041. ACCESS TO CEMETERY. (a) Any person who wishes to visit a cemetery or private burial grounds for which no
+public ingress or egress is available shall have the right to reasonable ingress and egress for the purpose of
+visiting the cemetery or private burial grounds. This right of access extends only to visitation during the hours
+determined by the owner or owners of the lands under Subsection (b) or at a reasonable time as provided by Subsection
+(c) and only for purposes usually associated with cemetery visits.
+(b) The owner or owners of the lands surrounding the cemetery or private burial grounds may designate the routes of
+reasonable ingress and egress and reasonable hours of availability.
+
+[…]
+
+(d) This section does not apply to an unverified cemetery.

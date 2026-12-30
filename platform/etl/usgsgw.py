@@ -71,7 +71,8 @@ def line(lat, lon, cited=None) -> str | None:
     m = meta()
     src = f" (USGS Water Data API, readings through {m.get('latest_reading') or '—'}, read {m.get('built') or '—'})"
     if not hit["site"]:
-        return ("USGS groundwater: no USGS-measured groundwater site within 2 mi — the USGS network is sparse and this is not evidence about the water here"
+        return ("USGS groundwater: no USGS-measured groundwater site within 2 mi of the centroid — the USGS network "
+                "is sparse and this is not evidence about the water here"
                 + src)
     s = hit["site"]
     if s.get("swn") and cited and s["swn"] == str(cited).strip().zfill(7):
@@ -101,5 +102,6 @@ def line(lat, lon, cited=None) -> str | None:
                  + f", latest {_ft(s['latest_ft'])} below land surface on {s['latest_date']}")
     return (f"USGS groundwater: the nearest USGS-measured site {_dist(hit['m'])} away ({s['id']}{same}{aq}{dep}) {reads}"
             f"{hist}; "
-            f"{hit['within']} such site{'s' if hit['within'] != 1 else ''} within 2 mi{src} — field readings at a USGS well, not this parcel's water, "
+            f"{hit['within']} such site{'s' if hit['within'] != 1 else ''} within 2 mi of the centroid{src} — field "
+            "readings at a USGS well, not this parcel's water, "
             "not today's level, not a yield or a supply")

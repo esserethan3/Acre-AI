@@ -3162,7 +3162,9 @@ LPST 118164, were read again at the map and the portal by id on 2026-11-07, with
 the RN, county, dates, point and method the store holds; LPST 122252 is still
 absent from the map. One release carries a reported date after the read
 (2027-07-05), and 87 were closed before the date they were reported; both are
-kept as the list gives them and counted. Nothing scores it.
+kept as the list gives them and counted. Nothing scores it. Since 2026-12-30 the
+`property_line` line measures the same releases from the tract's own line, half
+a mile out.
 
 ## Brackish groundwater evidence (TWDB BRACS database) — salinity records at wells
 

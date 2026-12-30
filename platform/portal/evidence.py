@@ -171,6 +171,27 @@ SOURCES: dict[str, dict] = {
         "transform": "the tracts that drew a bid, by county; the high bid over the acres the tabulation prints",
         "limitation": "preliminary high bids for state-owned minerals: not awards, not a royalty, and not what this "
                       "parcel's minerals would lease for"},
+    "property_line": {
+        "domain": "hazard",
+        "publisher": "Texas Commission on Environmental Quality (tanks, cleanups, waste sites, contamination cases, "
+                     "outfalls, supply wells, quarries); U.S. EPA (boundaries of Superfund sites); U.S. Geological "
+                     "Survey (springs, cemeteries); U.S. Army Corps of Engineers (dams); FAA (towers)",
+        "title": "The public registers held here, searched from the tract's own line", "url": None, "store": None,
+        "scope": "the tract, by its outline or a circle of its acres, and half a mile or a mile beyond its line",
+        "value": None,
+        "transform": "straight line from a register's point, or from EPA's boundary of a Superfund site, to the "
+                     "tract's line; a facility counted once by its number",
+        "limitation": "a point can be an address, and a site its register does not place is not counted; a closed "
+                      "case is not a finding of clean ground; not a Phase I"},
+    "property_line_wells": {
+        "domain": "hazard", "publisher": "Railroad Commission of Texas",
+        "title": "Wellbores, injection and disposal wells, the orphan list and commercial waste sites, searched from "
+                 "the tract's own line",
+        "url": "https://www.rrc.texas.gov/resource-center/research/data-sets-available-for-download/", "store": None,
+        "scope": "the tract, by its outline or a circle of its acres, and half a mile beyond its line", "value": None,
+        "transform": "straight line from each well's or site's point to the tract's line",
+        "limitation": "a wellbore is placed where it ends; a plugging report is a report filed, not plugs found "
+                      "sound; a well that no file places is not counted"},
     "tax": {"domain": "valuation", "publisher": "Texas Comptroller of Public Accounts", "title": "Property tax rates by taxing unit", "url": "https://comptroller.texas.gov/taxes/property-tax/rates/",
             "store": None, "scope": "the county and school district over the parcel", "transform": "rates summed; × assessed land value",
             "limitation": "special districts (MUD, ESD, hospital, college, water) are not counted"},

@@ -1,0 +1,22 @@
+EXCERPT. Passages of the page named here, copied from it. It is not the whole page.
+
+Document:  Texas Data Center Critical Dates and Procedures Following the 2026 Elections, a law firm's client alert of
+           November 18, 2026
+Served at: https://www.gibsondunn.com/texas-data-center-critical-dates-and-procedures-following-the-2026-elections/
+Read on:   2026-12-30 (a web page of 219,475 bytes)
+sha256:    2577ee4d0c9998660b76b8aecbd37479ccb1783584a9a9fefbacdaa3f7ffcb1b (of the page as served that day)
+Not here:  every sentence that names a person, and the dates of the two agencies.
+
+January 12, 2027 90th Texas Legislature convenes at noon
+
+[…]
+
+takes office on January 19, 2027
+
+[…]
+
+A new formal moratorium is envisioned but not yet defined.
+
+[…]
+
+a moratorium on all data center approvals until the Legislature passes new protections

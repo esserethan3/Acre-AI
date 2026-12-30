@@ -421,6 +421,7 @@ bash platform/bulk/resume_passes.sh --all             # after an interruption: t
 python3 platform/bulk/build_power_queue.py --fetch  # ERCOT interconnection queue by county (energy_bulk stamps it with the plants)
 python3 platform/bulk/build_generators.py --fetch 2024   # EIA-860 plants, operable and proposed
 python3 platform/bulk/build_power_prices.py --years 2022 2023 2024 2025 2026   # ERCOT settlement prices, the ERCOT fuel mix and the EIA industrial rate
+python3 platform/etl/largeload.py --due 60   # the facts on large loads and data centers that a person is to read again within so many days, with their papers (data/ercot/large_load.yaml: the State's rule, ERCOT's batch calendar, the announced halt, two counties' own rules)
 python3 platform/bulk/build_roads_osm.py --all --pbf data/osm/texas-latest.osm.pbf   # every county's road graph from a state extract (geo2day.com), six minutes
 python3 platform/bulk/drivetime_bulk.py --county Llano   # minutes by road to the exit, hospital and town (the chain's drivetime pass)
 python3 platform/bulk/roll_map.py && python3 platform/bulk/roll_page.py out.html   # "Where the Roll Is Moving": counts per two-kilometre cell, then the page

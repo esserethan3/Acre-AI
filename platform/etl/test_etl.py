@@ -64270,6 +64270,9 @@ _heads35, _named35 = [], {f for k in _notes35 for f in re.findall(r"sources/[\w.
 for _, _pv35 in _sp35.walk_provenance(_spec35):
     _named35 |= set(re.findall(r"sources/[\w./-]+\.txt", str(_pv35.get("note") or "")))
 _named35 |= set(re.findall(r"sources/[\w./-]+\.txt", json.dumps(_spec35["state_rules"])))
+for _p35 in ("large_load.yaml", "power_economics.yaml"):      # the papers on large loads and the grids (2026-12-30)
+    with open(os.path.join(_REPO, "data", "ercot", _p35), encoding="utf-8") as _fh35:
+        _named35 |= set(re.findall(r"sources/[\w./-]+\.txt", _fh35.read()))
 _ex35 = sorted(os.path.relpath(p, _REPO) for p in _glob35.glob(os.path.join(_REPO, "sources", "*", "*.excerpt.txt")))
 for _p35 in _ex35:
     with open(os.path.join(_REPO, _p35), encoding="utf-8") as _fh35:
@@ -64803,6 +64806,387 @@ check(len(_all36) > 60 and not _bad36 and all(len(d["settled"]["why"]) > 8 and d
       f"{len(_all36)} documents of the counties' rules are confirmed in the store, each with nothing in its way at "
       f"that look ({_bad36[:3]}) and no document there twice ({_twos36[:3]}); {len(_raw36)} listed ones are settled "
       f"with a reason, and {len(_days36)} facts carry the day")
+
+
+# ---------------------------------------------------------------- large loads and data centers (2026-12-30)
+# The timeline gave every load of 75 MW a flat 12, 24 or 36 months "on the 2026 batch study's calendar", and told a
+# tract in the Panhandle or in Beaumont of ERCOT's queue. ERCOT studies such loads in batches, the first has been closed
+# since July 2026, and the State's rule holds on ERCOT's grid alone. The facts stand in data/ercot/large_load.yaml, each
+# held here to the words of the paper it is taken from; the days are pinned, so that what is told later is held too.
+import datetime as _dt37
+import re as _re37
+import yaml as _yaml37
+from unittest import mock as _mock37
+import largeload as _ll37
+import power_econ as _pe37
+import readiness as _rd37
+import timeline as _tl37
+sys.path.insert(0, os.path.join(_REPO, "platform", "portal"))
+import research as _rs37
+import verify as _vf37
+
+print("\nlarge loads and data centers: the grid, the batch, the State's rule and the county's own")
+_D37 = _dt37.date
+with open(_ll37.PATH, encoding="utf-8") as _fh37:
+    _F37 = _yaml37.safe_load(_fh37)
+_all37 = {**{k: v for k, v in _F37.items() if isinstance(v, dict) and k != "counties"},
+          **{f"{k} County": v for k, v in _F37["counties"].items()}}
+_plain37 = lambda t: _re37.sub(r"\W+", "", t).lower()          # as a page breaks its lines and prints its quotes
+_wrong37 = []
+for _k37, _v37 in _all37.items():
+    if not (_D37.fromisoformat(_v37["read_on"]) < _D37.fromisoformat(_v37["read_again_by"]) and _v37["papers"]):
+        _wrong37.append((_k37, "its days"))
+    for _p37 in _v37["papers"]:
+        with open(os.path.join(_REPO, _p37["excerpt"]), encoding="utf-8") as _fh37:
+            _text37 = _fh37.read()
+        if _p37["url"] not in _text37 or not _p37["words"]:
+            _wrong37.append((_k37, _p37["url"]))
+        _wrong37 += [(_k37, w) for w in _p37["words"] if _plain37(w) not in _plain37(_text37)]
+check(len(_all37) == 7 and not _wrong37 and set(_ll37._dated()) == set(_all37),
+      f"each of the {len(_all37)} facts on large loads has its day, the day it is to be read again and its papers, and "
+      f"every passage it rests on stands in the excerpt on file ({_wrong37[:3]})")
+
+
+def _words37(key):
+    return " ".join(w for p in _all37[key]["papers"] for w in p["words"])
+
+
+_say37 = lambda v: _ll37.said(v)
+_abbr37 = lambda v: f"{_D37.fromisoformat(v):%b. %-d, %Y}"              # as ERCOT's calendar writes a day
+_r37, _z37, _sp37a = _F37["rule"], _F37["batch_zero"], _F37["spp"]
+_at37h, _ho37 = _F37["counties"]["Austin"]["halt"], _F37["counties"]["Hood"]
+_figs37 = [("rule", [f"${_r37['study_fee_usd']:,}", f"${_r37['security_usd_per_mw']:,} per MW", "five years",
+                     f"{_r37['kept_share']:.0%} of the financial security", f"{_F37['threshold_mw']} megawatts",
+                     f"Not later than {_r37['sign_within_days']} days after ERCOT issues a study report",
+                     f"effective {_D37.fromisoformat(_r37['in_effect']):%m/%d/%Y}"]),
+           ("batch_zero", [_abbr37(_z37[k]) for k in ("report", "commit_by", "plan", "changes_by")]
+            + [_say37(_z37["filed_by"]), "April 9"]),
+           ("next_batch", ["Summer 2027"]), ("halt", [_say37(_F37["halt"]["from"])]),
+           ("spp", [f"{_sp37a['threshold_mw']} MW or more", f"{_sp37a['study_days']}-day",
+                    _say37(_sp37a["in_effect"])]),
+           ("Austin County", [_say37(_at37h[k]) for k in ("since", "report", "vote")] + ["2028"]),
+           ("Hood County", [f"({_ho37['cover']['share']:.0%})", f"AMENDED {_say37(_ho37['cover']['since'])}"])]
+_miss37 = [(k, w) for k, ws in _figs37 for w in ws if _plain37(w) not in _plain37(_words37(k))]
+check(not _miss37 and _z37["report_first_planned"].endswith("-04-09") and _r37["lease_years"] == 5,
+      f"the figures and the days are the ones the papers give ({_miss37})")
+
+# ---- which grid
+_at37 = lambda u, lon, lat: _ll37.grid({"parcel.electric_utility": u, "location.lon": lon, "location.lat": lat})
+_SPP37 = ("City Of Brownfield", "City Of Electra", "City Of Floydada", "City Of Tulia")
+_MISO37 = ("City Of Caldwell", "City Of Hemphill", "City Of Jasper", "City Of Liberty", "City Of Livingston",
+           "City Of Newton", "City Of San Augustine", "City Of Timpson", "Kirbyville Light & Power Co")
+_g37 = {u: _at37(u, -98.0, 31.0) for u in _SPP37 + _MISO37}
+_puc37 = os.path.join(_REPO, "sources", "state", "puc-outside-ercot-2024-12-31.excerpt.txt")
+with open(_puc37, encoding="utf-8") as _fh37:
+    _list37 = dict(_re37.findall(r"(?m)^\s+\d+\.\s+([A-Z][A-Za-z ]+?) \((SPP|MISO)\)", _fh37.read()))
+check(_list37 == {u.replace("City Of ", "").replace(" Light & Power Co", ""): "SPP" if u in _SPP37 else "MISO"
+                  for u in _SPP37 + _MISO37},
+      f"the thirteen are the utility commission's own list, each with its grid ({_list37})")
+check([u for u in _SPP37 if _g37[u]["grid"] != "SPP"] == [] and [u for u in _MISO37 if _g37[u]["grid"] != "MISO"] == []
+      and not any(g["open"] for g in _g37.values()) and _at37("City Of Seguin", -98.0, 29.6)["grid"] == "ERCOT",
+      "the thirteen cities with an electric utility of their own outside ERCOT are on their own grid, wherever the "
+      "point falls; a city inside it stays")
+_o37 = {"seam": _at37("Centerpoint Energy / Entergy Texas Inc", -95.3, 30.1), "none": _at37(None, -101.9, 33.6),
+        "coop": _at37("South Plains Electric Coop Inc", -102.1, 33.6), "both": _at37("NONE", -99.0, 31.0),
+        "sure": _at37("Oncor Electric Delivery Company LLC", -97.4, 31.0),
+        "two": _at37("Oncor Electric Delivery Company LLC / Bartlett Electric Coop, Inc", -97.4, 30.9)}
+check("two grids" in _o37["seam"]["open"] and "names no electric utility" in _o37["none"]["open"]
+      and "names no electric utility" in _o37["both"]["open"] and "Golden Spread" in _o37["coop"]["open"]
+      and _o37["sure"]["open"] is None and _o37["two"]["open"] is None,
+      f"where the record cannot settle the grid it says why: two utilities of two grids, a cooperative on both, no "
+      f"utility at all; two utilities of one grid are settled ({ {k: v['open'] for k, v in _o37.items()} })")
+
+# ---- the months, from the day of the question
+_m37 = {d: (_ll37.months(_D37.fromisoformat(d)), _ll37.window(_D37.fromisoformat(d))[2])
+        for d in ("2026-12-30", "2027-06-21", "2027-09-22", "2027-09-23", "2028-12-01")}
+check([v[0] for v in _m37.values()] == [(16.0, 25.0, 37.0), (10.5, 19.5, 31.5), (10.5, 16.5, 28.5), (19.5, 28.5, 40.5),
+                                        (17.0, 26.0, 38.0)]
+      and _m37["2027-09-22"][1] == "Batch 1, in summer 2027" and "summer 2028" in _m37["2027-09-23"][1]
+      and "summer 2029" in _m37["2028-12-01"][1] and "if ERCOT keeps to one a year" in _m37["2028-12-01"][1],
+      f"the wait for the next batch, the study and the days to sign are counted from the day: shorter as the batch "
+      f"comes near, a year on once it has closed ({_m37})")
+
+_dem37 = dict(_rd37.DEMO, **{"location.lon": -97.45, "location.lat": 31.05, "parcel.county": "Bell"})
+_dc37 = dict(_rd37.TARGETS["data_center"], use="data_center")
+
+
+def _tract37(util, lon, lat, county="Bell", **more):
+    return dict(_dem37, **{"parcel.electric_utility": util, "location.lon": lon, "location.lat": lat,
+                           "parcel.county": county, "parcel.in_city": "NONE", "parcel.etj_of": "NONE", **more})
+
+
+_T37 = {"ERCOT": _tract37("Oncor Electric Delivery Company LLC", -97.45, 31.05),
+        "SPP": _tract37("Southwestern Public Service Co", -101.9, 35.3, "Potter"),
+        "MISO": _tract37("Entergy Texas Inc", -94.1, 30.1, "Jefferson"),
+        "WECC": _tract37("El Paso Electric Co", -106.3, 31.8, "El Paso")}
+_day37 = lambda d: _mock37.patch.dict(os.environ, {"ACRE_TODAY": d})
+with _day37("2026-12-30"):
+    _st37 = {g: next(s for s in _tl37.build(r, _dc37)["steps"] if s["key"] == "large_load") for g, r in _T37.items()}
+    _tv37 = {g: _tl37.build(r, _dc37)["verdict"] for g, r in _T37.items()}
+_ercot37 = _st37["ERCOT"]
+check(tuple(_ercot37["months"]) == (16.0, 25.0, 37.0)
+      and "one not filed by July 24, 2026 waits for the next" in _ercot37["basis"]
+      and "signs by December 7, 2027" in _ercot37["basis"] and "16 TAC 25.194" in _ercot37["authority"]
+      and "last read" not in _ercot37["basis"]
+      and "ERCOT large-load interconnection (150 MW) and the TSP's studies" in _tv37["ERCOT"],
+      f"on ERCOT's grid the step waits for the next batch, and the verdict spells ERCOT and MW as they are written "
+      f"({_ercot37['basis']})")
+check(all(tuple(_st37[g]["months"]) == (12.0, 24.0, 36.0)
+          and _st37[g]["label"].startswith("Large-load interconnection (150 MW)")
+          and "ERCOT's batches do not apply" in _st37[g]["basis"]
+          and "ERCOT" not in _st37[g]["label"] + _st37[g]["authority"]
+          for g in ("SPP", "MISO", "WECC"))
+      and "the Southwest Power Pool" in _st37["SPP"]["authority"] and "50 MW and more" in _st37["SPP"]["basis"]
+      and "MISO" in _st37["MISO"]["authority"] and "Southwest" not in _st37["MISO"]["basis"] + _st37["WECC"]["basis"],
+      "outside ERCOT the step is the utility's own study on a planning range, with its grid's operator, and names no "
+      "batch")
+with _day37("2027-10-01"):
+    _late37 = next(s for s in _tl37.build(_T37["ERCOT"], _dc37)["steps"] if s["key"] == "large_load")
+check("the batch of summer 2028" in _late37["basis"] and _late37["basis"].count("(last read December 30, 2026)") == 2,
+      f"a fact nobody has read since its day is told with the day it was read ({_late37['basis']})")
+
+with _day37("2026-12-30"):
+    _maybe37 = [next(s for s in _tl37.build(_tract37(u, lon, lat, c), _dc37)["steps"] if s["key"] == "large_load")
+                for u, lon, lat, c in (("South Plains Electric Coop Inc", -102.1, 33.6, "Hockley"),
+                                       ("Rita Blanca Electric Coop, Inc", -102.5, 36.1, "Dallam"))]
+check(_maybe37[0]["label"].startswith("ERCOT") and not _maybe37[1]["label"].startswith("ERCOT")
+      and all("Which grid serves the tract is open: " in s["basis"] for s in _maybe37)
+      and "the record puts the tract on" in _maybe37[1]["basis"]
+      and not any("is open" in s["basis"] for s in _st37.values()),
+      f"where the record does not settle the grid the step says so, on either side ({_maybe37[1]['basis']})")
+_edge37 = [_ll37.late("halt", _D37(2027, 1, d)) for d in (19, 20)]
+check(_edge37 == [False, True], "a fact is fresh on the day by which it is to be read again, and late on the next")
+
+# ---- the readiness read: the State's terms on ERCOT's grid alone, and nothing of them in the score
+_say37b = {}
+for _g37b, _r37b in _T37.items():
+    with _day37("2026-12-30"):
+        _say37b[_g37b] = _rd37.power_readiness(_r37b, _dc37)
+_e37 = _say37b["ERCOT"]
+check(_e37["facts"][-1].startswith("before ERCOT studies a load of 75 MW and more the State asks for a deed, a lease "
+                                   "or a signed option on the land, $100,000 for the study, $50,000 a megawatt as "
+                                   "security, and the volume")
+      and any("queue position: one not filed by July 24, 2026 waits for Batch 1, in summer 2027" in x
+              for x in _e37["confirm"])
+      and len({v["score"] for v in _say37b.values()}) == 1
+      and not any("25.194, in effect" in x for g in ("SPP", "MISO", "WECC") for x in _say37b[g]["facts"])
+      and not any(_re37.search(r"Batch 1|ERCOT's regional", x) for g in ("SPP", "MISO", "WECC")
+                  for x in _say37b[g]["confirm"]),
+      f"what the State asks before a study stands behind the tract's own facts, on ERCOT's grid alone, and moves no "
+      f"score ({_e37['facts'][-1]})")
+check(_e37["estimates"][-1].startswith("the State's security for 150 MW comes to $7.5 million, posted before the "
+                                       "study; 20% of it is kept")
+      and not any("security" in x for g in ("SPP", "MISO", "WECC") for x in _say37b[g]["estimates"])
+      and _ll37.security(_T37["SPP"], 150.0) is None and _ll37.security(_T37["ERCOT"], 40.0) is None,
+      f"what the security comes to for the load is told beside it ({_e37['estimates'][-1]})")
+_mine37 = _rd37.readiness(_T37["ERCOT"], dict(_dc37, load_mw=8771.0, water_afy=23451.0))
+check(not _re37.search(r"8,?771|23,?451", " ".join(_mine37["facts"])) and "8,771 MW" in " ".join(_mine37["estimates"]),
+      "no fact names the load or the water the client screens for: a search shows the facts to its consultant too")
+_plan37 = {g: [x for x in v["confirm"] if "planned upgrades on this line" in x] for g, v in _say37b.items()}
+check([len(x) for x in _plan37.values()] == [1] * 4 and "ERCOT's regional transmission plan" in _plan37["ERCOT"][0]
+      and "the Southwest Power Pool's transmission plan" in _plan37["SPP"][0]
+      and "MISO's transmission plan" in _plan37["MISO"][0]
+      and "the utility's own transmission plan" in _plan37["WECC"][0],
+      f"each grid's own plan is the one to read ({_plan37})")
+_tp37 = {g: [f for f in _rd37.power_readiness(dict(r, **{"parcel.grid_upgrade_asof": "2026-10"}), _dc37)["facts"]
+             if "no planned or future ERCOT" in f] for g, r in _T37.items()}
+check(all(len(v) == 1 for v in _tp37.values()) and _tp37["ERCOT"][0].endswith("(TPIT 2026-10)")
+      and _tp37["SPP"][0].endswith("the tract is on the Southwest Power Pool's grid, whose own projects are not in "
+                                   "that list"),
+      f"that no project of ERCOT's stands near says little on another grid, and the read says so ({_tp37['SPP']})")
+_sm37 = [_rd37.power_readiness(r, dict(_dc37, load_mw=40.0)) for r in _T37.values()]
+check(not any("large-load" in x or "before ERCOT studies" in x or "which grid" in x for v in _sm37
+              for x in v["confirm"] + v["facts"]),
+      "a load under 75 MW is asked none of it")
+_open37 = _rd37.power_readiness(_tract37("South Plains Electric Coop Inc", -102.1, 33.6, "Hockley"), _dc37)["confirm"]
+check(sum(x.startswith("which grid would serve the tract: ") for x in _open37) == 1,
+      f"an open grid is asked ({_open37})")
+
+# ---- a State halt that was announced, and a county's own rules
+with _day37("2027-01-19"):
+    _h37 = [_ll37.halt()]
+with _day37("2027-01-20"):
+    _h37 += [_ll37.halt()]
+check("has been announced for after January 19, 2027" in _h37[0] and "no order is out" in _h37[0]
+      and "no order is out" not in _h37[1] and "whether a State halt on data center approvals is in force" in _h37[1],
+      f"the halt is told as announced until its day, and as a question from then on ({_h37[1]})")
+
+
+def _dev37(rec, use="data_center"):
+    with _day37("2026-12-30"):
+        return _rd37.development_readiness(rec, dict(_rd37.TARGETS[use], use=use))
+
+
+_A37 = _tract37("San Bernard Electric Coop, Inc", -96.3, 29.9, "Austin")
+_H37 = _tract37("United Electric Coop Service Inc", -97.8, 32.4, "Hood", **{"parcel.gross_acres": 400.0})
+_B37 = _T37["ERCOT"]
+_dv37 = {k: _dev37(r) for k, r in (("Austin", _A37), ("Hood", _H37), ("Bell", _B37))}
+_in37 = {k: _dev37(r, "industrial") for k, r in (("Austin", _A37), ("Hood", _H37), ("Bell", _B37))}
+check(round(_dv37["Bell"]["score"] - _dv37["Austin"]["score"], 6) == 25.0
+      and round(_dv37["Bell"]["score"] - _dv37["Hood"]["score"], 6) == 10.0
+      and _dv37["Austin"]["penalties"] == ["Austin County's moratorium on data centers, in force since July 27, 2026: "
+                                           "no construction and no permit until its review is done"]
+      and any("40 of these 400 acres" in p and "5.3(F)" in p for p in _dv37["Hood"]["penalties"])
+      and any("concept plan for a data center" in x for x in _dv37["Hood"]["confirm"])
+      and any("vote on it December 13, 2027" in x for x in _dv37["Austin"]["facts"])
+      and _ll37.unknown({"county": "Bell County"}) in _dv37["Bell"]["confirm"]
+      and _ll37.unknown(_B37).startswith("whether Bell County has rules of its own on data centers — only Austin's "
+                                         "and Hood's are on file here")
+      and not _dv37["Bell"]["penalties"] and all(any("State halt" in x for x in v["confirm"]) for v in _dv37.values()),
+      f"a data center meets Austin County's moratorium and Hood County's ten percent, and elsewhere the question "
+      f"whether the county has a rule ({_dv37['Austin']['penalties']}, {_dv37['Hood']['penalties']})")
+check(len({v["score"] for v in _in37.values()}) == 1
+      and not any("data center" in x for v in _in37.values() for k in ("facts", "penalties", "confirm") for x in v[k]),
+      "an industrial site is told none of it")
+_town37 = _dev37(dict(_A37, **{"parcel.in_city": "Sealy"}))
+_etj37 = _dev37(dict(_H37, **{"parcel.etj_of": "Granbury"}))
+check(_ll37.county({"parcel.county": "HOOD COUNTY"}, 400.0) == _ll37.county(_H37, 400.0)
+      and "of these" not in _ll37.county(_H37, 1.0)["penalties"][0]
+      and not _town37["penalties"] and not any("County has rules" in x for x in _town37["confirm"])
+      and any("10% of a data center's tract" in p for p in _etj37["penalties"]),
+      "a county's rules end at a city's limits, and hold in its outer area")
+_full37 = {k: _rd37.readiness(r, _dc37) for k, r in (("Austin", _A37), ("Bell", _B37), ("Hood", _H37))}
+check(_full37["Bell"]["verdict"] == "LIKELY GO" and _full37["Austin"]["readiness"] >= 70
+      and _full37["Austin"]["verdict"] == "INVESTIGATE"
+      and "moratorium on data centers" in _full37["Austin"]["reasons"][-1]
+      and _full37["Austin"]["decisive"][0]["kind"] == "hard"
+      and "moratorium" in _full37["Austin"]["decisive"][0]["finding"]
+      and _full37["Hood"]["decisive"][0]["kind"] == "hard" and "10%" in _full37["Hood"]["decisive"][0]["finding"],
+      f"no site is a likely go while its county's halt stands, and the halt is named first "
+      f"({_full37['Austin']['reasons']})")
+_dark37 = _rd37.readiness({"parcel.county": "Austin"}, _dc37)
+check(_dark37["verdict"] == "INVESTIGATE" and _dark37["reasons"][0] == "too few components measured to say"
+      and "moratorium on data centers" in _dark37["reasons"][-1],
+      f"a site of which nothing is measured names it too ({_dark37['reasons']})")
+with _day37("2026-12-30"):
+    _tA37, _tH37, _tB37 = (_tl37.build(r, _dc37) for r in (_A37, _H37, _B37))
+    _tI37 = _tl37.build(_A37, dict(_rd37.TARGETS["industrial"], use="industrial"))
+_stp37 = lambda t, k: next((s for s in t["steps"] if s["key"] == k), None)
+check(tuple(_stp37(_tA37, "county")["months"]) == (11.5, 15.0, 27.0) and "county" in _stp37(_tA37, "plat")["depends_on"]
+      and _stp37(_tA37, "plat")["start"] == 15.0 and "county" in _stp37(_tA37, "civil")["depends_on"]
+      and tuple(_stp37(_tH37, "county")["months"]) == (3.0, 6.0, 12.0)
+      and "public hearing" in _stp37(_tH37, "county")["authority"]
+      and _stp37(_tB37, "county") is None and _stp37(_tI37, "county") is None,
+      "the county's plat waits for Austin County's own dates and for Hood County's concept plan; no other tract has "
+      "the step")
+with _day37("2028-04-15"):
+    _past37 = _stp37(_tl37.build(_A37, _dc37), "county")
+check(tuple(_past37["months"]) == (1.0, 1.0, 13.0) and "last read December 30, 2026" in _past37["basis"],
+      f"past those dates the step stays, short, with the day the county's papers were read ({_past37['basis']})")
+
+# ---- whom each open question goes to, and the letter to the utility
+_site37 = lambda r, d: {"county": r["parcel.county"], "apn": "T37", "target": _dc37,
+                        "sections": {"power": {"confirm": []}},
+                        "overview": {"electric_utility": r["parcel.electric_utility"], "lat": r["location.lat"],
+                                     "lon": r["location.lon"], "acres": 400.0, "in_city": d, "etj_of": "NONE",
+                                     "grid_hv_kv": 345.0, "substation_m": 2900.0, "gcd": "Example GCD",
+                                     "sewer_ccn": "Example WSC"}}
+_whom37 = []
+for _r37c in (_A37, _H37, _B37, _T37["SPP"], _T37["WECC"],
+              _tract37("South Plains Electric Coop Inc", -102.1, 33.6, "Hockley")):
+    with _day37("2026-12-30"):
+        _lines37 = _rd37.power_readiness(_r37c, _dc37)["confirm"] + _rd37.development_readiness(_r37c, _dc37)["confirm"]
+    _ov37 = _site37(_r37c, "NONE")["overview"]
+    _whom37 += [(x, _rs37.classify(x, _ov37, "development")["authority"]) for x in _lines37
+                if _re37.search(r"data center|large-load|which grid|planned upgrades|moratorium", x)]
+_to37 = {("State halt",): "the Governor's office, the Public Utility Commission and TCEQ",
+         ("County has rules", "concept plan", "moratorium still"):
+         "the county (commissioners court and development office)",
+         ("ERCOT's regional",): "ERCOT (the Regional Transmission Plan and the TPIT report)",
+         ("Pool's transmission plan", "own transmission plan"): "the grid operator the line names, or the utility"}
+_util37 = {r["parcel.electric_utility"] for r in (_A37, _H37, _B37, _T37["SPP"], _T37["WECC"])}
+_util37 |= {"South Plains Electric Coop Inc"}
+_off37 = [(x[:60], a) for x, a in _whom37
+          if a != next((v for k, v in _to37.items() if any(w in x for w in k)), None)
+          and not (_re37.search(r"large-load|which grid", x) and a in _util37)]
+check(len(_whom37) >= 20 and not _off37,
+      f"each of the {len(_whom37)} open questions goes to who can answer it, a county's moratorium not to the water "
+      f"district and its concept plan not to the sewer provider ({_off37})")
+_zoned37 = [{"id": 1, "kind": "zoning", "status": "verified", "authority": "The city",
+             "summary": "zoning: verified — a mill district"}]
+_left37 = [q for q in _rs37.merge([dict(_rs37.classify(x, _site37(_B37, "NONE")["overview"], "development"), key=x,
+                                        question=x) for x, _ in _whom37], _zoned37, [], [])
+           if _re37.search("County has rules|concept plan|moratorium still", q["question"])]
+check(len(_left37) >= 3 and all(q["status"] == "unknown" and not q.get("answer") for q in _left37),
+      f"a city's answer on its zoning settles none of the {len(_left37)} questions on the county's rules")
+with _day37("2026-12-30"):
+    _lt37 = {g: _vf37.letter("power", _site37(r, "NONE"), r["parcel.electric_utility"], "capacity")
+             for g, r in _T37.items()}
+    _two37 = _vf37.letter("power", _site37(_tract37("South Plains Electric Coop Inc", -102.1, 33.6), "NONE"), "x",
+                          "capacity")
+    _low37 = _ll37.letter(_T37["ERCOT"], 40.0)
+check("(ERCOT TPIT)" in _lt37["ERCOT"] and "in which batch study" in _lt37["ERCOT"]
+      and "16 TAC 25.194" in _lt37["ERCOT"]
+      and not any(_re37.search(r"ERCOT|25\.194", _lt37[g]) for g in ("SPP", "MISO", "WECC"))
+      and "your own large-load study or the Southwest Power Pool's" in _lt37["SPP"]
+      and "on which grid the meter would lie" in _two37 and "on which grid" not in _lt37["ERCOT"]
+      and "a later phase of it" in _low37 and "July 24" not in _low37,
+      "the letter asks the utility about ERCOT's batch on ERCOT's grid alone, about its own study elsewhere, and first "
+      "for the grid where that is open")
+_zl37 = {c: _vf37.letter("zoning", _site37(_A37, c), "x", "y") for c in ("NONE", "Sealy")}
+check("any moratorium that would hold up an application" in _zl37["NONE"] and "zoning district" not in _zl37["NONE"]
+      and "the current zoning district" in _zl37["Sealy"],
+      "a county is asked for its rules, orders and moratoria, and a city for its zoning")
+
+# ---- a search row is read as its own page is: the index has the county under `county`, and its column `parcel.county`,
+# which the engine asks, is empty in every county's file. Middle Trinity GCD allows new wells in Bosque County a third
+# of what it allows elsewhere, so 600 acres there fall short of the target, and did not in a search until 2026-12-30.
+import duckdb as _dk37
+import pyarrow as _pa37
+import criteria as _cr37
+_M37 = _tract37("Oncor Electric Delivery Company LLC", -97.65, 31.9, "Bosque", **{"parcel.gcd": "Middle Trinity GCD"})
+_rows37 = [dict({k: v for k, v in r.items() if isinstance(v, (int, float, str))},
+                **{"county": r["parcel.county"], "apn": "T37", "parcel.gross_acres": 600.0, "parcel.county": None,
+                   "parcel.acquisition_acres": 600.0, "parcel.protected_area_kind": "none", "parcel.growth_score": 1.0})
+           for r in (_A37, _M37)]
+
+
+def _tells37(r):
+    return (r["readiness"], r["verdict"], r["reasons"], r["penalties"][:4], r["facts"][:6])
+
+
+with _day37("2026-12-30"):
+    _page37 = {r["county"]: _tells37(_rd37.readiness({k: v for k, v in dict(r, **{"parcel.county": r["county"]}).items()
+                                                      if v is not None}, _dc37)) for r in _rows37}
+    _blank37 = _tells37(_rd37.readiness({k: v for k, v in _rows37[1].items() if v is not None}, _dc37))
+_got37 = {}
+for _said37 in ("data center on 100 to 1,000 acres in Austin or Bosque County",
+                "develop and sell lots on 100 to 1,000 acres in Austin or Bosque County"):
+    _p37c = _cr37.parse(_said37)
+    _p37c["use"] = "data_center"
+    _col37 = (_cr37.STRATEGIES.get(_p37c.get("strategy") or "") or ("",))[0]
+    _score37 = {_col37: 70.0, _col37 + "_gates_passed": True} if _col37 else {}
+    _con37 = _dk37.connect()
+    _con37.register("parcels", _pa37.Table.from_pylist([{**r, **_score37} for r in _rows37]))
+    with _day37("2026-12-30"):
+        _f37 = _cr37.funnel(_p37c, _con37)
+    _con37.close()
+    _got37[bool(_col37)] = {x["county"]: _tells37(dict(x, facts=x["highlights"])) for x in _f37["qualified_rows"]}
+check(set(_got37) == {True, False} and all(v == _page37 for v in _got37.values())
+      and "Austin County's moratorium on data centers" in _page37["Austin"][2][-1]
+      and _blank37[0] > _page37["Bosque"][0],
+      f"a row of either search is read with its county, as the tract's own page reads it (in Bosque County "
+      f"{_page37['Bosque'][0]}, and {_blank37[0]} where no county was named)")
+
+# ---- the spot check scans what the engine says, for each use and with the tract's county: it had read "components",
+# which holds each one's score alone, so no line of the engine was scanned until 2026-12-30
+import spotcheck as _sp37
+import industrialscore as _is37
+_eng37 = _sp37._engine_lines("Austin", {k: v for k, v in _A37.items() if k != "parcel.county"})
+check({w.split(".")[0] for w, _ in _eng37} == {f"readiness:{u}" for u in _rd37.TARGETS} and len(_eng37) >= 100
+      and any("Austin County's moratorium on data centers" in t for _, t in _eng37)
+      and not any(t.startswith("RAISED") for _, t in _eng37),
+      f"the spot check scans the readiness engine's own lines for every use ({len(_eng37)} of one tract)")
+_pgma37 = _rd37.readiness(dict(_B37, **{"parcel.pgma": "North-Central  - Trinity Example Aquifer PGMA"}), _dc37)
+check(any(x.startswith("North-Central - Trinity Example") for x in _pgma37["facts"])
+      and not any("  " in x for c in _pgma37["detail"].values() for k in ("facts", "estimates", "confirm", "penalties")
+                  for x in c[k]), "a name's runs of spaces do not reach a readiness line")
+_mom37 = {"parcel.growth_score": 50.0, "parcel.in_city": "NONE", "parcel.etj_of": "NONE", "parcel.city_50k": "Example"}
+_shed37 = [next(x for x in _is37.score_momentum(dict(_mom37, **{"parcel.city_50k_m": m})).drivers if "labour shed" in x)
+           for m in (0.0, 700.0, 900.0, 16000.0)]
+check([x.split(" — ")[0] for x in _shed37] == ["Example less than a mile away"] * 2 + ["Example 1 mi",
+                                                                                       "Example 10 mi"],
+      f"a tract beside a city is not told that the city is 0 mi away ({_shed37})")
 
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates

@@ -127,8 +127,9 @@ commercial 0.25 each, water 0.22); land investment 100–5,000 ac (commercial 0.
 planning rule: ≥100 MW → 345 kV, ≥20 MW → 138 kV, ≥5 MW → 69 kV. LIKELY NO-GO is triggered by a floodway, flooding,
 public land or conservation easement, power readiness under 30 for a data-center or industrial load, water readiness
 under 25 for a data center, or a land fit under 40. LIKELY GO needs readiness ≥ 70, no measured component under 45 and
-at least 70% of inputs measured. The success probability is a placeholder until the outcome dataset holds enough
-recorded diligence outcomes (200) to fit one, and says so.
+at least 70% of inputs measured; no data center is one while its county's moratorium stands. A county's moratorium costs
+the development score 25 points, a cap on what may be built 10 (`largeload.py`). The success probability is a
+placeholder until the outcome dataset holds enough recorded diligence outcomes (200) to fit one, and says so.
 
 **The criteria funnel** (`criteria.py`): a plain-language profile ("200–600 acres within 3 miles of 345 kV, under 5%
 floodplain, interstate within 15 miles, outside city limits, 150 MW data center") is parsed by a rule-based reader (an

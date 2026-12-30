@@ -1,0 +1,287 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Hood County Development Rules and Regulations, Section I, Development Permit Regulations, amended March 10,
+           2026: what they ask of a data center
+Served at: https://hoodcounty.texas.gov/Section%201%20dev%20permit%20regs%20revised%202026-3-10.pdf?t=202604131230080
+Read on:   2026-12-29: 84 pages, 851,094 bytes
+sha256:    0652ab8c16810bee6de787059d96205c239b6aed5ac0637cc772832889d40d27
+Not here:  everything else, the lot sizes, floodplains, roads, drainage and septic rules among it.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 1 ------------------------------------------------------------
+        HOOD COUNTY
+        DEVELOPMENT
+
+    RULES AND REGULATIONS
+
+          SECTION I
+DEVELOPMENT PERMIT REGULATIONS
+
+     AMENDED MARCH 10, 2026
+
+---- page 5 (1) ------------------------------------------------------------
+Section 1.3   Applicability. The Hood County Development Permit Regulations apply to every new
+              development within the unincorporated portions of Hood County, including expressly
+              land located within the extraterritorial jurisdiction of the County’s municipalities as may
+              now exist or be expanded in the future, except to those applications for new
+              development that are expressly exempted herein.
+
+---- page 10 (6) ------------------------------------------------------------
+4.    AI Data Center – a data center of at least 1,000 square feet of space in a single
+      building or portion of building(s), that houses specific information technology (IT)
+      infrastructure needed to train, deploy, and deliver artificial intelligence (AI)
+      applications and services. It has advanced computing , networking and storage
+      capabilities to handle AI workloads.
+
+---- page 11 (7) ------------------------------------------------------------
+20.   Data Center – at least 1,000 square feet of space in a single building or portion of
+      building(s), which contains computers, servers, supporting equipment, and other
+      organized assembly of hardware or software that are designed to centralize the
+      storage, management, or dissemination of data and information, environmentally
+      control structures or facilities that provide the infrastructure for housing the
+      equipment, such as raised flooring, electricity supply, communication and data
+      lines, internet access, cooling, security and fire suppression and any building
+      housing the forgoing.
+
+---- page 21 (17) ------------------------------------------------------------
+A.    General requirement. No development permit application shall be accepted for
+      filing, reviewed or decided until a concept plan first has been approved in
+      conformity with these Regulations and has not expired.
+
+---- page 23 (19) ------------------------------------------------------------
+21.   Additional Concept Plan Checklist Items related to Data Centers, AI Data
+      Centers, Power Plants, Battery Storage Facilities, Crypto Mining Facilities
+      and any other large industrial user as deemed appropriate by the Director of
+      Development or the Commissioners Court.
+
+  a.       Comprehensive Drainage Plan. Sections 6.2(E) and 6.8(A) of the
+  Regulations require that a comprehensive drainage plan for the ultimate
+  development of all property subject to the plan be prepared and submitted with
+  the Concept Plan. The requirements of this plan are outlined in the referenced
+  section.
+
+  b.       Water Quality District. Section 5.1(B) and 5.2(A) of the Regulations
+  provides the purpose of the Water Quality District is to preserve the quality and
+  quantity of the County’s water resources (i) to prevent further pollution of the
+  specific water bodies, (ii) to provide areas for coordinated growth and
+  development, (iii) to assure that development within such areas are served by
+  adequate levels of public facilities, and (iv) to enhance recreational
+  opportunities associated with lakes, rivers, and streams within the County for
+  residents of the County and for citizens of the State of Texas who utilize them.
+  Demonstrate how the scope of the project within the Water Quality District is in
+  compliance with the associated development restrictions, including low
+
+---- page 24 (20) ------------------------------------------------------------
+                      intensity development and the protection of the natural features that protect
+                      the river. Provide the Water Quality District boundaries as noted on the
+                      Development District Map, along with a marking for the one percent (1%)
+                      Annual Change Special Flood Hazard Area, and the setback line described in
+                      Texas Administrative Code, Title 30, Ch 285 for on-site sewage facilities. If the
+                      project includes a pipeline(s) running under the Brazos River, provide
+                      confirmation that such a line(s) is compliant with Brazos River Authority
+                      Regulations.
+
+                      c.      Rural Land District. Section 4.2(F)(2) and 5.2(C) of the Regulations
+                      provides the purpose of the Rural Land District is “to conserve the rural
+                      character of development in Hood County and to enhance the quality of life for
+                      residents in such areas.” Demonstrate how the project will protect the rural
+                      character of the Rural Land District, including greater detail on the proposed
+                      fencing along with any proposed screening, landscaping, berms, etc.
+
+                      d.      Wastewater Treatment Plant. Pursuant to 4.2(F)(3) and Section 5.3(F)
+                      of the Regulations, where a project is served by an on-site sewage facility,
+                      including a wastewater treatment plant, the applicant must demonstrate that
+                      the proposed use does not generate wastewater greater than can be
+                      accommodated. To evaluate the potential impact to the watershed and in
+                      accordance with Chapter 245, Texas Local Government Code, provide the
+                      standard of treated water from the wastewater facility, and confirmation that
+                      such standard will comply with or be exempt from the TCEQ’s Texas Pollutant
+                      Discharge Elimination System as well as the disposal plan for any sludge.
+                      Provide satisfactory information on the quantity of wastewater discharge,
+                      including compliance with any applicable TCEQ Total Maximum Daily Loads and
+                      TCEQ conditional approval of the wastewater facility or demonstration of a
+                      conditional no-exposure exclusion. In districts where centralized wastewater is
+                      required, provide a letter of approval from centralized wastewater providers.
+
+                      e.      On-Site Power Plants. Pursuant to 4.2(F)(3) of the Regulations, the
+                      project must be supported by adequate levels of public facilities and services.
+                      Without adequate power from public sources, the project proposes an on-site
+                      power generation facility. This facility, which will be permitted by the State of
+                      Texas, must also meet the development requirements of the Regulations,
+                      including the approval criteria for a Concept Plan. Provide a complete Concept
+                      Plan for each of the on-site gas turbines and battery energy storage facilities
+                      pursuant to Section 4.3 of the Regulations.
+
+                      f.      Water Facilities. Section 6.2(B) of the Regulations requires all
+                      developments be connected to either an authorized public water system which
+                      is capable of providing water for health and emergency purposes, including
+                      adequate fire protection, or to an approved well. Provide a demonstration of
+                      the water needs for the Project, including the needs created by the on-site
+                      power plant, and a demonstration of adequate water resources committed to
+                      the project to meet such needs, along with a TCEQ conditional approval of any
+                      water facility or demonstration of a conditional no-exposure exclusion. In
+
+SECTION I - DEVELOPMENT PERMIT REGULATIONS     Page 20
+
+---- page 25 (21) ------------------------------------------------------------
+                      districts where centralized water is required, provide a letter of approval from
+                      centralized water provider. In districts where centralized water is not required,
+                      provide a letter of approval from the Upper Trinity Groundwater Conservation
+                      District for the usage proposed.
+
+                      g.        Protection of the Physical Environment. Section 4.2(F)(4) of the
+                      Regulations requires a finding that the project will not adversely affect the
+                      physical environment, and particularly the water quality of the County’s
+                      resources. Provide evidence, to include (i) the Comprehensive Drainage Plan,
+                      (ii) compliance with the requirements of the Upper Trinity Ground Water
+                      Conservation District’s requirements for protecting the underlying aquifers and
+                      groundwater from contamination, (iii) compliance with the requirements of any
+                      applicable Watershed Protection Plans and Source Water Protection Plans, (iv)
+                      compliance with the requirements of all TCEQ and EPA permits and
+                      requirements, including air quality permitting, (v) any known endangered
+                      species on the project site or affected by the project plans, (vi) projected noise
+                      levels from the project’s facilities and any plan to mitigate noise impacts on the
+                      wildlife in the area, (vii) projected light and noise emissions from the project’s
+                      facilities and any plan to mitigate light impacts on wildlife and migrating species
+                      in the area, and (viii) any other evidence that the project will not adversely
+                      affect the physical environment.
+
+                      h.        Protection of Adjacent Land Uses. Section 4.2(F)(5) of the Regulations
+                      requires a finding that the project will not adversely affect adjacent land uses.
+                      Provide (i) a map showing the project site and all adjacent land owners and uses
+                      within the Rural Land District, including distance to the project’s facilities, (ii)
+                      letters, if any, from any adjacent land owners that agree the project will not
+                      impact their use, (iii) a map of the project site showing protected open-space
+                      buffers and any screens, fencing, berms, or other protections transitioning from
+                      industrial use to rural use (this may be captured in item 2 above), (iv) a
+                      preliminary traffic impact analysis for the project, during construction and after,
+                      addressing County approved assumptions directly impacting adjacent land uses
+                      and traffic safety, specifically on narrow roadways, to include access to all
+                      components of the proposed project by emergency services vehicles; (v) provide
+                      a Comprehensive Drainage Plan, (vi) projected noise levels from the project’s
+                      facilities and any plan to mitigate noise impacts on adjacent land uses, (vii)
+                      projected light emissions from the project’s facilities and any plan to mitigate
+                      light impacts on adjacent land uses, (viii) a construction worker lodging plan, (ix)
+                      a construction worker parking plan and (x) any other evidence that the project
+                      will not adversely affect adjacent land uses.
+
+                      i.        Battery Energy Storage Systems. Provide a description of how the
+                      facility will implement state adopted National Fire Protection Agency (NFPA) fire
+                      codes as it relates to energy storage systems. Provide a description of the
+                      energy storage technologies intended for use, including size, quantity,
+                      chemistry, decommissioning, recycling, and financial assurance for removal of
+                      all infrastructure and site restoration. This description should also include an
+
+SECTION I - DEVELOPMENT PERMIT REGULATIONS     Page 21
+
+---- page 26 (22) ------------------------------------------------------------
+           emergency response plan related to fire, explosion and toxic gas release within
+           a 10-mile radius.
+
+           j.       Lone Star Infrastructure Protection Act, Prohibition on Contracts and/or
+           Agreements with Certain Foreign-owned Companies with Critical Infrastructure
+           (Government Code, Chap. 2275; Bus. & Comm. Code, Chap. 117). To the extent
+           the site(s) are tied to critical infrastructure of the United States, provide a letter
+           of assurance that no remote or direct materials and components, labor,
+           equipment, software, facilities, or funding will be utilized with ties to China,
+           Russia, Iran, North Korea or any country that may be designated by the
+           Governor. Provide certification on the concept plan that the project will be in
+           compliance with the Lone Star Infrastructure Protection Act.
+
+           k.       Decommissioning. In order to preserve the rural character of the land
+           and to preserve the quality and quantity of the County’s water resources,
+           provide a description of the project’s decommissioning plan after the lifespan of
+           the facility is complete, including, decommissioning of equipment, recycling of
+           materials, and financial assurance for removal of all infrastructure and
+           restoration of the site to its original state. If the site includes battery energy
+           storage, the decommissioning plan must comply with Utilities Code, Chap. 303.
+
+E.    Approval Procedure
+
+      1.       Report of Director. Upon receipt of a complete application for approval of a
+               concept plan, the Director of Development shall conduct a technical review
+               of the application and shall make a recommendation to the Commissioners’
+               Court as to whether the application is in compliance with these Regulations.
+               In the event that the Commissioners’ Court has delegated authority to make
+               a recommendation concerning the concept plan to the Development
+               Commission, or if the applicant has requested a special exception, the
+               Director shall first present his report to the Commission concerning the
+               application or special exception.
+
+      2.       Development Commission Recommendation. In the event that the
+               Commissioners’ Court has delegated authority to make a recommendation
+               concerning the concept plan to the Development Commission, or the
+               applicant has requested a special exception, the Commission shall review
+               the application or request for special exception at a public meeting and
+               forward its recommendation to the Commissioners’ Court concerning the
+               same.
+
+      3.       Hearing and Notice. The Commissioners’ Court shall conduct a public
+               hearing concerning the concept plan and shall cause to be published notice
+               of such hearing setting forth the date, time, place and purpose of such
+               hearing, the name of the applicant, and identification of the subject
+               property once in a newspaper of general circulation within the County, at
+               least fifteen (15) days before the date set for the hearing. Notice of the
+
+---- page 27 (23) ------------------------------------------------------------
+            hearing shall be posted on the property to be developed in accordance with
+            County rules.
+
+      4.    Decision by the Court. The Commissioners’ Court shall determine whether
+            to approve, approve with conditions, or disapprove the concept plan
+            application based on the criteria contained in Subsection F. The Court also
+            shall finally decide whether a special exception to the concept plan
+            requirements should be granted. The Court may impose such conditions on
+            approval of the concept plan as are reasonably necessary to assure that the
+            plan is consistent with the goals and policies in the Hood County Strategic
+            Plan and the requirements of these development permit regulations.
+
+F.    Approval Criteria. The Commissioners’ Court shall determine whether the
+      concept plan should be approved, approved with conditions, or denied based
+      upon the following standards:
+
+      1.    The concept plan is consistent with the Hood County Strategic Plan and, for
+            land within the extraterritorial jurisdiction of any municipality in the County,
+            with any applicable comprehensive plan of such municipality.
+
+      2.    The concept plan conforms with the land use district regulations and
+            standards set forth in Article V.
+
+      3.    Development subject to the concept plan, is supported by adequate levels
+            of public facilities and services that are to be provided to each phase of the
+            development in a timely manner under standards set forth in Article VI of
+            these development permit regulations.
+
+      4.    Development subject to the concept plan will not adversely affect the
+            physical environment and, in particular, the water quality of the County’s
+            water resources.
+
+      5.    Development subject to the concept plan will not adversely affect adjacent
+            land uses.
+
+      6.    Development subject to the concept plan will not create a public safety
+
+[…]
+H.    Expiration of Concept Plan and Extension. The concept plan shall expire within
+      two (2) years from the date of approval unless a complete application for approval
+      of a plat or infrastructure development plan has been submitted within such
+
+---- page 31 (27) ------------------------------------------------------------
+17. Additional Site Development Plan Checklist Items related to Data Centers, AI
+Data Centers, Power Plants, Battery Storage Facilities, Crypto Mining Facilities
+and any other large industrial user as deemed appropriate by the Director of
+
+---- page 43 (39) ------------------------------------------------------------
+For all data centers, AI data centers and cryptocurrency mining facility uses: a
+maximum of ten percent (10%) of the parcel, tract, or lot shall be covered by
+buildings, structures, power plants, or wind turbines, inclusive of parking and
+other paved areas.
+
+Where such uses are to be served by on-site sewage facilities: the applicant must
+demonstrate to the Director of Environmental Health that the proposed use does
+not generate wastewater greater than can be accommodated. The Director of
+Environmental Health will review and inspect the final location, design,
+construction, extension, size, and installation of the proposed sewage disposal
+system and determine if it is compliance with Hood County’s Onsite Sewage
+Facility Order. In all cases, the total area available for sewage disposal must be no
+less than two (2) times the design area of the initial system.

@@ -1,0 +1,199 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  16 Texas Administrative Code § 25.194, Large Load Interconnection Standards, in effect since October 8,
+           2026 (Project No. 58481), as the Public Utility Commission of Texas prints it
+Served at: https://www.puc.texas.gov/agency/rulesnlaws/subrules/electric/25.194/25.194.pdf
+Read on:   2026-12-30: 17 pages, 240,603 bytes
+sha256:    3d92702d818dbd05633abe84c4fa875ed638b168b1afd0077d3ed6f27d6209fb
+Not here:  the other definitions and disclosures, the terms of the standard agreement and the terms for loads of
+           ERCOT's Batch Zero.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 1 (25.194-1) ------------------------------------------------------------
+(a)     Purpose and Scope. This section sets forth the standards and criteria for an electric utility, a municipally
+        owned utility, and electric cooperative to interconnect a large load customer to the ERCOT system. Nothing
+        in this section limits the authority of a municipally owned utility or an electric cooperative to impose electric
+        service requirements for large load customers on their systems in addition to the standards adopted under this
+        section.
+
+(b)     Applicability.
+        (1)    This section applies to a large load customer that has not energized as of the effective date of this
+               section and that seeks:
+               (A)      a new interconnection at a single site that is equal to or exceeds 75 megawatts (MW);
+               (B)      an expanded interconnection at a single site that equals or exceeds 75 MW for the first
+                        time; or
+               (C)      an expanded interconnection at a single site that exceeds 75 MW and is expanding by 75
+                        MW or more; or
+               (D)      to co-locate with a generation resource.
+
+[…]
+§25.194-1                                    effective 10/08/2026
+
+---- page 2 (25.194-2) ------------------------------------------------------------
+(17)     Standard large load interconnection agreement (SLLIA) -- A commission-approved pro forma
+         agreement that is executed by a large load customer, the interconnecting DSP, and if different from
+         the interconnecting DSP, the interconnecting TSP; and that, at a minimum, complies with this
+         section.
+
+[…]
+(d)   Intermediate agreement. Before a large load customer’s interconnection request is included in an
+      interconnection study, the large load customer must execute and fund an intermediate agreement with the
+      interconnecting DSP and, if different from the interconnecting DSP, the interconnecting TSP. If the
+      interconnecting DSP and the interconnecting TSP are different entities, the intermediate agreement must
+      specifically identify each entity’s responsibilities under this section, including which entity will accept the
+      study fee and financial security from the large load customer. The intermediate agreement must meet the
+      requirements of this subsection.
+      (1)      Required disclosures.
+               (A)       Demonstration of site control.
+                         (i)      A large load customer must disclose to the interconnecting DSP or the
+                                  interconnecting TSP the type of property interest that the large load customer
+                                  holds for the proposed site of the load location. The large load customer must be
+                                  able to demonstrate control of the proposed site of the load location through
+                                  provision of one of the following legally binding property interests linking the
+                                  large load customer and the proposed site of the load location:
+                                  (I)       a lease agreement, signed and executed by the large load customer or an
+                                            affiliate of the large load customer, for one or more parcels of land
+                                            sufficient to accommodate the customer’s planned facilities at the
+                                            proposed site of the load location for a duration of at least five years from
+
+---- page 3 (25.194-3) ------------------------------------------------------------
+          the date the large load customer is expected to reach the requested peak
+          demand;
+(II)      a deed, transferring ownership to the large load customer or an affiliate
+          of the large load customer, for one or more parcels of land sufficient to
+          accommodate the customer’s planned facilities at the proposed site of the
+          load location; or
+(III)     a signed and executed agreement with an option to purchase or lease one
+          or more parcels of land sufficient to accommodate the customer’s
+          planned facilities at the proposed site of the load location. An agreement
+          with an option to lease land must obligate the large load customer to lease
+          the land for a duration of at least five years from the date the large load
+          customer is expected to reach the requested peak demand.
+
+---- page 4 (25.194-4) ------------------------------------------------------------
+(F)       Water. A large load customer must disclose to the interconnecting DSP or the
+          interconnecting TSP:
+          (i)        the anticipated volume of water needed by the large load customer or end-use
+                     customer the large load customer has contracted to host;
+          (ii)       the type of water source that will be used (e.g., potable, non-potable,
+                     groundwater);
+          (iii)      the entity that will supply water to the large load customer or end-use customer
+                     the large load customer has contracted to host (e.g., municipally owned utility,
+                     investor owned utility, self-provided);
+          (iv)       the cooling technology that will be used; and
+          (v)        any other related information.
+
+[…]
+(2)   Intermediate financial commitments and obligations. A large load customer must provide
+      satisfactory proof of financial commitment by meeting the requirements described in this
+      subsection.
+      (A)       Study fee.
+                (i)        A large load customer must pay a study fee of $100,000 to the interconnecting
+                           DSP or the interconnecting TSP for transmission studies performed by the
+                           interconnecting DSP, the interconnecting TSP, and ERCOT, as applicable.
+
+---- page 5 (25.194-5) ------------------------------------------------------------
+(iv)     The study fee is due not later than the date that the intermediate agreement is
+         executed.
+
+[…]
+      (vi)     Any unused study amount of the study fee must be returned to the large load
+               customer not later than 60 days after the conclusion of the interconnection study.
+(B)   Intermediate financial security on a dollar per MW basis. A large load customer must
+      post financial security with the interconnecting DSP or the interconnecting TSP in the
+      amount of $50,000 per MW of the requested peak demand for new interconnection requests
+      or $50,000 per MW of the incremental increase in the peak demand for expanded
+      interconnection requests. Financial security under this subsection must be posted with the
+      interconnecting DSP or the interconnecting TSP not later than the date that the intermediate
+      agreement is executed.
+
+---- page 6 (25.194-6) ------------------------------------------------------------
+(B)     Full return after collection of outstanding amounts owed. After collecting payment for
+        outstanding amounts owed, the interconnecting DSP or interconnecting TSP must return
+        to the large load customer the remaining balance of financial security under the following
+        circumstances:
+        (i)       the large load customer withdraws its requests for interconnection before ERCOT
+                  begins the interconnection study; or
+        (ii)      the large load customer is included in an interconnection study, is allocated zero
+                  MW across all study years by ERCOT, and withdraws its interconnection request
+                  before the deadline to execute a SLLIA that is set forth in subsection (f) of this
+                  section.
+(C)     Partial return after collection of outstanding amounts owed. After collecting payment
+        for outstanding amounts owed and before the interconnecting DSP or the interconnecting
+        TSP returns financial security posted by a large load customer, the interconnecting DSP or
+        interconnecting TSP must subtract 20% of the financial security associated with the
+        transmission capacity allocated by ERCOT to a large load customer that is included in an
+        interconnection study, is allocated some portion of its requested peak demand, and
+
+---- page 7 (25.194-7) ------------------------------------------------------------
+         withdraws its interconnection request before the deadline to execute a SLLIA that is set
+         forth in subsection (f) of this section.
+(D)      Option for return or credit of financial security if a SLLIA is executed. A large load
+         customer that is allocated transmission capacity that is equal to some portion of its
+         requested peak demand and executes a SLLIA may opt to have financial security that the
+         large load customer posted under an intermediate agreement either returned or credited by
+         the interconnecting DSP or the interconnecting TSP, as described in subsection (f) of this
+         section.
+(E)      Forfeiture. A large load customer that does not withdraw its interconnection request
+         before the deadline to execute a SLLIA and does not execute a SLLIA before the deadline
+         set forth in subsection (f) of this section is deemed to have forfeited any financial security
+         that the large load customer posted under an intermediate agreement.
+
+[…]
+(e)   Interconnection study.
+      (1)     Initiation of interconnection study. Not later than 60 days after an intermediate agreement is
+              executed and funded under subsection (d) of this section, the interconnecting DSP or the
+              interconnecting TSP must contact ERCOT to initiate an interconnection study, as prescribed by
+              ERCOT protocols. Notwithstanding this paragraph, ERCOT protocols may establish a process that
+              allows a large load customer to submit its interconnection request directly to ERCOT.
+
+---- page 8 (25.194-8) ------------------------------------------------------------
+(f)   SLLIA. Not later than 60 days after ERCOT issues a study report that allocates transmission capacity, the
+      large load customer must execute and fund a SLLIA with the interconnecting DSP and, if different from the
+      interconnecting DSP, the interconnecting TSP. The SLLIA must meet the requirements of this subsection.
+      The interconnecting DSP or the interconnecting TSP must cancel the interconnection request and notify
+      ERCOT of the cancellation if the large load customer fails to execute a SLLIA under this subsection.
+      (1)      Required disclosures.
+               (A)     Site control.
+                       (i)       A large load customer must disclose to the interconnecting DSP or the
+                                 interconnecting TSP the type of property interest that the large load customer
+                                 holds for the site of the load location. The large load customer must be able to
+                                 demonstrate control of the site of the load location through provision of one of the
+                                 following legally binding property interests linking the large load customer and
+                                 the site of the load location:
+                                 (I)       a lease agreement, signed and executed by the large load customer or an
+                                           affiliate of the large load customer, for one or more parcels of land
+                                           sufficient to accommodate the customer’s planned facility at the
+                                           proposed load location for a duration of at least five years from the date
+                                           that the large load customer is expected to reach the contracted peak
+                                           demand;
+                                 (II)      a deed, transferring ownership to the large load customer or an affiliate
+                                           of the large load customer, for one or more parcels of land sufficient to
+                                           accommodate the customer’s planned facility at the proposed load
+                                           location; or
+                                 (III)     a purchase and sale agreement, signed and executed by the large load
+                                           customer or an affiliate of the large load customer.
+
+---- page 10 (25.194-10) ------------------------------------------------------------
+(B)      SLLIA financial security.
+
+---- page 11 (25.194-11) ------------------------------------------------------------
+(i)      A large load customer must post financial security with the interconnecting DSP
+         or the interconnecting TSP in an amount that is the greater of:
+         (I)       $50,000 per MW of the contracted peak demand; or
+         (II)      the costs allocated to the large load customer for system upgrades as a
+                   result of a batch zero interconnection study or an interconnection study.
+
+---- page 13 (25.194-13) ------------------------------------------------------------
+(g)   Non-utilized transmission capacity.
+      (1)     Not later than 30 days after a large load customer fails, by 24 months, to satisfy a milestone in its
+              schedule for phased energization, as described in the SLLIA at the time of execution, the
+              interconnecting DSP or the interconnecting TSP must notify ERCOT of the large load customer’s
+              non-utilized capacity. The 24-month period applies to the energization schedule as a whole, and not
+              for each energization milestone individually.
+
+[…]
+(3)     Within 60 days of providing notice to ERCOT under this subsection and after applying the large
+        load customer’s financial security to any outstanding amounts owed, the interconnecting DSP or the
+        interconnecting TSP must subtract 20% of the financial security associated with the non-utilized
+        transmission capacity and then return the balance to the large load customer.

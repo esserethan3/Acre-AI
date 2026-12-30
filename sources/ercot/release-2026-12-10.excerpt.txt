@@ -1,0 +1,11 @@
+EXCERPT. Passages of the page named here, copied from it. It is not the whole page.
+
+Document:  ERCOT, news release of December 10, 2026, on its verification of the loads in Batch Zero and its report on
+           the effects of data centers
+Served at: https://www.ercot.com/news/release/12102026-ercot-publishes-data
+Read on:   2026-12-30 (a web page of 57,410 bytes)
+sha256:    3d26eeb84ce3927d905858d8a34d1ad158fd7570a9f3c5d7717427ffb5c977fe (of the page as served that day)
+Not here:  the results of the verification.
+
+ERCOT will resume work on the Batch Zero study in January and is working with stakeholders to develop a framework for
+ongoing batch study analysis on an annual cadence.

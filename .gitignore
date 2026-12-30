@@ -35,9 +35,11 @@ data/nwi/
 data/broadband/*
 !data/broadband/*.meta.json
 data/census/
-# ERCOT GIS report and EIA-860 workbooks (build_power_queue.py, build_generators.py); the meta travels
+# ERCOT GIS report and EIA-860 workbooks (build_power_queue.py, build_generators.py); the meta travels, and so do
+# the facts written by hand (*.yaml)
 data/ercot/*
 !data/ercot/*.meta.json
+!data/ercot/*.yaml
 data/eia/*
 !data/eia/*.meta.json
 # OpenStreetMap road graphs, ~1 GB statewide, rebuilt by build_roads_osm.py; the meta file is kept

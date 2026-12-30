@@ -5,10 +5,11 @@ and writes the development sequence: every step with the authority that
 decides it, what it waits on, and three durations — **best, expected,
 difficult** — with the basis in words. The steps form a dependency graph;
 the engine schedules them by earliest start and reads the critical path,
-so the answer is one line — "energised and in service in about 56 months
-in the expected case (best 31, difficult 88); the long pole is ERCOT
+so the answer is one line — "energised and in service in about 57 months
+in the expected case (best 35, difficult 89); the long pole is ERCOT
 large-load interconnection (150 MW) and the TSP's studies → new substation
-or bay, and the line tap" — and a table.
+or bay, and the line tap" (the demo tract, asked at the end of 2026) — and
+a table.
 
 ## The steps, and what turns each one on
 
@@ -16,10 +17,11 @@ or bay, and the line tap" — and a table.
 |---|---|---|---|
 | Title commitment and survey · Phase I ESA · geotechnical | a title company, an environmental consultant, a geotechnical engineer | always, in parallel from day one | 1–3 · 1–3 · 1–3 |
 | Rezoning or specific use permit; site plan | the city's P&Z and council (LGC 211) | inside a city; a stamped zoning code means a rezoning, none means a confirmation on a default basis | 3/5/9 · 2/4/8 |
+| The county's own rules on data centers | the commissioners court, after a public hearing | a data center in a county that is known to have any (Austin, Hood), outside a city; the plat and the civil design wait for it | Austin: its own target dates · Hood: 3/6/12 |
 | Subdivision plat | the city (LGC 212, the 30-day clock), the city and the county under their ETJ agreement (212.007), or commissioners court (232) | always; the ETJ version adds a development agreement (212.172) | 2/3/6 · 3/5/9 · 2/4/8 |
 | Water will-serve · groundwater operating permit · test well · a surface or reuse contract | the CCN holder · the district's board · a hydrogeologist · a river authority or city (TCEQ ch. 297) | the target asks for water: the CCN holder when one covers the tract, else the district (with a test well beside it), else a test well alone; a large data center adds the contract | 1/3/6 · 3/6/12 · 2/3/5 · 6/12/24 |
 | Sewer will-serve · TPDES permit · OSSF permits | the sewer CCN holder · TCEQ Water Quality (30 TAC 305) · the county as TCEQ's agent (ch. 285) | a sewer CCN; else an on-site plant for a data center or industrial program; else septic | 1/3/6 · 9/15/30 · 1/2/4 |
-| ERCOT large-load interconnection and the TSP's studies → new substation or bay → a line extension | the utility and ERCOT; the PUC for a new line's CCN (PURA 37.056) | 75 MW and above; the line when the nearest HV line is over 3 miles off; a verified utility answer's in-service date is read into the step | 12/24/36 · 18/30/48 · 18/30/48 |
+| Large-load interconnection and the utility's studies → new substation or bay → a line extension | the utility and ERCOT, or outside ERCOT the utility and its grid's operator; the PUC for a new line's CCN (PURA 37.056) | 75 MW and above; the line when the nearest HV line is over 3 miles off; a verified utility answer's in-service date is read into the step | counted from the day on ERCOT's grid (16/25/37 at the end of 2026), 12/24/36 elsewhere · 18/30/48 · 18/30/48 |
 | Electric service request | the utility | under 75 MW | 4/9/18 |
 | Floodplain development permit → CLOMR/LOMR | the county floodplain administrator (44 CFR 60.3) → FEMA (65.12) | any 1% floodplain on the tract; a floodway adds the letters | 1/2/4 · 6/12/18 |
 | Section 404 delineation, JD and permit | the Corps of Engineers | a mapped wetland within 100 m | 3/6/12 |
@@ -30,6 +32,33 @@ or bay, and the line tap" — and a table.
 | Civil design and construction permits → site work → vertical → energised | the engineer and the building official; the contractor; the utility | always; civil waits on the plat, the zoning, the floodplain permit, the 404, the consultation, the access permit and the closing; energising waits on the vertical and the power step | 3/5/8 · 6/9/14 · by program · 1/2/4 |
 
 A land hold is the diligence and the closing only.
+
+## Large loads: the grid, the batch and the county
+
+`platform/etl/largeload.py` works out the step for a load of 75 MW and more
+from the facts in `data/ercot/large_load.yaml`. Each fact names the paper it
+was read from, the passage on file and the day by which it is to be read
+again; past that day it is told with the day it was last read, and
+`python3 platform/etl/largeload.py --due 60` lists what comes due.
+
+- **On ERCOT's grid** such loads are studied in batches. The first closed on
+  July 24, 2026, so a site with no request on file waits for the next, which
+  ERCOT has named for summer 2027. The months are counted from the day of the
+  question: the wait for that batch, a study as long as the first one's (8.5
+  months as it was planned, 14.5 as it runs now) and sixty days to sign. They
+  grow shorter as the batch comes near, and a year longer once it has closed.
+- **On another grid** — the Southwest Power Pool's in the Panhandle and
+  Northeast Texas, MISO's in Southeast Texas, the western one at El Paso —
+  the State's rule on large loads and ERCOT's batches do not apply. The step
+  is the utility's own study, on a planning range.
+- **Where the record does not settle the grid** the step says why, and the
+  utility is asked that first: under two utilities of two grids, under a
+  cooperative that operates on both, and where no utility is named.
+- **A county's own rules** come before the plat. Austin County has had a
+  moratorium on data centers since July 27, 2026; Hood County decides on a
+  concept plan after a hearing. They hold outside a city's limits. Another
+  county may have orders that nobody has read here, so the readiness read
+  asks.
 
 ## Scheduling
 

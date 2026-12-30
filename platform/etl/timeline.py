@@ -7,21 +7,25 @@ waits on, and three durations — best, expected, difficult — with the basis
 in words: the statute, the process, the planning range. The steps form a
 dependency graph; the engine schedules them by earliest start and reads
 the critical path, so the answer is "energised in 30 months in the
-expected case (best 19, difficult 50); the long pole is ERCOT's large-load
-interconnection and the new substation".
+expected case (best 19, difficult 50); the long pole is the substation".
 
 The durations are planning ranges, not a promise: a council can table a
 case, a study can find a fault, a hearing can be protested. Where the
 Verification card holds a verified answer with an in-service date, the
 power step reads it. Every answer says which steps rest on a default
 because the county's rules are not yet encoded.
+
+A load of 75 MW and more on ERCOT's grid waits for a batch study, so that step
+is counted from the day of the question (largeload.py, 2026-12-30); on another
+grid it is the utility's own study, on a planning range.
 """
 from __future__ import annotations
 import math
 import ccnprovider
+import largeload
 
 USES = {"data_center": "data center", "industrial": "industrial", "residential": "residential", "land_hold": "land hold"}
-LARGE_LOAD_MW = 75.0          # ERCOT's large-load interconnection process applies at 75 MW and above
+LARGE_LOAD_MW = 75.0          # the State's rule and ERCOT's batch studies apply at 75 MW and above
 
 
 def _num(v):
@@ -96,6 +100,14 @@ def steps_for(rec: dict, target: dict, county_rules: dict | None = None) -> list
         S.append(_step("dev_agreement", f"Development agreement with {str(etj).title()}", f"City of {str(etj).title()} council", 3, 6, 12, "optional but usual for a large program in an ETJ: annexation terms, services, a tax abatement", deps=()))
     else:
         S.append(_step("plat", "County subdivision plat", f"{cr.get('name') or o.get('parcel.county') or 'the county'} County commissioners court", 2, 4, 8, plat_basis, default=plat_default))
+    # --- what the county itself asks of a data center comes before its plat, and before the city's in an ETJ
+    own = largeload.county_step(o) if use == "data_center" else None
+    if own:
+        best, expected, difficult = own["months"]
+        S.append(_step("county", own["label"], own["authority"], best, expected, difficult, own["basis"]))
+        for s in S:
+            if s["key"] == "plat":
+                s["depends_on"].append("county")
     # --- water
     gcd = o.get("parcel.gcd"); wccn = o.get("parcel.water_ccn"); sccn = o.get("parcel.sewer_ccn")
     if water > 0:
@@ -137,8 +149,11 @@ def steps_for(rec: dict, target: dict, county_rules: dict | None = None) -> list
     hv_m = _num(o.get("parcel.grid_hv_m")); kv = _num(o.get("parcel.grid_hv_kv"))
     util = o.get("parcel.electric_utility") or "the transmission service provider"
     if load >= LARGE_LOAD_MW:
-        S.append(_step("large_load", f"ERCOT large-load interconnection ({load:,.0f} MW) and the TSP's studies", f"{util} and ERCOT (the large-load interconnection process, 75 MW and above; the batch study)", 12, 24, 36,
-                       "the load study, ERCOT's screening and the planning guide's steady-state and dynamic studies; the 2026 batch sets the queue" + (f"; the utility's answer on file names {conf.get('in_service')}" if conf and conf.get("in_service") else "")))
+        ll = largeload.step(o, load, util)
+        best, expected, difficult = ll["months"]
+        S.append(_step("large_load", ll["label"], ll["authority"], best, expected, difficult,
+                       ll["basis"] + (f"; the utility's answer on file names {conf.get('in_service')}"
+                                      if conf and conf.get("in_service") else "")))
         S.append(_step("substation", "New substation or bay, and the line tap", f"{util} — design, procurement, construction", 18, 30, 48, "a 345/138 kV substation takes two to four years from the agreement — transformers are the long lead" + (f"; the nearest {kv:,.0f} kV line is {hv_m / 1609.344:.1f} miles away" if hv_m is not None and kv else ""),
                        deps=("large_load",)))
         if hv_m is not None and hv_m > 3 * 1609.344:
@@ -166,7 +181,11 @@ def steps_for(rec: dict, target: dict, county_rules: dict | None = None) -> list
     # --- utilities of the build and the build itself
     ent = [s["key"] for s in S if s["phase"] == "entitlement"]
     S.append(_step("close", "Contract, diligence period and closing", "the parties", 2, 3, 6, "a 60–120 day diligence period with the entitlement contingencies, then closing", deps=("title", "phase1"), phase="closing"))
-    S.append(_step("civil", "Civil design and the construction permits", "the engineer; the city or county building official", 3, 5, 8, "grading, drainage and utility plans; the building permit", deps=tuple(k for k in ent if k in ("plat", "zoning", "floodplain", "s404", "s7", "access")) + ("close",), phase="construction"))
+    S.append(_step("civil", "Civil design and the construction permits",
+                   "the engineer; the city or county building official", 3, 5, 8,
+                   "grading, drainage and utility plans; the building permit",
+                   deps=tuple(k for k in ent if k in ("plat", "zoning", "county", "floodplain", "s404", "s7", "access"))
+                   + ("close",), phase="construction"))
     S.append(_step("sitework", "Site work: grading, drainage, roads, utilities", "the contractor", 6, 9, 14, "a large site's grading and infrastructure", deps=("civil",), phase="construction"))
     vert = {"data_center": (12, 18, 24, "a hall's shell and fit-out; the mechanical and electrical gear is the long lead"), "industrial": (8, 12, 16, "a tilt-wall shell and tenant improvements"),
             "residential": (9, 14, 20, "streets, utilities and the first phase of lots")}.get(use, (8, 12, 18, "the program's build"))
@@ -207,6 +226,13 @@ def schedule(steps: list[dict], case: int = 1) -> dict:
             "steps": {k: {"start": round(start[k], 1), "finish": round(finish[k], 1)} for k in by}}
 
 
+def _within(step: dict) -> str:
+    """A step's label inside a sentence: its first letter small, and names and units in the case they are written in
+    (the whole label was put in small letters until 2026-12-30: "ercot large-load interconnection (150 mw)")."""
+    label = step["label"]; first = label.split(" ", 1)[0]
+    return label if step["key"] in ("county", "s7") or first[1:] != first[1:].lower() else label[0].lower() + label[1:]
+
+
 def build(rec: dict, target: dict, county_rules: dict | None = None) -> dict:
     steps = steps_for(rec, target, county_rules)
     cases = [schedule(steps, i) for i in range(3)]
@@ -216,10 +242,11 @@ def build(rec: dict, target: dict, county_rules: dict | None = None) -> dict:
         s["critical"] = s["key"] in exp["critical_path"]
     order = sorted(steps, key=lambda s: (s["start"], s["finish"]))
     long_pole = [by for by in exp["critical_path"] if by not in ("close", "civil", "sitework", "vertical", "energise")]
-    names = {s["key"]: s["label"] for s in steps}
+    names = {s["key"]: _within(s) for s in steps}
     totals = {"best": cases[0]["total_months"], "expected": cases[1]["total_months"], "difficult": cases[2]["total_months"]}
-    verdict = (f"{names.get(exp['ends_with'], exp['ends_with']).lower()} in about {totals['expected']:,.0f} months in the expected case (best {totals['best']:,.0f}, difficult {totals['difficult']:,.0f})"
-               + (f"; the long pole is {' → '.join(names[k].lower() for k in long_pole)}" if long_pole else ""))
+    verdict = (f"{names.get(exp['ends_with'], exp['ends_with'])} in about {totals['expected']:,.0f} months in the "
+               f"expected case (best {totals['best']:,.0f}, difficult {totals['difficult']:,.0f})"
+               + (f"; the long pole is {' → '.join(names[k] for k in long_pole)}" if long_pole else ""))
     defaults = [s["label"] for s in steps if s.get("default_basis")]
     return {"use": target.get("use"), "load_mw": target.get("load_mw"), "water_afy": target.get("water_afy"), "steps": order, "totals": totals,
             "critical_path": exp["critical_path"], "ends_with": exp["ends_with"], "verdict": verdict, "defaults": defaults,

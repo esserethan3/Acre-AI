@@ -1,0 +1,26 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  ERCOT, Trending Topic of June 18, 2026: the new batch connection process for large electricity users
+Served at: https://www.ercot.com/files/docs/2026/06/18/ERCOT-Trending-Topic-New-Batch-Connection-Process-for-Large-Electricity-Users.pdf
+Read on:   2026-12-30: 5 pages, 458,325 bytes
+sha256:    6ad58ed98df400b616b6212cf4c1d8fd1ef6783ab0182816824be38fb40ae3e7
+Not here:  how the process came about, the base and studied loads, and the two optional paths for customers with
+           generation of their own or a load that can be cut back.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 3 ------------------------------------------------------------
+Excluded Load: Projects that do not qualify to be Base Load or Studied Load in Batch
+Zero will be required to wait for a future batch study.
+
+---- page 5 ------------------------------------------------------------
+     • Spring 2027 — ERCOT provides each Batch Zero large user with the
+       amount of electricity that can reliably be allocated for their project
+
+     • Second Quarter 2027 — Deadline for proof of developer
+       commitment
+
+     • Fall 2027 — A ﬁnal transmission plan allocating the load and
+       prescribing updates is published
+
+Applications for the next batch study, Batch 1, will be accepted beginning in
+Summer 2027.

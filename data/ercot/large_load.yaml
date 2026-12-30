@@ -1,0 +1,152 @@
+# What a load of 75 megawatts and more must do before the Texas grid takes it, and when: the State's rule on large
+# loads, ERCOT's batch studies and their calendar, the halt on data center approvals that was announced, the Southwest
+# Power Pool's own study, and what two counties ask of a data center. Read by platform/etl/largeload.py, for the timeline,
+# the readiness read, the research plan and the letters.
+#
+# Every fact names the papers it was read from (url), the passages of each on file (excerpt), the words there that its
+# figures stand on (words), the day it was read (read_on) and the day by which it is to be read again (read_again_by).
+# Past that day the program says since when nobody has read it. A rule stands until it is amended; a study's calendar
+# and an announcement move by a notice, so their days are near. `python3 platform/etl/largeload.py` lists what is due, and
+# the ETL suite holds every quotation to its excerpt.
+version: "2026-12-30"
+threshold_mw: 75                     # at one site, on the ERCOT grid: the size from which the State's rule applies
+rule:                                # 16 Texas Administrative Code 25.194, Large Load Interconnection Standards
+  cite: 16 TAC 25.194
+  in_effect: "2026-10-08"
+  study_fee_usd: 100000              # due when the agreement before the study is signed; what the study does not use comes back
+  security_usd_per_mw: 50000         # of the megawatts asked for, posted the same day
+  lease_years: 5                     # a lease, or the lease an option gives, runs at least this long past the full load
+  sign_within_days: 60               # after the report that allots megawatts, to sign and fund the standard agreement
+  kept_share: 0.20                   # of the security for the megawatts allotted, where the request is withdrawn before then
+  papers:
+    - url: https://www.puc.texas.gov/agency/rulesnlaws/subrules/electric/25.194/25.194.pdf
+      excerpt: sources/state/16-tac-25.194.excerpt.txt
+      words:
+        - "a new interconnection at a single site that is equal to or exceeds 75 megawatts (MW)"
+        - "to interconnect a large load customer to the ERCOT system"
+        - "for a duration of at least five years"
+        - "a signed and executed agreement with an option to purchase or lease"
+        - "A large load customer must pay a study fee of $100,000"
+        - "$50,000 per MW of the requested peak demand for new interconnection requests"
+        - "the cooling technology that will be used"
+        - "must subtract 20% of the financial security"
+        - "is deemed to have forfeited any financial security"
+        - "Not later than 60 days after ERCOT issues a study report that allocates transmission capacity"
+        - "a purchase and sale agreement, signed and executed by the large load customer"
+        - "effective 10/08/2026"
+  read_on: "2026-12-30"
+  read_again_by: "2027-06-30"
+batch_zero:                          # the first batch: its requests are closed and its study has a calendar
+  filed_by: "2026-07-24"
+  report_first_planned: "2027-04-09"
+  changes_by: "2027-01-29"
+  report: "2027-10-08"
+  commit_by: "2027-12-07"
+  plan: "2028-03-06"
+  papers:
+    - url: https://www.ercot.com/files/docs/2026/12/17/ERCOT_Batch_Zero_Verification_PUC_OM_2026-12-17.pdf
+      excerpt: sources/ercot/batch-zero-schedule-2026-12-17.excerpt.txt
+      words:
+        - "Oct. 8, 2027 Batch Zero study report posted"
+        - "Dec. 7, 2027 Large Load commitment deadline"
+        - "Mar. 6, 2028 Refinement done; final transmission plan published"
+        - "May move the Planning Guide's April 9 deadline for posting Batch Zero"
+        - "Jan. 29, 2027"
+    - url: https://www.ercot.com/files/docs/2026/11/30/December-1-2026-Planning-Guide.pdf
+      excerpt: sources/ercot/planning-guide-2026-12-01-section-9.2.1.3.excerpt.txt
+      words: ["on or before July 24, 2026"]
+  read_on: "2026-12-30"
+  read_again_by: "2027-02-01"
+next_batch:                          # ERCOT named the season on June 18, 2026, before Batch Zero's calendar slid by six months
+  name: Batch 1
+  season: summer 2027
+  opens: "2027-06-21"                # the first day of that summer, and its last: ERCOT has named no day
+  opens_by: "2027-09-22"
+  every_months: 12
+  papers:
+    - url: https://www.ercot.com/files/docs/2026/06/18/ERCOT-Trending-Topic-New-Batch-Connection-Process-for-Large-Electricity-Users.pdf
+      excerpt: sources/ercot/batch-study-overview-2026-06-18.excerpt.txt
+      words:
+        - "Applications for the next batch study, Batch 1, will be accepted beginning in Summer 2027."
+        - "Zero will be required to wait for a future batch study."
+    - url: https://www.ercot.com/news/release/12102026-ercot-publishes-data
+      excerpt: sources/ercot/release-2026-12-10.excerpt.txt
+      words: ["ongoing batch study analysis on an annual cadence"]
+  read_on: "2026-12-30"
+  read_again_by: "2027-04-01"
+halt:                                # announced by the governor-elect; no order is out, so it is told as an announcement
+  from: "2027-01-19"
+  papers:
+    - url: https://www.gibsondunn.com/texas-data-center-critical-dates-and-procedures-following-the-2026-elections/
+      excerpt: sources/state/data-center-approvals-2026-11-18.excerpt.txt
+      words:
+        - "takes office on January 19, 2027"
+        - "a moratorium on all data center approvals until the Legislature passes new protections"
+        - "A new formal moratorium is envisioned but not yet defined."
+    - url: https://www.ercot.com/services/comm/mkt_notices/M-E121826-01
+      excerpt: sources/ercot/market-notice-m-e121826-01.excerpt.txt
+      words: ["ERCOT will now resume processing requests for approval to energize a Large Load"]
+  read_on: "2026-12-30"
+  read_again_by: "2027-01-19"
+counties:                            # what a county itself asks of a data center in its unincorporated area. These two are known;
+  Austin:                            # the others' orders have not been searched, and a tract there is told to ask
+    halt:                            # the order itself (13 pages) is a scan without text: these are the words of the county's report
+      since: "2026-07-27"
+      report: "2027-09-13"           # the report comes to the commissioners court; the three days are the county's own targets
+      vote: "2027-12-13"
+      rules: early 2028
+      rules_by: "2028-03-31"         # the end of what "early 2028" can mean, for the months
+    papers:
+      - url: https://newtools.cira.state.tx.us/upload/page/0154/Moratorium-Study.pdf
+        excerpt: sources/austin/data-center-moratorium-study-2026-12-14.excerpt.txt
+        words:
+          - "On July 27, 2026, Court approved the BESS and Data Center Moratorium."
+          - "The moratorium is in place, and no construction or permits can be issued until the review is done."
+          - "September 13, 2027: the study team brings the report to this Court."
+          - "December 13, 2027: Court votes on accepting the report and its findings."
+          - "Early 2028: Draft regulations"
+          - "are targets"
+      - url: https://www.fox4news.com/news/hood-county-data-centers-cannot-be-halted-texas-ag-rules
+        excerpt: sources/state/attorney-general-kp-0545-as-reported.excerpt.txt
+        words: ["The legislature granted such authority for municipalities and chose not to extend that to counties"]
+    read_on: "2026-12-30"
+    read_again_by: "2027-04-01"
+  Hood:
+    cover:                           # of the tract, by buildings, power plants, wind turbines, parking and paving together
+      share: 0.10
+      since: "2026-03-10"
+      cite: Development Permit Regulations 5.3(F)
+      power: Local Government Code 231.223
+    plan:                            # a concept plan with a list of studies, before a plat or a permit is taken in
+      cite: 4.2(D)21
+      hearing: 4.2(E)
+    papers:
+      - url: "https://hoodcounty.texas.gov/Section%201%20dev%20permit%20regs%20revised%202026-3-10.pdf?t=202604131230080"
+        excerpt: sources/hood/development-permit-regulations-2026-03-10-data-centers.excerpt.txt
+        words:
+          - "AMENDED MARCH 10, 2026"
+          - "a maximum of ten percent (10%) of the parcel, tract, or lot shall be covered by buildings, structures, power plants, or wind turbines, inclusive of parking and other paved areas."
+          - "No development permit application shall be accepted for filing, reviewed or decided until a concept plan first has been approved"
+          - "Additional Concept Plan Checklist Items related to Data Centers"
+          - "shall conduct a public hearing concerning the concept plan"
+      - url: https://tcss.legis.texas.gov/resources/LG/htm/LG.231.htm
+        excerpt: sources/state/lgc-231.222-231.223-hood-county.excerpt.txt
+        words:
+          - "This subchapter applies only to the unincorporated areas of Hood County."
+          - "the percentage of a lot that may be occupied or developed"
+          - "for a special exception to a development regulation"
+    read_on: "2026-12-30"
+    read_again_by: "2027-06-28"
+spp:                                 # the Panhandle, the South Plains and Northeast Texas
+  threshold_mw: 50                   # connected at 69 kV or above; 10 MW below that
+  in_effect: "2026-01-15"
+  study_days: 90                     # for a large load that comes with generation, new or planned
+  papers:
+    - url: https://www.troutmanenergyreport.com/2026/01/ferc-accepts-spps-large-load-interconnection-process/
+      excerpt: sources/spp/large-load-study-in-effect-2026-01-15.excerpt.txt
+      words: ["50 MW or more if connected at or above 69 kV", "effective as of January 15, 2026"]
+    - url: https://spp.org/news-list/southwest-power-pool-board-approves-accelerated-pathway-for-large-load-connection/
+      excerpt: sources/spp/large-load-study-2025-09-16.excerpt.txt
+      words: ["SPP will establish a 90-day study-and-approval process"]
+  read_on: "2026-12-30"
+  read_again_by: "2027-06-30"

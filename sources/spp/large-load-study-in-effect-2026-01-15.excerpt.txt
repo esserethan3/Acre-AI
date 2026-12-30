@@ -1,0 +1,22 @@
+EXCERPT. Passages of the page named here, copied from it. It is not the whole page.
+
+Document:  FERC Accepts SPP's Large Load Interconnection Process, a law firm's report of January 2026 on Docket No.
+           ER26-247-000
+Served at: https://www.troutmanenergyreport.com/2026/01/ferc-accepts-spps-large-load-interconnection-process/
+Read on:   2026-12-30 (a web page of 99,322 bytes)
+sha256:    e082b3d25feab149aba200538ee09c66a60782a13d8bbb2b1873846b4f899d0f (of the page as served that day)
+Not here:  the reasons given and the objections made.
+
+On January 14, 2026, FERC accepted the Southwest Power Pool, Inc.’s (SPP) revisions to its Open Access Transmission
+Tariff (Tariff) to create a High Impact Large Load (HILL) study process and High Impact Large Load Generation
+Assessment (HILLGA) process. The HILL study process establishes study and operational requirements for HILLs
+connecting to SPP’s transmission system.
+
+[…]
+
+The Tariff revisions are effective as of January 15, 2026.
+
+[…]
+
+SPP also proposed to define HILLs as load either 1) above 10 MW if connecting at less than or equal to 69 kilovolts
+(kV); or 2) 50 MW or more if connected at or above 69 kV.

@@ -33,6 +33,9 @@ type, coverage, and any `live_feed` — URL, poll frequency, `parser_id`, curren
 `data_sources`, `underwriting_flags`, `fiscal_surety` (below) and `completeness` (`pct_verified`, `blocking_unverified`, `material_unverified`,
 `ready_to_score`, `verified_on`, `note`).
 
+A county's own rules on data centers (Austin's moratorium, Hood's ten percent) do not stand here but in
+`data/ercot/large_load.yaml` under `counties`, beside the State's rule on large loads, read by `largeload.py`.
+
 A lot rule that holds in a part of its county only carries a mark of the place, and the engine reads the map at the
 tract: `edwards_zone` (in TCEQ's recharge or contributing zone, or in neither), `zone` (the two apart, or `other`),
 `pgma` (the Priority Groundwater Management Area), `lake_band` (a water authority's band around a reservoir). A row

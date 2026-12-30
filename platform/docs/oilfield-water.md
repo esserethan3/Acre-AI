@@ -6947,6 +6947,13 @@ record cites by hash is on `main`.
   UTC. The push that merged it ran the full job, run 3877 (id 52696658887), from 06:41 to 07:02 UTC: every suite and
   the type check passed, in 21.3 minutes against the 18.1 of run 3875. The ETL suite took 9.7 of them against 7.7, the
   portal's browser smoke 5.1 and the tenancy suite 1.5. The job ended 8.7 minutes inside its limit of 30.
+- *2026-12-30, #381:* surface-water rights by instrument and number, and each public well's drilling day as it is
+  filed, `d50300a0`. `checks.sh` passed in full, ending at 07:30 UTC, in 23.8 minutes and with 12,363 checks. Its
+  smoke job, tests run 3878 (id 52703925330), passed every step from 07:33 to 07:37 UTC, in 3.9 minutes, on its first
+  attempt. #381 merged with a merge commit, `7daa2fb7`, at 07:37 UTC. The push that merged it ran the full job, run
+  3879 (id 52704568126), from 07:37 to 07:57 UTC: every suite and the type check passed, in 19.4 minutes against the
+  21.3 of run 3877. The ETL suite took 8.4 of them against 9.7, the portal's browser smoke 4.8 and the tenancy suite
+  1.4. The job ended 10.6 minutes inside its limit of 30.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

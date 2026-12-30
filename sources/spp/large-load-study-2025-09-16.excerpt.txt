@@ -1,0 +1,11 @@
+EXCERPT. Passages of the page named here, copied from it. It is not the whole page.
+
+Document:  Southwest Power Pool, news release of September 16, 2025: its board approves an accelerated pathway for
+           large load connection
+Served at: https://spp.org/news-list/southwest-power-pool-board-approves-accelerated-pathway-for-large-load-connection/
+Read on:   2026-12-30 (a web page of 64,974 bytes)
+sha256:    6397046b23213cfaece1628e66882f0bdbca1aea97377a4762f7677351a24a36 (of the page as served that day)
+Not here:  how the policy was made, and the persons quoted.
+
+SPP will establish a 90-day study-and-approval process for interconnecting large loads that will be paired with new
+generation (either on-site or nearby) or for interconnecting large loads with current or planned generation.

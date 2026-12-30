@@ -40,6 +40,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, "platform", "bulk")); sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
 from industrialscore import _num, clamp, _named                    # noqa: E402
 from landscore import acres_phrase, figure, holders, holders_said, searched, volts        # noqa: E402
+import largeload                                                  # noqa: E402
 try:                                                              # noqa: E402
     from facilities_bulk import FAR_M as RAIL_FAR_M, AIRPORT_FAR_M  # noqa: E402
 except Exception:                                                 # pragma: no cover
@@ -502,6 +503,8 @@ def power_readiness(rec: dict, target: dict) -> dict:
     c = _component("power")
     load = float(target.get("load_mw") or 0.0)
     need_kv = voltage_for(load)
+    # ERCOT's lists and its batches say nothing of the other grids
+    grid = largeload.grid(rec)
     # A VOLTAGE IS READ THROUGH volts() (2026-12-15), as the site line and the industrial score read it. HIFLD writes
     # -999999 where it records no voltage, and this read printed it: "nearest line is -999,999 kV 0.6 mi away — a
     # distribution feeder". A voltage at or below nought is the absence of one.
@@ -597,7 +600,10 @@ def power_readiness(rec: dict, target: dict) -> dict:
             c["estimates"].append("a planned project at the nearest substation is where the transmission service provider is already investing — a place to ask, not capacity for this site"
                                   if firm == 1.0 else "a conceptual project is a study, not a commitment; the in-service year moves")
         else:
-            c["facts"].append(f"no planned or future ERCOT transmission project within 15 mi (TPIT {rec['parcel.grid_upgrade_asof']})")
+            c["facts"].append("no planned or future ERCOT transmission project within 15 mi "
+                              f"(TPIT {rec['parcel.grid_upgrade_asof']})"
+                              + ("" if grid["grid"] == "ERCOT" else
+                                 f"; {largeload.stands(grid)}, whose own projects are not in that list"))
     # the utility's own answer, when the workspace holds one (the verification workflow): it outranks every estimate above
     conf = rec.get("confirmed.power") or {}
     mw = _num(conf.get("mw")) if isinstance(conf, dict) else None
@@ -617,12 +623,17 @@ def power_readiness(rec: dict, target: dict) -> dict:
     else:
         # what nothing public answers
         c["confirm"].append("hosting capacity and a spare bay at the nearest substation — the transmission service provider's study")
-        if load >= 75:
-            c["confirm"].append("ERCOT's large-load interconnection process (75 MW and above, the 2026 batch study): the queue position and the in-service year are the TSP's to give")
+        c["confirm"] += largeload.open_questions(rec, load)
         if upgrade_named:
             c["confirm"].append(f"whether {upgrade_named.split(' — ')[0]} adds a bay or capacity for a new load at that substation — the TSP, by project number")
         else:
-            c["confirm"].append("grid congestion and planned upgrades on this line — ERCOT's regional transmission plan, checked by name")
+            c["confirm"].append("grid congestion and planned upgrades on this line — "
+                                + ("ERCOT's regional transmission plan, checked by name" if grid["grid"] == "ERCOT"
+                                   else f"{largeload.operator(grid)} transmission plan"))
+    # what the State asks before a study is the same for every tract of the grid: it stands behind the tract's own facts
+    if asked := largeload.asks(rec, load):
+        c["facts"].append(asked)
+        c["estimates"].append(largeload.security(rec, load))
     c["score"] = clamp(s + 17.0) if measured else None
     c["coverage"] = round(measured / (6.0 if mw is not None else 5.0), 2)
     return c
@@ -1348,6 +1359,8 @@ def development_readiness(rec: dict, target: dict) -> dict:
     environmental listings — what stands between the plat and the pad."""
     c = _component("development")
     measured = 0; s = 70.0
+    data_center = (target.get("use") or "data_center") == "data_center"
+    own = largeload.county(rec, _num(rec.get("parcel.gross_acres"))) if data_center else None
     sfha, fw = _num(rec.get("parcel.sfha_fraction")), _num(rec.get("parcel.floodway_fraction"))
     if sfha is not None:
         measured += 1
@@ -1483,7 +1496,10 @@ def development_readiness(rec: dict, target: dict) -> dict:
             c["facts"].append(f"unincorporated, inside {etj}'s ETJ — the city plats, the county permits septic; no zoning (TxDOT city limits, LGC 212.001)")
         else:
             s += 8.0
-            c["facts"].append("unincorporated and outside every ETJ — county subdivision rules only, no zoning (TxDOT city limits, LGC 212.001)")
+            c["facts"].append("unincorporated and outside every ETJ — "
+                              + ("the county's rules, its own on data centers among them" if own
+                                 else "county subdivision rules only")
+                              + ", no zoning (TxDOT city limits, LGC 212.001)")
     pa, pk = rec.get("parcel.protected_area"), rec.get("parcel.protected_area_kind")
     if pa and pk in ("fee", "easement"):
         s -= 40.0
@@ -1520,6 +1536,17 @@ def development_readiness(rec: dict, target: dict) -> dict:
     fhp = _num(rec.get("parcel.fuel_high_pct"))
     if fg and fg not in ("non-burnable",) and fhp is not None and fhp >= 25:
         c["facts"].append(f"{fg} fuels on a quarter or more of the window (LANDFIRE) — wildfire exposure")
+    # what the State and the county ask of a data center by themselves (2026-12-30): the halt that has been announced,
+    # and the rules of the counties known to have any. A county's halt costs more than a rezoning and a cap on what may
+    # be built less; neither ends the site, and none is a likely go while its county's halt stands (verdict)
+    if data_center:
+        if own:
+            s -= sum(25.0 if largeload.HALTED in p else 10.0 for p in own["penalties"])
+            for k in ("facts", "penalties", "confirm"):
+                c[k] += own[k]
+        elif city is not None and not _named(city):
+            c["confirm"].append(largeload.unknown(rec))
+        c["confirm"].append(largeload.halt())
     c["confirm"].append("a survey for easements, a title commitment, a Phase I ESA and a wetland delineation — none is a public layer")
     c["score"] = clamp(s) if measured else None
     c["coverage"] = round(measured / 8.0, 2)          # flood, wetlands, slope, lithology, structures, jurisdiction, pipelines, environment
@@ -1731,7 +1758,7 @@ def _fails(comps: dict, use: str) -> list[str]:
 # the score; a transmission gap or a missing water provider must not sink to the bottom of the
 # page because its category weighs little. Matched on the engine's own penalty wording.
 HARD_MARKERS = ("no utility water", "no new production permits", "district cap short", "moratorium",
-                "legal access", "no transmission-class line", "no substation within")
+                "legal access", "no transmission-class line", "no substation within", "of a data center's tract")
 
 
 def decisive(comps: dict, use: str) -> list[dict]:
@@ -1756,13 +1783,14 @@ def verdict(comps: dict, use: str) -> tuple[str, list[str]]:
     measured = [k for k, v in comps.items() if not k.startswith("_") and v["score"] is not None]
     overall = comps["_overall"]
     weak = [k for k in measured if comps[k]["score"] < 45 and k != "land"]
-    if overall is not None and overall >= 70 and not weak and comps["_coverage"] >= 0.7:
+    halted = [p for p in comps["development"]["penalties"] if largeload.HALTED in p]
+    if overall is not None and overall >= 70 and not weak and comps["_coverage"] >= 0.7 and not halted:
         reasons.append(f"readiness {overall:,.0f} with every measured component at 45 or better")
         return "LIKELY GO", reasons
     if overall is None:
-        return "INVESTIGATE", ["too few components measured to say"]
+        return "INVESTIGATE", ["too few components measured to say"] + halted
     reasons.append(f"readiness {overall:,.0f}" + (f"; weak: {', '.join(weak)}" if weak else "") + (f"; only {comps['_coverage']:.0%} of the inputs measured" if comps["_coverage"] < 0.7 else ""))
-    return "INVESTIGATE", reasons
+    return "INVESTIGATE", reasons + halted
 
 
 def success_probability(comps: dict, use: str, model_path: str | None = None) -> dict:
@@ -1797,6 +1825,9 @@ def readiness(rec: dict, target: dict | str | None = None) -> dict:
     comps = {"power": power_readiness(rec, target), "water": water_readiness(rec, target),
              "development": development_readiness(rec, target), "transportation": transportation_readiness(rec, target),
              "commercial": commercial_readiness(rec, target), "land": land_fit(rec, target)}
+    for c in comps.values():          # a name comes with its source's runs of spaces ("North-Central  - Trinity …")
+        for k in ("facts", "estimates", "confirm", "penalties"):
+            c[k] = [re.sub("  +", " ", line) for line in c[k]]
     w = WEIGHTS.get(use, WEIGHTS["industrial"])
     live = {k: v for k, v in comps.items() if v["score"] is not None}
     wsum = sum(w[k] for k in live)

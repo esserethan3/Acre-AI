@@ -1,0 +1,55 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Public Utility Commission of Texas, Report on Transmission and Generation Capacity, December 31, 2024 (in
+           its 2025 Biennial Agency Report), part II, Outside ERCOT Power Region
+Served at: https://ftp.puc.texas.gov/public/puct-info/agency/resources/reports/leg/2025_biennial_agency_report.pdf
+Read on:   2026-12-30: 211 pages, 9,916,924 bytes
+sha256:    1df672e54c6a854aa0bf20cab916b9963f6a0fc2d4dfea927addead8be812db6
+Not here:  the members of the three cooperatives, the demand and generation of the four companies, and the parts on
+           ERCOT and on each grid outside it.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 185 ------------------------------------------------------------
+II. Outside ERCOT Power Region
+Outside the ERCOT region, IOUs, electric cooperatives, and MOUs are responsible for
+assessing the need for increased transmission and generation capacity to meet the
+demand in their respective service areas. All entities outside the ERCOT power region
+are vertically integrated, which means that they own and operate generation,
+transmission and distribution infrastructure, and provide retail electricity to the end-use
+consumers. The IOUs include Entergy Texas, Inc. (Entergy), which serves Southeast
+Texas; Southwestern Electric Power Company (SWEPCO), which serves Northeast
+Texas; El Paso Electric Company (EPE), which serves the El Paso area; and
+Southwestern Public Service Company (SPS, also known as Xcel Energy), which serves
+the Panhandle region. Together, these IOUs serve more than 1.3 million consumers.
+
+Three electric cooperatives - Golden Spread Electric Cooperative (GSEC), East Texas
+Electric Cooperative (ETEC), and Northeast Texas Electric Cooperative (NTEC) which
+represent several smaller electric distribution co-ops, operate and serve in the non-
+ERCOT region of Texas and participate in generation and transmission planning in
+their respective regional transmission organizations (RTO), as applicable.
+
+---- page 187 ------------------------------------------------------------
+                                                    13 municipally owned utilities operate in
+Municipally Owned Utilities
+                                                    the non-ERCOT region. These MOUs do
+    1.    Brownfield (SPP)                          not own the threshold amount of
+    2.    Caldwell (MISO)                           generation or transmission assets to
+    3.    Electra (SPP)                             participate in regional or RTO-wide
+    4.    Floydada (SPP)                            transmission planning.
+    5.    Hemphill (MISO)
+                                          For managing both transmission and
+    6.    Jasper (MISO)
+                                          generation capacity needs, non-ERCOT
+    7.    Kirbyville (MISO)
+                                          entities (IOUs, Co-ops, and MOUs) either
+    8.    Liberty (MISO)
+                                          directly or indirectly participate in
+    9.    Livingston (MISO)
+                                          organized markets run by RTOs or
+    10.   Newton (MISO)
+                                          independent system operators (ISO).
+    11.   San Augustine (MISO)
+                                          MOUs typically have electric service
+    12.   Timpson (MISO)
+                                          agreements with IOUs, e.g. the City of
+    13.   Tulia (SPP)

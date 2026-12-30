@@ -128,7 +128,7 @@
     const f = await api('/api/search', {body: {text: q, ...inside}, read: true}); LAST = null;
     const recent = [q, ...store.get('recent', []).filter(x => x !== q)].slice(0, 6); store.set('recent', recent);
     const rows = f.rows || []; const p = f.profile || {}; const un = p.not_shown || {};
-    const unread = [...(p.ignored || []), ...(un.ignored ? [`${un.ignored} word${un.ignored === 1 ? '' : 's'} ${NOT_SHOWN}`] : [])];
+    const unread = [...(p.ignored || []), ...(un.ignored ? [`${un.ignored} part${un.ignored === 1 ? '' : 's'} ${NOT_SHOWN}`] : [])];
     let shown = Math.min(PAGE, rows.length);
     v.innerHTML = `
     <div class="row"><h1 style="margin:0">AI Search</h1><span class="mute small">${f.seconds ?? ''}${f.seconds != null ? 's' : ''}</span><span class="right"></span>

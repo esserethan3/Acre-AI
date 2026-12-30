@@ -689,6 +689,9 @@ def scrub(v, key: str | None = None) -> Any:
             if k == "text" and isinstance(x, str) and "understood" in v:
                 out[k] = typed(x)              # a search's sentence, which a page asks again
                 continue
+            if k == "ignored" and isinstance(x, list) and "understood" in v:
+                out[k] = [t for t in x if typed(t) is not None]    # (its parts that no rule read, each whole: unsaid)
+                continue
             if k == "summary" and isinstance(x, str) and "authority" in v and "question" in v:
                 # a request's line, made of its answer as told (answered)
                 out[k] = None if _of_the_model(_as_read(x)) else x
@@ -866,9 +869,10 @@ def alerts_told(rows: list[dict]) -> list[dict]:
 
 
 def unsaid(profile: dict) -> dict:
-    """How many of the conditions that a search read, and of the words that it did not, the mode does not name: the
-    page says so, where its list would seem to be of all that the sentence asks."""
-    gone = {k: sum(clean_text(t) is None for t in profile.get(k) or []) for k in ("understood", "ignored")}
+    """How many of the conditions that a search read, and of the parts that it did not, the mode does not name: the page
+    says so, where its list would seem to be of all that the sentence asks. (A part stands in the asker's words.)"""
+    gone = {k: sum(says(t) is None for t in profile.get(k) or [])
+            for k, says in (("understood", clean_text), ("ignored", typed))}
     return {k: n for k, n in gone.items() if n}
 
 

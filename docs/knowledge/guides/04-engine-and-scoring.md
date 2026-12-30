@@ -144,10 +144,22 @@ The reader goes by words and still takes some for their opposite: of 200 sentenc
 sight of its rules, 13 in some part, where it took 59 before, and 33 lost a part without a word, where 110 did. Of 500
 ordinary searches by another such agent it read 394 as the reader before it, asked for something more in 95 (what had
 been dropped without a word), and took 11 otherwise, two of them wrongly. Those causes are mended; others will be met.
-A place that no list holds ("near Salado": the cities are those of 5,000 people or more) is named as not read. So the
-chips are to be read before the result is; `platform/etl/golden/search_sentences.json.gz` holds 5,985 sentences with
-what is read of each, and says of 61 that it is wrong. A saved search and a project's criteria are read by the reader
-of the day, and say so once where an earlier one took them otherwise.
+
+**Places** are the 254 counties, the regions of `REGIONS` ("DFW", "Hill Country") and the 1,227 cities and towns of
+`data/overlays/cities.geojson`. One that is named without a distance ("near Marfa", "300 acres Waco", "30 minutes from
+Temple") is 25 miles about the middle of the town, and its chip says "no distance named"; "west of Fort Worth" is that
+side of it, "Waco or Bell County" either of them, "in Parker or Wise" two counties. Where the one who asks lives or
+was ("I grew up in Pampa") is not where the land is to be. A place without a town government (The Woodlands,
+Terlingua) is in no list and is named as not read. So is every part of a sentence that no rule reads, in its own words
+("owned by a family trust", "on US 281"): `leftover.py` takes it out and looks whether the reader still says the same.
+On 200 sentences about places that an agent wrote without sight of the rules it read 263 of the places asked for,
+named 124 as not read and lost 5 without a word (the reader before it: 104, 156 and 132); and of 36 places that a
+sentence only mentions it took 13 for one asked for. All but one of those are mended; others will be met.
+
+So the chips are to be read before the result is. `platform/etl/golden/search_sentences.json.gz` holds 7,296 sentences
+with what is read of each, and says of 55 that it is wrong; `search_unread.json.gz` holds 1,609 with what is named as
+not read. A saved search and a project's criteria are read by the reader of the day, and say so once where an earlier
+one took them otherwise.
 
 ## Where attribute values come from
 

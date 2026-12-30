@@ -1193,12 +1193,9 @@ def run_search(text: str, ws: dict, limit: int = SEARCH_LIMIT, project_id: int |
         p["understood"].append("scenario: " + scenario_label(overrides))
     if area:
         # the map's own screen: it replaces whatever region the sentence drew and narrows a county list rather than widening it
-        had = p.get("region_label")
-        p["bbox"] = list(area["bbox"]) if area.get("bbox") else None
-        p["circle"] = list(area["circle"]) if area.get("circle") else None
+        cr.inside(p, area)
         p["area"] = {k_: v_ for k_, v_ in area.items() if k_ in ("bbox", "circle", "label")}
         p["region_label"] = area["label"]
-        p["understood"] = [u_ for u_ in p["understood"] if u_ != had]
         p["understood"].append(area["label"] + (" (the counties named still apply)" if p.get("counties") else ""))
     key = (json.dumps({k: v for k, v in p.items() if k not in ("understood", "ignored", "text")}, sort_keys=True), limit)
     hit = _search_cache.get(key) if cached else None
@@ -1683,8 +1680,7 @@ async def search_counties(request: Request):
     for k, v in (ov or {}).items():
         p[k] = v
     if ar:
-        p["bbox"] = list(ar["bbox"]) if ar.get("bbox") else None
-        p["circle"] = list(ar["circle"]) if ar.get("circle") else None
+        cr.inside(p, ar)
     if present.ON:
         p["acres_basis"] = "either"                     # the same basis as the presentation's list (run_search), so the counts agree
     key = json.dumps({k: v for k, v in p.items() if k not in ("understood", "ignored", "text")}, sort_keys=True)
@@ -1729,8 +1725,7 @@ async def search_explain(request: Request):
     for k, v in (ov or {}).items():
         p[k] = v
     if ar:
-        p["bbox"] = list(ar["bbox"]) if ar.get("bbox") else None
-        p["circle"] = list(ar["circle"]) if ar.get("circle") else None
+        cr.inside(p, ar)
     t0 = now()
     with _index_lock:
         out = cr.explain(p, county, apn, index_con(), index_dir=INDEX)
@@ -1758,8 +1753,7 @@ async def search_edge(request: Request):
     for k, v in (ov or {}).items():
         p[k] = v
     if ar:
-        p["bbox"] = list(ar["bbox"]) if ar.get("bbox") else None
-        p["circle"] = list(ar["circle"]) if ar.get("circle") else None
+        cr.inside(p, ar)
     try:
         within = float(d.get("within") or 0.25)
     except (TypeError, ValueError):
@@ -6370,8 +6364,7 @@ async def county_report(request: Request):
         for k, v in (ov or {}).items():
             p_[k] = v
         if ar:
-            p_["bbox"] = list(ar["bbox"]) if ar.get("bbox") else None
-            p_["circle"] = list(ar["circle"]) if ar.get("circle") else None
+            cr.inside(p_, ar)
         p_["counties"] = [name]
         with _index_lock:
             w = cr.by_county(p_, index_con(), index_dir=INDEX)
@@ -6433,8 +6426,7 @@ async def counties_report(request: Request):
         for k, v in (ov or {}).items():
             p_[k] = v
         if ar:
-            p_["bbox"] = list(ar["bbox"]) if ar.get("bbox") else None
-            p_["circle"] = list(ar["circle"]) if ar.get("circle") else None
+            cr.inside(p_, ar)
         p_["counties"] = list(want)
         with _index_lock:
             w = cr.by_county(p_, index_con(), index_dir=INDEX)

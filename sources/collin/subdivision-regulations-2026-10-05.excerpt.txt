@@ -1,0 +1,107 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Collin County Subdivision Regulations (approved October 5, 2026, Court Order Number 2026-1138-10-05)
+Served at: https://www.collincountytx.gov/docs/default-source/engineering/documents/collin-county-subdivision-regs_10-05-26.pdf?sfvrsn=a9d88796_6
+Read on:   2026-12-30: 76 pages, 888,207 bytes
+sha256:    37db4658e86bc29faf641c0a5ad3bf1707fd1e6490ce472a24de711b3a72b308
+Not here:  everything else, among it the plat package, construction rules, inspections, plat notes and sample bonds.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 1 ------------------------------------------------------------
+Approved by the Collin County Commissioners Court on: October 5, 2026
+
+                              Court Order Number: 2026-1138-10-05
+
+---- page 9 ------------------------------------------------------------
+3. An exception under this section is available only when each resulting tract has
+   frontage on an existing public road or an existing legally established private road.
+
+---- page 18 ------------------------------------------------------------
+USABLE ACRE – a unit of area equal to at least 43,560 square feet. When calculating
+the usable acreage of any lot, the gross square footage within the lot shall be used,
+provided that any area that is dedicated for Right of Way purposes, within a Private
+Roadway Easement, an Easement for a shared access driveway, or any unusable
+
+---- page 19 ------------------------------------------------------------
+easements or areas as defined by TAC, Title 30, Chapter 285 regarding On-Site Sewage
+Facilities (OSSFs) shall be excluded.
+
+---- page 22 ------------------------------------------------------------
+13. If groundwater under the land is proposed as the water source for the subdivision,
+    a groundwater availability certification shall be submitted in lieu of a water
+    provider will-serve letter. The certification shall be prepared, signed, and sealed
+    by a licensed Professional Engineer or Geoscientist licensed to practice in Texas
+    and shall verify that an adequate groundwater supply is available to serve the
+    proposed development. The certification must also confirm that the proposed
+    groundwater wells comply with all applicable permitting requirements of the
+    North Texas Groundwater Conservation District (NTGCD) and the Texas
+    Commission on Environmental Quality (TCEQ) for residential development. The
+    certification shall be submitted directly to the NTGCD for review, with a copy and
+    proof of submittal provided to the County.
+
+---- page 29 ------------------------------------------------------------
+The standard election of Applicants is to have the approved Plat withheld from
+recordation with the Collin County Clerk’s Office by placing the approved Plat in trust
+with the Director of Engineering only to be released to the Applicant for recordation
+with the Collin County Clerk’s Office upon the Director of Engineering finding that the
+Road and Drainage Infrastructure Improvements are complete and that the Warranty
+and Maintenance Bond requirements have been met. No lots may be sold until the
+Plat is recorded.
+
+[…]
+a. The duration of the Performance Bond or other performance guarantee shall
+     be 2 years starting from the date that the Plat is recorded in the Collin County
+     Clerk’s Office. If required improvements are not complete by the expiration
+     date of the guarantee, the County may, but is not required to:
+
+[…]
+c. The amount of the Performance Bond or other performance guarantee shall
+     be based on an estimate of construction costs provided by a Professional
+     Engineer registered in the State of Texas. The amount shall be sufficient to
+     ensure satisfactory construction and installation of the Road and Drainage
+     Infrastructure Improvements and must be approved by the Director of
+     Engineering. Guarantees of performance must comply with Sections 232.004
+     and 232.045 of the Local Government Code where applicable.
+
+---- page 30 ------------------------------------------------------------
+e. It is important to note that even if a Performance Bond or Other Financial
+   Guarantee in Lieu of Bond is provided, no residential or commercial
+   construction is allowed until the Road and Drainage Infrastructure
+   Improvements are accepted as complete by the County and the Warranty and
+   Maintenance Bond requirements are met. Any person who undertakes any
+
+---- page 32 ------------------------------------------------------------
+A. Lots
+   1. Size
+       The size of lots is not set or addressed by these Regulations. [Note: OSSF Rules
+       effectively establish a minimum size for lots dependent on OSSF Systems].
+   2. Easements
+       Sufficient room must be provided for public and private Easements such as
+       Roadway, drainage, and utility easements. See the Collin County Roadway
+       Standards and Drainage Design Standards for more information on Easement
+       requirements.
+   3. Relation to Road
+       To the extent possible, lots should be laid-out so that side-lot lines are at a right
+       angle to the fronted Roadway or radial to curved Roadway lines.
+   4. Lot Frontage on Existing County Roads
+       The minimum required lot frontage along existing County Roads is set at 100 feet.
+       Proposed residential lots cannot front Thoroughfares identified on the Collin
+       County Thoroughfare Plan unless approved by the Director of Engineering.
+   5. Setbacks
+       Minimum setbacks are as follows: 30 feet from the edge of Right of Way on all
+       major highways and Thoroughfares; 20 feet from all other Public Roadway Rights
+       of Way; and 25 feet from edge of pavement of all private roads. No building may
+       be permitted within the setback.
+
+---- page 44 ------------------------------------------------------------
+C. Warranty Period
+   The warranty must begin when the civil construction is accepted as complete by the
+   County and shall run for 2 years thereafter (“Warranty Period”). If a road is intended
+   to be submitted to the County for acceptance of maintenance, no such acceptance
+   can take place until after the Warranty Period has expired.
+
+---- page 45 ------------------------------------------------------------
+Maintenance Bond with the County Judge or their successors in office being the
+named payee. The Maintenance Bond amount shall be equal to 100% of the cost
+of Roadways, signs, stormwater control improvements, drainage structures and
+all other construction of Road and Drainage Infrastructure Improvements.

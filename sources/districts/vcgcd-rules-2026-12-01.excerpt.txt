@@ -1,0 +1,17 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Victoria County Groundwater Conservation District, Rules of the District (adopted December 1, 2026)
+Served at: https://www.vcgcd.org/files/c64bcb475/VCGCD+-+Rules+of+the+District+-+Adopted+20261201.pdf
+Read on:   2026-12-30: 101 pages, 496,493 bytes
+sha256:    5b25e24cac8d8c13f1b461a77fc6b83e7cccd8cd1a54959c115a30c23471e8cd
+Not here:  everything else.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 11 ------------------------------------------------------------
+EXEMPT-USE PURPOSES means:
+1. producing groundwater for domestic use purposes;
+2. producing groundwater for livestock or poultry watering purposes;
+3. producing groundwater for firefighting purposes;
+4. producing groundwater for groundwater monitoring purposes in a volume that does not
+   exceed five thousand gallons (5,000 gallons) of water per year; or
+5. otherwise exempt under Section 36.117, Water Code.

@@ -1,0 +1,15 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Smith County, On-Site Sewage Facility (web page)
+Served at: https://www.smith-county.com/507/On-Site-Sewage-Facility
+Read on:   2026-12-30: 1 page, 109,862 bytes
+sha256:    2583cb353ee07b9542880920fedb6316f87ff1b7a858aecb83d1b7c894e5d1bd
+Not here:  whom to call, the fees and the rest of the questions.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 1 ------------------------------------------------------------
+On Site Sewage Facility Amended Fee Schedule - Effective October 6, 2026
+
+[…]
+What is the minimum lot size required to install an On-Site Sewage Facility (OSSF)? A 1/2 acre lot or larger unless
+the land was plotted before 1989.

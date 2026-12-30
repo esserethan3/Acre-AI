@@ -1555,6 +1555,9 @@ check("public right of way" in _pro["yield_basis"]
       "the public-ROW basis names its one exclusion AND says what still counts "
       "— a net basis that lists only what it drops reads as broader than it is")
 _row = lead_feature({**_t, "floor_measured_on": "net_of_roadways"}, 1)["properties"]
+_aus = lead_feature({**_t, "floor_measured_on": "net_of_public_row_and_floodplain"}, 1)["properties"]["yield_basis"]
+check("rights of way and floodplain" in _aus and "counts easements toward it" in _aus and _aus != _pro["yield_basis"],
+      "Austin County takes streets and floodplain off its acre and leaves the easements in it, and its basis says both")
 check(_pro["yield_basis"] != _row["yield_basis"],
       "...and it is not net_of_roadways: that key covers private roadway and "
       "shared-driveway easements, which Jefferson's clause does not mention")
@@ -39975,16 +39978,22 @@ _new425 = {"www.thryv.com/client-privacy-policy/", "www.nrcs.usda.gov", "wellown
 # The fetch of 2026-12-15 of the rulebooks the oilfield blocks name added one: the host a district's rules address
 # redirects to, whose robots.txt answered 403 to the rules reader.
 _late425 = {"d2blwilx4xw5sk.cloudfront.net"}
-check(set(_rec425) == {"brushcountrygcd.com", "fbsubsidence.org", "haysgroundwater.com", "hgsubsidence.org",
+# The reading of the counties' rule pages on 2026-12-29 and 30 added thirty-five, and the county-rule checker adds its
+# own: sites, sites that try out the reader's browser first, and single addresses.
+_cty425 = {k for k, e in _rec425.items() if "the counties' rule pages" in e["to"] or "county-rule checker" in e["to"]}
+check(len(_cty425) >= 35 and set(_rec425) - _cty425 == {
+                       "brushcountrygcd.com", "fbsubsidence.org", "haysgroundwater.com", "hgsubsidence.org",
                        "kimblecountygcd.org", "northplainsgcd.org", "reevescountygcd.org", "spuwcd.org",
                        "www.bcragd.org", "www.ccgcd.org", "www.hcuwcd.org", "www.kimblecountygcd.org",
                        "www.lonestargcd.org", "www.middlepecosgcd.org", "www.pccd.org", "www.pgcd.org",
                        "www.reevescountygcd.org", "www.spuwcd.org"} | _new425 | _late425
-      and all((e["at"] in ("its robots.txt", "its home page") and _rr425.host(e["url"]) in (k, "www." + k, k[4:]))
+      and all((e["at"] in ("its robots.txt", "its home page") or e["answer"] == "a browser check")
+              and _rr425.host(e["url"]) in (k, "www." + k, k[4:])
               if "/" not in k else (e["at"] == "this address" and _rr425.address(e["url"]) == k)
               for k, e in _rec425.items())
       and all(e["at"] == _rr425.where(e["url"]) and e["to"] and e["on"] >= "2026-08-27"
-              and (e["answer"] in ("HTTP 401", "HTTP 403", "HTTP 406", "HTTP 407", "HTTP 202 (a challenge)"))
+              and (e["answer"] in ("HTTP 401", "HTTP 403", "HTTP 406", "HTTP 407", "HTTP 202 (a challenge)")
+                   or e["answer"] == "a browser check" and k in _cty425)
               for k, e in _rec425.items())
       and all(_rec425[k]["on"] == "2026-12-14" and _rec425[k]["answer"] == "HTTP 403" for k in _new425)
       and all(_rec425[k]["on"] == "2026-12-15" and _rec425[k]["answer"] == "HTTP 403"
@@ -39998,8 +40007,9 @@ check(set(_rec425) == {"brushcountrygcd.com", "fbsubsidence.org", "haysgroundwat
       "refused the rule-document locator on 2026-09-17, South Plains' two names, Middle Pecos' and North Plains' "
       "robots.txt of 2026-11-12, Kimble's and Reeves' of 2026-11-15 under both names, and Cow Creek's www. "
       "host; and four from the looks of 2026-12-14, three hosts a district's site links to and one address; and "
-      "one from the fetch of 2026-12-15, the host a district's rules address redirects to. A site that was down, "
-      "or whose robots.txt disallows, is not a refusal")
+      "one from the fetch of 2026-12-15, the host a district's rules address redirects to; and the counties' sites "
+      f"and pages that refused, {len(_cty425)} of them. A site that was down, or whose robots.txt disallows, is not a "
+      "refusal")
 
 _td425 = ""
 _was425 = (_rr425.PATH, _rr425._RECORD, _rr425._today, _ffd425._get, _ffd425._head, _ffd425._robots_txt,
@@ -40166,14 +40176,14 @@ try:
           "crawler, asks none of it and says who was refused and how to take it off; a person's --forget takes it "
           "off, and the run after asks it again, once")
 
-    # the eight crawlers' sources: each asks through the record, and each main() keeps what it was refused
+    # the nine crawlers' sources: each asks through the record, and each main() keeps what it was refused
     _src425 = {}
     for _m425 in [m for m in _rr425.CRAWLERS if m not in ("build_district_rainfall", "landfeeds")]:
         with open(os.path.join(_REPO, "platform", "bulk", _m425 + ".py"), encoding="utf-8") as _fh425:
             _src425[_m425] = _fh425.read()
     with open(os.path.join(_REPO, "platform", "bulk", "refusalrecord.py"), encoding="utf-8") as _fh425:
         _rrsrc425 = _fh425.read()
-    check(len(_src425) == 8
+    check(len(_src425) == 9
           and all("refusalrecord.keep()" in s and "robotsrule.for_session(" not in s for s in _src425.values())
           and all("class Robots(refusalrecord.Held):" in _src425[m]
                   for m in ("fetch_district_fee_docs", "build_district_rule_docs"))
@@ -40186,8 +40196,10 @@ try:
           and ('refusalrecord.Held(_robots_txt, ROBOT_NAMES, "build_dfc_district_tracking")'
                in _src425["build_dfc_district_tracking"])
           and "robotsrule.Robots(" not in _src425["build_dfc_district_tracking"]
+          and ('refusalrecord.for_session(s, ROBOT_NAMES, "check_county_sources", sleep=time.sleep)'
+               in _src425["check_county_sources"])
           and "import requests" not in _rrsrc425,
-          "  every one of the eight crawlers asks through the record and puts what it is refused on record as its "
+          "  every one of the nine crawlers asks through the record and puts what it is refused on record as its "
           "run ends; none asks robotsrule's rule alone, and the record needs no requests to import")
 finally:
     (_rr425.PATH, _rr425._RECORD, _rr425._today, _ffd425._get, _ffd425._head, _ffd425._robots_txt,
@@ -40296,7 +40308,7 @@ try:
           and '_refusalrecord().Held(self._robots_txt, ROBOT_NAMES, "landfeeds")' in _lsrc426
           and 'if "--write" in args:\n        _refusalrecord().keep()' in _lsrc426
           and "sys.path.insert(0" not in _msrc426 and "sys.path.append(" in _msrc426
-          and set(_rr426.CRAWLERS) >= {"build_district_rainfall", "landfeeds"} and len(_rr426.CRAWLERS) == 10,
+          and set(_rr426.CRAWLERS) >= {"build_district_rainfall", "landfeeds"} and len(_rr426.CRAWLERS) == 11,
           "  both read the record through its rule, both put on it what a person's run was refused (the poller when "
           "it writes its state), and the record's module appends its folder to the import path, shadowing nothing")
 finally:
@@ -63763,19 +63775,32 @@ def _text35(path: str) -> str:
     return _texts35[path]
 
 
-# {a note's words: the first fact that carries them}: 127 counties' certificates share one note
+def _words35(x, at: str = ""):
+    """(place, words) of every text in a record"""
+    for k, v in x.items() if isinstance(x, dict) else enumerate(x) if isinstance(x, list) else ():
+        yield from _words35(v, f"{at}.{k}")
+    if isinstance(x, str):
+        yield at, " ".join(x.split())
+
+
+# {a note's words: the first fact that carries them}: 127 counties' certificates share one note. And every other note
+# that names a passage on file: a county's words on its platting, an open question
 _notes35: dict = {}
 for _p35, _pv35 in _sp35.walk_provenance(_spec35):
     if str(_pv35.get("as_of") or "") >= _READ35 and _pv35.get("status") == "VERIFIED":
         _i35 = re.match(r"counties\[(\d+)\]\.(.*)", _p35)
         _at35 = f"{_spec35['counties'][int(_i35[1])]['name']} {_i35[2]}" if _i35 else _p35
         _notes35.setdefault(" ".join(str(_pv35.get("note") or "").split()), _at35)
-# Montague's own regulations are a scan: its note says so, and what it quotes from them has no text to be held to
-_scan35 = {k: v for k, v in _notes35.items() if "are a scan without a text layer" in k}
-_none35, _bad35, _n35 = _unfound35({k: v for k, v in _notes35.items() if k not in _scan35}, _text35)
-check(not _none35 and not _bad35 and _n35 > 250 and [v.split()[0] for v in _scan35.values()] == ["Montague"],
-      f"every fact read since {_READ35} names a passage on file, and each of its {_n35} quotations stands there word "
-      f"for word (no passage named: {_none35[:4]}; not found: {_bad35[:4]})")
+_facts35 = len(_notes35)
+for _c35 in _spec35["counties"]:
+    for _p35, _w35 in _words35(_c35, _c35["name"]):
+        if ".excerpt.txt" in _w35:
+            _notes35.setdefault(_w35, _p35)
+_none35, _bad35, _n35 = _unfound35(_notes35, _text35)
+check(not _none35 and not _bad35 and _n35 > 400 and len(_notes35) > _facts35 + 20,
+      f"every fact read since {_READ35} names a passage on file, and each of the {_n35} quotations in its notes, and "
+      f"in {len(_notes35) - _facts35} that stand beside no single fact, stands there word for word (no passage named: "
+      f"{_none35[:4]}; not found: {_bad35[:4]})")
 _try35 = _unfound35({'5.1: "no lot shall be less than one acre". sources/a.txt': "right",
                      '5.1: "no lot shall be less than two acres". sources/a.txt': "wrong",
                      '5.1: "no lot ... less than one acre in the open county". sources/a.txt': "half",
@@ -63833,13 +63858,38 @@ check(_told35 == [_rest35.count(k) for k in ("read", "reported", "floor")] and s
 
 with open(os.path.join(_REPO, "county_rules.schema.json"), encoding="utf-8") as _fh35:
     _defs35 = json.load(_fh35)["properties"]["$defs"]
+with open(os.path.join(_REPO, "county_rules.yaml"), encoding="utf-8") as _fh35:
+    _raw35 = _fh35.read()
 _pr35 = _defs35["Provenance"]["properties"]
-_odd35 = {(k, str(p[k])) for _, p in _sp35.walk_provenance(_spec35) for k in p
-          if k not in _pr35 or ("enum" in _pr35[k] and p[k] not in _pr35[k]["enum"])}
+# (`confirmed`, the day a document was found unchanged, is no key of the file: landspec.load lays it over the rules from
+# the checker's own store, and nobody may write it here by hand.)
+_odd35 = {(k, str(p[k])) for _, p in _sp35.walk_provenance(_spec35) for k in p if k != "confirmed" and (
+          k not in _pr35 or ("enum" in _pr35[k] and p[k] not in _pr35[k]["enum"]))}
+_odd35 |= {("confirmed", d) for d in re.findall(r"confirmed:\s*[\"']?(\d{4}-\d\d-\d\d)", _raw35)}
 _odd35 |= {("fiscal_surety", k) for c in _cty35.values() for k in c.get("fiscal_surety") or {}
            if k not in _defs35["FiscalSurety"]["properties"]}
 check(not _odd35, f"the schema describes every key and every word that a fact's source and a county's bond rule are "
                   f"written with ({sorted(_odd35)[:6]})")
+# An official's name has no place in a public file: a title is followed by the office, never by a person
+_TITLE35 = re.compile(
+    r"\b(?:Judges?|Commissioners?|Clerks?|Attorneys?|Administrators?|Directors?|Engineers?|Sanitarians?|Surveyors?|"
+    r"Inspectors?|Managers?|Mayors?|Sheriffs?|Secretary|President|Chair(?:man|woman|person)?|Coordinators?|"
+    r"Representatives?|Senators?|(?:Rep|Sen|Dr|Mr|Mrs|Ms|Hon)\.|[Ss]igned by|[Aa]ttn:?|[Cc]ontact:?),?\s+"
+    r"(?:is |was |the )?(?!(?:Court|County|Development|District|Commissioner|East|General|Office|Rains County)\b)"
+    r"[A-Z][a-z][\w'’-]*|\b(?!Appendix|Exhibit)[A-Z][a-z]+ [A-Z]\. [A-Z][a-z]+\b")
+
+
+def _persons35(text: str) -> list:
+    """Where a text names a person after a title, or by an initial between two names"""
+    return [m.start() for m in _TITLE35.finditer(re.sub(r"\n\s*#?\s*", " ", text))]
+
+
+_who35 = _persons35(_raw35)
+_try35 = [_persons35(t) for t in ("told by County Judge Xxxxx on the telephone", "the inspector,\n        Xx Y. Zzzzz",
+                                  "Commissioners Court, Precinct 3, by the County Clerk. The Judge of Rains County",
+                                  "as Appendix E. It adopts the State's rules")]
+check(not _who35 and [len(x) for x in _try35] == [1, 1, 0, 0],
+      f"no official is named in the counties' rules ({len(_who35)} places; {_try35})")
 _late35 = {n for n, c in _cty35.items() for x in re.findall(
     r"\b\d+", str((c.get("platting") or {}).get("shot_clock_days") or "")) if int(x) > 30}
 check(_spec35["state_rules"]["plat_decision_deadline"]["days_after_complete_application"] == 30 and not _late35,
@@ -63988,6 +64038,316 @@ check(_lapse35 == {"Comal": ([True] * 2, [True, False], [False, True], [False, T
       f"from the day a county's rules lapse its lots are not counted by them, and the answer names the day they were "
       f"last read; where a groundwater district sets a minimum of its own the count says that it rests on that alone "
       f"({_lapse35})")
+
+
+# ---------------------------------------------------------------- the county-rule checker (2026-12-30)
+# A rule lapses 180 days after somebody read it. check_county_sources.py asks for its document again, and the reading
+# is good for 180 days more where the very file comes back AND the pages of its publisher list it and no document of
+# rules that nobody has looked at. These hold it to both halves on made-up counties; no site is asked.
+import contextlib as _ctx36
+import hashlib as _hash36
+import io as _io36
+import tempfile as _tmp36
+from unittest import mock as _mock36
+import check_county_sources as _cc36
+import landspec as _sp36
+import refusalrecord as _rr36
+
+print("\nthe county-rule checker: the file that was read, on a page that lists nothing unread")
+_T36 = {  # title, file name, is it a document of rules on lots?
+    ("Subdivision Regulations", "View/12"): True, ("On-Site Sewage Facility Order", "ossf.pdf"): True,
+    ("Taylor County", "View/5403/Development-Procedures-and-Regulations"): True, ("2026 Regs", "Subdiv_regs.pdf"): True,
+    ("Public hearing on the subdivision regulations", "notice.pdf"): True, ("Land Development Code", "ldc.pdf"): True,
+    ("Subdivision application", "app.pdf"): False, ("Rules of Procedure, Conduct and Decorum", "rules.pdf"): False,
+    ("Final plat, Section 4 Final", "plat.pdf"): False, ("RV park rules", "rv.pdf"): False,
+    ("Subdivision map", "map.pdf"): False, ("Updated regulations for RV parks", "parks.pdf"): False,
+    ("Budget order", "budget.pdf"): False, ("Political subdivision rules", "psc.pdf"): False}
+_no36 = [k for k, v in _T36.items() if _cc36.is_rules(k[0], f"https://c.example/DocumentCenter/{k[1]}") != v]
+check(not _no36 and not _cc36.is_rules("Subdivision regulations", "https://c.example/planning")
+      and _cc36.is_rules("District rules", "https://d.example/rules.pdf", county=False)
+      and not _cc36.is_rules("Annual report", "https://d.example/r.pdf", county=False),
+      f"what a page lists is told a document of rules by its title and file name, and a form, a plat, a court's own "
+      f"rules or a page is none (wrong: {_no36})")
+
+
+def _pdf36(words: str) -> bytes:
+    return b"%PDF-1.7 " + words.encode()
+
+
+def _page36(*links: tuple[str, str]) -> bytes:
+    body = "".join(f'<a href="{a}">{t}</a>' for a, t in links)
+    return f"<!doctype html><html><body>{body}</body></html>".encode()
+
+
+_RULE36, _NEW36, _MAN36, _SCAN36 = (_pdf36(w) for w in ("one acre", "two acres", "a design manual", "a scan"))
+_SUM36 = {b: _hash36.sha256(b).hexdigest() for b in (_RULE36, _NEW36, _MAN36, _SCAN36)}
+_AT36, _HOME36 = "https://www.made.example/upload/Subdivision%20Regulations.pdf", "https://www.made.example/page/rules"
+_WEB36, _LAW36 = "https://www.webby.example/septic", "https://statutes.capitol.texas.gov/Docs/LG/htm/LG.999.htm"
+_OLD36, _LIST36 = "https://third.example/upload/rules_2019.pdf", "https://third.example/planning"
+_ROW36 = """
+    - water_source: {water}
+      min_lot_acres:
+        value: 1.0
+        provenance:
+          status: {status}
+          severity: BLOCKING
+          source_url: "{url}"
+          as_of: "2026-07-01"
+          note: >
+            {note}"""
+_YAML36 = f"""counties:
+- fips: "48998"
+  name: Madeup
+  platting:
+    notes:
+      - >
+        The design manual was read and sets no lot size: sha256 {_SUM36[_MAN36]}.
+  lot_size_rules:{_ROW36.format(water="public_water_ccn", status="VERIFIED", url=_AT36, note=f"3.1. {_SUM36[_RULE36]}")}
+  completeness:
+    material_unverified:
+      - >
+        The septic order is a scan that nobody has read: sha256 {_SUM36[_SCAN36]}.
+  drought_stage:
+    value: 2
+    provenance: {{status: VERIFIED, severity: BLOCKING, kind: live_condition, as_of: "2026-07-01",
+                 source_url: "{_AT36}"}}
+- fips: "48997"
+  name: Thirdly
+  lot_size_rules:{_ROW36.format(water="public_water_ccn", status="VERIFIED", url=_OLD36, note="Section 4.")}
+- fips: "48999"
+  name: Webby
+  lot_size_rules:{_ROW36.format(water="public_water_ccn", status="VERIFIED", url=_WEB36, note="Its septic page.")}{
+      _ROW36.format(water="individual_well", status="VERIFIED", url=_LAW36, note="The code.")}{
+      _ROW36.format(water="rainwater", status="UNVERIFIED", url=_WEB36, note="Told by telephone.")}
+"""
+_EX36 = """EXCERPT. Passages.\n\nDocument:  A page\nServed at: {url}\nRead on:   2026-07-01: 9 bytes
+sha256:    {sum}\n\n---- page 1 ---\n{words}\n"""
+_root36 = _tmp36.mkdtemp()
+for _n36, _b36 in (("webby", None), ("thirdly", _RULE36), ("thirdly", _MAN36)):
+    os.makedirs(os.path.join(_root36, "sources", _n36), exist_ok=True)
+    if _b36:
+        with open(os.path.join(_root36, "sources", _n36, _SUM36[_b36][:8] + ".pdf"), "wb") as _fh36:
+            _fh36.write(_b36)
+for _n36, _t36 in (("county_rules.yaml", _YAML36),
+                   ("sources/webby/page.excerpt.txt", _EX36.format(
+                       url=_WEB36, sum="0" * 64,
+                       words="Every lot with a septic system has one acre.\n[…]\nNo lot here is any smaller.")),
+                   ("sources/webby/law.excerpt.txt", _EX36.format(
+                       url=f"{_cc36.words_at(_LAW36)} (the text behind {_LAW36})", sum="1" * 64,
+                       words="Sec. 999.1. A plat needs a statement on its water."))):
+    with open(os.path.join(_root36, _n36), "w", encoding="utf-8") as _fh36:
+        _fh36.write(_t36)
+_spec36 = _sp36.load(os.path.join(_root36, "county_rules.yaml"))
+_read36 = _cc36.Read(_root36)
+_todo36 = _cc36.work(_spec36, None, {"Madeup County", "Thirdly County", "Webby County", _cc36.STATE, "Nobody County"})
+_asked36: list = []
+
+
+def _look36(who: str, entry: dict, day: str = "2026-12-30", **answers) -> dict:
+    """The entry after a look at the given answers, {address: bytes or why it did not answer}."""
+    said = {_cc36.place(u): a for u, a in answers["at"].items()}
+    _asked36.clear()
+
+    def get(url):
+        _asked36.append(url)
+        a = said.get(_cc36.place(url), "HTTP 404")
+        return {"said": "read", "data": a, "at": url} if isinstance(a, bytes) else {"said": a}
+    return _cc36.look(who, entry, _todo36[who], _read36, get, day)
+
+
+def _held36(e: dict, day: str = "2026-12-30") -> tuple[int, str]:
+    """(documents confirmed for the day, all that stood in the way in one string)"""
+    docs = e["documents"].values()
+    return (sum(d.get("confirmed") == day for d in docs),
+            " | ".join([*e["in_the_way"], *(d["why_not"] for d in docs if d.get("why_not"))]))
+
+
+_E36 = {"pages": [_HOME36]}
+_L36 = ("/upload/Subdivision Regulations.pdf", "Subdivision Regulations")      # the same file, its blank not encoded
+_N36, _X36 = "https://www.made.example/upload/new.pdf", ("/upload/new.pdf", "Subdivision Regulations, amended")
+_ways36 = {
+    "listed": {_HOME36: _page36(_L36), _AT36: _RULE36},
+    "a newer book beside it": {_HOME36: _page36(_L36, _X36), _AT36: _RULE36, _N36: _NEW36},
+    "one that the record says was read": {_HOME36: _page36(_L36, _X36), _AT36: _RULE36, _N36: _MAN36},
+    "one that the record says nobody read": {_HOME36: _page36(_L36, _X36), _AT36: _RULE36, _N36: _SCAN36},
+    "one that robots.txt closes": {_HOME36: _page36(_L36, _X36), _AT36: _RULE36, _N36: "robots.txt disallows it"},
+    "another file at the address": {_HOME36: _page36(_L36), _AT36: _NEW36},
+    "moved": {_HOME36: _page36(("/files/9.pdf", "Subdivision Rules")), "https://www.made.example/files/9.pdf": _RULE36},
+    "a viewer in its place": {_HOME36: _page36(_L36), _AT36: _page36()},
+    "the page is down": {_HOME36: "HTTP 503", _AT36: _RULE36},
+    "listed nowhere": {_HOME36: _page36(), _AT36: _RULE36}}
+_got36 = {k: _look36("Madeup County", _E36, at=a) for k, a in _ways36.items()}
+_got36["no page on file"] = _look36("Madeup County", {}, at=_ways36["listed"])
+_want36 = {
+    "listed": (1, ""), "a newer book beside it": (0, "nobody has looked at it"),
+    "one that the record says was read": (1, ""), "one that the record says nobody read": (0, "nobody has read it"),
+    "one that robots.txt closes": (0, "did not answer (robots.txt disallows it)"),
+    "another file at the address": (0, "it is not the file that was read"), "moved": (1, ""),
+    "a viewer in its place": (0, "a web page came in the document's place"),
+    "the page is down": (0, "a page that lists its rules did not answer"),
+    "listed nowhere": (0, "no page on file lists it"), "no page on file": (0, "no page is on file")}
+_off36 = {k: _held36(e) for k, e in _got36.items()
+          if _held36(e)[0] != _want36[k][0] or _want36[k][1] not in _held36(e)[1]
+          or (_want36[k][0] == 1) != (_held36(e)[1] == "")}
+check(not _off36 and set(_got36) == set(_want36) and any("now_at" in d for d in _got36["moved"]["documents"].values()),
+      f"a reading is confirmed by the same file on a page that lists nothing unread, at a new address too, and by "
+      f"nothing less, in {len(_want36)} cases, each told in words (wrong: {_off36})")
+
+# a note that names neither a sum nor a copy: the file is known again at its own address by the copies in the county's
+# folder, and elsewhere under its own name alone
+_third36 = {k: _held36(_look36("Thirdly County", {"pages": [_LIST36]},
+                               at={_LIST36: _page36((u, "Subdivision rules")), **a})) for k, u, a in (
+    ("its own", _OLD36, {_OLD36: _RULE36}), ("neither copy", _OLD36, {_OLD36: _NEW36}),
+    ("moved", "/new/Rules%202019.pdf", {"https://third.example/new/Rules 2019.pdf": _RULE36}),
+    ("another name", "/new/manual.pdf", {"https://third.example/new/manual.pdf": _MAN36}))}
+check([v[0] for v in _third36.values()] == [1, 0, 1, 0] and "HTTP 404" in _third36["another name"][1],
+      f"where a note names no sum, one of the county's copies stands for the file at its address and, moved, only "
+      f"under its own name ({_third36})")
+
+# a page may spell the address another way than the record does. One line is kept, under the record's spelling, since
+# landspec looks for that one, at the first look and at the next
+_twice36: dict = {"pages": [_LIST36]}
+_spelt36, _www36 = {}, _OLD36.replace("//third", "//www.third")
+for _day36, _said36p in (("2026-12-30", _page36((_www36, "Subdivision rules"))),
+                         ("2027-02-01", _page36((_www36, "Subdivision rules"))), ("2027-02-02", "HTTP 503")):
+    if _said36p == "HTTP 503":                                # the last line as filed under the page's spelling
+        _twice36["documents"] = {_www36: d for d in _twice36["documents"].values()}
+    _twice36 = _look36("Thirdly County", _twice36, _day36, at={_OLD36: _RULE36, _LIST36: _said36p})
+    _spelt36[_day36] = [(a == _OLD36, d.get("title"), d.get("confirmed"))
+                        for a, d in _twice36["documents"].items()]
+check(_spelt36 == {d: [(True, "Subdivision rules", min(d, "2027-02-01"))] for d in (
+          "2026-12-30", "2027-02-01", "2027-02-02")},
+      f"a document that a page lists under another spelling of its address is kept once, under the record's, with the "
+      f"last day on which it was confirmed ({_spelt36})")
+
+# ---- somebody looks at the listed document, and what was held at that look is confirmed for its day
+_e36 = _got36["a newer book beside it"]
+_none36 = _cc36.settle(_e36, "https://www.made.example/other.pdf", "read", "2027-01-05")
+_shut36 = [_cc36.settle(_got36[k], u, "read", "2027-01-05") for k, u in (
+    ("one that robots.txt closes", _N36), ("a viewer in its place", _AT36), ("no page on file", _N36))]
+_yes36 = _cc36.settle(_e36, "http://made.example/upload/new.pdf", "it sets no lot size", "2027-01-05")
+_after36 = {day: _held36(_look36("Madeup County", _e36, day, at={**_ways36["a newer book beside it"], _N36: b}), day)
+            for day, b in (("2027-02-01", _NEW36), ("2027-02-02", _pdf36("three acres")))}
+_gone36 = _look36("Madeup County", _e36, "2027-02-03", at=_ways36["listed"])          # off the page, and on it again
+_back36 = _held36(_look36("Madeup County", _gone36, "2027-02-04", at=_ways36["a newer book beside it"]), "2027-02-04")
+check(not _none36 and not any(_shut36) and _yes36 and _held36(_e36) == (1, "") and _after36["2027-02-01"] == (1, "")
+      and _after36["2027-02-02"][0] == 0 and "has changed since somebody looked at it" in _after36["2027-02-02"][1]
+      and _back36 == (1, ""),
+      f"a person settles a listed document with a reason, only one that a page listed and that opens; the look is then "
+      f"confirmed for its own day, and a changed file asks for a new look ({_after36})")
+_kept36 = _look36("Madeup County", _got36["listed"], "2027-02-01", at={_HOME36: "HTTP 503"})
+check([d.get("confirmed") for d in _kept36["documents"].values()] == ["2026-12-30"],
+      "a later look that fails leaves the day of the last good one as it is")
+
+# ---- a web page is held to its passages, the State's code to its words, where the State's page gets them
+_words36 = ("<html><body><p>Every lot with a  septic system has <b>one acre</b>.</p> "
+            "<p>No lot here is any smaller.</p>{}</body></html>")
+_web36 = [_held36(_look36("Webby County", {"pages": [_WEB36]}, at={_WEB36: _words36.format(x).replace(a, b).encode()}))
+          for x, a, b in (("<p>Closed Monday.</p>", "", ""), ("", "one acre", "two acres"))]
+_law36 = _look36(_cc36.STATE, {}, at={"https://tcss.legis.texas.gov/resources/LG/htm/LG.999.htm":
+                                      b"<html>Sec. 999.1. A plat needs a statement on its water. Sec. 999.2.</html>"})
+check(_web36[0] == (1, "") and _web36[1][0] == 0 and "1 of its 2 passages on file no longer stand" in _web36[1][1]
+      and _held36(_law36) == (1, "") and _asked36 == ["https://tcss.legis.texas.gov/resources/LG/htm/LG.999.htm"],
+      f"a web page is confirmed by the passages on file and not where one has changed, and the State's code by its "
+      f"words alone ({_web36}, {_held36(_law36)})")
+
+# ---- what the confirmation does to a fact's age, and what it leaves alone
+_store36 = os.path.join(_root36, "checks.json")
+with open(_store36, "w", encoding="utf-8") as _fh36:
+    json.dump({"publishers": {"Madeup County": _got36["listed"], "Webby County": _look36(
+        "Webby County", {"pages": [_WEB36]}, at={_WEB36: _words36.format("").encode()})}}, _fh36)
+_later36 = os.path.join(_root36, "two.json")
+with open(_later36, "w", encoding="utf-8") as _fh36:
+    json.dump({"publishers": {w: {"documents": {_AT36: {"confirmed": d}, _OLD36: {}}}
+                              for w, d in (("b", "2027-02-01"), ("a", "2026-12-30"))}}, _fh36)
+with _mock36.patch.object(_sp36, "CHECKS", _store36), _mock36.patch.object(_sp36, "TODAY", _sp36.date(2027, 6, 28)):
+    _prov36 = {p: v for p, v in _sp36.walk_provenance(_sp36.load(os.path.join(_root36, "county_rules.yaml")))}
+    _age36 = {p.split(".min_")[0]: (v["as_of"], v.get("confirmed"), _sp36.days_left(v), _sp36.read_on(v))
+              for p, v in _prov36.items()}
+with _mock36.patch.object(_sp36, "CHECKS", _store36), _mock36.patch.object(_sp36, "TODAY", _sp36.date(2027, 3, 1)):
+    _due36 = [sorted(_cc36.work(_sp36.load(os.path.join(_root36, "county_rules.yaml")), n, set())) for n in (100, 130)]
+_on36 = {k for k, a in _age36.items() if a == ("2026-07-01", "2026-12-30", 0, "2026-07-01, unchanged 2026-12-30")}
+check(_on36 == {"counties[0].lot_size_rules[0]", "counties[2].lot_size_rules[0]"} and len(_age36) == 6
+      and all(a[1] is None and a[2] < 0 and a[3] == "2026-07-01" for k, a in _age36.items() if k not in _on36)
+      and _due36 == [[_cc36.STATE, "Thirdly County"], ["Madeup County", _cc36.STATE, "Thirdly County", "Webby County"]]
+      and len(_todo36["Madeup County"][_AT36]) == 1
+      and not _sp36.confirmations(os.path.join(_root36, "nothing.json"))
+      and _sp36.confirmations(_later36) == {_AT36: "2027-02-01"}
+      and not _sp36.is_live_condition({"status": "VERIFIED"}, "lot_size_rules[0]"),
+      f"a confirmed rule counts its 180 days from that day, its own day stays the one on which it was read; one that "
+      f"nobody verified, one whose document was not confirmed and today's drought stage are as old as they were; and "
+      f"--due takes up those that lapse ({_age36}, {_due36})")
+
+# ---- the asking: one lane for a host, a refusal kept for good, and a browser check known for one
+_lanes36 = _cc36.lanes({"a": {"https://one.example/x.pdf": []}, "b": {"https://two.example/x.pdf": []},
+                        "c": {"https://three.example/x.pdf": []}}, {"c": {"pages": ["https://www.one.example/"]}})
+check(sorted(sorted(x) for x in _lanes36) == [["a", "c"], ["b"]],
+      f"publishers on one host wait for one another ({_lanes36})")
+_CHECK36 = b"<!doctype html><html><title>A moment</title><body>Checking your browser. It takes a while.</body></html>"
+_net36 = {"https://guard.example/robots.txt": (404, b""), "https://guard.example/a.pdf": (200, _CHECK36),
+          "https://guard.example/b.pdf": (200, _RULE36), "https://open.example/robots.txt": (404, b""),
+          "https://open.example/a.pdf": (403, b""), "https://open.example/b.pdf": (200, _RULE36)}
+_s36 = _ses425(_net36)
+with _mock36.patch.object(_rr36, "PATH", os.path.join(_root36, "refusals.json")), \
+        _mock36.patch.object(_rr36, "_RECORD", None), _mock36.patch.object(_cc36.time, "sleep", lambda _s: None), \
+        _mock36.patch.object(_rq425, "Session", return_value=_s36):
+    _get36 = _cc36.reader()
+    _said36 = {u.split("//")[1]: _get36(u)["said"] for u in _net36 if not u.endswith("robots.txt")}
+    _rr36.save()
+    with open(_rr36.PATH, encoding="utf-8") as _fh36:
+        _bar36 = {k: v["answer"] for k, v in json.load(_fh36)["refused"].items()}
+check("a browser check" in _said36["guard.example/a.pdf"]
+      and "answered a browser check" in _said36["guard.example/b.pdf"]
+      and _said36["open.example/a.pdf"] == "HTTP 403" and _said36["open.example/b.pdf"] == "read"
+      and _bar36 == {"guard.example": "a browser check", "open.example/a.pdf": "HTTP 403"}
+      and _s36.headers["User-Agent"] == _cc36.UA and "acre" not in _cc36.UA.lower(),
+      f"a site that tries out the reader's browser is not asked again, an address that refuses is not either, and both "
+      f"go on the record ({_said36}, {_bar36})")
+
+# ---- the command line, on a store of its own
+_cli36, _out36 = os.path.join(_root36, "store.json"), _io36.StringIO()
+with _mock36.patch.object(_cc36.load_store, "__defaults__", (_cli36,)), \
+        _mock36.patch.object(_cc36.save_store, "__defaults__", (_cli36,)), \
+        _ctx36.redirect_stdout(_out36), _ctx36.redirect_stderr(_out36):
+    _doc36 = _cc36.load_store()
+    _doc36["publishers"]["Madeup County"] = _look36("Madeup County", _E36, at=_ways36["a newer book beside it"])
+    _cc36.save_store(_doc36)
+    _rc36 = [_cc36.main(["--list"]), _cc36.main(["--page", "Webby County", _WEB36]),
+             _cc36.main(["--settle", "Madeup County", "https://www.made.example/none.pdf", "read"]),
+             _cc36.main(["--settle", "Madeup County", _N36, "it sets no lot size"])]
+    _doc36 = _cc36.load_store()
+    _get36 = {_cc36.place(u): b for u, b in {**_ways36["listed"], _WEB36: _words36.format("").encode()}.items()}
+    with _mock36.patch.object(_cc36, "reader", lambda: lambda u: {"said": "read", "at": u,
+                                                                  "data": _get36[_cc36.place(u)]}), \
+            _mock36.patch.object(_cc36, "Read", lambda: _read36), _mock36.patch.object(_cc36, "ROOT", _root36), \
+            _mock36.patch.object(_rr36, "keep", lambda: None):
+        _rc36.append(_cc36.main(["--only", "Madeup County", "Webby County"]))
+    _run36 = _cc36.load_store()["publishers"]
+check(_rc36 == [0, 0, 1, 0, 0] and _doc36["publishers"]["Webby County"] == {"pages": [_WEB36]}
+      and _held36(_doc36["publishers"]["Madeup County"]) == (1, "") and _doc36["meta"]["updated"]
+      and "Madeup County: 0 of 1 documents" in _out36.getvalue() and "nothing to settle" in _out36.getvalue()
+      and sorted(_run36) == ["Madeup County", "Webby County"]
+      and all(_held36(e, _cc36._today()) == (1, "") for e in _run36.values()),
+      f"--list says what a person has to open, --page puts a page on file, --settle a reason, and a run writes what it "
+      f"found ({_rc36})")
+_sh425.rmtree(_root36, ignore_errors=True)
+
+# ---- the store as it is kept: what it calls confirmed was held, and the facts that rest on it say so
+_real36 = _cc36.load_store()["publishers"]
+_all36 = {a: (who, e, d) for who, e in _real36.items() for a, d in e.get("documents", {}).items() if d.get("confirmed")}
+_bad36 = [a for a, (who, e, d) in _all36.items() if d["confirmed"] == e["asked"]
+          and (e["in_the_way"] or d.get("why_not") or d.get("same") not in ("bytes", "words"))]
+_raw36 = [d for e in _real36.values() for d in e.get("documents", {}).values() if "settled" in d]
+_days36 = {p: v for p, v in _sp36.walk_provenance(_sts35._spec()) if v.get("confirmed")}
+_twos36 = [who for who, e in _real36.items() if len({_cc36.place(a) for a in e.get("documents", {})})
+           < len(e.get("documents", {}))]
+check(len(_all36) > 60 and not _bad36 and all(len(d["settled"]["why"]) > 8 and d["settled"]["answer"] for d in _raw36)
+      and not _twos36
+      and {v["source_url"] for v in _days36.values()} <= set(_all36)
+      and all(_sp36.last_seen(v) >= _sp36.last_seen({"as_of": v["as_of"]}) for v in _days36.values()),
+      f"{len(_all36)} documents of the counties' rules are confirmed in the store, each with nothing in its way at "
+      f"that look ({_bad36[:3]}) and no document there twice ({_twos36[:3]}); {len(_raw36)} listed ones are settled "
+      f"with a reason, and {len(_days36)} facts carry the day")
 
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates

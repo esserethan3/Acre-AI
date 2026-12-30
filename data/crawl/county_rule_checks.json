@@ -1,0 +1,3372 @@
+{
+ "meta": {
+  "what": "the last answer of every document that a county's blocking rules were read from, and what stood on the pages that list them (platform/bulk/check_county_sources.py)",
+  "confirmed": "the last day on which the document was the one that was read and its publisher's pages listed it and no document of rules that nobody has looked at; landspec counts a fact's age from it",
+  "settled": "a listed document that somebody looked at: the day, what it answered then, and why it does not stand in the way",
+  "updated": "2026-12-30"
+ },
+ "publishers": {
+  "Andrews County": {
+   "pages": [
+    "https://www.co.andrews.tx.us/438/Subdivision"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.andrews.tx.us/DocumentCenter/View/257": {
+     "title": "view the Subdivision Regulations (PDF)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "363b4d1ac0a659250ccf27c58c11b363b95df2ef2bf64354c68c246fb7f3151f",
+     "bytes": 11881577,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Archer County": {
+   "pages": [
+    "https://www.co.archer.tx.us/page/archer.Public.Notices"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.archer.tx.us/upload/page/1351/2026 Public Hearings/Public Hearing- Subdivision Regulations.pdf": {
+     "title": "May 11th- Subdivision Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "ff79249b817c65064f45a094492626ac36b59e98a1d238109e17c6592cd2e5dc",
+     "bytes": 188188,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "ff79249b817c65064f45a094492626ac36b59e98a1d238109e17c6592cd2e5dc",
+      "why": "the notice of the hearing of May 11, 2026; the regulations on file are the ones approved that day"
+     }
+    },
+    "https://www.co.archer.tx.us/upload/page/1351/docs/Other/Subdivision%20Regulations%2005112026.pdf": {
+     "title": "Subdivision Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "e38e5efa6c184c7a4bfb3405422d9183839e6ecf852a3edc71b87041540ca43f",
+     "bytes": 2402763,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Bailey County": {
+   "asked": "2026-12-30",
+   "in_the_way": [
+    "no page is on file on which it lists its rules"
+   ],
+   "documents": {
+    "https://www.co.bailey.tx.us/upload/page/8125/docs/Bailey%20County%20Subdivision%20Regulations.pdf": {
+     "asked": "2026-12-30",
+     "said": "HTTP 404",
+     "facts": 2,
+     "why_not": "HTTP 404"
+    }
+   }
+  },
+  "Bastrop County": {
+   "pages": [
+    "https://www.bastropcounty.gov/page/ds.home",
+    "https://www.bastropcounty.gov/page/ds.ossf",
+    "https://www.bastropcounty.gov/page/dsen.long_range"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [
+    "\"Bastrop County On-Site Sewage Facilities Order\" is listed and the record says that nobody has read it: https://www.bastropcounty.gov/upload/page/0148/docs/TCEQAppdOSSFOrder.pdf"
+   ],
+   "documents": {
+    "https://www.bastropcounty.gov/upload/page/0148/docs/TCEQAppdOSSFOrder.pdf": {
+     "title": "Bastrop County On-Site Sewage Facilities Order",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "72df43c6eaf5e88cace293419d1229793794510023e451f49dfcb1376b203a7a",
+     "bytes": 1304462
+    },
+    "https://www.bastropcounty.gov/upload/page/0157/docs/Bastrop%20County%20Subdivision%20Regulations%20-%202026%20Update.pdf": {
+     "title": "Bastrop County Subdivision- Revised June 8, 2026 (SECTION VII.4.)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "1a605bbe849072da5376b190989434bde8f95596d4388376652fe976cf983bed",
+     "bytes": 553479,
+     "facts": 2,
+     "same": "bytes"
+    },
+    "https://www.co.bastrop.tx.us/upload/page/0157/SD%20Regs%20Bookmarked%20-%20Adopted%2004-24-17.pdf": {
+     "title": "Bastrop County Subdivision Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "73473587d3310151e6e7e2dcef8349ae1d3ea55d497f49e6d7185a588b109f8b",
+     "bytes": 531849,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "73473587d3310151e6e7e2dcef8349ae1d3ea55d497f49e6d7185a588b109f8b",
+      "why": "the edition of April 24, 2017; the one on file is the update of 2026 that replaced it"
+     }
+    }
+   }
+  },
+  "Bee County": {
+   "asked": "2026-12-30",
+   "in_the_way": [
+    "no page is on file on which it lists its rules"
+   ],
+   "documents": {
+    "https://www.beecounty.gov/DocumentCenter/View/154/Bee-County-Model-Subdivision-Rules-PDF": {
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "9b52899babccd3cbf7c7761543ed8bb3bb40cf5bc9ad0d2cf96a730957470c6b",
+     "bytes": 9772687,
+     "facts": 2,
+     "same": "bytes",
+     "why_not": "no page on file lists it"
+    }
+   }
+  },
+  "Bell County": {
+   "pages": [
+    "https://cuwcd.org/about/governing-documents/",
+    "https://www.bellcountyhealth.org/environmental_health/on-site_sewage_facilities/ossf_process.php"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [
+    "\"Proposed Subdivision Form\" is listed and did not answer (it leads to https://cms3.revize.com/revize/bellcountyhealthtx/Documents/Environmental Health/On Site Sewage Facilities/OSSF Process/Proposed Subdivision Form.pdf?t=202407291344550, and the site's robots.txt disallows this page to crawlers): https://www.bellcountyhealth.org/Documents/Environmental Health/On Site Sewage Facilities/OSSF Process/Proposed Subdivision Form.pdf?t=202407291344550"
+   ],
+   "documents": {
+    "https://cuwcd.org/wp-content/uploads/2026/08/20260826_rules_approved.pdf": {
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "89c0dd72cc5aa1b8ce437d8ba4258fce672b4f0d5c19bb3c67eaa84e7795fbfb",
+     "bytes": 1312354,
+     "facts": 1,
+     "same": "bytes"
+    },
+    "https://www.bellcountyhealth.org/Documents/Environmental Health/On Site Sewage Facilities/OSSF Process/Proposed Subdivision Form.pdf?t=202407291344550": {
+     "title": "Proposed Subdivision Form",
+     "asked": "2026-12-30",
+     "said": "it leads to https://cms3.revize.com/revize/bellcountyhealthtx/Documents/Environmental Health/On Site Sewage Facilities/OSSF Process/Proposed Subdivision Form.pdf?t=202407291344550, and the site's robots.txt disallows this page to crawlers"
+    },
+    "https://www.bellcountyhealth.org/environmental_health/on-site_sewage_facilities/index.php": {
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "0a83ab06e3fadd617af79978bb9eeba273a85e51f38971fcbaed3b3e5fe93fdc",
+     "bytes": 63871,
+     "facts": 1,
+     "why_not": "it is not the file that was read (now 63,871 bytes, sha256 0a83ab06e3fa)"
+    },
+    "https://www.cuwcd.org/": {
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "6eb20f99ce23884562fd1c4ae229d043355a3b41e0421085f76bfce7c89ab61c",
+     "bytes": 170128,
+     "facts": 1,
+     "why_not": "it is not the file that was read (now 170,128 bytes, sha256 6eb20f99ce23)"
+    }
+   }
+  },
+  "Bexar County": {
+   "pages": [
+    "https://www.bexar.org/3218/On-Site-Sewage-Facilities"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.bexar.org/DocumentCenter/View/30421/OSSF": {
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "ac7237645403c706a10325f04bc109af3dad05af8287e9d02575a514fbae5066",
+     "bytes": 3753197,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Bosque County": {
+   "pages": [
+    "https://www.bosquecounty.gov/171/County-Clerk",
+    "https://www.bosquecounty.gov/212"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [
+    "\"Rural Development Rules (PDF)\" is listed and did not answer (the site's robots.txt disallows this page to crawlers): https://tx-bosquecounty.civicplus.com/DocumentCenter/View/1248/Rural-Development-Rules-PDF?bidId="
+   ],
+   "documents": {
+    "https://tx-bosquecounty.civicplus.com/DocumentCenter/View/1248/Rural-Development-Rules-PDF?bidId=": {
+     "title": "Rural Development Rules (PDF)",
+     "asked": "2026-12-30",
+     "said": "the site's robots.txt disallows this page to crawlers"
+    },
+    "https://www.bosquecounty.gov/DocumentCenter/View/1009/TCEQ-Order---On-Site-Sewage-Facility-Order-2021-PDF": {
+     "title": "TCEQ Order - On-Site Sewage Facility Order 2021 (PDF)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "c0f14120a4df5eaff9868b9b8c6513fd2501a44a9d66320c67b9a50ab666d618",
+     "bytes": 319938
+    },
+    "https://www.bosquecounty.gov/DocumentCenter/View/123": {
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "33611a392f9041192e5734289859e4e6147530ef9dc12fbb8e914e36f0f58475",
+     "bytes": 10551786,
+     "facts": 2,
+     "same": "bytes",
+     "why_not": "no page on file lists it"
+    },
+    "https://www.bosquecounty.gov/DocumentCenter/View/1753/Subdivision-Policy-PDF": {
+     "title": "Subdivision Policy (PDF)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "72a30a74fa770fdba244d6d47610de56c8f54b9fe5f53517f259864abcc118b1",
+     "bytes": 10737542,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "72a30a74fa770fdba244d6d47610de56c8f54b9fe5f53517f259864abcc118b1",
+      "why": "the rules of May 15, 2023 on file with the plat application bound in; every word of the rules is the same"
+     }
+    }
+   }
+  },
+  "Brazos County": {
+   "asked": "2026-12-30",
+   "in_the_way": [
+    "no page is on file on which it lists its rules"
+   ],
+   "documents": {
+    "https://www.brazoscountytx.gov/DocumentCenter/Home/View/896": {
+     "asked": "2026-12-30",
+     "said": "not asked: www.brazoscountytx.gov answered HTTP 403 at its robots.txt to the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader) on 2026-12-29, and a site or an address that refused is not asked again until a person takes it off the record (python3 platform/bulk/refusalrecord.py --forget www.brazoscountytx.gov)",
+     "facts": 2,
+     "why_not": "not asked: www.brazoscountytx.gov answered HTTP 403 at its robots.txt to the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader) on 2026-12-29, and a site or an address that refused is not asked again until a person takes it off the record (python3 platform/bulk/refusalrecord.py --forget www.brazoscountytx.gov)"
+    }
+   }
+  },
+  "Brewster County": {
+   "pages": [
+    "https://www.brewstercounty.gov/page/permits.procedures"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [
+    "\"Type II Subdivision Regulations Amended on 9-6-2019\" is listed and the record says that nobody has read it: https://www.brewstercounty.gov/upload/page/0112/docs/Type-II-Subdivision-Amendment-9-6-2019.pdf"
+   ],
+   "documents": {
+    "https://www.brewstercounty.gov/upload/page/0112/docs/RG-472_OSSF-Rules-Compilation.pdf": {
+     "title": "RG-472_OSSF-Rules-Compilation",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "5d209969cc1b08e51bd10783fc91038fe151ec00c16b570ba5cf23fdc37f2592",
+     "bytes": 2049409,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "5d209969cc1b08e51bd10783fc91038fe151ec00c16b570ba5cf23fdc37f2592",
+      "why": "the State's own septic rules as TCEQ prints them (RG-472)"
+     }
+    },
+    "https://www.brewstercounty.gov/upload/page/0112/docs/Subdivision-Regulations.pdf": {
+     "title": "Brewster County Subdivision Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "738857f5a93b091ade1f0c67554420a5eac806fbab428d3d0ceaf98e25d60437",
+     "bytes": 9995210,
+     "facts": 2,
+     "same": "bytes"
+    },
+    "https://www.brewstercounty.gov/upload/page/0112/docs/Type-II-Subdivision-Amendment-9-6-2019.pdf": {
+     "title": "Type II Subdivision Regulations Amended on 9-6-2019",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "ada9df46ee1d6d1664740792c04d94b92dbc20779283e7baee87c5bbf5a148d7",
+     "bytes": 32122
+    }
+   }
+  },
+  "Brown County": {
+   "pages": [
+    "https://www.browncountytx.gov/page/brown.Permitting"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.browncountytx.gov/upload/page/0833/docs/Permitting/OSSF%20Order%202023.pdf": {
+     "title": "OSSF Order",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "3160db94d8fd274c46ac2ee1e82005241abcfa88543904d76ce7753e3cecf1c4",
+     "bytes": 370464,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Burleson County": {
+   "pages": [
+    "https://www.burlesoncountytx.gov/page/gov.addressing",
+    "https://www.burlesoncountytx.gov/page/gov.environmental",
+    "https://www.burlesoncountytx.gov/page/living.subdivision.regs"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.burlesoncountytx.gov/page/open/1518/0/Order%20620346.pdf": {
+     "title": "Burleson County OSSF Order 2023",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "4cc2769c4af1d1b77256271b574b75f3a53cb4005220917192739657eeed3d19",
+     "bytes": 2340836,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    },
+    "https://www.burlesoncountytx.gov/page/open/2056/0/Burleson%20County%20Subdivision%20Regulations%202025.pdf": {
+     "title": "Burleson County Subdivision Regulations 2025.pdf",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "9a2e73d51da1a8dc96c083226fa57c5ccca087fe1acd325e0c0bd5f748eaff3b",
+     "bytes": 1268353,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "9a2e73d51da1a8dc96c083226fa57c5ccca087fe1acd325e0c0bd5f748eaff3b",
+      "why": "the regulations of 2025 on file, saved anew: all 40,237 words are the same"
+     }
+    },
+    "https://www.burlesoncountytx.gov/upload/page/0075/docs/Burleson County Engineering Design Guidelines - updated Nov 2025.pdf": {
+     "title": "Burleson County Engineering Design Guidelines",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "f01d8201e7e39828e1cadbb99a3be782b9dd65935e4dc79dfb6936db91c64f83",
+     "bytes": 610152,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "f01d8201e7e39828e1cadbb99a3be782b9dd65935e4dc79dfb6936db91c64f83",
+      "why": "road and drainage design guidelines of November 2025; no lot size"
+     }
+    },
+    "https://www.burlesoncountytx.gov/upload/page/0075/docs/Burleson County Subdivision Regulations 2025.pdf": {
+     "title": "Burleson County Subdivision Regulations 2025 (PDF)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "a37a3c85fb1067ef8c372700cf297363ed7ed5cb6eabd8cadc8ec62fe3a8b704",
+     "bytes": 1241329
+    }
+   }
+  },
+  "Caldwell County": {
+   "pages": [
+    "https://www.co.caldwell.tx.us/page/Sanitation",
+    "https://www.co.caldwell.tx.us/page/ordinances"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.caldwell.tx.us/page/open/822/0/CALDWELL%20COUNTY%20DEVELOPMENT%20ORDINANCE_Rev.%2002.14.2023.pdf": {
+     "title": "Caldwell County Development Ordinance",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "a01de175c35fd24c183dc02b040a7f06298fd5bbd013adbfea8b2566bd52b3e3",
+     "bytes": 694328
+    },
+    "https://www.co.caldwell.tx.us/page/open/822/0/Caldwell%20County%20On%20Site%20Sewage%20Facilities%20Rules.pdf": {
+     "title": "Caldwell County On-Site Sewage Facilities Rules",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "b7daf902672603d7daaebd3c22eef9a57c378840f1804ea09cff9b5adb5a57dd",
+     "bytes": 371909,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    },
+    "https://www.co.caldwell.tx.us/upload/page/0180/CALDWELL COUNTY DEVELOPMENT ORDINANCE.pdf": {
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "7e22c875809426f8afeb2872b7f8427dcfac0a6117fd295766625ed07437dc42",
+     "bytes": 694320,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "7e22c875809426f8afeb2872b7f8427dcfac0a6117fd295766625ed07437dc42",
+      "why": "the ordinance on file, saved anew: letter for letter the same"
+     }
+    },
+    "https://www.co.caldwell.tx.us/upload/page/0180/Helpful Techniques to Improve the Visual Quality of Subdivision Plats.pdf": {
+     "title": "Helpful Techniques to Improve Visual Quality of Subdivision Plats",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "1e3b640035e098e6dc4faecb2ab7f592acb33531364c9c81fe398f15db8ef593",
+     "bytes": 56272,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "1e3b640035e098e6dc4faecb2ab7f592acb33531364c9c81fe398f15db8ef593",
+      "why": "how a plat is to be drawn (two pages); no lot size"
+     }
+    }
+   }
+  },
+  "Cameron County": {
+   "pages": [
+    "https://www.cameroncountytx.gov/engineering/"
+   ]
+  },
+  "Chambers County": {
+   "pages": [
+    "https://www.chamberscountytx.gov/208",
+    "https://www.chamberscountytx.gov/261"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [
+    "\"Regulation of Residential and Commercial Development (PDF)\" is listed and the record says that nobody has read it: https://www.chamberscountytx.gov/DocumentCenter/View/4183/Regulation-of-Residential-and-Commercial-Development-PDF"
+   ],
+   "documents": {
+    "https://www.chamberscountytx.gov/DocumentCenter/View/1167/Public-Infrastructure-Design-Criteria-PDF": {
+     "title": "Public Infrastructure Design Criteria (PDF)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "0ad9ed214f9fc8eef03a2592d966c4c7977360b36016e92132685f4917b8feb6",
+     "bytes": 8481833,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "0ad9ed214f9fc8eef03a2592d966c4c7977360b36016e92132685f4917b8feb6",
+      "why": "road and drainage design criteria; no lot size"
+     }
+    },
+    "https://www.chamberscountytx.gov/DocumentCenter/View/1170/Subdivision-Regulations-PDF": {
+     "title": "Subdivision Regulations (PDF)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "c3a8ffa2afc81d328565cc587f82a02cfe787fddf4895cd39f56d88bc9927854",
+     "bytes": 796745,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "c3a8ffa2afc81d328565cc587f82a02cfe787fddf4895cd39f56d88bc9927854",
+      "why": "the manual of June 2022 on file with three fees changed; every other word is the same"
+     }
+    },
+    "https://www.chamberscountytx.gov/DocumentCenter/View/3192/Subdivision-Development-Review-Guide-SUB-DV-PDF": {
+     "title": "Subdivision Development Review Guide (SUB-DV) (PDF)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "3f526272fc3af2a8f488c506bb1181d947b56c79cd2f05a28fbbd255ff7f83e9",
+     "bytes": 216801,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "3f526272fc3af2a8f488c506bb1181d947b56c79cd2f05a28fbbd255ff7f83e9",
+      "why": "a guide of three pages to the review of a plat (November 2023); no lot size"
+     }
+    },
+    "https://www.chamberscountytx.gov/DocumentCenter/View/3193/Chambers-County-Subdivision-Process---TBCD-PDF": {
+     "title": "Chambers County Subdivision Process - TBCD (PDF)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "44ce99ddd31e43c77ce9f2c32e9a30a73214b2862c1fdac3c392f9de29a8f206",
+     "bytes": 289075,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "44ce99ddd31e43c77ce9f2c32e9a30a73214b2862c1fdac3c392f9de29a8f206",
+      "why": "a flow sheet of one page (November 2023); no lot size"
+     }
+    },
+    "https://www.chamberscountytx.gov/DocumentCenter/View/4183/Regulation-of-Residential-and-Commercial-Development-PDF": {
+     "title": "Regulation of Residential and Commercial Development (PDF)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "fb4ced7d1b5bb70eb933b6d262939606548245c8ab9a2a2212daa3d4efb0577b",
+     "bytes": 640893
+    },
+    "https://www.chamberscountytx.gov/DocumentCenter/View/758/On-site-Sewage-Facility-Court-Order-PDF": {
+     "title": "On-site Sewage Facility Court Order (PDF)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "572cae0788ff9b0d67c27312427439aa56127540f574a1638791dadacaa13dc7",
+     "bytes": 1507693,
+     "facts": 2,
+     "same": "bytes"
+    }
+   }
+  },
+  "Collin County": {
+   "pages": [
+    "https://www.collincountytx.gov/Services/Engineering/land-division-development"
+   ]
+  },
+  "Colorado County": {
+   "pages": [
+    "https://www.co.colorado.tx.us/"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.colorado.tx.us/upload/page/6238/Subdivision%20Regulations_adopted6.26.06.pdf": {
+     "title": "Development and Subdivision Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "670dc57b3e2e76f267c9a29aafc30005d3d024eb60e8d6274d65b204220590c0",
+     "bytes": 841870,
+     "facts": 3,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Comanche County": {
+   "pages": [
+    "https://www.comanchecountytx.gov/199/County-Clerk",
+    "https://www.comanchecountytx.gov/204",
+    "https://www.comanchecountytx.gov/204/Forms-Regulations"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.comanchecountytx.gov/DocumentCenter/View/254/2021-Notice-of-Public-Hearing-Proposed-Subdivision-Regulations-April-26-PDF": {
+     "title": "Notice of Public Hearing on Proposed Subdivision Regulation - April 26, 2021 (PDF)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "c144a911207819a4e004c07ecfef3a2170603a479592a86f8353c9c044ad8588",
+     "bytes": 390491,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "c144a911207819a4e004c07ecfef3a2170603a479592a86f8353c9c044ad8588",
+      "why": "the notice of the hearing of April 26, 2021; the regulations on file are the ones adopted that day"
+     }
+    },
+    "https://www.comanchecountytx.gov/DocumentCenter/View/255/2021-Comanche-County-Subdivision-Regulations-April-26-PDF": {
+     "title": "2021 Subdivision Regulations (PDF)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "c3c314ba954668407462820a4b781d62065cc6fe04c008f853e133ed252a3af6",
+     "bytes": 1894387
+    },
+    "https://www.comanchecountytx.gov/DocumentCenter/View/339": {
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "c3c314ba954668407462820a4b781d62065cc6fe04c008f853e133ed252a3af6",
+     "bytes": 1894387,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    },
+    "https://www.comanchecountytx.gov/DocumentCenter/View/339/Subdivision-Regulations-PDF": {
+     "title": "Subdivision Regulations (PDF)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "c3c314ba954668407462820a4b781d62065cc6fe04c008f853e133ed252a3af6",
+     "bytes": 1894387
+    }
+   }
+  },
+  "Concho County": {
+   "pages": [
+    "https://www.conchocounty.gov/page/Commissioners.Court",
+    "https://www.conchocounty.gov/page/SepticSiteInspection"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [
+    "\"CONCHO COUNTY SUBDIVISION REGULATION (PDF)\" is listed and the record says that nobody has read it: https://www.conchocounty.gov/upload/page/0072/SUBDIVISION.pdf"
+   ],
+   "documents": {
+    "https://www.conchocounty.gov/upload/page/0072/SUBDIVISION.pdf": {
+     "title": "CONCHO COUNTY SUBDIVISION REGULATION (PDF)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "980acc08714c837b2170a35c8935449ced687bc70ce209d11ae1dff6fa3f5e45",
+     "bytes": 404471
+    },
+    "https://www.conchocounty.gov/upload/page/0093/docs/TCEQ%20adoption%20by%20concho%20county.pdf": {
+     "title": "Order of Adopting Rules for Concho County, Texas for On-Site Sewage Facilities (PDF)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "cb624edc47455ddb4edcd758d77e8e93aa8138c5e98191893852ea5e80888c1e",
+     "bytes": 4750206,
+     "facts": 2,
+     "same": "bytes"
+    }
+   }
+  },
+  "Cooke County": {
+   "pages": [
+    "https://www.co.cooke.tx.us/page/cooke.Subdivisions"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://newtools.cira.state.tx.us/upload/page/11423/docs/CookeCountySubdivisionRegsRevisedAug2020.pdf": {
+     "title": "Cooke County Subdivision Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "479baa637b4fb6ca2911d69da42e4e1a64c9e8c763db4b60fc53edbab9a00f1f",
+     "bytes": 1815581,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Coryell County": {
+   "pages": [
+    "https://coryellcountytx.gov/development-permitting-department/"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://coryellcountytx.gov/wp-content/uploads/2026/08/Subdivision-Regulations-06-28-21.pdf": {
+     "title": "Subdivision Regulations 06-28-2021",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "1e922e0213d48cc8b1ee156aa8457ba05504c8c3a94911a1cabfb1c49dc7b704",
+     "bytes": 3054128,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    },
+    "https://coryellcountytx.gov/wp-content/uploads/2026/08/Subdivision-Regulations-and-Permitting-Requirements-Approved-6-8-2021.pdf": {
+     "title": "Subdivision Regulations & Permitting Requirements Approved 6-8-2021",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "5cb1b3aa202dcd50b282075b1c29e0ef0024164315b4e5f2a7074251f99d22d4",
+     "bytes": 1221377,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "5cb1b3aa202dcd50b282075b1c29e0ef0024164315b4e5f2a7074251f99d22d4",
+      "why": "the edition approved June 8, 2021; the one on file is that of June 28, 2021"
+     }
+    }
+   }
+  },
+  "Dallam County": {
+   "asked": "2026-12-30",
+   "in_the_way": [
+    "no page is on file on which it lists its rules"
+   ],
+   "documents": {
+    "https://www.dallam.org/DallamSD2025.pdf": {
+     "asked": "2026-12-30",
+     "said": "not asked: www.dallam.org answered a browser check at this address to the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader) on 2026-12-29, and a site or an address that refused is not asked again until a person takes it off the record (python3 platform/bulk/refusalrecord.py --forget www.dallam.org)",
+     "facts": 2,
+     "why_not": "not asked: www.dallam.org answered a browser check at this address to the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader) on 2026-12-29, and a site or an address that refused is not asked again until a person takes it off the record (python3 platform/bulk/refusalrecord.py --forget www.dallam.org)"
+    }
+   }
+  },
+  "Dallas County": {
+   "pages": [
+    "https://www.dallascounty.org/departments/duas/subdivisions-and-platting.php"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.dallascounty.org/Assets/uploads/docs/duas/Subdivision-Regulations2017-Court-Order-2017-1621.pdf": {
+     "title": "2017 Dallas County Subdivision Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "a33e69c4cbefe15988636218c52823270e96f330f966271aebba554a92af31a7",
+     "bytes": 1404490,
+     "facts": 3,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "DeWitt County": {
+   "pages": [
+    "https://www.co.dewitt.tx.us/page/Development Court Orders",
+    "https://www.co.dewitt.tx.us/page/Notices",
+    "https://www.co.dewitt.tx.us/page/Permits"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.dewitt.tx.us/upload/page/0098/Requirements%20and%20Regulations%20Website%20updated%202025.pdf": {
+     "title": "Requirements and Regulations for DeWitt County",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "e214425876e7320131fd3575e4392958765d0b4615b705832667febb2e52379f",
+     "bytes": 1062164,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "e214425876e7320131fd3575e4392958765d0b4615b705832667febb2e52379f",
+      "why": "two pages of offices to call; no rule on lots"
+     }
+    },
+    "https://www.co.dewitt.tx.us/upload/page/0111/COMPLETE REVISED SUBDIVISION REGULATIONS WITH SIGNED ORDER.pdf": {
+     "title": "Subdivision and Manufactured Home Rental Community Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "7bc818022da4ade032ab47c37958755b5a17951dee1febf6905302bb48fb7fe7",
+     "bytes": 7952250
+    },
+    "https://www.co.dewitt.tx.us/upload/page/0115/docs/Order_Adopting_Rules_of_DeWitt_Countyx_Texas_On-Site_Sewage_Facilities.pdf": {
+     "title": "On Site Sewage Order",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "7123d4d77595334d97e20d8c377660fff936e338711e1df3a219d4a7e4810cab",
+     "bytes": 263986,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Denton County": {
+   "pages": [
+    "https://www.dentoncounty.gov/1055/Permit",
+    "https://www.dentoncounty.gov/704/Subdivision-Rules-Regulations"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.dentoncounty.gov/DocumentCenter/View/1567/Subdivision-Rules-and-Regulations-PDF": {
+     "title": "Subdivision Rules and Regulations (PDF)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "0d606e2e6b785c6cc3ede28f86387c4fc785d9a2e7ee4044b5267aa6fcef6d15",
+     "bytes": 5527685,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    },
+    "https://www.dentoncounty.gov/DocumentCenter/View/4675/Denton-County-ETJ-Verification---Subdivision-PDF": {
+     "title": "Denton County ETJ Verification - Subdivision (PDF)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "6a3b9db69ce02f22b475529f520db77e7fcf1e5dba41f659688c332a16251838",
+     "bytes": 155926,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "6a3b9db69ce02f22b475529f520db77e7fcf1e5dba41f659688c332a16251838",
+      "why": "a form that asks whose jurisdiction a tract lies in"
+     }
+    }
+   }
+  },
+  "Edwards County": {
+   "pages": [
+    "https://www.co.edwards.tx.us/page/County.Judge",
+    "https://www.co.edwards.tx.us/page/Subdivision and Land Development Regulations"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "http://www.co.edwards.tx.us/upload/page/0079/docs/Subdivision%20Regulations.pdf": {
+     "title": "Subdivision Regulati",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "4122a013e004634e0d1767a5b5c56fba58039e23c170431bec6d321a61dae5c3",
+     "bytes": 1862836,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "4122a013e004634e0d1767a5b5c56fba58039e23c170431bec6d321a61dae5c3",
+      "why": "a scan made in June 2010, older than the rules of March 14, 2023 that are on file and read"
+     }
+    },
+    "https://www.co.edwards.tx.us/upload/page/0102/Sudivision%20Rules%20and%20Reg%2003%2014%202023.pdf": {
+     "title": "Edwards County Subdivision and Land Development Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "0124c2491f01c348d27e2761746ac90081079a8c3d4af13b7ffc5c1505dfbb7e",
+     "bytes": 2672233,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "El Paso County": {
+   "pages": [
+    "https://www.epcountytx.gov/833/Development-Services"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.epcountytx.gov/DocumentCenter/View/884/Subdivision-Design-Standards-PDF": {
+     "title": "Subdivision Design Standards (PDF)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "940dea46c0eb99e195ab63d0b0afeceb5aa369709bc3e3d5d444f049d31c7d47",
+     "bytes": 32200148,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "940dea46c0eb99e195ab63d0b0afeceb5aa369709bc3e3d5d444f049d31c7d47",
+      "why": "street and drainage design standards, a scan made in May 2020; the regulations as revised November 18, 2024, read and on file, hold the table of lot sizes themselves"
+     }
+    },
+    "https://www.epcountytx.gov/DocumentCenter/View/888": {
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "9ee5257a69ff4e9d5a7faea1b69817482cc4fa3ffed07db4fc32942e0924845c",
+     "bytes": 1893764,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    },
+    "https://www.epcountytx.gov/DocumentCenter/View/888/Subdivision-Regulations-PDF": {
+     "title": "Subdivision Regulations (PDF)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "9ee5257a69ff4e9d5a7faea1b69817482cc4fa3ffed07db4fc32942e0924845c",
+     "bytes": 1893764
+    }
+   }
+  },
+  "Ellis County": {
+   "pages": [
+    "https://elliscountytx.gov/768/County-Ordinances-and-Policies"
+   ]
+  },
+  "Erath County": {
+   "asked": "2026-12-30",
+   "in_the_way": [
+    "no page is on file on which it lists its rules"
+   ],
+   "documents": {
+    "https://www.co.erath.tx.us/DocumentCenter/View/2933": {
+     "asked": "2026-12-30",
+     "said": "not asked: www.co.erath.tx.us answered HTTP 403 at its robots.txt to the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader) on 2026-12-29, and a site or an address that refused is not asked again until a person takes it off the record (python3 platform/bulk/refusalrecord.py --forget www.co.erath.tx.us)",
+     "facts": 2,
+     "why_not": "not asked: www.co.erath.tx.us answered HTTP 403 at its robots.txt to the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader) on 2026-12-29, and a site or an address that refused is not asked again until a person takes it off the record (python3 platform/bulk/refusalrecord.py --forget www.co.erath.tx.us)"
+    }
+   }
+  },
+  "Falls County": {
+   "pages": [
+    "http://www.co.falls.tx.us/page/County.Clerk"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "http://www.co.falls.tx.us/upload/page/0079/Falls%20County%20Subdivision%20Rules.pdf": {
+     "title": "Subdivision Requirements",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "3cceb5adea6fa5e0ace996c62b2661bbab7d061656fce959f18c2971cee5864c",
+     "bytes": 10764120
+    },
+    "https://newtools.cira.state.tx.us/upload/page/0353/docs/Forms/Subdivision%20Requirements.pdf": {
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "e04e0a2630987ec637383418e1cbd48c796b72ad6e4468e9aaa0dd5d093b1261",
+     "bytes": 9513050,
+     "facts": 2,
+     "same": "bytes",
+     "why_not": "no page on file lists it"
+    }
+   }
+  },
+  "Fayette County": {
+   "pages": [
+    "https://www.co.fayette.tx.us/page/fayette.Sewage"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.fayette.tx.us/upload/page/1764/docs/OSSF_Regulation_2006.pdf": {
+     "title": "Fayette County OSSF Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "3e1d8356a5f941890ae963585896774611f54aa7f21099a518d6eb32e4ddb739",
+     "bytes": 154662,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    },
+    "https://www.co.fayette.tx.us/upload/page/1764/docs/signed%20Subdivision%20Regs%20-%20Revised%20-%2006.25.26.pdf": {
+     "title": "Fayette County Subdivision Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "81adb13fc757069d8cad3f4cd956a3bc0bc464a3874f50198993d2df38a4751f",
+     "bytes": 198350,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Floyd County": {
+   "pages": [
+    "https://www.co.floyd.tx.us/"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.floyd.tx.us/upload/page/1781/2025/Floyd%20County%20Subdivision%20Rules%202025Rev.docx": {
+     "title": "Floyd County Subdivision Rules",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "09debb803a1c787064aec407949bb56ebac0d914da20b8c586f08e699dafd241",
+     "bytes": 64225,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Fort Bend County": {
+   "pages": [
+    "https://www.fortbendcountytx.gov/government/departments/engineering/regulations-3864"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.fortbendcountytx.gov/sites/default/files/document-central/document-central/engineering-documents/regulations-subdivisions/Section3PlatSubmittalProce.pdf": {
+     "title": "Section 3 - Plat Submittal Procedures & Requirements",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "b8762c55195a91c666d7afea88137041881d74ed7be2130739120d5dc391e8c2",
+     "bytes": 291789,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "b8762c55195a91c666d7afea88137041881d74ed7be2130739120d5dc391e8c2",
+      "why": "section 3, how a plat is submitted; read December 30, 2026: no lot size"
+     }
+    },
+    "https://www.fortbendcountytx.gov/sites/default/files/document-central/document-central/engineering-documents/regulations-subdivisions/Section4PlatGraphicRequire.pdf": {
+     "title": "Section 4 - Plat Graphic Requirements",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "8e4d32c0f660ef123d741e8aff27ba307003e798c8b2bdaa910894f3699b3ae5",
+     "bytes": 673431,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "8e4d32c0f660ef123d741e8aff27ba307003e798c8b2bdaa910894f3699b3ae5",
+      "why": "section 4, right-of-way widths; read December 30, 2026: no lot size"
+     }
+    },
+    "https://www.fortbendcountytx.gov/sites/default/files/document-central/document-central/engineering-documents/regulations-subdivisions/Section5DesignCriteria.pdf": {
+     "title": "Section 5 - Design Criteria",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "210dc5ee66463d56561b32f7b0bada12576f17da968be70789ec7ff7bbde5ad7",
+     "bytes": 67526,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    },
+    "https://www.fortbendcountytx.gov/sites/default/files/document-central/document-central/engineering-documents/regulations-subdivisions/Section6_2022-09-27.pdf": {
+     "title": "Section 6 - Acceptance of Improvement within Subdivisions",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "3917652324726f58378e96696970043f96619d3188a2ea2e8b5a6f1de75768e8",
+     "bytes": 23093,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "3917652324726f58378e96696970043f96619d3188a2ea2e8b5a6f1de75768e8",
+      "why": "section 6, acceptance of the work; read December 30, 2026: no lot size"
+     }
+    }
+   }
+  },
+  "Franklin County": {
+   "pages": [
+    "https://www.co.franklin.tx.us/",
+    "https://www.co.franklin.tx.us/page/franklin.SepticInspector"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.franklin.tx.us/upload/page/1815/2026/Subdivision Regs.Franklin.pdf": {
+     "title": "Subdivision Rules",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "c76c2c3c340b75421d17972982618a2f8570be1013749f30b5570cf9d2400140",
+     "bytes": 1790977
+    },
+    "https://www.co.franklin.tx.us/upload/page/1866/OSSF/Order%20Adopting%20Rules%20of%20OSSF.pdf": {
+     "title": "Order Adopting Rules of Franklin County, Texas for On-Site Sewage Facilities",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "bd0591eedf90bdb2ed2bb935101f002dc6497fa7ef35939763300847efb837c1",
+     "bytes": 468966,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Freestone County": {
+   "pages": [
+    "https://www.co.freestone.tx.us/page/freestone.DownloadablePermits",
+    "https://www.co.freestone.tx.us/page/freestone.PlatReplatSubdivision"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [
+    "\"Subdivision Regulations\" is listed and the record says that nobody has read it: https://www.co.freestone.tx.us/upload/page/12656/SUBDIVISION REGULATIONS 11-5-2026.pdf"
+   ],
+   "documents": {
+    "https://newtools.cira.state.tx.us/upload/page/1942/Subdivision%20Regulations.pdf": {
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "01089a387bcf3e2a4d60e181f90948e15374c6c4bb8ae70b57dfd51df71cd628",
+     "bytes": 156857,
+     "facts": 1,
+     "same": "bytes",
+     "why_not": "no page on file lists it"
+    },
+    "https://www.co.freestone.tx.us/upload/page/12656/SUBDIVISION REGULATIONS 11-5-2026.pdf": {
+     "title": "Subdivision Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "c8f1afe4047905a3a79ca2031a507597fccf0d187b293b57ac73e62d92582096",
+     "bytes": 5394251
+    },
+    "https://www.co.freestone.tx.us/upload/page/1901/FREESTONE%20COUNTY%20OSSF.pdf": {
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "dbbce505bc6294fab8a5d837d931e5622433e64ebe6692d18481ae3525687e75",
+     "bytes": 133177,
+     "facts": 1,
+     "why_not": "it is not the file that was read (now 133,177 bytes, sha256 dbbce505bc62)"
+    }
+   }
+  },
+  "Frio County": {
+   "pages": [
+    "https://www.co.frio.tx.us/page/dept.county-engineer"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.frio.tx.us/upload/page/0087/docs/Engineer/Subdivision%20Regulations.pdf": {
+     "title": "Subdivision Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "d0ebe92ffaf5beddf3b45875573ce39544f38bba7e4d86d7669522a143a865ff",
+     "bytes": 946989,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Gaines County": {
+   "pages": [
+    "https://www.co.gaines.tx.us/"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.gaines.tx.us/upload/page/5477/docs/Gaines%20County%20Subdivision%20Regulations%20Feb.%2012%202025%20for%20web.pdf": {
+     "title": "Subdivision and Manufactured Home Rental Community Regulations rev. 2/12/2025",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "7f33fea9e5c82b4fbdb3ffc6d039667e7e8697abe9f1e5df32e1bab4642cd442",
+     "bytes": 3794066,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Gonzales County": {
+   "pages": [
+    "https://www.gonzalescounty.gov/page/County.Permits"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [
+    "\"Septic Order\" is listed and the record says that nobody has read it: https://www.gonzalescounty.gov/upload/page/0090/docs/Permits/Septic Order.pdf"
+   ],
+   "documents": {
+    "https://www.gonzalescounty.gov/upload/page/0090/docs/Code%20Enforcement/New%20Gonzales%20County%20Subdivision%20Order%2010-28-24.pdf": {
+     "title": "Subdivision Rules & Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "9d13f2dc17d1ca881e031330360720158b411de68714dcca7744da3b181ed68d",
+     "bytes": 13699259,
+     "facts": 2,
+     "same": "bytes"
+    },
+    "https://www.gonzalescounty.gov/upload/page/0090/docs/Permits/Septic Order.pdf": {
+     "title": "Septic Order",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "41a29d8a8865d51ae0524a4fa0365825faf4f6b43f1f607683ee1f44e69b2f5e",
+     "bytes": 2040669
+    }
+   }
+  },
+  "Gray County": {
+   "pages": [
+    "https://www.co.gray.tx.us/page/gray.County.Regulations"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.gray.tx.us/upload/page/10922/2025/Gray%20County%20Sub%20Division%20Rules%20FINAL%2025.doc": {
+     "title": "Gray County Sub-Division Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "fce49e55d4df8936d408cc655c7d0db1a13b0fc69cc74156b54511fdce814edb",
+     "bytes": 411136,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Gregg County": {
+   "pages": [
+    "https://greggcounty.texas.gov/services/septic-systems"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://greggcounty.texas.gov/assets/main/septic-systems-info/gregg-county-health-dept-permit-checklist.pdf": {
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "85dd000c34ff355a50c257cb110c182674e44bcb76a9acbc71957ed86cd597fa",
+     "bytes": 145396,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    },
+    "https://greggcounty.texas.gov/assets/main/septic-systems-info/onsite-sewage-facility-order-04062026.pdf": {
+     "title": "On-Site Sewage Facility Order",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "4d8ee7bd2579a3c94ec37741a89f0ff57cb23d628e4bda246446eda7b800ba20",
+     "bytes": 229569
+    }
+   }
+  },
+  "Grimes County": {
+   "pages": [
+    "https://grimescountytexas.gov/development"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://grimescountytexas.gov/vertical/Sites/%7B958238D0-27E6-4F6C-919E-F1D98542C5FD%7D/uploads/GRIMES_COUNTY_INFRASTRUCTURE_REGULATIONS(1).pdf": {
+     "title": "Grimes County Infrastructure Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "94697d957a24e78a785eec5da8d199f8ec2fa3a3e58d2ed5791d9761319e2f86",
+     "bytes": 2768329,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Hamilton County": {
+   "pages": [
+    "https://www.hamiltoncountytx.gov/194/Permits-Applications-Regulations"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.hamiltoncountytx.gov/DocumentCenter/View/635/Plat-Recording-Requirements-PDF": {
+     "title": "Plat Recording Requirements (PDF)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "f302c8ebbdf960d5d27098cf98fcb356f38cc0e66f7643dfccca633cdd8289e0",
+     "bytes": 44354,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "f302c8ebbdf960d5d27098cf98fcb356f38cc0e66f7643dfccca633cdd8289e0",
+      "why": "what the clerk asks of a plat (two pages); no lot size"
+     }
+    },
+    "https://www.hamiltoncountytx.gov/DocumentCenter/View/637/Subdivision-Regulations-PDF": {
+     "title": "Subdivision Regulations (PDF)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "f15c40b0b4d7a3921cdd1ec0096f55a5a1525f333f477563d9888046f66461f4",
+     "bytes": 26078405,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Harris County": {
+   "pages": [
+    "https://oce.harriscountytx.gov/Services/Permits/Permits-A-to-Z/Commercial-On-Site-Sewage-Facility",
+    "https://oce.harriscountytx.gov/Services/Permits/Platting",
+    "https://oce.harriscountytx.gov/Services/Permits/Platting/Recordation"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [
+    "\"OSSF Acknowledgment of Testing Requirements\" is listed and did not answer (the site's robots.txt disallows this page to crawlers): https://oce.harriscountytx.gov/Portals/43/Documents/Publications/OSSFTESTRQ2016.pdf",
+    "\"OSSF Subdivision Planning Report\" is listed and did not answer (the site's robots.txt disallows this page to crawlers): https://oce.harriscountytx.gov/Portals/43/Documents/Publications/OSSF%20Subdivision%20Planning%20Report%20Requirements%20Package.pdf",
+    "\"Digital Plat Requirements\" is listed and did not answer (the site's robots.txt disallows this page to crawlers): https://oce.harriscountytx.gov/Portals/43/Documents/Platting%20Docs/Digital%20Plat/HCED_Digitial_Plat_RQ.pdf",
+    "\"Digital Plat Requirements\" is listed and did not answer (the site's robots.txt disallows this page to crawlers): https://oce.harriscountytx.gov/Portals/43/Documents/Platting%20Docs/HCED_Digitial_Plat_RQ_ADACorrected.pdf"
+   ],
+   "documents": {
+    "https://oce.harriscountytx.gov/Portals/43/Documents/Platting%20Docs/Digital%20Plat/HCED_Digitial_Plat_RQ.pdf": {
+     "title": "Digital Plat Requirements",
+     "asked": "2026-12-30",
+     "said": "the site's robots.txt disallows this page to crawlers"
+    },
+    "https://oce.harriscountytx.gov/Portals/43/Documents/Platting%20Docs/HCED_Digitial_Plat_RQ_ADACorrected.pdf": {
+     "title": "Digital Plat Requirements",
+     "asked": "2026-12-30",
+     "said": "the site's robots.txt disallows this page to crawlers"
+    },
+    "https://oce.harriscountytx.gov/Portals/43/Documents/Publications/OSSF%20Subdivision%20Planning%20Report%20Requirements%20Package.pdf": {
+     "title": "OSSF Subdivision Planning Report",
+     "asked": "2026-12-30",
+     "said": "the site's robots.txt disallows this page to crawlers"
+    },
+    "https://oce.harriscountytx.gov/Portals/43/Documents/Publications/OSSFTESTRQ2016.pdf": {
+     "title": "OSSF Acknowledgment of Testing Requirements",
+     "asked": "2026-12-30",
+     "said": "the site's robots.txt disallows this page to crawlers"
+    },
+    "https://www.eng.hctx.net/portals/23/infraregs-effect190709.pdf": {
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "6e45c67af951c53925fefeeba53d00a9a750174266b2b839e7cef9d95dec4df5",
+     "bytes": 2564665,
+     "facts": 2,
+     "same": "bytes",
+     "why_not": "no page on file lists it"
+    }
+   }
+  },
+  "Harrison County": {
+   "pages": [
+    "https://www.harrisoncountytexas.gov/page/PublicNoticeInfo",
+    "https://www.harrisoncountytexas.gov/page/RoadBridge"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.harrisoncountytexas.gov/upload/page/0102/SubdivisionRegulations.pdf": {
+     "title": "Subdivision Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "e0aab56699818e1a8faee9065fc48be97d47e916d4c039308e0e006ed909f57b",
+     "bytes": 1012713,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    },
+    "https://www.harrisoncountytexas.gov/upload/page/0112/Proposed Revised_SubdivisionRegs for Adoption.pdf": {
+     "title": "Proposed Revised_SubdivisionRegs for Adoption.pdf",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "198f706bbc8aac0b3a1fcd093189b7b21dbdbe06fb519bcfa34187eaf8b4925c",
+     "bytes": 747649
+    },
+    "https://www.harrisoncountytexas.gov/upload/page/0112/Public Notice Hrg -Harrison Co.Proposed Subdivision Regulations.pdf": {
+     "title": "Public Notice Hrg -Harrison Co.Proposed Subdivision Regulations.pdf",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "d79fc9c48cb9d34db6278557be4578123f009e7b69a3ca44b2cbc0cc254cf830",
+     "bytes": 2874864,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "d79fc9c48cb9d34db6278557be4578123f009e7b69a3ca44b2cbc0cc254cf830",
+      "why": "the notice of a hearing on the proposed regulations, which are read and recorded as an amendment in progress"
+     }
+    }
+   }
+  },
+  "Haskell County": {
+   "pages": [
+    "https://www.haskellcountytx.gov/CivicAlerts.aspx?AID=18"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.haskellcountytx.gov/DocumentCenter/View/437": {
+     "title": "Subdivision Regulations (PDF)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "6bd3e9bc8270166964a898feea230588766ffde4ce9b59b59bc23d913ab3a97a",
+     "bytes": 4533745,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Hays County": {
+   "asked": "2026-12-30",
+   "in_the_way": [
+    "no page is on file on which it lists its rules"
+   ],
+   "documents": {
+    "https://irp.cdn-website.com/ca0063d4/files/uploaded/2025_Hays_County_Development_Regulations.pdf": {
+     "asked": "2026-12-30",
+     "said": "not asked: irp.cdn-website.com answered HTTP 403 at its robots.txt to the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader) on 2026-12-29, and a site or an address that refused is not asked again until a person takes it off the record (python3 platform/bulk/refusalrecord.py --forget irp.cdn-website.com)",
+     "facts": 1,
+     "why_not": "not asked: irp.cdn-website.com answered HTTP 403 at its robots.txt to the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader) on 2026-12-29, and a site or an address that refused is not asked again until a person takes it off the record (python3 platform/bulk/refusalrecord.py --forget irp.cdn-website.com)"
+    },
+    "https://www.hayscountytx.gov/DocumentCenter/View/1893/Hays-County-On-Site-Sewage-Facility-Regulations-PDF": {
+     "asked": "2026-12-30",
+     "said": "not asked: www.hayscountytx.gov answered HTTP 403 at its robots.txt to the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader) on 2026-12-29, and a site or an address that refused is not asked again until a person takes it off the record (python3 platform/bulk/refusalrecord.py --forget www.hayscountytx.gov)",
+     "facts": 8,
+     "why_not": "not asked: www.hayscountytx.gov answered HTTP 403 at its robots.txt to the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader) on 2026-12-29, and a site or an address that refused is not asked again until a person takes it off the record (python3 platform/bulk/refusalrecord.py --forget www.hayscountytx.gov)"
+    }
+   }
+  },
+  "Henderson County": {
+   "pages": [
+    "https://www.henderson-county.com/218/Development-Floodplain-Administration-Of"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.henderson-county.com/DocumentCenter/View/579/Subdivision-Rules-and-Regulations-PDF-PDF": {
+     "title": "Subdivision Rules and Regulations (PDF)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "76475bfa7377e4d39f4850a522db454350334a5116c708caf7fee2b818ca10ac",
+     "bytes": 2495346,
+     "facts": 4,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Hidalgo County": {
+   "pages": [
+    "https://www.hcdd1.org/page/Engineering"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.hcdd1.org/upload/page/0079/docs/SubdivisionRuleBook1118.pdf": {
+     "title": "Hidalgo County Subdivision Rule-Book",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "874cb1851a6fb8c6e6f900da1bb41abdc8300d8c0b7566ab4823d5600d5eb15f",
+     "bytes": 4945310,
+     "facts": 1,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Hopkins County": {
+   "pages": [
+    "https://www.hopkinscountytx.org/page/hopkins.EnviromentalServices",
+    "https://www.hopkinscountytx.org/page/hopkins.SubdivisionRegulations"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.hopkinscountytx.org/upload/page/3038/docs/Environmental/OSSF Orders.pdf": {
+     "title": "OSSF Orders",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "33c5635388c017e6bed8ed55d2ae0b081863e2b8a60b879fdd7c6aaf32ef1b94",
+     "bytes": 6741065,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "33c5635388c017e6bed8ed55d2ae0b081863e2b8a60b879fdd7c6aaf32ef1b94",
+      "why": "septic orders scanned in November 2013; the amendment of August 28, 2023, on file and read, sets the lot sizes since"
+     }
+    },
+    "https://www.hopkinscountytx.org/upload/page/3038/docs/Subdivision/2014/Amended Subdivision Regulations.pdf": {
+     "title": "Subdivision Platting Procedures",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "d1fb06045c068418cae46777140cb41119f43fbbc81a3b649fd0dd93745178cc",
+     "bytes": 11002372,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "d1fb06045c068418cae46777140cb41119f43fbbc81a3b649fd0dd93745178cc",
+      "why": "the regulations of February 17, 2006 as amended September 30, 2013; those of September 24, 2018, on file and read, replaced them"
+     }
+    },
+    "https://www.hopkinscountytx.org/upload/page/3065/2024/Amendment.to.Subdivision.Regulations.20230828.pdf": {
+     "title": "Amendment to Subdivision Regulations Adopted 08/28/2023",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "8691b3f52d6494c184ca993d6135b2074f016728ef2c5146183241b6218eb656",
+     "bytes": 531719,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    },
+    "https://www.hopkinscountytx.org/upload/page/3065/docs/Environmental/2015/OSSF.pdf": {
+     "title": "On-site Sewage Facility (OSSF) Program for All Proposed Subdivisions or Development Plans",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "4eba0f0a09b75a99395fd739a0ee30360af7c415b0cac2f0ec059477df383b2c",
+     "bytes": 108514
+    },
+    "https://www.hopkinscountytx.org/upload/page/3065/docs/Subdivision/Adopted Hopkins County Subdivision Regulations 09242018.pdf": {
+     "title": "Adopted Subdivision Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "a24f15d2f5d5098ae0dde0a571522ea5e32228978815ab22cef4158e480c5ccd",
+     "bytes": 727257
+    }
+   }
+  },
+  "Howard County": {
+   "pages": [
+    "https://www.co.howard.tx.us/1233/Road-Administrator"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.howard.tx.us/DocumentCenter/View/1691": {
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "8b25186179a7dd853ab95ed4361d3a30759d4bafbc323398f3139e894042c0aa",
+     "bytes": 5684104,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Hunt County": {
+   "pages": [
+    "https://www.huntcounty.net/page/countydev"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.huntcounty.net/upload/page/0135/docs/Hunt County Engineering Standards Manual Adopted.pdf": {
+     "title": "Engineering Standards Manual",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "951a4bebe4c6f7bab22c7f2b414ec107ac9e8953a3007e40720b22ee8e70673a",
+     "bytes": 1357533,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "951a4bebe4c6f7bab22c7f2b414ec107ac9e8953a3007e40720b22ee8e70673a",
+      "why": "road and drainage engineering manual; no lot size"
+     }
+    },
+    "https://www.huntcounty.net/upload/page/0135/docs/Hunt%20County%20Subdivision%20and%20Land%20Development%20Regulations%20Adopted.pdf": {
+     "title": "Hunt County Subdivision Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "c0fdaba75066749972df7e89715dbfab1bbd0a53c69785477ee528be7eb7e63a",
+     "bytes": 10677746,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    },
+    "https://www.huntcounty.net/upload/page/0135/docs/Lake Tawakoni Planning Zoning Ordinance.pdf": {
+     "title": "Lake Tawakoni Zoning Ordinance",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "d3dc449ef0933961b8548622ad9bbc64827dc317a4992de62cba6ea14f96a045",
+     "bytes": 4136063
+    }
+   }
+  },
+  "Irion County": {
+   "pages": [
+    "https://www.co.irion.tx.us/1217"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.irion.tx.us/DocumentCenter/View/308/Subdivision-Regulations-2025-PDF": {
+     "title": "Subdivision Regulations 2025 (PDF)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "fd0a16763622c64ee847da43cbf84baa111bc04878f982343552360964da6f25",
+     "bytes": 39134365,
+     "facts": 4,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Jackson County": {
+   "pages": [
+    "https://www.co.jackson.tx.us/page/Forms",
+    "https://www.co.jackson.tx.us/page/PermittingFloodPlain"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.jackson.tx.us/upload/page/0090/docs/Forms/AttachmentA-SubdivisionRegulation.pdf": {
+     "title": "Regulations for Jackson County Subdivisions - Attachment A - Drawing",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "aef20de93cbb57c195957d934a4c1c7e8d18d0b1b1011e6aaa8eacd9cfb3a80c",
+     "bytes": 61334,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "aef20de93cbb57c195957d934a4c1c7e8d18d0b1b1011e6aaa8eacd9cfb3a80c",
+      "why": "a drawing of a road section"
+     }
+    },
+    "https://www.co.jackson.tx.us/upload/page/0090/docs/Forms/Subdivision Regulations.pdf": {
+     "title": "Regulations for Jackson County Subdivisions",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "e6c949975bbc35d1bed8ab0347396c3940cf56d619b873a279154aa3250d81ad",
+     "bytes": 34526877
+    },
+    "https://www.co.jackson.tx.us/upload/page/0097/docs/Permitting/2022/Subdivision Regulations.pdf": {
+     "title": "Jackson County Subdivision Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "e6c949975bbc35d1bed8ab0347396c3940cf56d619b873a279154aa3250d81ad",
+     "bytes": 34526877
+    },
+    "https://www.co.jackson.tx.us/upload/page/0097/docs/Permitting/ON SITE SEWAGE FACILITY INFORMATION AND GUIDELINES. rev 2-2019.pdf": {
+     "title": "SEWAGE FACILITY INFORMATION AND GUIDELINES",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "2e1365f22d68d6f9bfeeba4a611b6376bdc04a70eab6e197e753b392790ba870",
+     "bytes": 306978
+    },
+    "https://www.co.jackson.tx.us/upload/page/0097/docs/Permitting/revised%20Signed%20OSSF%20Order%207-15-2014.pdf": {
+     "title": "ORDER ADOPTING RULES OF JACKSON COUNTY, TEXAS FOR ON-SITE SEWAGE FACILITIES",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "6e4ff6ce90c19ca35d80397f2babf6af23057e5ddaecd3f40bf792402b6c3170",
+     "bytes": 560070,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Jasper County": {
+   "pages": [
+    "https://www.co.jasper.tx.us/page/Subdivision.Development"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.jasper.tx.us/upload/page/0123/docs/Subdivision%20Rules%20%20Regs%202023.pdf": {
+     "title": "Subdivision Rules and Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "6b56720bec49dd7936007c204af33f4ca59c6b17352358642bcec3dbbf6e2d84",
+     "bytes": 4432534,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Jefferson County": {
+   "pages": [
+    "https://jeffersoncountytx.gov/eng/Engineering.html",
+    "https://jeffersoncountytx.gov/eng/engineering.html"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://blobs.jeffersoncountytx.gov/Engineering/documents/Jefferson_County_Rules_Regulations_and_Requirements_for_SubDivision_and_Flood_Plain_03-27-2026.pdf": {
+     "title": "Jefferson County Subdivision and Development Regulations Including Floodplain Order",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "c22e7fdae1175dee3ac1519de8d2246c239ea7c40a0f48e74aa3bd7e15d68085",
+     "bytes": 5936367
+    },
+    "https://jeffersoncountytx.gov/blobs/Engineering/documents/Jefferson_County_Rules_Regulations_and_Requirements_for_SubDivision_and_Flood_Plain_03-27-2026.pdf": {
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "c22e7fdae1175dee3ac1519de8d2246c239ea7c40a0f48e74aa3bd7e15d68085",
+     "bytes": 5936367,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Johnson County": {
+   "asked": "2026-12-30",
+   "in_the_way": [
+    "no page is on file on which it lists its rules"
+   ],
+   "documents": {
+    "https://www.johnsoncountytx.org/home/showdocument?id=2835": {
+     "asked": "2026-12-30",
+     "said": "not asked: www.johnsoncountytx.org answered HTTP 403 at its robots.txt to the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader) on 2026-12-29, and a site or an address that refused is not asked again until a person takes it off the record (python3 platform/bulk/refusalrecord.py --forget www.johnsoncountytx.org)",
+     "facts": 2,
+     "why_not": "not asked: www.johnsoncountytx.org answered HTTP 403 at its robots.txt to the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader) on 2026-12-29, and a site or an address that refused is not asked again until a person takes it off the record (python3 platform/bulk/refusalrecord.py --forget www.johnsoncountytx.org)"
+    }
+   }
+  },
+  "Jones County": {
+   "pages": [
+    "https://www.co.jones.tx.us/"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.jones.tx.us/upload/page/1299/2019%20Useful%20LInks/Jones%20County%20subdivision%20regulations.pdf": {
+     "title": "Jones County Subdivision Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "3584d7313615df56758cdf71c79ef3af576befbf168447187c16d72de91171ca",
+     "bytes": 1712494,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Kaufman County": {
+   "asked": "2026-12-30",
+   "in_the_way": [
+    "no page is on file on which it lists its rules"
+   ],
+   "documents": {
+    "https://www.kaufmancounty.net/DocumentCenter/View/9950/Subdivision-and-Land-Development-Regulations-12-2025": {
+     "asked": "2026-12-30",
+     "said": "not asked: www.kaufmancounty.net answered a browser check at this address to the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader) on 2026-12-29, and a site or an address that refused is not asked again until a person takes it off the record (python3 platform/bulk/refusalrecord.py --forget www.kaufmancounty.net)",
+     "facts": 2,
+     "why_not": "not asked: www.kaufmancounty.net answered a browser check at this address to the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader) on 2026-12-29, and a site or an address that refused is not asked again until a person takes it off the record (python3 platform/bulk/refusalrecord.py --forget www.kaufmancounty.net)"
+    }
+   }
+  },
+  "Kerr County": {
+   "pages": [
+    "https://www.hgcd.org/rules-plans-reports",
+    "https://www.kerrcountytx.gov/kerr-county-all-departments/environmental-health-department/environmental-health-department-ossf",
+    "https://www.kerrcountytx.gov/kerr-county-all-departments/kerr-county-engineer",
+    "https://www.kerrcountytx.gov/kerr-county-public-notices"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [
+    "\"Kerr County OSSF Order - Adopted 2026 (PDF)\" is listed and did not answer (the site's robots.txt disallows this page to crawlers): https://legacy.co.kerr.tx.us/envhealth/docs/2026-08-17--ApprovedKerrCountyOSSFOrder.pdf",
+    "\"Kerr County Environmental Health Plat Requirements\" is listed and did not answer (the site's robots.txt disallows this page to crawlers): https://legacy.co.kerr.tx.us/envhealth/docs/KCEHD_Plat_Requirements.pdf",
+    "\"Kerr County Subdivision Rules & Regulations\" is listed and did not answer (the site's robots.txt disallows this page to crawlers): http://legacy.co.kerr.tx.us/envhealth/docs/Subdivision_Regulations_2022-11-28.pdf",
+    "\"Subdivision And Manufactured Home Rental Community Regulations\" is listed and did not answer (the site's robots.txt disallows this page to crawlers): https://legacy.co.kerr.tx.us/engineer/docs/2023-02-13_Subdivision_Regulations_2022-11-28.pdf",
+    "\"Addendum to Subdivision and Manufactured Home Rental Community Regulations\" is listed and did not answer (the site's robots.txt disallows this page to crawlers): https://legacy.co.kerr.tx.us/engineer/docs/2023-02-13Kerr_County_Subdivision_Regulations_Addendum_No_1_2_3_Court_Order_39815.pdf",
+    "\"HERE.\" is listed and did not answer (the site's robots.txt disallows this page to crawlers): https://legacy.co.kerr.tx.us/notices/Subdivision_Regulations_2022-11-28.pdf"
+   ],
+   "documents": {
+    "http://legacy.co.kerr.tx.us/engineer/docs/2023-02-13_Subdivision_Regulations_2022-11-28.pdf": {
+     "asked": "2026-12-30",
+     "said": "the site's robots.txt disallows this page to crawlers",
+     "facts": 1,
+     "why_not": "the site's robots.txt disallows this page to crawlers",
+     "title": "Subdivision And Manufactured Home Rental Community Regulations"
+    },
+    "http://legacy.co.kerr.tx.us/envhealth/docs/Subdivision_Regulations_2022-11-28.pdf": {
+     "title": "Kerr County Subdivision Rules & Regulations",
+     "asked": "2026-12-30",
+     "said": "the site's robots.txt disallows this page to crawlers"
+    },
+    "https://legacy.co.kerr.tx.us/engineer/docs/2023-02-13Kerr_County_Subdivision_Regulations_Addendum_No_1_2_3_Court_Order_39815.pdf": {
+     "title": "Addendum to Subdivision and Manufactured Home Rental Community Regulations",
+     "asked": "2026-12-30",
+     "said": "the site's robots.txt disallows this page to crawlers"
+    },
+    "https://legacy.co.kerr.tx.us/envhealth/docs/2026-08-17--ApprovedKerrCountyOSSFOrder.pdf": {
+     "title": "Kerr County OSSF Order - Adopted 2026 (PDF)",
+     "asked": "2026-12-30",
+     "said": "the site's robots.txt disallows this page to crawlers"
+    },
+    "https://legacy.co.kerr.tx.us/envhealth/docs/KCEHD_Plat_Requirements.pdf": {
+     "title": "Kerr County Environmental Health Plat Requirements",
+     "asked": "2026-12-30",
+     "said": "the site's robots.txt disallows this page to crawlers"
+    },
+    "https://legacy.co.kerr.tx.us/notices/Subdivision_Regulations_2022-11-28.pdf": {
+     "title": "HERE.",
+     "asked": "2026-12-30",
+     "said": "the site's robots.txt disallows this page to crawlers"
+    },
+    "https://www.hgcd.org/_files/ugd/dadc16_7a41978d4d01494180ea96f83f4995e0.pdf": {
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "4a6b8ca848d32e5ebbe48fda2c4ca3184c1bd305449934710cbb3486d5d7a260",
+     "bytes": 795130,
+     "facts": 2,
+     "same": "bytes"
+    }
+   }
+  },
+  "Kimble County": {
+   "pages": [
+    "https://www.co.kimble.tx.us/page/SubdivistionRules"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "http://www.co.kimble.tx.us/upload/page/0104/Kimble%20Co.%20--%20PUBLIC%20HEARING%20DRAFT%201%20--%20SENT%20at%206-2-2024%20--%20with%20Appendix%20--%20Proposed%202024%20Revisions%20--%20Sub%20and%20MHRC%20Regs.pdf": {
+     "title": "PROPOSED SUBDIVISION RULES",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "44df2b9bc4f26c67da34c357a97811fbade4f871b7f42a8c17b98fb186e640f7",
+     "bytes": 2417108,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "44df2b9bc4f26c67da34c357a97811fbade4f871b7f42a8c17b98fb186e640f7",
+      "why": "the proposal of 2024; the regulations on file are the ones the court approved from it (order CC-2024-15)"
+     }
+    },
+    "https://www.co.kimble.tx.us/upload/page/0104/FILE%20STAMP%20CC-2024-15%20ORDER%20APPR%202024%20SUBDIVISION%20REGULATIONS.pdf": {
+     "title": "Subdivision Rules as of 8/27/2024",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "2a291c76ab9f5cc049e14cf7eeff185105af96f50906c6bdaee05d7dd05b165a",
+     "bytes": 5360369,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    },
+    "https://www.co.kimble.tx.us/upload/page/0104/INTERLOCAL%20AGREEMENT%20FOR%20SUBDIVISION%20PLATS.pdf": {
+     "title": "Interlocal Agreement for Regulations of Subdivision Plats",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "11d8840cdb1f01cec800283ca274319656d86da2df3d27416e01b73633f26eb0",
+     "bytes": 2916323
+    }
+   }
+  },
+  "Kinney County": {
+   "pages": [
+    "https://www.co.kinney.tx.us/page/ossf"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.kinney.tx.us/upload/page/0067/docs/Subdivision%20and%20MGRC.8.26.24-approved.pdf": {
+     "title": "Subdivision Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "8a890962cd0289973de7c4e385f4e6860b8a3478a1a99954709bc894e8f4e7ae",
+     "bytes": 22204462,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    },
+    "https://www.co.kinney.tx.us/upload/page/0069/docs/Subdivision and MGRC.8.26.24-approved.pdf": {
+     "title": "Subdivision Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "8a890962cd0289973de7c4e385f4e6860b8a3478a1a99954709bc894e8f4e7ae",
+     "bytes": 22204462
+    }
+   }
+  },
+  "La Salle County": {
+   "pages": [
+    "https://www.co.la-salle.tx.us/index.php/commissioners-court/model-subdivision-rules"
+   ],
+   "asked": "2026-12-29",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.la-salle.tx.us/files/03_24_14_-_Adopted_and_Executed_Subdivision_Regulations.pdf": {
+     "title": "Model Subdivision Rules",
+     "asked": "2026-12-29",
+     "said": "read",
+     "sha256": "caa581c6288c6724b6c3c9b7fcede6eee24773fed669b794586505fcf5bf51ee",
+     "bytes": 9253399,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-29"
+    }
+   }
+  },
+  "Lamb County": {
+   "pages": [
+    "https://www.co.lamb.tx.us/page/permits"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.lamb.tx.us/upload/page/0109/docs/Zoning%203.17.26.pdf": {
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "6ef5f27d4f743de219497d058639c72767af8727af2017168ad70086d3d16c77",
+     "bytes": 41831,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Lavaca County": {
+   "pages": [
+    "https://www.co.lavaca.tx.us/page/OSSI",
+    "https://www.co.lavaca.tx.us/page/Permits and Applications"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.lavaca.tx.us/upload/page/0109/docs/Adopted%20OSSF%20Order%201-11-16.pdf": {
+     "title": "Click Here",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "e0046a8a2b6eb06bfcbae8198c112a337b0972eb59b8da75ca275a8ad0927b64",
+     "bytes": 308874,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    },
+    "https://www.co.lavaca.tx.us/upload/page/0127/Adopted Regulation Subdivision.pdf": {
+     "title": "Adopted Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "617fbd8744b75145f9686e9c4ad4cce6ff04f3a8b724f8deb637d1612b76064a",
+     "bytes": 27339293
+    },
+    "https://www.co.lavaca.tx.us/upload/page/0127/SUBDIVISION REGULATION 1112021-01282021111733.pdf": {
+     "asked": "2026-12-30",
+     "said": "HTTP 404",
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "HTTP 404",
+      "why": "a dead link; the record tells of the ordinance of 2022 that could not be fetched"
+     }
+    },
+    "https://www.co.lavaca.tx.us/upload/page/0127/flood subdivision ordinance.pdf": {
+     "title": "2022 Subdivision/Flood Ordinance",
+     "asked": "2026-12-30",
+     "said": "HTTP 404",
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "HTTP 404",
+      "why": "a dead link; the record tells of the ordinance of 2022 that could not be fetched"
+     }
+    }
+   }
+  },
+  "Lee County": {
+   "pages": [
+    "https://www.co.lee.tx.us/page/lee.PermittingDepartment"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.lee.tx.us/upload/page/5462/Executed Interlocal Agreement_Lexington.pdf": {
+     "title": "nterlocal Agreement - Subdivisions / Lexington (2018)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "f09b2b410a4cf68f0d184cad9e5c6e4209589adc70c9072125471ebdebaeaf19",
+     "bytes": 1250796
+    },
+    "https://www.co.lee.tx.us/upload/page/5462/Interlocal - Giddings  - County  ETJpdf.pdf": {
+     "title": "nterlocal Agreement - Subdivision / Giddings",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "e75661da6799de06f3b2dad7f494b7d1aa627cb95613f61efab137bd30a6804f",
+     "bytes": 2498774
+    },
+    "https://www.co.lee.tx.us/upload/page/5462/Subdivision Amend.pdf": {
+     "title": "Water Well Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "3c71527c88f74ce466a12622becf974d62e7faf4978812673ee6146c0e017304",
+     "bytes": 471942
+    },
+    "https://www.co.lee.tx.us/upload/page/5462/amended51021toinclude9.2.pdf": {
+     "title": "Subdivision & Development Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "b85de2d503e4e1be6febd20bc9fb417e940dd43111d7c7cda9b93a7d9e6a36ad",
+     "bytes": 345914,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Leon County": {
+   "pages": [
+    "https://www.co.leon.tx.us/page/leon.SepticPermit"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.leon.tx.us/upload/page/9311/How%20to%20Obtain%20an%20OSSF%20Permit%20effective%2008-01-2022.pdf": {
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "12b70f3781e813ecd784ef98b6919310a4aca68ac0958cdff818478f731696ef",
+     "bytes": 6095396,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Limestone County": {
+   "pages": [
+    "https://www.co.limestone.tx.us/"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.limestone.tx.us/upload/page/5608/Subdivision%20%20Regulations.pdf": {
+     "title": "Subdivision Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "c832abeeb93c90a2d0c9c55245e0795deca74b99f0aa88b9df68e82656bc25a1",
+     "bytes": 3558547,
+     "facts": 3,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Llano County": {
+   "pages": [
+    "https://www.llanocounty.gov/page/Development.Services"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.llanocounty.gov/upload/page/0085/2025/Final%20LLANO%20COUNTY%20SUB%20REGS%20-%2005-12-2025.pdf": {
+     "title": "FINAL Llano County Subdivision Regulations 2025",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "08039f5a206f3ad5ab617d6685d871c7fec9caa16b6218ebe6f009b143306d3d",
+     "bytes": 1303509
+    },
+    "https://www.llanocounty.gov/upload/page/0085/2026/Final%20LLANO%20COUNTY%20SUB%20REGS%20-%2005-12-2025.pdf": {
+     "title": "FINAL Llano County Subdivision Regulations 2025",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "08039f5a206f3ad5ab617d6685d871c7fec9caa16b6218ebe6f009b143306d3d",
+     "bytes": 1303509,
+     "facts": 3,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    },
+    "https://www.llanocounty.gov/upload/page/0085/docs/LandDevAndEmerg/Order%20On-Site%20Sewage.pdf": {
+     "title": "Llano County On-Site Sewage Facility Order",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "6bd59a08edb6ca6adf87eb4a25d205358cb75d597ac60b2171f795cd89e2177d",
+     "bytes": 216323
+    }
+   }
+  },
+  "Lubbock County": {
+   "pages": [
+    "https://www.lubbockcounty.gov/departments/public_works_road_bridge/index.php"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.lubbockcounty.gov/Documents/Departments/Public Works Road And Bridge/1288387348_919830.pdf?t=202610270647480": {
+     "title": "Subdivision Regulation",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "c07fb5224547b94232a85d4750d7a58e5bd0afd1244f1d88ada8e31a954b3459",
+     "bytes": 3132989
+    },
+    "https://www.lubbockcounty.gov/Documents/Departments/Public Works Road And Bridge/Related Page/County Subdivisions.pdf?t=202611100040160": {
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "9be199d9cdf3a50e385295700143772d44021fbd64f105722aa526c8474b86fe",
+     "bytes": 2150599,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "9be199d9cdf3a50e385295700143772d44021fbd64f105722aa526c8474b86fe",
+      "why": "a map of the county's subdivisions"
+     }
+    },
+    "https://www.lubbockcounty.gov/Documents/Departments/Public Works Road And Bridge/Related Page/PW - Zoning Rules.pdf?t=202611100043440": {
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "5f08b0623372a121837afc9a31dc494ce6b000325077a5c21579da4e327eb09d",
+     "bytes": 355475,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "5f08b0623372a121837afc9a31dc494ce6b000325077a5c21579da4e327eb09d",
+      "why": "a page that says the county has no zoning"
+     }
+    },
+    "https://www.lubbockcounty.gov/Documents/Departments/Public Works Road And Bridge/Related Page/PW-Subdivision Regulation.pdf?t=202611100045120": {
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "c07fb5224547b94232a85d4750d7a58e5bd0afd1244f1d88ada8e31a954b3459",
+     "bytes": 3132989
+    },
+    "https://www.lubbockcounty.gov/Documents/Departments/Public%20Works%20Road%20And%20Bridge/1311779425_879486.pdf?t=202610270554240": {
+     "title": "Local Order for On-Site Sewage Facilities",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "1149a030a0ff0001dd5b2366136cc3af1416bf1819573f00900719dbdde90b7c",
+     "bytes": 356598,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Lynn County": {
+   "pages": [
+    "http://www.co.lynn.tx.us/page/subdivision"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [
+    "\"Revised Subdivision Regulations An Addition to 13.05\" is listed and the record says that nobody has read it: https://www.co.lynn.tx.us/upload/page/0104/Subdivision_Revised_13.05_2019.pdf"
+   ],
+   "documents": {
+    "https://www.co.lynn.tx.us/upload/page/0104/Revised_Subdivision_February_13_2017.pdf": {
+     "title": "Revised 8.12 Subdivision Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "f7c79378ad83c6f7d438e85e90a033168af2c5fc3a53f568cc914686d32b860d",
+     "bytes": 200972,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "f7c79378ad83c6f7d438e85e90a033168af2c5fc3a53f568cc914686d32b860d",
+      "why": "the sheet of 2017 revises section 8.12, the acceptance of roads"
+     }
+    },
+    "https://www.co.lynn.tx.us/upload/page/0104/Subdivision_Regulations_2019.pdf": {
+     "title": "Subdivision Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "e787e886fec53a824b84ce5c96d521f0d3cdf0ccf97fcb4ba09c827f1af7804c",
+     "bytes": 44702932,
+     "facts": 1,
+     "same": "bytes"
+    },
+    "https://www.co.lynn.tx.us/upload/page/0104/Subdivision_Revised_13.05_2019.pdf": {
+     "title": "Revised Subdivision Regulations An Addition to 13.05",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "956a415f90366669c2712c24846a3e7c4920688c375b9903a12b5a11f9ccb40e",
+     "bytes": 163459
+    },
+    "https://www.co.lynn.tx.us/upload/page/0104/Subdivision_Revised_June_2024.pdf": {
+     "title": "Revised Subdivision Regulations 230.1-230.11",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "304a80e7f7377aea6f2cc191a9841c2038a0d454922868a61f090304d912abc6",
+     "bytes": 182668,
+     "facts": 1,
+     "same": "bytes"
+    }
+   }
+  },
+  "Mason County": {
+   "pages": [
+    "https://www.co.mason.tx.us/sanitation_floodplain.php",
+    "https://www.co.mason.tx.us/subdivision_regulations.php"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [
+    "\"Mason OSSF County Bylaws\" is listed and the record says that nobody has read it: https://www.co.mason.tx.us/Documents/Sanitation and Floodplain/Mason OSSF County Bylaws.pdf?t=202609090929250"
+   ],
+   "documents": {
+    "https://www.co.mason.tx.us/Documents/Sanitation and Floodplain/Mason OSSF County Bylaws.pdf?t=202609090929250": {
+     "title": "Mason OSSF County Bylaws",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "2d77b097c97f38a0dadc162d254b8b5a2e0b6a8c01215993b0a572f04e331410",
+     "bytes": 169579
+    },
+    "https://www.co.mason.tx.us/Documents/Subdivision%20Regulations/Adopted%20Subdivision%20Regulations.pdf?t=202609090914240": {
+     "title": "Adopted Subdivision Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "9e9b30448d2aeec2b73209be0227d87ddcc2a4c6615ff38e9d237d75befa3625",
+     "bytes": 2828297,
+     "facts": 2,
+     "same": "bytes"
+    }
+   }
+  },
+  "Matagorda County": {
+   "pages": [
+    "https://www.matagordatx.gov/page/EnvironmentalHealth"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.matagordatx.gov/upload/page/0108/Septic/ON-SITE SEWAGE RULES AND REGULATIONS.pdf": {
+     "title": "On-Site Septic Rules & Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "cf8ba60c80d470e6d1553a4df5707a1faf620877acf110885ab1a88e2c498420",
+     "bytes": 2906497
+    },
+    "https://www.matagordatx.gov/upload/page/0108/Subdivision%20Policy%202023%20signed.pdf": {
+     "title": "Matagorda County Subdivision Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "c65c43dd0d700cadcd6b17fa6b5dbe9c95ebd65b1ba7e71560060f52cf653ff4",
+     "bytes": 2410043,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "McCulloch County": {
+   "pages": [
+    "https://www.co.mcculloch.tx.us/page/mcculloch.SubdivisionRegulations"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.mcculloch.tx.us/upload/page/0670/docs/Subdivision%20Regulations/Subdivision%20Regulations%20B.pdf": {
+     "title": "Subdivision Regulation",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "57634ca2cf72719f57d6d6872003b448f59077846eb7978d239741226833746c",
+     "bytes": 16418147,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "McLennan County": {
+   "asked": "2026-12-30",
+   "in_the_way": [
+    "no page is on file on which it lists its rules"
+   ],
+   "documents": {
+    "https://www.mclennan.gov/DocumentCenter/View/609/Subdivision-Regulations-PDF": {
+     "asked": "2026-12-30",
+     "said": "not asked: www.mclennan.gov answered HTTP 403 at its robots.txt to the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader) on 2026-12-29, and a site or an address that refused is not asked again until a person takes it off the record (python3 platform/bulk/refusalrecord.py --forget www.mclennan.gov)",
+     "facts": 2,
+     "why_not": "not asked: www.mclennan.gov answered HTTP 403 at its robots.txt to the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader) on 2026-12-29, and a site or an address that refused is not asked again until a person takes it off the record (python3 platform/bulk/refusalrecord.py --forget www.mclennan.gov)"
+    }
+   }
+  },
+  "McMullen County": {
+   "pages": [
+    "https://mcmullencounty.org/garbage-and-sewage/"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://mcmullencounty.org/wp-content/uploads/2016/02/SUBDIVISION-REG.pdf": {
+     "title": "Subdivision Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "6b99e92f25042f6305ff296f3fd6ba5c0822dc1379304015415a2f8b01e3ce0e",
+     "bytes": 499818,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    },
+    "https://mcmullencounty.org/wp-content/uploads/2018/08/Permit-for-an-On-Site-Septic-System.pdf": {
+     "title": "Permitting Requirements for On Site Septic System",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "063574af56b8652338816ecdff8f449a6379185cb2ec734e894ad1fabfbba4a3",
+     "bytes": 124970,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "063574af56b8652338816ecdff8f449a6379185cb2ec734e894ad1fabfbba4a3",
+      "why": "TCEQ's questions and answers on septic permits"
+     }
+    }
+   }
+  },
+  "Menard County": {
+   "pages": [
+    "https://www.co.menard.tx.us/"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.menard.tx.us/upload/page/0221/2022/Subdivision%20Rules%202022.pdf": {
+     "title": "Menard County Subdivision and Manufactured Home Regulations View document (PDF)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "3f6db3daafb95a4f4ec796682a2af3e0ab817bccba061ca1fb31fc21b0a9b145",
+     "bytes": 4615533,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Mills County": {
+   "pages": [
+    "https://www.millscountytx.gov/page/SepticPermitForms",
+    "https://www.millscountytx.gov/page/subdivisionreg"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.millscountytx.gov/upload/page/0095/2009%20Order%20Adopting%20Rules%20for%20On-Site%20Sewage%20Facilities%20August%202009.pdf": {
+     "title": "Order Adopting Rules",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "b344a2c79675ead6fd348306cfb245df2a53567b83244925164103b23b142066",
+     "bytes": 1726494,
+     "facts": 1,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    },
+    "https://www.millscountytx.gov/upload/page/0095/docs/Septic/septic installation standards.pdf": {
+     "title": "TCEQ Planning, Construction, and Installation Standards for OSSFS",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "60f4014d56ac744d5d6bb82ff5bcdba625c4ba65659a0b786450d8db9d6b52f0",
+     "bytes": 165683,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "60f4014d56ac744d5d6bb82ff5bcdba625c4ba65659a0b786450d8db9d6b52f0",
+      "why": "the State's own standards for septic systems as TCEQ prints them"
+     }
+    },
+    "https://www.millscountytx.gov/upload/page/0105/10.11.2021 Order Requiring Ground Water Certification with Certain Plats.pdf": {
+     "title": "Groundwater Certification for Certain Plats",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "de5cf2d23d00d7ab1fff87704081103624acb3ec9cc3e88655e91f123acd9c84",
+     "bytes": 1062161
+    },
+    "https://www.millscountytx.gov/upload/page/0105/Amended%20Subdivision%20Regulations%20-%2011.25.2024.pdf": {
+     "title": "Mills County Subdivision Regulations & County Road Standards - Amended November 25, 2024",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "d1053955a1d4b956e3aa8fc0bd2ecb5a9a9beacd2c6c73971c1f3ceb2c847228",
+     "bytes": 2030341,
+     "facts": 1,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Montague County": {
+   "pages": [
+    "https://www.co.montague.tx.us/page/montague.Sewage"
+   ]
+  },
+  "Montgomery County": {
+   "asked": "2026-12-30",
+   "in_the_way": [
+    "no page is on file on which it lists its rules"
+   ],
+   "documents": {
+    "https://cms1files.revize.com/montgomerycountytx/document_center/1%20Environmental%20Health/How%20to%20Obtain%20a%20Septic.pdf": {
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "1068042d3a7f8dfaaa251ceba814574bfaceaad457735d9d149c7bbd5bf8bc55",
+     "bytes": 495397,
+     "facts": 2,
+     "same": "bytes",
+     "why_not": "no page on file lists it"
+    }
+   }
+  },
+  "Morris County": {
+   "pages": [
+    "https://www.co.morris.tx.us/page/morris.Subdivision and Plat Regulations"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.morris.tx.us/upload/page/9252/2014%20Morris%20County%20Subdivision%20and%20Plat%20Regulations.PDF": {
+     "title": "Subdivision & Plat Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "6c9ab6379ec092f90a67f82b7580276684609169c540fd0ee9ba22ee918f1819",
+     "bytes": 1368293,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Orange County": {
+   "asked": "2026-12-30",
+   "in_the_way": [
+    "no page is on file on which it lists its rules"
+   ],
+   "documents": {
+    "https://www.co.orange.tx.us/media/Environmental%20Health%20Code%20Compliance/ORDER%202010.pdf": {
+     "asked": "2026-12-30",
+     "said": "not asked: www.co.orange.tx.us/media/Environmental%20Health%20Code%20Compliance/ORDER%202010.pdf answered HTTP 403 at this address to the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader) on 2026-12-29, and a site or an address that refused is not asked again until a person takes it off the record (python3 platform/bulk/refusalrecord.py --forget www.co.orange.tx.us/media/Environmental%20Health%20Code%20Compliance/ORDER%202010.pdf)",
+     "facts": 1,
+     "why_not": "not asked: www.co.orange.tx.us/media/Environmental%20Health%20Code%20Compliance/ORDER%202010.pdf answered HTTP 403 at this address to the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader) on 2026-12-29, and a site or an address that refused is not asked again until a person takes it off the record (python3 platform/bulk/refusalrecord.py --forget www.co.orange.tx.us/media/Environmental%20Health%20Code%20Compliance/ORDER%202010.pdf)"
+    },
+    "https://www.co.orange.tx.us/media/Road%20Bridge/Subdivision%20rules%20and%20regulations.pdf": {
+     "asked": "2026-12-30",
+     "said": "not asked: www.co.orange.tx.us/media/Road%20Bridge/Subdivision%20rules%20and%20regulations.pdf answered HTTP 403 at this address to the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader) on 2026-12-29, and a site or an address that refused is not asked again until a person takes it off the record (python3 platform/bulk/refusalrecord.py --forget www.co.orange.tx.us/media/Road%20Bridge/Subdivision%20rules%20and%20regulations.pdf)",
+     "facts": 1,
+     "why_not": "not asked: www.co.orange.tx.us/media/Road%20Bridge/Subdivision%20rules%20and%20regulations.pdf answered HTTP 403 at this address to the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader) on 2026-12-29, and a site or an address that refused is not asked again until a person takes it off the record (python3 platform/bulk/refusalrecord.py --forget www.co.orange.tx.us/media/Road%20Bridge/Subdivision%20rules%20and%20regulations.pdf)"
+    }
+   }
+  },
+  "Palo Pinto County": {
+   "pages": [
+    "https://www.co.palo-pinto.tx.us/page/PublicWorksDepartment"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.palo-pinto.tx.us/upload/page/0102/docs/1Subdivision%20Regulations%20final%2009262014.pdf": {
+     "title": "Palo Pinto County's Subdivision Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "02db153c0d09526fab9f13aba904627a781f15774ea6fb83f3cb1c8fa3577ed0",
+     "bytes": 599225,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    },
+    "https://www.co.palo-pinto.tx.us/upload/page/0102/docs/amendmentToSubdivisionRegulations05102021.pdf": {
+     "title": "Amendment to Subdivision Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "b2cc428c062e7afa9f839568230f9d831f4e2c957bfc14ef4a5574700879100d",
+     "bytes": 48868
+    }
+   }
+  },
+  "Parker County": {
+   "asked": "2026-12-30",
+   "in_the_way": [
+    "no page is on file on which it lists its rules"
+   ],
+   "documents": {
+    "https://www.parkercountytx.gov/DocumentCenter/View/11380/SUBDIVISION-RULES-AND-REGULATIONS-OCTOBER-2024-PDF": {
+     "asked": "2026-12-30",
+     "said": "not asked: www.parkercountytx.gov answered a browser check at this address to the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader) on 2026-12-29, and a site or an address that refused is not asked again until a person takes it off the record (python3 platform/bulk/refusalrecord.py --forget www.parkercountytx.gov)",
+     "facts": 2,
+     "why_not": "not asked: www.parkercountytx.gov answered a browser check at this address to the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader) on 2026-12-29, and a site or an address that refused is not asked again until a person takes it off the record (python3 platform/bulk/refusalrecord.py --forget www.parkercountytx.gov)"
+    }
+   }
+  },
+  "Polk County": {
+   "pages": [
+    "https://www.polktx.gov/366/County-Regulations"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [
+    "\"Subdivision Regulations (PDF)\" is listed and the record says that nobody has read it: https://www.polktx.gov/DocumentCenter/View/1734"
+   ],
+   "documents": {
+    "https://www.polktx.gov/DocumentCenter/View/1734": {
+     "title": "Subdivision Regulations (PDF)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "9659ba9d885416da45b332cb4c30f7fbca40810c8a1e8d19157dd17ff921edf3",
+     "bytes": 14454146
+    },
+    "https://www.polktx.gov/DocumentCenter/View/637": {
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "343b2add2371a55945313a77f16583e5cb4c6d16c5dcb718304528f2a07bff9e",
+     "bytes": 1610951,
+     "facts": 2,
+     "same": "bytes",
+     "why_not": "no page on file lists it"
+    }
+   }
+  },
+  "Potter County": {
+   "pages": [
+    "https://www.co.potter.tx.us/page/RoadandBridge"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.potter.tx.us/upload/page/0174/docs/RB/PC%20Subdivision%20Regulations2.pdf": {
+     "title": "Subdivision Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "eff4952e9bd0ab0c6ec8870e1763811989c12dac171c9ac04134e0e1eed5da8c",
+     "bytes": 550203,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Rains County": {
+   "pages": [
+    "https://www.co.rains.tx.us/page/rains.PermitsandRegulations"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.rains.tx.us/upload/page/2876/MORE%20STRINGENT%20REQUIREMENTS.pdf": {
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "c28f0c9c5be45f14332f5946d79a7ac6fbe7cb8edb7d5e2bd0baec09c62d1fc9",
+     "bytes": 42379,
+     "facts": 1,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    },
+    "https://www.co.rains.tx.us/upload/page/2876/New Regulations 2024.pdf": {
+     "title": "here",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "c67c49bc8053f60c448ff0c49efd8e257edb7c6213456ae194091662750febbb",
+     "bytes": 4067540
+    },
+    "https://www.co.rains.tx.us/upload/page/2876/OSSF%20Application%20Revised%202023.pdf": {
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "e819fb7e86b55bfb9eb74a6acb30d4548eac34d8218a259ad710b47376b77683",
+     "bytes": 473277,
+     "facts": 1,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    },
+    "https://www.co.rains.tx.us/upload/page/2876/Rains County Subdivision Regulations Amendment 4.3.25.pdf": {
+     "title": "here",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "84039e708644c9e9e4c8fb83f2e17b5ed3241aaa6c8831e11a7b3ced1dde4542",
+     "bytes": 311499
+    },
+    "https://www.co.rains.tx.us/upload/page/2876/Subdivision Regulations with figure drawings ORIG.pdf": {
+     "title": "here",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "34488da6b5a7bdb2a49e51fe81ee4eef5e82246fd377e80b2397ca92230ee1f4",
+     "bytes": 14785672
+    }
+   }
+  },
+  "Randall County": {
+   "pages": [
+    "https://www.randallcounty.gov/461/Subdivision-Regulations-and-USPS-Guideli"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.randallcounty.gov/DocumentCenter/View/3014/2023-Randall-County-Subdivision-Regulations-Final": {
+     "title": "023 Randall County Subdivision Regulations-Final",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "a38788ebc19dfb1d2a8f5a72c0dded9088a194dd59a6a62bafbb7f6ea27e7345",
+     "bytes": 1584811,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Real County": {
+   "asked": "2026-12-30",
+   "in_the_way": [
+    "no page is on file on which it lists its rules"
+   ],
+   "documents": {
+    "https://www.co.real.tx.us/upload/page/0256/real_county_subdivision_rules_and_regulations_12_09_2024.pdf": {
+     "asked": "2026-12-30",
+     "said": "HTTP 404",
+     "facts": 4,
+     "why_not": "HTTP 404"
+    }
+   }
+  },
+  "Red River County": {
+   "pages": [
+    "https://www.co.red-river.tx.us/page/redriver.County.Clerk",
+    "https://www.co.red-river.tx.us/page/redriver.Permits"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [
+    "\"Red River County Plat Filing Requirements and Standards For Subdivisions\" is listed and the record says that nobody has read it: https://www.co.red-river.tx.us/upload/page/4234/Red River County Plat Filing Requirements and Standards For Subdivisions 2.pdf"
+   ],
+   "documents": {
+    "https://www.co.red-river.tx.us/upload/page/11726/Permits/2021%20Red%20River%20County%20OSS%20Regulations.pdf": {
+     "title": "Red River County OSS Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "02a20a3a80f2adac40ce02f74e38e3ddb2ffc0af1609e557e8e83f88913a7966",
+     "bytes": 5436172,
+     "facts": 1,
+     "same": "bytes"
+    },
+    "https://www.co.red-river.tx.us/upload/page/11726/Permits/2025%20Red%20River%20County%20Septic%20Permit%20Application.pdf": {
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "fe743ddc656709c5aa1ed4e4031e3fb594837b1d05871f70f9c6009645bfce62",
+     "bytes": 2161688,
+     "facts": 1,
+     "same": "bytes"
+    },
+    "https://www.co.red-river.tx.us/upload/page/4234/Red River County Plat Filing Requirements and Standards For Subdivisions 2.pdf": {
+     "title": "Red River County Plat Filing Requirements and Standards For Subdivisions",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "2c5a797bce10be65597651191a8efd37049ba065d44964812be168a14e60a47f",
+     "bytes": 4805305
+    }
+   }
+  },
+  "Reeves County": {
+   "asked": "2026-12-30",
+   "in_the_way": [
+    "no page is on file on which it lists its rules"
+   ],
+   "documents": {
+    "https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXTERNAL_SEARCH_DOC_INFO&dID=6243212&dDocName=5729799&searchType=External": {
+     "asked": "2026-12-30",
+     "said": "the site's robots.txt answered HTTP 522, so nothing of the site was read at this look",
+     "facts": 2,
+     "why_not": "the site's robots.txt answered HTTP 522, so nothing of the site was read at this look"
+    }
+   }
+  },
+  "Refugio County": {
+   "pages": [
+    "https://www.co.refugio.tx.us/page/refugio.Regulations"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://newtools.cira.state.tx.us/upload/page/8757/2019/Subdivision%20Regulations.pdf": {
+     "title": "Subdivision Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "bc4fadd3e85cf4fed4557d1c7d560ef688fd141b510f3f0efed01523bd945702",
+     "bytes": 3119137,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Rockwall County": {
+   "pages": [
+    "https://www.rockwallcountytexas.com/1476/Development-Services",
+    "https://www.rockwallcountytexas.com/27/County-Offices"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.rockwallcountytexas.com/DocumentCenter/View/11603": {
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "a31161aa04725f73ed409a713ceb56c3bf1919772166e73a479aa80506cd8795",
+     "bytes": 5937871,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    },
+    "https://www.rockwallcountytexas.com/DocumentCenter/View/11603/RKC_Subdivision-and-Land-Development-Regulations-Amended-20241126": {
+     "title": "Subdivision and Land Development Regulations (PDF)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "a31161aa04725f73ed409a713ceb56c3bf1919772166e73a479aa80506cd8795",
+     "bytes": 5937871
+    }
+   }
+  },
+  "Runnels County": {
+   "pages": [
+    "https://www.runnelscounty.org/"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.runnelscounty.org/upload/page/5996/docs/subdivision%20regulations/2001%20Subdivision%20Regulations.pdf": {
+     "title": "Runnels County Subdivision Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "3d9e0731cd54ec536db9293afe7472520d1b693497f9c56b58bbcfb88680e30d",
+     "bytes": 4454053,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "San Augustine County": {
+   "pages": [
+    "https://www.co.san-augustine.tx.us/"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.san-augustine.tx.us/upload/page/10624/docs/permits_septic_info.pdf": {
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "5efd66256af467763d0b3480b2bc2df5e8a530ed68c7f81234a3d930f054c1be",
+     "bytes": 297819,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "San Patricio County": {
+   "pages": [
+    "https://www.sanpatriciocountytx.gov/page/county.flood.plain.development"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.sanpatriciocountytx.gov/page/open/1304/0/2007_San_Patricio_Co_Subdivision%20Rules.pdf": {
+     "title": "San Patricio County Subdivision Rules",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "2122450d09fc72e4094c6d002e53378134c29e30b758c12e35bc9b708a48aa95",
+     "bytes": 270461,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    },
+    "https://www.sanpatriciocountytx.gov/page/open/1304/0/2026_Subdivision%20Process.pdf": {
+     "title": "2026_Subdivision Process",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "75f9893ab61cb92e2ebab5894c7460ae7e4506ce67f7157dc647ac1ccaf7992b",
+     "bytes": 362476,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "75f9893ab61cb92e2ebab5894c7460ae7e4506ce67f7157dc647ac1ccaf7992b",
+      "why": "the steps of a plat's approval in 2026; no lot size"
+     }
+    }
+   }
+  },
+  "San Saba County": {
+   "pages": [
+    "https://www.co.san-saba.tx.us/page/sansaba.Sewer",
+    "https://www.co.san-saba.tx.us/page/sansaba.Subdivsion.Regulations"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [
+    "\"Order Adopting Rules of San Saba County, Texas for On-Site Sewage Facilities\" is listed and the record says that nobody has read it: https://www.co.san-saba.tx.us/upload/page/6046/docs/On-SiteSewageWebsite2025.pdf"
+   ],
+   "documents": {
+    "https://www.co.san-saba.tx.us/upload/page/6046/docs/On-SiteSewageWebsite2025.pdf": {
+     "title": "Order Adopting Rules of San Saba County, Texas for On-Site Sewage Facilities",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "953dcbfe084868be596904c359b72e71d74802e6c3e58a0e8249b7d65b0ddeee",
+     "bytes": 5195049
+    },
+    "https://www.co.san-saba.tx.us/upload/page/6048/docs/San Saba County Subdivision Regulations 04232007.pdf": {
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "cf7abcbff0d9ea874103ecb52bd1cca909319fd493226476bad2da5bdd9b7092",
+     "bytes": 1309626
+    },
+    "https://www.co.san-saba.tx.us/upload/page/6048/docs/SubRulesAmended03142022.pdf": {
+     "title": "VIEW SAN SABA COUNTY SUBDIVISION REGULATIONS",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "8d894883aae586065792d04fe143b32eb809144297d8c8289571c0c11263d6de",
+     "bytes": 1540696,
+     "facts": 2,
+     "same": "bytes"
+    }
+   }
+  },
+  "Schleicher County": {
+   "pages": [
+    "https://www.schleichercounty.gov/page/permits"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.schleichercounty.gov/upload/page/0090/SubDivision%20Regulations.pdf": {
+     "title": "Subdivision Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "c28c4fbec931fa7fd76784ad6001b300b067747b0c0d730a6f613d7928a355a5",
+     "bytes": 1129290,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Shackelford County": {
+   "pages": [
+    "https://www.shackelfordcounty.org/page/shackelford.County.Subdivisions"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.shackelfordcounty.org/upload/page/12229/2025/shackelford_co_subdivision_regulations.pdf": {
+     "title": "Shackelford Co Subdivision Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "6acc12e3a442491d44d09e7aa2128d6ea6e617949272d1a589268486781cedb4",
+     "bytes": 4586176,
+     "facts": 3,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Sherman County": {
+   "pages": [
+    "https://www.shermancountytx.gov/page/Commissioners.Court"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.shermancountytx.gov/upload/page/0074/18.%20Subdivision%20Regulations.pdf": {
+     "title": "Subdivision Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "54e4486df3d3d77db18e96f75757db304075f7a71973b67bc29f719bf1655955",
+     "bytes": 1528411,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Smith County": {
+   "pages": [
+    "https://www.smith-county.com/172/County-Ordinances-Policies",
+    "https://www.smith-county.com/201/Road-Bridge"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [
+    "\"Current Smith County Subdivision Regulations (PDF)\" is listed and did not answer (a web page came in the document's place): https://portal.laserfiche.com/Portal/DocView.aspx?id=12777&repo=r-927d42fb"
+   ],
+   "documents": {
+    "https://portal.laserfiche.com/Portal/DocView.aspx?id=12777&repo=r-927d42fb": {
+     "title": "Current Smith County Subdivision Regulations (PDF)",
+     "asked": "2026-12-30",
+     "said": "a web page came in the document's place"
+    },
+    "https://www.smith-county.com/DocumentCenter/View/3067/Smith-County-Subdivision-Regulations-PDF": {
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "f1346459690e7bb3e5088ce5055eb643115cfd281a7c49f9e9a13e1b988a4442",
+     "bytes": 3340229,
+     "facts": 2,
+     "same": "bytes",
+     "why_not": "no page on file lists it"
+    },
+    "https://www.smith-county.com/DocumentCenter/View/3102": {
+     "title": "Subdivision Regulations (PDF)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "668899ef6d0bc8599ff9a983c0666a05df32d879ff1ee8cc9b892afaa0fd427c",
+     "bytes": 2575026,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "668899ef6d0bc8599ff9a983c0666a05df32d879ff1ee8cc9b892afaa0fd427c",
+      "why": "the edition of February 23, 2009, older than the one on file (revised July 14, 2023)"
+     }
+    }
+   }
+  },
+  "Stephens County": {
+   "pages": [
+    "https://www.co.stephens.tx.us/page/stephens.Commissioners.Court"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.stephens.tx.us/upload/page/2578/docs/Stephens%20County%20TX%20Subdivision%20Rules%20and%20Regulations%20Approved%207.27.2026.pdf": {
+     "title": "Stephens County, TX - Subdivision Rules and Regulations - Approved 7.27.2026",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "1afc46c48bd9ef8d7ae75fc2bfb5f6880e5042c63350cf1db0e63f18c2ec01ce",
+     "bytes": 1426863,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Tarrant County": {
+   "pages": [
+    "https://www.tarrantcountytx.gov/en/engineering-services.html",
+    "https://www.tarrantcountytx.gov/en/engineering-services/development/subdivision-and-land-use-regulations.html",
+    "https://www.tarrantcountytx.gov/en/engineering-services/environmental/ossf.html",
+    "https://www.trwd.com/resources/permits"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.tarrantcountytx.gov/content/dam/main/engineering-services/Guideline_for_Development_in_Unincorporated_areas_of_Tarrant_County.pdf": {
+     "title": "Guidelines for Development in Unincorporated Areas",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "7fae0d2e79559ecaf5a9fce7e0dfd44fdf4dba7b5e2bf32ac880c9546d4e8874",
+     "bytes": 281538
+    },
+    "https://www.tarrantcountytx.gov/content/dam/main/engineering-services/engineering-updates/CourtOrder146317.pdf": {
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "f89def091c715abbf4eb1d18d5703afc00f5817b480b3f54695eca312cac0fbf",
+     "bytes": 227723,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    },
+    "https://www.tarrantcountytx.gov/content/dam/main/engineering-services/engineering-updates/EngineeringStandardsManual_JAN2026.pdf": {
+     "title": "Engineering Standards Manual",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "a73b73e3bcb5cfda1dd3f668ff978ed6b40d0462ec78372c23ff658a9d1f1f1d",
+     "bytes": 2906927,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "a73b73e3bcb5cfda1dd3f668ff978ed6b40d0462ec78372c23ff658a9d1f1f1d",
+      "why": "road and drainage engineering standards of January 2026; no lot size"
+     }
+    },
+    "https://www.tarrantcountytx.gov/content/dam/main/engineering-services/engineering-updates/GuidelineforDevelopmentinUnincorporatedAreasofTarrantCounty_JULY2026.pdf": {
+     "title": "Guidelines for Development",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "d573ef0a395cb9ded57f79599ebe39f9700167717126fdf6c161a7b873c513cb",
+     "bytes": 237814,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "d573ef0a395cb9ded57f79599ebe39f9700167717126fdf6c161a7b873c513cb",
+      "why": "three pages of guidance, July 2026: offices, telephone numbers and a line on solar panels are new, nothing on lots"
+     }
+    },
+    "https://www.tarrantcountytx.gov/content/dam/main/engineering-services/engineering-updates/october-2026/DevelopmentRegulationsManual_SEPT2026.pdf": {
+     "title": "Development Regulations Manual",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "97522758441711c0a487bd2b34d39beb9dc8ee171356f9e64de50b205dd0ec56",
+     "bytes": 14401307,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "97522758441711c0a487bd2b34d39beb9dc8ee171356f9e64de50b205dd0ec56",
+      "why": "the development regulations manual on file (edition of March 2026) under a new month: word for word the same"
+     }
+    },
+    "https://www.tarrantcountytx.gov/content/dam/main/engineering-services/ossf/OSSF_Rules_and_Regulations.pdf": {
+     "title": "OSSF Rules and Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "60f4014d56ac744d5d6bb82ff5bcdba625c4ba65659a0b786450d8db9d6b52f0",
+     "bytes": 165683,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "60f4014d56ac744d5d6bb82ff5bcdba625c4ba65659a0b786450d8db9d6b52f0",
+      "why": "the State's own standards for septic systems as TCEQ prints them"
+     }
+    },
+    "https://www.trwd.com/wp-content/uploads/2019/07/2011emwco.pdf": {
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "0a1078baf89b2f11fd878e750f5f99c711ebab5718a1c194ad35c355ebb97532",
+     "bytes": 362839,
+     "facts": 1,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Taylor County": {
+   "pages": [
+    "https://www.taylorcounty.texas.gov/142/Environmental-Department",
+    "https://www.taylorcounty.texas.gov/292/Subdivision-Regulations",
+    "https://www.taylorcounty.texas.gov/737/Subdivision-Development-RV-Park-Procedur"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [
+    "\"/DocumentCenter/View/5403/Taylor-County-Development-Procedures-and-Regulations-December-29-2026\" is listed and the record says that nobody has read it: https://www.taylorcounty.texas.gov/DocumentCenter/View/5403/Taylor-County-Development-Procedures-and-Regulations-December-29-2026"
+   ],
+   "documents": {
+    "https://www.taylorcounty.texas.gov/DocumentCenter/View/3587/Subdivision-Development-Procedures--Regulations": {
+     "title": "Subdivision Development Procedures and Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "d8440ce8937d6d3367f01270f7a288943f3f2b23601e84f159f9fbe02f64794c",
+     "bytes": 500855,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "d8440ce8937d6d3367f01270f7a288943f3f2b23601e84f159f9fbe02f64794c",
+      "why": "an edition with amendments to August 30, 2024, older than the one on file (December 30, 2025)"
+     }
+    },
+    "https://www.taylorcounty.texas.gov/DocumentCenter/View/4898/Taylor-County-Development-Procedures-and-Regulations-123025": {
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "02c5c5a6e97eb5c8ea4e5bdf9c25aebe72404caf1f66dcd56b4612ee4881d4ef",
+     "bytes": 497719,
+     "facts": 2,
+     "same": "bytes",
+     "why_not": "no page on file lists it"
+    },
+    "https://www.taylorcounty.texas.gov/DocumentCenter/View/5403/Taylor-County-Development-Procedures-and-Regulations-December-29-2026": {
+     "title": "/DocumentCenter/View/5403/Taylor-County-Development-Procedures-and-Regulations-December-29-2026",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "6a8c3fac4af7910ae5ded97847ffa92320e223719b93efaddb6d7b599863f85f",
+     "bytes": 3491922
+    }
+   }
+  },
+  "Titus County": {
+   "pages": [
+    "https://www.co.titus.tx.us/page/co.environmental",
+    "https://www.co.titus.tx.us/page/platting"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.titus.tx.us/page/open/1812/0/Titus%20County%20Development%20Subdivision%20Check%20Off%20List.pdf": {
+     "title": "Titus County Development Subdivision Check Off List.pdf",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "5d4cc72bf6320d22906882f95bfb3001f70e2d7256aeedb9a33c9e4855a97a8d",
+     "bytes": 450700
+    },
+    "https://www.co.titus.tx.us/upload/page/0112/docs/Titus_County_OSSF_Rules_TCEQ.pdf": {
+     "title": "TCEQ Approval - Local OSSF Orders",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "4c47cf9f74ea5d473d6fdbb770e3be2b3531c69f89cd825b1ee5991f3075af37",
+     "bytes": 347758,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Tom Green County": {
+   "pages": [
+    "https://www.tomgreencountytx.gov/page/cck.CountyClerkHome",
+    "https://www.tomgreencountytx.gov/page/cck.Forms",
+    "https://www.tomgreencountytx.gov/page/env.EnvHealthHome"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.tomgreencountytx.gov/upload/page/0054/docs/202403SubdivRegAmend.pdf": {
+     "title": "TGC Subdivision Regulations (PDF)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "3a4e3d479c66b5247c02edb439b06b75d73acb0dcaa6a8b6a7b77598607f171e",
+     "bytes": 9254946
+    },
+    "https://www.tomgreencountytx.gov/upload/page/0056/docs/202403SubdivRegAmend.pdf": {
+     "title": "Subdivision Regulations Tom Green County (PDF)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "3a4e3d479c66b5247c02edb439b06b75d73acb0dcaa6a8b6a7b77598607f171e",
+     "bytes": 9254946
+    },
+    "https://www.tomgreencountytx.gov/upload/page/0120/docs/202403SubdivRegAmend.pdf": {
+     "title": "Subdivision Regulations Tom Green County (PDF)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "3a4e3d479c66b5247c02edb439b06b75d73acb0dcaa6a8b6a7b77598607f171e",
+     "bytes": 9254946,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Tyler County": {
+   "pages": [
+    "https://www.co.tyler.tx.us/"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.tyler.tx.us/upload/page/3270/Signed%20Updated%20Subdivision%20Regulations%20111323.pdf": {
+     "title": "Subdivision Regulations Amended (11-13-23)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "4ab4f8d3c39db357b569cfda5b1407f5d878cc061e27635c222bba46fd2e574e",
+     "bytes": 2281393,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Van Zandt County": {
+   "pages": [
+    "https://www.vanzandtcounty.org/page/vanzandt.FireMarshal",
+    "https://www.vanzandtcounty.org/page/vanzandt.commissioners.court"
+   ]
+  },
+  "Victoria County": {
+   "pages": [
+    "https://www.victoriacountytx.gov/575/Development-Regulations-and-More"
+   ]
+  },
+  "Walker County": {
+   "asked": "2026-12-30",
+   "in_the_way": [
+    "no page is on file on which it lists its rules"
+   ],
+   "documents": {
+    "https://www.co.walker.tx.us/egov/apps/document/center.egov?view=item&id=5846": {
+     "asked": "2026-12-30",
+     "said": "the site's robots.txt asks crawlers to wait 300 seconds between requests, longer than this look waits",
+     "facts": 2,
+     "why_not": "the site's robots.txt asks crawlers to wait 300 seconds between requests, longer than this look waits"
+    }
+   }
+  },
+  "Waller County": {
+   "pages": [
+    "https://www.co.waller.tx.us/page/Construction Inspection",
+    "https://www.co.waller.tx.us/page/Development Page",
+    "https://www.co.waller.tx.us/page/Permits"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.waller.tx.us/upload/page/0263/CSP2APF.pdf": {
+     "title": "Subdivision Process to Acceptance",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "8af2e0510e9755bfd7080bde034860879e151597e3e2c9de73862e398ac9800a",
+     "bytes": 93658,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "8af2e0510e9755bfd7080bde034860879e151597e3e2c9de73862e398ac9800a",
+      "why": "the steps from a plat to the acceptance of its roads"
+     }
+    },
+    "https://www.co.waller.tx.us/upload/page/0263/Subdivision%20-%20Development%20Regulations%20REVISED_FINAL-12-06-2023.pdf": {
+     "title": "Subdivision—Development Regulations REVISED FINAL12-06/2023",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "dafee2b0f4373995efb492ea365f693151c9206a9d57cea78d2df1a838cd5ee6",
+     "bytes": 495482,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    },
+    "https://www.co.waller.tx.us/upload/page/0265/Subdivision%20-%20Development%20Regulations%20REVISED_FINAL-12-06-2023.pdf": {
+     "title": "Waller County Subdivision and Development Regulations - Amended as Noted December 6, 2023",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "dafee2b0f4373995efb492ea365f693151c9206a9d57cea78d2df1a838cd5ee6",
+     "bytes": 495482
+    },
+    "https://www.co.waller.tx.us/upload/page/0265/Waller%20County%20Subdivision%20and%20Development%20Regulations%20Acceptance%20Criteria%20for%20New%20Construction.pdf": {
+     "title": "4.8.1 - Waller County Acceptance Criteria for New Construction, Repair and Replacement of Concrete Roadways: Acceptance Guidance for Concrete Pavement",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "d8f568d88e62cba595d98805f7c0323954d349b4394204ba25c1b354df33c3ed",
+     "bytes": 8401045,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "d8f568d88e62cba595d98805f7c0323954d349b4394204ba25c1b354df33c3ed",
+      "why": "how new roads are tested and accepted"
+     }
+    },
+    "https://www.co.waller.tx.us/upload/page/0267/Subdivision - Development Regulations REVISED_FINAL-12-06-2023.pdf": {
+     "title": "Subdivision and Development Regulations (rev. 2023-12-06)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "dafee2b0f4373995efb492ea365f693151c9206a9d57cea78d2df1a838cd5ee6",
+     "bytes": 495482
+    },
+    "https://www.co.waller.tx.us/upload/page/0267/Waller County Subdivision and Development Regulations Acceptance Criteria for New Construction.pdf": {
+     "title": "Acceptance Criteria for New Road Construction",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "d8f568d88e62cba595d98805f7c0323954d349b4394204ba25c1b354df33c3ed",
+     "bytes": 8401045,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "d8f568d88e62cba595d98805f7c0323954d349b4394204ba25c1b354df33c3ed",
+      "why": "how new roads are tested and accepted"
+     }
+    }
+   }
+  },
+  "Washington County": {
+   "pages": [
+    "https://www.co.washington.tx.us/page/washington.Environmental",
+    "https://www.co.washington.tx.us/page/washington.Road",
+    "https://www.co.washington.tx.us/page/washington.StrategicPlanning"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://newtools.cira.state.tx.us/upload/page/0901/Subdivision-Development%20FP-OSSF%20Guidance%202020-12.pdf": {
+     "title": "Subdivision-Development FP-OSSF Guidance",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "013df56b8a2b700375cf743af88934d36ce891dca66a5720c14139be7b3d2a36",
+     "bytes": 368702
+    },
+    "https://www.co.washington.tx.us/upload/page/0901/OSSF%20CO%202025.pdf": {
+     "title": "Washington County Rules for On-Site Sewage Facilities (County Order)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "45a553b34e2f5ab425fa68500059cacc1f74e0c2a82c1e06be506cc01158184b",
+     "bytes": 3652338,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    },
+    "https://www.co.washington.tx.us/upload/page/0939/docs/Sub%20Help%20File.pdf": {
+     "title": "Subdivision Rules and Regulations",
+     "asked": "2026-12-30",
+     "said": "HTTP 404",
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "HTTP 404",
+      "why": "a dead link beside the regulations that are on file"
+     }
+    },
+    "https://www.co.washington.tx.us/upload/page/0939/docs/Subdivision Exemptions.pdf": {
+     "title": "Subdivision Exemptions",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "85b9a3a3e02fa303aa5ef26fb9a76f9697c242f4a421d990e6e904deaefcfd19",
+     "bytes": 101203
+    },
+    "https://www.co.washington.tx.us/upload/page/0939/docs/Washington County Design and Construction Standards Manual - Approved.pdf": {
+     "title": "Design and Construction Standards Manual",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "b634c44e9f15994fed949e118d0292605a1f8164d5f325ecdda27095d2ccd75c",
+     "bytes": 1845402,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "b634c44e9f15994fed949e118d0292605a1f8164d5f325ecdda27095d2ccd75c",
+      "why": "road and drainage design manual; no lot size"
+     }
+    },
+    "https://www.co.washington.tx.us/upload/page/0939/docs/Washington County Subdivision and Development Regulations 3.24.26 - Update.pdf": {
+     "title": "Subdivision and Development Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "308bb25b10f348a6e2e22716e03bf44a93b0ee1f088001099ee3b72fb4c1ca32",
+     "bytes": 2237484
+    },
+    "https://www.co.washington.tx.us/upload/page/11654/Subdivision Status 2021 - 2025.pdf": {
+     "title": "Subdivision Status 2021 - 2025",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "340f3e9fe3c409e177eb8d0418c73190ada1046e3dbd4161ac7d8fcd462de3fb",
+     "bytes": 51983,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "340f3e9fe3c409e177eb8d0418c73190ada1046e3dbd4161ac7d8fcd462de3fb",
+      "why": "a list of plats from 2021 to 2025"
+     }
+    }
+   }
+  },
+  "Webb County": {
+   "pages": [
+    "https://www.webbcountytx.gov/579/Development-Regulations"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.webbcountytx.gov/DocumentCenter/View/4239/Model-Subdivision-Rules-PDF": {
+     "title": "Model Subdivision Rules (PDF)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "c74597d670793e774b4f32c8718db535ad69256c9939bac03f1b3d8a8d829533",
+     "bytes": 1582355,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    },
+    "https://www.webbcountytx.gov/DocumentCenter/View/4240/Subdivison-Regulations-PDF": {
+     "title": "Subdivision Regulations (PDF)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "ca4548a53ee317585e4e21039c32618cbe0facf0c44011c0d6957f551e581f2b",
+     "bytes": 755857
+    }
+   }
+  },
+  "Wharton County": {
+   "pages": [
+    "https://www.co.wharton.tx.us/page/wharton.PermitsInspections911Addressing"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.wharton.tx.us/upload/page/7024/docs/Permits and Inspections/OSSF Order.pdf": {
+     "title": "OSSF Order",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "8fcd6e9fba0c3f2ee1665233cf36702951d7bd582489d9ece4831c21da55a45d",
+     "bytes": 316338
+    },
+    "https://www.co.wharton.tx.us/upload/page/7024/docs/Permits%20and%20Inspections/Master%20Subdivision%20Policy%20-%20Revision%202023.pdf": {
+     "title": "Master Subdivision Policy",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "b19a8bcd2111c26738bf13591e2fce174a2fb4653751ffde6d87354095194149",
+     "bytes": 974943,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Willacy County": {
+   "pages": [
+    "https://www.willacy.gov/page/willacy.Permits"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.willacy.gov/upload/page/6539/docs/Building%20Inspector/14%20WILLALCY%20COUNTY%20SUBDIVISION%20RULES%20%20REGULATIONS%20REVISED%201996.pdf": {
+     "title": "14. Subdivision Rules and Regulations Revised 1996",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "fee7b01494d24727d070788a35a5a006748d38ca5a5f1c51a12c12224dd69bd5",
+     "bytes": 1813406,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "Williamson County": {
+   "asked": "2026-12-30",
+   "in_the_way": [
+    "no page is on file on which it lists its rules"
+   ],
+   "documents": {
+    "https://public.destinyhosted.com/wilcomindocs/2021/COM/20210622_1614/1518_2021-06-17_-_Subdivision_Regulations_(2021_Update)_-_CLEAN.pdf": {
+     "asked": "2026-12-30",
+     "said": "the site's robots.txt disallows this page to crawlers",
+     "facts": 1,
+     "why_not": "the site's robots.txt disallows this page to crawlers"
+    },
+    "https://www.wilcotx.gov/DocumentCenter/View/3098/OSSF-Subdivision-Review-Application-PDF": {
+     "asked": "2026-12-30",
+     "said": "not asked: www.wilcotx.gov answered HTTP 403 at its robots.txt to the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader) on 2026-12-29, and a site or an address that refused is not asked again until a person takes it off the record (python3 platform/bulk/refusalrecord.py --forget www.wilcotx.gov)",
+     "facts": 2,
+     "why_not": "not asked: www.wilcotx.gov answered HTTP 403 at its robots.txt to the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader) on 2026-12-29, and a site or an address that refused is not asked again until a person takes it off the record (python3 platform/bulk/refusalrecord.py --forget www.wilcotx.gov)"
+    }
+   }
+  },
+  "Winkler County": {
+   "asked": "2026-12-30",
+   "in_the_way": [
+    "no page is on file on which it lists its rules"
+   ],
+   "documents": {
+    "https://records.tceq.texas.gov/cs/idcplg?IdcService=TCEQ_EXTERNAL_SEARCH_DOC_INFO&dID=6237218&dDocName=5724999&searchType=External": {
+     "asked": "2026-12-30",
+     "said": "the site's robots.txt answered HTTP 522, so nothing of the site was read at this look",
+     "facts": 2,
+     "why_not": "the site's robots.txt answered HTTP 522, so nothing of the site was read at this look"
+    }
+   }
+  },
+  "Wise County": {
+   "pages": [
+    "https://www.co.wise.tx.us/321/Important-Documents"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.wise.tx.us/DocumentCenter/View/409/Development-Rules-and-Regulations-PDF": {
+     "title": "Development Rules and Regulations (PDF)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "6c288b3f8cbf2ad5f89362d4dbc187738f6c8e36d56327f7d8ec2eca234e9c0d",
+     "bytes": 17358182,
+     "facts": 2,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    },
+    "https://www.co.wise.tx.us/DocumentCenter/View/422/Design-Sheet-for-Standard-Installs-PDF": {
+     "title": "Design Sheet for Standard Installs (PDF)",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "85a7944176c676a8dced2634eab0e02671a36c6768b29fec7bd1230e6aab6bd1",
+     "bytes": 106383,
+     "settled": {
+      "on": "2026-12-30",
+      "answer": "85a7944176c676a8dced2634eab0e02671a36c6768b29fec7bd1230e6aab6bd1",
+      "why": "a blank sheet for the design of a septic system"
+     }
+    }
+   }
+  },
+  "Young County": {
+   "pages": [
+    "https://www.co.young.tx.us/page/911Addressing",
+    "https://www.co.young.tx.us/page/SubdivisionRegulations"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [
+    "\"Order Adopting Rules for OSSF\" is listed and the record says that nobody has read it: https://www.co.young.tx.us/upload/page/0076/2026/Order Adopting Rules for OSSF.pdf"
+   ],
+   "documents": {
+    "https://www.co.young.tx.us/upload/page/0076/2026/Order Adopting Rules for OSSF.pdf": {
+     "title": "Order Adopting Rules for OSSF",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "c423bb95470382d31cefcb8eaf378970a4eb05a905ea3a8cc70ef45966dacfe1",
+     "bytes": 246635
+    },
+    "https://www.co.young.tx.us/upload/page/0138/docs/Subdivision%20Development%20Rules%20Regulations%20-%20Revised%2003-29-21.docx": {
+     "title": "Subdivision Rules & Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "383750e89d3d0d227960f4bc488824131285bc0c9790c37f2f9643df7cd71d9a",
+     "bytes": 12888870,
+     "facts": 2,
+     "same": "bytes"
+    }
+   }
+  },
+  "Zapata County": {
+   "pages": [
+    "https://www.co.zapata.tx.us/page/zapata.Ordinances"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.co.zapata.tx.us/upload/page/6444/docs/Ordinances/ordinance_falconzoning.pdf": {
+     "title": "Zapata County & Falcon Lake Area Zoning Regulations",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "93a90c8abd2b44493ccc987ca9880d832a766b34a911bfb69ce01b8dddcaae4b",
+     "bytes": 4500494,
+     "facts": 4,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "anra.org": {
+   "pages": [
+    "https://www.anra.org/services-projects/ossf-program/ossf-overview/"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.anra.org/wp-content/uploads/2022/10/TCEQ_Approved_OSSF_Order_2021-11-09.pdf": {
+     "title": "OSSF Order",
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "0ba79a2c45ed4093158db729a36636787470af9115be034c959238480d441efe",
+     "bytes": 6621535,
+     "facts": 3,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  },
+  "trwd.com": {
+   "pages": [
+    "https://www.trwd.com/resources/permits"
+   ],
+   "asked": "2026-12-30",
+   "in_the_way": [],
+   "documents": {
+    "https://www.trwd.com/wp-content/uploads/2019/07/2011ccwco.pdf": {
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "9f3d0e65874c55fe9943585691c6e4157ae550ecf8df7f804f1881b910fa26bc",
+     "bytes": 364971,
+     "facts": 3,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    },
+    "https://www.trwd.com/wp-content/uploads/2019/07/2011rcwco.pdf": {
+     "asked": "2026-12-30",
+     "said": "read",
+     "sha256": "a3196538d073e833ea2bf8736199aaf508894da3dc6973ccce01caedb4ecf55a",
+     "bytes": 362088,
+     "facts": 3,
+     "same": "bytes",
+     "confirmed": "2026-12-30"
+    }
+   }
+  }
+ }
+}

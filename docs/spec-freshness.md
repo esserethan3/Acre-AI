@@ -358,7 +358,8 @@ which it is, and on what day the rules were last read.
 **What a renewal asks.** A fact gets a new `as_of` only where its document answered again, with the same bytes or as a
 newer edition that says the same, *and* the county's own page lists no newer document that nobody has read. That an
 address still answers shows only that the file is still there. Where the site refuses a program or the document is gone,
-nothing is renewed, and the fact lapses on its day.
+nothing is renewed, and the fact lapses on its day. A program looks for both now (next section); it leaves `as_of` alone
+and keeps the day beside it.
 
 **What was read.** The regulations of nineteen counties in the edition their own pages list (Travis, Blanco, Burnet,
 Gillespie, Kendall, Bandera, Medina, Atascosa, Comal, Guadalupe, Wilson, Hill, Grayson, Hood, Brazoria, Cherokee,
@@ -393,25 +394,87 @@ now stand once, in `state_rules`, and score nothing. Two ways around the plat th
 2025 and never became law: a condominium declaration in place of a plat, and a wider rule on gifts among relatives in
 border counties. And 107 counties' notes on the groundwater certificate named the wrong paragraph of the statute.
 
-**What still lapses, and who can renew it:**
-
-| First day without a lot count | Counties | What it takes |
-|---|---|---|
-| 2027-01-18 | Hays | The county's site refuses programs (HTTP 403 for its robots.txt): a person opens its pages |
-| 2027-02-04 | Real, Williamson | Real's document is gone from its address; Williamson's site refuses programs as Hays' does |
-| 2027-02-23 to 2027-03-09 | 126 others | Their documents were fetched the same day: 55 counties' stand as they were, 71 have a newer or an unread document beside them. The renewals come in a second change, before 2027-02-23 |
+**What still lapsed after that day:** Hays on 2027-01-18, Real and Williamson on 2027-02-04, whose documents no
+program can fetch, and 126 other counties between 2027-02-23 and 2027-03-09. The next section says what came of them.
 
 The other 125 run to June 2027 or later. A live drought stage has its own 30 days and takes no county out.
 
 A county whose rules lapse fails no test, since the calendar is no fault of the change under test: `test_etl.py` names
 it and goes on. `python3 landspec.py` lists what lapses within 14 days.
 
-**Sites that refused a program that day**, with 403 for the robots.txt or for the page, and are not asked again by one:
-the counties of Hays, Williamson, Johnson, McLennan, Erath, Brazos, Clay, Reeves, Galveston, Nueces, Orange, Delta,
-Parker, Kaufman and Dallam, and one page each of Wilson's, Guadalupe's, Fannin's, Freestone's, Trinity's and Van
-Zandt's. Closed to programs by their robots.txt: the document pages of Bell County's health department, of Bosque and
-Hale counties, of Harris County's engineering department and Hood County's `documents-on-demand` site. A person with a
-browser may open any of them.
+**Sites that refused a program that day**, with 403 for the robots.txt or for the page or with a check of the reader's
+browser, stand on the crawlers' shared record since 2026-12-30 (`data/crawl/site_refusals.json`, 35 of its 58
+entries), and no crawler asks them again. Closed to programs by their robots.txt: the document pages of Bell County's
+health department, of Bosque and Hale counties, of Harris County's engineering department and Hood County's
+`documents-on-demand` site. A person with a browser may open any of them.
+
+## The program that asks again, and the reading of 2026-12-30
+
+Most county rules do not change in half a year, and nobody reads 180 documents again to find that out.
+`platform/bulk/check_county_sources.py` asks for the document behind each blocking rule and says whether it is still
+what the county publishes:
+
+```bash
+python3 platform/bulk/check_county_sources.py --due 60   # the rules that lapse within 60 days
+python3 platform/bulk/check_county_sources.py --list     # what a person has to open; asks nobody
+```
+
+**What confirms a reading.** Two things on the same day. The document comes back with the very bytes that were read; a
+web page with every passage on file standing in its text. *And* the pages on which its publisher lists the rules
+answer, list it, and list no other document of rules that nobody has looked at. A scan that the record names as unread
+is one of those. The State's codes need no such page: what the legislature prints is the code in force.
+
+**What it changes.** No figure. The day goes into `data/crawl/county_rule_checks.json`; `landspec.load` lays it beside
+the fact as `confirmed`, and the fact's age counts from the later of the two days. `as_of` stays the day on which
+somebody read the words. Pages, memos and the API tell both: "2026-08-29, unchanged 2026-12-30". A document that was
+refused, is gone or has changed confirms nothing, and `--list` says so in words.
+
+**What a person adds.** `--page "Bell County" URL` puts on file a page on which a publisher lists its rules. `--settle
+"Bell County" URL "why"` says of a listed document that it touches no figure (an application form, a fee sheet, an
+older edition); that holds as long as its bytes stay the same. The program asks robots.txt first, one request at a
+time to a site, and never a site that refused.
+
+**Its first run** took 13 minutes on 2026-12-30. It asked the 115 publishers behind the rules that would lapse within
+125 days for 129 documents. 84 came back as they were read and with nothing unread beside them; 79 publishers stand
+whole, and 183 facts carry the day. 49 other listed papers had been looked at before and are settled with a reason.
+
+**Newer editions were read instead of confirmed:** Fannin (December 8, 2026), Navarro (October 7, 2026), Collin
+(October 5, 2026), Hardin (October 2026), Liberty (August 2026), Washington (March 31, 2026, a mended print), Callahan
+(March 23, 2026), Wood (2026), Austin (December 22, 2025), Trinity (December 24, 2024), Ellis (its septic order of
+February 6, 2024) and Cameron (July 5, 2022). With them came the bond and upkeep terms of these counties and of
+Victoria. Lot minimums moved in four counties:
+
+| County | Until 2026-12-30 | Now | Rests on |
+|---|---|---|---|
+| Trinity | 1 acre on a well, 0.5 on public water | 2 and 1; 0.5 with an organized sewer | its regulations of December 24, 2024 |
+| Goliad | 2 acres on a well | a lot to every 4 acres of the whole, none under 2 | its Exhibit C, C 6, on file all along and read as 2 |
+| Montague | 0.5 on public water | 2, public water or not | its septic office's sheet of September 12, 2025 |
+| Van Zandt | 0.5 on public water | 1, whatever the water | its septic application of 2026 |
+
+The orders behind the last two sheets are scans that nobody has read, so the permitting office's own statement of its
+rule is cited (`primary_agency`). Austin and Harrison are rewriting their rules (`platting.amendment_in_progress`):
+that takes 18 points off the entitlement part of a lots score, 3.6 off the whole, until the new rules are in force.
+
+**The septic offices were asked too**, since a county's septic order can ask more than its subdivision book says; that
+was Montague's case and Van Zandt's. Every septic paper and page that the sites of 117 counties link to was looked at
+where a program may open it: 283 were asked for that night, beside 99 read before. No other one contradicts a lot size
+on file. 39 of them are scans; those that are a county's own order are named in its `completeness`.
+
+**No official is named in the file any more.** The notes of thirteen counties named a county official or an inspector.
+The names are out, and `test_etl.py` refuses a title followed by a name.
+
+**What still lapses: 36 counties**, each for something that only a person can open. The other 218 keep theirs at least
+until 2027-06-13.
+
+| What stands in the way | First day without a lot count |
+|---|---|
+| The county's site refuses programs | 2027-01-18: Hays; 2027-02-04: Williamson; 2027-02-26: Johnson, McLennan, Parker; 2027-02-27: Kaufman; 2027-03-01: Brazos, Erath, Orange; 2027-03-02: Dallam |
+| The rules, or a paper listed beside them, are closed by a robots.txt (Walker's asks for 300 seconds between requests) | 2027-02-26: Bell, Harris, Montgomery; 2027-03-01: Walker; 2027-03-02: Bosque; 2027-03-04: Kerr |
+| A paper that the county lists is a scan, or stands in a viewer, and nobody has read it | 2027-02-26: Taylor; 2027-03-01: Bastrop, Brewster, Polk, Young; 2027-03-02: Chambers, Concho, Freestone, Gonzales, Lynn, Mason, Red River, San Saba, Smith |
+| The document is gone from its address, or no page lists it any more | 2027-02-04: Real; 2027-03-01: Bee, Falls; 2027-03-02: Bailey |
+| The rules rest on TCEQ's records server, which did not answer | 2027-03-04: Reeves, Winkler |
+
+`--list` prints each address. A person who has opened one of them reads it into the record, or settles it.
 
 ## Pinning the date
 

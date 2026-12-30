@@ -1,0 +1,186 @@
+EXCERPT. Three sections of the Texas Water Code on groundwater districts (exempt wells, transfer out of a district, fees), whole, copied from the State's own print of the code.
+
+Served at: https://tcss.legis.texas.gov/resources/WA/htm/WA.36.htm (the text behind https://statutes.capitol.texas.gov/Docs/WA/htm/WA.36.htm)
+Read on:   2026-12-30: 412,467 bytes
+sha256:    ca87df31552458ecb49a7b1fc3bc434d7d303710e3989afe7f705be48912adc0 (of the whole chapter as served that day)
+Not here:  the rest of chapter 36.
+
+Sec. 36.117. EXEMPTIONS; EXCEPTION; LIMITATIONS.
+(a) A district by rule may provide an exemption from the district's requirement to obtain any permit required by this
+chapter or the district's rules.
+(b) Except as provided by this section, a district shall provide an exemption from the district requirement to obtain
+a permit for:
+(1) drilling or operating a well used solely for domestic use or for providing water for livestock or poultry if the
+well is: (A) located or to be located on a tract of land larger than 10 acres; and (B) drilled, completed, or equipped
+so that it is incapable of producing more than 25,000 gallons of groundwater a day;
+(2) drilling a water well used solely to supply water for a rig that is actively engaged in drilling or exploration
+operations for an oil or gas well permitted by the Railroad Commission of Texas provided that the person holding the
+permit is responsible for drilling and operating the water well and the water well is located on the same lease or
+field associated with the drilling rig;
+(3) drilling a water well authorized under a permit issued by the Railroad Commission of Texas under Chapter 134,
+Natural Resources Code, or for production from the well to the extent the withdrawals are required for mining
+activities regardless of any subsequent use of the water; or
+(4) drilling a water well for temporary use to supply water for a rig that is actively engaged in drilling a
+groundwater production well permitted by the district.
+(c) A district may not restrict the production of water from any well described by Subsection (b)(1).
+(d) A district may cancel a previously granted exemption and may require an operating permit for or restrict
+production from a well and assess any appropriate fees if:
+(1) the groundwater withdrawals that were exempted under Subsection (b)(1) are no longer used solely for domestic use
+or to provide water for livestock or poultry;
+(2) the groundwater withdrawals that were exempted under Subsection (b)(2) are no longer used solely to supply water
+for a rig that is actively engaged in drilling or exploration operations for an oil or gas well permitted by the
+Railroad Commission of Texas;
+(3) the groundwater withdrawals that were exempted under Subsection (b)(3) are no longer necessary for mining
+activities or are greater than the amount necessary for mining activities specified in the permit issued by the
+Railroad Commission of Texas under Chapter 134, Natural Resources Code; or
+(4) the groundwater withdrawals that were exempted under Subsection (b)(4) are no longer used solely to supply water
+for a rig that is actively engaged in drilling a groundwater production well permitted by the district.
+(d-1) Except as provided by this subsection, an exemption for a well described by Subsection (b)(4) may not exceed 180
+days. A district may grant an extension of the exemption until the well is complete.
+(e) An entity holding a permit issued by the Railroad Commission of Texas under Chapter 134, Natural Resources Code,
+that authorizes the drilling of a water well shall report monthly to the district:
+(1) the total amount of water withdrawn during the month;
+(2) the quantity of water necessary for mining activities; and
+(3) the quantity of water withdrawn for other purposes.
+(f) A district may require compliance with the district's well spacing rules for the drilling of any well except a
+well exempted under Subsection (b)(3).
+(g) A district may not deny an application for a permit to drill and produce water for hydrocarbon production
+activities if the application meets all applicable rules as promulgated by the district.
+(h) A district shall require the owner of a water well to:
+(1) register the well in accordance with rules promulgated by the district; and
+(2) equip and maintain the well to conform to the district's rules requiring installation of casing, pipe, and
+fittings to prevent the escape of groundwater from a groundwater reservoir to any reservoir not containing groundwater
+and to prevent the pollution or harmful alteration of the character of the water in any groundwater reservoir.
+(i) The driller of a well shall file with the district the well log required by Section 1901.251, Occupations Code,
+and, if available, the geophysical log.
+(j) An exemption provided under Subsection (b) does not apply to a well if the groundwater withdrawn is used to supply
+water for a subdivision of land for which a plat approval is required by Chapter 232, Local Government Code.
+(k) Groundwater withdrawn under an exemption provided in accordance with this section and subsequently transported
+outside the boundaries of the district is subject to any applicable production and export fees under Sections 36.122
+and 36.205.
+(l) This chapter applies to water wells, including water wells used to supply water for activities related to the
+exploration or production of hydrocarbons or minerals. This chapter does not apply to production or injection wells
+drilled for oil, gas, sulphur, uranium, or brine, or for core tests, or for injection of gas, saltwater, or other
+fluids, under permits issued by the Railroad Commission of Texas.
+Added by Acts 1995, 74th Leg., ch. 933, Sec. 2, eff. Sept. 1, 1995.
+Amended by Acts 1997, 75th Leg., ch. 1010, Sec. 4.32, eff. Sept. 1, 1997; Acts 1999, 76th Leg., ch. 239, Sec. 1, eff.
+Sept. 1, 1999; Acts 2001, 77th Leg., ch. 966, Sec. 2.51, eff. Sept. 1, 2001.
+Amended by: Acts 2007, 80th Leg., R.S., Ch. 1430 (S.B. 3), Sec. 2.22, eff. September 1, 2007. Acts 2011, 82nd Leg.,
+R.S., Ch. 16 (S.B. 691), Sec. 1, eff. September 1, 2011. Acts 2011, 82nd Leg., R.S., Ch. 32 (S.B. 692), Sec. 1, eff.
+May 9, 2011. Acts 2015, 84th Leg., R.S., Ch. 415 (H.B. 2767), Sec. 7, eff. June 10, 2015. Acts 2023, 88th Leg., R.S.,
+Ch. 951 (S.B. 1746), Sec. 1, eff. September 1, 2023.
+
+Sec. 36.122. TRANSFER OF GROUNDWATER OUT OF DISTRICT.
+(a) If an application for a permit or an amendment to a permit under Section 36.113 proposes the transfer of
+groundwater outside of a district's boundaries, the district may also consider the provisions of this section in
+determining whether to grant or deny the permit or permit amendment.
+(b) A district may promulgate rules requiring a person to obtain a permit or an amendment to a permit under Section
+36.113 from the district for the transfer of groundwater out of the district to:
+(1) increase, on or after March 2, 1997, the amount of groundwater to be transferred under a continuing arrangement in
+effect before that date; or
+(2) transfer groundwater out of the district on or after March 2, 1997, under a new arrangement.
+(c) Except as provided in Section 36.113 (e), the district may not impose more restrictive permit conditions on
+transporters than the district imposes on existing in-district users.
+(d) The district may impose a reasonable fee for processing an application under this section. The fee may not exceed
+fees that the district imposes for processing other applications under Section 36.113. An application filed to comply
+with this section shall be considered and processed under the same procedures as other applications for permits under
+Section 36.113 and shall be combined with applications filed to obtain a permit for in-district water use under
+Section 36.113 from the same applicant.
+(e) Except as provided by Subsection (e-1), the district may impose an export fee or surcharge using one of the
+following methods:
+(1) a fee negotiated between the district and the exporter;
+(2) for a tax-based district, a rate not to exceed 20 cents for each thousand gallons of water exported from the
+district; or
+(3) for a fee-based district, a rate not to exceed the greater of 20 cents for each thousand gallons or a 50 percent
+surcharge, in addition to the district's production fee, for water exported from the district.
+(e-1) Effective January 1, 2024, the maximum allowable rate a district may impose for an export fee or surcharge under
+Subsection (e)(2) or (e)(3) increases by three percent each calendar year.
+(e-2) A district governed by a special law in regard to an export fee or surcharge on water exported from the district
+may charge an export fee or surcharge in accordance with that special law or in accordance with Subsections (e) and
+(e-1).
+(e-3) An export fee or surcharge imposed under Subsection (e) or an increase in an imposed export fee or surcharge is
+not valid unless it is approved by the board after a public hearing.
+(f) In reviewing a proposed transfer of groundwater out of the district, the district shall consider:
+(1) the availability of water in the district and in the proposed receiving area during the period for which the water
+supply is requested;
+(2) the projected effect of the proposed transfer on aquifer conditions, depletion, subsidence, or effects on existing
+permit holders or other groundwater users within the district; and
+(3) the approved regional water plan and approved district management plan.
+(g) The district may not deny a permit based on the fact that the applicant seeks to transfer groundwater outside of
+the district but may limit a permit issued under this section if conditions in Subsection (f) warrant the limitation,
+subject to Subsection (c).
+(h) In addition to conditions provided by Section 36.1131, the permit shall specify:
+(1) the amount of water that may be transferred out of the district; and
+(2) the period for which the water may be transferred.
+(i) The period specified by Subsection (h)(2) shall be:
+(1) at least three years if construction of a conveyance system has not been initiated prior to the issuance of the
+permit; or
+(2) at least 30 years if construction of a conveyance system has been initiated prior to the issuance of the permit.
+(j) A term under Subsection (i)(1) shall automatically be extended to the terms agreed to under Subsection (i)(2) if
+construction of a conveyance system is begun before the expiration of the initial term.
+(j-1) A district shall extend a term under Subsection (i)(2) or (j) on or before its expiration in the manner
+prescribed by Section 36.1145 :
+(1) to a term that is not shorter than the term of an operating permit for the production of water to be transferred
+that is in effect at the time of the extension; and
+(2) for each additional term for which that operating permit for production is renewed under Section 36.1145 or
+remains in effect under Section 36.1146.
+(j-2) A permit extended under Subsection (j-1) continues to be subject to conditions contained in the permit as issued
+before the extension.
+(k) Notwithstanding the period specified under Subsection (i), (j), or (j-1) during which water may be transferred
+under a permit, a district may periodically review the amount of water that may be transferred under the permit and
+may limit the amount if additional factors considered in Subsection (f) warrant the limitation, subject to Subsection
+(c). The review described by this subsection may take place not more frequently than the period provided for the
+review or renewal of regular permits issued by the district. In its determination of whether to renew a permit issued
+under this section, the district shall consider relevant and current data for the conservation of groundwater
+resources and shall consider the permit in the same manner it would consider any other permit in the district.
+(l) A district is prohibited from using revenues obtained under Subsection (e) to prohibit the transfer of groundwater
+outside of a district. A district is not prohibited from using revenues obtained under Subsection (e) for paying
+expenses related to enforcement of this chapter or district rules.
+(m) A district may not prohibit the export of groundwater if the purchase was in effect on or before June 1, 1997.
+(n) This section applies only to a transfer of water that is permitted after September 1, 1997.
+(o) A district shall adopt rules as necessary to implement this section but may not adopt rules expressly prohibiting
+the export of groundwater.
+(p) Subsections (e), (e-1), and (e-2) do not apply to a district that is collecting an export fee or surcharge on
+March 1, 2001.
+(q) In applying this section, a district must be fair, impartial, and nondiscriminatory.
+(r) The district may grant or deny an application to extend a term under Subsection (i)(2) or (j) submitted under this
+section only using rules that were in effect at the time the application was submitted.
+(s) An application to extend a term under Subsection (i)(2) or (j) is governed solely by district rules consistent
+with Subsection (j-1).
+Added by Acts 1997, 75th Leg., ch. 1010, Sec. 4.33, eff. Sept. 1, 1997.
+Amended by Acts 2001, 77th Leg., ch. 966, Sec. 2.52, eff. Sept. 1, 2001.
+Amended by: Acts 2011, 82nd Leg., R.S., Ch. 17 (S.B. 727), Sec. 6, eff. April 29, 2011. Acts 2015, 84th Leg., R.S.,
+Ch. 415 (H.B. 2767), Sec. 8, eff. June 10, 2015. Acts 2019, 86th Leg., R.S., Ch. 96 (H.B. 1066), Sec. 1, eff.
+September 1, 2019. Acts 2023, 88th Leg., R.S., Ch. 773 (H.B. 3059), Sec. 1, eff. September 1, 2023.
+
+Sec. 36.205. AUTHORITY TO SET FEES.
+(a) A district may set fees for administrative acts of the district, such as filing applications. Fees set by a
+district may not unreasonably exceed the cost to the district of performing the administrative function for which the
+fee is charged.
+(b) A district shall set and collect fees for all services provided outside the boundaries of the district. The fees
+may not unreasonably exceed the cost to the district of providing the services outside the district.
+(c) A district may assess production fees based on the amount of water authorized by permit to be withdrawn from a
+well or the amount actually withdrawn. A district may assess the fees in lieu of, or in conjunction with, any taxes
+otherwise levied by the district. A district may use revenues generated by the fees for any lawful purpose. Production
+fees shall not exceed:
+(1) $1 per acre-foot payable annually for water used for agricultural use; or
+(2) $10 per acre-foot payable annually for water used for any other purpose.
+(d) The Lone Star Groundwater Conservation District and the Guadalupe County Groundwater Conservation District may not
+charge production fees for an annual period greater than $1 per acre-foot for water used for agricultural use or 17
+cents per thousand gallons for water used for any other purpose. This subsection shall take precedence over all prior
+enactments.
+(e) Subsection (c) does not apply to the following districts:
+(1) the Fort Bend Subsidence District;
+(2) the Harris-Galveston Subsidence District;
+(3) the Barton Springs-Edwards Aquifer Conservation District; or
+(4) any district that collects a property tax and that was created before September 1, 1999, unless otherwise
+authorized by special law.
+(f) A district, including a district described under Subsection (d), may assess a production fee under Subsection (c)
+and an export fee under Subsection (g), if applicable, for any water produced under an exemption under Section 36.117
+if that water is subsequently sold to another person.
+(g) A district may assess an export fee under Section 36.122.
+Added by Acts 1995, 74th Leg., ch. 933, Sec. 2, eff. Sept. 1, 1995.
+Amended by Acts 2001, 77th Leg., ch. 966, Sec. 2.53, eff. Sept. 1, 2001.
+Amended by: Acts 2007, 80th Leg., R.S., Ch. 1405 (S.B. 747), Sec. 1, eff. September 1, 2007. Acts 2013, 83rd Leg.,
+R.S., Ch. 161 (S.B. 1093), Sec. 21.003, eff. September 1, 2013. Acts 2015, 84th Leg., R.S., Ch. 415 (H.B. 2767), Sec.
+12, eff. June 10, 2015. Acts 2019, 86th Leg., R.S., Ch. 1135 (H.B. 2729), Sec. 14, eff. September 1, 2019.

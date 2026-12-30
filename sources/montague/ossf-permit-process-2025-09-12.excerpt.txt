@@ -1,0 +1,20 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Montague County, OSSF Permit Process (September 12, 2025)
+Served at: https://www.co.montague.tx.us/upload/page/10647/docs/OSSF%20Permit%20Process%209-12-2025.pdf
+Read on:   2026-12-30: 1 page, 398,617 bytes
+sha256:    1b0373696484d0964efb0173f4c8552d24eaf050f80ddea503e063af4ebd23f4
+Not here:  the papers each kind of permit needs, its fees, the time a decision takes, and whom to call.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 1 ------------------------------------------------------------
+                         OSSF Permit Process
+                             September 12, 2025
+    (DO NOT START OSSF CONSTRUCTION WITHOUT THE PROPER PAPERWORK)
+Minimum Lot Size is 2 Acres with Public Water or a Private Well per Single-Family Residence Texas
+                             information https://www.tceq.texas.gov/
+
+[…]
+1. The State of Texas Health Laws as passed by the Texas Legislature
+2. The On-Site Sewage Facilities Laws as passed by the Texas Commission on Environmental
+    Quality

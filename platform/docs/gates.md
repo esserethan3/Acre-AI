@@ -1,6 +1,6 @@
 # Gates and their citations
 
-Generated 2026-12-29 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) by `platform/bulk/gate_table.py`. Every node that carries a provenance block is a row: what it governs, whether it is verified, how much it matters, and where the document is. UNVERIFIED rows are the ones the engine refuses to score on and the ones to close first.
+Generated 2026-12-30 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) by `platform/bulk/gate_table.py`. Every node that carries a provenance block is a row: what it governs, whether it is verified, how much it matters, and where the document is. UNVERIFIED rows are the ones the engine refuses to score on and the ones to close first.
 
 ## Summary
 
@@ -23,28 +23,28 @@ Generated 2026-12-29 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 | Llano County (48299) | 7 | 7 | 0 | 0 |
 | Montgomery County (48339) | 3 | 3 | 0 | 0 |
 | Hidalgo County (48215) | 1 | 1 | 0 | 0 |
-| Cameron County (48061) | 2 | 2 | 0 | 0 |
+| Cameron County (48061) | 4 | 4 | 0 | 0 |
 | Parker County (48367) | 4 | 4 | 0 | 0 |
 | Harris County (48201) | 2 | 2 | 0 | 0 |
 | Johnson County (48251) | 3 | 3 | 0 | 0 |
 | Fort Bend County (48157) | 2 | 2 | 0 | 0 |
-| Liberty County (48291) | 2 | 2 | 0 | 0 |
+| Liberty County (48291) | 3 | 3 | 0 | 0 |
 | Taylor County (48441) | 2 | 2 | 0 | 0 |
 | Wilson County (48493) | 3 | 3 | 0 | 0 |
-| Collin County (48085) | 3 | 3 | 0 | 0 |
+| Collin County (48085) | 4 | 4 | 0 | 0 |
 | Bell County (48027) | 4 | 4 | 0 | 0 |
 | Wise County (48497) | 3 | 3 | 0 | 0 |
 | Van Zandt County (48467) | 3 | 3 | 0 | 0 |
 | McLennan County (48309) | 2 | 2 | 0 | 0 |
-| Ellis County (48139) | 2 | 2 | 0 | 0 |
+| Ellis County (48139) | 4 | 4 | 0 | 0 |
 | Grayson County (48181) | 4 | 4 | 0 | 0 |
 | Montague County (48337) | 4 | 4 | 0 | 0 |
 | Bexar County (48029) | 4 | 4 | 0 | 0 |
 | Dallas County (48113) | 3 | 3 | 0 | 0 |
-| Victoria County (48469) | 2 | 2 | 0 | 0 |
+| Victoria County (48469) | 3 | 3 | 0 | 0 |
 | Kaufman County (48257) | 3 | 3 | 0 | 0 |
 | Webb County (48479) | 2 | 2 | 0 | 0 |
-| Navarro County (48349) | 3 | 3 | 0 | 0 |
+| Navarro County (48349) | 4 | 4 | 0 | 0 |
 | Denton County (48121) | 2 | 2 | 0 | 0 |
 | Tom Green County (48451) | 2 | 2 | 0 | 0 |
 | Jones County (48253) | 2 | 2 | 0 | 0 |
@@ -56,7 +56,7 @@ Generated 2026-12-29 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 | Gaines County (48165) | 2 | 2 | 0 | 0 |
 | Walker County (48471) | 2 | 2 | 0 | 0 |
 | Hill County (48217) | 5 | 5 | 0 | 0 |
-| Fannin County (48147) | 2 | 2 | 0 | 0 |
+| Fannin County (48147) | 3 | 3 | 0 | 0 |
 | Coryell County (48099) | 3 | 3 | 0 | 0 |
 | Jasper County (48241) | 2 | 2 | 0 | 0 |
 | Lubbock County (48303) | 2 | 2 | 0 | 0 |
@@ -64,17 +64,17 @@ Generated 2026-12-29 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 | Jefferson County (48245) | 2 | 2 | 0 | 0 |
 | Cooke County (48097) | 2 | 2 | 0 | 0 |
 | Gregg County (48183) | 2 | 2 | 0 | 0 |
-| Austin County (48015) | 2 | 2 | 0 | 0 |
+| Austin County (48015) | 4 | 4 | 0 | 0 |
 | Falls County (48145) | 2 | 2 | 0 | 0 |
-| Harrison County (48203) | 2 | 2 | 0 | 0 |
+| Harrison County (48203) | 3 | 3 | 0 | 0 |
 | Hunt County (48231) | 2 | 2 | 0 | 0 |
-| Hardin County (48199) | 2 | 2 | 0 | 0 |
+| Hardin County (48199) | 3 | 3 | 0 | 0 |
 | Polk County (48373) | 2 | 2 | 0 | 0 |
 | Midland County (48329) | 3 | 3 | 0 | 0 |
 | Grimes County (48185) | 2 | 2 | 0 | 0 |
 | Brewster County (48043) | 2 | 2 | 0 | 0 |
 | Howard County (48227) | 2 | 2 | 0 | 0 |
-| Wood County (48499) | 2 | 2 | 0 | 0 |
+| Wood County (48499) | 3 | 3 | 0 | 0 |
 | Orange County (48361) | 2 | 2 | 0 | 0 |
 | Kimble County (48267) | 2 | 2 | 0 | 0 |
 | Young County (48503) | 2 | 2 | 0 | 0 |
@@ -85,13 +85,13 @@ Generated 2026-12-29 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 | Jackson County (48239) | 2 | 2 | 0 | 0 |
 | Matagorda County (48321) | 2 | 2 | 0 | 0 |
 | San Patricio County (48409) | 2 | 2 | 0 | 0 |
-| Trinity County (48455) | 2 | 2 | 0 | 0 |
+| Trinity County (48455) | 4 | 4 | 0 | 0 |
 | Hood County (48221) | 5 | 5 | 0 | 0 |
 | Lavaca County (48285) | 2 | 2 | 0 | 0 |
 | Ector County (48135) | 2 | 2 | 0 | 0 |
 | Waller County (48473) | 2 | 2 | 0 | 0 |
 | Burleson County (48051) | 3 | 3 | 0 | 0 |
-| Washington County (48477) | 2 | 2 | 0 | 0 |
+| Washington County (48477) | 4 | 4 | 0 | 0 |
 | Tyler County (48457) | 2 | 2 | 0 | 0 |
 | Bosque County (48035) | 3 | 3 | 0 | 0 |
 | Andrews County (48003) | 2 | 2 | 0 | 0 |
@@ -161,7 +161,7 @@ Generated 2026-12-29 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 | Brazoria County (48039) | 4 | 4 | 0 | 0 |
 | Briscoe County (48045) | 5 | 1 | 4 | 4 |
 | Brooks County (48047) | 4 | 1 | 3 | 3 |
-| Callahan County (48059) | 4 | 3 | 1 | 1 |
+| Callahan County (48059) | 5 | 5 | 0 | 0 |
 | Camp County (48063) | 5 | 1 | 4 | 4 |
 | Carson County (48065) | 4 | 1 | 3 | 3 |
 | Cass County (48067) | 4 | 1 | 3 | 3 |
@@ -262,7 +262,7 @@ Generated 2026-12-29 from `county_rules.yaml` (spec 0.3.0-alpha, 254 counties) b
 | Yoakum County (48501) | 4 | 1 | 3 | 3 |
 | Zavala County (48507) | 5 | 1 | 4 | 4 |
 
-Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
+Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 357, VERIFIED 725.
 
 ## State rules
 
@@ -277,10 +277,10 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
 | `priority_groundwater_management_areas` |  | VERIFIED | MATERIAL | primary_agency | [https://www.twdb.texas.gov/mapping/gisdata/doc/pgmas_DD_NAD8…](https://www.twdb.texas.gov/mapping/gisdata/doc/pgmas_DD_NAD83.zip) | 2026-09-23 |
 | `failed_legislation_89R` |  | VERIFIED | MATERIAL | statute | [https://statutes.capitol.texas.gov/Docs/LG/htm/LG.232.htm](https://statutes.capitol.texas.gov/Docs/LG/htm/LG.232.htm) | 2026-12-29 |
 | `reference_documents[0]` | Texas Association of Counties, County Subdivision Handbook ( | VERIFIED | ADVISORY | secondary | [https://countyorgprodblob2023.blob.core.usgovcloudapi.net/cm…](https://countyorgprodblob2023.blob.core.usgovcloudapi.net/cms/tac/media/default/member-services/legal/legal-publications/county-subdivision-handbook.pdf) | 2026-12-29 |
-| `exempt_well_statute.domestic_livestock_exemption` |  | VERIFIED | BLOCKING | statute | [https://statutes.capitol.texas.gov/Docs/WA/htm/WA.36.htm#36.…](https://statutes.capitol.texas.gov/Docs/WA/htm/WA.36.htm#36.117) | 2026-09-09 |
-| `exempt_well_statute.subdivision_carveout` | True | VERIFIED | BLOCKING | statute | [https://statutes.capitol.texas.gov/Docs/WA/htm/WA.36.htm#36.…](https://statutes.capitol.texas.gov/Docs/WA/htm/WA.36.htm#36.117) | 2026-09-09 |
-| `exempt_well_statute.fee_caps_general_law` |  | VERIFIED | MATERIAL | statute | 36.205(c) and 36.122(e)-(e-1). These are general-law ceilings and a special-law | 2026-09-09 |
-| `exempt_well_statute.transfer_permit_term_years` |  | VERIFIED | MATERIAL | statute | 36.122(i)-(j): a permit to transfer groundwater out of a district runs at least | 2026-09-09 |
+| `exempt_well_statute.domestic_livestock_exemption` |  | VERIFIED | BLOCKING | statute | [https://statutes.capitol.texas.gov/Docs/WA/htm/WA.36.htm#36.…](https://statutes.capitol.texas.gov/Docs/WA/htm/WA.36.htm#36.117) | 2026-12-30 |
+| `exempt_well_statute.subdivision_carveout` | True | VERIFIED | BLOCKING | statute | [https://statutes.capitol.texas.gov/Docs/WA/htm/WA.36.htm#36.…](https://statutes.capitol.texas.gov/Docs/WA/htm/WA.36.htm#36.117) | 2026-12-30 |
+| `exempt_well_statute.fee_caps_general_law` |  | VERIFIED | MATERIAL | statute | [https://statutes.capitol.texas.gov/Docs/WA/htm/WA.36.htm](https://statutes.capitol.texas.gov/Docs/WA/htm/WA.36.htm) | 2026-12-30 |
+| `exempt_well_statute.transfer_permit_term_years` |  | VERIFIED | MATERIAL | statute | [https://statutes.capitol.texas.gov/Docs/WA/htm/WA.36.htm](https://statutes.capitol.texas.gov/Docs/WA/htm/WA.36.htm) | 2026-12-30 |
 | `ossf_state_lot_size_floor` | 30 TAC 285.4(a)(1) — Facility Planning, Residential lot sizi | VERIFIED | BLOCKING | statute | [https://www.law.cornell.edu/regulations/texas/30-Tex-Admin-C…](https://www.law.cornell.edu/regulations/texas/30-Tex-Admin-Code-SS-285-4) | 2026-07-21 |
 | `plat_decision_deadline` | Tex. Loc. Gov't Code 232.0025 | VERIFIED | MATERIAL | statute | [https://statutes.capitol.texas.gov/Docs/LG/htm/LG.232.htm](https://statutes.capitol.texas.gov/Docs/LG/htm/LG.232.htm) | 2026-12-29 |
 | `subdivision_bond` | Tex. Loc. Gov't Code 232.004 and 232.0045 | VERIFIED | MATERIAL | statute | [https://statutes.capitol.texas.gov/Docs/LG/htm/LG.232.htm](https://statutes.capitol.texas.gov/Docs/LG/htm/LG.232.htm) | 2026-12-29 |
@@ -573,12 +573,14 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
 
 ## Cameron County (48061)
 
-2 cited nodes — VERIFIED 2
+4 cited nodes — VERIFIED 4
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.cameroncountytx.gov/wp-content/uploads/2021/01/C…](https://www.cameroncountytx.gov/wp-content/uploads/2021/01/CC-Subd-Rules-Regs_Jan2021.pdf) | 2026-08-29 |
-| `lot_size_rules[1].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.cameroncountytx.gov/wp-content/uploads/2021/01/C…](https://www.cameroncountytx.gov/wp-content/uploads/2021/01/CC-Subd-Rules-Regs_Jan2021.pdf) | 2026-08-29 |
+| `lot_size_rules[0].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.cameroncountytx.gov/wp-content/uploads/2025/10/S…](https://www.cameroncountytx.gov/wp-content/uploads/2025/10/Subdivison-Rules-Regulations_v2025.09-4.pdf) | 2026-12-30 |
+| `lot_size_rules[1].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.cameroncountytx.gov/wp-content/uploads/2025/10/S…](https://www.cameroncountytx.gov/wp-content/uploads/2025/10/Subdivison-Rules-Regulations_v2025.09-4.pdf) | 2026-12-30 |
+| `fiscal_surety` |  | VERIFIED | MATERIAL | primary_ordinance | [https://www.cameroncountytx.gov/wp-content/uploads/2025/10/S…](https://www.cameroncountytx.gov/wp-content/uploads/2025/10/Subdivison-Rules-Regulations_v2025.09-4.pdf) | 2026-12-30 |
+| `platting.road_frontage_min_ft` | 50 | VERIFIED | MATERIAL | primary_ordinance | [https://www.cameroncountytx.gov/wp-content/uploads/2025/10/S…](https://www.cameroncountytx.gov/wp-content/uploads/2025/10/Subdivison-Rules-Regulations_v2025.09-4.pdf) | 2026-12-30 |
 
 ## Parker County (48367)
 
@@ -621,12 +623,13 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
 
 ## Liberty County (48291)
 
-2 cited nodes — VERIFIED 2
+3 cited nodes — VERIFIED 3
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.liberty.tx.us/upload/page/4898/VERSION%20700%…](https://www.co.liberty.tx.us/upload/page/4898/VERSION%20700%20%20FINAL%20Liberty%20County%20Subdivision%20Rules%20.Complete%20with%20Appendices%2010072021.pdf) | 2026-08-29 |
-| `lot_size_rules[1].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.liberty.tx.us/upload/page/4898/VERSION%20700%…](https://www.co.liberty.tx.us/upload/page/4898/VERSION%20700%20%20FINAL%20Liberty%20County%20Subdivision%20Rules%20.Complete%20with%20Appendices%2010072021.pdf) | 2026-08-29 |
+| `lot_size_rules[0].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.libertycountytx.gov/upload/page/0129/docs/Libert…](https://www.libertycountytx.gov/upload/page/0129/docs/Liberty%20County%20Subdivision%20and%20Development%20Regulations%20PDF%20Document%20Revised%20August%202026%20with%20sigs.pdf) | 2026-12-29 |
+| `lot_size_rules[1].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.libertycountytx.gov/upload/page/0129/docs/Libert…](https://www.libertycountytx.gov/upload/page/0129/docs/Liberty%20County%20Subdivision%20and%20Development%20Regulations%20PDF%20Document%20Revised%20August%202026%20with%20sigs.pdf) | 2026-12-29 |
+| `fiscal_surety` |  | VERIFIED | MATERIAL | primary_ordinance | [https://www.libertycountytx.gov/upload/page/0129/docs/Libert…](https://www.libertycountytx.gov/upload/page/0129/docs/Liberty%20County%20Subdivision%20and%20Development%20Regulations%20PDF%20Document%20Revised%20August%202026%20with%20sigs.pdf) | 2026-12-29 |
 
 ## Taylor County (48441)
 
@@ -649,13 +652,14 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
 
 ## Collin County (48085)
 
-3 cited nodes — VERIFIED 3
+4 cited nodes — VERIFIED 4
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_agency | [https://www.collincountytx.gov/Services/Engineering/Developm…](https://www.collincountytx.gov/Services/Engineering/Development-Services/on-site-sewage-facilities) | 2026-08-29 |
-| `lot_size_rules[1].min_lot_acres` | 1.5 | VERIFIED | BLOCKING | primary_agency | [https://www.collincountytx.gov/Services/Engineering/Developm…](https://www.collincountytx.gov/Services/Engineering/Development-Services/on-site-sewage-facilities) | 2026-08-29 |
-| `platting.road_frontage_min_ft` | 100 | VERIFIED | MATERIAL | primary_ordinance | [https://www.collincountytx.gov/docs/default-source/engineeri…](https://www.collincountytx.gov/docs/default-source/engineering/documents/collin-county-subdivision-regulations.pdf) | 2026-08-29 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_agency | [https://www.collincountytx.gov/Services/Engineering/Developm…](https://www.collincountytx.gov/Services/Engineering/Development-Services/on-site-sewage-facilities) | 2026-12-29 |
+| `lot_size_rules[1].min_lot_acres` | 1.5 | VERIFIED | BLOCKING | primary_agency | [https://www.collincountytx.gov/Services/Engineering/Developm…](https://www.collincountytx.gov/Services/Engineering/Development-Services/on-site-sewage-facilities) | 2026-12-29 |
+| `fiscal_surety` |  | VERIFIED | MATERIAL | primary_ordinance | [https://www.collincountytx.gov/docs/default-source/engineeri…](https://www.collincountytx.gov/docs/default-source/engineering/documents/collin-county-subdivision-regs_10-05-26.pdf?sfvrsn=a9d88796_6) | 2026-12-30 |
+| `platting.road_frontage_min_ft` | 100 | VERIFIED | MATERIAL | primary_ordinance | [https://www.collincountytx.gov/docs/default-source/engineeri…](https://www.collincountytx.gov/docs/default-source/engineering/documents/collin-county-subdivision-regs_10-05-26.pdf?sfvrsn=a9d88796_6) | 2026-12-30 |
 
 ## Bell County (48027)
 
@@ -684,8 +688,8 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.vanzandtcounty.org/upload/page/2685/2024/VZC.Sub…](https://www.vanzandtcounty.org/upload/page/2685/2024/VZC.Subdivision.Regulations.051524.pdf) | 2026-08-29 |
-| `lot_size_rules[1].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.vanzandtcounty.org/upload/page/2685/2024/VZC.Sub…](https://www.vanzandtcounty.org/upload/page/2685/2024/VZC.Subdivision.Regulations.051524.pdf) | 2026-08-29 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_agency | [https://newtools.cira.state.tx.us/upload/page/2712/2026/OSSF…](https://newtools.cira.state.tx.us/upload/page/2712/2026/OSSF_Application.pdf) | 2026-12-30 |
+| `lot_size_rules[1].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_agency | [https://newtools.cira.state.tx.us/upload/page/2712/2026/OSSF…](https://newtools.cira.state.tx.us/upload/page/2712/2026/OSSF_Application.pdf) | 2026-12-30 |
 | `platting.road_frontage_min_ft` | 60 | VERIFIED | MATERIAL | primary_ordinance | [https://www.vanzandtcounty.org/upload/page/2685/2024/VZC.Sub…](https://www.vanzandtcounty.org/upload/page/2685/2024/VZC.Subdivision.Regulations.051524.pdf) | 2026-08-29 |
 
 ## McLennan County (48309)
@@ -699,12 +703,14 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
 
 ## Ellis County (48139)
 
-2 cited nodes — VERIFIED 2
+4 cited nodes — VERIFIED 4
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.ellis.tx.us/DocumentCenter/View/9529/Ellis-Co…](https://www.co.ellis.tx.us/DocumentCenter/View/9529/Ellis-County-Quality-Growth-Initiatives-Volume-I---Subdivision-and-Development-Standards) | 2026-08-29 |
-| `lot_size_rules[1].min_lot_acres` | 2.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.ellis.tx.us/DocumentCenter/View/9529/Ellis-Co…](https://www.co.ellis.tx.us/DocumentCenter/View/9529/Ellis-County-Quality-Growth-Initiatives-Volume-I---Subdivision-and-Development-Standards) | 2026-08-29 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.ellis.tx.us/DocumentCenter/View/9529/Ellis-Co…](https://www.co.ellis.tx.us/DocumentCenter/View/9529/Ellis-County-Quality-Growth-Initiatives-Volume-I---Subdivision-and-Development-Standards) | 2026-12-30 |
+| `lot_size_rules[1].min_lot_acres` | 2.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.ellis.tx.us/DocumentCenter/View/9529/Ellis-Co…](https://www.co.ellis.tx.us/DocumentCenter/View/9529/Ellis-County-Quality-Growth-Initiatives-Volume-I---Subdivision-and-Development-Standards) | 2026-12-30 |
+| `fiscal_surety` |  | VERIFIED | MATERIAL | primary_ordinance | [https://www.co.ellis.tx.us/DocumentCenter/View/9529/Ellis-Co…](https://www.co.ellis.tx.us/DocumentCenter/View/9529/Ellis-County-Quality-Growth-Initiatives-Volume-I---Subdivision-and-Development-Standards) | 2026-12-30 |
+| `platting.road_frontage_min_ft` | 150 | VERIFIED | MATERIAL | primary_ordinance | [https://www.co.ellis.tx.us/DocumentCenter/View/9529/Ellis-Co…](https://www.co.ellis.tx.us/DocumentCenter/View/9529/Ellis-County-Quality-Growth-Initiatives-Volume-I---Subdivision-and-Development-Standards) | 2026-12-30 |
 
 ## Grayson County (48181)
 
@@ -723,7 +729,7 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.montague.tx.us/upload/page/4793/docs/Policies…](https://www.co.montague.tx.us/upload/page/4793/docs/Policies%20and%20Procedures/Subdivision%20Regulations%20Approved%2005-28-2024.pdf) | 2026-08-29 |
+| `lot_size_rules[0].min_lot_acres` | 2.0 | VERIFIED | BLOCKING | primary_agency | [https://www.co.montague.tx.us/upload/page/10647/docs/OSSF%20…](https://www.co.montague.tx.us/upload/page/10647/docs/OSSF%20Permit%20Process%209-12-2025.pdf) | 2026-12-30 |
 | `lot_size_rules[1].min_lot_acres` | 2.0 | VERIFIED | BLOCKING | primary_agency | [https://uppertrinitygcd.com/wp-content/uploads/2026/09/UTGCD…](https://uppertrinitygcd.com/wp-content/uploads/2026/09/UTGCD-Rules.pdf) | 2026-12-29 |
 | `gcd_lot_rules[0].min_lot_acres` | 2.0 | VERIFIED | BLOCKING | primary_ordinance | [https://uppertrinitygcd.com/wp-content/uploads/2026/09/UTGCD…](https://uppertrinitygcd.com/wp-content/uploads/2026/09/UTGCD-Rules.pdf) | 2026-12-29 |
 | `platting.road_frontage_min_ft` | 60 | VERIFIED | MATERIAL | primary_ordinance | [https://www.co.montague.tx.us/upload/page/4793/docs/Policies…](https://www.co.montague.tx.us/upload/page/4793/docs/Policies%20and%20Procedures/Subdivision%20Regulations%20Approved%2005-28-2024.pdf) | 2026-08-29 |
@@ -736,8 +742,8 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
 |---|---|---|---|---|---|---|
 | `groundwater_districts[0]` | Edwards Aquifer Authority | VERIFIED | MATERIAL | primary_agency | [https://www.twdb.texas.gov/groundwater/docs/GCD/eaa/eaa_mgmt…](https://www.twdb.texas.gov/groundwater/docs/GCD/eaa/eaa_mgmt_plan2010.pdf) | 2026-11-15 |
 | `groundwater_districts[1]` | Trinity Glen Rose Groundwater Conservation District | VERIFIED | MATERIAL | primary_agency | [https://gisweb.tceq.texas.gov/arcgis/rest/services/Public/GC…](https://gisweb.tceq.texas.gov/arcgis/rest/services/Public/GCDs/MapServer/0) | 2026-11-06 |
-| `lot_size_rules[0].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.bexar.org/3218/On-Site-Sewage-Facilities](https://www.bexar.org/3218/On-Site-Sewage-Facilities) | 2026-08-29 |
-| `lot_size_rules[1].min_lot_acres` | 1.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.bexar.org/3218/On-Site-Sewage-Facilities](https://www.bexar.org/3218/On-Site-Sewage-Facilities) | 2026-08-29 |
+| `lot_size_rules[0].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.bexar.org/DocumentCenter/View/30421/OSSF](https://www.bexar.org/DocumentCenter/View/30421/OSSF) | 2026-08-29 |
+| `lot_size_rules[1].min_lot_acres` | 1.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.bexar.org/DocumentCenter/View/30421/OSSF](https://www.bexar.org/DocumentCenter/View/30421/OSSF) | 2026-08-29 |
 
 ## Dallas County (48113)
 
@@ -751,12 +757,13 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
 
 ## Victoria County (48469)
 
-2 cited nodes — VERIFIED 2
+3 cited nodes — VERIFIED 3
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.vctx.org/upload/page/0239/20181016_Final_Develop…](https://www.vctx.org/upload/page/0239/20181016_Final_Development_Standards_Manual.pdf) | 2026-08-29 |
-| `lot_size_rules[1].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.vctx.org/upload/page/0239/20181016_Final_Develop…](https://www.vctx.org/upload/page/0239/20181016_Final_Development_Standards_Manual.pdf) | 2026-08-29 |
+| `lot_size_rules[0].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.victoriacountytx.gov/DocumentCenter/View/2296](https://www.victoriacountytx.gov/DocumentCenter/View/2296) | 2026-12-30 |
+| `lot_size_rules[1].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.victoriacountytx.gov/DocumentCenter/View/2296](https://www.victoriacountytx.gov/DocumentCenter/View/2296) | 2026-12-30 |
+| `fiscal_surety` |  | VERIFIED | MATERIAL | primary_ordinance | [https://www.victoriacountytx.gov/DocumentCenter/View/2296](https://www.victoriacountytx.gov/DocumentCenter/View/2296) | 2026-12-30 |
 
 ## Kaufman County (48257)
 
@@ -764,7 +771,7 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `ossf_overlays[0]` |  | VERIFIED | BLOCKING | primary_ordinance | [https://www.trwd.com/](https://www.trwd.com/) | 2026-09-09 |
+| `ossf_overlays[0]` |  | VERIFIED | BLOCKING | primary_ordinance | [https://www.trwd.com/wp-content/uploads/2019/07/2011ccwco.pd…](https://www.trwd.com/wp-content/uploads/2019/07/2011ccwco.pdf) | 2026-12-30 |
 | `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.kaufmancounty.net/DocumentCenter/View/9950/Subdi…](https://www.kaufmancounty.net/DocumentCenter/View/9950/Subdivision-and-Land-Development-Regulations-12-2025) | 2026-08-30 |
 | `lot_size_rules[1].min_lot_acres` | 2.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.kaufmancounty.net/DocumentCenter/View/9950/Subdi…](https://www.kaufmancounty.net/DocumentCenter/View/9950/Subdivision-and-Land-Development-Regulations-12-2025) | 2026-08-30 |
 
@@ -774,18 +781,19 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.webbcountytx.gov/Planning/DevelopmentRegulations…](https://www.webbcountytx.gov/Planning/DevelopmentRegulations/ModelSubdivisionRules.pdf) | 2026-08-30 |
-| `lot_size_rules[1].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.webbcountytx.gov/Planning/DevelopmentRegulations…](https://www.webbcountytx.gov/Planning/DevelopmentRegulations/ModelSubdivisionRules.pdf) | 2026-08-30 |
+| `lot_size_rules[0].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.webbcountytx.gov/DocumentCenter/View/4239/Model-…](https://www.webbcountytx.gov/DocumentCenter/View/4239/Model-Subdivision-Rules-PDF) | 2026-08-30 |
+| `lot_size_rules[1].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.webbcountytx.gov/DocumentCenter/View/4239/Model-…](https://www.webbcountytx.gov/DocumentCenter/View/4239/Model-Subdivision-Rules-PDF) | 2026-08-30 |
 
 ## Navarro County (48349)
 
-3 cited nodes — VERIFIED 3
+4 cited nodes — VERIFIED 4
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.navarro.tx.us/upload/page/0113/docs/Planning_…](https://www.co.navarro.tx.us/upload/page/0113/docs/Planning_Development/2026/NAVARRO%20COUNTY%20SUBDIVISION%20MANUAL%20-%208-18-26.pdf) | 2026-08-30 |
-| `lot_size_rules[1].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.navarro.tx.us/upload/page/0113/docs/Planning_…](https://www.co.navarro.tx.us/upload/page/0113/docs/Planning_Development/2026/NAVARRO%20COUNTY%20SUBDIVISION%20MANUAL%20-%208-18-26.pdf) | 2026-08-30 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.navarro.tx.us/upload/page/0113/docs/Planning_…](https://www.co.navarro.tx.us/upload/page/0113/docs/Planning_Development/2026/NAVARRO%20COUNTY%20SUBDIVISION%20MANUAL%20-%2010-7-2026_.pdf) | 2026-12-29 |
+| `lot_size_rules[1].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.navarro.tx.us/upload/page/0113/docs/Planning_…](https://www.co.navarro.tx.us/upload/page/0113/docs/Planning_Development/2026/NAVARRO%20COUNTY%20SUBDIVISION%20MANUAL%20-%2010-7-2026_.pdf) | 2026-12-29 |
 | `lot_size_rules[2].min_lot_acres` | 2.0 | VERIFIED | BLOCKING | primary_agency | [https://www.trwd.com/wp-content/uploads/2019/07/2011rcwco.pd…](https://www.trwd.com/wp-content/uploads/2019/07/2011rcwco.pdf) | 2026-09-02 |
+| `fiscal_surety` |  | VERIFIED | MATERIAL | primary_ordinance | [https://www.co.navarro.tx.us/upload/page/0113/docs/Planning_…](https://www.co.navarro.tx.us/upload/page/0113/docs/Planning_Development/2026/NAVARRO%20COUNTY%20SUBDIVISION%20MANUAL%20-%2010-7-2026_.pdf) | 2026-12-29 |
 
 ## Denton County (48121)
 
@@ -860,11 +868,11 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
 |---|---|---|---|---|---|---|
 | `groundwater_districts[0]` | Brazos Valley Groundwater Conservation District | VERIFIED | BLOCKING | primary_ordinance | [https://brazosvalleygcd.org/files/?upf=dl&id=28594](https://brazosvalleygcd.org/files/?upf=dl&id=28594) | 2026-12-29 |
 | `groundwater_districts[0].desired_future_conditions` |  | VERIFIED | BLOCKING | primary_agency | [https://www.brazosvalleygcd.org/](https://www.brazosvalleygcd.org/) | 2026-07-15 |
-| `groundwater_districts[0].enabling_act.territory` | ['Brazos', 'Robertson'] | VERIFIED | BLOCKING | statute | [https://statutes.capitol.texas.gov/Docs/SD/htm/SD.8835.htm](https://statutes.capitol.texas.gov/Docs/SD/htm/SD.8835.htm) | 2026-09-09 |
-| `groundwater_districts[0].enabling_act.taxing_authority` | False | VERIFIED | MATERIAL | statute | Sections 36.020 and 36.201-36.204 are withheld: the district cannot levy an ad v | 2026-09-09 |
-| `groundwater_districts[0].enabling_act.eminent_domain` | False | VERIFIED | MATERIAL | statute | The district does not have the condemnation power of Water Code 36.105. | 2026-09-09 |
-| `groundwater_districts[0].enabling_act.debt_ceiling_usd` | 500000 | VERIFIED | MATERIAL | statute | Total indebtedness at any time. A district that cannot tax and cannot borrow pas | 2026-09-09 |
-| `groundwater_districts[0].enabling_act.railroad_commission_wells_exempt` | True | VERIFIED | BLOCKING | statute | A groundwater well drilled or operated under a Railroad Commission permit is und | 2026-09-09 |
+| `groundwater_districts[0].enabling_act.territory` | ['Brazos', 'Robertson'] | VERIFIED | BLOCKING | statute | [https://statutes.capitol.texas.gov/Docs/SD/htm/SD.8835.htm](https://statutes.capitol.texas.gov/Docs/SD/htm/SD.8835.htm) | 2026-12-30 |
+| `groundwater_districts[0].enabling_act.taxing_authority` | False | VERIFIED | MATERIAL | statute | [https://statutes.capitol.texas.gov/Docs/SD/htm/SD.8835.htm](https://statutes.capitol.texas.gov/Docs/SD/htm/SD.8835.htm) | 2026-12-30 |
+| `groundwater_districts[0].enabling_act.eminent_domain` | False | VERIFIED | MATERIAL | statute | [https://statutes.capitol.texas.gov/Docs/SD/htm/SD.8835.htm](https://statutes.capitol.texas.gov/Docs/SD/htm/SD.8835.htm) | 2026-12-30 |
+| `groundwater_districts[0].enabling_act.debt_ceiling_usd` | 500000 | VERIFIED | MATERIAL | statute | [https://statutes.capitol.texas.gov/Docs/SD/htm/SD.8835.htm](https://statutes.capitol.texas.gov/Docs/SD/htm/SD.8835.htm) | 2026-12-30 |
+| `groundwater_districts[0].enabling_act.railroad_commission_wells_exempt` | True | VERIFIED | BLOCKING | statute | [https://statutes.capitol.texas.gov/Docs/SD/htm/SD.8835.htm](https://statutes.capitol.texas.gov/Docs/SD/htm/SD.8835.htm) | 2026-12-30 |
 | `groundwater_districts[0].fees` | 8835.151 | VERIFIED | MATERIAL | statute | The special law's non-agricultural ceiling of $0.0425 per thousand gallons is ab | 2026-09-09 |
 | `groundwater_districts[0].board` | 8835.051-.055 | VERIFIED | MATERIAL | statute | Not elected. Two of the eight seats belong to Bryan and College Station, the two | 2026-09-09 |
 | `groundwater_districts[0].drought_contingency_plan` |  | VERIFIED | BLOCKING | primary_ordinance | [https://www.brazosvalleygcd.org/](https://www.brazosvalleygcd.org/) | 2026-08-13 |
@@ -918,12 +926,13 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
 
 ## Fannin County (48147)
 
-2 cited nodes — VERIFIED 2
+3 cited nodes — VERIFIED 3
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 2.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.fannin.tx.us/upload/page/7057/docs/Regulation…](https://www.co.fannin.tx.us/upload/page/7057/docs/Regulations/Updated%20Subdivision%20Regulations%201-20-2026.pdf) | 2026-09-01 |
-| `lot_size_rules[1].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.fannin.tx.us/upload/page/7057/docs/Regulation…](https://www.co.fannin.tx.us/upload/page/7057/docs/Regulations/Updated%20Subdivision%20Regulations%201-20-2026.pdf) | 2026-09-01 |
+| `lot_size_rules[0].min_lot_acres` | 2.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.fannin.tx.us/upload/page/7057/docs/Regulation…](https://www.co.fannin.tx.us/upload/page/7057/docs/Regulations/Updated%20Subdivision%20Regulations%2012-08-2026.pdf) | 2026-12-29 |
+| `lot_size_rules[1].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.fannin.tx.us/upload/page/7057/docs/Regulation…](https://www.co.fannin.tx.us/upload/page/7057/docs/Regulations/Updated%20Subdivision%20Regulations%2012-08-2026.pdf) | 2026-12-29 |
+| `fiscal_surety` |  | VERIFIED | MATERIAL | primary_ordinance | [https://www.co.fannin.tx.us/upload/page/7057/docs/Regulation…](https://www.co.fannin.tx.us/upload/page/7057/docs/Regulations/Updated%20Subdivision%20Regulations%2012-08-2026.pdf) | 2026-12-29 |
 
 ## Coryell County (48099)
 
@@ -931,8 +940,8 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.coryellcounty.org/upload/page/9034/docs/Subdivis…](https://www.coryellcounty.org/upload/page/9034/docs/Subdivision%20Regulations%2006-28-21.pdf) | 2026-09-01 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.coryellcounty.org/upload/page/9034/docs/Subdivis…](https://www.coryellcounty.org/upload/page/9034/docs/Subdivision%20Regulations%2006-28-21.pdf) | 2026-09-01 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://coryellcountytx.gov/wp-content/uploads/2026/08/Subdi…](https://coryellcountytx.gov/wp-content/uploads/2026/08/Subdivision-Regulations-06-28-21.pdf) | 2026-09-01 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://coryellcountytx.gov/wp-content/uploads/2026/08/Subdi…](https://coryellcountytx.gov/wp-content/uploads/2026/08/Subdivision-Regulations-06-28-21.pdf) | 2026-09-01 |
 | `gcd_lot_rules[0].min_lot_acres` | 5.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.middletrinitygcd.org/s/Middle_Trinity_GCD_Adopte…](https://www.middletrinitygcd.org/s/Middle_Trinity_GCD_Adopted_Rule_Revisions_-_November_5_2026.pdf) | 2026-12-14 |
 
 ## Jasper County (48241)
@@ -950,8 +959,8 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.lubbockcounty.gov/egov/documents/1311779425_8794…](https://www.lubbockcounty.gov/egov/documents/1311779425_879486.pdf) | 2026-09-01 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.lubbockcounty.gov/egov/documents/1311779425_8794…](https://www.lubbockcounty.gov/egov/documents/1311779425_879486.pdf) | 2026-09-01 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.lubbockcounty.gov/Documents/Departments/Public%2…](https://www.lubbockcounty.gov/Documents/Departments/Public%20Works%20Road%20And%20Bridge/1311779425_879486.pdf?t=202610270554240) | 2026-09-01 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.lubbockcounty.gov/Documents/Departments/Public%2…](https://www.lubbockcounty.gov/Documents/Departments/Public%20Works%20Road%20And%20Bridge/1311779425_879486.pdf?t=202610270554240) | 2026-09-01 |
 
 ## Bee County (48025)
 
@@ -991,12 +1000,14 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
 
 ## Austin County (48015)
 
-2 cited nodes — VERIFIED 2
+4 cited nodes — VERIFIED 4
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://newtools.cira.state.tx.us/upload/page/0130/Austin%20…](https://newtools.cira.state.tx.us/upload/page/0130/Austin%20County%20Subdivision%20Regulations%202021%20rev%201%204.7.21.pdf) | 2026-09-01 |
-| `lot_size_rules[1].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://newtools.cira.state.tx.us/upload/page/0130/docs/OSSF…](https://newtools.cira.state.tx.us/upload/page/0130/docs/OSSF%20Court%20Orders.pdf) | 2026-09-01 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://newtools.cira.state.tx.us/upload/page/0130/01%20Vol.…](https://newtools.cira.state.tx.us/upload/page/0130/01%20Vol.%2001%20Regulations%20Subdivision%20and%20Development%20Standards%2012.22.25.pdf) | 2026-12-29 |
+| `lot_size_rules[1].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://newtools.cira.state.tx.us/upload/page/0130/01%20Vol.…](https://newtools.cira.state.tx.us/upload/page/0130/01%20Vol.%2001%20Regulations%20Subdivision%20and%20Development%20Standards%2012.22.25.pdf) | 2026-12-29 |
+| `fiscal_surety` |  | VERIFIED | MATERIAL | primary_ordinance | [https://newtools.cira.state.tx.us/upload/page/0130/01%20Vol.…](https://newtools.cira.state.tx.us/upload/page/0130/01%20Vol.%2001%20Regulations%20Subdivision%20and%20Development%20Standards%2012.22.25.pdf) | 2026-12-29 |
+| `platting.amendment_in_progress` | True | VERIFIED | MATERIAL | primary_agency | [https://newtools.cira.state.tx.us/upload/page/0130/Austin_Co…](https://newtools.cira.state.tx.us/upload/page/0130/Austin_County_Consolidated_Change_Sheet.pdf) | 2026-12-29 |
 
 ## Falls County (48145)
 
@@ -1009,12 +1020,13 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
 
 ## Harrison County (48203)
 
-2 cited nodes — VERIFIED 2
+3 cited nodes — VERIFIED 3
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.harrisoncountytexas.gov/page/SubdivsionRegulatio…](https://www.harrisoncountytexas.gov/page/SubdivsionRegulations) | 2026-09-01 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.harrisoncountytexas.gov/page/SubdivsionRegulatio…](https://www.harrisoncountytexas.gov/page/SubdivsionRegulations) | 2026-09-01 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.harrisoncountytexas.gov/upload/page/0102/Subdivi…](https://www.harrisoncountytexas.gov/upload/page/0102/SubdivisionRegulations.pdf) | 2026-09-01 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.harrisoncountytexas.gov/upload/page/0102/Subdivi…](https://www.harrisoncountytexas.gov/upload/page/0102/SubdivisionRegulations.pdf) | 2026-09-01 |
+| `platting.amendment_in_progress` | True | VERIFIED | MATERIAL | primary_agency | [https://www.harrisoncountytexas.gov/upload/page/0112/Propose…](https://www.harrisoncountytexas.gov/upload/page/0112/Proposed%20Revised_SubdivisionRegs%20for%20Adoption.pdf) | 2026-12-29 |
 
 ## Hunt County (48231)
 
@@ -1027,12 +1039,13 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
 
 ## Hardin County (48199)
 
-2 cited nodes — VERIFIED 2
+3 cited nodes — VERIFIED 3
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.hardin.tx.us/page/hardin.Subdivision](https://www.co.hardin.tx.us/page/hardin.Subdivision) | 2026-09-01 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.hardin.tx.us/page/hardin.Subdivision](https://www.co.hardin.tx.us/page/hardin.Subdivision) | 2026-09-01 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.hardincountytx.gov/upload/page/0115/docs/Hardin%…](https://www.hardincountytx.gov/upload/page/0115/docs/Hardin%20County%20Subdivision%20Manual%202026-4%20-%20Revised-2.pdf) | 2026-12-29 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.hardincountytx.gov/upload/page/0115/docs/Hardin%…](https://www.hardincountytx.gov/upload/page/0115/docs/Hardin%20County%20Subdivision%20Manual%202026-4%20-%20Revised-2.pdf) | 2026-12-29 |
+| `fiscal_surety` |  | VERIFIED | MATERIAL | primary_ordinance | [https://www.hardincountytx.gov/upload/page/0115/docs/Hardin%…](https://www.hardincountytx.gov/upload/page/0115/docs/Hardin%20County%20Subdivision%20Manual%202026-4%20-%20Revised-2.pdf) | 2026-12-29 |
 
 ## Polk County (48373)
 
@@ -1082,12 +1095,13 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
 
 ## Wood County (48499)
 
-2 cited nodes — VERIFIED 2
+3 cited nodes — VERIFIED 3
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.mywoodcounty.com/page/subdivision_info](https://www.mywoodcounty.com/page/subdivision_info) | 2026-09-01 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.mywoodcounty.com/page/subdivision_info](https://www.mywoodcounty.com/page/subdivision_info) | 2026-09-01 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.mywoodcounty.com/upload/page/0147/Revised%20Subd…](https://www.mywoodcounty.com/upload/page/0147/Revised%20Subdivision%20Rules%20and%20Regs%20-2026.pdf) | 2026-12-29 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.mywoodcounty.com/upload/page/0147/Revised%20Subd…](https://www.mywoodcounty.com/upload/page/0147/Revised%20Subdivision%20Rules%20and%20Regs%20-2026.pdf) | 2026-12-29 |
+| `fiscal_surety` |  | VERIFIED | MATERIAL | primary_ordinance | [https://www.mywoodcounty.com/upload/page/0147/Revised%20Subd…](https://www.mywoodcounty.com/upload/page/0147/Revised%20Subdivision%20Rules%20and%20Regs%20-2026.pdf) | 2026-12-29 |
 
 ## Orange County (48361)
 
@@ -1113,8 +1127,8 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 2.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.young.tx.us/upload/page/2112/docs/Subdivision…](https://www.co.young.tx.us/upload/page/2112/docs/Subdivision%20Development%20Rules%20Regulations%20-%20Revised%2003-29-21.docx) | 2026-09-01 |
-| `lot_size_rules[1].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.young.tx.us/upload/page/2112/docs/Subdivision…](https://www.co.young.tx.us/upload/page/2112/docs/Subdivision%20Development%20Rules%20Regulations%20-%20Revised%2003-29-21.docx) | 2026-09-01 |
+| `lot_size_rules[0].min_lot_acres` | 2.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.young.tx.us/upload/page/0138/docs/Subdivision…](https://www.co.young.tx.us/upload/page/0138/docs/Subdivision%20Development%20Rules%20Regulations%20-%20Revised%2003-29-21.docx) | 2026-09-01 |
+| `lot_size_rules[1].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.young.tx.us/upload/page/0138/docs/Subdivision…](https://www.co.young.tx.us/upload/page/0138/docs/Subdivision%20Development%20Rules%20Regulations%20-%20Revised%2003-29-21.docx) | 2026-09-01 |
 
 ## Palo Pinto County (48363)
 
@@ -1185,12 +1199,14 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
 
 ## Trinity County (48455)
 
-2 cited nodes — VERIFIED 2
+4 cited nodes — VERIFIED 4
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://newtools.cira.state.tx.us/upload/page/3899/docs/Envi…](https://newtools.cira.state.tx.us/upload/page/3899/docs/Environmental/Preamble.%202008.Order%20Adopting%20Rules.pdf) | 2026-09-02 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://newtools.cira.state.tx.us/upload/page/3899/docs/Envi…](https://newtools.cira.state.tx.us/upload/page/3899/docs/Environmental/Preamble.%202008.Order%20Adopting%20Rules.pdf) | 2026-09-02 |
+| `fiscal_surety` |  | VERIFIED | MATERIAL | primary_ordinance | [https://www.co.trinity.tx.us/upload/page/3743/2025/20241231_…](https://www.co.trinity.tx.us/upload/page/3743/2025/20241231_091244.pdf) | 2026-12-29 |
+| `lot_size_rules[0].min_lot_acres` | 2.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.trinity.tx.us/upload/page/3743/2025/20241231_…](https://www.co.trinity.tx.us/upload/page/3743/2025/20241231_091244.pdf) | 2026-12-29 |
+| `lot_size_rules[1].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.trinity.tx.us/upload/page/3743/2025/20241231_…](https://www.co.trinity.tx.us/upload/page/3743/2025/20241231_091244.pdf) | 2026-12-29 |
+| `lot_size_rules[2].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.trinity.tx.us/upload/page/3743/2025/20241231_…](https://www.co.trinity.tx.us/upload/page/3743/2025/20241231_091244.pdf) | 2026-12-29 |
 
 ## Hood County (48221)
 
@@ -1243,12 +1259,14 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
 
 ## Washington County (48477)
 
-2 cited nodes — VERIFIED 2
+4 cited nodes — VERIFIED 4
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
 | `lot_size_rules[0].min_lot_acres` | 1.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.washington.tx.us/upload/page/0901/OSSF%20CO%2…](https://www.co.washington.tx.us/upload/page/0901/OSSF%20CO%202025.pdf) | 2026-09-02 |
 | `lot_size_rules[1].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.washington.tx.us/upload/page/0901/OSSF%20CO%2…](https://www.co.washington.tx.us/upload/page/0901/OSSF%20CO%202025.pdf) | 2026-09-02 |
+| `fiscal_surety` |  | VERIFIED | MATERIAL | primary_ordinance | [https://www.co.washington.tx.us/upload/page/0939/docs/Washin…](https://www.co.washington.tx.us/upload/page/0939/docs/Washington%20County%20Subdivision%20and%20Development%20Regulations%203.24.26%20-%20Update.pdf) | 2026-12-29 |
+| `platting.road_frontage_min_ft` | 60 | VERIFIED | MATERIAL | primary_ordinance | [https://www.co.washington.tx.us/upload/page/0939/docs/Washin…](https://www.co.washington.tx.us/upload/page/0939/docs/Washington%20County%20Subdivision%20and%20Development%20Regulations%203.24.26%20-%20Update.pdf) | 2026-12-29 |
 
 ## Tyler County (48457)
 
@@ -1256,8 +1274,8 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-02 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-02 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://www.co.tyler.tx.us/upload/page/3270/Signed%20Updated…](https://www.co.tyler.tx.us/upload/page/3270/Signed%20Updated%20Subdivision%20Regulations%20111323.pdf) | 2026-09-02 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://www.co.tyler.tx.us/upload/page/3270/Signed%20Updated…](https://www.co.tyler.tx.us/upload/page/3270/Signed%20Updated%20Subdivision%20Regulations%20111323.pdf) | 2026-09-02 |
 
 ## Bosque County (48035)
 
@@ -1324,8 +1342,8 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 5.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.hamiltoncountytx.gov/upload/page/8824/Subdivisio…](https://www.hamiltoncountytx.gov/upload/page/8824/Subdivision%20Regulations.pdf) | 2026-09-02 |
-| `lot_size_rules[1].min_lot_acres` | 5.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.hamiltoncountytx.gov/upload/page/8824/Subdivisio…](https://www.hamiltoncountytx.gov/upload/page/8824/Subdivision%20Regulations.pdf) | 2026-09-02 |
+| `lot_size_rules[0].min_lot_acres` | 5.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.hamiltoncountytx.gov/DocumentCenter/View/637/Sub…](https://www.hamiltoncountytx.gov/DocumentCenter/View/637/Subdivision-Regulations-PDF) | 2026-09-02 |
+| `lot_size_rules[1].min_lot_acres` | 5.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.hamiltoncountytx.gov/DocumentCenter/View/637/Sub…](https://www.hamiltoncountytx.gov/DocumentCenter/View/637/Subdivision-Regulations-PDF) | 2026-09-02 |
 
 ## Rains County (48379)
 
@@ -1351,8 +1369,8 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 2.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.goliad.tx.us/upload/page/2568/Sub%20Regulatio…](https://www.co.goliad.tx.us/upload/page/2568/Sub%20Regulations.pdf) | 2026-09-02 |
-| `lot_size_rules[1].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.goliad.tx.us/upload/page/2568/Sub%20Regulatio…](https://www.co.goliad.tx.us/upload/page/2568/Sub%20Regulations.pdf) | 2026-09-02 |
+| `lot_size_rules[0].min_lot_acres` | 4.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.goliad.tx.us/upload/page/2568/Sub%20Regulatio…](https://www.co.goliad.tx.us/upload/page/2568/Sub%20Regulations.pdf) | 2026-12-29 |
+| `lot_size_rules[1].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.goliad.tx.us/upload/page/2568/Sub%20Regulatio…](https://www.co.goliad.tx.us/upload/page/2568/Sub%20Regulations.pdf) | 2026-12-29 |
 
 ## Calhoun County (48057)
 
@@ -1470,8 +1488,8 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://www.co.concho.tx.us/upload/page/6123/docs/TCEQ%20ado…](https://www.co.concho.tx.us/upload/page/6123/docs/TCEQ%20adoption%20by%20concho%20county.pdf) | 2026-09-02 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://www.co.concho.tx.us/upload/page/6123/docs/TCEQ%20ado…](https://www.co.concho.tx.us/upload/page/6123/docs/TCEQ%20adoption%20by%20concho%20county.pdf) | 2026-09-02 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://www.conchocounty.gov/upload/page/0093/docs/TCEQ%20ad…](https://www.conchocounty.gov/upload/page/0093/docs/TCEQ%20adoption%20by%20concho%20county.pdf) | 2026-09-02 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://www.conchocounty.gov/upload/page/0093/docs/TCEQ%20ad…](https://www.conchocounty.gov/upload/page/0093/docs/TCEQ%20adoption%20by%20concho%20county.pdf) | 2026-09-02 |
 
 ## Kinney County (48271)
 
@@ -1497,8 +1515,8 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://www.co.dewitt.tx.us/upload/page/1604/docs/Order_Adop…](https://www.co.dewitt.tx.us/upload/page/1604/docs/Order_Adopting_Rules_of_DeWitt_Countyx_Texas_On-Site_Sewage_Facilities%5B1%5D.pdf) | 2026-09-02 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://www.co.dewitt.tx.us/upload/page/1604/OSSF%20Applicat…](https://www.co.dewitt.tx.us/upload/page/1604/OSSF%20Application%20Package%20Fillable-2022.pdf) | 2026-09-02 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://www.co.dewitt.tx.us/upload/page/0115/docs/Order_Adop…](https://www.co.dewitt.tx.us/upload/page/0115/docs/Order_Adopting_Rules_of_DeWitt_Countyx_Texas_On-Site_Sewage_Facilities.pdf) | 2026-09-02 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://www.co.dewitt.tx.us/upload/page/0115/docs/Order_Adop…](https://www.co.dewitt.tx.us/upload/page/0115/docs/Order_Adopting_Rules_of_DeWitt_Countyx_Texas_On-Site_Sewage_Facilities.pdf) | 2026-09-02 |
 
 ## Chambers County (48071)
 
@@ -1553,8 +1571,8 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 5.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.mason.tx.us/upload/page/11189/docs/SUBDIVISIO…](https://www.co.mason.tx.us/upload/page/11189/docs/SUBDIVISION%20REGULATIONS%201-8-24.pdf) | 2026-09-02 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://www.co.mason.tx.us/upload/page/11189/docs/SUBDIVISIO…](https://www.co.mason.tx.us/upload/page/11189/docs/SUBDIVISION%20REGULATIONS%201-8-24.pdf) | 2026-09-02 |
+| `lot_size_rules[0].min_lot_acres` | 5.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.mason.tx.us/Documents/Subdivision%20Regulatio…](https://www.co.mason.tx.us/Documents/Subdivision%20Regulations/Adopted%20Subdivision%20Regulations.pdf?t=202609090914240) | 2026-09-02 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://www.co.mason.tx.us/Documents/Subdivision%20Regulatio…](https://www.co.mason.tx.us/Documents/Subdivision%20Regulations/Adopted%20Subdivision%20Regulations.pdf?t=202609090914240) | 2026-09-02 |
 
 ## Refugio County (48391)
 
@@ -1644,8 +1662,8 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 2.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.gonzales.tx.us/upload/page/2427/docs/Code%20E…](https://www.co.gonzales.tx.us/upload/page/2427/docs/Code%20Enforcement/New%20Gonzales%20County%20Subdivision%20Order%2010-28-24.pdf) | 2026-09-02 |
-| `lot_size_rules[1].min_lot_acres` | 1.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.gonzales.tx.us/upload/page/2427/docs/Code%20E…](https://www.co.gonzales.tx.us/upload/page/2427/docs/Code%20Enforcement/New%20Gonzales%20County%20Subdivision%20Order%2010-28-24.pdf) | 2026-09-02 |
+| `lot_size_rules[0].min_lot_acres` | 2.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.gonzalescounty.gov/upload/page/0090/docs/Code%20…](https://www.gonzalescounty.gov/upload/page/0090/docs/Code%20Enforcement/New%20Gonzales%20County%20Subdivision%20Order%2010-28-24.pdf) | 2026-09-02 |
+| `lot_size_rules[1].min_lot_acres` | 1.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.gonzalescounty.gov/upload/page/0090/docs/Code%20…](https://www.gonzalescounty.gov/upload/page/0090/docs/Code%20Enforcement/New%20Gonzales%20County%20Subdivision%20Order%2010-28-24.pdf) | 2026-09-02 |
 
 ## Sherman County (48421)
 
@@ -1662,8 +1680,8 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://www.co.lynn.tx.us/upload/page/8675/Subdivision_Regul…](https://www.co.lynn.tx.us/upload/page/8675/Subdivision_Regulations_2019.pdf) | 2026-09-02 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://www.co.lynn.tx.us/upload/page/8675/Subdivision_Revis…](https://www.co.lynn.tx.us/upload/page/8675/Subdivision_Revised_June_2024.pdf) | 2026-09-02 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://www.co.lynn.tx.us/upload/page/0104/Subdivision_Regul…](https://www.co.lynn.tx.us/upload/page/0104/Subdivision_Regulations_2019.pdf) | 2026-09-02 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://www.co.lynn.tx.us/upload/page/0104/Subdivision_Revis…](https://www.co.lynn.tx.us/upload/page/0104/Subdivision_Revised_June_2024.pdf) | 2026-09-02 |
 
 ## Red River County (48387)
 
@@ -1698,8 +1716,8 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://www.haskellcountytx.gov/upload/page/7687/docs/Subdiv…](https://www.haskellcountytx.gov/upload/page/7687/docs/Subdivision%20Regulations%20Revised.pdf) | 2026-09-02 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://www.haskellcountytx.gov/upload/page/7687/docs/Subdiv…](https://www.haskellcountytx.gov/upload/page/7687/docs/Subdivision%20Regulations%20Revised.pdf) | 2026-09-02 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | state_rule | [https://www.haskellcountytx.gov/DocumentCenter/View/437](https://www.haskellcountytx.gov/DocumentCenter/View/437) | 2026-09-02 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | state_rule | [https://www.haskellcountytx.gov/DocumentCenter/View/437](https://www.haskellcountytx.gov/DocumentCenter/View/437) | 2026-09-02 |
 
 ## Runnels County (48399)
 
@@ -1842,8 +1860,8 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
 | `platting` |  | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.limestone.tx.us/upload/page/5608/Subdivision%…](https://www.co.limestone.tx.us/upload/page/5608/Subdivision%20%20Regulations.pdf) | 2026-09-06 |
 | `platting.last_amended` | 2010-12-27 | VERIFIED | MATERIAL | primary_ordinance | [https://www.co.limestone.tx.us/upload/page/5608/Subdivision%…](https://www.co.limestone.tx.us/upload/page/5608/Subdivision%20%20Regulations.pdf) | 2026-09-06 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | [https://statutes.capitol.texas.gov/Docs/LG/htm/LG.232.htm](https://statutes.capitol.texas.gov/Docs/LG/htm/LG.232.htm) | 2026-12-29 |
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | statute | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-06 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | statute | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-06 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | statute | [https://www.co.limestone.tx.us/upload/page/5608/Subdivision%…](https://www.co.limestone.tx.us/upload/page/5608/Subdivision%20%20Regulations.pdf) | 2026-09-06 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | statute | [https://www.co.limestone.tx.us/upload/page/5608/Subdivision%…](https://www.co.limestone.tx.us/upload/page/5608/Subdivision%20%20Regulations.pdf) | 2026-09-06 |
 | `ossf_order` |  | UNVERIFIED | MATERIAL | primary_ordinance | Limestone County's TCEQ-approved OSSF order (the register's 'own order') is not | 2026-09-06 |
 
 ## Anderson County (48001)
@@ -1952,13 +1970,14 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
 
 ## Callahan County (48059)
 
-4 cited nodes — UNVERIFIED 1, VERIFIED 3
+5 cited nodes — VERIFIED 5
 
 | governs | value | status | severity | source type | source | as of |
 |---|---|---|---|---|---|---|
-| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.callahan.tx.us/](https://www.co.callahan.tx.us/) | 2026-09-09 |
-| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.co.callahan.tx.us/](https://www.co.callahan.tx.us/) | 2026-09-09 |
-| `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
+| `lot_size_rules[0].min_lot_acres` | 1.0 | VERIFIED | BLOCKING | primary_ordinance | [https://www.callahancounty.org/upload/page/5109/docs/CountyC…](https://www.callahancounty.org/upload/page/5109/docs/CountyClerk/2026%20SUBDIVISION%20REGULATIONS.pdf) | 2026-12-29 |
+| `lot_size_rules[1].min_lot_acres` | 0.5 | VERIFIED | BLOCKING | primary_ordinance | [https://www.callahancounty.org/upload/page/5109/docs/CountyC…](https://www.callahancounty.org/upload/page/5109/docs/CountyClerk/2026%20SUBDIVISION%20REGULATIONS.pdf) | 2026-12-29 |
+| `fiscal_surety` |  | VERIFIED | MATERIAL | primary_ordinance | [https://www.callahancounty.org/upload/page/5109/docs/CountyC…](https://www.callahancounty.org/upload/page/5109/docs/CountyClerk/2026%20SUBDIVISION%20REGULATIONS.pdf) | 2026-12-29 |
+| `platting.county_instrument_read` | True | VERIFIED | MATERIAL | primary_ordinance | [https://www.callahancounty.org/upload/page/5109/docs/CountyC…](https://www.callahancounty.org/upload/page/5109/docs/CountyClerk/2026%20SUBDIVISION%20REGULATIONS.pdf) | 2026-12-29 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | [https://statutes.capitol.texas.gov/Docs/LG/htm/LG.232.htm](https://statutes.capitol.texas.gov/Docs/LG/htm/LG.232.htm) | 2026-12-29 |
 
 ## Camp County (48063)
@@ -2363,7 +2382,7 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
 | `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | [https://statutes.capitol.texas.gov/Docs/LG/htm/LG.232.htm](https://statutes.capitol.texas.gov/Docs/LG/htm/LG.232.htm) | 2026-12-29 |
-| `ossf_program` |  | UNVERIFIED | MATERIAL | research_report | RECORDS REQUIRED, and there is a named person to ask: the county's designated re | 2026-09-09 |
+| `ossf_program` |  | UNVERIFIED | MATERIAL | research_report | RECORDS REQUIRED, and there is an official to ask: the county has a designated r | 2026-09-09 |
 | `county_rule_recovery` |  | UNVERIFIED | MATERIAL | research_report | AN ACTIVE OSSF INSPECTION PROGRAMME IS CONFIRMED; THE CONTROLLING ORDER IS NOT R | 2026-09-10 |
 
 ## Houston County (48225)
@@ -2804,11 +2823,11 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
 |---|---|---|---|---|---|---|
 | `groundwater_districts[0]` | Brazos Valley Groundwater Conservation District | VERIFIED | BLOCKING | primary_ordinance | [https://brazosvalleygcd.org/files/?upf=dl&id=28594](https://brazosvalleygcd.org/files/?upf=dl&id=28594) | 2026-12-29 |
 | `groundwater_districts[0].desired_future_conditions` |  | VERIFIED | BLOCKING | primary_agency | [https://www.brazosvalleygcd.org/](https://www.brazosvalleygcd.org/) | 2026-07-15 |
-| `groundwater_districts[0].enabling_act.territory` | ['Brazos', 'Robertson'] | VERIFIED | BLOCKING | statute | [https://statutes.capitol.texas.gov/Docs/SD/htm/SD.8835.htm](https://statutes.capitol.texas.gov/Docs/SD/htm/SD.8835.htm) | 2026-09-09 |
-| `groundwater_districts[0].enabling_act.taxing_authority` | False | VERIFIED | MATERIAL | statute | Sections 36.020 and 36.201-36.204 are withheld: the district cannot levy an ad v | 2026-09-09 |
-| `groundwater_districts[0].enabling_act.eminent_domain` | False | VERIFIED | MATERIAL | statute | The district does not have the condemnation power of Water Code 36.105. | 2026-09-09 |
-| `groundwater_districts[0].enabling_act.debt_ceiling_usd` | 500000 | VERIFIED | MATERIAL | statute | Total indebtedness at any time. A district that cannot tax and cannot borrow pas | 2026-09-09 |
-| `groundwater_districts[0].enabling_act.railroad_commission_wells_exempt` | True | VERIFIED | BLOCKING | statute | A groundwater well drilled or operated under a Railroad Commission permit is und | 2026-09-09 |
+| `groundwater_districts[0].enabling_act.territory` | ['Brazos', 'Robertson'] | VERIFIED | BLOCKING | statute | [https://statutes.capitol.texas.gov/Docs/SD/htm/SD.8835.htm](https://statutes.capitol.texas.gov/Docs/SD/htm/SD.8835.htm) | 2026-12-30 |
+| `groundwater_districts[0].enabling_act.taxing_authority` | False | VERIFIED | MATERIAL | statute | [https://statutes.capitol.texas.gov/Docs/SD/htm/SD.8835.htm](https://statutes.capitol.texas.gov/Docs/SD/htm/SD.8835.htm) | 2026-12-30 |
+| `groundwater_districts[0].enabling_act.eminent_domain` | False | VERIFIED | MATERIAL | statute | [https://statutes.capitol.texas.gov/Docs/SD/htm/SD.8835.htm](https://statutes.capitol.texas.gov/Docs/SD/htm/SD.8835.htm) | 2026-12-30 |
+| `groundwater_districts[0].enabling_act.debt_ceiling_usd` | 500000 | VERIFIED | MATERIAL | statute | [https://statutes.capitol.texas.gov/Docs/SD/htm/SD.8835.htm](https://statutes.capitol.texas.gov/Docs/SD/htm/SD.8835.htm) | 2026-12-30 |
+| `groundwater_districts[0].enabling_act.railroad_commission_wells_exempt` | True | VERIFIED | BLOCKING | statute | [https://statutes.capitol.texas.gov/Docs/SD/htm/SD.8835.htm](https://statutes.capitol.texas.gov/Docs/SD/htm/SD.8835.htm) | 2026-12-30 |
 | `groundwater_districts[0].fees` | 8835.151 | VERIFIED | MATERIAL | statute | The special law's non-agricultural ceiling of $0.0425 per thousand gallons is ab | 2026-09-09 |
 | `groundwater_districts[0].board` | 8835.051-.055 | VERIFIED | MATERIAL | statute | Not elected. Two of the eight seats belong to Bryan and College Station, the two | 2026-09-09 |
 | `groundwater_districts[0].drought_contingency_plan` |  | VERIFIED | BLOCKING | primary_ordinance | [https://www.brazosvalleygcd.org/](https://www.brazosvalleygcd.org/) | 2026-08-13 |
@@ -2878,7 +2897,7 @@ Totals: IN_FLUX 2, NOT_APPLICABLE 1, UNVERIFIED 358, VERIFIED 705.
 | `lot_size_rules[1].min_lot_acres` | 0.5 | UNVERIFIED | MATERIAL | state_rule | [https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?ta…](https://texreg.sos.state.tx.us/public/readtac$ext.ViewTAC?tac_view=5&ti=30&pt=1&ch=285&sch=B&rl=Y) | 2026-09-09 |
 | `platting.county_instrument_read` | False | UNVERIFIED | MATERIAL | primary_ordinance | THE COUNTY'S OWN OSSF ORDER AND ANY CHAPTER 232 SUBDIVISION REGULATIONS HAVE NOT | 2026-09-09 |
 | `platting.groundwater_cert_required` | True | VERIFIED | BLOCKING | statute | [https://statutes.capitol.texas.gov/Docs/LG/htm/LG.232.htm](https://statutes.capitol.texas.gov/Docs/LG/htm/LG.232.htm) | 2026-12-29 |
-| `ossf_program` |  | UNVERIFIED | MATERIAL | research_report | RECORDS REQUIRED. The county's Director and OSSF Inspector is Kyle Lomax. Same s | 2026-09-09 |
+| `ossf_program` |  | UNVERIFIED | MATERIAL | research_report | RECORDS REQUIRED. The county has a Director and OSSF Inspector. Same standing as | 2026-09-09 |
 | `county_rule_recovery` |  | UNVERIFIED | MATERIAL | research_report | THE GROUNDWATER SIDE LOOKS CLEAR AND THE SEPTIC SIDE DOES NOT. The county Health | 2026-09-10 |
 
 ## Shelby County (48419)

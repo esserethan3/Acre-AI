@@ -1,12 +1,13 @@
 {
  "meta": {
-  "what": "hosts and addresses that refused a crawler of district sites: none of the crawlers that keep this record asks them again until a person takes them off it (platform/bulk/refusalrecord.py)",
-  "a_refusal": "a robots.txt answered 401, 403 or 407; any address answered 401, 403, 406 or 407, or 202, the answer of a bot challenge",
-  "what_is_barred": "a host, where it refused its robots.txt or its home page (the path /); otherwise the address alone (a key with a path)",
+  "what": "hosts and addresses that refused a crawler of the districts' or the counties' sites: none of the crawlers that keep this record asks them again until a person takes them off it (platform/bulk/refusalrecord.py)",
+  "a_refusal": "a robots.txt answered 401, 403 or 407; any address answered 401, 403, 406 or 407, or 202, the answer of a bot challenge; a page that tries out the reader's browser first",
+  "what_is_barred": "a host, where it refused its robots.txt or its home page (the path /) or checks browsers; otherwise the address alone (a key with a path)",
   "crawlers": [
    "build_dfc_district_tracking",
    "build_district_rainfall",
    "build_district_rule_docs",
+   "check_county_sources",
    "fetch_district_fee_docs",
    "fetch_district_mgmt_plans",
    "fetch_district_permit_registers",
@@ -15,10 +16,17 @@
    "landfeeds",
    "read_district_fee_docs"
   ],
-  "updated": "2026-12-15",
+  "updated": "2026-12-30",
   "first_entries": "the refusals the crawlers' stores and the poller's state file held on 2026-11-16, and those the docs record from the trials of 2026-11-12 and the probes of 2026-11-15"
  },
  "refused": {
+  "apps.collincountytx.gov": {
+   "on": "2026-12-30",
+   "answer": "HTTP 403",
+   "at": "its robots.txt",
+   "url": "https://apps.collincountytx.gov/robots.txt",
+   "to": "the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader)"
+  },
   "brushcountrygcd.com": {
    "answer": "HTTP 406",
    "at": "its home page",
@@ -100,6 +108,13 @@
     }
    ]
   },
+  "irp.cdn-website.com": {
+   "on": "2026-12-29",
+   "answer": "HTTP 403",
+   "at": "its robots.txt",
+   "url": "https://irp.cdn-website.com/robots.txt",
+   "to": "the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader)"
+  },
   "kimblecountygcd.org": {
    "answer": "HTTP 403",
    "at": "its robots.txt",
@@ -107,6 +122,13 @@
    "to": "the probe of the districts' home pages for a drought stage (2026-11-15)",
    "url": "http://www.kimblecountygcd.org/robots.txt",
    "note": "the probe asked www.kimblecountygcd.org, and the host that answered after any redirect was not recorded, so both names are on record"
+  },
+  "newtools.cira.state.tx.us/page/milam.countyclerk": {
+   "on": "2026-12-29",
+   "answer": "HTTP 403",
+   "at": "this address",
+   "url": "https://newtools.cira.state.tx.us/page/milam.countyclerk",
+   "to": "the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader)"
   },
   "northplainsgcd.org": {
    "answer": "HTTP 403",
@@ -161,6 +183,13 @@
     }
    ]
   },
+  "www.brazoscountytx.gov": {
+   "on": "2026-12-29",
+   "answer": "HTTP 403",
+   "at": "its robots.txt",
+   "url": "https://www.brazoscountytx.gov/robots.txt",
+   "to": "the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader)"
+  },
   "www.ccgcd.org": {
    "answer": "HTTP 403",
    "at": "its home page",
@@ -168,6 +197,146 @@
    "to": "the live-feed poller (landfeeds.py)",
    "url": "https://www.ccgcd.org/",
    "note": "ccgcd.org, the District's site as its directory entry names it, is not on record"
+  },
+  "www.claycountytx.net": {
+   "on": "2026-12-29",
+   "answer": "HTTP 403",
+   "at": "its robots.txt",
+   "url": "https://www.claycountytx.net/robots.txt",
+   "to": "the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader)"
+  },
+  "www.co.armstrong.tx.us/page/commissioners court 2021": {
+   "on": "2026-12-29",
+   "answer": "HTTP 403",
+   "at": "this address",
+   "url": "https://www.co.armstrong.tx.us/page/commissioners court 2021",
+   "to": "the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader)"
+  },
+  "www.co.collingsworth.tx.us/page/County.Judge": {
+   "on": "2026-12-29",
+   "answer": "HTTP 403",
+   "at": "this address",
+   "url": "https://www.co.collingsworth.tx.us/page/County.Judge",
+   "to": "the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader)"
+  },
+  "www.co.erath.tx.us": {
+   "on": "2026-12-29",
+   "answer": "HTTP 403",
+   "at": "its robots.txt",
+   "url": "https://www.co.erath.tx.us/robots.txt",
+   "to": "the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader)"
+  },
+  "www.co.falls.tx.us/page/falls.countyforms": {
+   "on": "2026-12-30",
+   "answer": "HTTP 403",
+   "at": "this address",
+   "url": "https://www.co.falls.tx.us/page/falls.countyforms",
+   "to": "the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader)"
+  },
+  "www.co.fannin.tx.us/page/fannin.Floodplain.Subdivision": {
+   "on": "2026-12-29",
+   "answer": "HTTP 403",
+   "at": "this address",
+   "url": "https://www.co.fannin.tx.us/page/fannin.Floodplain.Subdivision",
+   "to": "the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader)"
+  },
+  "www.co.franklin.tx.us/page/franklin.District.Court": {
+   "on": "2026-12-29",
+   "answer": "HTTP 403",
+   "at": "this address",
+   "url": "https://www.co.franklin.tx.us/page/franklin.District.Court",
+   "to": "the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader)"
+  },
+  "www.co.freestone.tx.us/page/freestone.Subdivision": {
+   "on": "2026-12-29",
+   "answer": "HTTP 403",
+   "at": "this address",
+   "url": "https://www.co.freestone.tx.us/page/freestone.Subdivision",
+   "to": "the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader)"
+  },
+  "www.co.hockley.tx.us/page/County Court Arraignment September 15, 2025": {
+   "on": "2026-12-29",
+   "answer": "HTTP 403",
+   "at": "this address",
+   "url": "https://www.co.hockley.tx.us/page/County Court Arraignment September 15, 2025",
+   "to": "the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader)"
+  },
+  "www.co.la-salle.tx.us": {
+   "on": "2026-12-29",
+   "answer": "a browser check",
+   "at": "this address",
+   "url": "https://www.co.la-salle.tx.us/index.php/commissioners-court/public-notices",
+   "to": "the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader)"
+  },
+  "www.co.orange.tx.us/media/Environmental%20Health%20Code%20Compliance/ORDER%202010.pdf": {
+   "on": "2026-12-29",
+   "answer": "HTTP 403",
+   "at": "this address",
+   "url": "https://www.co.orange.tx.us/media/Environmental%20Health%20Code%20Compliance/ORDER%202010.pdf",
+   "to": "the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader)"
+  },
+  "www.co.orange.tx.us/media/Road%20Bridge/Subdivision%20rules%20and%20regulations.pdf": {
+   "on": "2026-12-29",
+   "answer": "HTTP 403",
+   "at": "this address",
+   "url": "https://www.co.orange.tx.us/media/Road%20Bridge/Subdivision%20rules%20and%20regulations.pdf",
+   "to": "the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader)"
+  },
+  "www.co.presidio.tx.us/page/presidio.AnnexCourtroomCal": {
+   "on": "2026-12-29",
+   "answer": "HTTP 403",
+   "at": "this address",
+   "url": "https://www.co.presidio.tx.us/page/presidio.AnnexCourtroomCal",
+   "to": "the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader)"
+  },
+  "www.co.trinity.tx.us/page/trinity.CountyCourt": {
+   "on": "2026-12-29",
+   "answer": "HTTP 403",
+   "at": "this address",
+   "url": "https://www.co.trinity.tx.us/page/trinity.CountyCourt",
+   "to": "the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader)"
+  },
+  "www.co.trinity.tx.us/page/trinity.District.Court": {
+   "on": "2026-12-29",
+   "answer": "HTTP 403",
+   "at": "this address",
+   "url": "https://www.co.trinity.tx.us/page/trinity.District.Court",
+   "to": "the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader)"
+  },
+  "www.dallam.org": {
+   "on": "2026-12-29",
+   "answer": "a browser check",
+   "at": "this address",
+   "url": "https://www.dallam.org/DallamSD2025.pdf",
+   "to": "the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader)"
+  },
+  "www.deltacountytx.com/media/2476": {
+   "on": "2026-12-29",
+   "answer": "HTTP 403",
+   "at": "this address",
+   "url": "https://www.deltacountytx.com/media/2476",
+   "to": "the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader)"
+  },
+  "www.galvestoncountytx.gov": {
+   "on": "2026-12-29",
+   "answer": "HTTP 403",
+   "at": "its robots.txt",
+   "url": "https://www.galvestoncountytx.gov/robots.txt",
+   "to": "the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader)"
+  },
+  "www.guadalupetx.gov/page/Sanitation Inspector": {
+   "on": "2026-12-29",
+   "answer": "HTTP 403",
+   "at": "this address",
+   "url": "https://www.guadalupetx.gov/page/Sanitation Inspector",
+   "to": "the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader)"
+  },
+  "www.hayscountytx.gov": {
+   "on": "2026-12-29",
+   "answer": "HTTP 403",
+   "at": "its robots.txt",
+   "url": "https://www.hayscountytx.gov/robots.txt",
+   "to": "the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader)"
   },
   "www.hcuwcd.org": {
    "answer": "HTTP 406",
@@ -183,6 +352,20 @@
      "to": "the permit-register locator (fetch_district_permit_registers.py)"
     }
    ]
+  },
+  "www.johnsoncountytx.org": {
+   "on": "2026-12-29",
+   "answer": "HTTP 403",
+   "at": "its robots.txt",
+   "url": "https://www.johnsoncountytx.org/robots.txt",
+   "to": "the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader)"
+  },
+  "www.kaufmancounty.net": {
+   "on": "2026-12-29",
+   "answer": "a browser check",
+   "at": "this address",
+   "url": "https://www.kaufmancounty.net/DocumentCenter/View/9950/Subdivision-and-Land-Development-Regulations-12-2025",
+   "to": "the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader)"
   },
   "www.kimblecountygcd.org": {
    "answer": "HTTP 403",
@@ -207,6 +390,13 @@
     }
    ]
   },
+  "www.mclennan.gov": {
+   "on": "2026-12-29",
+   "answer": "HTTP 403",
+   "at": "its robots.txt",
+   "url": "https://www.mclennan.gov/robots.txt",
+   "to": "the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader)"
+  },
   "www.middlepecosgcd.org": {
    "answer": "HTTP 403",
    "at": "its robots.txt",
@@ -221,6 +411,20 @@
    "at": "its robots.txt",
    "url": "http://www.nrcs.usda.gov/robots.txt",
    "to": "the rule-document locator (build_district_rule_docs.py)"
+  },
+  "www.nuecesco.com": {
+   "on": "2026-12-29",
+   "answer": "HTTP 403",
+   "at": "its robots.txt",
+   "url": "https://www.nuecesco.com/robots.txt",
+   "to": "the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader)"
+  },
+  "www.parkercountytx.gov": {
+   "on": "2026-12-29",
+   "answer": "a browser check",
+   "at": "this address",
+   "url": "https://www.parkercountytx.gov/DocumentCenter/View/11380/SUBDIVISION-RULES-AND-REGULATIONS-OCTOBER-2024-PDF",
+   "to": "the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader)"
   },
   "www.pccd.org": {
    "answer": "HTTP 406",
@@ -252,6 +456,13 @@
     }
    ]
   },
+  "www.reevescounty.org": {
+   "on": "2026-12-29",
+   "answer": "HTTP 403",
+   "at": "its robots.txt",
+   "url": "https://www.reevescounty.org/robots.txt",
+   "to": "the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader)"
+  },
   "www.reevescountygcd.org": {
    "answer": "HTTP 403",
    "at": "its robots.txt",
@@ -273,6 +484,41 @@
    "at": "this address",
    "url": "https://www.thryv.com/client-privacy-policy/",
    "to": "the rule-document locator (build_district_rule_docs.py)"
+  },
+  "www.valverdecounty.texas.gov": {
+   "on": "2026-12-29",
+   "answer": "a browser check",
+   "at": "its home page",
+   "url": "https://www.valverdecounty.texas.gov/",
+   "to": "the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader)"
+  },
+  "www.vanzandtcounty.org/page/vanzandt.Emergency.Service.District1": {
+   "on": "2026-12-29",
+   "answer": "HTTP 403",
+   "at": "this address",
+   "url": "https://www.vanzandtcounty.org/page/vanzandt.Emergency.Service.District1",
+   "to": "the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader)"
+  },
+  "www.vanzandtcounty.org/page/vanzandt.septictank": {
+   "on": "2026-12-30",
+   "answer": "HTTP 403",
+   "at": "this address",
+   "url": "https://www.vanzandtcounty.org/page/vanzandt.septictank",
+   "to": "the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader)"
+  },
+  "www.wilcotx.gov": {
+   "on": "2026-12-29",
+   "answer": "HTTP 403",
+   "at": "its robots.txt",
+   "url": "https://www.wilcotx.gov/robots.txt",
+   "to": "the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader)"
+  },
+  "www.wilsoncountytx.gov/page/2262": {
+   "on": "2026-12-29",
+   "answer": "HTTP 403",
+   "at": "this address",
+   "url": "https://www.wilsoncountytx.gov/page/2262",
+   "to": "the polite reading of the counties' rule pages (2026-12-29 and 30, as records-reader)"
   }
  }
 }

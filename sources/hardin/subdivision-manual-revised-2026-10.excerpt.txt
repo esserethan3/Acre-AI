@@ -1,0 +1,104 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Hardin County Subdivision Manual, June 2024, revised October 2026
+Served at: https://www.hardincountytx.gov/upload/page/0115/docs/Hardin%20County%20Subdivision%20Manual%202026-4%20-%20Revised-2.pdf
+Read on:   2026-12-29: 55 pages, 1,022,739 bytes
+sha256:    775df16f78c0f21733b2d5bcec5e196527f26e3693a617411c9950847a230d03
+Not here:  everything else, among it the plat forms, the road specifications and the drainage rules.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 1 ------------------------------------------------------------
+  HARDIN COUNTY
+SUBDIVISION MANUAL
+       JUNE 2024
+      REVISED OCTOBER 2026
+
+---- page 5 ------------------------------------------------------------
+These Subdivision Regulations shall take effect immediately upon the adoption of a resolution of the Hardin
+County Commissioners Court and supersede all previous applicable subdivision regulations.
+
+---- page 9 ------------------------------------------------------------
+adjoining and deflected lines of the same street. Corner lots should be 25% larger than the minimum lot
+requirement.
+DOUBLE FRONTAGE LOT: A lot having two (2) or more of its non-adjoining property lines abutting upon a street
+or streets.
+FLAG LOT: a lot that abuts a street by means of a strip of land that does not comply with the requirements of this
+section for minimum lot width. The access for flag lots to the County Road must be a minimum of 30’ and on
+opposite sides of the parcel. Flag lots are limited to 2 per parcel and must meet the minimum lot size of 5,000 sq.
+ft.
+
+---- page 11 ------------------------------------------------------------
+SEWAGE SYSTEM: A system for collection, treatment and disposal of sewage, whether said system is a wastewater
+treatment plant permitted by the TCEQ (Texas Commission on Environmental Quality) or an OSSF (on-site sewage
+facilities) permitted by the Hardin County Environmental Health Department or the TCEQ.
+
+---- page 16 ------------------------------------------------------------
+2. A bond is required for the warranty period to begin. In lieu of the bond, an owner may deposit cash, a letter
+   of credit issued by a federally insured financial institution, or another acceptable financial guarantee. If a
+   letter of credit is used, it must list the sole beneficiary, the county judge of County, and be conditioned that
+   the owner of the tract of land to be subdivided will construct any roads or streets in the subdivision in
+   accordance with the Development Requirements, including the Subdivision Regulations adopted by the
+   commissioners' court and within a reasonable time set by the Court.
+
+[…]
+the penal amount of the bond. The term of the bond will continue for a period of at least 2 years in
+length, plus additional time to allow for at least 50% of the homes or buildings in the subdivision to be
+completed in compliance with the Development Requirements. Once the roads and drainage
+
+---- page 18 ------------------------------------------------------------
+Completion of Improvements
+The County reserves the right to conduct periodic inspections during all construction activities. Once
+construction is completed to satisfaction of the County Subdivision Designee, the property owner and/or
+developer's engineer shall request that the final plat be released for recordation.
+If an owner or developer desires to file the Plat prior to roads and drainage improvements being completed,
+then the owner or developer shall provide a bond of 150% of cost of all remaining roads, drainage elements
+and other improvements to be constructed as identified by the developer’s engineers. The developer will be
+responsible for any fees incurred during this process.
+
+---- page 19 ------------------------------------------------------------
+2. The 150% construction bond must be provided to the County. The bond will be held for a specified
+   warranty period which must be at least 2 years and until 50% of the homes are complete;
+
+[…]
+SECTION D. SMALL SUBDIVISIONS (MINOR PLAT)
+The County Engineer will recommend that the Court approve a small subdivision if:
+   1. The property owner and/or developer does not lay out streets, alleys, squares, parks, or other parts of
+      the tract intended to be dedicated to public use or for the use of purchasers or owners of lots fronting
+      on or adjacent to the street, alley, square, park, or other parts;
+   2. No more than four (4) parts result from the subdivision of a tract of land and each part is at least one (1)
+      net acre in area (i.e., easements do not count as part of tract). Subdivision of a tract of land resulting in
+      each parcel being 10 acres or more is exempt from the minor plat requirements if developer does not
+      lay out streets, alleys, squares, parks, or other parts of the tract intended to be dedicated to public use.
+
+   3. The original parcel to be divided cannot be the result of a division using the small subdivision process
+      within five (5) years from the date of application;
+   4. Each part has adequate, separate (not shared) access to a publicly-maintained road, with at least 50
+      feet of frontage along such County roads or follow the requirements set forth for frontage on state
+      highways and farm to market roads;
+
+---- page 31 ------------------------------------------------------------
+B1.1. For determining the area required for an on-site sewage facility, the minimum lot size shall be in
+accordance with the current regulations of the Texas Commission on Environmental Quality and Appendix
+E. Always use most stringent requirement when requirements contradict.
+B1.2. Minimum lot width requirements shall be in accordance with Appendix E.
+
+[…]
+B1.4. Lot Grading and Drainage Plan- for any subdivision with a lot in a floodplain or subdivisions of more than
+four lots with any lot that is less than 60’ wide, a lot grading plan shall be provided, including proposed lot
+grades, street grades, typical surface flow direction indicated either by arrows or contours, and existing grades
+and surface flow direction of adjoining properties. The Lot Grading and Drainage plan shall be prepared in
+
+---- page 48 ------------------------------------------------------------
+                          APPENDIX E: LOT REQUIREMENTS
+
+E1. LOT DIMENSIONS
+Minimum Lot size is 5,000 square feet. Lots with Curb and Gutter Streets shall be a minimum of 60 feet in
+width with 10’ side setback lines as measured at the front property line OR 50 feet in width with 5’ side setback
+lines providing a Lot Grading Plan. Lots with open ditch streets shall be a minimum of 60 feet in width with 10’
+side setback lines as measured at the front property line OR 50 feet in width with 5’ side setback lines
+providing a Lot Grading Plan.
+For determining the area required for an on-site sewage facility, the minimum lot size shall be in accordance
+with the current regulations of Texas Commission on Environmental Quality or with the requirements of any
+other agency responsible for issuing permits for on-site sewage disposal as may be designated by the Hardin
+County Commissioner’s Court. Drainage easements, beds and banks of wet weather creeks, bodies of water,
+and road widening easements shall not be included when calculating the lot area.

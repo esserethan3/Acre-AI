@@ -257,6 +257,15 @@ _BASIS_TEXT = {
                          "area inside a public right of way — every other "
                          "easement still counts toward it; this count divides "
                          "gross acreage, so it runs slightly high",
+    # Austin County's Volume I of December 2025 defines the word: "less those
+    # areas dedicated to public use such as streets and rights-of-way,
+    # floodplains, etc. Easements, however, shall be included in net acreage
+    # calculations." So easements count, which net_of_easements would deny, and
+    # floodplain does not, which net_of_public_row leaves out.
+    "net_of_public_row_and_floodplain":
+        "county measures this acre less streets, rights of way and floodplain, "
+        "and counts easements toward it; the flood share IS netted out of this "
+        "count, the streets are not, so it runs high",
     # Hunt says NET in its design standard and then declines to enumerate:
     # "a minimum of one (1) net acre of useable space in conformance with
     # Section 10.05 ... Section 13 ... TAC Title 30, Chapter 285; and TLGC

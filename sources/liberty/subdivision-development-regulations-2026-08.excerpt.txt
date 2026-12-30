@@ -1,0 +1,108 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Liberty County Subdivision and Development Regulations, revised August 2026 (adopted at the meeting of
+           August 11, 2026)
+Served at: https://www.libertycountytx.gov/upload/page/0129/docs/Liberty%20County%20Subdivision%20and%20Development%20Regulations%20PDF%20Document%20Revised%20August%202026%20with%20sigs.pdf
+Read on:   2026-12-29: 197 pages, 8,367,073 bytes
+sha256:    f74144600fe3bfa17531f60e4a45cbc21cae5615e755ca9e131f6b7fbd68859a
+Not here:  everything else, among it the design of roads and drainage, the flood rules, the forms and the page of
+           signatures.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 31 ------------------------------------------------------------
+(D)   Any division of land in which all of the lots in the Subdivisions are greater than ten
+      acres in area, and the Applicant does not lay out streets, alleys, parks, or other parts of
+      the tract for public or private use. To qualify for the exemption, each lot must have
+      direct physical access onto an existing public street or road, with adequate minimum
+      lot frontage to guarantee safe driveway spacing, sight distance, and reasonable
+      maintenance of road and drainage areas. This minimum lot frontage is generally
+      considered to be at least 100 linear feet. None of the lots shall meet the definition of a
+      Flag Lot.
+
+---- page 39 ------------------------------------------------------------
+                        Sub-Section 7 - Minimum Lot Setbacks
+All lots in subdivided property shall meet the following minimum requirements.
+
+(A)    Minimum sizes for lots to be served by an OSSF shall be determined based on the
+       requirements of Section 30.3.02. Lot widths and depths shall meet those requirements
+       at a minimum. Lots using an OSSF system and an individual water well shall not be
+       less than one acre in size and lots that use an OSSF and a centralized water system shall
+       not be less than ½ acre in size. All of these requirements shall be met in the lot sizing.
+       Lot sizes smaller than required herein will be considered on a case by case basis. The
+       Applicant shall submit a variance request in accordance with Section 10.8. Approval
+       shall only be given by the Commissioner’s Court upon recommendation by the
+       Department.
+
+---- page 57 ------------------------------------------------------------
+The following categories of subdivisions are not required to submit water and wastewater service
+engineering reports, subject to the inclusion of a plat note prohibiting further subdivision or re-
+subdivision for a period of five (5) years following the filing of the Final Plat:
+
+(A)    All subdivisions of five (5) lots or less in which all lots average at least two acres.
+
+(B)    All subdivisions of ten (10) lots or less in which all lots are larger than ten (10) acres.
+
+---- page 60 ------------------------------------------------------------
+30.3.01        Additional Information Required for Systems Using Individual
+               Private Water Wells
+
+In addition to the requirements outlined in Subsection 2.04, Applicants requesting approval to utilize
+one or more individual private water wells using Groundwater to serve the proposed development
+shall construct a test well located so as to be representative of the quantity and quality of water
+generally available from the supplying aquifer. Use of existing wells will be permitted if the wells
+
+---- page 61 ------------------------------------------------------------
+fully meet these regulations. Well analyses shall be performed by a Texas licensed professional
+engineer or Texas licensed professional geoscientist, qualified to perform the hydrogeological
+testing, geophysical well logging, and aquifer pump testing. The following information shall be
+
+[…]
+(B)    Describe the minimum lot sizing that will be required based on the design of a typical OSSF
+       system taking into account all applicable design items such as soil conditions for the subject
+       property. If potable water is to be provided by individual water wells, the report must include
+       minimum distances between water wells and OSSF spray fields or discharge fields in the
+       determination of minimum lot sizes, in accordance with 30 TAC Chapter 285 requirements.
+       Lots using an OSSF system and an individual water well shall not be less than one acre in size
+       and lots that use an OSSF and a centralized water system shall not be less than ½ acre in size.
+       All of these requirements shall be met in the lot sizing.
+
+---- page 67 ------------------------------------------------------------
+All private roadways qualifying as Regulated Roadways (Regulated Private Roadways) shall be
+designed and constructed in accordance with the standards in Subsection 7 of this Section for Public
+Roadways. All Regulated Private Roadways shall have a surface suitable for all-weather access to all
+
+---- page 68 ------------------------------------------------------------
+(C)    Lots within the development served by the Regulated Private Roadway shall have an average
+       size greater than five (5) acres.
+
+---- page 166 ------------------------------------------------------------
+60.3.01       Construction Security
+
+The Applicant shall post a Construction Security in the form of cash, surety bond, or
+irrevocable letter of credit in an amount equal to 100% of the estimated construction costs of
+
+---- page 167 ------------------------------------------------------------
+the streets, roads, and drainage improvements. The Commissioners Court must individually
+approve each application to post such Construction Security and the Construction Security shall
+remain in effect until the streets, roads, and all associated drainage improvements have been
+accepted by the County for maintenance at which time the Applicant shall post a Maintenance
+Security. Sample Construction Security forms are provided in Appendix H . The County shall
+
+---- page 169 ------------------------------------------------------------
+60.4.03.       Maintenance Security
+
+The Applicant or Permittee shall be responsible for all requirements set forth in these Regulations.
+The Maintenance Security shall be provided in an amount equal to 20% of the total construction
+costs of the public infrastructure and related improvements. The Maintenance Security shall cover
+all roads, drainage improvements, and any other improvement dedicated to the County. The
+Maintenance Security shall have a minimum term of two (2) years following the agreement by the
+County that the construction of improvements required for the development are complete and in
+accordance with the approved plans and specifications. The Maintenance Security shall begin on
+the date of the County acceptance that is evidenced by a letter of acceptance from the Department.
+
+---- page 170 ------------------------------------------------------------
+3.     The bond shall be conditioned upon construction or installation of public roads and
+       drainage facilities meeting the criteria established by Liberty County and upon
+       construction of facilities within the time stated on the plat, or on the document
+       attached to the plat for the subdivision, or within any extension of time granted by
+       the commissioners court.

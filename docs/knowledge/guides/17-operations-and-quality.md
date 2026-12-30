@@ -67,6 +67,8 @@ suites.
   process-name pattern, which matches the waiter itself).
 - `platform/bulk/water_freshness.py --check`, `python3 landspec.py` (stale and expiring rule facts),
   `platform/bulk/precision_audit.py`, `county_audit.py`, `acreage_audit.py`, `taxroll_audit.py`, `delinquency/cli.py status`.
+- `platform/bulk/check_county_sources.py --due 60` — are the documents behind the county rules that lapse next still
+  the ones that were read? Its answers keep the rules good or name what a person has to open (`docs/spec-freshness.md`).
 - `platform/bulk/field_dictionary.py` (→ `site-fields.md`), `gate_table.py` (→ `gates.md`), `plan_coverage.py` (→ the
   intake ledger block), `build_water_county_coverage.py`, `build_water_gaps.py`, `deeds_coverage.py`, `coverage_doc.py` —
   the generated documents, rewritten from the data so they cannot disagree with it.

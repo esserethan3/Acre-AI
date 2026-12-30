@@ -1,0 +1,68 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Goliad County Subdivision Regulations (no day of adoption in the text; the file was written on October 20,
+           2011 and changed on January 15, 2013)
+Served at: https://www.co.goliad.tx.us/upload/page/2568/Sub%20Regulations.pdf
+Read on:   2026-12-29: 26 pages, 334,555 bytes
+sha256:    7e4ef532e5d029c0438f05b5bb51326f14d7ba0dc0fdc4d0ad2a3a8a95d53dfc
+Not here:  everything else; the whole file is archived beside this one (subdivision-regulations-2011.pdf).
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 14 ------------------------------------------------------------
+9.1    The Goliad County Commissioners’ Court shall have the authority to grant
+variances from these Regulations when the public interest or the requirements of justice
+demands relaxation of the strict requirements of the rules.
+
+---- page 22 ------------------------------------------------------------
+B 1.   Lot Size
+
+B 1.1 Minimum lot size shall be two acres with a minimum paved street frontage of
+150’ for lots that have an individual water well and individual on-site sewage system.
+Drainage easements and road widening easements are to be excluded from the two-acre
+calculation. There shall be a 100-foot radius between the well and any on-site sewage
+system drain field. The Goliad County or other federal, state, or local laws or regulations
+may impose further lot restrictions.
+
+B 1.2 Minimum one acre lots with a minimum paved street frontage of 150’ a lot must
+have central water system provided by the Goliad County Water Supply Corporation or
+some other entity.
+
+---- page 24 ------------------------------------------------------------
+C 1. Applicability: This exhibit is applicable only if the water supply for a proposed
+residential subdivision is based on a groundwater supply, including individual water
+wells on individual lots. If expansion of an existing public water supply system or
+
+[…]
+C 4.2 Preparing the availability report: A developer of a platted proposed residential
+subdivision may be required to furnish a Groundwater Availability Report (GAR) to the
+Goliad County Commissioner’s Court (GCCC). The representations of the GAR will
+need to comply with the rules of GCGCD. The developer is to work with GCGCD in the
+preparation of this GAR. GCGCD will review the proposed plat and make
+recommendations as to well location and spacing, will provide groundwater availability
+based on total county consumption, will provide any existing data in the immediate area
+of the proposed residential subdivision as to water depths based on well logs and
+document any known quality issues. Depending on the size and density of the proposed
+subdivision, it may be necessary for the developer, at his cost, to engage the services of
+water engineering experts and to drill test wells to confirm the availability of adequate,
+good quality groundwater.
+
+---- page 25 ------------------------------------------------------------
+C 5. Exemptions: A subdivision of land may be exempted from preparing a
+Groundwater Availability Report (GAR) if it can be shown that:
+       1. Sufficient data as determined by GCGCD and approved by the GCGCD exists
+       from information on adjacent or like properties in the same area, or
+       2. The well or wells have been approved by GCGCD, or
+       3. The subdivision’s water source is supplied solely from surface water or
+rainwater catchments.
+
+[…]
+C 6. Density and Number of Lots: For a subdivision with lots utilizing a single private
+well and septic system, lots shall be no less than two (2) acres in size. Using a
+groundwater recharge of two (2) inches per year, and an average consumption of 500 to
+600 gallons of water per day for a private residence, the minimum subdivision density at
+full build-out including roads, easements, etc., is to be four (4) acres.
+
+[…]
+C 8. Approval Criteria: GCCC will not approve a final plat for a subdivision falling
+under the requirements of this exhibit unless a GAR, if required, has been reviewed and
+accepted by GCGCD. It must be the reasonable conclusion of the report that the fully

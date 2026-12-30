@@ -22,7 +22,7 @@ from dataclasses import dataclass, field
 
 from landlocation import score_location_full
 from landspec import (Parcel, Ownership, load, run_gates, yield_bound, walk_provenance,
-                      is_stale, attenuate, age_days, DEFAULT_TTL, _same_district)
+                      is_stale, attenuate, age_days, read_on, DEFAULT_TTL, _same_district)
 
 
 # ------------------------------------------------------------- strategies ----
@@ -865,7 +865,7 @@ def score_financial(county: dict, parcel: Parcel, yb: dict) -> SubScore:
     if old:
         pens.append(("no lot count" if ul is None
                      else "the lots are counted by the groundwater district's minimum alone")
-                    + f": the county's own rules were last read on {old.get('as_of')}, and lots are not counted by a "
+                    + f": the county's own rules were last read on {read_on(old)}, and lots are not counted by a "
                     f"reading older than {old.get('ttl_days', DEFAULT_TTL)} days")
     gross = parcel.gross_acres or 0.0
     if ul is not None and parcel.land_value and gross > 0:

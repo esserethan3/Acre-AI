@@ -63,9 +63,11 @@ import unicodedata
 from typing import Any, Iterator
 
 _ETL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "etl")
-if _ETL not in sys.path:                                  # this module is loaded by itself too, without app.py's path
-    sys.path.append(_ETL)
+for _p in (_ETL, os.path.dirname(os.path.dirname(_ETL))):
+    if _p not in sys.path:                                # this module is loaded by itself too, without app.py's path
+        sys.path.append(_p)
 import ccnprovider                                        # noqa: E402
+import landspec                                           # noqa: E402
 
 _ASKED = (os.environ.get("ACRE_PRESENTATION") or "").strip().lower()
 # Which presentation: the developer one ("developer"; "1", "on" and "true" still mean it) or its oilfield counterpart
@@ -2005,7 +2007,7 @@ def _lot_row(r: dict) -> dict:
     return {"water": r.get("water_source"), "sewer": r.get("sewer_source"), "path": _lot_path(r), "place": _where(r),
             "min_lot_acres": minimum, "density_divisor": divisor, "measured": _measured(r),
             "passage": _passage(pv.get("note") or r.get("note"), (minimum, divisor)),
-            "source": pv.get("source_url"), "as_of": pv.get("as_of"), "status": pv.get("status"), "says": says,
+            "source": pv.get("source_url"), "as_of": landspec.read_on(pv), "status": pv.get("status"), "says": says,
             "reading_open": bool(r.get("density_formula") and "Confirm" in str(r.get("note") or "")),
             "spares": r.get("spares_plats_up_to")}
 

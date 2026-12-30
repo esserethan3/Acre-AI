@@ -1,0 +1,49 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Lake Tawakoni Planning Commission, Zoning Ordinance (Hunt County)
+Served at: https://www.huntcounty.net/upload/page/0135/docs/Lake%20Tawakoni%20Planning%20Zoning%20Ordinance.pdf
+Read on:   2026-12-30: 89 pages, 4,136,063 bytes
+sha256:    d3dc449ef0933961b8548622ad9bbc64827dc317a4992de62cba6ea14f96a045
+Not here:  the minutes that are bound in, the other districts, the table of uses and the map, on which each tract's
+           district stands.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 2 ------------------------------------------------------------
+Passed and approved this the 23rd day of August, 2016.
+
+---- page 13 (5) ------------------------------------------------------------
+A Building Permit shall be applied for and issued by the Lake Tawakoni Planning Commission
+prior to the erection, alteration, or conversion of such building or land provided such construction
+or change is to be made in complete conformity to the provisions of this Ordinance.
+
+---- page 22 (14) ------------------------------------------------------------
+Lake Tawakoni Planning Area- The area designated in S.B. 753 as 5,000 feet within the
+project boundary line, defined as the 447 feet elevation line.
+
+---- page 34 (26) ------------------------------------------------------------
+2-701 -A- Agricultural (Land to be Developed)
+
+[…]
+It is anticipated that many "A" districts will be changed to other zoning classifications as the
+Lake Planning Area proceeds toward full development.
+
+[…]
+1. Minimum Lot Area - 3 acres
+
+---- page 35 (27) ------------------------------------------------------------
+2-702- E-2- Estate Development
+
+[…]
+1. Minimum Lot Area - 85,000 square feet
+
+---- page 37 (29) ------------------------------------------------------------
+2-703- SF-40- SINGLE FAMILY RESIDENCE
+
+[…]
+1. Minimum Lot Area - 40,000 square feet
+
+---- page 39 (31) ------------------------------------------------------------
+shore area development and in most cases, meets the half-acre requirement for septic tank
+
+[…]
+1. Minimum Lot Area - 20,000 feet

@@ -1,0 +1,114 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Callahan County Subdivision Regulations, approved and adopted by the Commissioners' Court on March 23, 2026
+Served at: https://www.callahancounty.org/upload/page/5109/docs/CountyClerk/2026%20SUBDIVISION%20REGULATIONS.pdf
+Read on:   2026-12-29: 26 pages, 585,781 bytes
+sha256:    a686ea56b84b32c80968e04477faf8fe2a28b99a91bf7c5866d5f356d34d7018
+Not here:  everything else, among it enforcement, variances, the plat checklists and the certificates.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 1 ------------------------------------------------------------
+   CALLAHAN COUNTY
+SUBDIVISION REGULATIONS
+
+       Approved and Adopted by the
+  Callahan County Commissioners’ Court
+             March 23, 2026
+
+---- page 5 ------------------------------------------------------------
+The sub-divider shall cause the execution of a bond to take place prior to the subdivision of the tract
+unless an alternative financial guarantee is provided. The bond must:
+   1. Be payable to the County Judge of Callahan County.
+   2. Be in the amount determined by the Commissioners’ Court to ensure proper construction of the
+      roads and streets in the subdivision.
+   3. Be executed with sureties as may be approved by the Court.
+   4. Be conditioned that the roads and streets will be constructed in accordance with the specifications
+      adopted by the Court and within a reasonable time as set by the Court.
+In lieu of the bond a sub-divider may deposit cash, a letter of credit issued by a federally insured financial
+institution, or another acceptable financial guarantee. If a letter of credit is used, it must:
+
+---- page 6 ------------------------------------------------------------
+                                        ARTICLE 4
+                                  EXCLUDED TRANSACTIONS
+The Division of a tract or tracts of land into two parcels within a two-year period by the same or different
+owners shall not be considered a subdivision as defined in this ordinance. The following types of
+transaction will not be considered a subdivision as defined in this ordinance; however, this list is not to be
+considered exclusive of similar transactions and is in addition to the general rules set out in this
+ordinance, to-wit:
+
+   1. Intra-family transfer.
+   2. Boundary line transaction.
+   3. Court ordered partitions.
+   4. Partitions between husband and wife, partners, stockholders or a corporation, and other types of
+      joint tenants.
+   5. Tracts over fifteen (15) acres in size regardless of number of tracts created
+   6. Transfer if rights-of-way or easements.
+
+[…]
+All subdivisions shall be submitted for Second Reading (Record Plat) within one (1) year after the date of
+the First Reading (Preliminary Plat) approval.
+
+---- page 7 ------------------------------------------------------------
+5.04 – PRELIMINARY PLAT FEE
+A Preliminary Plat Review fee of $500.00 shall be paid at the time of submission of the Preliminary Plat
+to the County Clerk.
+
+---- page 9 ------------------------------------------------------------
+6.01 – LOTS
+The size, width, depth, shape, and orientation of lots shall be appropriate for the area of the County in
+which the subdivision is located, and for the type of development and use contemplated.
+
+Minimum lot dimensions shall conform to the following conditions:
+
+   1) When the lot or tract shall contain both an on-site sewage facility and be a private water well, the
+      minimum lot size shall be ONE (1) ACRE.
+   2) When the lot or tract shall contain an on-site sewage facility and be served by a public water
+      supply, the minimum lot size shall be ONE-HALF (½) ACRE.
+   3) When the lot will have both community water and sewage systems, the area of the lot shall be at
+      least ONE-HALF (½) Acre.
+
+All size requirements shall be exclusive of easements and/or roadways.
+
+If the Subdivider chooses to plat lots with minimum lot size of 1 to 2.99 acres, they shall cause the cost of
+community water and sewage systems improvements to be included in the Guarantee of Performance to
+be posted with the County Judge. If the Subdivider chooses to plat lots of between 3 to 4.99 acres, they
+shall cause the cost of the community water system to be included in the Guarantee of Performance.
+
+---- page 10 ------------------------------------------------------------
+Well and septic Set Bank Lines shall be at least fifty feet (50') from the property lines on all sides and in
+every dimension. Lots of 1 to 2.99 acres shall have set back lines of twenty-five feet (25') from the right-
+of-way lines, and ten feet (10') from back and sides of property lines.
+
+[…]
+All roads and streets will not receive consideration for final approval by Commissioners’ Court until at
+least one (1) year after original construction of streets and roads is completed. In subdivisions in which
+insufficient development or building has taken place after the one-year period and where there has been
+insufficient use of the streets and roads to insure their stability, then such streets and roads will not be
+accepted by Commissioners’ Court until such time as there is sufficient development to insure street and
+road stability. Sufficient development shall be defined as fifty percent (50%) occupancy of the total lots or
+tracts within said subdivision.
+
+---- page 11 ------------------------------------------------------------
+8.02 – ROAD CONSTRUCTION SPECIFICATIONS.
+
+Street or roads as defined herein:
+
+       Minimum right of way                                     60 feet
+       Minimum crown width or roadway                           30 feet
+       Minimum width of base material                           28 feet
+       Minimum depth of compacted base material at crown        6 inches
+       Minimum height at crown                                  6 inches
+       Minimum height at shoulder                               6 inches
+       Minimum width of surface                                 22 feet
+
+---- page 13 ------------------------------------------------------------
+9.02 – SEWAGE DISPOSAL
+Before the process for individual lot On-Site Sewage Facilities (OSSF) can begin, owners proposing
+subdivisions using OSSFs for sewage disposal shall submit planning materials for these developments to
+the Designated OSSF Representative for Callahan County. The planning materials shall include an overall
+site plan, topographic map, 100-year flood plain map, soil survey, location of water wells, locations of
+easements as identified in Title 30, Texas Administration Code, Chapter 285.91 (10), and a complete
+report detailing the types of OSSFs to be considered and their compatibility with area-wide drainage and
+groundwater. A comprehensive drainage plan shall also be included in these planning materials. The
+Callahan County Commissioners’ Court and OSSF Representative will either approve or deny the
+planning materials, in writing, within 45 days of receipt.

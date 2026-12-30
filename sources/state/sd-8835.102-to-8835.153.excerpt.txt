@@ -1,0 +1,34 @@
+EXCERPT. Four sections of the Texas Special District Local Laws Code, whole, copied from the State's own print of the code.
+
+Served at: https://tcss.legis.texas.gov/resources/SD/htm/SD.8835.htm (the text behind https://statutes.capitol.texas.gov/Docs/SD/htm/SD.8835.htm)
+Read on:   2026-12-30: 18,476 bytes
+sha256:    56169250489d7d20c9701c60b55541bc580ed4b77eee048c3f2ff5e828817a5c (of the whole chapter as served that day)
+Not here:  the rest of chapter 8835, Brazos Valley Groundwater Conservation District (8835.004, its territory, stands in a file of its own).
+
+Sec. 8835.102. GROUNDWATER WELLS UNDER JURISDICTION OF RAILROAD COMMISSION.
+(a) In this section, "railroad commission" means the Railroad Commission of Texas.
+(b) A groundwater well drilled or operated in the district under a permit issued by the railroad commission is under
+the exclusive jurisdiction of the railroad commission and is exempt from regulation by the district.
+(c) Groundwater produced in an amount authorized by a railroad commission permit may be used in or exported from the
+district without a permit from the district.
+(d) To the extent groundwater production exceeds railroad commission authorization, the holder of the railroad
+commission permit:
+(1) must apply to the district for the appropriate permit for the excess production; and
+(2) is subject to the applicable regulatory fees.
+(e) Groundwater produced from a well under the jurisdiction of the railroad commission is generally exempt from water
+district fees. However, the district may impose either a pumping fee or an export fee on groundwater produced from an
+otherwise exempt mine well that is used for municipal purposes or by a public utility. A fee imposed by the district
+under this subsection may not exceed the fee imposed on other groundwater producers in the district.
+Added by Acts 2011, 82nd Leg., R.S., Ch. 70 (S.B. 1147), Sec. 1.03, eff. April 1, 2013.
+
+Sec. 8835.103. LIMITATION ON POWER OF EMINENT DOMAIN. The district does not have the power of eminent domain granted
+by Section 36.105, Water Code.
+Added by Acts 2011, 82nd Leg., R.S., Ch. 70 (S.B. 1147), Sec. 1.03, eff. April 1, 2013.
+
+Sec. 8835.152. AUTHORITY TO ISSUE BONDS AND NOTES. The district may issue bonds and notes under Subchapter F, Chapter
+36, Water Code, not to exceed $500,000 of total indebtedness at any time.
+Added by Acts 2011, 82nd Leg., R.S., Ch. 70 (S.B. 1147), Sec. 1.03, eff. April 1, 2013.
+
+Sec. 8835.153. LIMITATION ON AUTHORITY TO IMPOSE TAXES. The district does not have the authority relating to taxes
+that is granted by Sections 36.020 and 36.201-36.204, Water Code.
+Added by Acts 2011, 82nd Leg., R.S., Ch. 70 (S.B. 1147), Sec. 1.03, eff. April 1, 2013.

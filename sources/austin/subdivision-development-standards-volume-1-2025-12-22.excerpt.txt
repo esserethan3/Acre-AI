@@ -1,0 +1,144 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Austin County Subdivision and Development Regulations, Volume I: Subdivision & Development Standards
+           (effective December 22, 2025)
+Served at: https://newtools.cira.state.tx.us/upload/page/0130/01%20Vol.%2001%20Regulations%20Subdivision%20and%20Development%20Standards%2012.22.25.pdf
+Read on:   2026-12-29: 60 pages, 866,355 bytes
+sha256:    2c85de616867783cf129d4ea3fdc952c98f08ee5e4c231b89ed398abb2e0dd19
+Not here:  everything else, among it the application process, special districts, rental communities and the other
+           definitions.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 1 ------------------------------------------------------------
+AUSTIN COUNTY SUBDIVISION AND DEVELOPMENT
+               REGULATIONS
+
+                 VOLUME I
+  SUBDIVISION & DEVELOPMENT STANDARDS
+
+---- page 6 ------------------------------------------------------------
+(1)   These regulations shall become effective on December, 22th 2025 unless otherwise
+      indicated. Subsequent amendments and changes are found in the History Section of the
+      regulations.
+
+[…]
+(2)      These regulations shall be cumulative of all other orders of Austin County, Texas, and shall repeal
+         any of the provisions of said previous orders.
+
+---- page 13 ------------------------------------------------------------
+C.      PLAT NOT REQUIRED
+        (1)   The Austin County Commissioners' court may not always require a subdivision plat if, in its
+              determination, it meets one of the exemptions outlined in Section 232.0015. Exemptions to platting
+              shall be allowed only after a determination is made and found to be in the best interest of the County.
+              The division of property must still meet the minimum lot size requirements set forth in the
+              Austin County On-Site Sewage Facility Order, and shall meet the direct roadway access
+              requirements established (no easement access allowed).
+
+---- page 14 ------------------------------------------------------------
+Plat submittal requirements can be found in the Plat Application checklist. They shall include a groundwater
+availability certification as required in Section 232.0032 of the Texas Local Government Code and consultation
+with Bluebonnet Groundwater Conservation District (BGCD) for any proposed use of groundwater that falls within
+their jurisdiction. (PRELIMINARY GUIDANCE IS PROVIDED IN THE CHART BELOW)
+
+                              NO. OF LOTS                               GROUNDWATER CERTIFICATION REQUIRED
+                            More than 10 lots                                       Required
+           Less than 10 lots and not able to further subdivide                    Not Required
+        Less than 10 lots and able to further subdivide or part of
+                                                                                           Required
+                            the original tract
+
+[…]
+E.        PRELIMINARY PLAT
+          (1)   A preliminary plat shall be required for the following situations listed below and shall have
+                existing 2-foot contours in the drawing:
+                (i)     all new and proposed subdivisions with internal roads, or
+                (ii)    five (5) or more proposed lots located along an existing road.
+
+[…]
+(4)     Preliminary plats shall expire eighteen (18) months after approval if no civil plans or final plat are
+        submitted. Staff may approve a one-time extension of six (6) months upon written request by
+        the applicant.
+
+---- page 21 ------------------------------------------------------------
+A.      LOTS & STRUCTURES
+        (1)   Any property with the intention to develop, whether platted or not platted, shall meet the
+              requirements listed below.
+              (i)    Minimum size of lots will depend on these scenarios:
+                     (a)    Any property served by an approved/licensed public water supply and an on-site
+                            sewage facility (OSSF) shall be a minimum lot size of one (1) Net acre.
+                     (b)    Any property having an individual water supply well and an individual on-site
+                            sewage system (OSSF) shall have a minimum lot size of one (1) Net acre.
+                     (c)    For lots or developments not utilizing OSSF and having an approved alternative
+                            from the State or approved connection to a licensed sewer system and/or part of
+                            an approved special purpose district that has an approved sewer system, see
+                            Section V.
+
+                 (ii)    Any divided property shall front directly onto a public road or street. See Section I (D) (3)
+                         for compliance with current requirements for proposed developments/improvements or
+                         permit requests.
+
+                 (iii)   A lot being served by an OSSF shall have a minimum paved public street frontage of at least
+                         one hundred fifty (150) feet.
+                         (a)     The minimum street frontage on the turnaround of a cul-de-sac or for lots located
+                                 on a cul-de-sac, the paved street frontage requirement shall be a minimum of fifty
+                                 (50) feet wide measured by the chord length.
+
+                         (b)      At a minimum, lots served by an OSSF shall be one hundred fifty (150) feet in length
+                                  by one hundred fifty (150) feet in depth before a lot may narrow down. When a lot
+                                  narrows down, it shall be a minimum width of thirty (30) feet at its narrowest
+                                  point.
+
+                         (c)      Lots along privately-maintained (i.e., gated or not County-maintained) roads may
+                                  also be permissible if they meet the County’s Road frontage requirement and the
+                                  roads meet the County’s minimum road standards in effect at the time of approval.
+
+                 (iv)    Elevation certificates showing base flood elevations (BFE) are required for all lots within
+                         the 100-year floodplain, if 50% located in one hundred (100) feet of structure.
+
+                 (v)     Flag lots and reserve strips shall not be allowed.
+
+---- page 22 ------------------------------------------------------------
+(1)   Lots abutting any internal road(s) located within a subdivision and/or road(s) not classified as a
+      thoroughfare road as indicated on the County’s Master Thoroughfare Map shall require a
+      minimum front setback distance of twenty-five (25) feet from the property line and the location
+      of any new building or portion thereof shall not be within that setback line (TLGC 233.032).
+
+---- page 23 ------------------------------------------------------------
+(i)     When a proposed development fronts on a County or public road not listed on the
+        County’s Thoroughfare Plan, the developer shall dedicate for future public use, at least
+        thirty (35) feet on their portion from the centerline of such road to allow for
+        improvements to the public road. All fencing or other structures shall be removed out of
+        the dedicated area within 90 days of the development’s approval.
+
+---- page 25 ------------------------------------------------------------
+(i)    Connection to a community sewage disposal facility and system is preferred, where
+       possible, if the site location is less than 300 feet from that connection.
+
+---- page 33 ------------------------------------------------------------
+(2)      The bond amount shall be equal to one hundred percent (100%) of any and all contracts,
+         agreements, and bids for the construction of roads, streets, street signs, required drainage
+         structures, erosion control, and all other areas.
+
+---- page 35 ------------------------------------------------------------
+(1)  After completion and approved by the County, all required infrastructure (i.e., streets, roads,
+     signs, drainage ditches, erosion control measures, drainage structures/channels, and other items
+     included but not limited to the items found on the department’s bond checklist, etc). shall be
+     secured by the owner/developer or their project contractors for a minimum of two (2) years by
+     an approved maintenance bond or irrevocable letter of credit. The Commissioners Court may
+     require additional bonds with an additional timeframe, as needed, at the end of the initial 2-year
+     period to address areas that need further evaluation or attention.
+     (i)     The amount shall be one hundred percent (100%) of any and all contracts, agreements,
+             and bids for the construction of roads, streets, street signs, required drainage structures,
+             erosion control, and others, including but not limited to items found in the department’s
+             bond checklist and all other areas.
+
+---- page 48 ------------------------------------------------------------
+ACREAGE, GROSS
+The total acreage of a subdivision or lot, including areas dedicated to the public use such as streets and alley
+right of ways, floodplains, etc.
+ACREAGE, NET
+The total acreage of a subdivision or lot less those areas dedicated to public use such as streets and rights-of-way,
+floodplains, etc. Easements, however, shall be included in net acreage calculations.
+ACREAGE, USEABLE
+The amount of land suitable for the installation of OSSF facilities as authorized by TCEQ and/or Austin County
+regulations.

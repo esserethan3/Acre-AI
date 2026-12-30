@@ -1,0 +1,42 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Order Adopting Rules of Ellis County, Texas for On-Site Sewage Facilities (adopted February 6, 2024;
+           approved by TCEQ, March 28, 2024)
+Served at: https://www.co.ellis.tx.us/DocumentCenter/View/6592/Septic-Order-18211?bidId=
+Read on:   2026-12-30: 12 pages, 5,191,073 bytes
+sha256:    d6d07ff7be5db7cd3bdf2ba5f989737d175ddd15aa8993b50ce55751aa5d0087
+Not here:  everything else, among it TCEQ's letter and findings, the clerk's affidavit, the rules on maintenance and
+           the signatures.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 2 ------------------------------------------------------------
+4. The Ellis County Order regulating on-site sewage facilities was adopted on
+February 6, 2024.
+
+---- page 3 ------------------------------------------------------------
+Issued this date: March 28, 2024
+
+---- page 7 ------------------------------------------------------------
+That the County of Ellis, Texas wishing to adopt more stringent requirements for its OSSF Order, understands
+that the more stringent requirements in this Order take precedence over the corresponding TCEQ rule.
+
+---- page 8 ------------------------------------------------------------
+(a) To provide greater public health and safety protection, Ellis County shall require an application,
+permit fee, and inspection for construction, alteration, extension, or repair to a residential or
+commercial on-site sewage facility, regardless of the size of the tract of land.
+
+[…]
+(3) Planning materials for all OSSFs submitted to the Ellis County Department of
+Development or other department as authorized by the Ellis County Commissioners'
+Court shall be designed by a Registered Professional Sanitarian (RS) or a Professional
+Engineer (PE) for its review.
+
+[…]
+(b) Any tract of land utilizing on-site sewage facilities, whether subdivided from a larger tract or
+through the platting process, shall meet the following requirements:
+(1) Shall be a minimum of one (1) acre, if the property is/will be served by a public or private
+water supply, or;
+
+(2) If the property is to be served by a private water well, the property shall have a minimum
+of two (2) acres, or as approved by Prairielands Groundwater Conservation District
+(PGCD), provided it is a minimum of one (1) acre.

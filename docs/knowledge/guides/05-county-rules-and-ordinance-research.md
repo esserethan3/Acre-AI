@@ -7,9 +7,9 @@ this table. Sources: the spec itself, `landspec.py`, `platform/bulk/{rulesgate,o
 call_sheet,ordinance_requests,gate_table,ossf_agents}.py`, `docs/gap-closure-protocol.md`, `docs/spec-freshness.md`,
 `platform/docs/ordinance-queue.md`, `platform/docs/ordinance-requests.md`.
 
-## What is in it (spec 0.3.0-alpha, generated 2026-12-29)
+## What is in it (spec 0.3.0-alpha, generated 2026-12-30)
 
-**Coverage** (counted 2026-12-29): all 254 Texas counties. **154** stand on lot rules read from a county's or a
+**Coverage** (counted 2026-12-30): all 254 Texas counties. **154** stand on lot rules read from a county's or a
 groundwater district's own document, **6** on a local figure that is reported and not verified, and **94** on the 30 TAC
 285.4 state floor alone, each with its own order still unread and saying so (every yield there is an upper bound). The
 file's own first lines carry the same count, and a check in `test_etl.py` holds them to the entries.
@@ -77,16 +77,19 @@ min_lot_acres:
     note: >                        # the rule in the document's own words, its section, the file read
 ```
 
-Across the whole spec (counted 2026-12-29 with `landspec.walk_provenance`): **1,066 cited facts** — 705 VERIFIED, 358
-UNVERIFIED, 2 IN_FLUX, 1 NOT_APPLICABLE; 543 BLOCKING, 519 MATERIAL, 4 ADVISORY; sources mostly primary ordinances
-(516), state rules (240) and statutes (170). TTLs: 365 days (219 facts), 180 (54), down to 30 for fast-moving facts;
-the 777 without one lapse after 180 days too. `as_of` is the day the source was read, not the day the rule was adopted.
-`landspec.audit` flags 5 stale facts on that day, four of them the live readings of Hays' groundwater district. `platform/docs/gates.md` (copied as `ref-gates.md`) lists every cited
-node with its status, severity and document, county by county.
+Across the whole spec (counted 2026-12-30 with `landspec.walk_provenance`): **1,085 cited facts** — 725 VERIFIED,
+357 UNVERIFIED, 2 IN_FLUX, 1 NOT_APPLICABLE; 544 BLOCKING, 537 MATERIAL, 4 ADVISORY; sources mostly primary ordinances
+(532), state rules (240) and statutes (171). TTLs: 365 days (216 facts), 180 (54), down to 30 for fast-moving facts;
+the 799 without one lapse after 180 days too. `as_of` is the day the source was read, not the day the rule was
+adopted; the later day on which a program found the same document on the county's page stands beside it as `confirmed`
+once the file is loaded (183 facts), and is never written into the file. `landspec.audit` flags 5 stale facts on that
+day, four of them the live readings of Hays' groundwater district. `platform/docs/gates.md` (copied as `ref-gates.md`)
+lists every cited node with its status, severity and document, county by county.
 
 ### How the engine uses it (`landspec.py`)
 1. Loads the spec and reports its structural health.
-2. Ages every fact against its TTL and marks it STALE (`ACRE_TODAY` overrides the date for tests only).
+2. Ages every fact against its TTL, from the day it was read or the later day on which its document was found
+   unchanged, and marks it STALE (`ACRE_TODAY` overrides the date for tests only).
 3. Recomputes `ready_to_score` **from the provenance**, never trusting the stored flag.
 4. Runs a parcel through the gates and returns a yield **bound**.
 
@@ -126,9 +129,10 @@ individual well with septic?"*
 | `platform/bulk/ossf_agents.py` | The one statewide answer that does exist: whether a county is a TCEQ OSSF *authorized agent* (30 TAC 285.10). A county that is not one cannot have a septic rule stricter than the state's, so 285.4's figures are the operative law there. |
 | `platform/bulk/call_sheet.py` → `platform/docs/ordinance-call-sheet.md` | Every blocked county sorted by value leads, with the office to reach and the one question that settles it (county office phone numbers and emails as published). |
 | `platform/bulk/ordinance_requests.py` → `platform/docs/ordinance-requests.md` | One Public Information Act letter per blocked county (37 counties with 100+ leads, 12,813 leads together, as of 2026-09-06), plus the one-office route: a single request to TCEQ's Central File Room for every authorized agent's approved OSSF order. **Drafted, not sent** — nothing goes out without Ethan's go-ahead. |
+| `platform/bulk/check_county_sources.py` → `data/crawl/county_rule_checks.json` | Asks for the documents behind the blocking rules again and says of each whether it is still the file that was read, listed by its publisher beside nothing unread. Such a rule is good for another 180 days; the rest is for a person (`--list`). See `docs/spec-freshness.md`. |
 | `platform/bulk/gate_table.py` → `platform/docs/gates.md` | Every gate and cited node in one table. |
 | `docs/county-call-sheet.md` | The call script for verifying a county by phone. |
-| `sources/<county>/` | The governing documents as fetched (PDF + extracted text), 160 folders — e.g. `sources/blanco/subdivision-regs-2019-05-17.pdf` beside the 2024 DRAFT that is not law; since 2026-12-29 the passages used, as `NAME.excerpt.txt` (`sources/README.md`). |
+| `sources/<county>/` | The governing documents as fetched (PDF + extracted text), 161 folders — e.g. `sources/blanco/subdivision-regs-2019-05-17.pdf` beside the 2024 DRAFT that is not law; since 2026-12-29 the passages used, as `NAME.excerpt.txt` (`sources/README.md`). |
 
 ## Where things stand
 
@@ -136,7 +140,10 @@ individual well with septic?"*
   2026-08-26; Blanco closed when its adopted copy was found at a different path; Travis's 3 acres and its acreage ÷ 4
   were taken as holding together until the code itself was read on 2026-12-29: they stand side by side with an "or").
 - On 2026-12-29 the documents of 19 counties were read again in their editions in force, before their facts would have
-  lapsed together in January; what was found, and which counties still wait, is in `docs/spec-freshness.md`.
+  lapsed together in January.
+- On 2026-12-30 a program asked for the documents of the 115 publishers whose rules would have lapsed by March and
+  found 79 of them unchanged; the newer editions of twelve counties were read. 36 counties still wait for a person.
+  `docs/spec-freshness.md` tells what was found and which they are.
 - The 2026-09-09 batch put every remaining county on the state floor with its unread order named, so all 254 score —
   but **the 94 counties still there carry upper bounds**, labelled DO NOT BID until their order is read.
 - `platform/docs/ordinance-queue.md` (generated) counts the counties still on statutory floors and the value leads they
@@ -152,5 +159,6 @@ python3 platform/bulk/ordinance_probe.py Taylor       # candidate documents and 
 python3 platform/bulk/research_queue.py --md > platform/docs/ordinance-queue.md
 python3 platform/bulk/call_sheet.py --md > platform/docs/ordinance-call-sheet.md
 python3 platform/bulk/gate_table.py                   # rewrites platform/docs/gates.md
+python3 platform/bulk/check_county_sources.py --due 60   # are the documents behind these rules still the ones we read?
 python3 platform/bulk/ordinance_requests.py --list    # the counties, the office, the question (drafting only; sending needs Ethan)
 ```

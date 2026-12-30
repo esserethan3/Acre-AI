@@ -1,0 +1,94 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Ellis County Quality Growth Initiatives, Volume I, Subdivision & Development Standards (last updated May
+           26, 2026; effective June 1, 2026)
+Served at: https://www.co.ellis.tx.us/DocumentCenter/View/9529/Ellis-County-Quality-Growth-Initiatives-Volume-I---Subdivision-and-Development-Standards
+Read on:   2026-12-30: 66 pages, 509,778 bytes
+sha256:    26e243f715d6200310cef27482b569672ec3322a3b3123f8b23cc4bd1c7a1f77
+Not here:  everything else, among it the plat procedures, road standards, special districts, variances and
+           definitions.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 1 ------------------------------------------------------------
+               VOLUME I
+SUBDIVISION & DEVELOPMENT STANDARDS
+            last updated 05/26/2026
+              effective 06/01/2026
+
+---- page 13 ------------------------------------------------------------
+(2)     A subdivision plat is not required if it meets one of the exemptions outlined in Section
+        232.0015 (a) – (d) & (f) – (k) of the Texas Local Government Code. Plat exemptions mentioned
+        in Section 232.0015 (e) shall comply with Section VIII (D) of this section.
+        (i)    If at any time the applicable exemption ceases to meet statutory criteria, then the
+               platting requirements shall immediately apply.
+
+        (ii)    A Platting Exemption Affidavit shall be notarized, filed, and submitted to the
+                Department of Development to prove a property owner’s applicable exemption to
+                platting and follow the necessary procedures.
+
+---- page 22 ------------------------------------------------------------
+A.      LOTS & STRUCTURES
+        (1)   Any property with the intention to develop, whether platted or not platted, shall meet the
+              requirements listed below.
+              (i)    Minimum size of lots will depend on these scenarios:
+                     (a)   Any property served by an approved/licensed public water supply and an on-
+                           site sewage facility (OSSF) shall have a minimum lot size of one (1) acre in
+                           accordance with the adopted Septic Order.
+
+                        (b)      Any property having an individual water supply well and an individual on-site
+                                 sewage system (OSSF) shall have a minimum lot size of two (2) acres or as
+                                 approved by Prairielands Groundwater Conservation District, meet the road
+                                 frontage requirement listed in this section, and comply with all County OSSF
+                                 requirements.
+
+                        (c)      For lots or developments not utilizing OSSF and having an approved
+                                 alternative from the State or approved connection to a licensed sewer system
+                                 and/or part of an approved special purpose district that has an approved
+                                 sewer system, see Section V.
+
+                (ii)    Any divided property shall front directly onto a public road or street.
+
+                (iii)   A minimum paved public street frontage of at least one hundred fifty (150) feet upon
+                        the submittal of any development application (permit, plan, civil plans, etc.).
+                        (a)    The minimum street frontage on the turnaround of a cul-de-sac or for lots
+                               located on a cul-de-sac, the paved street frontage requirement shall be a
+                               minimum of fifty (50) feet wide measured by the chord length.
+
+                        (b)      At a minimum, lots shall be one hundred fifty (150) feet in length by seventy-
+                                 five (75) feet in depth before a lot may narrow down. When a lot narrows down,
+                                 it shall be a minimum width of thirty (30) feet at its narrowest point.
+
+---- page 35 ------------------------------------------------------------
+B.      PERFORMANCE BOND
+        (1)  Prior to construction and to ensure roads, streets, signs, and required drainage and drainage
+             structures are constructed in a timely manner, and in accordance with the terms and
+             specifications contained in these regulations, the owner, as described in Texas Local
+             Government Code, Section 232.004, shall file a Performance Bond, executed by a surety
+             company authorized to do business in the State of Texas, or irrevocable letter of credit and
+             made payable to the County Judge of Ellis County, Texas or their successor in office.
+
+        (2)     The bond amount shall be equal to one hundred percent (100%) of any and all contracts,
+                agreements, and bids for the construction of roads, streets, street signs, required drainage
+                structures, erosion control, and all other areas to be maintained by the County.
+
+[…]
+(3)     The bond shall be in full force and effect until all the following items have been completed:
+
+---- page 36 ------------------------------------------------------------
+C.      MAINTENANCE BOND
+        (1)  After completion of the items stated in Section B (3) above of all required infrastructure (i.e.,
+             streets, roads, signs, drainage ditches, erosion control measures, drainage
+             structures/channels, and other items, including but not limited to the items found on the
+             department’s bond checklist, etc). shall be secured by the owner, as described in Texas
+             Local Government Code, Section 232.004, for a minimum of two (2) years by an approved
+             maintenance bond. The Commissioners Court may require additional bonds with an
+             extended timeframe, as needed, at the end of the initial 2-year period to address areas
+             requiring further evaluation or attention.
+             (i)    The amount shall be one hundred percent (100%) of any and all contracts,
+                    agreements, and bids for the construction of roads, streets, street signs, required
+                    drainage structures, erosion control, and others, including but not limited to items
+                    found in the department’s bond checklist and all other areas to be maintained by the
+
+---- page 37 ------------------------------------------------------------
+(8)     Any proposed road to be privately-maintained may not require a maintenance bond as
+        described in this Section.

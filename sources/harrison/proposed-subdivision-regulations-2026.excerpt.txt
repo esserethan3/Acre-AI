@@ -1,0 +1,84 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Harrison County Subdivision Regulations, posted as “Proposed Revised_SubdivisionRegs for Adoption.pdf” (the
+           day of adoption left blank)
+Served at: https://www.harrisoncountytexas.gov/upload/page/0112/Proposed%20Revised_SubdivisionRegs%20for%20Adoption.pdf
+Read on:   2026-12-29: 112 pages, 747,649 bytes
+sha256:    198f706bbc8aac0b3a1fcd093189b7b21dbdbe06fb519bcfa34187eaf8b4925c
+Not here:  everything else, among it the application process, the design of roads, the appendices and the forms.
+Pages:     as the file counts them; the number printed on the page, where it has another, in brackets.
+
+---- page 1 ------------------------------------------------------------
+      Approved and Accepted by
+Harrison County Commissioners Court
+         On ________________, 2026
+
+---- page 7 (6) ------------------------------------------------------------
+A     Notwithstanding any provision to the contrary, these regulations apply to any
+      subdivision of land in Harrison County which divides the tract into two or more
+      parts to lay out:
+      1. A subdivision of the tract, including an addition;
+      2. Lots; or
+      3. Streets, alleys, squares, parks, or other parts of the tract intended to be
+         dedicated to public use.
+B     A division of a tract to which these regulations apply includes any division
+      regardless of whether it is made by using a metes and bounds description, or any
+      description of less than the whole tract, in a deed of conveyance, executory
+      contract, or by using any other method to transfer title.
+
+---- page 9 (8) ------------------------------------------------------------
+4   DEVELOPMENT TIERS
+    A   Any subdivision of land in the County established after the effective date of
+        these regulations will be classified as either a first-tier development or a second-
+        tier development.
+    B   A first-tier development is any subdivision of a tract of land that lays out a part
+        of the tract as streets, alleys, squares, parks, or other parts of the tract intended
+        to be dedicated to public use.
+    C   A second tier development is any subdivision of land that involves not more
+        than four (4) lots or tracts, with each lot or tract having direct frontage or side-
+        access to an existing, publicly maintained road or highway, and the developer
+
+---- page 10 (9) ------------------------------------------------------------
+does not propose to lay out, as a portion of the subdivision, any other internal
+streets, alleys, squares, parks, or other parts of the tract intended to be dedicated
+to public use; and there are no assessed drainage issues or FEMA 100-yr
+floodplains on the property.
+
+[…]
+       7. If OSSF is proposed for the Tier 2 subdivision, a certificate from the
+          Harrison County Designee stating that the subdivision plans comply with all
+          applicable TCEQ rules, including housing density requirements.
+E      All other requirements in these regulations are applicable to first-tier
+       developments, and not applicable to second-tier developments.
+
+[…]
+A      These regulations supersede any prior regulations of subdivisions adopted by the
+       Commissioners Court.
+
+---- page 12 (11) ------------------------------------------------------------
+10. Frontage - That portion of a lot which has direct contact to and is adjacent
+    with an existing public roadway for a distance of not less than sixty (60)
+    feet.
+
+---- page 16 (15) ------------------------------------------------------------
+A   A subdivision that will rely upon OSSF and water wells must comply with
+    TCEQ regulations and state law regarding the density of housing units.
+
+---- page 23 (22) ------------------------------------------------------------
+I   Each lot shall have a minimum frontage of not less than sixty (60) feet.
+
+---- page 31 (30) ------------------------------------------------------------
+5   DEADLINES FOR COMPLETION OF CONSTRUCTION
+    A   The Commissioners Court may specify that construction of infrastructure must
+        be started and completed within a reasonable time after the approval of an
+        application.
+    B   A deadline for completion may not exceed twenty-four (24) months and must be
+        specified by the Commissioner Court in its order granting or denying an
+
+---- page 32 (31) ------------------------------------------------------------
+A   In its order granting approval of a subdivision, the Commissioner Court shall
+    require a developer to provide a financial guarantee sufficient to cover the cost
+    of construction of all of the improvements to be constructed per the plat
+    application. A required financial guarantee may be by bond, letter of credit, or
+    deposit of cash for 100% of the estimated cost of construction estimated by the
+    engineer and attaching to the Plat Application.

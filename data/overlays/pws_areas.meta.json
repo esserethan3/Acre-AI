@@ -166,5 +166,5 @@
    "why": "no rings at the service, at full precision too"
   }
  ],
- "note": "PWSID is the TCEQ public water system id, NAME the system's name, ACTIVE TWDB's flag, SOURCE who drew the boundary, UPDATED when. Where a utility reports serving \u2014 never a will-serve, a capacity figure or a tap. Read at render time by pwsarea.py for the water-system line."
+ "note": "PWSID is the TCEQ public water system id, NAME the system's name, ACTIVE TWDB's flag, SOURCE who drew the boundary, UPDATED when (null where TWDB holds no date). Where a utility reports serving \u2014 never a will-serve, a capacity figure or a tap. Read at render time by pwsarea.py for the water-system line."
 }

@@ -10,10 +10,24 @@ bulk. A right authorized for 10,000 acre-feet that reported 200 in every year
 it filed is a different thing from one that reported 9,800, and until now the
 line could not tell them apart.
 
+A RIGHT IS ITS INSTRUMENT AND ITS NUMBER. Permits, certificates of adjudication,
+claims, certified filings and contracts are each numbered in a series of their
+own, so a row belongs to the right that its type code and its number name
+together (build_water_rights.key). And in the file before 1990 the number
+beside a permit's row is that of its APPLICATION; the permit's own stands in
+PermitNo. Until 2026-12-30 this store was kept by the bare number: 15,731
+rights were told as 7,097, each the sum of up to five that share nothing but
+the number. The files print the basin beside every row and the rights workbooks
+print it beside every right, so the reading is checked by it: a build stops
+where fewer than 98 % of the rows lie in their right's basin.
+
 WHAT IS KEPT AND WHAT IS NOT. Per right and year: the twelve monthly diverted
-amounts summed, the use code, whether TCEQ RECEIVED a report that year. Per
-right: the series, the latest report, the most in any year, the mean of the
-last five reports, and the authorized amount from the rights store beside it.
+amounts summed over its rows (one a use, and one a holder where it has several),
+the use code, whether TCEQ RECEIVED a report that year. Per right: the series,
+the latest report, the most in any year, the mean of the last five reports, and
+the authorized amount from the rights store beside it. A right that TCEQ's
+workbooks no longer list, most of them claims, filings and permits from before
+their adjudication under another number, is counted and left out.
 The holder's name columns (organisation, first, middle, last, prefix, suffix,
 owner), the facility name, the application number and the free-text remarks
 are dropped at the row, unread: a right is a public instrument and its holder
@@ -54,6 +68,9 @@ import argparse, collections, datetime as dt, json, os, sys
 
 import openpyxl
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_water_rights                                               # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RAW = os.path.join(ROOT, "data", "water", "raw", "water_rights_use")
 OUT = os.path.join(ROOT, "data", "water", "water_rights_use.json")
@@ -62,7 +79,7 @@ PUMPAGE = os.path.join(ROOT, "data", "water", "entity_pumpage.json")
 CONNECTIONS = os.path.join(ROOT, "data", "water", "pws_connections.json")
 BASE = "https://www.tceq.texas.gov/downloads/permitting/water-rights/"
 PAGE = "https://www.tceq.texas.gov/permitting/water_rights/wr-permitting/wrwud"
-VERSION = "wr-use-1"
+VERSION = "wr-use-2"
 FILES = (
     ("wr-water-use-data-pre1990.xlsx", "pre1990"),
     ("wr-water-use-data-1990through1999.xlsx", "1990_1999"),
@@ -72,28 +89,40 @@ MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", 
 # Column names per workbook, as the workbooks spell them; anything not named
 # here is never read.
 LAYOUT = {
-    "pre1990": {"no": "WRNo", "type": "WRType", "year": "Year", "use": "UseCode", "basin": "BasinCode",
-                "total": "TotalAmt", "consumed": "TotalConsumedAmt", "received": None,
+    "pre1990": {"no": "WRNo", "permit": "PermitNo", "type": "WRType", "year": "Year",
+                "use": "UseCode", "basin": "BasinCode",
+                "total": "TotalAmt", "received": None,
                 "months": tuple(f"{m}Amt" for m in MONTHS), "twdb": None},
-    "1990_1999": {"no": "Water Right Number", "type": "Water Right Type", "year": "Year", "use": "Use Code",
-                  "basin": "River Basin", "total": None, "consumed": None, "received": "Water Use Report Received?",
+    "1990_1999": {"no": "Water Right Number", "permit": None, "type": "Water Right Type",
+                  "year": "Year", "use": "Use Code",
+                  "basin": "River Basin", "total": None, "received": "Water Use Report Received?",
                   "months": ("Jan Diverted Amount", "Feb Diverted Amount", "March Diverted Amount", "April Diverted Amount",
                              "May Diverted Amount", "June Diverted Amount", "July Diverted Amount", "August Diverted Amount",
                              "Sept Diverted Amount", "Oct Diverted Amount", "Nov Diverted Amount", "Dec Diverted Amount"),
                   "twdb": "TWDB Acct No"},
-    "2000_2014": {"no": "WRNo", "type": "WRType", "year": "Year", "use": "UseCode", "basin": "BasinCode",
-                  "total": None, "consumed": None, "received": "WURReceived",
+    "2000_2014": {"no": "WRNo", "permit": None, "type": "WRType", "year": "Year",
+                  "use": "UseCode", "basin": "BasinCode",
+                  "total": None, "received": "WURReceived",
                   "months": tuple(f"{m}DivAmt" for m in MONTHS), "twdb": "TWDBAcctNo"},
 }
 # The columns that are DROPPED AT THE ROW and never read: a holder's name in
-# any of its parts, the facility, the application number, the remarks.
+# any of its parts, the facility, the remarks, the application's number.
 NEVER_READ = ("LastOrgName", "FirstName", "MiddleName", "Prefix", "Suffix", "OwnerName", "FacilityName",
               "Facility Name", "Last or Organization Name", "First Name", "Middle Name", "AppNo", "App Number",
-              "PermitNo", "WURRemarks")
+              "WURRemarks")
 # TCEQ's data dictionary for the water use files (read 2026-09-18).
 USE_CODES = {"1": "municipal/domestic", "2": "industrial", "3": "irrigation", "4": "mining", "5": "hydroelectric",
              "6": "navigation", "7": "recreation", "8": "other", "9": "recharge", "11": "domestic and livestock only",
              "13": "storage"}
+# Its type codes as the rights workbooks name the instruments, and its basin codes. A row of type 4 (returned or
+# withdrawn) or 5 (dismissed or rejected) is an application that became no right.
+INSTRUMENTS = {"1": "WRPERM", "2": "CL", "3": "CF", "6": "ADJ", "8": "WRTP", "9": "WSC"}
+BASINS = dict(enumerate((
+    "Canadian", "Red", "Sulphur", "Cypress", "Sabine", "Neches", "Neches-Trinity", "Trinity", "Trinity-San Jacinto",
+    "San Jacinto", "San Jacinto-Brazos", "Brazos", "Brazos-Colorado", "Colorado", "Colorado-Lavaca", "Lavaca",
+    "Lavaca-Guadalupe", "Guadalupe", "San Antonio", "San Antonio-Nueces", "Nueces", "Nueces-Rio Grande", "Rio Grande"),
+                        1))
+SAME_BASIN = 0.98
 LAST_N = 5
 OVER = 2.0      # reported more than twice the authorized diversion is flagged, never scaled
 # THE AUTHORIZED AMOUNT IS TODAY'S. A right adjudicated in the 1970s or amended
@@ -133,16 +162,22 @@ def read_workbook(path: str, key: str) -> tuple[list[dict], dict]:
     header = [str(c).strip() if c is not None else "" for c in next(it)]
     ix = {h: i for i, h in enumerate(header)}
     need = [lay["no"], lay["type"], lay["year"], lay["use"], lay["basin"]] + list(lay["months"])
-    need += [c for c in (lay["total"], lay["consumed"], lay["received"], lay["twdb"]) if c]
+    need += [c for c in (lay["permit"], lay["total"], lay["received"], lay["twdb"]) if c]
     missing = [c for c in need if c not in ix]
     if missing:
         raise SourceNotAsDeclared(f"{os.path.basename(path)}: columns missing {missing}; header is {header}")
-    rows, n, unusable = [], 0, 0
+    rows, n, unusable, no_right = [], 0, 0, 0
     for r in it:
         n += 1
         no, yr = r[ix[lay["no"]]], _year(r[ix[lay["year"]]])
         if no is None or yr is None:
             unusable += 1
+            continue
+        kind = str(r[ix[lay["type"]]] or "").strip()
+        if lay["permit"] and kind == "1":
+            no = r[ix[lay["permit"]]]                   # (an application's row: the permit that came of it, or none)
+        if kind not in INSTRUMENTS or not str(no or "").strip(" 0"):
+            no_right += 1
             continue
         months = [_num(r[ix[c]]) for c in lay["months"]]
         total = _num(r[ix[lay["total"]]]) if lay["total"] else None
@@ -153,15 +188,15 @@ def read_workbook(path: str, key: str) -> tuple[list[dict], dict]:
         else:
             received = total is not None
         rows.append({
-            "no": str(no).strip(), "type": str(r[ix[lay["type"]]] or "").strip(), "year": yr,
-            "use": str(r[ix[lay["use"]]] or "").strip().split(" ")[0], "basin": str(r[ix[lay["basin"]]] or "").strip(),
+            "right": build_water_rights.key(INSTRUMENTS[kind], no), "kind": INSTRUMENTS[kind], "year": yr,
+            "use": str(r[ix[lay["use"]]] or "").strip().split(" ")[0],
+            "basin": BASINS.get(int(_num(r[ix[lay["basin"]]]) or 0)),
             "diverted": (total if received else None), "received": received,
-            "consumed": _num(r[ix[lay["consumed"]]]) if lay["consumed"] else None,
             "twdb": (str(r[ix[lay["twdb"]]]).strip() if lay["twdb"] and r[ix[lay["twdb"]]] else None),
         })
     dropped = [c for c in NEVER_READ if c in ix]
-    return rows, {"file": os.path.basename(path), "rows": n, "unusable_rows": unusable, "columns_never_read": dropped,
-                  "sha256": _sha(path), "bytes": os.path.getsize(path)}
+    return rows, {"file": os.path.basename(path), "rows": n, "unusable_rows": unusable, "rows_of_no_right": no_right,
+                  "columns_never_read": dropped, "sha256": _sha(path), "bytes": os.path.getsize(path)}
 
 
 def _sha(path: str) -> str:
@@ -186,21 +221,25 @@ def build(out_path: str = OUT) -> dict:
         allrows.extend(rows)
         files.append(meta)
     flagged_no_positive = sum(1 for r in allrows if not r["received"] and r["diverted"])
-    # A (right, year) reported under two instrument types is one year of use
-    # on that right: the amounts are summed and the types recorded.
+    unlisted = {r["right"]: r["kind"] for r in allrows if r["right"] not in rights}
+    listed = [r for r in allrows if r["right"] in rights]
+    # THE JOIN IS CHECKED BY THE BASIN that either file prints for itself.
+    placed = [r["basin"] == rights[r["right"]]["basin"] for r in listed
+              if r["basin"] and rights[r["right"]].get("basin")]
+    if sum(placed) < SAME_BASIN * len(placed):
+        raise SourceNotAsDeclared(f"only {sum(placed):,} of {len(placed):,} rows lie in the basin of the right "
+                                  "they were read under: the type or number columns no longer mean what LAYOUT says")
     by_right: dict[str, dict[int, dict]] = collections.defaultdict(dict)
-    types: dict[str, set] = collections.defaultdict(set)
     uses: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
     twdb: dict[str, str] = {}
-    for r in allrows:
-        types[r["no"]].add(r["type"])
+    for r in listed:
         if r["use"]:
-            uses[r["no"]][r["use"]] += 1
+            uses[r["right"]][r["use"]] += 1
         if r["twdb"]:
-            twdb[r["no"]] = r["twdb"]
-        cur = by_right[r["no"]].get(r["year"])
+            twdb[r["right"]] = r["twdb"]
+        cur = by_right[r["right"]].get(r["year"])
         if cur is None:
-            by_right[r["no"]][r["year"]] = {"diverted": r["diverted"], "received": r["received"]}
+            by_right[r["right"]][r["year"]] = {"diverted": r["diverted"], "received": r["received"]}
         else:
             if r["diverted"] is not None:
                 cur["diverted"] = (cur["diverted"] or 0.0) + r["diverted"]
@@ -210,11 +249,8 @@ def build(out_path: str = OUT) -> dict:
     for no, years in by_right.items():
         series = {str(y): (round(v["diverted"], 3) if v["diverted"] is not None else None) for y, v in sorted(years.items())}
         reported = [(y, v["diverted"]) for y, v in sorted(years.items()) if v["diverted"] is not None]
-        e = rights.get(no)
-        auth = (e or {}).get("divert_af")
+        auth = rights[no].get("divert_af")
         rec: dict = {
-            "in_rights_store": e is not None,
-            "types_seen": sorted(types[no]),
             "uses_reported": {USE_CODES.get(k, f"code {k}"): n for k, n in uses[no].most_common()},
             "years_on_file": len(years),
             "years_with_a_report": len(reported),
@@ -222,7 +258,7 @@ def build(out_path: str = OUT) -> dict:
             "first_year_on_file": min(years), "last_year_on_file": max(years),
             "annual_diverted_af": series,
             "authorized_af": auth,
-            "wm_area": (e or {}).get("wm_area"),
+            "wm_area": rights[no].get("wm_area"),
             "twdb_account_no": twdb.get(no),
             # TCEQ's own link to the TWDB water use survey entity. The workbook
             # stored the account number as a number and dropped its leading
@@ -291,8 +327,11 @@ def build(out_path: str = OUT) -> dict:
             "use_codes": USE_CODES,
             "crosswalk": crosswalk,
             "counts": {
-                "rows": len(allrows), "rights": n_rights,
-                "rights_in_the_rights_store": sum(1 for r in per.values() if r["in_rights_store"]),
+                "rows": sum(f["rows"] for f in files), "rows_of_a_right": len(allrows),
+                "rows_of_the_rights_here": len(listed),
+                "rights": n_rights,
+                "rights_no_longer_listed": dict(collections.Counter(unlisted.values()).most_common()),
+                "rows_with_a_basin_from_both": len(placed), "rows_in_their_rights_basin": sum(placed),
                 "rights_with_at_least_one_report": len(with_rep),
                 "right_years_on_file": sum(r["years_on_file"] for r in per.values()),
                 "right_years_with_a_report": sum(r["years_with_a_report"] for r in per.values()),
@@ -304,10 +343,11 @@ def build(out_path: str = OUT) -> dict:
                 "share_of_authorized_max_recent_median": round(shares[len(shares) // 2], 3) if shares else None,
                 "share_of_authorized_max_recent_within_1": round(sum(1 for s in shares if s <= 1.0) / len(shares), 3) if shares else None,
                 "share_of_authorized_max_recent_within_1_2": round(sum(1 for s in shares if s <= 1.2) / len(shares), 3) if shares else None,
-                "rights_by_wm_area": dict(collections.Counter(r["wm_area"] or "not in the rights store" for r in per.values()).most_common()),
+                "rights_by_wm_area": dict(collections.Counter(
+                    r["wm_area"] or "not stated" for r in per.values()).most_common()),
                 "years_from": min(r["first_year_on_file"] for r in per.values()),
                 "years_to": max(r["last_year_on_file"] for r in per.values()),
-                "rights_in_store_with_no_use_row": sum(1 for k in rights if k not in per),
+                "rights_in_store_with_no_use_row": len(rights) - n_rights,
             },
             "what_this_is_evidence_of": (
                 "what a right's holder reported diverting, year by year, in the annual return TCEQ requires; "
@@ -320,6 +360,10 @@ def build(out_path: str = OUT) -> dict:
                 "a right reporting more than twice its authorized diversion is published as recorded and flagged: it is "
                 "either a non-consumptive right (cooling water reported as diverted against a consumptive authorization) "
                 "or a reporting error, and nothing here decides which"),
+            "key": "a right's instrument and number, as in water_rights.json (P a permit, C a certificate of "
+                   "adjudication); a permit's rows before 1990 by their PermitNo, since WRNo is the application's "
+                   "number there. Rights that TCEQ's workbooks no longer list are counted by instrument (TCEQ's "
+                   "codes) and left out",
             "withheld": "the holder's name in every column that carries one, the facility name, the application number and "
                         "the remarks are dropped at the row and never read",
         },
@@ -337,7 +381,9 @@ def main() -> None:
     ap.add_argument("--out", default=OUT, help=argparse.SUPPRESS)
     a = ap.parse_args()
     c = build(a.out)["counts"]
-    print(f"→ {a.out}: {c['rights']:,} rights ({c['rights_in_the_rights_store']:,} in the rights store), {c['rows']:,} rows "
+    print(f"→ {a.out}: {c['rights']:,} rights of the rights store "
+          f"({sum(c['rights_no_longer_listed'].values()):,} more no longer listed), {c['rows']:,} rows, "
+          f"{c['rows_in_their_rights_basin']:,} of {c['rows_with_a_basin_from_both']:,} in their right's basin, "
           f"{c['years_from']}–{c['years_to']}; right-years with a report {c['right_years_with_a_report']:,}, without "
           f"{c['right_years_without_a_report']:,}; since {c['recent_window_from']}: {c['rights_with_a_report_since_recent']:,} rights reporting, "
           f"{c['rights_reporting_over_twice_authorized_since_recent']} over twice authorized, max-share median "

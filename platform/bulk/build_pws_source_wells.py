@@ -89,37 +89,33 @@ def _f(v):
 
 def load_gwdb() -> tuple[dict, dict]:
     """({well: {...}}, {well: {latest level}}) from TWDB's groundwater database."""
-    import pandas as pd
-    w = pd.read_parquet(GWDB_WELLS, columns=["well", "county", "aquifer", "lat", "lon",
-                                             "well_depth_ft", "land_elev_ft"])
+    import pyarrow.parquet as pq
     wells = {}
-    for r in w.itertuples():
-        wells[str(r.well)] = {"county": r.county or None, "aquifer": r.aquifer or None,
-                              "lat": _f(r.lat), "lon": _f(r.lon),
-                              "depth_ft": _f(r.well_depth_ft), "land_elev_ft": _f(r.land_elev_ft)}
-    lv = pd.read_parquet(GWDB_LEVELS, columns=["well", "date", "depth_ft", "publishable", "questionable"])
-    lv = lv[lv["publishable"] == True]                                      # noqa: E712
+    cols = ["well", "county", "aquifer", "lat", "lon", "well_depth_ft", "land_elev_ft", "drilled"]
+    for b in pq.ParquetFile(GWDB_WELLS).iter_batches(columns=cols):
+        for r in b.to_pylist():
+            wells[str(r["well"])] = {"county": r["county"] or None, "aquifer": r["aquifer"] or None,
+                                     "lat": _f(r["lat"]), "lon": _f(r["lon"]), "depth_ft": _f(r["well_depth_ft"]),
+                                     "land_elev_ft": _f(r["land_elev_ft"]), "drilled": r["drilled"] or None}
     levels = {}
-    for r in lv.itertuples():
-        k = str(r.well)
-        d = _f(r.depth_ft)
-        # The date column is not uniformly a string: a missing date arrives as a
-        # float NaN, and comparing that to an ISO date raises rather than
-        # sorting wrong. A measurement with no date cannot be the latest one.
-        day = r.date if isinstance(r.date, str) else ""
-        if d is None or len(day) < 4:
-            continue
-        cur = levels.get(k)
-        if cur is None:
-            levels[k] = {"n": 1, "first": day, "last": day, "last_ft": d,
-                         "questionable": bool(r.questionable)}
-        else:
-            cur["n"] += 1
-            if day < cur["first"]:
-                cur["first"] = day
-            if day >= cur["last"]:
-                cur["last"], cur["last_ft"] = day, d
-                cur["questionable"] = bool(r.questionable)
+    cols = ["well", "date", "depth_ft", "publishable", "questionable"]
+    for b in pq.ParquetFile(GWDB_LEVELS).iter_batches(columns=cols):
+        for r in b.to_pylist():
+            # A measurement with no date cannot be the latest one.
+            k, d, day = str(r["well"]), _f(r["depth_ft"]), r["date"] or ""
+            if r["publishable"] is not True or d is None or len(day) < 4:
+                continue
+            cur = levels.get(k)
+            if cur is None:
+                levels[k] = {"n": 1, "first": day, "last": day, "last_ft": d,
+                             "questionable": bool(r["questionable"])}
+            else:
+                cur["n"] += 1
+                if day < cur["first"]:
+                    cur["first"] = day
+                if day >= cur["last"]:
+                    cur["last"], cur["last_ft"] = day, d
+                    cur["questionable"] = bool(r["questionable"])
     return wells, levels
 
 
@@ -172,6 +168,8 @@ def build() -> dict:
                 resolved += 1
                 blk = {"aquifer": g["aquifer"], "county": g["county"], "depth_ft": g["depth_ft"],
                        "land_elev_ft": g["land_elev_ft"]}
+                if g["drilled"]:
+                    blk["drilled"] = g["drilled"]
                 sep = separation_m(rec["lat"], rec["lon"], g["lat"], g["lon"])
                 if sep is not None:
                     blk["coord_separation_m"] = sep
@@ -213,7 +211,7 @@ def build() -> dict:
     ds = sorted(depth_pairs)
     ss = sorted(seps)
     meta = {
-        "version": "pws-source-wells-1",
+        "version": "pws-source-wells-2",
         "sources": {
             "tceq_sources": src.get("meta", {}).get("sources"),
             "twdb_gwdb": "data/gwdb/wells.parquet and levels.parquet (TWDB Groundwater Database)",
@@ -241,6 +239,8 @@ def build() -> dict:
             "wells_with_a_coordinate_from_both": len(ss),
             "coord_median_separation_m": ss[len(ss) // 2] if ss else None,
             "coord_within_1km_pct": share(sum(1 for x in ss if x <= 1000), len(ss)),
+            "wells_dated_by_twdb": sum(1 for v in systems.values() for w in v["wells"]
+                                       if (w.get("gwdb") or {}).get("drilled")),
             "disagreements_kept": "both figures are stored with the agency that published each; nothing is "
                                   "averaged and nothing is dropped",
         },

@@ -6941,6 +6941,12 @@ record cites by hash is on `main`.
   04:25 UTC. The push that merged it ran the full job, run 3875 (id 52678714756), from 04:25 to 04:43 UTC: every suite
   and the type check passed, in 18.1 minutes against the 21.4 of run 3873. The ETL suite took 7.7 of them, the portal's
   browser smoke 4.7 and the tenancy suite 1.2. The job ended 11.9 minutes inside its limit of 30.
+- *2026-12-30, #380:* small towns and every unread part of a search, `24a15897`. `checks.sh` passed in full, ending at
+  06:35 UTC, in 24.5 minutes and with 12,340 checks. Its smoke job, tests run 3876 (id 52695863113), passed every step
+  from 06:35 to 06:40 UTC, in 5.1 minutes, on its first attempt. #380 merged with a merge commit, `248a2b7f`, at 06:41
+  UTC. The push that merged it ran the full job, run 3877 (id 52696658887), from 06:41 to 07:02 UTC: every suite and
+  the type check passed, in 21.3 minutes against the 18.1 of run 3875. The ETL suite took 9.7 of them against 7.7, the
+  portal's browser smoke 5.1 and the tenancy suite 1.5. The job ended 8.7 minutes inside its limit of 30.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

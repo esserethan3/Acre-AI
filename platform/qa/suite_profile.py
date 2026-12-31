@@ -117,6 +117,7 @@ def say(d: dict, top: int = 30) -> str:
 
 
 def run(out_path: str, suite: str) -> None:
+    os.environ["ACRE_SUITE_RUNS"] = "1"                                   # the one long script (suite_runs.py)
     with open(suite, encoding="utf-8") as fh:
         source, n = marked(fh.read())
     code = compile(source, suite, "exec")

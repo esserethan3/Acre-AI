@@ -20,6 +20,15 @@ allowed to redistribute. See docs/data-licensing.md.
 from __future__ import annotations
 import os, sys, json
 
+# The suite is run as up to four runs side by side, where the machine has the processors and the memory: each takes a
+# stretch of the blocks below and, before it, the earlier blocks that the stretch needs (platform/qa/suite_runs.py).
+# ACRE_SUITE_RUNS=1 runs it as the one long script that it is.
+if __name__ == "__main__":
+    sys.path.insert(1, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "qa"))
+    import suite_runs                                                   # noqa: E402
+    del sys.path[1]
+    suite_runs.start(__file__)
+
 # Every directory tempfile.mkdtemp makes in this process is removed when it
 # ends: the suite makes dozens per run and each was left in /tmp, and a
 # session that runs the suites often filled the disk with them.
@@ -16493,7 +16502,10 @@ if os.path.exists(_drp):
                 if _n.startswith("fx.") and not _n.endswith(".zip"):
                     _z.write(os.path.join(_td15, _n), _n)
         _spec15 = dict(_bdr.SOURCES["bseacd_permits"], file="file://" + _zp)
+        os.makedirs(os.path.join(_td15, "data", "water"))
+        _root15, _bdr.ROOT = _bdr.ROOT, _td15                       # the builder unpacks the file under its ROOT
         _r15, _m15 = _bdr.shapefile_register(_spec15)
+        _bdr.ROOT = _root15
     check(len(_r15) == 2 == _m15["service_count"] == _m15["wells_carried"] and _r15[0]["county"] == "Hays" and _r15[0].get("county_by_position") is True and _r15[1]["county"] == "Travis"
           and _r15[0]["permit_class"] == "IPP Well" and _r15[0]["exempt"] == "Nonexempt" and _r15[0]["drilled_year"] == 2017 and _r15[1]["drilled_year"] is None and _r15[0]["depth_ft"] == 665.0 and _r15[1]["depth_ft"] is None
           and _r15[1]["use"] == "Irrigation" and all(k not in r for r in _r15 for k in ("well_locat", "permits_in", "driller_na")) and _m15["dropped_fields"] == ["well_locat", "permits_in", "driller_na"]
@@ -26260,16 +26272,19 @@ def _blank_a_partials_next(text: str) -> str:
 
 
 def _gap_refuses(mutate) -> str:
-    """Mutate gaps.yaml, run the builder, restore, and return the refusal text."""
+    """Run the builder on a changed copy of gaps.yaml, and return the refusal text. The file itself is left alone, since
+    another of the suite's runs side by side may be reading it (2026-12-31)."""
+    changed = _tempfile_tracked.mkstemp(suffix=".yaml")[1]
+    with open(changed, "w", encoding="utf-8") as fh:
+        fh.write(mutate(_orig))
+    real, _bwg.DECL = _bwg.DECL, changed
     try:
-        open(_declp, "w", encoding="utf-8").write(mutate(_orig))
-        try:
-            _bwg.build(_tmpmd, _tmpjs)
-            return ""
-        except SystemExit as e:
-            return str(e)
+        _bwg.build(_tmpmd, _tmpjs)
+        return ""
+    except SystemExit as e:
+        return str(e)
     finally:
-        open(_declp, "w", encoding="utf-8").write(_orig)
+        _bwg.DECL = real
 
 
 import yaml as _y_probe                                                   # noqa: E402
@@ -69043,6 +69058,16 @@ check(_held47[0]["tracts"] == {"48001950100": [31.97148, -95.55244, 186.606]}
 check(all(ok for _n, ok, _d in _bt47.consistency_checks() if _n.startswith("location")) and len(
     {d for n, _ok, d in _bt47.consistency_checks() if n.startswith("location")}) == 3,
       "the backtest's nearer, better schooled and better wired tract never scores less")
+
+
+# ---------------------------------------------------------------- the suite's runs side by side (2026-12-31)
+print("\nThe suite runs as several runs side by side, and every check of it once")
+sys.path.insert(0, os.path.join(_REPO, "platform", "qa"))
+import suite_runs as _sr48                                                    # noqa: E402
+del sys.path[0]
+check(_sr48.self_test(quiet=True) == 0,
+      "suite_runs.py's own checks hold on a suite written there: a run takes the earlier blocks that its own need, "
+      "three runs print what one prints, a fault in any of them is a failure, and so is a file changed in the tree")
 
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates

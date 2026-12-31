@@ -4000,8 +4000,7 @@ check("groundwater" in _sl.LINES and "parcel.gcd" in _sl.SITE_FIELDS and "parcel
       "the groundwater line is registered and its fields travel")
 # The precision audit repairs an invalid MultiPolygon part by part: a city whose annexation pieces
 # overlap covers a point inside any piece (as the stamping passes read it). make_valid on the whole
-# MultiPolygon turns each overlap into a hole — 170 of TxDOT's 1,227 city polygons self-intersect
-# this way, and the audit then called 161,475 correctly stamped parcels "outside" (2026-09-23).
+# MultiPolygon turns a piece that lies inside another into a hole.
 import importlib.util as _ilu_pa
 _paspec = _ilu_pa.spec_from_file_location("precision_audit", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk", "precision_audit.py"))
 _pa = _ilu_pa.module_from_spec(_paspec); _paspec.loader.exec_module(_pa)
@@ -62756,7 +62755,7 @@ def _met31(column, values, sentences, west=-97.15):
 # tracts at known distances, one never measured and one with nothing found in reach
 _got31 = _met31("parcel.highway_m", (500.0, 3218.0, 3219.0, 90000.0, "null"), (
     "within 2 miles of a highway", "no highway within 2 miles", "at least 2 miles from a highway",
-    "between 1 and 3 miles from a highway", "at least 20 miles from waco", "300 acres"))
+    "between 1 and 3 miles from a highway", "at least 20 miles from waco", "300 acres"), west=-97.17)
 check(list(_got31.values()) == [[1, 2], [3, 4, 5], [3, 4, 5], [2, 3], [4, 5], [1, 2, 3, 4, 5]],
       f"a berth lists the tracts beyond it and those with no figure, a reach those within it alone ({_got31})")
 _q31 = _cr31.parse("no highway within 2 miles, no hospital within 120 miles"); _l31 = " | ".join(_q31["understood"])
@@ -63070,12 +63069,12 @@ check(len(_names31) >= 1227 and _names31["salado"][2] < 5000 <= _names31["waco"]
       and _se31.county_of("salado") == "Bell" and [_cr31.parse(f"near {x}, Texas")["circle"] for x in (
           "Oak Ridge", "Nowhereville")] == [None, None],
       f"every city and town of the layer has its place, {len(_names31):,} of them")
-# thirteen tracts six miles apart, the seventh in Waco
+# thirteen tracts six miles apart, the seventh in Waco, half a mile east of its middle
 _got31 = _met31("county", [f"'{c}'" for c in ["Coryell"] * 3 + ["McLennan"] * 7 + ["Limestone"] * 3], (
     "300 acres near Waco", "west of Waco", "far east of Waco", "300 acres 5 to 10 miles east of Waco",
     "within 6 miles of Waco or 3 miles of Hallsburg", "Limestone County or Waco", "near Waco in Limestone County",
     "near Waco in Coryell County", "eastern half of Limestone County", "300 acres not near Waco"), west=-97.88)
-check(list(_got31.values()) == [[*range(3, 12)], [3, 4, 5, 6, 7], [*range(1, 14)], [8], [6, 7, 8, 9],
+check(list(_got31.values()) == [[*range(3, 12)], [3, 4, 5, 6], [*range(1, 14)], [8], [6, 7, 9],
                                 [*range(3, 14)], [11], [3], [13], [*range(1, 14)]],
       f"...and lists the tracts within 25 miles of it, on its side, or in a county that would do as well ({_got31})")
 _t31 = [t.label for q in ("Waco or Bell County", "within 9 miles of Waco or 3 miles of Hallsburg", "SW of Waco")
@@ -68051,6 +68050,131 @@ check(_whole42 - _shown42 == _whole42 & _hidden42 and len(_whole42 & _hidden42) 
 _day42.__exit__(None, None, None)
 import shutil as _sh42
 _sh42.rmtree(_dir42, ignore_errors=True)
+
+
+# ---------------------------------------------------------------- holes in the areas of the maps (2026-12-30)
+import math as _ma43
+import tempfile as _tmp43
+import shapely as _sh43
+import city_bulk as _cb43
+import criteria as _cr43
+import drivetime_bulk as _dt43
+import landoverlay as _lo43
+import landtax as _lt43
+import precision_audit as _pa43
+import roll_page as _rp43
+import sentence as _se43
+from tx_geom import with_holes as _with43
+
+print("\nholes in the areas of the maps: land that a town surrounds is not the town's")
+
+
+def _feats43(name):
+    with open(os.path.join(_REPO, "data", "overlays", name + ".geojson"), encoding="utf-8") as fh:
+        return json.load(fh)["features"]
+
+
+# An ArcGIS server writes each hole of a shape in several pieces as a polygon of its own (tx_geom.with_holes).
+_towns43 = {f["properties"]["NAME"]: f for f in _feats43("cities")}
+_left43 = [(name, f["properties"].get("NAME") or f["properties"].get("SPECIES"))
+           for name in ("cities", "electric_territories", "critical_habitat", "npl_sites")
+           for f in (_towns43.values() if name == "cities" else _feats43(name))
+           if (_g43 := f["geometry"])["type"] == "MultiPolygon"
+           and [len(p) for p in _with43(_g43["coordinates"])] != [len(p) for p in _g43["coordinates"]]]
+check(len(_towns43) > 1200 and not _left43,
+      f"no layer keeps a hole as land of its own ({len(_left43)}: {_left43[:3]})")
+_pieces43 = lambda name: [_sh43.Polygon(p[0], p[1:]) for g in [_towns43[name]["geometry"]]
+                          for p in ([g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"])]
+_inner43 = {}                                              # a place inside each of these towns that others surround
+for _name43 in ("Alamo Heights", "Terrell Hills", "Olmos Park", "Castle Hills", "Bellaire", "West University Place",
+                "Highland Park", "University Park", "Rollingwood", "Westover Hills"):
+    _at43 = _sh43.make_valid(max(_pieces43(_name43), key=lambda g: g.area)).representative_point()
+    _inner43[_name43] = (_at43.x, _at43.y)
+_ov43 = _lo43.Overlays()
+_said43 = {n: [p["NAME"] for p in _ov43.hits(y, x, "cities")] for n, (x, y) in _inner43.items()}
+_two43 = {n: v for n, v in _said43.items() if v != [n]}
+check(not _two43, f"a town inside another one's limits is that town alone ({_two43 or len(_said43)})")
+_hole43 = _sh43.make_valid(max((_sh43.Polygon(h) for p in _pieces43("Houston") for h in p.interiors),
+                               key=lambda g: g.area))
+_in43 = _hole43.representative_point()
+_x43, _y43 = zip(*_inner43.values(), (_in43.x, _in43.y))
+_stamps43 = _cb43.CityIndex(list(_towns43.values()), 31.0).classify(_x43, _y43)
+check([s[0] for s in _stamps43] == [{n} for n in _inner43] + [None] and (_stamps43[-1][1] or [""])[0] == "Houston"
+      and not _ov43.hits(_in43.y, _in43.x, "cities") and _hole43.area * 111.32 ** 2 * 0.86 > 200,
+      f"  so the pass stamps it, and what no town has annexed is in none, but in the reach of the one round it "
+      f"({_stamps43[-1]})")
+with _tmp43.TemporaryDirectory(prefix="holes43-") as _dir43:
+    _ring43 = lambda x0, y0, x1, y1: [[x0, y0], [x0, y1], [x1, y1], [x1, y0], [x0, y0]]            # clockwise
+    with open(os.path.join(_dir43, "cities_full.geojson"), "w", encoding="utf-8") as _fh43:
+        json.dump({"features": [{"properties": {}, "geometry": None}, {
+            "properties": {"CITY_NM": "Made"}, "geometry": {"type": "MultiPolygon", "coordinates": [
+                [_ring43(0, 0, 9, 9)], [_ring43(3, 3, 6, 6)[::-1]], [_ring43(4, 4, 5, 5)],
+                [_ring43(8, 8, 12, 12)]]}}]}, _fh43)
+    _full43 = _pa43.source_features("cities", _dir43)
+_made43 = _pa43.repair(_full43[0][1])
+check(len(_full43) == 1 and [bool(_made43.covers(_sh43.Point(*p))) for p in (
+          (1, 1), (3.5, 3.5), (4.5, 4.5), (8.5, 8.5), (11, 11), (13, 13))] == [True, False, True, True, True, False],
+      "the precision audit reads the source the same way: a hole is none of the town, an island in it is, and where "
+      "two pieces overlap it is the town once")
+# ---- where a town's middle lies: at the middle of its land, not of the corners of its line
+_sq43 = lambda x0, y0, x1, y1: [[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]
+_made43 = {
+    "a square": ("Polygon", [_sq43(0, 0, 4, 4)], (2, 2)),
+    "one with many corners at one end": ("Polygon", [[[0, 0], [4, 0], [4, 4], *([4 - i / 10, 4] for i in range(1, 20)),
+                                                      [0, 4], [0, 0]]], (2, 2)),
+    "drawn the other way, and not closed": ("Polygon", [_sq43(0, 0, 4, 4)[:0:-1]], (2, 2)),
+    "with its western half a hole": ("Polygon", [_sq43(0, 0, 4, 4), _sq43(0, 0, 2, 4)], (3, 2)),
+    "in two pieces": ("MultiPolygon", [[_sq43(0, 0, 1, 1)], [_sq43(10, 0, 12, 2)]], (8.9, 0.9)),
+    "a line": ("MultiPolygon", [[[[7, 8], [9, 8], [7, 8]]]], (7, 8))}
+_got43 = {n: _se43.land_middle({"type": t, "coordinates": c}) for n, (t, c, _) in _made43.items()}
+check(all(max(abs(a - b) for a, b in zip(_got43[n], at)) < 1e-9 for n, (_, _, at) in _made43.items()),
+      f"the middle of an area is that of its land: each piece counts by its size, a hole for nothing ({_got43})")
+_miles43 = lambda a, b: _ma43.hypot((a[0] - b[0]) * _ma43.cos(_ma43.radians(a[1])), a[1] - b[1]) * 69.05
+_mid43 = {n: _sh43.make_valid(_sh43.from_geojson(json.dumps(f["geometry"]))).centroid for n, f in _towns43.items()}
+_off43 = {n: round(_miles43(_se43.places()[n.lower()], (c.x, c.y)), 2) for n, c in _mid43.items()}
+_far43 = {n: d for n, d in _off43.items() if d > 0.01}
+_corner43 = {n: _miles43(_se43.places()[n.lower()], [sum(q[i] for q in _c43) / len(_c43) for i in (0, 1)])
+             for n in ("Dallas", "Corpus Christi", "Houston")
+             if (_c43 := [q for p in _pieces43(n) for q in p.exterior.coords])}
+check(len(_off43) > 1200 and len(_far43) <= 2 and max(_far43.values(), default=0) < 1 and 7 < _corner43["Dallas"] < 9
+      and 12 < _corner43["Corpus Christi"] < 13 < 13 + _corner43["Houston"],
+      f"  every town's is where a geometry library has it, but {_far43}, whose drawings cross themselves; the mean of "
+      f"the corners lay miles off ({ {n: round(d, 1) for n, d in _corner43.items()} })")
+with open(os.path.join(_REPO, "data", "facilities", "tax_rates.json"), encoding="utf-8") as _fh43:
+    _tax43 = json.load(_fh43)
+_county43 = {code: name for name, code in _tax43["county_code"].items()}; _filed43 = {}
+for _unit43, (_name43, _) in _tax43["units"].items():
+    if _unit43.endswith("-03"):
+        _filed43.setdefault(_lt43._norm(_name43), set()).add(_county43.get(_unit43[:3]))
+_one43 = {n: "".join(_filed43[_lt43._norm(n)]) for n in _towns43 if len(_filed43.get(_lt43._norm(n), ())) == 1}
+_plain43 = lambda name: name.replace(" ", "").lower()
+_not43 = [n for n, c in _one43.items() if _plain43(_se43.county_of(n.lower())) != _plain43(c)]
+check(len(_one43) > 1050 and len(_not43) <= 15 and not {"Dalhart", "Schertz", "Portland", "Gladewater"} & {*_not43},
+      f"  it lies in the county that the State files the town's taxes under for {len(_one43) - len(_not43):,} of "
+      f"{len(_one43):,} towns, Dalhart, Schertz, Portland and Gladewater among them")
+_box43 = (-98.0, 30.9, -97.2, 31.3)
+_roads43 = _dt43.targets_in(_box43)["town"]
+check(sorted(_roads43) == sorted(v[:2] for v in _se43.places().values() if v[2] >= 5000
+                                 and _box43[0] <= v[0] <= _box43[2] and _box43[1] <= v[1] <= _box43[3])
+      and {_se43.places()[n][:2] for n in ("temple", "killeen", "belton")} <= {*_roads43}
+      and [x[2] for x in _rp43.load_cities() if x[:2] == _se43.places()["dallas"][:2]] == ["Dallas"],
+      f"  the drive to a town and the map of the changing rolls take the same points ({len(_roads43)} round Temple)")
+_ask43 = {t: _cr43.parse(t) for t in ("within 30 miles of Dallas", "west of Dallas", "within 9 miles of Waco or Dallas",
+                                      "between Waco and Dallas", "300 acres at least 10 miles from Dallas")}
+def _older43(p):
+    """The profile as one kept it whose reader measured from 0.1 degree east of Dallas."""
+    x, y = _se43.places()["dallas"][:2]; hit = lambda v: [round(a + 0.1, 5) if a == x else a for a in v]
+    return {**p, **{k: [hit(v) for v in p[k]] for k in ("near_any", "away_from", "sides") if p[k]},
+            **({"circle": hit(p["circle"])} if p["circle"] else {}),
+            **({"bbox": [p["bbox"][0] + 0.1, *p["bbox"][1:]]} if p["bbox"] else {})}
+_moved43 = {t: _cr43.read_otherwise(_older43(p), p) for t, p in _ask43.items()}
+_by43 = lambda far: _cr43.read_otherwise({**_ask43["west of Dallas"], "sides": [
+    [a, b, c + far, d] for a, b, c, d in _ask43["west of Dallas"]["sides"]]}, _ask43["west of Dallas"])
+check(all(re.fullmatch(r"distances to the places that it names run from the middle of their land now, up to 5\.[89] "
+                       r"miles from the points used before", v) for v in _moved43.values())
+      and not _by43(0.0008) and _by43(0.001).endswith(", up to 0.1 miles from the points used before")
+      and not any(_cr43.read_otherwise(json.loads(json.dumps(p)), p) for p in _ask43.values()),
+      f"a kept search whose words ask for the same says that it is measured from another point ({_moved43})")
 
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates

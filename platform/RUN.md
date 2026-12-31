@@ -506,6 +506,7 @@ python3 platform/etl/calibration_score.py --key contacts/Llano_calibration_key.j
 python3 platform/bulk/intake_chain.py --status      # per-pass counts and the failures
 python3 platform/bulk/intake_chain.py --counties Wise --passes soil,flood   # one county
 python3 platform/bulk/intake_chain.py --redo flood,floodzones,ble   # once, after 2026-11-08: FEMA's mapped area is read from its zones, not the panel rectangles (water-evidence.md, "FEMA's mapped area"), so every county's flood stamps are re-made; ble is the new pass for FEMA's Base Level Engineering estimate where FEMA has no digital map
+python3 platform/bulk/intake_chain.py --redo city,designations,drivetime   # once, after 2026-12-30: a hole in a town's limits is no land of the town (tx_geom.with_holes), so 184,517 of the State's parcels leave a town, 68,501 of them for the town that they are in; and the drive to a town ends at the middle of its land (sentence.land_middle); then build_index.py --all --redo --strategy-scores
 python3 platform/bulk/intake_chain.py --compress    # gzip every finished county in place
 python3 platform/bulk/explain_parcel.py --county Llano --apn 20838-000-0020-1   # every row, one parcel
 ```

@@ -21,7 +21,7 @@ import os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from tx_geom import (simplify_geometry, ring_area_m2, bbox, count_points,  # noqa: E402
-                     thin_props, _dp)
+                     thin_props, with_holes, _dp)
 import build_tx_map as b                                                   # noqa: E402
 
 _fails = []
@@ -80,6 +80,38 @@ check(len(g["coordinates"]) == 1, "a sub-tolerance hole is dropped, the parcel i
 check(simplify_geometry({"type": "Polygon", "coordinates": [square(-98, 30, 0.00001, 4)]},
                         20, min_area_m2=400) is None,
       "a sliver below --min-area is dropped entirely")
+# An ArcGIS server can write each ring of a shape of several pieces as a polygon of its own, its holes too. The rings
+# round land run one way and the holes the other.
+back = lambda ring: ring[::-1]                              # noqa: E731
+town, park, isle = square(-98, 30, 0.1), back(square(-97.98, 30.02, 0.05)), square(-97.96, 30.04, 0.01)
+piece, stray, pond = square(-97, 30, 0.02), back(square(-96, 30, 0.01)), back(square(-96.995, 30.005, 0.005))
+esri = {"type": "MultiPolygon", "coordinates": [[park], [pond], [town], [isle], [piece], [stray]]}
+g = simplify_geometry(esri, 0)
+assert g is not None
+check([[r[0] for r in p] for p in g["coordinates"]] == [
+          [town[0], park[0]], [isle[0]], [piece[0], pond[0]], [stray[0]]],
+      "a hole written as a piece stands in the polygon round it; an island in it, and a piece that merely runs the "
+      "other way, stay land")
+turned = [[back(r) for r in p] for p in esri["coordinates"]]
+check([[back(r) for r in p] for p in with_holes(turned)] == [[town, park], [isle], [piece, pond], [stray]],
+      "whichever way the land runs")
+edge = back(square(-98, 30, 0.015))                         # it shares a corner of the town's own line
+check(with_holes([[town], [edge]]) == [[town, edge]] and with_holes([[edge], [town, park]]) == [[town, park, edge]],
+      "a hole that touches the line round it is one too")
+inner = back(square(-97.975, 30.025, 0.02))
+check(with_holes([[town, park], [inner]]) == [[town, park], [inner]] and with_holes([[town], [park, isle]]) == [
+          [town], [park, isle]] and with_holes([[town], [piece]]) == [[town], [piece]] and with_holes([]) == [],
+      "what lies in a hole already, or holds one itself, is left as it is")
+check(with_holes([[square(-98, 30, 0.2)], [town], [park]])[1:] == [[town, park]],
+      "of two polygons round it the smaller takes it")
+check(with_holes([[town], [[[0, 0], [0, 0], [0, 0], [0, 0]]], [[]]])[0] == [town], "a ring without land is no hole")
+slope = [[0, -10], [10, 0], [0, 10], [-10, 0], [0, -10]]
+strip = [[0.5, 8.5], [0.5, 9], [9, 0.5], [8.5, 0.5], [0.5, 8.5]]
+beyond = back([[5.6, 5.0], [6.2, 5.6], [5.6, 6.2], [5.0, 5.6], [5.6, 5.0]])
+hook = back([[-6, -3], [0, -3], [0, 1], [-1, 1], [-1, -2], [-5.8, -2], [-5.8, 1], [-6, 1], [-6, -3]])
+check(with_holes([[slope], [strip], [beyond], [hook]]) == [[slope, strip, hook], [beyond]],
+      "along a slanted line too: a narrow strip inside it is a hole, a piece just beyond it is not")
+
 check(simplify_geometry(None, 10) is None, "no geometry -> None, not a crash")
 check(simplify_geometry({"type": "Polygon", "coordinates": []}, 10) is None,
       "an empty coordinate list -> None")

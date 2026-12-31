@@ -14,7 +14,8 @@ Stamps, per parcel:
     parcel.drive_hospital_min minutes to the nearest hospital (services_bulk's
                               structures layer)
     parcel.drive_town_min     minutes to the nearest city or town of 5,000 or
-                              more people (city_bulk's city polygons, POP2022)
+                              more people (city_bulk's city polygons, POP2022),
+                              to the road nearest the middle of its land
     parcel.drive_snap_m       metres from the centroid to the road the route
                               starts on — a long snap is a ranch road the
                               graph does not carry, and the minutes start at
@@ -32,13 +33,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cadio                                                       # noqa: E402
+import sentence                                                    # noqa: E402
 
 ROADS = os.path.join(ROOT, "data", "osm", "roads")
 ROADS_META = os.path.join(ROOT, "data", "osm", "roads.meta.json")
 COUNTIES = os.path.join(ROOT, "platform", "app", "tx", "counties.geojson")
 EXITS = os.path.join(ROOT, "data", "facilities", "interchanges.geojson")
 STRUCTURES = os.path.join(ROOT, "data", "facilities", "structures.geojson")
-CITIES = os.path.join(ROOT, "data", "overlays", "cities.geojson")
 MAX_MIN = 120.0
 SNAP_M = 3000.0            # a centroid farther than this from any drivable road is not routed
 TOWN_POP = 5000
@@ -113,22 +114,7 @@ def targets_in(bb: tuple) -> dict:
                 x, y = f["geometry"]["coordinates"][:2]
                 if inside(x, y):
                     out["hospital"].append((x, y))
-    if os.path.exists(CITIES):
-        with open(CITIES, encoding="utf-8") as fh:
-            for f in json.load(fh)["features"]:
-                p = f.get("properties") or {}
-                pop = p.get("POP2022") or p.get("pop2022") or 0
-                try:
-                    pop = float(pop)
-                except (TypeError, ValueError):
-                    pop = 0
-                if pop < TOWN_POP:
-                    continue
-                g = f["geometry"]; rings = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
-                pts = [q for poly in rings for q in poly[0]]
-                cx, cy = sum(q[0] for q in pts) / len(pts), sum(q[1] for q in pts) / len(pts)
-                if inside(cx, cy):
-                    out["town"].append((cx, cy))
+    out["town"] = [(x, y) for x, y, people, _ in sentence.places().values() if people >= TOWN_POP and inside(x, y)]
     return out
 
 

@@ -16,6 +16,12 @@ source on 2026-09-23 (precision_audit.py, every indexed centroid): 4,361 of
 30 m of the source edge. A city limit decides whose subdivision rules and
 zoning apply, so the edge is kept as TxDOT draws it.
 
+A HOLE IS NO LAND OF THE CITY. The service writes each hole of a city that lies
+in several pieces as a polygon of its own, and until 2026-12-30 the layer kept
+653 of them, in 95 cities, as the city's land: 320 square miles, 67 of them
+another city's (Alamo Heights stood inside San Antonio). tx_geom.with_holes
+sets each into the polygon round it.
+
 A county's subdivision rules stop at the city limit; inside the ETJ the city
 may also apply its subdivision rules (212.003). Neither line is in any county
 order, which is why the parcel needs the polygon.
@@ -95,6 +101,8 @@ def build(tol_m: float = 0.0, src: str | None = None) -> None:
                  "SB 2038 (2023) lets landowners petition out, so the radius is the statutory maximum, not a survey."),
         "retrieved": date.today().isoformat(),
         "features": len(feats),
+        "holes": sum(len(p) - 1 for f in feats for p in (
+            [f["geometry"]["coordinates"]] if f["geometry"]["type"] == "Polygon" else f["geometry"]["coordinates"])),
         "simplify_tolerance_m": tol_m,
         "precision": ("source vertices, coordinates rounded to 5 decimals (~1 m)" if not tol_m else f"simplified at {tol_m:g} m")
                      + ("; replaces a 30 m simplification that put 4,361 parcel centroids on the other side of a city limit "

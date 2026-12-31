@@ -157,13 +157,16 @@ been dropped without a word), and took 11 otherwise, two of them wrongly. Those 
 **Places** are the 254 counties, the regions of `REGIONS` ("DFW", "Hill Country") and the 1,227 cities and towns of
 `data/overlays/cities.geojson`. One that is named without a distance ("near Marfa", "300 acres Waco", "30 minutes from
 Temple") is 25 miles about the middle of the town, and its chip says "no distance named"; "west of Fort Worth" is that
-side of it, "Waco or Bell County" either of them, "in Parker or Wise" two counties. Where the one who asks lives or
-was ("I grew up in Pampa") is not where the land is to be. A place without a town government (The Woodlands,
-Terlingua) is in no list and is named as not read. So is every part of a sentence that no rule reads, in its own words
-("owned by a family trust", "on US 281"): `leftover.py` takes it out and looks whether the reader still says the same.
-On 200 sentences about places that an agent wrote without sight of the rules it read 263 of the places asked for,
-named 124 as not read and lost 5 without a word (the reader before it: 104, 156 and 132); and of 36 places that a
-sentence only mentions it took 13 for one asked for. All but one of those are mended; others will be met.
+side of it, "Waco or Bell County" either of them, "in Parker or Wise" two counties. The middle of a town is that of
+its land (`sentence.land_middle`), which is not always its downtown: about two miles off in Dallas and Austin, seven
+in Corpus Christi, whose limits reach far over the bay. Until 2026-12-30 it was the mean of the corners of the town's
+line, 7.8 miles from the middle of Dallas and more than a mile off in 157 towns. Where the one who asks lives or was
+("I grew up in Pampa") is not where the land is to be. A place without a town government (The Woodlands, Terlingua) is
+in no list and is named as not read. So is every part of a sentence that no rule reads, in its own words ("owned by a
+family trust", "on US 281"): `leftover.py` takes it out and looks whether the reader still says the same. On 200
+sentences about places that an agent wrote without sight of the rules it read 263 of the places asked for, named 124
+as not read and lost 5 without a word (the reader before it: 104, 156 and 132); and of 36 places that a sentence only
+mentions it took 13 for one asked for. All but one of those are mended; others will be met.
 
 So the chips are to be read before the result is. `platform/etl/golden/search_sentences.json.gz` holds 7,296 sentences
 with what is read of each, and says of 55 that it is wrong; `search_unread.json.gz` holds 1,609 with what is named as

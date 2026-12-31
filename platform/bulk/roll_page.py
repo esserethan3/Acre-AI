@@ -13,28 +13,14 @@ import json, math, os, sys, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA = os.path.join(ROOT, "cad_local", ".roll_map.json")
 COUNTIES = os.path.join(ROOT, "platform", "app", "tx", "counties.geojson")
-CITIES = os.path.join(ROOT, "data", "overlays", "cities.geojson")
 W, H = 916, 876
 LAT0 = 31.0
 
 
 def load_cities() -> list:
-    out = []
-    if not os.path.exists(CITIES):
-        return out
-    with open(CITIES, encoding="utf-8") as fh:
-        for f in json.load(fh)["features"]:
-            p = f.get("properties") or {}
-            try:
-                pop = float(p.get("POP2022") or 0)
-            except (TypeError, ValueError):
-                pop = 0
-            if pop < 5000:
-                continue
-            g = f["geometry"]; rings = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
-            pts = [q for poly in rings for q in poly[0]]
-            out.append((sum(q[0] for q in pts) / len(pts), sum(q[1] for q in pts) / len(pts), p.get("CITY_NM") or p.get("NAME") or p.get("name") or "", pop))
-    return out
+    sys.path.insert(0, ROOT)
+    import sentence
+    return [(x, y, name, people) for x, y, people, name in sentence.cities().values()]
 
 
 def near_city(lon, lat, cities):

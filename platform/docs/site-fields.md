@@ -247,7 +247,7 @@ Every `parcel.*` field the intake passes stamp onto a county record in `cad_loca
 | `parcel.drive_checked` | ✓ | the graph's vintage, "osm 2026-09-05", on every parcel the pass routed |
 | `parcel.drive_exit_min` | ✓ | minutes by road to the nearest freeway exit (highway_bulk's interchange layer), absent when none is reachable within MAX_MIN |
 | `parcel.drive_hospital_min` | ✓ | minutes to the nearest hospital (services_bulk's structures layer) |
-| `parcel.drive_town_min` | ✓ | minutes to the nearest city or town of 5,000 or more people (city_bulk's city polygons, POP2022) |
+| `parcel.drive_town_min` | ✓ | minutes to the nearest city or town of 5,000 or more people (city_bulk's city polygons, POP2022), to the road nearest the middle of its land |
 | `parcel.drive_snap_m` | ✓ | metres from the centroid to the road the route starts on — a long snap is a ranch road the graph does not carry, and the minutes start at the public road |
 
 ## environment — `environment_bulk.py`

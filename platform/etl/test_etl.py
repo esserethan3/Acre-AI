@@ -4282,7 +4282,10 @@ check(_cst.budget_text(_cb)[0].startswith("Estimated site basis") and any("Inter
 
 print()
 print("parcel assembly")
+import tempfile
 import assembly as _asm
+_asm.CELLS_DIR = os.path.join(tempfile.mkdtemp(), "outlines")       # the key of the owners' hashes is written there
+_asm._salt.cache_clear()
 _pr = _asm.parse_request("Build me a contiguous 400–700 acre site within 5 miles of the Navo substation")
 check(_pr["acres_min"] == 400 and _pr["acres_max"] == 700 and _pr["radius_mi"] == 5 and _pr["substation"] == "navo" and "400–700 acres" in _pr["understood"],
       "the ask parses: the acreage window, the radius and the substation's name without the word")
@@ -4326,6 +4329,9 @@ check(all(a["frontage_tracts"] >= 1 for a in _res["assemblages"] if any(p["apn"]
 _res2 = _asm.assemble(_con, _ctr[0], _ctr[1], 2.0, 280.0, 420.0, top=5, polygons=_polys[:5])
 check(_res2["polygons"] == 5 and any(a["approximate"] for a in _res2["assemblages"]) and "stand in as circles" in _res2["note"],
       "a candidate the service has no polygon for stands in as a circle and the answer says which are approximate")
+_key1 = _asm.owner_key("FIRST OWNER"); _asm._salt.cache_clear()
+check(_asm.owner_key("FIRST OWNER") == _key1 and os.listdir(_asm.CELLS_DIR) == [".owner_salt"],
+      "the key of the owners' hashes is made with the first one and kept, so that a later run counts the same owners")
 check(_asm.owner_key("SMITH JOHN ET UX") == _asm.owner_key("Smith, John") and _asm.owner_key("") == "" and _asm.owner_key("SMITH JOHN") != _asm.owner_key("JONES MARY"),
       "owner keys normalise spouse and entity suffixes and never carry the name")
 

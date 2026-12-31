@@ -2788,30 +2788,49 @@ _bs = _mod("build_schools")
 check(_bs.district_key("Cypress-Fairbanks Independent School District") == _bs.district_key("CYPRESS-FAIRBANKS ISD")
       == "CYPRESSFAIRBANKS"
       and _bs.district_key("Comal Independent School District") == _bs.district_key("COMAL ISD")
-      and _bs.district_key("Big Sandy Consolidated Independent School District") == "BIGSANDY",
-      "the district key joins Census names to TEA names across ISD/CISD spellings")
+      and _bs.district_key("Big Sandy Consolidated Independent School District") == "BIGSANDY"
+      and all(_bs.district_key(_a) == _bs.district_key(_b) for _a, _b in (
+          ("Fort Davis Independent School District", "FT DAVIS ISD"),
+          ("Eagle Mountain-Saginaw Independent School District", "EAGLE MT-SAGINAW ISD"),
+          ("Stafford Municipal School District", "STAFFORD MSD"), ("LaPoyner ISD", "LA POYNOR ISD"),
+          ("Schertz-Cibolo-Universal City ISD", "SCHERTZ-CIBOLO-U CITY ISD"),
+          ("Hamlin Independent School District", "HAMLIN COLLEGIATE ISD"))),
+      "the district key joins Census names to TEA names across ISD/CISD spellings, short forms and new names")
 _sq = {"type": "Polygon", "coordinates": [[[0, 0], [0, 1], [1, 1], [1, 0], [0, 0]]]}
 _e = _bs._esri_to_geojson({"rings": [[[0, 0], [0, 1], [1, 1], [1, 0], [0, 0]],
                                      [[0.2, 0.2], [0.8, 0.2], [0.8, 0.8], [0.2, 0.8], [0.2, 0.2]]]})
 check(_e["type"] == "Polygon" and len(_e["coordinates"]) == 2,
       "esri rings convert with the anticlockwise ring as a hole of the clockwise outer")
-_sb2 = _mod("schools_bulk")
-check(_sb2.pick([{"county": "DALLAS", "district_number": "057911"}, {"county": "POTTER", "district_number": "188903"}], "Potter")
-      ["district_number"] == "188903"
-      and _sb2.pick([{"county": "DALLAS"}, {"county": "POTTER"}], "Travis") is None
-      and _sb2.pick([{"county": "X", "district_number": "1"}], "Anywhere")["district_number"] == "1",
-      "two districts with one name are told apart by the parcel's county, and never guessed")
-check(_sb2.pretty("Llano Independent School District") == "Llano ISD"
-      and _sb2.pretty("Big Sandy Consolidated Independent School District") == "Big Sandy CISD",
+import schoolratings as _srt                                # noqa: E402
+from unittest import mock as _mkr                           # noqa: E402
+_srtable = ("2025-26", {
+    "Llano ISD": [
+        {"number": "150901", "rating": "B", "score": 84, "counties": ["Llano"], "campuses": {"B": 3, "A": 2}}],
+    "Lone ISD": [{"number": "150902", "rating": None, "score": None, "counties": ["Llano"], "campuses": {"N": 1}}],
+    "Highland Park ISD": [
+        {"number": "057911", "rating": "A", "score": 95, "counties": ["Dallas"], "campuses": {}},
+        {"number": "188903", "rating": "C", "score": None, "counties": ["Potter", "Carson"], "campuses": {"N": 1}}]})
+with _mkr.patch.object(_srt, "_load", lambda: _srtable):
+    check([(_srt.row("Highland Park Independent School District", _c) or {}).get("number")
+           for _c in ("Potter", "CARSON", "Dallas", "Travis", None)] == ["188903", "188903", "057911", None, None]
+          and _srt.row("Llano ISD", "Anywhere")["number"] == "150901" and _srt.row("Nowhere ISD", "Llano") is None,
+          "two districts with one name are told apart by the counties their land lies in, and never guessed")
+    _scl = _sl.schools_line({"parcel.school_district": "Llano ISD", "parcel.county": "Llano",
+                             "parcel.school_rating": "D", "parcel.school_score": 61.0})
+    check(_scl == "Llano ISD rated B (84/100) · campuses: 2 A, 3 B — TEA 2025-26 accountability; district line, not "
+                  "an attendance zone",
+          f"the schools line carries the letter on file, not the one an older pass left, the score, the campus "
+          f"spread, the year and the caveat ({_scl})")
+    check(_sl.schools_line({"parcel.school_district": "Highland Park ISD", "parcel.county": "Carson"}).startswith(
+              "Highland Park ISD rated C · campuses: 1 not rated — TEA"),
+          "  a district without a score and a campus without a letter are told as they are")
+    check(_sl.schools_line({}) is None and all("no TEA rating on file" in _sl.schools_line(_r) for _r in (
+              {"parcel.school_district": "Lone ISD", "parcel.school_rating": "B"},
+              {"parcel.school_district": "Nowhere ISD"}, {"parcel.school_district": "Highland Park ISD"})),
+          "no district says nothing, and one without a rating says so rather than implying a grade")
+check(_srt.pretty("Llano Independent School District") == "Llano ISD"
+      and _srt.pretty("Big Sandy Consolidated Independent School District") == "Big Sandy CISD",
       "district names read the way Texans write them")
-check(_sl.schools_line({}) is None, "no district says nothing")
-_scl = _sl.schools_line({"parcel.school_district": "Llano ISD", "parcel.school_rating": "B",
-                         "parcel.school_score": 84.0, "parcel.school_campuses": "2 A, 3 B",
-                         "parcel.school_year": "2024-25"})
-check(_scl.startswith("Llano ISD rated B (84/100) · campuses: 2 A, 3 B") and "not an attendance zone" in _scl,
-      "the schools line carries the letter, the score, the campus spread and the caveat")
-check("no TEA rating on file" in _sl.schools_line({"parcel.school_district": "Llano ISD"}),
-      "a district without a rating says so rather than implying a grade")
 # city zoning, from build_zoning / zoning_bulk
 _bz = _mod("build_zoning")
 check([_bz.classify(c, d) for c, d in (("LI", "Light Industrial"), ("M-1", None), ("BP-288", "Business Park"),
@@ -67948,9 +67967,10 @@ check(_bills42 == {
                        "We find no rate for Burnet County" + _ask42s,
           "neither": "We find no rate for Burnet County, Alpha ISD or Beta ISD" + _ask42s},
       f"  a tax rate that the State's table lacks is named, and never told as nought ({_bills42})")
-for _k42, _t42s in (("rated", {"ALPHA": [{"county": "BURNET", "overall_rating": "B", "overall_score": "84",
-                                          "students": "1200"}]}), ("none", {})):
-    with _mock42.patch.object(_pr42, "_ratings", lambda _t=_t42s: (_t, 2026)), \
+import schoolratings as _sr42                                                                        # noqa: E402
+for _k42, _t42s in (("rated", {"Alpha Independent School District": {"rating": "B", "score": 84, "students": 1200}}),
+                    ("none", {})):
+    with _mock42.patch.object(_sr42, "row", lambda _n, _c, _t=_t42s: _t.get(_n)), \
             _mock42.patch.object(_pr42, "_districts", lambda _f: _names42s):
         _marks42[_k42] = _part42("the_services", "Burnet")[1]["Ratings"]
 check(_marks42 == {"rated": "Alpha ISD: B, 84 out of 100, 1,200 students. We find no rating for Beta "
@@ -68653,6 +68673,129 @@ check(_open44 == ["the record names no electric utility for the tract",
                   "cooperatives operate on ERCOT's grid and the Southwest Power Pool's", None,
                   "the electric utilities on file here lie on two grids"],
       f"  and why the grid is left open, in each case ({_open44})")
+
+
+# ---------------------------------------------------------------- the schools' letters (2026-12-31)
+# The ratings were a year old, were read from whatever letter a pass had left on a county file, and missed 8 of the
+# 1,016 school districts on the map for the spelling of their names. Held here: how the agency's workbook is read, and
+# that every district on the map finds the row of its own number, by its name and the counties that it reaches.
+import contextlib as _ctx45
+import datetime as _dt45
+import io as _io45
+import tempfile as _tf45
+import urllib.error as _ue45
+from unittest import mock as _mock45
+import build_schools as _bs45
+import openpyxl as _xl45
+import schoolratings as _sr45
+
+print("\nthe schools' letters: the agency's workbook, and a row for every district on the map")
+_book45 = _xl45.Workbook()
+for _name45 in ("2025 State Summary", "2011-2026 Summary"):
+    _book45.create_sheet(_name45).append(["District\nNumber"])
+_sheet45 = _book45.active
+_sheet45.title = "2026 State Summary"
+for _row45 in (["District\nNumber", "District", "Campus\nNumber", "County", "School\nType", "Charter",
+                "Number of\nStudents", "Overall\nRating", "Overall\nScore"],
+               ["'057911", "HIGHLAND PARK ISD", None, "DALLAS", "District", "No", "6500", "A", "95"],
+               ["057911", "HIGHLAND PARK ISD", "057911001", "DALLAS", "High School", "No", "2100", "A", "96"],
+               ["057911", "HIGHLAND PARK ISD", "057911101", "DALLAS", "Elementary", "No", "500", "Not Rated", "."],
+               ["188903", "HIGHLAND PARK ISD", None, "POTTER", "District", "No", 845, "Not Rated", "."],
+               ["057801", "HIGHLAND PARK", None, "DALLAS", "District", "Yes", None, "C", 74], [None] * 9,
+               ["150901", "LLANO ISD", None, "LLANO", "District", "No", "1", "B", "84"],
+               ["150901", "LLANO ISD", "150901001", "LLANO", "High School", "No", "1", None, None]):
+    _sheet45.append(_row45)
+_bytes45 = _io45.BytesIO()
+_book45.save(_bytes45)
+_newest45, _read45 = _bs45.read_book(_bytes45.getvalue())
+check(_newest45 == 2026 and _read45 == {
+          "057911": {"district": "HIGHLAND PARK ISD", "county": "DALLAS", "charter": "No", "rating": "A", "score": 95,
+                     "students": 6500, "campuses": {"A": 1, "N": 1}},
+          "188903": {"district": "HIGHLAND PARK ISD", "county": "POTTER", "charter": "No", "rating": None,
+                     "score": None, "students": 845, "campuses": {}},
+          "057801": {"district": "HIGHLAND PARK", "county": "DALLAS", "charter": "Yes", "rating": "C", "score": 74,
+                     "students": None, "campuses": {}},
+          "150901": {"district": "LLANO ISD", "county": "LLANO", "charter": "No", "rating": "B", "score": 84,
+                     "students": 1, "campuses": {"N": 1}}},
+      f"the agency's workbook: a row for each district with its letter, score and campuses by letter ({_read45})")
+check([_bs45.number_of("HIGHLANDPARK", c, _read45) for c in (["Dallas"], ["Carson", "Potter"], ["Travis"], [])]
+      == ["057911", "188903", None, None] and _bs45.number_of("NOWHERE", ["Dallas"], _read45) is None
+      and _bs45.number_of("LLANO", ["Mason"], _read45) == "150901",
+      "  a boundary takes the row of its name, of two the one whose home county it reaches, never a charter school's")
+_square45 = lambda x, y, d: {"type": "Polygon", "coordinates": [
+    [[x, y], [x + d, y], [x + d, y + d], [x, y + d], [x, y]]]}
+_in45 = [_bs45.reaches(_square45(*x)) for x in ((-98.3, 30.7, 0.2), (-98.8, 30.6, 0.5), (-98.55, 30.6, 0.3))]
+_apart45 = {"type": "MultiPolygon", "coordinates": [_square45(*x)["coordinates"] for x in (
+    (-97.6, 31.0, 0.05), (-98.9, 30.7, 0.1))]}
+check(_in45[0] == ["Burnet"] and _in45[1][0] == "Llano" and "Burnet" in _in45[1] and _in45[2] == ["Burnet", "Llano"]
+      and _bs45.reaches(_apart45) == ["Llano", "Bell"],
+      f"  its counties are those that its land lies in, the one with most of it first ({_in45})")
+with _tf45.TemporaryDirectory() as _dir45:
+    _path45, _map45 = (os.path.join(_dir45, n) for n in ("a.xlsx", "school_districts.geojson"))
+    with open(_path45, "wb") as _fh45:
+        _fh45.write(_bytes45.getvalue())
+    _drawn45 = [{"properties": {"NAME": n}, "geometry": _square45(*x)} for n, x in (
+        ("Llano Independent School District", (-98.8, 30.7, 0.1)), ("Highland Park ISD", (-101.9, 35.3, 0.1)),
+        ("Llano ISD", (-98.7, 30.7, 0.1)), ("Mason Independent School District", (-99.2, 30.7, 0.1)))]
+    _said45, _asked45 = {}, []
+    for _k45, _args45, _answers45 in (
+            ("both files", ["--book", _path45], ()), ("a file", ["--ratings", "--book", _path45], ()),
+            ("this year's", ["--ratings"], (200,)), ("the last one's", ["--ratings"], (404, 200)),
+            ("no workbook", ["--ratings"], (404, 404)), ("a refusal", ["--ratings"], (403, 200))):
+        def _give45(url, *_a, _codes=[*_answers45], _d=_asked45):
+            _d.append(url.rsplit("/", 1)[1][:4])
+            if (code := _codes.pop(0)) != 200:
+                raise _ue45.HTTPError(url, code, "", None, None)                      # pyright: ignore
+            return _bytes45.getvalue()
+        _table45 = os.path.join(_dir45, f"{len(_said45)}.json")
+        with _mock45.patch.multiple(_bs45, OVERLAYS=_dir45, FACILITIES=_dir45, _get=_give45,
+                                    build_boundaries=lambda: _drawn45), \
+                _mock45.patch.object(_bs45, "date", type("_D45", (), {"today": lambda: _dt45.date(2027, 3, 1)})), \
+                _mock45.patch.object(_sr45, "PATH", _table45), \
+                _mock45.patch.object(sys, "argv", ["build_schools.py", *_args45]), \
+                _ctx45.redirect_stdout(_io45.StringIO()) as _print45:
+            try:
+                _bs45.main()
+                with open(_table45, encoding="utf-8") as _fh45:
+                    _said45[_k45] = (json.load(_fh45), [" ".join(x.split()) for x in _print45.getvalue().splitlines()])
+            except (SystemExit, _ue45.HTTPError) as _e45:
+                _said45[_k45] = (os.path.exists(_table45), str(_e45))
+    with open(_map45, encoding="utf-8") as _fh45, open(_map45.replace(".geojson", ".meta.json"),
+                                                      encoding="utf-8") as _gh45:
+        _kept45 = (json.load(_fh45)["features"], json.load(_gh45))
+_made45, _lines45 = _said45["a file"]
+check(_kept45[0] == _drawn45 and _kept45[1]["features"] == 4 and _kept45[1]["retrieved"] == "2027-03-01"
+      and _said45["no workbook"] == (False, "the agency has no ratings workbook of this year or the last at the known "
+                                            "address") and _said45["a refusal"] == (False, "HTTP Error 403: "),
+      f"  the builder keeps the boundaries and the ratings, or the ratings alone, and asks no other way where the "
+      f"agency has none or declines ({ {k: _said45[k] for k in ('no workbook', 'a refusal')} })")
+check(_said45["this year's"] == _said45["the last one's"] == _said45["both files"] == _said45["a file"]
+      and _asked45 == ["2027", "2027", "2026", "2027", "2026", "2027"]
+      and (_made45["_year"], _made45["_retrieved"]) == ("2025-26", "2027-03-01")
+      and "/2026-statewide" in _made45["_url"]
+      and {n: (r["name"], r["counties"]) for n, r in _made45["districts"].items() if "name" in r}
+      == {"150901": ("Llano ISD", ["Llano"]), "188903": ("Highland Park ISD", ["Potter"])}
+      and {n: {k: v for k, v in r.items() if k not in ("name", "counties")} for n, r in _made45["districts"].items()}
+      == _read45 and _lines45 == [
+          "no row of its own in the ratings for Llano ISD",
+          "no row of its own in the ratings for Mason Independent School District",
+          "tea_accountability.json 4 districts, 2 of 4 on the map"],
+      f"  the table out of a file or the agency's newest workbook, each row taken by one boundary alone ({_lines45})")
+_marks45 = json.load(open(_sr45.PATH, encoding="utf-8"))
+_year45, _names45 = _sr45._load()
+_rows45 = [r for rows in _names45.values() for r in rows]
+check(_year45 == _marks45["_year"] >= "2025-26" and len(_marks45["districts"]) > 1150
+      and [r["name"] for r in _rows45 if not r["rating"]] == ["Boys Ranch ISD"]
+      and all(r["county"].upper() in (c.upper() for c in r["counties"]) for r in _rows45)
+      and all({*a["counties"]}.isdisjoint(b["counties"]) for rows in _names45.values() for i, a in enumerate(rows)
+              for b in rows[:i]) and sum(len(rows) > 1 for rows in _names45.values()) == 11,
+      f"every district on the map has a row of its own in the {_year45} ratings; the eleven names that two of them "
+      "share are told apart by their counties")
+_wrong45 = [(n, r["number"], c) for n, rows in _names45.items() for r in rows for c in (*r["counties"], "Nowhere", None)
+            if _sr45.row(n, c and c.upper()) != (r if len(rows) == 1 or c in r["counties"] else None)]
+check(not _wrong45 and _sr45.row("Llano Independent School District", "Llano")["number"] == "150901"
+      and _sr45.row("No Such ISD", "Llano") is None and _sr45.row(None, "Llano") is None,
+      f"  and are asked for by name and county, whatever the case of its letters ({_wrong45[:5]})")
 
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates

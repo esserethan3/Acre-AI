@@ -115,10 +115,11 @@ University Lands' and the GLO's schedules) are described in 09-water.md, and eac
 ## Places and communities
 
 Cities and ETJs (`build_cities`), city zoning for 45 cities (`build_zoning` — Austin, Dallas, San Antonio, El Paso,
-Frisco, Lubbock, Killeen, Laredo, …; Fort Worth, Houston-area suburbs, Plano, Arlington and others publish no queryable
-layer that was found), school districts and TEA A–F ratings (`build_schools`, `data/facilities/tea_accountability.json`),
-special-purpose districts of fourteen kinds (`build_districts`). `platform/etl/zoningauthority.py` says what a zoning
-read can and cannot tell you and how old it is.
+Frisco, Lubbock, Killeen, Laredo, …; Fort Worth, Houston-area suburbs, Plano, Arlington and others publish no
+queryable layer that was found), school districts and TEA A–F ratings (`build_schools`,
+`data/facilities/tea_accountability.json`: a row for each of the 1,016 districts on the map, by its State number, read
+by `platform/etl/schoolratings.py`), special-purpose districts of fourteen kinds (`build_districts`).
+`platform/etl/zoningauthority.py` says what a zoning read can and cannot tell you and how old it is.
 
 ## Freshness and integrity tooling
 

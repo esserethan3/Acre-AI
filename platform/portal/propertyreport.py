@@ -2429,43 +2429,30 @@ def _school(name) -> str:
     return said.strip()
 
 
-@functools.lru_cache(maxsize=1)
-def _ratings() -> tuple[dict, str]:
-    path = os.path.join(ROOT, "data", "facilities", "tea_accountability.json")
-    if not os.path.exists(path):
-        return {}, ""
-    with open(path, encoding="utf-8") as fh:
-        d = json.load(fh)
-    return d.get("districts") or {}, str(d.get("_year") or "")
-
-
 def _districts(f: Facts) -> list[tractfacts.Area]:
     return [a for a in f.areas("school_districts", 0, "GEOID") if a.share >= 0.001]
 
 
 def the_services(f: Facts) -> Section:
+    import schoolratings
     p, held = Parts(), _districts(f)
     whole = max(1.0, sum(a.share for a in held))           # (two drawings can overlap along their line)
     p.row("School districts" if len(held) > 1 else "School district",
           listed([f"{_school(a.p['NAME'])} {'covers the whole tract' if a.share >= 0.995 else pct(a.share / whole)}"
                   for a in held]) + "." if held else None,
           "Census district maps")
-    table, year = _ratings()
     said, silent = [], []
     for a in held:
-        rows = table.get(str(a.p.get("KEY") or "")) or []
-        here = [r for r in rows if len(rows) == 1 or str(r.get("county")).upper() == f.county.upper()]
-        mine = here[0] if here else None
-        if mine and mine.get("overall_rating"):
-            score, kids = num(mine.get("overall_score")), num(mine.get("students"))
-            said.append(f"{_school(a.p['NAME'])}: {mine['overall_rating']}"
-                        + (f", {score:.0f} out of 100" if score is not None else "")
-                        + (f", {kids:,.0f} students" if kids else "") + ".")
+        mine = schoolratings.row(a.p["NAME"], f.county)
+        if mine and mine["rating"]:
+            said.append(f"{_school(a.p['NAME'])}: {mine['rating']}"
+                        + (f", {mine['score']} out of 100" if mine["score"] is not None else "")
+                        + (f", {mine['students']:,} students" if mine["students"] else "") + ".")
         else:
             silent.append(_school(a.p["NAME"]))
     if silent:
         said.append(f"We find no rating for {listed(silent, 'or')} in the State's file.")
-    p.row("Ratings", " ".join(said) or None, f"Texas Education Agency, {year}")
+    p.row("Ratings", " ".join(said) or None, f"Texas Education Agency, {schoolratings.year()}")
     for kind, item in (("school", "Nearest schools"), ("fire", "Fire stations"), ("hospital", "Hospitals")):
         got = tractfacts.places(f.t, "structures", 40, kind)[:3]
         extra = " The federal map can miss volunteer stations." if kind == "fire" else ""

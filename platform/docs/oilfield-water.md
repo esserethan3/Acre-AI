@@ -7016,6 +7016,13 @@ record cites by hash is on `main`.
   52880196610), from 01:38 to 01:58 UTC: every suite and the type check passed, in 19.8 minutes against the 20.5 of
   run 3890. The ETL suite took 8.4 of them against 8.9, the portal's browser smoke 5.4 and the tenancy suite 1.4. The
   job ended 10.2 minutes inside its limit of 30.
+- *2026-12-31, #389:* who may deliver electricity to a tract, by the utilities' own papers, `e38c02ca`. `checks.sh`
+  passed in full, ending at 04:23 UTC, in 26.5 minutes and with 12,692 checks. Its smoke job, tests run 3893 (id
+  52900940058), passed every step from 04:24 to 04:27 UTC, in 3.8 minutes, on its first attempt. #389 merged with a
+  merge commit, `ae11685b`, at 04:28 UTC. The push that merged it ran the full job, run 3894 (id 52901548259), from
+  04:28 to 04:51 UTC: every suite and the type check passed, in 22.9 minutes against the 19.8 of run 3892. The ETL
+  suite took 9.9 of them against 8.4, the portal's browser smoke 5.4 and the tenancy suite 1.6. The job ended 7.1
+  minutes inside its limit of 30.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

@@ -45,7 +45,7 @@ python3 platform/bulk/build_index.py --stale    # then refresh the statewide ind
 | `fuels` | LANDFIRE fuel model, burnable share | LANDFIRE |
 | `buildings` | footprints inside a circle of the parcel's own area: count, area, largest, nearest | Overture Maps buildings (ODbL) (`build_buildings`) |
 | `zoning` | city zoning code, description and a seven-class reading aid — "unread", never "unzoned", where a city is not on file | 45 cities' published zoning layers (`build_zoning`) |
-| `schools` | school district, TEA 2024-25 A–F rating and score | Census TIGERweb, TEA (`build_schools`) |
+| `schools` | school district, TEA 2025-26 A–F rating and score | Census TIGERweb, TEA (`build_schools`) |
 | `projects` | nearest funded TxDOT project within 10 mi: highway, work type, phase, let month, cost | TxDOT UTP projects |
 | `growth` | county 2020–24 growth, tract jobs per square mile, housing units permitted per 1,000 residents, a 0–100 growth score | Census PEP, LEHD LODES, Census Building Permits Survey (`build_permits`) |
 | `activity` | lots under two acres within a mile (plats nobody serves as a layer, read off the roll itself) | the roll |

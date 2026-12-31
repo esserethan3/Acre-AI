@@ -7030,6 +7030,12 @@ record cites by hash is on `main`.
   passed, in 28.5 minutes against the 22.9 of run 3894. It was a slower machine: the ETL suite took 12.8 of them
   against 9.9, the portal's browser smoke 6.3 and the tenancy suite 2.1. **The job ended 1.5 minutes inside its limit
   of 30, the least since run 3588 of 2026-12-12.** Runs 3408 and 3412 of 2026-11-12 had been stopped at that limit.
+- *2026-12-31, #391:* the location part of the lots score, `1cb17168`. `checks.sh` passed in full, ending at 07:20 UTC,
+  in 26.7 minutes and with 12,730 checks. Its smoke job, tests run 3897 (id 52922719912), passed every step from 07:21
+  to 07:26 UTC, in 5.3 minutes, on its first attempt. #391 merged with a merge commit, `af1cc693`, at 07:27 UTC. The
+  push that merged it ran the full job, run 3898 (id 52923490346), from 07:27 to 07:53 UTC: every suite and the type
+  check passed, in 26.3 minutes against the 28.5 of run 3896. The ETL suite took 12.4 of them, the portal's browser
+  smoke 6.0 and the tenancy suite 2.0. The change after it runs the ETL suite as several runs side by side.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

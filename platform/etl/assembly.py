@@ -27,7 +27,7 @@ acreage, and "owners" is a count of distinct names on the roll, not a
 title search.
 """
 from __future__ import annotations
-import glob, hashlib, json, math, os, re, sys, time
+import functools, glob, hashlib, json, math, os, re, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "platform", "portal"))
 
@@ -44,10 +44,12 @@ FIELDS = ["county", "apn", "location.lon", "location.lat", "parcel.gross_acres",
 CELLS_DIR = os.environ.get("ACRE_OUTLINES") or os.path.join(ROOT, "cad_local", "outlines")
 
 
+@functools.lru_cache(maxsize=1)
 def _salt() -> bytes:
     """A secret kept on this box (cad_local, never in git) that keys the
     owner hashes, so a cached cell can still count owners in a later run
-    while the names themselves are never written."""
+    while the names themselves are never written. Made when the first
+    name is hashed: loading the module writes nothing."""
     p = os.path.join(CELLS_DIR, ".owner_salt")
     try:
         with open(p, "rb") as fh:
@@ -64,9 +66,6 @@ def _salt() -> bytes:
     except OSError:
         pass
     return b
-
-
-_SALT = _salt()
 
 
 # ------------------------------------------------------------- the ask ---
@@ -158,7 +157,7 @@ def owner_key(name) -> str:
     n = re.sub(r"\s+", " ", n).strip()
     if not n:
         return ""
-    return hashlib.blake2b(n.encode(), key=_SALT, digest_size=8).hexdigest()
+    return hashlib.blake2b(n.encode(), key=_salt(), digest_size=8).hexdigest()
 
 
 CELL_DEG, MAX_CELLS = 0.02, 80

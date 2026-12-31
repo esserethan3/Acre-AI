@@ -647,8 +647,34 @@ shim, and writes nothing.
 
 ## The ETL suite's time
 
-`platform/etl/test_etl.py` is one long script, and the longest step of `checks.sh` and of the CI job. To see where its
-time goes, `suite_profile.py` (2026-12-13) runs it as itself with a mark after each header comment:
+`platform/etl/test_etl.py` is one long script, and the longest step of `checks.sh` and of the CI job. Since 2026-12-31
+it runs as up to four runs side by side, each a process of its own (`suite_runs.py`, whose docstring says how a run is
+put together). It starts them itself:
+
+    python3 platform/etl/test_etl.py                                 # as many runs as the machine has room for
+    ACRE_SUITE_RUNS=1 python3 platform/etl/test_etl.py               # the one long script that it is
+
+Each run takes a stretch of neighbouring blocks, and before it the earlier blocks that the stretch needs. What is
+printed is what the one long script prints, in its order, and then a line for each run. Four runs want four processors
+and 12 GB of free memory; a machine with less takes fewer. On the session's machine the suite took 245 seconds in four
+runs, 308 in three and 791 in one, on GitHub's 368 in four and 744 in one, and each time printed the same checks in the
+same order. The file was also cut into 48 stretches, each run by itself, to see whether a later cut could lose a check.
+One failed: its block wrote a changed `gaps.yaml` into the tree as another run was reading it. What that asks of a new
+block:
+
+- **It writes into a folder of its own, never into the tree.** A file of the tree that changed while the suite ran is
+  a failure by its name, so nothing else may write there meanwhile either. A file that is written only where there is
+  none yet shows on a fresh checkout alone, as on GitHub's machine: `git worktree add` makes one to try in.
+- **It leaves nothing behind that has no name in the suite**, such as a module's attribute set and not put back. A check
+  that passes with `ACRE_SUITE_RUNS=1` and fails without it is one that counted on such a thing.
+- **It goes to the end of the file, as ever, so the last run grows.** When the lines at the end show that run a minute
+  behind the others, cut the file anew and put what the second command prints into `CUTS`:
+
+      python3 platform/qa/suite_runs.py --seconds OUT.json
+      python3 platform/qa/suite_runs.py --cuts OUT.json
+
+To see where the time goes, `suite_profile.py` (2026-12-13) runs the one long script as itself with a mark after each
+header comment:
 
     python3 platform/qa/suite_profile.py OUT.json
     python3 platform/qa/suite_profile.py --self-test

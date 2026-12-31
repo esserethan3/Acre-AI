@@ -1,0 +1,13 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Lea County Electric Cooperative (Lovington, New Mexico), Emergency Operations Plan, filed with the Public
+           Utility Commission of Texas (Project 53385, item 1627)
+Served at: https://interchange.puc.texas.gov/Documents/53385_1627_1342147.PDF
+Read on:   2026-12-31: 53 pages, 2,560,795 bytes
+sha256:    29caf22089032fd954b5e6f14d36114864471d258331cf9ee530e251fdb00d7e
+Not here:  the plan itself, its contacts, and every other page.
+Pages:     as the file counts them.
+
+---- page 25 ----------------------------------------------------------
+   •   Counties served: Chaves, Eddy and Lea in NM and Cochran, Gaines, and Yoakum in TX.
+   •   Service area: 4300 square miles

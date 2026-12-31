@@ -37,6 +37,7 @@ sys.path.insert(0, ROOT)
 import kept_patterns as re                                          # noqa: E402
 import leftover                                                     # noqa: E402
 import readiness as rd                                              # noqa: E402
+import elecprovider                                                 # noqa: E402  (readiness puts its folder there)
 from sentence import (LEAST, MOST, NEAR_MI, NUM as _NUM, OR_LESS, REGIONS, THINGS, USES, any_road,  # noqa: E402
                       Sentence,
                       berth_label, called, cities as _cities, county_names as _county_names, in_miles,
@@ -881,7 +882,7 @@ def _strategy_funnel(p, con, total, where, matched, target, strat, limit, tier1_
 
 FACT_COLS = {"water_ccn": "parcel.water_ccn", "water_ccn_share": "parcel.water_ccn_share", "sewer_ccn": "parcel.sewer_ccn",
              "sewer_ccn_share": "parcel.sewer_ccn_share", "in_city": "parcel.in_city", "etj_of": "parcel.etj_of",
-             "town_5k": "parcel.town_5k", "town_5k_m": "parcel.town_5k_m", "electric_utility": "parcel.electric_utility",
+             "town_5k": "parcel.town_5k", "town_5k_m": "parcel.town_5k_m",
              "gcd": "parcel.gcd", "aquifer": "parcel.major_aquifer", "sfha_fraction": "parcel.sfha_fraction",
              "slope_pct": "parcel.slope_pct", "nearest_road": "parcel.nearest_road", "nearest_road_m": "parcel.nearest_road_m",
              "highway_name": "parcel.highway_name", "highway_m": "parcel.highway_m", "school_district": "parcel.school_district",
@@ -908,6 +909,7 @@ def facts_list(p: dict, con=None, limit: int = 2000, index_dir: str = INDEX) -> 
              "acres": acres_of(rec), "polygon_acres": rec.get("parcel.gross_acres"), "legal_acres": rec.get("parcel.legal_acres"),
              "acres_basis": rec.get("parcel.acquisition_acres_basis"), "acres_discrepancy_pct": rec.get("parcel.acres_discrepancy_pct")}
         x.update({k: rec.get(c) for k, c in cols.items()})
+        x["electric_utility"] = elecprovider.named({**rec, "parcel.county": rec["county"]})
         rows.append(x)
     return {"profile": p, "target": target_of(p), "analysed": total, "matched": matched, "read": len(rows), "listed": len(rows),
             "qualified": matched, "tier1": [], "qualified_rows": rows, "rows": rows, "truncated": matched > limit, "where": where,

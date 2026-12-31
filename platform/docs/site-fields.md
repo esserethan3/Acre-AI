@@ -68,8 +68,8 @@ Every `parcel.*` field the intake passes stamp onto a county record in `cad_loca
 |---|:---:|---|
 | `parcel.opportunity_zone` | ✓ | "rural" or "urban" inside a designated Opportunity Zone tract (HUD's Rural flag), "NONE" once checked and outside — so an unstamped parcel reads as "not checked", never as "not designated" |
 | `parcel.nonattainment` | ✓ | "Dallas-Fort Worth — 8-hour ozone (2015 NAAQS), Serious" inside an EPA nonattainment area (the worst classification where several overlap), "NONE" once checked and outside |
-| `parcel.electric_utility` | ✓ | who serves the meter (HIFLD retail service territories) — "Oncor Electric Delivery Company LLC", or "Oncor ... / CoServ ..." where Texas has dual-certificated the ground; "NONE" once checked |
-| `parcel.electric_utility_type` | ✓ | cooperative / municipal / investor owned |
+| `parcel.electric_utility` | ✓ | whose retail territory HIFLD's map draws here, two at most, a town's own utility first — "Oncor Electric Delivery Company LLC", or "Oncor ... / CoServ ..." where it draws both over the county; "NONE" once checked. Who may serve the tract is read from it, the county and the town (elecprovider.who) |
+| `parcel.electric_utility_type` | ✓ | cooperative / municipal / investor owned, by the State's directories where they hold the name |
 
 ## wetlands — `wetlands_bulk.py`
 
@@ -751,7 +751,7 @@ Every row of `sitelines.LINES`, in the registry's order. A site line is not stam
 | `groundwater_model` | `gam_line` | TWDB's groundwater availability model area holding the centroid (data/overlays/gam_boundaries, read at render time from location.lat, location.lon; the county named from parcel.county): which calibrated model, if any, TWDB maintains for the aquifer here. That a model exists says nothing parcel-scale — a model cell is miles across — and inside no model area the aquifers may still be covered by a minor-aquifer or older model. |
 | `streams` | `streams_line` | The nearest NHD reach (streams_bulk): an amenity, a floodplain and a drainage setback in one sentence, from a 1:24,000 centreline. |
 | `habitat` | `habitat_line` | USFWS critical habitat over the parcel (designations_bulk): a Section 7 consultation where there is a federal nexus, Section 9 take rules where there is not — permitting time, not a bar on ownership. |
-| `power` | `power_line` | Who serves the meter (designations_bulk, HIFLD territories) and how close the wires are (grid_bulk). Proximity is not hosting capacity, and a territory is not a rate — the sentence says both. |
+| `power` | `power_line` | Who may serve the meter (elecprovider.who) and how close the wires are (grid_bulk). Proximity is not hosting capacity, and a territory is not a rate — the sentence says both. |
 | `fiber` | `fiber_line` | A fiber provider in the parcel's census block, or the nearest block with one (fiber_bulk, FCC Form 477 June 2021). A block is served when one location in it is, so the sentence says "in this block" and never "at this parcel", and says the filing's date. |
 | `rail` | `rail_line` | Distance to the nearest active line and whose it is — never a spur. |
 | `airport` | `airport_line` | The nearest public-use airport TxDOT carries, with its FAA id, a customs port, whether the parcel is on airport property or inside a military installation; past the search distance, a measured absence where the facilities pass ran. No runway length. Silent where it has not run. |

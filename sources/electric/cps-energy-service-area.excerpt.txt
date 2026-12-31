@@ -1,0 +1,13 @@
+EXCERPT. A passage of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  CPS Energy (San Antonio), Financial Fact Sheet, fiscal year 2024 (the file is named 100724)
+Served at: https://cpsenergy.com/content/dam/corporate/en/Documents/Financial_Fact_Sheet_100724_ADA.pdf
+Read on:   2026-12-31: 2 pages, 1,058,214 bytes
+sha256:    e3e2b89472ea577c9540a8972746effb5b9fdfb2f39292febb9ecf068dd454ad
+Not here:  the finances, the plants, the officers, and the rest of the sheet.
+Pages:     as the file counts them.
+
+---- page 1 -----------------------------------------------------------
+Electric retail service area (1,515 sq. miles) includes Bexar County and small
+portions of adjacent counties: Atascosa, Bandera, Comal, Guadalupe, Kendall,
+Medina and Wilson.

@@ -1,0 +1,12 @@
+EXCERPT. A passage of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  New Braunfels Utilities, Request for Proposals for power supply (2026), posted by its agent
+Served at: https://www.acespower.com/wp-content/uploads/2026/04/NBU-2026-Power-Supply-RFP-Final.pdf
+Read on:   2026-12-31: 18 pages, 547,843 bytes
+sha256:    186de1267bf7b27cdcf6380006d457951d694f985fc5472a7409e1d90423b18b
+Not here:  the request itself, its terms and contacts, and every other page.
+Pages:     as the file counts them.
+
+---- page 4 -----------------------------------------------------------
+electric, water, and wastewater services to residents and businesses in a 161-square-mile
+service area. NBU’s electric system serves approximately 63,733 meters

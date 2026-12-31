@@ -1,0 +1,19 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Farmers' Electric Cooperative of New Mexico (Clovis, New Mexico), Emergency Operations Plan, filed with the
+           Public Utility Commission of Texas (Project 53385, item 970)
+Served at: https://interchange.puc.texas.gov/Documents/53385_970_1279570.PDF
+Read on:   2026-12-31: 105 pages, 19,846,027 bytes
+sha256:    d49a1a2e767876f567a04628681010e32d4df992f3fa6676d860f26fd3455763
+Not here:  the plan itself, its contacts, and every other page.
+Pages:     as the file counts them.
+
+---- page 11 ----------------------------------------------------------
+The Southwest Power Pool (SPP) is the Reliability Coordinator and Balancing Authority for the
+area served by Farmers' Electric Cooperative (FEC). FEC's wholesale transmission service
+
+---- page 31 ----------------------------------------------------------
+FEC provides service to counties of Curry, De Baca, Guadalupe, Harding, Quay, Roosevelt,
+and San Miguel in New Mexico, and portions of Deaf Smith, Oldham, Bailey, and Parmer
+counties along the Texas border
+FEC has roughly 11,000 square miles of service territory

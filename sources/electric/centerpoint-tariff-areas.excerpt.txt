@@ -1,0 +1,58 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  CenterPoint Energy Houston Electric, LLC, Tariff for Retail Delivery Service, chapter 2, sheet 2.2: Areas
+           Served (fifth revision, in effect since April 23, 2020)
+Served at: https://assets.centerpointenergy.com/api/public/content/houston-electric-tariff-for-retail-delivery-service.pdf?v=a1b7ffe7
+Read on:   2026-12-30: 292 pages, 6,792,396 bytes
+sha256:    110cc9de7c3c71a6087c4a66416cf7eb037258e770d9a55afa2069fe24169791
+Not here:  the rates, the rules of service, and every other page.
+Pages:     as the file counts them.
+
+---- page 20 ----------------------------------------------------------
+CenterPoint Energy Houston Electric, LLC
+Applicable: Entire Service Area                                                       CNP 8011
+
+2.2    AREAS SERVED
+
+                                           Counties Served
+Austin Co.                            Fort Bend Co.                  Matagorda Co.
+Brazoria Co.                          Galveston Co.                  Montgomery Co.
+Chambers Co.                          Harris Co.                     Waller Co.
+Colorado Co.                          Liberty Co.                    Wharton Co.
+
+                                 Incorporated Communities Served
+  Arcola*                            Hunters Creek                      Pleak
+  Bayou Vista, Village of*           Iowa Colony*                       Prairie View*
+  Baytown                            Jacinto City*                      Quintana
+  Beach City                         Jamaica Beach Village*             Richmond
+  Beasley*                           Jersey Village                     Richwood
+  Bellaire                           Jones Creek                        Rosenberg
+  Bonney*                            Katy*                              San Felipe*
+  Brazos Country                     Kemah*                             Sandy Point
+  Brookshire*                        Kendleton*                         Santa Fe
+  Brookside Village                  Lake Jackson                       Seabrook
+  Bunker Hill                        La Porte                           Sealy
+  Clear Lake Shores                  Liverpool*                         Shoreacres
+  Clute                              Magnolia*                          Simonton
+  Cove*                              Manvel                             South Houston
+  Danbury                            Meadows                            Southside Place
+  Deer Park                          Missouri City                      Spring Valley
+  East Bernard                       Mont Belvieu*                      Stafford
+  El Lago                            Morgans Point*                     Stagecoach*
+  Fairchilds                         Nassau Bay*                        Sugar Land
+  Freeport                           Needville*                         Surfside Beach Village
+  Fulshear                           Oak Ridge North                    Taylor Lake Village
+  Galena Park*                       Old River-Winfree*                 Thompsons
+  Galveston                          Orchard*                           Tiki Island
+  Hedwig Village                     Oyster Creek                       Tomball*
+  Hillcrest Village*                 Pasadena                           Waller*
+  Hilshire Village*                  Pattison*                          Wallis*
+  Hitchcock*                         Pearland                           Webster
+  Houston                            Pine Island*                       West University Place
+  Humble*                            Piney Point Village*               Weston Lakes
+                                                                        Wharton
+
+*Relinquished original jurisdiction to the Public Utility Commission of Texas.
+
+
+Revision Number: 5th                                                Effective: 04/23/20

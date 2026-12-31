@@ -1,0 +1,5294 @@
+{
+ "what": "who sells or delivers electricity in each county and town of Texas, by the papers named here",
+ "made_by": "platform/bulk/build_electric.py --areas",
+ "state_map": "https://www.puc.texas.gov/storm/map.aspx",
+ "map": {
+  "file": "data/overlays/electric_territories.geojson",
+  "read": "2026-09-02"
+ },
+ "papers": {
+  "cities": {
+   "title": "Public Utility Commission of Texas, Directory of Municipally Owned Electric Utilities, the file offered for download (CompanyName and, in brackets, DBA)",
+   "url": "https://www.puc.texas.gov/bulkcopy/muni.csv",
+   "read": "2026-12-30",
+   "sha256": "75770562788adae32d215d021db2963335c3219f8de84bef83b81c8aacb4f210",
+   "on_file": "sources/electric/puc-municipal-utilities.excerpt.txt"
+  },
+  "cooperatives": {
+   "title": "Public Utility Commission of Texas, Directory of Electric Cooperatives, the file offered for download (CompanyName and, in brackets, DBA)",
+   "url": "https://www.puc.texas.gov/bulkcopy/coop.csv",
+   "read": "2026-12-30",
+   "sha256": "526e3a080e7d35c6317bf3f311bf4fd13c46ece764db3fefd61f7e922f9f0675",
+   "on_file": "sources/electric/puc-electric-cooperatives.excerpt.txt"
+  },
+  "harmon": {
+   "title": "Harmon Electric Association (Hollis, Oklahoma), About Harmon Electric",
+   "url": "https://harmonelectric.com/about-us",
+   "read": "2026-12-31",
+   "sha256": "475ab13e40ecea15d49943a002ff3cd62cc6fca888d0e7769eb21caef30d44f7",
+   "on_file": "sources/electric/harmon-service-area.excerpt.txt"
+  },
+  "southwest-rural": {
+   "title": "Southwest Rural Electric Association (Tipton, Oklahoma), District Map",
+   "url": "https://swre.com/district-map",
+   "read": "2026-12-31",
+   "sha256": "1bc1fd47a9fb9d5c1a74762fab2955560625661987700af9c27e47b7ebd6ceee",
+   "on_file": "sources/electric/southwest-rural-service-area.excerpt.txt"
+  },
+  "southwest-arkansas": {
+   "title": "Southwest Arkansas Electric Cooperative (Texarkana, Arkansas), Who We Are",
+   "url": "https://www.swrea.com/your-cooperative/who-we-are/",
+   "read": "2026-12-31",
+   "sha256": "b0ef448b9d307e2d9c254e9f02f87924da850969ca3fab01401b35d6cec3c49d",
+   "on_file": "sources/electric/southwest-arkansas-service-area.excerpt.txt"
+  },
+  "panola-harrison": {
+   "title": "Panola-Harrison Electric Cooperative (Marshall), home page",
+   "url": "https://www.phec.us/",
+   "read": "2026-12-31",
+   "sha256": "3478f29b3e5fae5144fd636e6a91c1ca5911ef53d2451c9f85df395de691780c",
+   "on_file": "sources/electric/panola-harrison-service-area.excerpt.txt"
+  },
+  "lea-county": {
+   "title": "Lea County Electric Cooperative (Lovington, New Mexico), Emergency Operations Plan, filed with the Public Utility Commission of Texas (Project 53385, item 1627)",
+   "url": "https://interchange.puc.texas.gov/Documents/53385_1627_1342147.PDF",
+   "read": "2026-12-31",
+   "sha256": "29caf22089032fd954b5e6f14d36114864471d258331cf9ee530e251fdb00d7e",
+   "on_file": "sources/electric/lea-county-service-area.excerpt.txt"
+  },
+  "farmers-new-mexico": {
+   "title": "Farmers' Electric Cooperative of New Mexico (Clovis, New Mexico), Emergency Operations Plan, filed with the Public Utility Commission of Texas (Project 53385, item 970)",
+   "url": "https://interchange.puc.texas.gov/Documents/53385_970_1279570.PDF",
+   "read": "2026-12-31",
+   "sha256": "d49a1a2e767876f567a04628681010e32d4df992f3fa6676d860f26fd3455763",
+   "on_file": "sources/electric/farmers-new-mexico-service-area.excerpt.txt"
+  },
+  "cps-energy": {
+   "title": "CPS Energy (San Antonio), Financial Fact Sheet, fiscal year 2024 (the file is named 100724)",
+   "url": "https://cpsenergy.com/content/dam/corporate/en/Documents/Financial_Fact_Sheet_100724_ADA.pdf",
+   "read": "2026-12-31",
+   "sha256": "e3e2b89472ea577c9540a8972746effb5b9fdfb2f39292febb9ecf068dd454ad",
+   "on_file": "sources/electric/cps-energy-service-area.excerpt.txt"
+  },
+  "austin-energy": {
+   "title": "Austin Energy, Service Area Map (a page of its company profile)",
+   "url": "https://austinenergy.com/about/company-profile/electric-system/service-area-map",
+   "read": "2026-12-31",
+   "sha256": "3d6a91203c14efa5c147fb0824f4e30b9c39a4ef4b18abfaf852598cd0f32c8e",
+   "on_file": "sources/electric/austin-energy-service-area.excerpt.txt"
+  },
+  "bryan-texas-utilities": {
+   "title": "Bryan Texas Utilities, About Us",
+   "url": "https://btutilities.com/about-us",
+   "read": "2026-12-31",
+   "sha256": "2c3178b8ae50a38b2f91ec1477597d5cb6385f8d2bd8d8ad1fa8273e4fc176f2",
+   "on_file": "sources/electric/bryan-texas-utilities-service-area.excerpt.txt"
+  },
+  "new-braunfels-utilities": {
+   "title": "New Braunfels Utilities, Request for Proposals for power supply (2026), posted by its agent",
+   "url": "https://www.acespower.com/wp-content/uploads/2026/04/NBU-2026-Power-Supply-RFP-Final.pdf",
+   "read": "2026-12-31",
+   "sha256": "186de1267bf7b27cdcf6380006d457951d694f985fc5472a7409e1d90423b18b",
+   "on_file": "sources/electric/new-braunfels-utilities-service-area.excerpt.txt"
+  },
+  "oncor": {
+   "title": "Oncor Electric Delivery Company LLC, Tariff for Retail Delivery Service, chapter 2: 2.1 Cities Served by Oncor, 2.2 Counties Served by Oncor (revision six, in effect since June 1, 2026)",
+   "url": "https://www.oncor.com/content/dam/oncorwww/documents/about-us/regulatory/tariff-and-rate-schedules/Tariff%20for%20Retail%20Delivery%20Service.pdf.coredownload.pdf",
+   "read": "2026-12-30",
+   "sha256": "404c87f71e57dbb4e2f88e2cc08f027270b60232f7d12aa6dfa4749c1972322e",
+   "on_file": "sources/electric/oncor-tariff-areas.excerpt.txt"
+  },
+  "centerpoint": {
+   "title": "CenterPoint Energy Houston Electric, LLC, Tariff for Retail Delivery Service, chapter 2, sheet 2.2: Areas Served (fifth revision, in effect since April 23, 2020)",
+   "url": "https://assets.centerpointenergy.com/api/public/content/houston-electric-tariff-for-retail-delivery-service.pdf?v=a1b7ffe7",
+   "read": "2026-12-30",
+   "sha256": "110cc9de7c3c71a6087c4a66416cf7eb037258e770d9a55afa2069fe24169791",
+   "on_file": "sources/electric/centerpoint-tariff-areas.excerpt.txt"
+  },
+  "tnmp": {
+   "title": "Texas-New Mexico Power Company, Tariff for Retail Delivery Service, chapter 2: Areas Served (revision 2, in effect since September 1, 2009; in the edition named 20251229)",
+   "url": "https://tnmp.com/sites/default/files/inline-images/TNMP%20Retail%20Tariff%20%2820251229%29_0.pdf",
+   "read": "2026-12-30",
+   "sha256": "dff425aa07fbb1321fdbead4559183171afb2ab2efa734581d663803a05a1493",
+   "on_file": "sources/electric/tnmp-tariff-areas.excerpt.txt"
+  },
+  "swepco": {
+   "title": "Southwestern Electric Power Company, Tariff Manual for Texas, section III: sheet III-1, Cities, Towns, and Communities in Which Service Is Provided (revision 10, in effect since March 1, 2022), and sheet III-2, Counties in Which Service Is Provided (revision 2, December 2013)",
+   "url": "https://www.swepco.com/lib/docs/ratesandtariffs/Texas/TexasRatesChargesandFees_08-01-26.pdf",
+   "read": "2026-12-30",
+   "sha256": "42bdde264c327ed0038578893bb851b73d0186c39fa3f608fbca4e2c198444e8",
+   "on_file": "sources/electric/swepco-tariff-areas.excerpt.txt"
+  },
+  "aep-texas": {
+   "title": "AEP Texas, Tariff for Electric Delivery Service, chapter 2: 2.2 Areas Previously Served by AEP Texas Central Company, 2.3 Areas Previously Served by AEP Texas North Company (in effect since May 29, 2020; in the edition of November 6, 2026)",
+   "url": "https://www.aeptexas.com/lib/docs/ratesandtariffs/Texas/AEP_TEXAS_TARIFF_Eff_Nov_6-2026-TC3.pdf",
+   "read": "2026-12-30",
+   "sha256": "a0603545d890e02027f62e988c9268214b7741caeb0b44c3dd96a60ac211dfec",
+   "on_file": "sources/electric/aep-texas-tariff-areas.excerpt.txt"
+  },
+  "entergy": {
+   "title": "Entergy, 'Entergy Texas' power grid: What is it and why should I care?': the grid and the number of counties of Entergy Texas",
+   "url": "https://www.entergy.com/blog/entergy-texas-power-grid-what-it-why-should-i-care",
+   "read": "2026-12-31",
+   "sha256": "4ebd5eca1b00b07829d68dd17505b8d0c28ac8455c3a733ddf34e74573cffd25",
+   "on_file": "sources/electric/entergy-texas-service-area.excerpt.txt"
+  },
+  "choice": {
+   "title": "Public Utility Commission of Texas, 2025 Biennial Agency Report to the Legislature: who chooses a retail electric provider",
+   "url": "https://ftp.puc.texas.gov/public/puct-info/agency/resources/reports/leg/2025_biennial_agency_report.pdf",
+   "read": "2026-12-30",
+   "sha256": "1df672e54c6a854aa0bf20cab916b9963f6a0fc2d4dfea927addead8be812db6",
+   "on_file": "sources/electric/puc-retail-choice.excerpt.txt"
+  },
+  "state_map": {
+   "title": "Public Utility Commission of Texas, 'Texas Electricity Supply Chain Map': the layers that are open to the public",
+   "url": "https://www.puc.texas.gov/industry/maps/supplychain/",
+   "read": "2026-12-30",
+   "sha256": "80008be50eedda8dbec967fb8ab9e5881f565c54e8d8681e078a0ed9089aa7af",
+   "on_file": "sources/electric/puc-service-area-map.excerpt.txt"
+  }
+ },
+ "utilities": {
+  "AEP Texas Central": {
+   "said": "AEP Texas",
+   "type": "investor owned",
+   "choice": true
+  },
+  "AEP Texas North": {
+   "said": "AEP Texas",
+   "type": "investor owned",
+   "choice": true
+  },
+  "Austin Energy": {
+   "said": "Austin Energy",
+   "type": "municipal"
+  },
+  "Bailey County Elec Coop Assn": {
+   "said": "Bailey County Electric Cooperative Association",
+   "type": "cooperative"
+  },
+  "Bandera Electric Coop, Inc": {
+   "said": "Bandera Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Bartlett Electric Coop, Inc": {
+   "said": "Bartlett Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Big Country Electric Coop, Inc": {
+   "said": "Big Country Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Bluebonnet Electric Coop, Inc": {
+   "said": "Bluebonnet Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Bowie-Cass Electric Coop, Inc": {
+   "said": "Bowie-Cass Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Brownsville Public Utilities Board": {
+   "said": "Brownsville Public Utilities Board",
+   "type": "municipal"
+  },
+  "Centerpoint Energy": {
+   "said": "CenterPoint Energy",
+   "type": "investor owned",
+   "choice": true
+  },
+  "Central Texas Elec Coop, Inc": {
+   "said": "Central Texas Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Cherokee County Elec Coop Assn": {
+   "said": "Cherokee County Electric Cooperative Association",
+   "type": "cooperative"
+  },
+  "City Of Bartlett": {
+   "said": "Bartlett Municipal Light Department",
+   "type": "municipal"
+  },
+  "City Of Bastrop": {
+   "said": "Bastrop Power and Light",
+   "type": "municipal"
+  },
+  "City Of Bellville": {
+   "said": "Bellville Light & Power System",
+   "type": "municipal"
+  },
+  "City Of Boerne": {
+   "said": "Boerne Utilities",
+   "type": "municipal"
+  },
+  "City Of Bowie": {
+   "said": "Bowie Utilities",
+   "type": "municipal"
+  },
+  "City Of Brady": {
+   "said": "Brady Electric Division",
+   "type": "municipal"
+  },
+  "City Of Brenham": {
+   "said": "Brenham Municipal Light & Power System",
+   "type": "municipal"
+  },
+  "City Of Bridgeport": {
+   "said": "Bridgeport Light & Power System",
+   "type": "municipal"
+  },
+  "City Of Brownfield": {
+   "said": "Brownfield Municipal Power & Light",
+   "type": "municipal"
+  },
+  "City Of Bryan": {
+   "said": "Bryan Texas Utilities",
+   "type": "municipal"
+  },
+  "City Of Burnet": {
+   "said": "Burnet Utilities",
+   "type": "municipal"
+  },
+  "City Of Caldwell": {
+   "said": "City of Caldwell",
+   "type": "municipal"
+  },
+  "City Of Castroville": {
+   "said": "Castroville Utility System",
+   "type": "municipal"
+  },
+  "City Of Coleman": {
+   "said": "Coleman Municipal Power & Light Department",
+   "type": "municipal"
+  },
+  "City Of College Station": {
+   "said": "College Station Utilities",
+   "type": "municipal"
+  },
+  "City Of Crosbyton": {
+   "said": "City of Crosbyton",
+   "type": "municipal"
+  },
+  "City Of Cuero": {
+   "said": "Cuero Electric Utility",
+   "type": "municipal"
+  },
+  "City Of Denton": {
+   "said": "Denton Municipal Electric",
+   "type": "municipal"
+  },
+  "City Of Electra": {
+   "said": "Electra Electric Department",
+   "type": "municipal"
+  },
+  "City Of Farmersville": {
+   "said": "Farmersville Municipal Light & Power",
+   "type": "municipal"
+  },
+  "City Of Flatonia": {
+   "said": "Flatonia Electric Department",
+   "type": "municipal"
+  },
+  "City Of Floresville": {
+   "said": "Floresville Electric Light & Power System",
+   "type": "municipal"
+  },
+  "City Of Floydada": {
+   "said": "Floydada Electric Department",
+   "type": "municipal"
+  },
+  "City Of Fredericksburg": {
+   "said": "Fredericksburg Electric Utility",
+   "type": "municipal"
+  },
+  "City Of Garland": {
+   "said": "Garland Power & Light System",
+   "type": "municipal"
+  },
+  "City Of Garrison": {
+   "said": "Garrison Electric Department",
+   "type": "municipal"
+  },
+  "City Of Georgetown": {
+   "said": "Georgetown Utility Systems",
+   "type": "municipal"
+  },
+  "City Of Giddings": {
+   "said": "Giddings Light & Power System",
+   "type": "municipal"
+  },
+  "City Of Goldsmith": {
+   "said": "City of Goldsmith",
+   "type": "municipal"
+  },
+  "City Of Goldthwaite": {
+   "said": "Goldthwaite Utilities",
+   "type": "municipal"
+  },
+  "City Of Gonzales": {
+   "said": "Gonzales Electric System",
+   "type": "municipal"
+  },
+  "City Of Granbury": {
+   "said": "Granbury Municipal Electric Department",
+   "type": "municipal"
+  },
+  "City Of Greenville": {
+   "said": "GEUS (Greenville)",
+   "type": "municipal"
+  },
+  "City Of Hallettsville": {
+   "said": "Hallettsville Municipal Utilities",
+   "type": "municipal"
+  },
+  "City Of Hearne": {
+   "said": "Hearne Municipal Electric System",
+   "type": "municipal"
+  },
+  "City Of Hemphill": {
+   "said": "City of Hemphill",
+   "type": "municipal"
+  },
+  "City Of Hempstead": {
+   "said": "Hempstead Electric Department",
+   "type": "municipal"
+  },
+  "City Of Hondo": {
+   "said": "Hondo Electric System",
+   "type": "municipal"
+  },
+  "City Of Jasper": {
+   "said": "Jasper Light & Power System",
+   "type": "municipal"
+  },
+  "City Of La Grange": {
+   "said": "La Grange Utilities",
+   "type": "municipal"
+  },
+  "City Of Lampasas": {
+   "said": "Lampasas Public Utilities",
+   "type": "municipal"
+  },
+  "City Of Lexington": {
+   "said": "Lexington Municipal Electric Department",
+   "type": "municipal"
+  },
+  "City Of Liberty": {
+   "said": "Liberty Municipal Electric System",
+   "type": "municipal"
+  },
+  "City Of Livingston": {
+   "said": "City of Livingston",
+   "type": null
+  },
+  "City Of Llano": {
+   "said": "Llano Utilities",
+   "type": "municipal"
+  },
+  "City Of Lockhart": {
+   "said": "Lockhart Utilities",
+   "type": "municipal"
+  },
+  "City Of Lubbock": {
+   "said": "Lubbock Power & Light",
+   "type": "municipal",
+   "choice": true
+  },
+  "City Of Luling": {
+   "said": "Luling Utilities",
+   "type": "municipal"
+  },
+  "City Of Mason": {
+   "said": "Mason Utilities",
+   "type": "municipal"
+  },
+  "City Of Moulton": {
+   "said": "Moulton Electric Department",
+   "type": "municipal"
+  },
+  "City Of New Braunfels": {
+   "said": "New Braunfels Utilities",
+   "type": "municipal"
+  },
+  "City Of Newton": {
+   "said": "Newton Municipal Utilities",
+   "type": "municipal"
+  },
+  "City Of Robstown": {
+   "said": "Robstown Utility System",
+   "type": "municipal"
+  },
+  "City Of San Antonio": {
+   "said": "CPS Energy",
+   "type": "municipal"
+  },
+  "City Of San Augustine": {
+   "said": "San Augustine Light & Water Department",
+   "type": "municipal"
+  },
+  "City Of San Marcos": {
+   "said": "San Marcos Electric Utility",
+   "type": "municipal"
+  },
+  "City Of San Saba": {
+   "said": "City of San Saba",
+   "type": "municipal"
+  },
+  "City Of Sanger": {
+   "said": "Sanger Electric System",
+   "type": "municipal"
+  },
+  "City Of Schulenburg": {
+   "said": "Schulenburg Utilities Department",
+   "type": "municipal"
+  },
+  "City Of Seguin": {
+   "said": "Seguin Electric System",
+   "type": "municipal"
+  },
+  "City Of Seymour": {
+   "said": "City of Seymour",
+   "type": "municipal"
+  },
+  "City Of Shiner": {
+   "said": "Shiner Light & Water Utilities",
+   "type": "municipal"
+  },
+  "City Of Smithville": {
+   "said": "Smithville Utilities Department",
+   "type": "municipal"
+  },
+  "City Of Timpson": {
+   "said": "Timpson Light & Water Department",
+   "type": "municipal"
+  },
+  "City Of Tulia": {
+   "said": "Tulia Municipal Power & Light",
+   "type": "municipal"
+  },
+  "City Of Waelder": {
+   "said": "Waelder Electric Department",
+   "type": "municipal"
+  },
+  "City Of Weimar": {
+   "said": "Weimar Electric Utilities",
+   "type": "municipal"
+  },
+  "City Of Whitesboro": {
+   "said": "Whitesboro Electric Utility",
+   "type": "municipal"
+  },
+  "City Of Yoakum": {
+   "said": "Yoakum Municipal Utilities",
+   "type": "municipal"
+  },
+  "Coleman County Elec Coop, Inc": {
+   "said": "Coleman County Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Comanche County Elec Coop Assn": {
+   "said": "Comanche County Electric Cooperative Association",
+   "type": "cooperative"
+  },
+  "Concho Valley Elec Coop Inc": {
+   "said": "Concho Valley Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Cooke County Elec Coop Assn": {
+   "said": "Cooke County Electric Cooperative Association",
+   "type": "cooperative"
+  },
+  "Deaf Smith Electric Coop, Inc": {
+   "said": "Deaf Smith Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Deep East Texas Elec Coop Inc": {
+   "said": "Deep East Texas Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Denton County Elec Coop, Inc": {
+   "said": "CoServ",
+   "type": "cooperative"
+  },
+  "El Paso Electric Co": {
+   "said": "El Paso Electric",
+   "type": "investor owned"
+  },
+  "Entergy Texas Inc": {
+   "said": "Entergy Texas",
+   "type": "investor owned"
+  },
+  "Fannin County Electric Coop": {
+   "said": "Fannin County Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Farmers Electric Coop, Inc": {
+   "said": "Farmers Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Farmers Electric Coop, Inc Of New Mexico": {
+   "said": "Farmers Electric Cooperative of New Mexico",
+   "type": "cooperative"
+  },
+  "Fayette Electric Coop, Inc": {
+   "said": "Fayette Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Fort Belknap Electric Coop Inc": {
+   "said": "Fort Belknap Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Grayson-Collin Elec Coop, Inc": {
+   "said": "Grayson-Collin Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Greenbelt Electric Coop, Inc": {
+   "said": "Greenbelt Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Guadalupe Valley Elec Coop Inc": {
+   "said": "Guadalupe Valley Electric Cooperative",
+   "type": "cooperative"
+  },
+  "HILCO Electric Cooperative, Inc": {
+   "said": "HILCO Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Hamilton County Elec Coop Assn": {
+   "said": "Hamilton County Electric Cooperative Association",
+   "type": "cooperative"
+  },
+  "Harmon Electric Assn, Inc": {
+   "said": "Harmon Electric Association",
+   "type": "cooperative"
+  },
+  "Heart Of Texas Electric Coop": {
+   "said": "Heart of Texas Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Houston County Elec Coop Inc": {
+   "said": "Houston County Electric Cooperative",
+   "type": "cooperative"
+  },
+  "J-A-C Electric Coop Inc": {
+   "said": "J-A-C Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Jackson Electric Coop, Inc": {
+   "said": "Jackson Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Jasper-Newton Elec Coop, Inc": {
+   "said": "Jasper-Newton Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Karnes Electric Coop Inc": {
+   "said": "Karnes Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Kerrville Public Utility Board": {
+   "said": "Kerrville Public Utility Board",
+   "type": "municipal"
+  },
+  "Kirbyville Light & Power Co": {
+   "said": "Kirbyville Light & Power Company",
+   "type": "municipal"
+  },
+  "Lamar County Elec Coop Assn": {
+   "said": "Lamar County Electric Cooperative Association",
+   "type": "cooperative"
+  },
+  "Lamb County Electric Coop, Inc": {
+   "said": "Lamb County Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Lea County Electric Coop, Inc": {
+   "said": "Lea County Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Lighthouse Electric Coop, Inc": {
+   "said": "Lighthouse Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Lyntegar Electric Coop, Inc": {
+   "said": "Lyntegar Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Magic Valley Electric Coop Inc": {
+   "said": "Magic Valley Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Medina Electric Coop, Inc": {
+   "said": "Medina Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Mid-South Electric Coop Assn": {
+   "said": "Mid-South Synergy",
+   "type": "cooperative"
+  },
+  "Navarro County Elec Coop, Inc": {
+   "said": "Navarro County Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Navasota Valley Elec Coop, Inc": {
+   "said": "Navasota Valley Electric Cooperative",
+   "type": "cooperative"
+  },
+  "North Plains Electric Coop Inc": {
+   "said": "North Plains Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Nueces Electric Cooperative": {
+   "said": "Nueces Electric Cooperative",
+   "type": "cooperative",
+   "choice": true
+  },
+  "Oncor Electric Delivery Company LLC": {
+   "said": "Oncor",
+   "type": "investor owned",
+   "choice": true
+  },
+  "Panola-Harrison Elec Coop, Inc": {
+   "said": "Panola-Harrison Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Pedernales Electric Coop, Inc": {
+   "said": "Pedernales Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Rio Grande Electric Coop, Inc": {
+   "said": "Rio Grande Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Rita Blanca Electric Coop, Inc": {
+   "said": "Rita Blanca Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Rusk County Electric Coop, Inc": {
+   "said": "Rusk County Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Sam Houston Electric Coop Inc": {
+   "said": "Sam Houston Electric Cooperative",
+   "type": "cooperative"
+  },
+  "San Bernard Electric Coop, Inc": {
+   "said": "San Bernard Electric Cooperative",
+   "type": "cooperative"
+  },
+  "San Patricio Electric Coop Inc": {
+   "said": "San Patricio Electric Cooperative",
+   "type": "cooperative"
+  },
+  "South Plains Electric Coop Inc": {
+   "said": "South Plains Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Southwest Arkansas Electric Coop Corp": {
+   "said": "Southwest Arkansas Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Southwest Rural Electric Assn, Inc": {
+   "said": "Southwest Rural Electric Association",
+   "type": "cooperative"
+  },
+  "Southwest Texas Elec Coop, Inc": {
+   "said": "Southwest Texas Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Southwestern Electric Power Co": {
+   "said": "SWEPCO",
+   "type": "investor owned"
+  },
+  "Southwestern Public Service Co": {
+   "said": "Xcel Energy (Southwestern Public Service)",
+   "type": "investor owned"
+  },
+  "Swisher Electric Coop, Inc": {
+   "said": "Swisher Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Taylor Electric Coop Inc": {
+   "said": "Taylor Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Texas-New Mexico Power Co": {
+   "said": "Texas-New Mexico Power",
+   "type": "investor owned",
+   "choice": true
+  },
+  "Tri-County Electric Coop, Inc": {
+   "said": "Tri-County Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Trinity Valley Elec Coop Inc": {
+   "said": "Trinity Valley Electric Cooperative",
+   "type": "cooperative"
+  },
+  "United Electric Coop Service Inc": {
+   "said": "United Electric Cooperative Services",
+   "type": "cooperative"
+  },
+  "Upshur Rural Elec Coop Corp": {
+   "said": "Upshur-Rural Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Victoria Electric Coop, Inc": {
+   "said": "Victoria Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Weatherford Mun Utility System": {
+   "said": "Weatherford Municipal Utility System",
+   "type": "municipal"
+  },
+  "Wharton County Elec Coop, Inc": {
+   "said": "Wharton County Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Wise Electric Coop Inc": {
+   "said": "Wise Electric Cooperative",
+   "type": "cooperative"
+  },
+  "Wood County Electric Coop, Inc": {
+   "said": "Wood County Electric Cooperative",
+   "type": "cooperative"
+  }
+ },
+ "counties": {
+  "Anderson": [
+   "Houston County Elec Coop Inc",
+   "Trinity Valley Elec Coop Inc",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Andrews": [
+   "Lyntegar Electric Coop, Inc",
+   "Oncor Electric Delivery Company LLC",
+   "Southwestern Public Service Co"
+  ],
+  "Angelina": [
+   "Houston County Elec Coop Inc",
+   "Jasper-Newton Elec Coop, Inc",
+   "Sam Houston Electric Coop Inc",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Aransas": [
+   "San Patricio Electric Coop Inc",
+   "AEP Texas Central"
+  ],
+  "Archer": [
+   "Fort Belknap Electric Coop Inc",
+   "J-A-C Electric Coop Inc",
+   "Southwest Rural Electric Assn, Inc",
+   "Tri-County Electric Coop, Inc",
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "Armstrong": [
+   "Greenbelt Electric Coop, Inc",
+   "Swisher Electric Coop, Inc",
+   "Southwestern Public Service Co"
+  ],
+  "Atascosa": [
+   "City Of San Antonio",
+   "Karnes Electric Coop Inc",
+   "Medina Electric Coop, Inc",
+   "AEP Texas Central"
+  ],
+  "Austin": [
+   "Bluebonnet Electric Coop, Inc",
+   "Fayette Electric Coop, Inc",
+   "San Bernard Electric Coop, Inc",
+   "Centerpoint Energy"
+  ],
+  "Bailey": [
+   "Bailey County Elec Coop Assn",
+   "Farmers Electric Coop, Inc Of New Mexico",
+   "Lamb County Electric Coop, Inc",
+   "Southwestern Public Service Co"
+  ],
+  "Bandera": [
+   "City Of San Antonio",
+   "Bandera Electric Coop, Inc"
+  ],
+  "Bastrop": [
+   "Bluebonnet Electric Coop, Inc",
+   "Fayette Electric Coop, Inc",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Baylor": [
+   "Southwest Rural Electric Assn, Inc",
+   "Tri-County Electric Coop, Inc",
+   "AEP Texas North",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Bee": [
+   "Karnes Electric Coop Inc",
+   "San Patricio Electric Coop Inc",
+   "AEP Texas Central"
+  ],
+  "Bell": [
+   "Bartlett Electric Coop, Inc",
+   "Heart Of Texas Electric Coop",
+   "Pedernales Electric Coop, Inc",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Bexar": [
+   "City Of San Antonio",
+   "Bandera Electric Coop, Inc",
+   "Guadalupe Valley Elec Coop Inc",
+   "Karnes Electric Coop Inc",
+   "Pedernales Electric Coop, Inc"
+  ],
+  "Blanco": [
+   "Central Texas Elec Coop, Inc",
+   "Pedernales Electric Coop, Inc"
+  ],
+  "Borden": [
+   "Big Country Electric Coop, Inc",
+   "Lyntegar Electric Coop, Inc",
+   "Oncor Electric Delivery Company LLC",
+   "Southwestern Public Service Co"
+  ],
+  "Bosque": [
+   "Heart Of Texas Electric Coop",
+   "United Electric Coop Service Inc",
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "Bowie": [
+   "Bowie-Cass Electric Coop, Inc",
+   "Southwest Arkansas Electric Coop Corp",
+   "Southwestern Electric Power Co"
+  ],
+  "Brazoria": [
+   "Jackson Electric Coop, Inc",
+   "Centerpoint Energy",
+   "Texas-New Mexico Power Co"
+  ],
+  "Brazos": [
+   "City Of Bryan",
+   "Mid-South Electric Coop Assn",
+   "Navasota Valley Elec Coop, Inc",
+   "Entergy Texas Inc"
+  ],
+  "Brewster": [
+   "Rio Grande Electric Coop, Inc",
+   "AEP Texas North"
+  ],
+  "Briscoe": [
+   "Lighthouse Electric Coop, Inc",
+   "Swisher Electric Coop, Inc",
+   "AEP Texas North",
+   "Southwestern Public Service Co"
+  ],
+  "Brooks": [
+   "Magic Valley Electric Coop Inc",
+   "Medina Electric Coop, Inc",
+   "Nueces Electric Cooperative",
+   "AEP Texas Central"
+  ],
+  "Brown": [
+   "Coleman County Elec Coop, Inc",
+   "Comanche County Elec Coop Assn",
+   "AEP Texas North",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Burleson": [
+   "City Of Bryan",
+   "Bartlett Electric Coop, Inc",
+   "Bluebonnet Electric Coop, Inc",
+   "Entergy Texas Inc"
+  ],
+  "Burnet": [
+   "Pedernales Electric Coop, Inc",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Caldwell": [
+   "Bluebonnet Electric Coop, Inc",
+   "Guadalupe Valley Elec Coop Inc",
+   "Pedernales Electric Coop, Inc",
+   "AEP Texas Central"
+  ],
+  "Calhoun": [
+   "Jackson Electric Coop, Inc",
+   "Victoria Electric Coop, Inc",
+   "AEP Texas Central"
+  ],
+  "Callahan": [
+   "Coleman County Elec Coop, Inc",
+   "Comanche County Elec Coop Assn",
+   "Taylor Electric Coop Inc",
+   "AEP Texas North"
+  ],
+  "Cameron": [
+   "Magic Valley Electric Coop Inc",
+   "AEP Texas Central"
+  ],
+  "Camp": [
+   "Upshur Rural Elec Coop Corp",
+   "Wood County Electric Coop, Inc",
+   "Southwestern Electric Power Co"
+  ],
+  "Carson": [
+   "Southwestern Public Service Co"
+  ],
+  "Cass": [
+   "Bowie-Cass Electric Coop, Inc",
+   "Southwest Arkansas Electric Coop Corp",
+   "Upshur Rural Elec Coop Corp",
+   "Southwestern Electric Power Co"
+  ],
+  "Castro": [
+   "Bailey County Elec Coop Assn",
+   "Deaf Smith Electric Coop, Inc",
+   "Lamb County Electric Coop, Inc",
+   "Swisher Electric Coop, Inc",
+   "Southwestern Public Service Co"
+  ],
+  "Chambers": [
+   "Centerpoint Energy",
+   "Entergy Texas Inc"
+  ],
+  "Cherokee": [
+   "Cherokee County Elec Coop Assn",
+   "Houston County Elec Coop Inc",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Childress": [
+   "Greenbelt Electric Coop, Inc",
+   "Harmon Electric Assn, Inc",
+   "Lighthouse Electric Coop, Inc",
+   "South Plains Electric Coop Inc",
+   "AEP Texas North",
+   "Southwestern Electric Power Co"
+  ],
+  "Clay": [
+   "J-A-C Electric Coop Inc",
+   "Wise Electric Coop Inc",
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "Cochran": [
+   "Bailey County Elec Coop Assn",
+   "Lamb County Electric Coop, Inc",
+   "Lea County Electric Coop, Inc",
+   "Southwestern Public Service Co"
+  ],
+  "Coke": [
+   "Coleman County Elec Coop, Inc",
+   "Concho Valley Elec Coop Inc",
+   "Taylor Electric Coop Inc",
+   "AEP Texas North",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Coleman": [
+   "Coleman County Elec Coop, Inc",
+   "Taylor Electric Coop Inc",
+   "AEP Texas North",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Collin": [
+   "Denton County Elec Coop, Inc",
+   "Fannin County Electric Coop",
+   "Farmers Electric Coop, Inc",
+   "Grayson-Collin Elec Coop, Inc",
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "Collingsworth": [
+   "Greenbelt Electric Coop, Inc",
+   "Lighthouse Electric Coop, Inc",
+   "Southwestern Electric Power Co"
+  ],
+  "Colorado": [
+   "Bluebonnet Electric Coop, Inc",
+   "Fayette Electric Coop, Inc",
+   "San Bernard Electric Coop, Inc",
+   "Wharton County Elec Coop, Inc",
+   "AEP Texas Central",
+   "Centerpoint Energy"
+  ],
+  "Comal": [
+   "City Of San Antonio",
+   "City Of New Braunfels",
+   "Guadalupe Valley Elec Coop Inc",
+   "Pedernales Electric Coop, Inc"
+  ],
+  "Comanche": [
+   "Comanche County Elec Coop Assn",
+   "Hamilton County Elec Coop Assn",
+   "United Electric Coop Service Inc",
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "Concho": [
+   "Coleman County Elec Coop, Inc",
+   "Concho Valley Elec Coop Inc",
+   "Southwest Texas Elec Coop, Inc",
+   "AEP Texas North",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Cooke": [
+   "Denton County Elec Coop, Inc",
+   "Cooke County Elec Coop Assn",
+   "Grayson-Collin Elec Coop, Inc",
+   "Wise Electric Coop Inc",
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "Coryell": [
+   "Hamilton County Elec Coop Assn",
+   "Heart Of Texas Electric Coop",
+   "United Electric Coop Service Inc",
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "Cottle": [
+   "Lighthouse Electric Coop, Inc",
+   "South Plains Electric Coop Inc",
+   "AEP Texas North",
+   "Southwestern Public Service Co"
+  ],
+  "Crane": [
+   "AEP Texas North",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Crockett": [
+   "Rio Grande Electric Coop, Inc",
+   "Southwest Texas Elec Coop, Inc",
+   "AEP Texas North"
+  ],
+  "Crosby": [
+   "Lighthouse Electric Coop, Inc",
+   "South Plains Electric Coop Inc",
+   "Southwestern Public Service Co"
+  ],
+  "Culberson": [
+   "Rio Grande Electric Coop, Inc",
+   "El Paso Electric Co",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Dallam": [
+   "Rita Blanca Electric Coop, Inc",
+   "Southwestern Public Service Co"
+  ],
+  "Dallas": [
+   "Farmers Electric Coop, Inc",
+   "HILCO Electric Cooperative, Inc",
+   "Trinity Valley Elec Coop Inc",
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "Dawson": [
+   "Lyntegar Electric Coop, Inc",
+   "Oncor Electric Delivery Company LLC",
+   "Southwestern Public Service Co"
+  ],
+  "DeWitt": [
+   "Guadalupe Valley Elec Coop Inc",
+   "Karnes Electric Coop Inc",
+   "Victoria Electric Coop, Inc",
+   "AEP Texas Central"
+  ],
+  "Deaf Smith": [
+   "Deaf Smith Electric Coop, Inc",
+   "Farmers Electric Coop, Inc Of New Mexico",
+   "Southwestern Public Service Co"
+  ],
+  "Delta": [
+   "Farmers Electric Coop, Inc",
+   "Lamar County Elec Coop Assn",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Denton": [
+   "Denton County Elec Coop, Inc",
+   "Cooke County Elec Coop Assn",
+   "Tri-County Electric Coop, Inc",
+   "Wise Electric Coop Inc",
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "Dickens": [
+   "Lighthouse Electric Coop, Inc",
+   "South Plains Electric Coop Inc",
+   "AEP Texas North"
+  ],
+  "Dimmit": [
+   "Medina Electric Coop, Inc",
+   "Rio Grande Electric Coop, Inc",
+   "AEP Texas Central"
+  ],
+  "Donley": [
+   "Greenbelt Electric Coop, Inc",
+   "Lighthouse Electric Coop, Inc",
+   "Southwestern Electric Power Co",
+   "Southwestern Public Service Co"
+  ],
+  "Duval": [
+   "Medina Electric Coop, Inc",
+   "Nueces Electric Cooperative",
+   "AEP Texas Central"
+  ],
+  "Eastland": [
+   "Comanche County Elec Coop Assn",
+   "Taylor Electric Coop Inc",
+   "United Electric Coop Service Inc",
+   "AEP Texas North",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Ector": [
+   "Oncor Electric Delivery Company LLC",
+   "Southwestern Public Service Co"
+  ],
+  "Edwards": [
+   "Medina Electric Coop, Inc",
+   "Pedernales Electric Coop, Inc",
+   "Rio Grande Electric Coop, Inc",
+   "Southwest Texas Elec Coop, Inc",
+   "AEP Texas Central",
+   "AEP Texas North"
+  ],
+  "El Paso": [
+   "Rio Grande Electric Coop, Inc",
+   "El Paso Electric Co"
+  ],
+  "Ellis": [
+   "HILCO Electric Cooperative, Inc",
+   "Navarro County Elec Coop, Inc",
+   "United Electric Coop Service Inc",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Erath": [
+   "United Electric Coop Service Inc",
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "Falls": [
+   "Heart Of Texas Electric Coop",
+   "Navasota Valley Elec Coop, Inc",
+   "Entergy Texas Inc",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Fannin": [
+   "Fannin County Electric Coop",
+   "Farmers Electric Coop, Inc",
+   "Grayson-Collin Elec Coop, Inc",
+   "Lamar County Elec Coop Assn",
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "Fayette": [
+   "Bluebonnet Electric Coop, Inc",
+   "Fayette Electric Coop, Inc",
+   "Guadalupe Valley Elec Coop Inc",
+   "San Bernard Electric Coop, Inc"
+  ],
+  "Fisher": [
+   "Big Country Electric Coop, Inc",
+   "Taylor Electric Coop Inc",
+   "AEP Texas North",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Floyd": [
+   "Lighthouse Electric Coop, Inc",
+   "South Plains Electric Coop Inc",
+   "Southwestern Public Service Co"
+  ],
+  "Foard": [
+   "South Plains Electric Coop Inc",
+   "Southwest Rural Electric Assn, Inc",
+   "Tri-County Electric Coop, Inc",
+   "AEP Texas North",
+   "Southwestern Public Service Co"
+  ],
+  "Fort Bend": [
+   "Centerpoint Energy"
+  ],
+  "Franklin": [
+   "Bowie-Cass Electric Coop, Inc",
+   "Farmers Electric Coop, Inc",
+   "Wood County Electric Coop, Inc",
+   "Southwestern Electric Power Co",
+   "Texas-New Mexico Power Co"
+  ],
+  "Freestone": [
+   "Houston County Elec Coop Inc",
+   "Navarro County Elec Coop, Inc",
+   "Navasota Valley Elec Coop, Inc",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Frio": [
+   "Karnes Electric Coop Inc",
+   "Medina Electric Coop, Inc",
+   "AEP Texas Central"
+  ],
+  "Gaines": [
+   "Lea County Electric Coop, Inc",
+   "Lyntegar Electric Coop, Inc",
+   "Oncor Electric Delivery Company LLC",
+   "Southwestern Public Service Co"
+  ],
+  "Galveston": [
+   "Centerpoint Energy",
+   "Entergy Texas Inc",
+   "Texas-New Mexico Power Co"
+  ],
+  "Garza": [
+   "Big Country Electric Coop, Inc",
+   "Lyntegar Electric Coop, Inc",
+   "South Plains Electric Coop Inc",
+   "Southwestern Public Service Co"
+  ],
+  "Gillespie": [
+   "Central Texas Elec Coop, Inc",
+   "Pedernales Electric Coop, Inc",
+   "AEP Texas North"
+  ],
+  "Glasscock": [
+   "Concho Valley Elec Coop Inc",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Goliad": [
+   "Guadalupe Valley Elec Coop Inc",
+   "Karnes Electric Coop Inc",
+   "San Patricio Electric Coop Inc",
+   "Victoria Electric Coop, Inc",
+   "AEP Texas Central"
+  ],
+  "Gonzales": [
+   "Bluebonnet Electric Coop, Inc",
+   "Fayette Electric Coop, Inc",
+   "Guadalupe Valley Elec Coop Inc",
+   "AEP Texas Central"
+  ],
+  "Gray": [
+   "Greenbelt Electric Coop, Inc",
+   "Southwestern Public Service Co"
+  ],
+  "Grayson": [
+   "Denton County Elec Coop, Inc",
+   "Cooke County Elec Coop Assn",
+   "Fannin County Electric Coop",
+   "Grayson-Collin Elec Coop, Inc",
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "Gregg": [
+   "Rusk County Electric Coop, Inc",
+   "Upshur Rural Elec Coop Corp",
+   "Southwestern Electric Power Co"
+  ],
+  "Grimes": [
+   "Mid-South Electric Coop Assn",
+   "San Bernard Electric Coop, Inc",
+   "Entergy Texas Inc"
+  ],
+  "Guadalupe": [
+   "City Of San Antonio",
+   "City Of New Braunfels",
+   "Bluebonnet Electric Coop, Inc",
+   "Guadalupe Valley Elec Coop Inc",
+   "Pedernales Electric Coop, Inc",
+   "AEP Texas Central"
+  ],
+  "Hale": [
+   "Lamb County Electric Coop, Inc",
+   "Lighthouse Electric Coop, Inc",
+   "South Plains Electric Coop Inc",
+   "Swisher Electric Coop, Inc",
+   "Southwestern Public Service Co"
+  ],
+  "Hall": [
+   "Lighthouse Electric Coop, Inc",
+   "South Plains Electric Coop Inc",
+   "AEP Texas North",
+   "Southwestern Electric Power Co"
+  ],
+  "Hamilton": [
+   "Hamilton County Elec Coop Assn",
+   "Heart Of Texas Electric Coop",
+   "United Electric Coop Service Inc",
+   "Texas-New Mexico Power Co"
+  ],
+  "Hansford": [
+   "North Plains Electric Coop Inc",
+   "Rita Blanca Electric Coop, Inc",
+   "Southwestern Public Service Co"
+  ],
+  "Hardeman": [
+   "Harmon Electric Assn, Inc",
+   "South Plains Electric Coop Inc",
+   "Southwest Rural Electric Assn, Inc",
+   "AEP Texas North"
+  ],
+  "Hardin": [
+   "Sam Houston Electric Coop Inc",
+   "Entergy Texas Inc"
+  ],
+  "Harris": [
+   "San Bernard Electric Coop, Inc",
+   "Centerpoint Energy",
+   "Entergy Texas Inc"
+  ],
+  "Harrison": [
+   "Panola-Harrison Elec Coop, Inc",
+   "Upshur Rural Elec Coop Corp",
+   "Southwestern Electric Power Co"
+  ],
+  "Hartley": [
+   "Rita Blanca Electric Coop, Inc",
+   "Southwestern Public Service Co"
+  ],
+  "Haskell": [
+   "Big Country Electric Coop, Inc",
+   "Tri-County Electric Coop, Inc",
+   "AEP Texas North"
+  ],
+  "Hays": [
+   "Bluebonnet Electric Coop, Inc",
+   "Pedernales Electric Coop, Inc"
+  ],
+  "Hemphill": [
+   "Greenbelt Electric Coop, Inc",
+   "North Plains Electric Coop Inc",
+   "Southwestern Public Service Co"
+  ],
+  "Henderson": [
+   "Trinity Valley Elec Coop Inc",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Hidalgo": [
+   "Magic Valley Electric Coop Inc",
+   "AEP Texas Central"
+  ],
+  "Hill": [
+   "HILCO Electric Cooperative, Inc",
+   "Navarro County Elec Coop, Inc",
+   "Navasota Valley Elec Coop, Inc",
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "Hockley": [
+   "Lamb County Electric Coop, Inc",
+   "Lyntegar Electric Coop, Inc",
+   "South Plains Electric Coop Inc",
+   "Southwestern Public Service Co"
+  ],
+  "Hood": [
+   "Tri-County Electric Coop, Inc",
+   "United Electric Coop Service Inc",
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "Hopkins": [
+   "Farmers Electric Coop, Inc",
+   "Wood County Electric Coop, Inc",
+   "Oncor Electric Delivery Company LLC",
+   "Southwestern Electric Power Co"
+  ],
+  "Houston": [
+   "Houston County Elec Coop Inc",
+   "Entergy Texas Inc",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Howard": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Hudspeth": [
+   "Rio Grande Electric Coop, Inc",
+   "El Paso Electric Co"
+  ],
+  "Hunt": [
+   "Fannin County Electric Coop",
+   "Farmers Electric Coop, Inc",
+   "Trinity Valley Elec Coop Inc",
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "Hutchinson": [
+   "North Plains Electric Coop Inc",
+   "Rita Blanca Electric Coop, Inc",
+   "Southwestern Public Service Co"
+  ],
+  "Irion": [
+   "Concho Valley Elec Coop Inc",
+   "Southwest Texas Elec Coop, Inc",
+   "AEP Texas North",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Jack": [
+   "Fort Belknap Electric Coop Inc",
+   "J-A-C Electric Coop Inc",
+   "Tri-County Electric Coop, Inc",
+   "Wise Electric Coop Inc",
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "Jackson": [
+   "Guadalupe Valley Elec Coop Inc",
+   "Jackson Electric Coop, Inc",
+   "Victoria Electric Coop, Inc",
+   "Wharton County Elec Coop, Inc",
+   "AEP Texas Central"
+  ],
+  "Jasper": [
+   "Deep East Texas Elec Coop Inc",
+   "Jasper-Newton Elec Coop, Inc",
+   "Sam Houston Electric Coop Inc",
+   "Entergy Texas Inc"
+  ],
+  "Jeff Davis": [
+   "Rio Grande Electric Coop, Inc",
+   "AEP Texas North"
+  ],
+  "Jefferson": [
+   "Entergy Texas Inc"
+  ],
+  "Jim Hogg": [
+   "Medina Electric Coop, Inc",
+   "AEP Texas Central"
+  ],
+  "Jim Wells": [
+   "Nueces Electric Cooperative",
+   "San Patricio Electric Coop Inc",
+   "AEP Texas Central"
+  ],
+  "Johnson": [
+   "HILCO Electric Cooperative, Inc",
+   "United Electric Coop Service Inc",
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "Jones": [
+   "Big Country Electric Coop, Inc",
+   "Taylor Electric Coop Inc",
+   "AEP Texas North"
+  ],
+  "Karnes": [
+   "Guadalupe Valley Elec Coop Inc",
+   "Karnes Electric Coop Inc",
+   "AEP Texas Central"
+  ],
+  "Kaufman": [
+   "Farmers Electric Coop, Inc",
+   "Trinity Valley Elec Coop Inc",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Kendall": [
+   "City Of San Antonio",
+   "Bandera Electric Coop, Inc",
+   "Central Texas Elec Coop, Inc",
+   "Pedernales Electric Coop, Inc"
+  ],
+  "Kenedy": [
+   "Magic Valley Electric Coop Inc",
+   "Nueces Electric Cooperative",
+   "AEP Texas Central"
+  ],
+  "Kent": [
+   "Big Country Electric Coop, Inc",
+   "South Plains Electric Coop Inc",
+   "AEP Texas North",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Kerr": [
+   "Bandera Electric Coop, Inc",
+   "Central Texas Elec Coop, Inc",
+   "Pedernales Electric Coop, Inc"
+  ],
+  "Kimble": [
+   "Central Texas Elec Coop, Inc",
+   "Pedernales Electric Coop, Inc",
+   "AEP Texas North"
+  ],
+  "King": [
+   "South Plains Electric Coop Inc",
+   "Tri-County Electric Coop, Inc",
+   "AEP Texas North"
+  ],
+  "Kinney": [
+   "Medina Electric Coop, Inc",
+   "Pedernales Electric Coop, Inc",
+   "Rio Grande Electric Coop, Inc",
+   "AEP Texas Central"
+  ],
+  "Kleberg": [
+   "Nueces Electric Cooperative",
+   "AEP Texas Central"
+  ],
+  "Knox": [
+   "Tri-County Electric Coop, Inc",
+   "AEP Texas North"
+  ],
+  "La Salle": [
+   "Karnes Electric Coop Inc",
+   "Medina Electric Coop, Inc",
+   "AEP Texas Central"
+  ],
+  "Lamar": [
+   "Fannin County Electric Coop",
+   "Lamar County Elec Coop Assn",
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "Lamb": [
+   "Bailey County Elec Coop Assn",
+   "Lamb County Electric Coop, Inc",
+   "South Plains Electric Coop Inc",
+   "Southwestern Public Service Co"
+  ],
+  "Lampasas": [
+   "Hamilton County Elec Coop Assn",
+   "Pedernales Electric Coop, Inc",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Lavaca": [
+   "Fayette Electric Coop, Inc",
+   "Guadalupe Valley Elec Coop Inc",
+   "Jackson Electric Coop, Inc",
+   "San Bernard Electric Coop, Inc"
+  ],
+  "Lee": [
+   "Bartlett Electric Coop, Inc",
+   "Bluebonnet Electric Coop, Inc",
+   "Fayette Electric Coop, Inc"
+  ],
+  "Leon": [
+   "Houston County Elec Coop Inc",
+   "Navasota Valley Elec Coop, Inc",
+   "Entergy Texas Inc",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Liberty": [
+   "Sam Houston Electric Coop Inc",
+   "Centerpoint Energy",
+   "Entergy Texas Inc"
+  ],
+  "Limestone": [
+   "Navarro County Elec Coop, Inc",
+   "Navasota Valley Elec Coop, Inc",
+   "Entergy Texas Inc",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Lipscomb": [
+   "North Plains Electric Coop Inc",
+   "Southwestern Public Service Co"
+  ],
+  "Live Oak": [
+   "Karnes Electric Coop Inc",
+   "Nueces Electric Cooperative",
+   "San Patricio Electric Coop Inc",
+   "AEP Texas Central"
+  ],
+  "Llano": [
+   "Central Texas Elec Coop, Inc",
+   "Hamilton County Elec Coop Assn",
+   "Pedernales Electric Coop, Inc"
+  ],
+  "Loving": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Lubbock": [
+   "Lyntegar Electric Coop, Inc",
+   "South Plains Electric Coop Inc",
+   "Southwestern Public Service Co"
+  ],
+  "Lynn": [
+   "Lyntegar Electric Coop, Inc",
+   "South Plains Electric Coop Inc",
+   "Oncor Electric Delivery Company LLC",
+   "Southwestern Public Service Co"
+  ],
+  "Madison": [
+   "Houston County Elec Coop Inc",
+   "Mid-South Electric Coop Assn",
+   "Navasota Valley Elec Coop, Inc",
+   "Entergy Texas Inc"
+  ],
+  "Marion": [
+   "Upshur Rural Elec Coop Corp",
+   "Southwestern Electric Power Co"
+  ],
+  "Martin": [
+   "Lyntegar Electric Coop, Inc",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Mason": [
+   "Central Texas Elec Coop, Inc",
+   "Pedernales Electric Coop, Inc",
+   "AEP Texas North",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Matagorda": [
+   "Jackson Electric Coop, Inc",
+   "Wharton County Elec Coop, Inc",
+   "AEP Texas Central",
+   "Centerpoint Energy",
+   "Texas-New Mexico Power Co"
+  ],
+  "Maverick": [
+   "Rio Grande Electric Coop, Inc",
+   "AEP Texas Central"
+  ],
+  "McCulloch": [
+   "Central Texas Elec Coop, Inc",
+   "AEP Texas North",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "McLennan": [
+   "HILCO Electric Cooperative, Inc",
+   "Heart Of Texas Electric Coop",
+   "Navasota Valley Elec Coop, Inc",
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "McMullen": [
+   "Karnes Electric Coop Inc",
+   "Medina Electric Coop, Inc",
+   "Nueces Electric Cooperative",
+   "San Patricio Electric Coop Inc",
+   "AEP Texas Central"
+  ],
+  "Medina": [
+   "City Of San Antonio",
+   "Bandera Electric Coop, Inc",
+   "Karnes Electric Coop Inc",
+   "Medina Electric Coop, Inc",
+   "AEP Texas Central"
+  ],
+  "Menard": [
+   "Central Texas Elec Coop, Inc",
+   "Pedernales Electric Coop, Inc",
+   "Southwest Texas Elec Coop, Inc",
+   "AEP Texas North",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Midland": [
+   "Oncor Electric Delivery Company LLC",
+   "Southwestern Public Service Co"
+  ],
+  "Milam": [
+   "Bartlett Electric Coop, Inc",
+   "Bluebonnet Electric Coop, Inc",
+   "Heart Of Texas Electric Coop",
+   "Entergy Texas Inc",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Mills": [
+   "Comanche County Elec Coop Assn",
+   "Hamilton County Elec Coop Assn",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Mitchell": [
+   "Big Country Electric Coop, Inc",
+   "Concho Valley Elec Coop Inc",
+   "Taylor Electric Coop Inc",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Montague": [
+   "Cooke County Elec Coop Assn",
+   "J-A-C Electric Coop Inc",
+   "Wise Electric Coop Inc",
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "Montgomery": [
+   "Mid-South Electric Coop Assn",
+   "Sam Houston Electric Coop Inc",
+   "San Bernard Electric Coop, Inc",
+   "Centerpoint Energy",
+   "Entergy Texas Inc"
+  ],
+  "Moore": [
+   "Rita Blanca Electric Coop, Inc",
+   "Southwestern Public Service Co"
+  ],
+  "Morris": [
+   "Bowie-Cass Electric Coop, Inc",
+   "Upshur Rural Elec Coop Corp",
+   "Southwestern Electric Power Co"
+  ],
+  "Motley": [
+   "Lighthouse Electric Coop, Inc",
+   "South Plains Electric Coop Inc",
+   "AEP Texas North",
+   "Southwestern Public Service Co"
+  ],
+  "Nacogdoches": [
+   "Cherokee County Elec Coop Assn",
+   "Deep East Texas Elec Coop Inc",
+   "Rusk County Electric Coop, Inc",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Navarro": [
+   "Navarro County Elec Coop, Inc",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Newton": [
+   "Deep East Texas Elec Coop Inc",
+   "Jasper-Newton Elec Coop, Inc",
+   "Entergy Texas Inc"
+  ],
+  "Nolan": [
+   "Big Country Electric Coop, Inc",
+   "Concho Valley Elec Coop Inc",
+   "Taylor Electric Coop Inc",
+   "AEP Texas North",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Nueces": [
+   "Nueces Electric Cooperative",
+   "San Patricio Electric Coop Inc",
+   "AEP Texas Central"
+  ],
+  "Ochiltree": [
+   "North Plains Electric Coop Inc",
+   "Southwestern Public Service Co"
+  ],
+  "Oldham": [
+   "Deaf Smith Electric Coop, Inc",
+   "Farmers Electric Coop, Inc Of New Mexico",
+   "Rita Blanca Electric Coop, Inc",
+   "Southwestern Public Service Co"
+  ],
+  "Orange": [
+   "Jasper-Newton Elec Coop, Inc",
+   "Entergy Texas Inc"
+  ],
+  "Palo Pinto": [
+   "Fort Belknap Electric Coop Inc",
+   "Tri-County Electric Coop, Inc",
+   "United Electric Coop Service Inc",
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "Panola": [
+   "Deep East Texas Elec Coop Inc",
+   "Panola-Harrison Elec Coop, Inc",
+   "Rusk County Electric Coop, Inc",
+   "Southwestern Electric Power Co"
+  ],
+  "Parker": [
+   "Tri-County Electric Coop, Inc",
+   "Wise Electric Coop Inc",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Parmer": [
+   "Bailey County Elec Coop Assn",
+   "Deaf Smith Electric Coop, Inc",
+   "Farmers Electric Coop, Inc Of New Mexico",
+   "Southwestern Public Service Co"
+  ],
+  "Pecos": [
+   "Rio Grande Electric Coop, Inc",
+   "Southwest Texas Elec Coop, Inc",
+   "AEP Texas North",
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "Polk": [
+   "Sam Houston Electric Coop Inc",
+   "Entergy Texas Inc"
+  ],
+  "Potter": [
+   "Rita Blanca Electric Coop, Inc",
+   "Southwestern Public Service Co"
+  ],
+  "Presidio": [
+   "Rio Grande Electric Coop, Inc",
+   "AEP Texas North"
+  ],
+  "Rains": [
+   "Farmers Electric Coop, Inc",
+   "Wood County Electric Coop, Inc",
+   "Oncor Electric Delivery Company LLC",
+   "Southwestern Electric Power Co",
+   "Texas-New Mexico Power Co"
+  ],
+  "Randall": [
+   "Greenbelt Electric Coop, Inc",
+   "Swisher Electric Coop, Inc",
+   "Southwestern Public Service Co"
+  ],
+  "Reagan": [
+   "Concho Valley Elec Coop Inc",
+   "Southwest Texas Elec Coop, Inc",
+   "AEP Texas North",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Real": [
+   "Bandera Electric Coop, Inc",
+   "Central Texas Elec Coop, Inc",
+   "Medina Electric Coop, Inc",
+   "Pedernales Electric Coop, Inc",
+   "AEP Texas Central"
+  ],
+  "Red River": [
+   "Bowie-Cass Electric Coop, Inc",
+   "Lamar County Elec Coop Assn",
+   "Oncor Electric Delivery Company LLC",
+   "Southwestern Electric Power Co",
+   "Texas-New Mexico Power Co"
+  ],
+  "Reeves": [
+   "Rio Grande Electric Coop, Inc",
+   "AEP Texas North",
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "Refugio": [
+   "San Patricio Electric Coop Inc",
+   "Victoria Electric Coop, Inc",
+   "AEP Texas Central"
+  ],
+  "Roberts": [
+   "Greenbelt Electric Coop, Inc",
+   "North Plains Electric Coop Inc",
+   "Southwestern Public Service Co"
+  ],
+  "Robertson": [
+   "City Of Bryan",
+   "Navasota Valley Elec Coop, Inc",
+   "Entergy Texas Inc"
+  ],
+  "Rockwall": [
+   "Farmers Electric Coop, Inc",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Runnels": [
+   "Coleman County Elec Coop, Inc",
+   "Concho Valley Elec Coop Inc",
+   "Taylor Electric Coop Inc",
+   "AEP Texas North"
+  ],
+  "Rusk": [
+   "Cherokee County Elec Coop Assn",
+   "Deep East Texas Elec Coop Inc",
+   "Rusk County Electric Coop, Inc",
+   "Upshur Rural Elec Coop Corp",
+   "Oncor Electric Delivery Company LLC",
+   "Southwestern Electric Power Co"
+  ],
+  "Sabine": [
+   "Deep East Texas Elec Coop Inc",
+   "Jasper-Newton Elec Coop, Inc"
+  ],
+  "San Augustine": [
+   "Deep East Texas Elec Coop Inc"
+  ],
+  "San Jacinto": [
+   "Sam Houston Electric Coop Inc",
+   "Entergy Texas Inc"
+  ],
+  "San Patricio": [
+   "San Patricio Electric Coop Inc",
+   "AEP Texas Central"
+  ],
+  "San Saba": [
+   "Central Texas Elec Coop, Inc",
+   "Hamilton County Elec Coop Assn",
+   "Pedernales Electric Coop, Inc",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Schleicher": [
+   "Pedernales Electric Coop, Inc",
+   "Southwest Texas Elec Coop, Inc",
+   "AEP Texas North"
+  ],
+  "Scurry": [
+   "Big Country Electric Coop, Inc",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Shackelford": [
+   "Big Country Electric Coop, Inc",
+   "Comanche County Elec Coop Assn",
+   "Fort Belknap Electric Coop Inc",
+   "Taylor Electric Coop Inc",
+   "AEP Texas North",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Shelby": [
+   "Deep East Texas Elec Coop Inc",
+   "Rusk County Electric Coop, Inc",
+   "Southwestern Electric Power Co"
+  ],
+  "Sherman": [
+   "Rita Blanca Electric Coop, Inc",
+   "Southwestern Public Service Co"
+  ],
+  "Smith": [
+   "Cherokee County Elec Coop Assn",
+   "Upshur Rural Elec Coop Corp",
+   "Wood County Electric Coop, Inc",
+   "Oncor Electric Delivery Company LLC",
+   "Southwestern Electric Power Co"
+  ],
+  "Somervell": [
+   "United Electric Coop Service Inc",
+   "Texas-New Mexico Power Co"
+  ],
+  "Starr": [
+   "Magic Valley Electric Coop Inc",
+   "Medina Electric Coop, Inc",
+   "AEP Texas Central"
+  ],
+  "Stephens": [
+   "Comanche County Elec Coop Assn",
+   "Fort Belknap Electric Coop Inc",
+   "United Electric Coop Service Inc",
+   "AEP Texas North",
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "Sterling": [
+   "Concho Valley Elec Coop Inc",
+   "AEP Texas North",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Stonewall": [
+   "Big Country Electric Coop, Inc",
+   "South Plains Electric Coop Inc",
+   "Tri-County Electric Coop, Inc",
+   "AEP Texas North"
+  ],
+  "Sutton": [
+   "Pedernales Electric Coop, Inc",
+   "Southwest Texas Elec Coop, Inc",
+   "AEP Texas North"
+  ],
+  "Swisher": [
+   "Lighthouse Electric Coop, Inc",
+   "Swisher Electric Coop, Inc",
+   "Southwestern Public Service Co"
+  ],
+  "Tarrant": [
+   "Denton County Elec Coop, Inc",
+   "Tri-County Electric Coop, Inc",
+   "United Electric Coop Service Inc",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Taylor": [
+   "Coleman County Elec Coop, Inc",
+   "Taylor Electric Coop Inc",
+   "AEP Texas North"
+  ],
+  "Terrell": [
+   "Rio Grande Electric Coop, Inc",
+   "Texas-New Mexico Power Co"
+  ],
+  "Terry": [
+   "Lyntegar Electric Coop, Inc",
+   "Oncor Electric Delivery Company LLC",
+   "Southwestern Public Service Co"
+  ],
+  "Throckmorton": [
+   "Big Country Electric Coop, Inc",
+   "Fort Belknap Electric Coop Inc",
+   "Tri-County Electric Coop, Inc",
+   "AEP Texas North"
+  ],
+  "Titus": [
+   "Bowie-Cass Electric Coop, Inc",
+   "Wood County Electric Coop, Inc",
+   "Southwestern Electric Power Co",
+   "Texas-New Mexico Power Co"
+  ],
+  "Tom Green": [
+   "Coleman County Elec Coop, Inc",
+   "Concho Valley Elec Coop Inc",
+   "Southwest Texas Elec Coop, Inc",
+   "AEP Texas North",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Travis": [
+   "Austin Energy",
+   "Bluebonnet Electric Coop, Inc",
+   "Pedernales Electric Coop, Inc",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Trinity": [
+   "Houston County Elec Coop Inc",
+   "Sam Houston Electric Coop Inc",
+   "Entergy Texas Inc",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Tyler": [
+   "Sam Houston Electric Coop Inc",
+   "Entergy Texas Inc"
+  ],
+  "Upshur": [
+   "Upshur Rural Elec Coop Corp",
+   "Wood County Electric Coop, Inc",
+   "Southwestern Electric Power Co"
+  ],
+  "Upton": [
+   "Southwest Texas Elec Coop, Inc",
+   "AEP Texas North",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Uvalde": [
+   "Bandera Electric Coop, Inc",
+   "Medina Electric Coop, Inc",
+   "Rio Grande Electric Coop, Inc",
+   "AEP Texas Central"
+  ],
+  "Val Verde": [
+   "Rio Grande Electric Coop, Inc",
+   "Southwest Texas Elec Coop, Inc",
+   "AEP Texas Central"
+  ],
+  "Van Zandt": [
+   "Farmers Electric Coop, Inc",
+   "Trinity Valley Elec Coop Inc",
+   "Wood County Electric Coop, Inc",
+   "Oncor Electric Delivery Company LLC",
+   "Southwestern Electric Power Co",
+   "Texas-New Mexico Power Co"
+  ],
+  "Victoria": [
+   "Guadalupe Valley Elec Coop Inc",
+   "Victoria Electric Coop, Inc",
+   "AEP Texas Central"
+  ],
+  "Walker": [
+   "Houston County Elec Coop Inc",
+   "Mid-South Electric Coop Assn",
+   "Sam Houston Electric Coop Inc",
+   "Entergy Texas Inc"
+  ],
+  "Waller": [
+   "Mid-South Electric Coop Assn",
+   "San Bernard Electric Coop, Inc",
+   "Centerpoint Energy",
+   "Entergy Texas Inc"
+  ],
+  "Ward": [
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "Washington": [
+   "Bluebonnet Electric Coop, Inc",
+   "Fayette Electric Coop, Inc",
+   "Entergy Texas Inc"
+  ],
+  "Webb": [
+   "Medina Electric Coop, Inc",
+   "Rio Grande Electric Coop, Inc",
+   "AEP Texas Central"
+  ],
+  "Wharton": [
+   "Jackson Electric Coop, Inc",
+   "Wharton County Elec Coop, Inc",
+   "AEP Texas Central",
+   "Centerpoint Energy"
+  ],
+  "Wheeler": [
+   "Greenbelt Electric Coop, Inc",
+   "North Plains Electric Coop Inc",
+   "Southwestern Electric Power Co",
+   "Southwestern Public Service Co"
+  ],
+  "Wichita": [
+   "Southwest Rural Electric Assn, Inc",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Wilbarger": [
+   "Southwest Rural Electric Assn, Inc",
+   "Tri-County Electric Coop, Inc",
+   "AEP Texas North",
+   "Oncor Electric Delivery Company LLC",
+   "Southwestern Public Service Co"
+  ],
+  "Willacy": [
+   "Magic Valley Electric Coop Inc",
+   "AEP Texas Central"
+  ],
+  "Williamson": [
+   "Austin Energy",
+   "Bartlett Electric Coop, Inc",
+   "Bluebonnet Electric Coop, Inc",
+   "Pedernales Electric Coop, Inc",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Wilson": [
+   "City Of San Antonio",
+   "Guadalupe Valley Elec Coop Inc",
+   "Karnes Electric Coop Inc",
+   "AEP Texas Central"
+  ],
+  "Winkler": [
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "Wise": [
+   "Denton County Elec Coop, Inc",
+   "Cooke County Elec Coop Assn",
+   "Tri-County Electric Coop, Inc",
+   "Wise Electric Coop Inc",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Wood": [
+   "Farmers Electric Coop, Inc",
+   "Upshur Rural Elec Coop Corp",
+   "Wood County Electric Coop, Inc",
+   "Oncor Electric Delivery Company LLC",
+   "Southwestern Electric Power Co"
+  ],
+  "Yoakum": [
+   "Lea County Electric Coop, Inc",
+   "Lyntegar Electric Coop, Inc",
+   "Southwestern Public Service Co"
+  ],
+  "Young": [
+   "Fort Belknap Electric Coop Inc",
+   "United Electric Coop Service Inc",
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "Zapata": [
+   "Medina Electric Coop, Inc",
+   "AEP Texas Central"
+  ],
+  "Zavala": [
+   "Medina Electric Coop, Inc",
+   "Rio Grande Electric Coop, Inc",
+   "AEP Texas Central"
+  ]
+ },
+ "towns": {
+  "Abbott": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Abilene": [
+   "AEP Texas North"
+  ],
+  "Ackerly": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Addison": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Agua Dulce": [
+   "AEP Texas Central"
+  ],
+  "Alamo": [
+   "AEP Texas Central"
+  ],
+  "Alba": [
+   "Southwestern Electric Power Co"
+  ],
+  "Albany": [
+   "AEP Texas North"
+  ],
+  "Aledo": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Alice": [
+   "AEP Texas Central"
+  ],
+  "Allen": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Alma": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Alpine": [
+   "AEP Texas North"
+  ],
+  "Alto": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Alton": [
+   "AEP Texas Central"
+  ],
+  "Alvarado": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Alvin": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Alvord": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Andrews": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Angleton": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Angus": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Anna": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Annetta": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Annetta North": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Annetta South": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Annona": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Anson": [
+   "AEP Texas North"
+  ],
+  "Appleby": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Aransas Pass": [
+   "AEP Texas Central"
+  ],
+  "Archer City": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Arcola": [
+   "Centerpoint Energy"
+  ],
+  "Argyle": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Arlington": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Arp": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Asherton": [
+   "AEP Texas Central"
+  ],
+  "Aspermont": [
+   "AEP Texas North"
+  ],
+  "Athens": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Atlanta": [
+   "Southwestern Electric Power Co"
+  ],
+  "Aubrey": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Aurora": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Austin": [
+   "Austin Energy",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Austwell": [
+   "AEP Texas Central"
+  ],
+  "Avery": [
+   "Southwestern Electric Power Co"
+  ],
+  "Azle": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Bailey": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Bailey's Prairie": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Baird": [
+   "AEP Texas North"
+  ],
+  "Balch Springs": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Ballinger": [
+   "AEP Texas North"
+  ],
+  "Balmorhea": [
+   "AEP Texas North"
+  ],
+  "Bangs": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Bardwell": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Barry": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Barstow": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Bartlett": [
+   "City Of Bartlett",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Bastrop": [
+   "City Of Bastrop"
+  ],
+  "Bay City": [
+   "AEP Texas Central"
+  ],
+  "Bayou Vista": [
+   "Centerpoint Energy"
+  ],
+  "Bayside": [
+   "AEP Texas Central"
+  ],
+  "Baytown": [
+   "Centerpoint Energy"
+  ],
+  "Bayview": [
+   "AEP Texas Central"
+  ],
+  "Beach City": [
+   "Centerpoint Energy"
+  ],
+  "Beasley": [
+   "Centerpoint Energy"
+  ],
+  "Beckville": [
+   "Southwestern Electric Power Co"
+  ],
+  "Bedford": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Beeville": [
+   "AEP Texas Central"
+  ],
+  "Bellaire": [
+   "Centerpoint Energy"
+  ],
+  "Bellevue": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Bellmead": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Bells": [
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "Bellville": [
+   "City Of Bellville"
+  ],
+  "Belton": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Benavides": [
+   "AEP Texas Central"
+  ],
+  "Benbrook": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Benjamin": [
+   "AEP Texas North"
+  ],
+  "Beverly Hills": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Big Lake": [
+   "AEP Texas North"
+  ],
+  "Big Sandy": [
+   "Southwestern Electric Power Co"
+  ],
+  "Big Spring": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Big Wells": [
+   "AEP Texas Central"
+  ],
+  "Bishop": [
+   "AEP Texas Central"
+  ],
+  "Blackwell": [
+   "AEP Texas North"
+  ],
+  "Blanket": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Bloomburg": [
+   "Southwestern Electric Power Co"
+  ],
+  "Blooming Grove": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Bloomington": [
+   "AEP Texas Central"
+  ],
+  "Blossom": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Blue Mound": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Blue Ridge": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Blum": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Boerne": [
+   "City Of Boerne"
+  ],
+  "Bogata": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Bonham": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Bonney": [
+   "Centerpoint Energy"
+  ],
+  "Bowie": [
+   "City Of Bowie"
+  ],
+  "Boyd": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Brackettville": [
+   "AEP Texas Central"
+  ],
+  "Brady": [
+   "City Of Brady",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Brazoria": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Brazos Country": [
+   "Centerpoint Energy"
+  ],
+  "Breckenridge": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Brenham": [
+   "City Of Brenham"
+  ],
+  "Bridgeport": [
+   "City Of Bridgeport",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Bronte": [
+   "AEP Texas North"
+  ],
+  "Brookshire": [
+   "Centerpoint Energy"
+  ],
+  "Brookside Village": [
+   "Centerpoint Energy"
+  ],
+  "Brownfield": [
+   "City Of Brownfield"
+  ],
+  "Brownsboro": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Brownsville": [
+   "Brownsville Public Utilities Board",
+   "AEP Texas Central"
+  ],
+  "Brownwood": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Bruceville-Eddy": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Bryan": [
+   "City Of Bryan"
+  ],
+  "Bryson": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Buckholts": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Buffalo": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Buffalo Gap": [
+   "AEP Texas North"
+  ],
+  "Bullard": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Bunker Hill Village": [
+   "Centerpoint Energy"
+  ],
+  "Burkburnett": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Burke": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Burleson": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Burnet": [
+   "City Of Burnet"
+  ],
+  "Byers": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Bynum": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Caddo Mills": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Caldwell": [
+   "City Of Caldwell"
+  ],
+  "Cameron": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Camp Wood": [
+   "AEP Texas Central"
+  ],
+  "Campbell": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Caney City": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Canton": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Carbon": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Carrizo Springs": [
+   "AEP Texas Central"
+  ],
+  "Carrollton": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Carthage": [
+   "Southwestern Electric Power Co"
+  ],
+  "Cashion": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Castroville": [
+   "City Of Castroville"
+  ],
+  "Cedar Hill": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Celeste": [
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "Celina": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Center": [
+   "Southwestern Electric Power Co"
+  ],
+  "Centerville": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Chandler": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Charlotte": [
+   "AEP Texas Central"
+  ],
+  "Chico": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Childress": [
+   "Southwestern Electric Power Co",
+   "AEP Texas North"
+  ],
+  "Chillicothe": [
+   "AEP Texas North"
+  ],
+  "Chireno": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Christine": [
+   "AEP Texas Central"
+  ],
+  "Cisco": [
+   "AEP Texas North"
+  ],
+  "Clarendon": [
+   "Southwestern Electric Power Co"
+  ],
+  "Clarksville": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Clarksville City": [
+   "Southwestern Electric Power Co"
+  ],
+  "Clear Lake Shores": [
+   "Centerpoint Energy"
+  ],
+  "Cleburne": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Clifton": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Clute": [
+   "Centerpoint Energy"
+  ],
+  "Clyde": [
+   "AEP Texas North"
+  ],
+  "Coahoma": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Cockrell Hill": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Coleman": [
+   "City Of Coleman"
+  ],
+  "College Station": [
+   "City Of College Station"
+  ],
+  "Colleyville": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Collinsville": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Colorado City": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Columbus": [
+   "AEP Texas Central"
+  ],
+  "Comanche": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Combes": [
+   "AEP Texas Central"
+  ],
+  "Commerce": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Como": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Cool": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Coolidge": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Cooper": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Coppell": [
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "Copperas Cove": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Corinth": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Corpus Christi": [
+   "AEP Texas Central"
+  ],
+  "Corsicana": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Cotulla": [
+   "AEP Texas Central"
+  ],
+  "Coupland": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Cove": [
+   "Centerpoint Energy"
+  ],
+  "Covington": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Crandall": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Crane": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Crawford": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Cresson": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Crockett": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Crosbyton": [
+   "City Of Crosbyton"
+  ],
+  "Cross Plains": [
+   "AEP Texas North"
+  ],
+  "Cross Roads": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Crowell": [
+   "AEP Texas North"
+  ],
+  "Crowley": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Crystal City": [
+   "AEP Texas Central"
+  ],
+  "Cuero": [
+   "City Of Cuero"
+  ],
+  "Cumby": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Cushing": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "DISH": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Daingerfield": [
+   "Southwestern Electric Power Co"
+  ],
+  "Dallas": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Dalworthington Gardens": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Danbury": [
+   "Centerpoint Energy"
+  ],
+  "Dawson": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "De Leon": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "DeKalb": [
+   "Southwestern Electric Power Co"
+  ],
+  "DeSoto": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Dean": [
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "Decatur": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Deer Park": [
+   "Centerpoint Energy"
+  ],
+  "Del Rio": [
+   "AEP Texas Central"
+  ],
+  "Denison": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Denton": [
+   "City Of Denton",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Deport": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Detroit": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Devine": [
+   "AEP Texas Central"
+  ],
+  "Diboll": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Dickens": [
+   "AEP Texas North"
+  ],
+  "Dickinson": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Dilley": [
+   "AEP Texas Central"
+  ],
+  "Dodd City": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Dodson": [
+   "Southwestern Electric Power Co"
+  ],
+  "Donna": [
+   "AEP Texas Central"
+  ],
+  "Dorchester": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Driscoll": [
+   "AEP Texas Central"
+  ],
+  "Dublin": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Duncanville": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Eagle Lake": [
+   "AEP Texas Central"
+  ],
+  "Eagle Pass": [
+   "AEP Texas Central"
+  ],
+  "Early": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "East Bernard": [
+   "Centerpoint Energy"
+  ],
+  "East Mountain": [
+   "Southwestern Electric Power Co"
+  ],
+  "Eastland": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Ector": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Edcouch": [
+   "AEP Texas Central"
+  ],
+  "Eden": [
+   "AEP Texas North"
+  ],
+  "Edgecliff": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Edgewood": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Edinburg": [
+   "AEP Texas Central"
+  ],
+  "Edna": [
+   "AEP Texas Central"
+  ],
+  "Edom": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "El Campo": [
+   "AEP Texas Central"
+  ],
+  "El Cenizo": [
+   "AEP Texas Central"
+  ],
+  "El Lago": [
+   "Centerpoint Energy"
+  ],
+  "Eldorado": [
+   "AEP Texas North"
+  ],
+  "Electra": [
+   "City Of Electra",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Elgin": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Elkhart": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Elsa": [
+   "AEP Texas Central"
+  ],
+  "Emhouse": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Emory": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Enchanted Oaks": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Encinal": [
+   "AEP Texas Central"
+  ],
+  "Ennis": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Escobares": [
+   "AEP Texas Central"
+  ],
+  "Estelline": [
+   "Southwestern Electric Power Co"
+  ],
+  "Euless": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Eureka": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Eustace": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Everman": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Fairchilds": [
+   "Centerpoint Energy"
+  ],
+  "Fairfield": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Fairview": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Falfurrias": [
+   "AEP Texas Central"
+  ],
+  "Farmers Branch": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Farmersville": [
+   "City Of Farmersville",
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "Fate": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Ferris": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Flatonia": [
+   "City Of Flatonia"
+  ],
+  "Florence": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Floresville": [
+   "City Of Floresville"
+  ],
+  "Flower Mound": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Floydada": [
+   "City Of Floydada"
+  ],
+  "Forest Hill": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Forney": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Forsan": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Fort Stockton": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Fort Worth": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Frankston": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Fredericksburg": [
+   "City Of Fredericksburg"
+  ],
+  "Freeport": [
+   "Centerpoint Energy"
+  ],
+  "Freer": [
+   "AEP Texas Central"
+  ],
+  "Friendswood": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Frisco": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Frost": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Fruitvale": [
+   "Southwestern Electric Power Co"
+  ],
+  "Fulshear": [
+   "Centerpoint Energy"
+  ],
+  "Fulton": [
+   "AEP Texas Central"
+  ],
+  "Gainesville": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Galena Park": [
+   "Centerpoint Energy"
+  ],
+  "Gallatin": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Galveston": [
+   "Centerpoint Energy"
+  ],
+  "Ganado": [
+   "AEP Texas Central"
+  ],
+  "Garland": [
+   "City Of Garland",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Garrett": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Garrison": [
+   "City Of Garrison"
+  ],
+  "Gary": [
+   "Southwestern Electric Power Co"
+  ],
+  "Gatesville": [
+   "Texas-New Mexico Power Co"
+  ],
+  "George West": [
+   "AEP Texas Central"
+  ],
+  "Georgetown": [
+   "City Of Georgetown",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Gholson": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Giddings": [
+   "City Of Giddings"
+  ],
+  "Gilmer": [
+   "Southwestern Electric Power Co"
+  ],
+  "Gladewater": [
+   "Southwestern Electric Power Co"
+  ],
+  "Glen Rose": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Glenn Heights": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Godley": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Goldsmith": [
+   "City Of Goldsmith"
+  ],
+  "Goldthwaite": [
+   "City Of Goldthwaite"
+  ],
+  "Goliad": [
+   "AEP Texas Central"
+  ],
+  "Golinda": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Gonzales": [
+   "City Of Gonzales"
+  ],
+  "Goodlow": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Gordon": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Goree": [
+   "AEP Texas North"
+  ],
+  "Gorman": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Graford": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Graham": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Granbury": [
+   "City Of Granbury"
+  ],
+  "Grand Prairie": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Grand Saline": [
+   "Southwestern Electric Power Co"
+  ],
+  "Grandfalls": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Grandview": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Granger": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Granjeno": [
+   "AEP Texas Central"
+  ],
+  "Grapeland": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Grapevine": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Greenville": [
+   "City Of Greenville",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Gregory": [
+   "AEP Texas Central"
+  ],
+  "Groesbeck": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Gun Barrel City": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Gunter": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Gustine": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Hallettsville": [
+   "City Of Hallettsville"
+  ],
+  "Hallsville": [
+   "Southwestern Electric Power Co"
+  ],
+  "Haltom City": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Hamilton": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Hamlin": [
+   "AEP Texas North"
+  ],
+  "Harker Heights": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Harlingen": [
+   "AEP Texas Central"
+  ],
+  "Haskell": [
+   "AEP Texas North"
+  ],
+  "Haslet": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Hawkins": [
+   "Southwestern Electric Power Co"
+  ],
+  "Hawley": [
+   "AEP Texas North"
+  ],
+  "Hearne": [
+   "City Of Hearne"
+  ],
+  "Heath": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Hebron": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Hedley": [
+   "Southwestern Electric Power Co"
+  ],
+  "Hedwig Village": [
+   "Centerpoint Energy"
+  ],
+  "Hemphill": [
+   "City Of Hemphill"
+  ],
+  "Hempstead": [
+   "City Of Hempstead"
+  ],
+  "Henderson": [
+   "Southwestern Electric Power Co"
+  ],
+  "Henrietta": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Hewitt": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Hickory Creek": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Hico": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Hidalgo": [
+   "AEP Texas Central"
+  ],
+  "Hideaway": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Highland Park": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Hillcrest Village": [
+   "Centerpoint Energy",
+   "Texas-New Mexico Power Co"
+  ],
+  "Hillsboro": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Hilshire Village": [
+   "Centerpoint Energy"
+  ],
+  "Hitchcock": [
+   "Centerpoint Energy"
+  ],
+  "Holiday Lakes": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Holland": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Holliday": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Hondo": [
+   "City Of Hondo"
+  ],
+  "Honey Grove": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Hooks": [
+   "Southwestern Electric Power Co"
+  ],
+  "Houston": [
+   "Centerpoint Energy"
+  ],
+  "Howe": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Hubbard": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Hudson": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Hudson Oaks": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Hughes Springs": [
+   "Southwestern Electric Power Co"
+  ],
+  "Humble": [
+   "Centerpoint Energy"
+  ],
+  "Hunters Creek Village": [
+   "Centerpoint Energy"
+  ],
+  "Huntington": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Hurst": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Hutchins": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Hutto": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Impact": [
+   "AEP Texas North"
+  ],
+  "Indian Lake": [
+   "AEP Texas Central"
+  ],
+  "Ingleside": [
+   "AEP Texas Central"
+  ],
+  "Ingleside On The Bay": [
+   "AEP Texas Central"
+  ],
+  "Iowa Colony": [
+   "Centerpoint Energy"
+  ],
+  "Iowa Park": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Iraan": [
+   "AEP Texas North"
+  ],
+  "Iredell": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Irving": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Italy": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Itasca": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Jacinto City": [
+   "Centerpoint Energy"
+  ],
+  "Jacksboro": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Jacksonville": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Jamaica Beach": [
+   "Centerpoint Energy"
+  ],
+  "Jarrell": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Jasper": [
+   "City Of Jasper"
+  ],
+  "Jayton": [
+   "AEP Texas North"
+  ],
+  "Jefferson": [
+   "Southwestern Electric Power Co"
+  ],
+  "Jersey Village": [
+   "Centerpoint Energy"
+  ],
+  "Jewett": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Jolly": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Jones Creek": [
+   "Centerpoint Energy"
+  ],
+  "Josephine": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Joshua": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Jourdanton": [
+   "AEP Texas Central"
+  ],
+  "Junction": [
+   "AEP Texas North"
+  ],
+  "Justin": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Karnes City": [
+   "AEP Texas Central"
+  ],
+  "Katy": [
+   "Centerpoint Energy"
+  ],
+  "Kaufman": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Keene": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Keller": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Kemah": [
+   "Centerpoint Energy"
+  ],
+  "Kemp": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Kendleton": [
+   "Centerpoint Energy"
+  ],
+  "Kenedy": [
+   "AEP Texas Central"
+  ],
+  "Kennedale": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Kerens": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Kermit": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Kerrville": [
+   "Kerrville Public Utility Board"
+  ],
+  "Kilgore": [
+   "Southwestern Electric Power Co"
+  ],
+  "Killeen": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Kingsville": [
+   "AEP Texas Central"
+  ],
+  "Kirbyville": [
+   "Kirbyville Light & Power Co"
+  ],
+  "Knollwood": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Knox City": [
+   "AEP Texas North"
+  ],
+  "Krugerville": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Krum": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "La Feria": [
+   "AEP Texas Central"
+  ],
+  "La Grange": [
+   "City Of La Grange"
+  ],
+  "La Grulla": [
+   "AEP Texas Central"
+  ],
+  "La Joya": [
+   "AEP Texas Central"
+  ],
+  "La Marque": [
+   "Texas-New Mexico Power Co"
+  ],
+  "La Porte": [
+   "Centerpoint Energy"
+  ],
+  "La Villa": [
+   "AEP Texas Central"
+  ],
+  "Lacy-Lakeview": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Ladonia": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Laguna Vista": [
+   "AEP Texas Central"
+  ],
+  "Lake Bridgeport": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Lake City": [
+   "AEP Texas Central"
+  ],
+  "Lake Dallas": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Lake Jackson": [
+   "Centerpoint Energy"
+  ],
+  "Lake Worth": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Lakeport": [
+   "Southwestern Electric Power Co"
+  ],
+  "Lakeside (San Patricio)": [
+   "AEP Texas Central"
+  ],
+  "Lakeside (Tarrant)": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Lakeside City": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Lakeview": [
+   "Southwestern Electric Power Co"
+  ],
+  "Lakewood Village": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Lamesa": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Lampasas": [
+   "City Of Lampasas"
+  ],
+  "Lancaster": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Laredo": [
+   "AEP Texas Central"
+  ],
+  "Latexo": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Lavon": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Lawn": [
+   "AEP Texas North"
+  ],
+  "League City": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Leakey": [
+   "AEP Texas Central"
+  ],
+  "Leary": [
+   "Southwestern Electric Power Co"
+  ],
+  "Leona": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Leonard": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Leroy": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Lewisville": [
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "Lexington": [
+   "City Of Lexington"
+  ],
+  "Liberty": [
+   "City Of Liberty"
+  ],
+  "Lindale": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Linden": [
+   "Southwestern Electric Power Co"
+  ],
+  "Lindsay": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Lipan": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Little Elm": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Little River Academy": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Liverpool": [
+   "Centerpoint Energy"
+  ],
+  "Livingston": [
+   "City Of Livingston"
+  ],
+  "Llano": [
+   "City Of Llano"
+  ],
+  "Lockhart": [
+   "City Of Lockhart"
+  ],
+  "Lone Oak": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Longview": [
+   "Southwestern Electric Power Co"
+  ],
+  "Loraine": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Lorena": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Los Fresnos": [
+   "AEP Texas Central"
+  ],
+  "Los Indios": [
+   "AEP Texas Central"
+  ],
+  "Lott": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Lovelady": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Lowry Crossing": [
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "Lubbock": [
+   "City Of Lubbock"
+  ],
+  "Lucas": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Lueders": [
+   "AEP Texas North"
+  ],
+  "Lufkin": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Luling": [
+   "City Of Luling",
+   "AEP Texas Central"
+  ],
+  "Lyford": [
+   "AEP Texas Central"
+  ],
+  "Lytle": [
+   "AEP Texas Central"
+  ],
+  "Mabank": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Magnolia": [
+   "Centerpoint Energy"
+  ],
+  "Malakoff": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Malone": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Manor": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Mansfield": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Manvel": [
+   "Centerpoint Energy"
+  ],
+  "Marfa": [
+   "AEP Texas North"
+  ],
+  "Marlin": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Marquez": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Marshall": [
+   "Southwestern Electric Power Co"
+  ],
+  "Mart": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Mason": [
+   "City Of Mason"
+  ],
+  "Matador": [
+   "AEP Texas North"
+  ],
+  "Mathis": [
+   "AEP Texas Central"
+  ],
+  "Maud": [
+   "Southwestern Electric Power Co"
+  ],
+  "Maypearl": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "McAllen": [
+   "AEP Texas Central"
+  ],
+  "McCamey": [
+   "AEP Texas North"
+  ],
+  "McGregor": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "McKinney": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "McLendon-Chisholm": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Meadows Place": [
+   "Centerpoint Energy"
+  ],
+  "Megargel": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Melissa": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Melvin": [
+   "Oncor Electric Delivery Company LLC",
+   "AEP Texas North"
+  ],
+  "Memphis": [
+   "Southwestern Electric Power Co"
+  ],
+  "Menard": [
+   "AEP Texas North"
+  ],
+  "Mercedes": [
+   "AEP Texas Central"
+  ],
+  "Meridian": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Merkel": [
+   "AEP Texas North"
+  ],
+  "Mertens": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Mertzon": [
+   "AEP Texas North"
+  ],
+  "Mesquite": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Mexia": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Midland": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Midlothian": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Milano": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Mildred": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Miles": [
+   "AEP Texas North"
+  ],
+  "Milford": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Miller's Cove": [
+   "Southwestern Electric Power Co"
+  ],
+  "Millsap": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Mineola": [
+   "Southwestern Electric Power Co"
+  ],
+  "Mineral Wells": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Mingus": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Mission": [
+   "AEP Texas Central"
+  ],
+  "Missouri City": [
+   "Centerpoint Energy"
+  ],
+  "Mobile City": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Monahans": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Mont Belvieu": [
+   "Centerpoint Energy"
+  ],
+  "Moody": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Moran": [
+   "AEP Texas North"
+  ],
+  "Morgan": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Morgan's Point": [
+   "Centerpoint Energy"
+  ],
+  "Morgan's Point Resort": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Moulton": [
+   "City Of Moulton"
+  ],
+  "Mount Calm": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Mount Enterprise": [
+   "Southwestern Electric Power Co"
+  ],
+  "Mount Pleasant": [
+   "Southwestern Electric Power Co"
+  ],
+  "Mount Vernon": [
+   "Southwestern Electric Power Co"
+  ],
+  "Muenster": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Munday": [
+   "AEP Texas North"
+  ],
+  "Murchison": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Murphy": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Mustang": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Nacogdoches": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Naples": [
+   "Southwestern Electric Power Co"
+  ],
+  "Nash": [
+   "Southwestern Electric Power Co"
+  ],
+  "Nassau Bay": [
+   "Centerpoint Energy"
+  ],
+  "Natalia": [
+   "AEP Texas Central"
+  ],
+  "Navarro": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Needville": [
+   "Centerpoint Energy"
+  ],
+  "Nevada": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "New Boston": [
+   "Southwestern Electric Power Co"
+  ],
+  "New Braunfels": [
+   "City Of New Braunfels"
+  ],
+  "New Chapel Hill": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "New Fairview": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "New London": [
+   "Southwestern Electric Power Co"
+  ],
+  "New Summerfield": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Newark": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Newcastle": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Newton": [
+   "City Of Newton"
+  ],
+  "Neylandville": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Nixon": [
+   "AEP Texas Central"
+  ],
+  "Nocona": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Nolanville": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Noonday": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Nordheim": [
+   "AEP Texas Central"
+  ],
+  "North Richland Hills": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Northlake": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "O'Brien": [
+   "AEP Texas North"
+  ],
+  "O'Donnell": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Oak Grove": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Oak Leaf": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Oak Point": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Oak Ridge North": [
+   "Centerpoint Energy"
+  ],
+  "Oak Valley": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Oakwood": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Odem": [
+   "AEP Texas Central"
+  ],
+  "Odessa": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Oglesby": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Old River-Winfree": [
+   "Centerpoint Energy"
+  ],
+  "Olney": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Omaha": [
+   "Southwestern Electric Power Co"
+  ],
+  "Orange Grove": [
+   "AEP Texas Central"
+  ],
+  "Orchard": [
+   "Centerpoint Energy"
+  ],
+  "Overton": [
+   "Oncor Electric Delivery Company LLC",
+   "Southwestern Electric Power Co"
+  ],
+  "Ovilla": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Oyster Creek": [
+   "Centerpoint Energy"
+  ],
+  "Paducah": [
+   "AEP Texas North"
+  ],
+  "Paint Rock": [
+   "AEP Texas North"
+  ],
+  "Palacios": [
+   "AEP Texas Central"
+  ],
+  "Palestine": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Palm Valley": [
+   "AEP Texas Central"
+  ],
+  "Palmer": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Palmhurst": [
+   "AEP Texas Central"
+  ],
+  "Palmview": [
+   "AEP Texas Central"
+  ],
+  "Pantego": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Paradise": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Paris": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Parker": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Pasadena": [
+   "Centerpoint Energy"
+  ],
+  "Pattison": [
+   "Centerpoint Energy"
+  ],
+  "Payne Springs": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Pearland": [
+   "Centerpoint Energy",
+   "Texas-New Mexico Power Co"
+  ],
+  "Pearsall": [
+   "AEP Texas Central"
+  ],
+  "Peaster": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Pecan Gap": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Pecan Hill": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Pecos": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Penelope": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Penitas": [
+   "AEP Texas Central"
+  ],
+  "Petrolia": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Petronila": [
+   "AEP Texas Central"
+  ],
+  "Pflugerville": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Pharr": [
+   "AEP Texas Central"
+  ],
+  "Pilot Point": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Pine Island": [
+   "Centerpoint Energy"
+  ],
+  "Piney Point Village": [
+   "Centerpoint Energy"
+  ],
+  "Pittsburg": [
+   "Southwestern Electric Power Co"
+  ],
+  "Plano": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Pleak": [
+   "Centerpoint Energy"
+  ],
+  "Pleasant Valley": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Pleasanton": [
+   "AEP Texas Central"
+  ],
+  "Poetry": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Point": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Point Comfort": [
+   "AEP Texas Central"
+  ],
+  "Ponder": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Port Aransas": [
+   "AEP Texas Central"
+  ],
+  "Port Isabel": [
+   "AEP Texas Central"
+  ],
+  "Port Lavaca": [
+   "AEP Texas Central"
+  ],
+  "Portland": [
+   "AEP Texas Central"
+  ],
+  "Post Oak Bend": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Poteet": [
+   "AEP Texas Central"
+  ],
+  "Pottsboro": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Powell": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Poynor": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Prairie View": [
+   "Centerpoint Energy"
+  ],
+  "Premont": [
+   "AEP Texas Central"
+  ],
+  "Presidio": [
+   "AEP Texas North"
+  ],
+  "Primera": [
+   "AEP Texas Central"
+  ],
+  "Princeton": [
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "Progreso": [
+   "AEP Texas Central"
+  ],
+  "Progreso Lakes": [
+   "AEP Texas Central"
+  ],
+  "Prosper": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Putnam": [
+   "AEP Texas North"
+  ],
+  "Pyote": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Quanah": [
+   "AEP Texas North"
+  ],
+  "Queen City": [
+   "Southwestern Electric Power Co"
+  ],
+  "Quinlan": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Quintana": [
+   "Centerpoint Energy"
+  ],
+  "Quitaque": [
+   "AEP Texas North"
+  ],
+  "Rancho Viejo": [
+   "AEP Texas Central"
+  ],
+  "Ranger": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Rankin": [
+   "AEP Texas North"
+  ],
+  "Ravenna": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Raymondville": [
+   "AEP Texas Central"
+  ],
+  "Red Lick": [
+   "Southwestern Electric Power Co"
+  ],
+  "Red Oak": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Refugio": [
+   "AEP Texas Central"
+  ],
+  "Reno (Lamar)": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Reno (Parker)": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Retreat": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Rhome": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Rice": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Richardson": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Richland": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Richland Hills": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Richland Springs": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Richmond": [
+   "Centerpoint Energy"
+  ],
+  "Richwood": [
+   "Centerpoint Energy"
+  ],
+  "Riesel": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Rio Bravo": [
+   "AEP Texas Central"
+  ],
+  "Rio Grande City": [
+   "AEP Texas Central"
+  ],
+  "Rio Hondo": [
+   "AEP Texas Central"
+  ],
+  "Rio Vista": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Rising Star": [
+   "AEP Texas North"
+  ],
+  "River Oaks": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Roanoke": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Roaring Springs": [
+   "AEP Texas North"
+  ],
+  "Robert Lee": [
+   "AEP Texas North"
+  ],
+  "Robinson": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Robstown": [
+   "City Of Robstown"
+  ],
+  "Roby": [
+   "AEP Texas North"
+  ],
+  "Rochester": [
+   "AEP Texas North"
+  ],
+  "Rockdale": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Rockport": [
+   "AEP Texas Central"
+  ],
+  "Rocksprings": [
+   "AEP Texas Central"
+  ],
+  "Rockwall": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Rogers": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Roscoe": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Rosebud": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Rosenberg": [
+   "Centerpoint Energy"
+  ],
+  "Rosser": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Rotan": [
+   "AEP Texas North"
+  ],
+  "Round Rock": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Rowlett": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Roxton": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Royse City": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Rule": [
+   "AEP Texas North"
+  ],
+  "Runaway Bay": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Runge": [
+   "AEP Texas Central"
+  ],
+  "Rusk": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Sabinal": [
+   "AEP Texas Central"
+  ],
+  "Sachse": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Sadler": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Saginaw": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Saint Jo": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Saint Paul": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Salado": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "San Angelo": [
+   "AEP Texas North"
+  ],
+  "San Antonio": [
+   "City Of San Antonio"
+  ],
+  "San Augustine": [
+   "City Of San Augustine"
+  ],
+  "San Benito": [
+   "AEP Texas Central"
+  ],
+  "San Diego": [
+   "AEP Texas Central"
+  ],
+  "San Felipe": [
+   "Centerpoint Energy"
+  ],
+  "San Juan": [
+   "AEP Texas Central"
+  ],
+  "San Marcos": [
+   "City Of San Marcos"
+  ],
+  "San Patricio": [
+   "AEP Texas Central"
+  ],
+  "San Perlita": [
+   "AEP Texas Central"
+  ],
+  "San Saba": [
+   "City Of San Saba"
+  ],
+  "Sanctuary": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Sandy Point": [
+   "Centerpoint Energy"
+  ],
+  "Sanger": [
+   "City Of Sanger"
+  ],
+  "Sansom Park": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Santa Anna": [
+   "AEP Texas North"
+  ],
+  "Santa Fe": [
+   "Centerpoint Energy"
+  ],
+  "Santa Rosa": [
+   "AEP Texas Central"
+  ],
+  "Savoy": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Schulenburg": [
+   "City Of Schulenburg"
+  ],
+  "Scottsville": [
+   "Southwestern Electric Power Co"
+  ],
+  "Seabrook": [
+   "Centerpoint Energy"
+  ],
+  "Seadrift": [
+   "AEP Texas Central"
+  ],
+  "Seagoville": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Sealy": [
+   "Centerpoint Energy"
+  ],
+  "Seguin": [
+   "City Of Seguin"
+  ],
+  "Seymour": [
+   "City Of Seymour"
+  ],
+  "Shady Shores": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Shamrock": [
+   "Southwestern Electric Power Co"
+  ],
+  "Sherman": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Shiner": [
+   "City Of Shiner"
+  ],
+  "Shoreacres": [
+   "Centerpoint Energy"
+  ],
+  "Simonton": [
+   "Centerpoint Energy"
+  ],
+  "Sinton": [
+   "AEP Texas Central"
+  ],
+  "Smiley": [
+   "AEP Texas Central"
+  ],
+  "Smithville": [
+   "City Of Smithville"
+  ],
+  "Snyder": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Sonora": [
+   "AEP Texas North"
+  ],
+  "South Houston": [
+   "Centerpoint Energy"
+  ],
+  "South Padre Island": [
+   "AEP Texas Central"
+  ],
+  "Southlake": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Southmayd": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Southside Place": [
+   "Centerpoint Energy"
+  ],
+  "Spofford": [
+   "AEP Texas Central"
+  ],
+  "Spring Valley": [
+   "Centerpoint Energy"
+  ],
+  "Springtown": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Spur": [
+   "AEP Texas North"
+  ],
+  "Stafford": [
+   "Centerpoint Energy"
+  ],
+  "Stagecoach": [
+   "Centerpoint Energy"
+  ],
+  "Stamford": [
+   "AEP Texas North"
+  ],
+  "Stanton": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Stephenville": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Sterling City": [
+   "AEP Texas North"
+  ],
+  "Strawn": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Streetman": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Sugar Land": [
+   "Centerpoint Energy"
+  ],
+  "Sullivan City": [
+   "AEP Texas Central"
+  ],
+  "Sulphur Springs": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Sunnyvale": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Surfside Beach": [
+   "Centerpoint Energy"
+  ],
+  "Sweeny": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Sweetwater": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Taft": [
+   "AEP Texas Central"
+  ],
+  "Talco": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Tatum": [
+   "Southwestern Electric Power Co"
+  ],
+  "Taylor": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Taylor Lake Village": [
+   "Centerpoint Energy"
+  ],
+  "Teague": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Tehuacana": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Temple": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Tenaha": [
+   "Southwestern Electric Power Co"
+  ],
+  "Terrell": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Texarkana": [
+   "Southwestern Electric Power Co"
+  ],
+  "Texas City": [
+   "Texas-New Mexico Power Co"
+  ],
+  "The Colony": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Thompsons": [
+   "Centerpoint Energy"
+  ],
+  "Thorndale": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Thornton": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Thorntonville": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Thrall": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Three Rivers": [
+   "AEP Texas Central"
+  ],
+  "Throckmorton": [
+   "AEP Texas North"
+  ],
+  "Tiki Island": [
+   "Centerpoint Energy"
+  ],
+  "Timpson": [
+   "City Of Timpson"
+  ],
+  "Tira": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Tolar": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Tom Bean": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Tomball": [
+   "Centerpoint Energy"
+  ],
+  "Tool": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Toyah": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Trent": [
+   "AEP Texas North"
+  ],
+  "Trenton": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Trinidad": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Trophy Club": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Troup": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Troy": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Tulia": [
+   "City Of Tulia"
+  ],
+  "Turkey": [
+   "AEP Texas North"
+  ],
+  "Tuscola": [
+   "AEP Texas North"
+  ],
+  "Tye": [
+   "AEP Texas North"
+  ],
+  "Tyler": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Union Grove": [
+   "Southwestern Electric Power Co"
+  ],
+  "University Park": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Uvalde": [
+   "AEP Texas Central"
+  ],
+  "Valentine": [
+   "AEP Texas North"
+  ],
+  "Valley Mills": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Valley View": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Van": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Van Alstyne": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Venus": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Vernon": [
+   "AEP Texas North"
+  ],
+  "Victoria": [
+   "AEP Texas Central"
+  ],
+  "Waco": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Waelder": [
+   "City Of Waelder"
+  ],
+  "Wake Village": [
+   "Southwestern Electric Power Co"
+  ],
+  "Waller": [
+   "Centerpoint Energy"
+  ],
+  "Wallis": [
+   "Centerpoint Energy"
+  ],
+  "Walnut Springs": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Warren City": [
+   "Southwestern Electric Power Co"
+  ],
+  "Waskom": [
+   "Southwestern Electric Power Co"
+  ],
+  "Watauga": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Waxahachie": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Weatherford": [
+   "Weatherford Mun Utility System",
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Webster": [
+   "Centerpoint Energy"
+  ],
+  "Weimar": [
+   "City Of Weimar"
+  ],
+  "Weinert": [
+   "AEP Texas North"
+  ],
+  "Weir": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Wellington": [
+   "Southwestern Electric Power Co"
+  ],
+  "Wells": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Weslaco": [
+   "AEP Texas Central"
+  ],
+  "West": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "West Columbia": [
+   "Texas-New Mexico Power Co"
+  ],
+  "West University Place": [
+   "Centerpoint Energy"
+  ],
+  "Westbrook": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Weston Lakes": [
+   "Centerpoint Energy"
+  ],
+  "Westover Hills": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Westworth Village": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Wharton": [
+   "Centerpoint Energy"
+  ],
+  "White Oak": [
+   "Southwestern Electric Power Co"
+  ],
+  "White Settlement": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Whitehouse": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Whitesboro": [
+   "City Of Whitesboro"
+  ],
+  "Whitewright": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Whitney": [
+   "Texas-New Mexico Power Co"
+  ],
+  "Wichita Falls": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Wickett": [
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "Willow Park": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Wills Point": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Wilmer": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Windom": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Winfield": [
+   "Southwestern Electric Power Co"
+  ],
+  "Wink": [
+   "Oncor Electric Delivery Company LLC",
+   "Texas-New Mexico Power Co"
+  ],
+  "Winnsboro": [
+   "Southwestern Electric Power Co"
+  ],
+  "Winona": [
+   "Southwestern Electric Power Co"
+  ],
+  "Winters": [
+   "AEP Texas North"
+  ],
+  "Wolfe City": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Woodsboro": [
+   "AEP Texas Central"
+  ],
+  "Woodson": [
+   "AEP Texas North"
+  ],
+  "Woodway": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Wortham": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Wylie": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Yantis": [
+   "Oncor Electric Delivery Company LLC"
+  ],
+  "Yoakum": [
+   "City Of Yoakum"
+  ],
+  "Yorktown": [
+   "AEP Texas Central"
+  ],
+  "Zavalla": [
+   "Oncor Electric Delivery Company LLC"
+  ]
+ },
+ "own": {
+  "Austin": [
+   "Hays",
+   "Travis",
+   "Williamson"
+  ],
+  "Bartlett": [
+   "Bell",
+   "Williamson"
+  ],
+  "Bastrop": [
+   "Bastrop"
+  ],
+  "Bellville": [
+   "Austin"
+  ],
+  "Boerne": [
+   "Kendall"
+  ],
+  "Bowie": [
+   "Montague"
+  ],
+  "Brady": [
+   "McCulloch"
+  ],
+  "Brenham": [
+   "Washington"
+  ],
+  "Bridgeport": [
+   "Wise"
+  ],
+  "Brownfield": [
+   "Terry"
+  ],
+  "Brownsville": [
+   "Cameron"
+  ],
+  "Bryan": [
+   "Brazos"
+  ],
+  "Burnet": [
+   "Burnet"
+  ],
+  "Caldwell": [
+   "Burleson"
+  ],
+  "Castroville": [
+   "Medina"
+  ],
+  "Coleman": [
+   "Coleman"
+  ],
+  "College Station": [
+   "Brazos"
+  ],
+  "Crosbyton": [
+   "Crosby"
+  ],
+  "Cuero": [
+   "DeWitt"
+  ],
+  "Denton": [
+   "Denton"
+  ],
+  "Electra": [
+   "Wichita",
+   "Wilbarger"
+  ],
+  "Farmersville": [
+   "Collin",
+   "Hunt"
+  ],
+  "Flatonia": [
+   "Fayette"
+  ],
+  "Floresville": [
+   "Wilson"
+  ],
+  "Floydada": [
+   "Floyd"
+  ],
+  "Fredericksburg": [
+   "Gillespie"
+  ],
+  "Garland": [
+   "Collin",
+   "Dallas"
+  ],
+  "Garrison": [
+   "Nacogdoches"
+  ],
+  "Georgetown": [
+   "Williamson"
+  ],
+  "Giddings": [
+   "Lee"
+  ],
+  "Goldsmith": [
+   "Ector"
+  ],
+  "Goldthwaite": [
+   "Mills"
+  ],
+  "Gonzales": [
+   "Gonzales"
+  ],
+  "Granbury": [
+   "Hood"
+  ],
+  "Greenville": [
+   "Hunt"
+  ],
+  "Hallettsville": [
+   "Lavaca"
+  ],
+  "Hearne": [
+   "Robertson"
+  ],
+  "Hemphill": [
+   "Sabine"
+  ],
+  "Hempstead": [
+   "Waller"
+  ],
+  "Hondo": [
+   "Medina"
+  ],
+  "Jasper": [
+   "Jasper"
+  ],
+  "Kerrville": [
+   "Kerr"
+  ],
+  "Kirbyville": [
+   "Jasper"
+  ],
+  "La Grange": [
+   "Fayette"
+  ],
+  "Lampasas": [
+   "Lampasas"
+  ],
+  "Lexington": [
+   "Lee"
+  ],
+  "Liberty": [
+   "Liberty"
+  ],
+  "Livingston": [
+   "Polk"
+  ],
+  "Llano": [
+   "Llano"
+  ],
+  "Lockhart": [
+   "Caldwell"
+  ],
+  "Lubbock": [
+   "Lubbock"
+  ],
+  "Luling": [
+   "Caldwell",
+   "Guadalupe"
+  ],
+  "Mason": [
+   "Mason"
+  ],
+  "Moulton": [
+   "Lavaca"
+  ],
+  "New Braunfels": [
+   "Comal",
+   "Guadalupe"
+  ],
+  "Newton": [
+   "Newton"
+  ],
+  "Robstown": [
+   "Nueces"
+  ],
+  "San Antonio": [
+   "Bexar"
+  ],
+  "San Augustine": [
+   "San Augustine"
+  ],
+  "San Marcos": [
+   "Caldwell",
+   "Guadalupe",
+   "Hays"
+  ],
+  "San Saba": [
+   "San Saba"
+  ],
+  "Sanger": [
+   "Cooke",
+   "Denton"
+  ],
+  "Schulenburg": [
+   "Fayette"
+  ],
+  "Seguin": [
+   "Guadalupe"
+  ],
+  "Seymour": [
+   "Baylor"
+  ],
+  "Shiner": [
+   "Lavaca"
+  ],
+  "Smithville": [
+   "Bastrop"
+  ],
+  "Timpson": [
+   "Shelby"
+  ],
+  "Tulia": [
+   "Swisher"
+  ],
+  "Waelder": [
+   "Gonzales"
+  ],
+  "Weatherford": [
+   "Parker"
+  ],
+  "Weimar": [
+   "Colorado"
+  ],
+  "Whitesboro": [
+   "Grayson"
+  ],
+  "Yoakum": [
+   "DeWitt",
+   "Lavaca"
+  ]
+ },
+ "lines": {
+  "Austin Energy": [
+   "Hays",
+   "Travis",
+   "Williamson"
+  ],
+  "Kirbyville Light & Power Co": [
+   "Jasper"
+  ],
+  "City Of La Grange": [
+   "Fayette"
+  ],
+  "City Of Lampasas": [
+   "Lampasas"
+  ],
+  "City Of Lexington": [
+   "Lee"
+  ],
+  "City Of Liberty": [
+   "Liberty"
+  ],
+  "City Of Livingston": [
+   "Polk"
+  ],
+  "City Of Llano": [
+   "Llano"
+  ],
+  "City Of Lockhart": [
+   "Caldwell"
+  ],
+  "City Of Lubbock": [
+   "Lubbock"
+  ],
+  "City Of Luling": [
+   "Caldwell"
+  ],
+  "City Of Mason": [
+   "Mason"
+  ],
+  "City Of Moulton": [
+   "Lavaca"
+  ],
+  "City Of Bastrop": [
+   "Bastrop"
+  ],
+  "City Of Newton": [
+   "Newton"
+  ],
+  "City Of Bellville": [
+   "Austin"
+  ],
+  "City Of Robstown": [
+   "Nueces"
+  ],
+  "City Of San Antonio": [
+   "Bexar",
+   "Comal",
+   "Guadalupe",
+   "Kendall"
+  ],
+  "City Of San Augustine": [
+   "San Augustine"
+  ],
+  "City Of Sanger": [
+   "Denton"
+  ],
+  "City Of Schulenburg": [
+   "Fayette"
+  ],
+  "City Of Seguin": [
+   "Guadalupe"
+  ],
+  "City Of Seymour": [
+   "Baylor"
+  ],
+  "City Of Shiner": [
+   "Lavaca"
+  ],
+  "City Of Smithville": [
+   "Bastrop"
+  ],
+  "City Of Timpson": [
+   "Shelby"
+  ],
+  "City Of Boerne": [
+   "Kendall"
+  ],
+  "City Of Tulia": [
+   "Swisher"
+  ],
+  "City Of Waelder": [
+   "Gonzales"
+  ],
+  "Weatherford Mun Utility System": [
+   "Parker"
+  ],
+  "City Of Weimar": [
+   "Colorado"
+  ],
+  "City Of Bowie": [
+   "Montague"
+  ],
+  "City Of Whitesboro": [
+   "Grayson"
+  ],
+  "City Of Yoakum": [
+   "DeWitt",
+   "Lavaca"
+  ],
+  "City Of Brady": [
+   "McCulloch"
+  ],
+  "City Of Brenham": [
+   "Washington"
+  ],
+  "City Of Bridgeport": [
+   "Wise"
+  ],
+  "City Of Burnet": [
+   "Burnet"
+  ],
+  "City Of Caldwell": [
+   "Burleson"
+  ],
+  "Kerrville Public Utility Board": [
+   "Kerr"
+  ],
+  "City Of San Marcos": [
+   "Caldwell",
+   "Guadalupe",
+   "Hays"
+  ],
+  "City Of San Saba": [
+   "San Saba"
+  ],
+  "City Of Castroville": [
+   "Medina"
+  ],
+  "City Of Coleman": [
+   "Coleman"
+  ],
+  "City Of College Station": [
+   "Brazos"
+  ],
+  "City Of Cuero": [
+   "DeWitt"
+  ],
+  "City Of Denton": [
+   "Denton"
+  ],
+  "City Of Electra": [
+   "Wichita"
+  ],
+  "City Of Farmersville": [
+   "Collin"
+  ],
+  "City Of Flatonia": [
+   "Fayette"
+  ],
+  "City Of Floresville": [
+   "Wilson"
+  ],
+  "City Of Floydada": [
+   "Floyd"
+  ],
+  "City Of Fredericksburg": [
+   "Gillespie"
+  ],
+  "City Of Garland": [
+   "Collin",
+   "Dallas",
+   "Rockwall"
+  ],
+  "City Of Georgetown": [
+   "Williamson"
+  ],
+  "City Of Giddings": [
+   "Lee"
+  ],
+  "City Of Goldthwaite": [
+   "Mills"
+  ],
+  "City Of Gonzales": [
+   "Gonzales"
+  ],
+  "City Of Goldsmith": [
+   "Ector"
+  ],
+  "City Of Granbury": [
+   "Hood"
+  ],
+  "City Of Greenville": [
+   "Hunt"
+  ],
+  "City Of Hallettsville": [
+   "Lavaca"
+  ],
+  "City Of Hearne": [
+   "Robertson"
+  ],
+  "City Of Hemphill": [
+   "Sabine"
+  ],
+  "City Of Hondo": [
+   "Medina"
+  ],
+  "City Of Jasper": [
+   "Jasper"
+  ]
+ }
+}

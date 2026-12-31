@@ -1,0 +1,10 @@
+EXCERPT. Passages of the page named here, copied by program. It is not the whole page.
+
+Document:  Bryan Texas Utilities, About Us
+Served at: https://btutilities.com/about-us
+Read on:   2026-12-31 (a web page of 135,641 bytes)
+sha256:    2c3178b8ae50a38b2f91ec1477597d5cb6385f8d2bd8d8ad1fa8273e4fc176f2 (of the page as served that day)
+Not here:  the utility's history, its power plants, and the rest of the page.
+
+Service Area: BTU serves more than 71,000 customers in Bryan, portions of College Station, Brazos County, and portions
+of Robertson and Burleson Counties.

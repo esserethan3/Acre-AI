@@ -40,6 +40,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 PATH = os.path.join(ROOT, "data", "ercot", "large_load.yaml")
 sys.path.append(HERE)
+import elecprovider                                        # noqa: E402
 import power_econ                                          # noqa: E402
 
 GRIDS = {"SPP": "the Southwest Power Pool's grid", "MISO": "MISO's grid", "WECC": "the western grid"}
@@ -96,13 +97,13 @@ def unread(key: str, day: date | None = None) -> str:
 
 def grid(rec: dict) -> dict:
     """Which grid serves the tract, and under "open" why the record does not settle it, where it does not."""
-    z = power_econ.zone_for(rec)
-    util = z.get("utility") if str(z.get("utility") or "").upper() != "NONE" else None
-    either = next(((n.strip(), r["why"]) for n in (util or "").split("/")
-                   for r in power_econ.assumptions().get("either_grid") or [] if re.search(r["match"], n, re.I)), None)
-    why = ("the record names no electric utility for the tract" if not util
-           else f"its utilities lie on two grids ({util})" if re.search("side of the seam|near the seam", z["basis"])
-           else " ".join(either) if either else None)
+    z, w = power_econ.zone_for(rec), elecprovider.who(rec)
+    both = power_econ.assumptions().get("either_grid") or []
+    either = next((f"{elecprovider.spelled(n)} {r['why']}" for n in w.names if (r := power_econ.rule_for(n, both))),
+                  None)
+    why = ("the record names no electric utility for the tract" if not w.names
+           else f"the electric utilities on file {f'for {w.county} County' if w.county else 'here'} lie on two grids"
+           if len(z["sides"]) > 1 else either)
     return {**z, "open": why}
 
 

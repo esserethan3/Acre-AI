@@ -28,6 +28,7 @@ from __future__ import annotations
 import math
 import ccnprovider
 import edwardsplan
+import elecprovider
 import largeload
 import lcra
 
@@ -170,7 +171,7 @@ def steps_for(rec: dict, target: dict, county_rules: dict | None = None) -> list
     # --- power
     conf = rec.get("confirmed.power") if isinstance(rec.get("confirmed.power"), dict) else None
     hv_m = _num(o.get("parcel.grid_hv_m")); kv = _num(o.get("parcel.grid_hv_kv"))
-    util = o.get("parcel.electric_utility") or "the transmission service provider"
+    util = elecprovider.named(o) or "the transmission service provider"
     if load >= LARGE_LOAD_MW:
         ll = largeload.step(o, load, util)
         best, expected, difficult = ll["months"]

@@ -10,5 +10,80 @@
  },
  "note": "who serves the meter; territories overlap where Texas dual-certificates ground, and the pass keeps both. In ERCOT's competitive areas the wires company delivers and a retail provider sells.",
  "retrieved": "2026-09-02",
- "features": 141
+ "features": 132,
+ "off_the_map": {
+  "City Of Bartlett": {
+   "NAME": "City Of Bartlett",
+   "TYPE": "not available",
+   "HOLDING_CO": "City Of Bartlett",
+   "CUSTOMERS": 636,
+   "REGULATED": "NOT AVAILABLE",
+   "why": "a town's own utility, drawn over the whole of Bell and Williamson counties"
+  },
+  "City Of New Braunfels": {
+   "NAME": "City Of New Braunfels",
+   "TYPE": "municipal",
+   "HOLDING_CO": "City Of New Braunfels",
+   "CUSTOMERS": 52503,
+   "REGULATED": "REGULATED",
+   "why": "drawn in Bowie County, 341 miles from New Braunfels"
+  },
+  "Panola-Harrison Elec Coop, Inc": {
+   "NAME": "Panola-Harrison Elec Coop, Inc",
+   "TYPE": "cooperative",
+   "HOLDING_CO": "Panola-Harrison Elec Coop, Inc",
+   "CUSTOMERS": 20564,
+   "REGULATED": "NOT AVAILABLE",
+   "why": "drawn in Louisiana, without its two counties in Texas"
+  },
+  "Sam Rayburn Municipal Pwr Agny": {
+   "NAME": "Sam Rayburn Municipal Pwr Agny",
+   "TYPE": "political subdivision",
+   "HOLDING_CO": "Sam Rayburn Municipal Pwr Agny",
+   "CUSTOMERS": null,
+   "REGULATED": "NOT AVAILABLE",
+   "why": "supplies towns' utilities, and is in neither of the State's directories"
+  },
+  "South Texas Electric Coop, Inc": {
+   "NAME": "South Texas Electric Coop, Inc",
+   "TYPE": "cooperative",
+   "HOLDING_CO": "South Texas Electric Coop, Inc",
+   "CUSTOMERS": null,
+   "REGULATED": "NOT AVAILABLE",
+   "why": "supplies cooperatives, and is not in the State's directory of them"
+  },
+  "City Of Brownfield": {
+   "NAME": "City Of Brownfield",
+   "TYPE": "not available",
+   "HOLDING_CO": "City Of Brownfield",
+   "CUSTOMERS": 4161,
+   "REGULATED": "NOT AVAILABLE",
+   "why": "a town's own utility, drawn over the whole of Terry County"
+  },
+  "Brownsville Public Utilities Board": {
+   "NAME": "Brownsville Public Utilities Board",
+   "TYPE": "municipal",
+   "HOLDING_CO": "Brownsville Public Utilities Board",
+   "CUSTOMERS": 53485,
+   "REGULATED": "REGULATED",
+   "why": "drawn in Tennessee"
+  },
+  "City Of Bryan": {
+   "NAME": "City Of Bryan",
+   "TYPE": "municipal",
+   "HOLDING_CO": "City Of Bryan",
+   "CUSTOMERS": 63337,
+   "REGULATED": "REGULATED",
+   "why": "drawn in Zavala County, 246 miles from Bryan"
+  },
+  "City Of Hempstead": {
+   "NAME": "City Of Hempstead",
+   "TYPE": "not available",
+   "HOLDING_CO": "City Of Hempstead",
+   "CUSTOMERS": 2522,
+   "REGULATED": "NOT AVAILABLE",
+   "why": "a town's own utility, drawn over the whole of Waller County"
+  }
+ },
+ "areas": "No area here is a service area: a cooperative or a company is drawn over whole counties, and a town's own utility over the Census Bureau's urban area of 2010 of that name (44) or over the town's limits (22)."
 }

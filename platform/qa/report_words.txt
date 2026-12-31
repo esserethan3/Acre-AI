@@ -119,8 +119,8 @@ Burnet, measured: Does your watershed ordinance cover all of this tract? Can we 
 Burnet, measured: Do you have water to spare, would you extend your lines to this land, and what would that cost?
 ## Call: ITS County's subdivision office
 Burnet, Bell, Hays, Anderson, Aransas, Webb, Cameron, Nueces, El Paso, Reeves, Harris, measured: Can we meet about this land before we draw anything? What do you want for roads and drainage, what do you charge, and are your rules about to change?
-## Call: Pedernales Electric Cooperative
-Burnet: Is this land yours to serve? What does it cost to bring power to these lots, which substation would feed them, and does it have room?
+## Call: The electric utility
+Burnet, Hays, Anderson, Webb, Cameron, Nueces, El Paso, Reeves, Harris, measured: The Public Utility Commission's online map shows whose land this is to serve. Ask that utility: what does it cost to bring power to these lots, which substation would feed them, and does it have room?
 ## Call: A licensed septic site evaluator
 all: Dig a few holes on the flat ground, the slopes and near the creeks. What kind of system fits each?
 ## Call: An environmental firm
@@ -516,23 +516,22 @@ Cameron, El Paso: # | half an acre | # gallons a minute | not known | # gallons
 Cameron, El Paso: # | # acre | # gallons a minute | not known | # gallons
 El Paso: # | # acres | # gallons a minute | not known | # gallons
 ## Electric service
-Burnet: Pedernales Electric Cooperative is the # utility our map lists for this county, so call it first. Ask whether the land is its to serve, and then what the lines cost.
-Dallas, Bell, Hays, Anderson, Webb, Nueces, El Paso, Reeves, Harris, measured: # utilities work in this county. Find out early whose lines reach this land.
-Aransas: San Patricio Electric Cooperative is the # utility our map lists for this county, so call it first. Ask whether the land is its to serve, and then what the lines cost.
-Cameron: Magic Valley Electric Cooperative is the # utility our map lists for this county, so call it first. Ask whether the land is its to serve, and then what the lines cost.
+Burnet, Hays, Anderson, Webb, Cameron, Nueces, El Paso, Reeves, Harris, measured: Look up early whose land this is to serve. That # utility sets what the lines cost and how long they take.
+Dallas, Bell: Oncor is the likely utility here, so call it first. Ask whether the land is its to serve, and then what the lines cost.
+Aransas: AEP Texas is the likely utility here, so call it first. Ask whether the land is its to serve, and then what the lines cost.
 ## Electric service / Who serves it
-Burnet: The federal map lists Pedernales Electric Cooperative (# customers) here. That map goes by whole counties, and it leaves out # large companies, AEP Texas and SWEPCO. So it can't say whose lines reach this land. [Federal utility territory map, read DAY]
-Dallas: The federal map lists Trinity Valley Electric Cooperative (# customers), Texas-New Mexico Power Company, Oncor Electric Delivery Company, Farmers Electric Cooperative (# customers) and HILCO Electric Cooperative (# customers) here. That map goes by whole counties, and it leaves out # large companies, AEP Texas and SWEPCO. So it can't say whose lines reach this land. [Federal utility territory map, read DAY]
-Bell: The federal map lists Bartlett Electric Cooperative (# customers), City of Bartlett (# customers), Pedernales Electric Cooperative (# customers), Oncor Electric Delivery Company and Heart of Texas Electric Cooperative (# customers) here. That map goes by whole counties, and it leaves out # large companies, AEP Texas and SWEPCO. So it can't say whose lines reach this land. [Federal utility territory map, read DAY]
-Hays, measured: The federal map lists Pedernales Electric Cooperative (# customers) and Bluebonnet Electric Cooperative (# customers) here. That map goes by whole counties, and it leaves out # large companies, AEP Texas and SWEPCO. So it can't say whose lines reach this land. [Federal utility territory map, read DAY]
-Anderson: The federal map lists Lyntegar Electric Cooperative (# customers), Trinity Valley Electric Cooperative (# customers), Oncor Electric Delivery Company and Houston County Electric Cooperative (# customers) here. That map goes by whole counties, and it leaves out # large companies, AEP Texas and SWEPCO. So it can't say whose lines reach this land. [Federal utility territory map, read DAY]
-Aransas: The federal map lists San Patricio Electric Cooperative (# customers) here. That map goes by whole counties, and it leaves out # large companies, AEP Texas and SWEPCO. So it can't say whose lines reach this land. [Federal utility territory map, read DAY]
-Webb: The federal map lists Medina Electric Cooperative (# customers) and Rio Grande Electric Cooperative (# customers) here. That map goes by whole counties, and it leaves out # large companies, AEP Texas and SWEPCO. So it can't say whose lines reach this land. [Federal utility territory map, read DAY]
-Cameron: The federal map lists Magic Valley Electric Cooperative (# customers) here. That map goes by whole counties, and it leaves out # large companies, AEP Texas and SWEPCO. So it can't say whose lines reach this land. [Federal utility territory map, read DAY]
-Nueces: The federal map lists Nueces Electric Cooperative (# customers) and San Patricio Electric Cooperative (# customers) here. That map goes by whole counties, and it leaves out # large companies, AEP Texas and SWEPCO. So it can't say whose lines reach this land. [Federal utility territory map, read DAY]
-El Paso: The federal map lists Rio Grande Electric Cooperative (# customers) and El Paso Electric Company (# customers) here. That map goes by whole counties, and it leaves out # large companies, AEP Texas and SWEPCO. So it can't say whose lines reach this land. [Federal utility territory map, read DAY]
-Reeves: The federal map lists Rio Grande Electric Cooperative (# customers) and Texas-New Mexico Power Company here. That map goes by whole counties, and it leaves out # large companies, AEP Texas and SWEPCO. So it can't say whose lines reach this land. [Federal utility territory map, read DAY]
-Harris: The federal map lists San Bernard Electric Cooperative (# customers), Entergy Texas (# customers) and CenterPoint Energy here. That map goes by whole counties, and it leaves out # large companies, AEP Texas and SWEPCO. So it can't say whose lines reach this land. [Federal utility territory map, read DAY]
+Burnet, measured: # electric utilities work across ITS County: Pedernales Electric Cooperative (# customers) and Oncor. The city of Burnet has its own. The Public Utility Commission's online map shows which # holds the land. [The utilities' own lists of the places they serve, read DAY; federal utility territory map, read DAY]
+Dallas: Oncor lists Dallas among the towns it serves. # other electric utilities work across ITS County: Farmers Electric Cooperative (# customers), HILCO Electric Cooperative (# customers), Trinity Valley Electric Cooperative (# customers) and Texas-New Mexico Power. The city of Garland has its own. The Public Utility Commission's online map shows which # holds the land. [The utilities' own lists of the places they serve, read DAY; federal utility territory map, read DAY]
+Bell: Oncor lists Killeen among the towns it serves. # other electric utilities work across ITS County: Bartlett Electric Cooperative (# customers), Heart of Texas Electric Cooperative (# customers) and Pedernales Electric Cooperative (# customers). The city of Bartlett has its own. The Public Utility Commission's online map shows which # holds the land. [The utilities' own lists of the places they serve, read DAY; federal utility territory map, read DAY]
+Hays: # electric utilities work across ITS County: Bluebonnet Electric Cooperative (# customers) and Pedernales Electric Cooperative (# customers). The cities of Austin and San Marcos have their own. The Public Utility Commission's online map shows which # holds the land. [The utilities' own lists of the places they serve, read DAY; federal utility territory map, read DAY]
+Anderson: # electric utilities work across ITS County: Houston County Electric Cooperative (# customers), Trinity Valley Electric Cooperative (# customers) and Oncor. The Public Utility Commission's online map shows which # holds the land. [The utilities' own lists of the places they serve, read DAY; federal utility territory map, read DAY]
+Aransas: AEP Texas lists Rockport among the towns it serves. # other electric utility works across ITS County: San Patricio Electric Cooperative (# customers). The Public Utility Commission's online map shows which # holds the land. [The utilities' own lists of the places they serve, read DAY; federal utility territory map, read DAY]
+Webb: # electric utilities work across ITS County: Medina Electric Cooperative (# customers), Rio Grande Electric Cooperative (# customers) and AEP Texas. The Public Utility Commission's online map shows which # holds the land. [The utilities' own lists of the places they serve, read DAY; federal utility territory map, read DAY]
+Cameron: # electric utilities work across ITS County: Magic Valley Electric Cooperative (# customers) and AEP Texas. The city of Brownsville has its own. The Public Utility Commission's online map shows which # holds the land. [The utilities' own lists of the places they serve, read DAY; federal utility territory map, read DAY]
+Nueces: # electric utilities work across ITS County: Nueces Electric Cooperative (# customers), San Patricio Electric Cooperative (# customers) and AEP Texas. The city of Robstown has its own. The Public Utility Commission's online map shows which # holds the land. [The utilities' own lists of the places they serve, read DAY; federal utility territory map, read DAY]
+El Paso: # electric utilities work across ITS County: Rio Grande Electric Cooperative (# customers) and El Paso Electric (# customers). The Public Utility Commission's online map shows which # holds the land. [The utilities' own lists of the places they serve, read DAY; federal utility territory map, read DAY]
+Reeves: # electric utilities work across ITS County: Rio Grande Electric Cooperative (# customers), AEP Texas, Oncor and Texas-New Mexico Power. The Public Utility Commission's online map shows which # holds the land. [The utilities' own lists of the places they serve, read DAY; federal utility territory map, read DAY]
+Harris: # electric utilities work across ITS County: San Bernard Electric Cooperative (# customers), CenterPoint Energy and Entergy Texas (# customers). The Public Utility Commission's online map shows which # holds the land. [The utilities' own lists of the places they serve, read DAY; federal utility territory map, read DAY]
 ## Electric service / Big power lines
 Burnet, Aransas, Webb: The nearest #-kilovolt line is # miles from the middle and the nearest substation # miles. Lines that size feed substations. They don't feed houses. [Federal and open line maps]
 ## Electric service / Which grid
@@ -931,7 +930,7 @@ all: Each # tells you in a letter.
 ## Not known: How much of the tract is floodplain, wetland or steep ground
 Burnet, Dallas, Bell, Hays, Anderson, Aransas, Webb, Cameron, Nueces, El Paso, Reeves, Harris: Nobody has had this tract measured inside its own line yet. The program can do that on the tract's page.
 ## Not known: Whose power lines reach the land
-all: The map we have goes by whole counties. The Public Utility Commission of Texas keeps the exact lines.
+all: More than # utility works around here. The Public Utility Commission of Texas keeps the exact lines on a map that anyone can open.
 ## Not known: Planned highway work
 all: TxDOT's project list isn't loaded for this tract. TxDOT's Project Tracker shows it on a map.
 ## Not known: The size of the parcels next door
@@ -970,6 +969,8 @@ Burnet, measured: https://www.centraltexasgcd.org
 Burnet, Bell, Hays, Anderson, Reeves, measured: https://tcss.legis.texas.gov/resources/WA/htm/WA.#.htm
 ## Rule: What a shared water system needs, 30 TAC 290.45
 Burnet, Anderson, Aransas, Webb, Cameron, Nueces, El Paso, Reeves, measured: https://www.law.cornell.edu/regulations/texas/#-Tex-Admin-Code-SS-#-#
+## Rule: Map of electric service areas, Public Utility Commission of Texas
+all: https://www.puc.texas.gov/storm/map.aspx
 ## Rule: Taxes when farm land changes use, Tax Code 23.55
 all: https://tcss.legis.texas.gov/resources/TX/htm/TX.#.htm
 ## The full record
@@ -1039,8 +1040,8 @@ Burnet: cleanup programs
 Dallas: What is this land zoned? What would the city want before it lets you split it, and does its water and sewer reach here?
 ## Call: Dallas Water Utility
 Dallas: Does your water main reach this land, how many homes can you serve now, and who pays for the line?
-## Call: The electric utility
-Dallas, Bell, Hays, Anderson, Webb, Nueces, El Paso, Reeves, Harris, measured: A neighbor can tell you who sends the bill. Then ask that utility: what does it cost to bring power to these lots, which substation would feed them, and does it have room?
+## Call: Oncor
+Dallas, Bell: Is this land yours to serve? What does it cost to bring power to these lots, which substation would feed them, and does it have room?
 ## Getting a subdivision approved / Who approves it
 Dallas: The planning office of Dallas, and not ITS County. A city has its own zoning, its own subdivision rules and its own fees. We don't hold them. [TxDOT city limits, read DAY]
 ## Schools and services / School district
@@ -1135,7 +1136,7 @@ Anderson, measured: https://tcss.legis.texas.gov/resources/HS/htm/HS.#.htm
 Aransas: Which part of this land is inside the city, and how is it zoned? Who reviews # plat that crosses the city limit?
 ## Call: City of Rockport
 Aransas: How far is your nearest main, how many homes can you serve now, and who pays for the line?
-## Call: San Patricio Electric Cooperative
+## Call: AEP Texas
 Aransas: Is this land yours to serve? What does it cost to bring power to these lots, which substation would feed them, and does it have room?
 ## Flooding and storm water / Sea level
 Aransas, Cameron, Nueces, Harris: The middle of the tract stays dry with # feet of sea level rise. [NOAA]
@@ -1151,8 +1152,6 @@ Webb, Cameron, Nueces, El Paso: https://tcss.legis.texas.gov/resources/LG/htm/LG
 Cameron: How far is your nearest main, how many homes can you serve now, and who pays for the line? How far is your nearest sewer main, does it have room for these homes, and who pays for the line?
 ## Call: Brownsville planning office
 Cameron: Does your outer area (ETJ) reach this land? Do you review the plat, or does the county, or both?
-## Call: Magic Valley Electric Cooperative
-Cameron: Is this land yours to serve? What does it cost to bring power to these lots, which substation would feed them, and does it have room?
 ## Call: Nueces WSC
 Nueces: How far is your nearest main, how many homes can you serve now, and who pays for the line?
 ## Call: Lower Valley Water District

@@ -41,6 +41,7 @@ sys.path.insert(0, os.path.join(ROOT, "platform", "bulk")); sys.path.insert(0, o
 from industrialscore import _num, clamp, _named                    # noqa: E402
 from landscore import acres_phrase, figure, holders, holders_said, searched, volts        # noqa: E402
 import edwardsplan                                                # noqa: E402
+import elecprovider                                               # noqa: E402
 import gcdnames                                                   # noqa: E402
 import largeload                                                  # noqa: E402
 import lcra                                                       # noqa: E402
@@ -585,9 +586,8 @@ def power_readiness(rec: dict, target: dict) -> dict:
         s += 3.0
         ppmw = _num(rec.get("parcel.plant_proposed_mw"))
         c["facts"].append(f"{pp} (" + (f"{ppmw:,.0f} MW " if ppmw else "") + f"proposed) {_miles(ppm)} away (EIA-860)")
-    util = rec.get("parcel.electric_utility")
-    if util and str(util).upper() != "NONE":
-        c["facts"].append(f"served by {util} ({rec.get('parcel.electric_utility_type') or 'utility'}) — the interconnection request goes there (HIFLD territories)")
+    if told := elecprovider.brief(rec):
+        c["facts"].append(told)
     # the grid that is being built: ERCOT's planned and future projects
     um, ukv, ust, un = _num(rec.get("parcel.grid_upgrade_m")), _num(rec.get("parcel.grid_upgrade_kv")), rec.get("parcel.grid_upgrade_status"), _num(rec.get("parcel.grid_upgrades_10mi"))
     upgrade_named = None

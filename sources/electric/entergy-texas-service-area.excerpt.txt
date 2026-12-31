@@ -1,0 +1,18 @@
+EXCERPT. Passages of the page named here, copied by program. It is not the whole page.
+
+Document:  Entergy, 'Entergy Texas' power grid: What is it and why should I care?': the grid and the number of
+           counties of Entergy Texas
+Served at: https://www.entergy.com/blog/entergy-texas-power-grid-what-it-why-should-i-care
+Read on:   2026-12-31 (a web page of 120,399 bytes)
+sha256:    4ebd5eca1b00b07829d68dd17505b8d0c28ac8455c3a733ddf34e74573cffd25 (of the page as served that day)
+Not here:  the names of the 27 counties, which the page shows as a picture, and the rest of the page.
+
+While most Texans are connected to the Electric Reliability Council of Texas (ERCOT) power grid, Entergy Texas, along
+with a few other utilities in Southeast Texas, operates in the Midcontinent Independent System Operator (or MISO)
+power grid. MISO is a regional transmission organization that helps provide reliable, cost-effective delivery of
+electricity to 15 U.S. states and one Canadian province.
+
+[…]
+
+In partnership with MISO, Entergy Texas helps provide reliable, affordable, and sustainable power to 27 counties in
+the southeastern part of Texas.

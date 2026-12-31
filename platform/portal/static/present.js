@@ -283,7 +283,7 @@
           ${hz.severe ? `<div>Severe weather within ${hz.severe.radius_mi} mi</div><div>${severeText(hz.severe)}</div>` : ''}
           ${hz.radon ? `<div>Radon zone</div><div>EPA zone ${esc(hz.radon.zone)} (county)</div>` : ''}</div>${tiers(sec.development)}${lines(sec.development)}</section>
         <section class="card" id="powerCard"><h2 style="margin:0 0 6px">Power, internet and access</h2><div class="kv">
-          <div>Electric provider</div><div>${esc(none(o.electric_utility, 'not read'))}</div>
+          <div>Electric provider</div><div>${esc(none(o.electric_service || o.electric_utility, 'not read'))}${o.electric_map ? ` <a href="${esc(o.electric_map)}" target="_blank" rel="noopener">Open the State's map</a>` : ''}</div>
           <div>Transmission</div><div>${o.grid_hv_kv ? fmt(o.grid_hv_kv) + ' kV line ' + mi(o.grid_hv_m) + ' away' : '—'} · substation ${mi(o.substation_m)} — distribution to lots is the provider's question</div>
           <div>Internet</div><div>${su.fiber_provider ? `fiber offered by ${esc(su.fiber_provider)} ${su.fiber_m === 0 ? CENTRE_BLOCK : mi(su.fiber_m) + ' away'} (FCC)` : o.fiber_m === 0 ? 'fiber ' + CENTRE_BLOCK + ' (FCC)' : o.fiber_m != null ? mi(o.fiber_m) + ' to the nearest census block with fiber (FCC)' : 'not read for this tract — the FCC broadband layer is not on this host'}</div>
           <div>Roads</div><div>highway ${mi(o.highway_m)} · interstate ${mi(o.interstate_m)}${o.drive_exit_min != null ? ` · exit ${fmt(o.drive_exit_min)} min drive` : ''}</div>
@@ -382,9 +382,9 @@
       ['Aquifer', s => none((s.overview || {}).aquifer, 'outside every major aquifer')],
       ['Sewer service area', s => none(both((s.overview || {}).sewer_ccn), 'none certificated')],
       ['In the 1% floodplain', s => (s.overview || {}).sfha_fraction != null ? Math.round(s.overview.sfha_fraction * 100) + '%' : '—'],
-      ['Electric territory (mapped)', s => { const u = none((s.overview || {}).electric_utility, ''); if (!u) return 'none read';
-        // a mapped territory is not a confirmation: nothing on file says any utility has answered a service request
-        return u.includes(' / ') ? `${u} — territories overlap; not confirmed: a service request settles who serves` : `${u} — the only mapped territory; not confirmed until the utility answers a service request`; }],
+      ['Electric provider', s => { const o = s.overview || {}, u = none(o.electric_service || o.electric_utility, ''); if (!u) return 'none read';
+        // a paper that names one is not a confirmation: nothing on file says any utility has answered a service request
+        return o.electric_map ? u : `${u}; not confirmed until it answers a request for service`; }],
       ['Road frontage', s => ((s.geometry_facts || []).find(f => /frontage/.test(f)) || 'not measured').replace(/^road frontage /, '')],
       ['Highway', s => sl(mi((s.overview || {}).highway_m))],
       ['Nearest town of 5,000+', s => (s.overview || {}).drive_town_min != null ? fmt(s.overview.drive_town_min) + ' min by road' : sl(mi((s.overview || {}).town_5k_m))],

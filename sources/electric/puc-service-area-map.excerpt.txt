@@ -1,0 +1,18 @@
+EXCERPT. Passages of the page named here, copied by program. It is not the whole page.
+
+Document:  Public Utility Commission of Texas, 'Texas Electricity Supply Chain Map': the layers that are open to the
+           public
+Served at: https://www.puc.texas.gov/industry/maps/supplychain/
+Read on:   2026-12-30 (a web page of 96,618 bytes)
+sha256:    80008be50eedda8dbec967fb8ab9e5881f565c54e8d8681e078a0ed9089aa7af (of the page as served that day)
+Not here:  the rest of the page. The map itself is a page for people (https://www.puc.texas.gov/storm/map.aspx, titled
+           'Electric Service Territory/Outage Map Locator'); its server declines programs.
+
+Public Map Layers
+Legislation prohibits the public release of some layers of the map to protect the safety and integrity of the
+electricity supply chain.
+The layers below are available to the public:
+TDEM Regions
+Counties Served by ERCOT
+TxDOT Maps
+Utility Service Area Boundaries

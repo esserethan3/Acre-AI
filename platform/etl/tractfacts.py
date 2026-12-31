@@ -164,25 +164,6 @@ def counties(t: dict, miles: float = 0.0) -> list[str]:
     return [c for _m, c in sorted(near)]
 
 
-@functools.lru_cache(maxsize=512)
-def whole_county(layer: str, county: str, key: str = "NAME") -> frozenset:
-    """The names whose area holds the whole of a county, asked at a net of points in it. A map that draws by whole
-    counties says who works in the county and not whose land a tract is: 71 of the 141 electric territories are such."""
-    import county_shapes
-    c = county_shapes.shapes().get(county)
-    if c is None:
-        return frozenset()
-    k = 9
-    net = [(c.miny + (i + 0.5) / k * (c.maxy - c.miny), c.minx + (j + 0.5) / k * (c.maxx - c.minx))
-           for i in range(k) for j in range(k)]
-    inside = [(lat, lon) for lat, lon in net if county_shapes.contains(county, lon, lat)]
-    held: dict[Any, int] = {}
-    for lat, lon in inside:
-        for name in {p.get(key) for p in _ov().hits(lat, lon, layer)}:
-            held[name] = held.get(name, 0) + 1
-    return frozenset(name for name, n in held.items() if n >= 0.95 * len(inside))
-
-
 # ----------------------------------------------------- lines and points of it --
 
 @functools.lru_cache(maxsize=None)

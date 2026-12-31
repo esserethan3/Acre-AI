@@ -1816,35 +1816,54 @@ def the_power(f: Facts) -> Section:
     import elecprovider
     import largeload
     p = Parts()
-    held = [a for a in f.areas("electric_territories", 0, "NAME") if a.share >= 0.001]
-    by_county = frozenset().union(*(tractfacts.whole_county("electric_territories", c)
-                                    for c in tractfacts.counties(f.t)))
-    own, wide = [a for a in held if a.p["NAME"] not in by_county], [a for a in held if a.p["NAME"] in by_county]
+    cities = "|".join(a.p["NAME"] for a in f.in_city)
+    near = tuple(a.p["NAME"] for a in f.areas("electric_territories", 0, "NAME")
+                 if a.share >= 0.001 and elecprovider.drawn(a.p["NAME"]))
+    file = elecprovider.on_file(f.county, cities, near)
+    # each under the name that people use, and none twice: AEP Texas is two on the lists of the grid's rules
+    towns = {elecprovider.spelled(n): n for n in file.names if n in file.likely or n not in file.county}
+    rest = {elecprovider.spelled(n): n for n in file.names if elecprovider.spelled(n) not in towns}
+    every = {**towns, **rest}; one = next(iter(every)) if len(every) == 1 else None
 
-    def named(a: tractfacts.Area) -> str:
-        c = num((elecprovider.read(a.p["NAME"]) or {}).get("retail_customers"))
-        return _util(a.p["NAME"]) + (f" ({c:,.0f} customers)" if c and c > 0 else "")
-    told = [f"{named(a)} covers {_all(a.share)} the tract." for a in own[:3]]
-    if wide:
-        told.append(f"The federal map lists {listed([named(a) for a in wide])} here. That map goes by whole counties, "
-                    f"and it leaves out {MISSING}. So it can't say whose lines reach this land.")
-    p.row("Who serves it", " ".join(told) or "The federal map shows no utility here. Ask the "
-                                             "neighbors who sends their bill.",
-          src("Federal utility territory map", layer("electric_territories")))
+    def named(name: str) -> str:
+        c = num((elecprovider.read(name) or {}).get("retail_customers"))
+        return elecprovider.spelled(name) + (f" ({c:,.0f} customers)" if c and c > 0 else "")
+    lists = [n for n in towns.values() if not elecprovider.town_of(n)]
+    each = {0: "lists", 1: "lists", 2: "both list"}.get(len(lists), "list")
+    told = [f"{t} has an electric utility of its own, {named(n)}." if (t := elecprovider.town_of(n)) else
+            f"{listed([named(x) for x in lists])} {each} {file.town} among the towns "
+            f"{'they serve' if len(lists) > 1 else 'it serves'}." for n in towns.values() if n not in lists[1:]]
+    if one:
+        told.append(f"{'It' if told else named(every[one])} is the only electric utility on file across {f.county} "
+                    "County.")
+    elif rest:
+        told.append(f"{cap(few(len(rest)))} {'other ' if towns else ''}electric "
+                    f"{'utility works' if len(rest) == 1 else 'utilities work'} across {f.county} County: "
+                    f"{listed([named(n) for n in rest.values()])}.")
+    more = [t for t in elecprovider.own_towns(f.county) if t not in map(elecprovider.town_of, towns.values())]
+    if more:
+        told.append(f"The {'city' if len(more) == 1 else 'cities'} of {listed(more)} "
+                    f"{'has its' if len(more) == 1 else 'have their'} own.")
+    if not one:
+        told.append("The Public Utility Commission's online map shows which one holds the land.")
+        f.link("Map of electric service areas, Public Utility Commission of Texas", elecprovider.state_map())
+    drew = src("Federal utility territory map", layer("electric_territories"))
+    p.row("Who serves it", " ".join(told),
+          src("The utilities' own lists of the places they serve", day=elecprovider.read_on())
+          + f"; {drew[0].lower()}{drew[1:]}")
     ask = "What does it cost to bring power to these lots, which substation would feed them, and does it have room?"
-    for a in own[:3]:
-        f.call(4, _util(a.p["NAME"]), ask)
-    if len(wide) == 1 and not own:
-        f.call(4, _util(wide[0].p["NAME"]), "Is this land yours to serve? " + ask)
-    elif not own:
-        f.call(4, "The electric utility",
-               "A neighbor can tell you who sends the bill. Then ask that utility: " + ask[0].lower() + ask[1:])
-    sure = len(own) == 1 and own[0].share >= 0.995
-    if sure:
-        f.helped(3, f"One electric utility, {_util(own[0].p['NAME'])}, covers all of it.")
+    first = one or (elecprovider.spelled(file.likely[0]) if len(file.likely) == 1 else None)
+    if first:
+        f.call(4, first, "Is this land yours to serve? " + ask)
+    else:
+        f.call(4, "The electric utility", "The Public Utility Commission's online map shows whose land this is to "
+                                          "serve. Ask that utility: " + ask[0].lower() + ask[1:])
+    if one:
+        f.helped(3, f"{one} is the only electric utility on file across the county.")
     else:
         f.ask("Whose power lines reach the land",
-              "The map we have goes by whole counties. The Public Utility Commission of Texas keeps the exact lines.")
+              "More than one utility works around here. The Public Utility Commission of Texas keeps the exact lines "
+              "on a map that anyone can open.")
     hv, kv, sub = f.num("grid_hv_m"), f.num("grid_hv_kv"), f.num("substation_m")
     if hv is not None:
         p.row("Big power lines", f"The nearest {f'{kv:.0f}-kilovolt ' if kv else ''}line is {way(hv)} from the middle"
@@ -1852,13 +1871,11 @@ def the_power(f: Facts) -> Section:
               + ". Lines that size feed substations. They don't feed houses.", "Federal and open line maps")
     for c in _crossed(f, "transmission"):
         p.row("A line across the tract", c, "Federal and open line maps; our measurement")
-    g = largeload.grid(f.rec if f.v("electric_utility") or not held else
-                       {**f.rec, "parcel.electric_utility": " / ".join(a.p["NAME"] for a in held)}) or {}
+    g = largeload.grid({**f.rec, "parcel.electric_utility": f.rec.get("parcel.electric_utility") or "NONE",
+                        "parcel.in_city": cities or "NONE"})
     p.row("Which grid", GRIDS.get(str(g.get("grid"))) if not g.get("open") else
           "The record doesn't settle it: the utilities here can be on either of two grids. Ask the "
-          "one that serves the land." if held else
-          "Ask the utility. The map names none here, and the utility decides it.",
-          "Public Utility Commission of Texas")
+          "one that serves the land.", "Public Utility Commission of Texas")
     turbines, solar = tractfacts.places(f.t, "wind_turbines", 60), tractfacts.places(f.t, "solar_projects", 60)
     said = (f"The nearest wind turbine is {way(turbines[0][0])} from the edge." if turbines and turbines[0][0] > 0 else
             f"{cap(some(sum(m <= 0 for m, _ in turbines), 'wind turbine'))} on the tract." if turbines else
@@ -1873,30 +1890,11 @@ def the_power(f: Facts) -> Section:
     if turbines and turbines[0][0] < 2 * MILE_M:
         f.hurt(5, "Wind turbines "
                + ("on the tract." if turbines[0][0] <= 0 else f"{way(turbines[0][0])} from the edge."))
-    means = ("One utility serves the whole tract, so there is no question about who to call. The "
-             "question is cost and capacity." if sure else
-             f"{cap(few(len(own)))} utilities split the tract. Find out early which one serves which lots."
-             if len(own) > 1 else
-             f"{_util(wide[0].p['NAME'])} is the one utility our map lists for this county, so call it first. Ask "
-             "whether the land is its to serve, and then what the lines cost." if len(wide) == 1 and not own else
-             f"{cap(few(len(wide)))} utilities work in this county. Find out early whose lines reach this land."
-             if wide and not own else
-             "Find out who serves the land before you plan on power.")
+    means = (f"{first} is the {'only utility on file across this county' if one else 'likely utility here'}, so call "
+             "it first. Ask whether the land is its to serve, and then what the lines cost." if first else
+             "Look up early whose land this is to serve. That one utility sets what the lines cost and how long they "
+             "take.")
     return Section("Electric service", means, p)
-
-
-# the wires companies that the federal map has no territory for: they are run from outside Texas, and it goes by the
-# head office
-MISSING = "two large companies, AEP Texas and SWEPCO"
-SPELLED = {"Elec": "Electric", "Coop": "Cooperative", "Assn": "Association", "Corp": "Corporation", "Co": "Company",
-           "Mun": "Municipal", "Pwr": "Power", "Agny": "Agency", "Of": "of", "And": "and",
-           "Centerpoint": "CenterPoint"}
-
-
-def _util(name) -> str:
-    """'Lamar County Electric Cooperative Association' of 'Lamar County Elec Coop Assn'."""
-    s = re.sub(r",?\s*\(?(TX|Inc\.?|LLC)\)?\.?$", "", str(name or "").strip()).strip(" ,-")
-    return " ".join(SPELLED.get(w, w) for w in s.split())
 
 
 def _crossed(f: Facts, kind: str) -> list[str]:

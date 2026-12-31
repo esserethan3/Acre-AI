@@ -1,0 +1,13 @@
+EXCERPT. Passages of the page named here, copied by program. It is not the whole page.
+
+Document:  Southwest Rural Electric Association (Tipton, Oklahoma), District Map
+Served at: https://swre.com/district-map
+Read on:   2026-12-31 (a web page of 36,353 bytes)
+sha256:    1bc1fd47a9fb9d5c1a74762fab2955560625661987700af9c27e47b7ebd6ceee (of the page as served that day)
+Not here:  the map of the board's districts, and the rest of the page.
+
+Southwest Rural Electric Association, Inc. is headquartered in Tipton, Oklahoma and also operates branch warehouses in
+Electra, Texas and Vernon, Texas. SWRE serves approximately 6,000 square miles in eleven counties throughout southwest
+Oklahoma and north central Texas.
+Oklahoma Counties: Jackson, Kiowa, Tillman, Comanche and Greer
+Texas Counties: Hardeman, Wilbarger, Wichita, Foard, Baylor and Archer

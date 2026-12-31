@@ -1,0 +1,193 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Oncor Electric Delivery Company LLC, Tariff for Retail Delivery Service, chapter 2: 2.1 Cities Served by
+           Oncor, 2.2 Counties Served by Oncor (revision six, in effect since June 1, 2026)
+Served at: https://www.oncor.com/content/dam/oncorwww/documents/about-us/regulatory/tariff-and-rate-schedules/Tariff%20for%20Retail%20Delivery%20Service.pdf.coredownload.pdf
+Read on:   2026-12-30: 248 pages, 3,890,589 bytes
+sha256:    404c87f71e57dbb4e2f88e2cc08f027270b60232f7d12aa6dfa4749c1972322e
+Not here:  the rates, the rules of service, and every other page.
+Pages:     as the file counts them.
+
+---- page 16 ----------------------------------------------------------
+2.1 Cities Served by Oncor
+Abbott            Caddo Mills              Early
+Ackerly           Cameron                  Eastland
+Addison           Campbell                 Ector
+Aledo             Caney City               Edgecliff Village
+Allen             Canton                   Edgewood
+Alma              Carbon                   Edom
+Alto              Carrollton               Electra
+Alvarado          Cashion Community        Elgin
+Alvord            Cedar Hill               Elkhart
+Andrews           Celeste                  Emhouse
+Angus             Celina                   Enchanted Oaks
+Anna              Centerville              Ennis
+Annetta           Chandler                 Euless
+Annetta North     Chico                    Eureka
+Annetta South     Chireno                  Eustace
+Annona            Clarksville              Everman
+Appleby           Cleburne                 Fairfield
+Archer City       Coahoma                  Fairview (Collin Co.)
+Argyle            Cockrell Hill            Farmers Branch
+Arlington         Colleyville              Farmersville
+Arp               Collinsville             Fate
+Athens            Colorado City            Ferris
+Aurora            Comanche                 Florence
+Austin            Commerce                 Flower Mound
+Azle              Como                     Forest Hill
+Balch Springs     Cool                     Forney
+Bangs             Coolidge                 Forsan
+Bardwell          Cooper                   Fort Worth
+Barry             Coppell                  Frankston
+Bartlett          Copperas Cove            Frisco
+Bedford           Corinth                  Frost
+Bellevue          Corsicana                Gainesville
+Bellmead          Coupland                 Gallatin
+Bells             Crandall                 Garland
+Belton            Crane                    Garrett
+Benbrook          Cresson                  Georgetown
+Beverly Hills     Crockett                 Gholson
+Big Spring        Crossroads               Glenn Heights
+Blanket           Crowley                  Godley
+Blooming Grove    Cumby                    Golinda
+Blue Mound        Cushing                  Goodlow
+Bonham            Dallas                   Gorman
+Boyd              Dalworthington Gardens   Graford
+Brady             Dawson                   Graham
+Breckenridge      Dean                     Grand Prairie
+Bridgeport        Decatur                  Grandfalls
+Brownsboro        DeLeon                   Grandview
+Brownwood         Denison                  Granger
+Bruceville-Eddy   Denton                   Grapeland
+Buckholts         DeSoto                   Grapevine
+Buffalo           Diboll                   Greenville
+Bullard           Dish                     Groesbeck
+Burkburnett       Dodd City                Gun Barrell City
+Burke             Dorchester               Gunter
+Burleson          Dublin                   Haltom City
+Bynum             Duncanville              Harker Heights
+
+---- page 17 ----------------------------------------------------------
+Effective Date: June 1, 2026                                                 Revision: Six
+
+Haslet                         Manor                   Poynor
+Heath                          Mansfield               Princeton
+Hebron                         Marlin                  Prosper
+Henrietta                      Marquez                 Pyote
+Hewitt                         Mart                    Quinlan
+Hickory Creek                  Maypearl                Ranger
+Hideaway                       McGregor                Ravenna
+Highland Park                  McKinney                Red Oak
+Hillsboro                      McLendon-Chisholm       Reno (Lamar Co.)
+Holland                        Melissa                 Reno (Parker Co.)
+Holliday                       Melvin                  Retreat
+Honey Grove                    Mertens                 Rhome
+Howe                           Mesquite                Rice
+Hubbard                        Mexia                   Richardson
+Hudson                         Midland                 Richland
+Hudson Oaks                    Midlothian              Richland Hills
+Huntington                     Milano                  Richland Springs
+Hurst                          Mildred                 Riesel
+Hutchins                       Milford                 River Oaks
+Hutto                          Millsap                 Roanoke
+Iowa Park                      Mineral Wells           Robinson
+Irving                         Mobile City             Rockdale
+Italy                          Monahans                Rockwall
+Itasca                         Moody                   Rogers
+Jacksboro                      Morgan's Point Resort   Roscoe
+Jacksonville                   Mount Calm              Rosebud
+Jarrell                        Muenster                Rosser
+Jewett                         Murchison               Round Rock
+Jolly                          Murphy                  Rowlett
+Josephine                      Mustang                 Roxton
+Joshua                         Nacogdoches             Royse City
+Justin                         Navarro                 Runaway Bay
+Kaufman                        Nevada                  Rusk
+Keene                          New Chapel Hill         Sachse
+Keller                         New Fairview            Sadler
+Kemp                           New Summerfield         Saginaw
+Kennedale                      Newark                  Salado
+Kerens                         Neylandville            Sanctuary
+Killeen                        Nolanville              Sansom Park Village
+Knollwood                      Noonday                 Savoy
+Krum                           Northlake               Seagoville
+Lacy-Lakeview                  North Richland Hills    Shady Shores
+Ladonia                        O'Donnell               Sherman
+Lake Bridgeport                Oak Grove               Snyder
+Lake Dallas                    Oak Leaf                Southlake
+Lake Worth                     Oak Point               Southmayd
+Lakeside                       Oak Valley              Springtown
+Lakeside City                  Oakwood                 St. Paul
+Lakewood Village               Odessa                  Stanton
+Lamesa                         Oglesby                 Stephenville
+Lancaster                      Overton                 Streetman
+Latexo                         Ovilla                  Sulphur Springs
+Lavon                          Palestine               Sunnyvale
+Leona                          Palmer                  Sweetwater
+Leroy                          Pantego                 Taylor
+Lewisville                     Paradise                Teague
+Lindale                        Paris                   Tehuacana
+Lindsay                        Parker                  Temple
+Lipan                          Payne Springs           Terrell
+Little Elm                     Peaster                 The Colony
+Little River Academy           Pecan Gap               Thorndale
+Loraine                        Pecan Hill              Thornton
+Lorena                         Penelope                Thorntonville
+Lott                           Pflugerville            Thrall
+Lovelady                       Plano                   Tira
+Lowry Crossing                 Pleasant Valley         Tool
+Lucas                          Poetry                  Trinidad
+Lufkin                         Ponder                  Trophy Club
+Mabank                         Post Oak Bend           Troup
+Malakoff                       Pottsboro               Troy
+Malone                         Powell                  Tyler
+
+---- page 18 ----------------------------------------------------------
+Effective Date: June 1, 2026                                     Revision: Six
+
+University Park                Wells               Wills Point
+Valley View                    West                Wilmer
+Van                            Westbrook           Windom
+Van Alstyne                    Westover Hills      Wink
+Venus                          Westworth Village   Wolfe City
+Waco                           White Settlement    Woodway
+Watauga                        Whitehouse          Wortham
+Waxahachie                     Wichita Falls       Wylie
+Weatherford                    Wickett             Yantis
+Weir                           Willow Park         Zavalla
+
+
+2.2 Counties Served by Oncor
+Anderson                       Freestone           Navarro
+Andrews                        Gaines              Nolan
+Angelina                       Glasscock           Palo Pinto
+Archer                         Grayson             Parker
+Bastrop                        Henderson           Pecos
+Baylor                         Hill                Rains
+Bell                           Hood                Reagan
+Borden                         Hopkins             Red River
+Bosque                         Houston             Reeves
+Brown                          Howard              Rockwall
+Burnet                         Hunt                Rusk
+Cherokee                       Irion               San Saba
+Clay                           Jack                Scurry
+Coke                           Johnson             Shackelford
+Coleman                        Kaufman             Smith
+Collin                         Kent                Stephens
+Comanche                       Lamar               Sterling
+Concho                         Lampasas            Tarrant
+Cooke                          Leon                Terry
+Coryell                        Limestone           Tom Green
+Crane                          Loving              Travis
+Culberson                      Lynn                Trinity
+Dallas                         Martin              Upton
+Dawson                         Mason               Van Zandt
+Delta                          McCulloch           Ward
+Denton                         McLennan            Wichita
+Eastland                       Menard              Wilbarger
+Ector                          Midland             Williamson
+Ellis                          Milam               Winkler
+Erath                          Mills               Wise
+Falls                          Mitchell            Wood
+Fannin                         Montague            Young
+Fisher                         Nacogdoches

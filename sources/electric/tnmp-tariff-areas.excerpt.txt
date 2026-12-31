@@ -1,0 +1,91 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Texas-New Mexico Power Company, Tariff for Retail Delivery Service, chapter 2: Areas Served (revision 2, in
+           effect since September 1, 2009; in the edition named 20251229)
+Served at: https://tnmp.com/sites/default/files/inline-images/TNMP%20Retail%20Tariff%20%2820251229%29_0.pdf
+Read on:   2026-12-30: 306 pages, 2,029,745 bytes
+sha256:    dff425aa07fbb1321fdbead4559183171afb2ab2efa734581d663803a05a1493
+Not here:  the rates, the rules of service, and every other page.
+Pages:     as the file counts them.
+
+---- page 19 ----------------------------------------------------------
+ Applicable: Entire Certified Service Area                                                     Page No.: 19
+ Effective Date: September 1, 2009                                                               Revision 2
+
+CHAPTER 2:      DESCRIPTIONS OF COMPANY'S CERTIFIED SERVICE AREA
+
+This Tariff for Retail Delivery Service shall cover Delivery Service furnished by Texas-New Mexico Power
+Company (“Company”) in the areas generally described below:
+
+
+Areas Served:
+
+          A.      Central Texas:
+                         Counties                                  Municipalities
+                  Bosque                       Bluffdale                        Kopperl
+                  Comanche                     Blum                             Lamkin
+                  Coryell                      Carlton                          Meridian
+                  Erath                        Clifton                          Mingus
+                  Hamilton                     Covington                        Morgan
+                  Hill                         Crawford                         Rio Vista
+                  Hood                         Gatesville                       Santo
+                  Johnson                      Glen Rose                        Strawn
+                  McLennan                     Gordon                           Thurber
+                  Palo Pinto                   Gustine                          Tolar
+                  Somervell                    Hamilton                         Valley Mills
+                  Stephens                     Hico                             Walnut Springs
+                                               Iredell                          Whitney
+
+
+
+          B.      Southeast Texas:
+                     Counties                                      Municipalities
+                  Brazoria                     Alvin                            La Marque
+                  Galveston                    Angleton                         League City
+                  Matagorda                    Bailey’s Prairie                 Old Ocean
+                                               Brazoria                         Pearland
+                                               Dickinson                        Sweeny
+                                               Friendswood                      Texas City
+                                               Hillcrest Village                West Columbia
+                                               Holiday Lakes
+
+---- page 20 ----------------------------------------------------------
+Applicable: Entire Certified Service Area                                                Page No.: 20
+Effective Date: September 1, 2009                                                          Revision 2
+
+
+        C.      North Texas:
+
+
+                   Counties                                  Municipalities
+                Archer                    Aubrey                          Lone Oak
+                Clay                      Bagwell                         Loving
+                Collin                    Bailey                          Lowry Crossing
+                Cooke                     Belcherville                    Megargel
+                Dallas                    Bells                           Montague
+                Denton                    Blossom                         Newcastle
+                Fannin                    Blue Ridge                      Nocona
+                Franklin                  Bogata                          Olney
+                Grayson                   Bryson                          Pattonville
+                Hunt                      Byers                           Petrolia
+                Jack                      Celeste                         Pilot Point
+                Lamar                     Coppell                         Point
+                Montague                  Dean                            Princeton
+                Raines                    Deport                          Randolph
+                Red River                 Detroit                         Ringgold
+                Titus                     Eliasville                      Saint Jo
+                Van Zandt                 Emory                           Sylvan
+                Young                     Farmersville                    Talco
+                                          Fullbright                      Tiogo
+                                          Jean                            Tom Bean
+                                          Jermyn                          Trenton
+                                          Krugerville                     Westminister
+                                          Leonard                         Whitewright
+                                          Lewisville
+        D.      West Texas:
+                  Counties                                   Municipalities
+                Pecos                     Barstow                         Sanderson
+                Reeves                    Fort Stockton                   Toyah
+                Terrell                   Kermit                          Wickett
+                Ward                      Pecos                           Wink
+                Winkler

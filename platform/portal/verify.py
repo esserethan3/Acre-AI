@@ -203,13 +203,17 @@ def letter(kind: str, site: dict, authority: str, question: str, sender: str = "
              + (f" at {lat:.5f}, {lon:.5f}" if lat and lon else ""))
     # the program as far as this recipient decides on it: a water district is not asked about the electrical load
     load, need = _n(t.get("load_mw")) or 0.0, _n(t.get("water_afy")) or 0.0
-    tract = {"parcel.electric_utility": o.get("electric_utility"), "location.lat": lat, "location.lon": lon}
+    tract = {"parcel.electric_utility": " / ".join(o.get("electric_utilities") or []) or o.get("electric_utility"),
+             "parcel.county": site.get("county"), "parcel.in_city": o.get("in_city"),
+             "location.lat": lat, "location.lon": lon}
     listed = " (ERCOT TPIT)" if largeload.grid(tract)["grid"] == "ERCOT" else ""       # ERCOT's list ends at its grid
     settled = _named(o.get("in_city")) or _named(o.get("etj_of"))
     prog = (_rd.as_a(t) + (f", {load:,.10g} MW of electrical load" if load > 0 and not kind.startswith("water") else "")
             + (f", {_about(need)} acre-feet of water a year" if need > 0 and kind != "power" else ""))
     asks = {
-        "power": ["the hosting capacity available for a new load" + (f" of {load:,.10g} MW" if load > 0 else "")
+        "power": [*(["whether the tract lies in your certified service area: more than one electric utility works here"]
+                    if o.get("electric_map") else []),
+                  "the hosting capacity available for a new load" + (f" of {load:,.10g} MW" if load > 0 else "")
                   + f" at the nearest substation and along {_line(o)}",
                   "whether a spare bay exists or a new bay or transformer would be required, and the customer's share of that cost",
                   "the study process and its timeline, and the earliest in-service year",

@@ -1,0 +1,10 @@
+EXCERPT. Passages of the page named here, copied by program. It is not the whole page.
+
+Document:  Austin Energy, Service Area Map (a page of its company profile)
+Served at: https://austinenergy.com/about/company-profile/electric-system/service-area-map
+Read on:   2026-12-31 (a web page of 125,008 bytes)
+sha256:    3d6a91203c14efa5c147fb0824f4e30b9c39a4ef4b18abfaf852598cd0f32c8e (of the page as served that day)
+Not here:  the map itself, the list of the towns it reaches, and the rest of the page.
+
+Our service area covers approximately 437 square miles. Most of that area falls within Travis County, with the
+remaining square miles falling within Williamson County.

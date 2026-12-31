@@ -38,9 +38,10 @@ page in the repository (copied into `extended/` as `ref-<name>.md`). Code: `plat
 
 ## Utilities, environment and context (render-time)
 
-- **Electricity** (`platform/etl/elecprovider.py`, `ref-electricity-feasibility.md`): who delivers (EIA-861 territories —
-  a "not available" type is the source's null, not a utility type), what the source states, and the four things no map
-  carries (hosting capacity, spare bay, queue position, the utility's own answer).
+- **Electricity** (`platform/etl/elecprovider.py`, `ref-electricity-feasibility.md`): who may serve the tract, by the
+  companies' tariffs, the utilities' own words and the State's directories (settled only where a county has one utility
+  on file, "probably" the town's own in or beside a town, else all of the county, with the State's own map linked), and
+  the four things no paper carries (hosting capacity, spare bay, queue position, the utility's own answer).
 - **Wastewater capacity** (`wwcapacity.py`): five capacity concepts in separate fields (see `09-water.md`).
 - **CCN provider** (`ccnprovider.py`, `ref-ccn-provider.md`): who is certificated, who regulates them, what is unresolved.
 - **Environmental screen** (`envscreen.py`, `ref-environmental-screen.md`): what was searched, how far, what was found,

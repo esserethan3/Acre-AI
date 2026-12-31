@@ -54,7 +54,12 @@ WHAT IS NOT HERE, and must not be inferred from a high score:
 
 from __future__ import annotations
 
+import os
+import sys
+
 from landscore import SubScore, clamp, attenuate, acres_phrase, figure, holders, holders_said, metres, num, volts
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "platform", "etl"))
+import elecprovider                                                # noqa: E402
 
 MIN_ACRES = 10.0            # below this it is a lot, not a site
 SITE_AC = 25.0              # single-user plant, mid-box
@@ -283,16 +288,19 @@ def score_power(rec: dict) -> SubScore:
     pens.append("proximity only — hosting capacity and spare bay are utility "
                 "questions no layer here answers")
     conf = attenuate(conf, 0.6)
-    # Who serves the meter (designations_bulk). Not scored: a co-op's rate can
+    # Who may serve the meter (elecprovider.who). Not scored: a co-op's rate can
     # beat a competitive area's and the reverse, and nothing free says which.
     # Said, because the interconnection request goes to this name.
-    util, kind = rec.get("parcel.electric_utility"), rec.get("parcel.electric_utility_type")
-    if util and str(util).upper() != "NONE":
-        competitive = any(w in str(util).upper() for w in ("ONCOR", "CENTERPOINT", "TEXAS-NEW MEXICO", "AEP"))
-        drivers.append(f"served by {util}" + (
-            " — competitive area: the wires company delivers, retail supply is shopped" if competitive
-            else f" ({kind}) — one supplier, its own rates" if kind in ("cooperative", "municipal")
-            else f" ({kind})" if kind else ""))
+    w = elecprovider.who(rec)
+    if w.names:
+        names = w.likely or w.names
+        shop, kind = [n for n in names if elecprovider.shopped(n)], elecprovider.kind(names[0])
+        drivers.append(f"{'probably ' if w.likely and not w.holder else ''}served by {elecprovider.said(names)}" + (
+            " — competitive area: the wires company delivers, retail supply is shopped" if len(shop) == len(names)
+            else (f" — retail supply is shopped where it is {elecprovider.said(shop)}, else one supplier, "
+                  "its own rates") if shop
+            else f" ({kind}) — one supplier, its own rates" if kind and len(names) == 1
+            else " — one supplier, its own rates" if len(names) > 1 else ""))
     return SubScore("power", clamp(s), drivers, pens, conf)
 
 

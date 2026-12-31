@@ -1,0 +1,11 @@
+EXCERPT. Passages of the page named here, copied by program. It is not the whole page.
+
+Document:  Harmon Electric Association (Hollis, Oklahoma), About Harmon Electric
+Served at: https://harmonelectric.com/about-us
+Read on:   2026-12-31 (a web page of 38,658 bytes)
+sha256:    475ab13e40ecea15d49943a002ff3cd62cc6fca888d0e7769eb21caef30d44f7 (of the page as served that day)
+Not here:  the cooperative's history, its services and its programs.
+
+Using power purchased from Western Farmers Electric Cooperative (WFEC), we provide electricity to over 3,000 meters
+throughout portions of Harmon, Greer, Jackson, Kiowa & Beckham counties in Oklahoma and Hardeman & Childress counties
+in Texas.

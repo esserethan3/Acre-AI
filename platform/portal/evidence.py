@@ -63,8 +63,13 @@ SOURCES: dict[str, dict] = {
     "drillers_reports": {"domain": "water", "publisher": "Texas Water Development Board / TDLR", "title": "Submitted Drillers Reports (SDR) database",
                          "url": "https://www.twdb.texas.gov/groundwater/data/data-well-reports.asp", "store": "data/water/sdr_tech.json", "scope": "the nearest reported well within 2 miles",
                          "transform": "nearest report by straight line", "limitation": "a level recorded while a well was drilled is not today's level, not a yield and not the aquifer's"},
-    "power": {"domain": "power", "publisher": "HIFLD (transmission, substations, service territories); U.S. EIA-860 (generators); ERCOT (interconnection queue)",
-              "title": "Electric transmission lines, substations, retail service territories; Form EIA-860; GIS report", "url": "https://hifld-geoplatform.opendata.arcgis.com/",
+    "power": {"domain": "power",
+              "publisher": "HIFLD (transmission, substations, service territories); the utilities' tariffs and own "
+                           "words and the Public Utility Commission's directories (who works where); U.S. EIA-860 "
+                           "(generators); ERCOT (interconnection queue)",
+              "title": "Electric transmission lines, substations, retail service territories; tariffs for delivery "
+                       "service, lists of the areas served; Form EIA-860; GIS report",
+              "url": "https://hifld-geoplatform.opendata.arcgis.com/",
               "store": None, "scope": "straight-line distance from the roll centroid",
               "transform": "nearest line and substation by straight line", "limitation": "a line or substation nearby is not capacity on it; only the utility's study says what a load can take"},
     "road": {"domain": "access", "publisher": "Texas Department of Transportation", "title": "Roadway Inventory", "url": "https://gis-txdot.opendata.arcgis.com/",

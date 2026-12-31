@@ -1,0 +1,20 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Public Utility Commission of Texas, 2025 Biennial Agency Report to the Legislature: who chooses a retail
+           electric provider
+Served at: https://ftp.puc.texas.gov/public/puct-info/agency/resources/reports/leg/2025_biennial_agency_report.pdf
+Read on:   2026-12-30: 211 pages, 9,916,924 bytes
+sha256:    1df672e54c6a854aa0bf20cab916b9963f6a0fc2d4dfea927addead8be812db6
+Not here:  the rest of the report, and the persons it names.
+Pages:     as the file counts them.
+
+---- page 106 ---------------------------------------------------------
+Within the ERCOT region, consumers can be served by a REP, MOU, or Co-op. Most
+Texans are served by a REP of their choice in the competitive retail market within the
+ERCOT region. MOUs and Co-ops typically have a monopoly on retail services in their
+respective local areas and generally do not offer retail choice. However, a MOU or Co-
+op within ERCOT may choose to implement retail competition, as Lubbock Power &
+Light did in 2024. The Nueces Electric Co-op has offered retail choice to its consumers
+since 2004. Outside of the ERCOT region, consumers do not get to select their retail
+electric provider. These consumers are served either by a Non-ERCOT IOU, MOU, or
+Co-op.

@@ -1,0 +1,12 @@
+EXCERPT. Passages of the page named here, copied by program. It is not the whole page.
+
+Document:  Southwest Arkansas Electric Cooperative (Texarkana, Arkansas), Who We Are
+Served at: https://www.swrea.com/your-cooperative/who-we-are/
+Read on:   2026-12-31 (a web page of 90,649 bytes)
+sha256:    b0ef448b9d307e2d9c254e9f02f87924da850969ca3fab01401b35d6cec3c49d (of the page as served that day)
+Not here:  the cooperative's history and the counties of Arkansas that it began with.
+
+Since then, our service area has expanded to include:
+Little River and Polk counties in Arkansas
+Bowie and Cass counties in Texas
+McCurtain County in Oklahoma

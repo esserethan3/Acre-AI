@@ -1,0 +1,94 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  Southwestern Electric Power Company, Tariff Manual for Texas, section III: sheet III-1, Cities, Towns, and
+           Communities in Which Service Is Provided (revision 10, in effect since March 1, 2022), and sheet III-2,
+           Counties in Which Service Is Provided (revision 2, December 2013)
+Served at: https://www.swepco.com/lib/docs/ratesandtariffs/Texas/TexasRatesChargesandFees_08-01-26.pdf
+Read on:   2026-12-30: 243 pages, 5,612,168 bytes
+sha256:    42bdde264c327ed0038578893bb851b73d0186c39fa3f608fbca4e2c198444e8
+Not here:  the rates, the rules of service, and every other page.
+Pages:     as the file counts them.
+
+---- page 9 -----------------------------------------------------------
+Section Title: Service Area Information               Sheet No: III-1
+Section No: III                                       Effective Date: March 1, 2022
+Applicable: All Areas                                 Revision 10
+Docket No: 51415                                      Page 1 of 1
+___________________________________________________________________________
+
+                        CITIES, TOWNS, AND COMMUNITIES
+                         IN WHICH SERVICE IS PROVIDED
+  Alba                                                 Marshall
+  Atlanta                                              Maud
+  Avery                                                McLeod
+* Beckville                                            Memphis
+  Bettie                                               Miller’s Cove
+  Big Sandy                                            Mineola
+  Bloomburg                                            Mt. Enterprise
+  Carthage                                             Mt. Pleasant
+  Cason                                                Mt. Vernon
+  Center                                               Naples
+  Childress                                            Nash
+* Clarendon                                            New Boston
+  Clarksville City                                     New London
+  Cookville                                            Omaha
+  Daingerfield                                         Overton
+  DeKalb                                               Pickton
+* Dodson                                               Pittsburg
+  East Mountain                                        Price
+  Estelline                                            Pritchett
+  Fruitvale                                            Queen City
+* Gary                                                 Rolling Meadows
+  Gilmer                                               Redlick
+  Gladewater                                           Saltillo
+  Golden                                             * Shamrock
+  Grand Saline                                         Scottsville
+  Hallsville                                           Springhill
+  Hawkins                                            * Tatum
+* Hedley                                               Tenaha
+* Henderson                                            Texarkana
+  Hooks                                                Turnertown
+  Hughes Springs                                     * Union Grove
+  Jefferson                                            Wake Village
+  Joinerville                                          Wamba
+  Kilgore                                              Warren City
+  Lakeport                                             Waskom
+* Lakeview                                             Wellington
+  Leary                                                White Oak
+* Liberty City                                         Winfield
+  Linden                                               Winnsboro
+  Longview                                             Winona
+* Ceded Jurisdiction
+
+---- page 10 ----------------------------------------------------------
+Section Title: Service Area Information              Sheet No: III-2
+Section No: III                                      Effective Date: Cycle 1, December 2013
+Applicable: All Areas                                Revision 2
+Docket No: 40443                                     Page 1 of 1
+___________________________________________________________________________
+
+                 COUNTIES IN WHICH SERVICE IS PROVIDED
+Bowie
+Camp
+Cass
+Childress
+Collingsworth
+Donley
+Franklin
+Gregg
+Hall
+Harrison
+Hopkins
+Marion
+Morris
+Panola
+Rains
+Red River
+Rusk
+Shelby
+Smith
+Titus
+Upshur
+Van Zandt
+Wheeler
+Wood

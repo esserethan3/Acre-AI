@@ -26,6 +26,7 @@ _ETL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
 if _ETL not in sys.path:                                  # this module is loaded by itself too, without app.py's path
     sys.path.append(_ETL)
 import ccnprovider                                        # noqa: E402
+import elecprovider                                       # noqa: E402
 import present                                            # noqa: E402
 import texasday                                           # noqa: E402
 
@@ -232,7 +233,9 @@ def for_site(agg: dict, overview: dict, county: str, pooled: dict | None = None)
     serve it and the county it sits in — from the workspace's own entries and,
     where the workspace shares, the pooled aggregates beside them."""
     o = overview or {}
-    names = [("utility", o.get("electric_utility")), ("district", o.get("gcd")), ("water", o.get("water_ccn")), ("sewer", o.get("sewer_ccn")),
+    power = o.get("electric_utilities") or []              # each as the maps write it, and as people call it
+    names = [("utility", "|".join([*power, *map(elecprovider.spelled, power)]) or o.get("electric_utility")),
+             ("district", o.get("gcd")), ("water", o.get("water_ccn")), ("sewer", o.get("sewer_ccn")),
              ("city", f"City of {str(o.get('in_city')).title()}" if o.get("in_city") and str(o["in_city"]).upper() != "NONE" else None),
              ("city", f"City of {str(o.get('etj_of')).title()}" if o.get("etj_of") and str(o["etj_of"]).upper() != "NONE" else None)]
     auths = []

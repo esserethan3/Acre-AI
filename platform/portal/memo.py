@@ -887,7 +887,8 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
                 if (o.get("acres_discrepancy_pct") or 0) >= 10 and o.get("polygon_acres") else "") + "</td></tr>"
              f"<tr><th>Jurisdiction</th><td>city limits: {_esc(_stamp(o.get('in_city'), 'none'))} · ETJ: {_esc(_stamp(o.get('etj_of'), 'none'))} · zoning: {_esc(o.get('zoning') or 'none mapped')}{(' — ' + _esc(o.get('zoning_desc'))) if o.get('zoning_desc') else ''}</td></tr>"
              f"<tr><th>Assessed land value</th><td>{_money(o.get('land_value'))} ({_money(o.get('land_value_per_acre'))}/acre)</td></tr>"
-             f"<tr><th>Electric utility</th><td>{_esc(o.get('electric_utility') or '—')}</td></tr>"
+             "<tr><th>Electric utility</th><td>"
+             f"{_esc(o.get('electric_service') or o.get('electric_utility') or '—')}</td></tr>"
              f"<tr><th>Water / sewer CCN</th><td>{_esc(_stamp(_ccn(o.get('water_ccn')), 'none'))} / "
              f"{_esc(_stamp(_ccn(o.get('sewer_ccn')), 'none'))}</td></tr>"
              f"<tr><th>Aquifer / district</th><td>{_aq_gcd(o)}</td></tr>"
@@ -1972,7 +1973,8 @@ def facts_html(site: dict, ws: dict, author: str | None = None, project: dict | 
                     "serve.</p>" if sw else
                     "<p>No certificated sewer service area at the tract — on-site systems or a permitted plant would be the path.</p>") + body
         if title == "Power":
-            body = (f"<p>Electric service territory: {_esc(o.get('electric_utility') or '—')}. Nearest transmission line {_mi(o.get('grid_hv_m'))}"
+            body = (f"<p>Electric utility: {_esc(o.get('electric_service') or o.get('electric_utility') or '—')}. "
+                    f"Nearest transmission line {_mi(o.get('grid_hv_m'))}"
                     + (f" ({o['grid_hv_kv']:,.0f} kV)" if o.get("grid_hv_kv") else "") + f"; substation {_mi(o.get('substation_m'))}; fiber {_mi(o.get('fiber_m'))}. "
                     "Nearby transmission is not distribution service to lots.</p>") + body
         if body:

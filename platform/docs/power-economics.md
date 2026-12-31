@@ -46,14 +46,19 @@ that year did, not a forecast, and every answer says which year.
 
 ## The zone
 
-The zone is assigned from the utility that serves the meter (the
-designations pass's `parcel.electric_utility`, a pair like "Oncor / 
-Bluebonnet" read on both names) against a keyword table — CenterPoint is
+The zone is assigned from the utilities that may serve the tract
+(`elecprovider.who`: the likely one in or beside a town, else all on file
+for the county) against a keyword table — CenterPoint is
 Houston, Austin Energy and CPS their own zones, LCRA's coops the LCRA
 zone, the Valley and coastal coops the South, the West Texas coops and AEP
 North the West, Oncor and its coops the North unless the location is west
-of the 100th meridian — with a fallback by location. El Paso Electric
-(WECC), Southwestern Public Service and SWEPCO (SPP) and Entergy Texas
+of the 100th meridian — with a fallback by location. Where they differ,
+the zone and the grid are those of most of them, and the basis says how
+many ("3 of the 4 electric utilities on file for Bell County are in it");
+a tie goes to the place's side of the seam, or to its own West, Houston or
+South zone, else to the cooperatives'. Utilities on two grids leave the
+grid open: the one that answers the capacity request says which. El Paso
+Electric (WECC), Southwestern Public Service and SWEPCO (SPP) and Entergy Texas
 (MISO) are named as outside ERCOT and the zone prices do not apply. So are
 the thirteen city utilities that the Public Utility Commission lists there:
 Brownfield, Electra, Floydada and Tulia (SPP), Caldwell, Hemphill, Jasper,

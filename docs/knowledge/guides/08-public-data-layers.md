@@ -89,7 +89,8 @@ University Lands' and the GLO's schedules) are described in 09-water.md, and eac
 | ERCOT TPIT planned transmission projects | `build_grid_upgrades` | energy pass |
 | ERCOT load-zone real-time prices and generation mix | `build_power_prices` → `data/ercot/power_prices.json`, `power_economics.yaml` | `platform/etl/power_econ.py` (`ref-power-economics.md`) |
 | The State's rule on large loads, ERCOT's batch calendar, two counties' rules on data centers | read by hand, each passage on file under `sources/` → `data/ercot/large_load.yaml` | `platform/etl/largeload.py` for the timeline, readiness, research plan and letters (`ref-timeline.md`) |
-| Retail electric territories (who sells/delivers) | `build_electric` → `data/overlays/electric_territories.geojson` | designations pass, `platform/etl/elecprovider.py` |
+| Retail electric territories (who sells/delivers), drawn over whole counties | `build_electric` → `data/overlays/electric_territories.geojson` | designations pass, `platform/etl/elecprovider.py` |
+| Who works in each county and town, by five companies' tariffs, the utilities' own words and the State's two directories | read by hand, each passage on file under `sources/electric/` → `build_electric --areas` → `data/facilities/electric_areas.json` | `platform/etl/elecprovider.py` for the power line, readiness, grid and load zone, letters, checklist and property report (`ref-electricity-feasibility.md`) |
 | Utility-scale solar (USPVDB), wind turbines (USWTDB) | `build_solar`, `build_wind` → `data/facilities/` | services pass |
 | GLO mineral leases (state-owned only) | `glo_energy_bulk`, `build_tx_map` (minerals map) | energy engine, `minerals.html` |
 | Oil & gas plays, isopach thickness and depth, oil counties | `play_bulk`, `isopach_bulk`, `oil_counties` → `data/energy/oil_counties.csv` | energy engine |

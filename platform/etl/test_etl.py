@@ -3171,6 +3171,10 @@ check(_ib.utility([{"NAME": "Oncor Electric Delivery Company LLC", "TYPE": "inve
       == ("Oncor Electric Delivery Company LLC / Denton County Elec Coop, Inc", "investor owned")
       and _ib.utility([]) == ("NONE", None),
       "dual-certificated ground keeps both names; nothing is the checked marker")
+check(_ib.utility([{"NAME": n, "TYPE": "not available"} for n in (
+          "Karnes Electric Coop Inc", "Bandera Electric Coop, Inc", "City Of San Antonio")])
+      == ("City Of San Antonio / Karnes Electric Coop Inc", "municipal"),
+      "of more than two the town's own utility is kept, first: the map draws the others over whole counties")
 _pl = _sl.power_line({"parcel.electric_utility": "Pedernales Electric Coop, Inc", "parcel.electric_utility_type": "cooperative",
                       "parcel.grid_hv_m": 320.0, "parcel.grid_hv_kv": 138.0})
 check(_pl.startswith("utility: Pedernales Electric Coop, Inc (cooperative)") and "138-kV transmission" in _pl
@@ -7746,10 +7750,16 @@ check(len(_pb["scenarios"]) == 4 and [s["kind"] for s in _pb["scenarios"]] == ["
 _pdc = _pe.build(_prec, {"use": "data_center", "load_mw": 150.0}, A=_pA, P=_pP)
 check(_pdc["scenarios"][0]["mwh"] == [round(150 * 8760 * 0.8), round(150 * 8760 * 0.9)] and next(s for s in _pdc["scenarios"] if s["kind"] == "managed")["transmission_4cp"][1] == round(150000 * 80), "a campus runs at 80–90% and avoids at most 30% of the 4CP charge")
 _pf = _pe.facts(_pb)
-check(_pf[0].startswith("North load zone (LZ_NORTH, Oncor Electric Delivery Company LLC serves the meter") and "2024 $30, 2025 $40 per MWh" in _pf[0] and "95th percentile $90" in _pf[0] and any("summer afternoons" in f and "$60/MWh against the year's $40" in f for f in _pf)
+check(_pf[0].startswith("North load zone (LZ_NORTH, 3 of the 4 electric utilities on file for Bell County are in it")
+      and "2024 $30, 2025 $40 per MWh" in _pf[0] and "95th percentile $90" in _pf[0]
+      and any("summer afternoons" in f and "$60/MWh against the year's $40" in f for f in _pf)
       and any(f.startswith("30 MW at this site on the 2025 market") for f in _pf) and any("4CP-managed" in f and "renewable PPA" in f for f in _pf) and any("6.60 ¢/kWh" in f for f in _pf) and any("queued to connect in Bell County: 3,098 MW" in f for f in _pf) and any(f.startswith("congestion (LZ_NORTH") for f in _pf) and any("Temple 345kV" in f and "2.6 mi" in f for f in _pf),
       f"the facts: the zone's years, the summer shape, the load's cost, the alternatives, the retail check, the queue, the congestion and the nearest project ({_pf[0][:80]})")
-check(not any("the zone settled" in f for f in _pf) and any("the zone settled" in f for f in _pe.facts(_pe.build(dict(_prec, **{"parcel.electric_utility": "Centerpoint Energy", "location.lon": -95.4, "location.lat": 29.8}), _pt, A=_pA, P=dict(_pP, prices={"2025": {"LZ_HOUSTON": dict(_pP["prices"]["2025"]["LZ_NORTH"], mean=43.5), "LZ_NORTH": _pP["prices"]["2025"]["LZ_NORTH"]}})))),
+check(not any("the zone settled" in f for f in _pf) and any("the zone settled" in f for f in _pe.facts(_pe.build(
+          dict(_prec, **{"parcel.county": "Harris", "parcel.electric_utility": "Centerpoint Energy",
+                         "location.lon": -95.4, "location.lat": 29.8}), _pt, A=_pA, P=dict(_pP, prices={"2025": {
+              "LZ_HOUSTON": dict(_pP["prices"]["2025"]["LZ_NORTH"], mean=43.5),
+              "LZ_NORTH": _pP["prices"]["2025"]["LZ_NORTH"]}})))),
       "the North says nothing about itself; another zone is placed against the North")
 _pl_syn = [{"lon": -97.4, "lat": 31.1, "name": "A", "mw": 600.0, "tech": "gas", "techs": {"gas": 600.0}, "ba": "ERCO"}, {"lon": -97.6, "lat": 31.3, "name": "B", "mw": 200.0, "tech": "wind", "techs": {"wind": 200.0}, "ba": "ERCO"},
            {"lon": -97.45, "lat": 31.05, "name": "tiny", "mw": 2.0, "tech": "solar", "techs": {"solar": 2.0}, "ba": "ERCO"}, {"lon": -99.0, "lat": 31.0, "name": "far", "mw": 900.0, "tech": "coal", "techs": {"coal": 900.0}, "ba": "ERCO"}]
@@ -28876,11 +28886,16 @@ check(_ep._null("not available") is None and _ep._null("NOT AVAILABLE") is None
       "elecprovider: every null string EIA-861 writes becomes None — 'not available' is not a utility type")
 check(_ep._null("cooperative") == "cooperative" and _ep._null(" municipal ") == "municipal",
       "elecprovider: a real value survives the null filter, trimmed")
+_liv = _ep.read("City Of Livingston", "not available")
+check(_liv["utility_type"] is None and _liv["type_stated"] is False
+      and "neither of the PUC's directories" in (_liv["type_unstated_because"] or "")
+      and _liv["retail_customers"] == 3474,
+      "elecprovider: a type that neither the map nor the State's directories state is None, with why, and the customer "
+      f"count still reports ({_liv['utility_type']})")
 _lam = _ep.read("City Of Lampasas", "not available")
-check(_lam["utility_type"] is None and _lam["type_stated"] is False
-      and "PUC's own registry" in (_lam["type_unstated_because"] or "")
+check(_lam["utility_type"] == "municipal" and _lam["type_unstated_because"] is None
       and _lam["retail_customers"] == 4655,
-      f"elecprovider: an unstated type is None with the registry that would state it named, and the customer count still reports ({_lam['utility_type']})")
+      f"elecprovider: the State's directory states what the map leaves open ({_lam['utility_type']})")
 check("(not available)" not in (_slww.LINES["power"](
           {"parcel.electric_utility": "City Of Lampasas", "parcel.electric_utility_type": "not available"}) or ""),
       "elecprovider: the power line never prints the source's null as though it were a type")
@@ -54978,7 +54993,7 @@ _swlt16 = _eslt16.sweep_letters()
 with open(os.path.join(_REPO, "platform", "portal", "app.py"), encoding="utf-8") as _fhlt16:
     _applt16 = _fhlt16.read()
 _ovlt16 = _applt16[_applt16.index("    overview = {\n"):]
-_ovlt16 = _ovlt16[:_ovlt16.index("\n    }\n")]
+_ovlt16 = _ovlt16[:_ovlt16.index("\n    }\n")] + "".join(f'"{_k}": ' for _k in _eslt16.overview_fields(_REPO))
 check(_swlt16["sites"] == 1500 and _swlt16["letters"] > 5000 and _swlt16["lines"] > 150000 and not _swlt16["hits"]
       and _eslt16.self_test(quiet=True) == 0
       and [_w for _w, _x in _eslt16.defects("is permittable on 423 acres over the True: permit class")]
@@ -64286,6 +64301,8 @@ for _p35 in ("large_load.yaml", "power_economics.yaml"):      # the papers on la
     with open(os.path.join(_REPO, "data", "ercot", _p35), encoding="utf-8") as _fh35:
         _named35 |= set(re.findall(r"sources/[\w./-]+\.txt", _fh35.read()))
 _named35 |= {r["excerpt"] for m in (_pl35, _pr35) for r in m.RULES.values()}      # the laws a line or a report names
+with open(os.path.join(_REPO, "data", "facilities", "electric_areas.json"), encoding="utf-8") as _fh35:
+    _named35 |= {p["on_file"] for p in json.load(_fh35)["papers"].values()}       # who serves electricity where
 _ex35 = sorted(os.path.relpath(p, _REPO) for p in _glob35.glob(os.path.join(_REPO, "sources", "*", "*.excerpt.txt")))
 for _p35 in _ex35:
     with open(os.path.join(_REPO, _p35), encoding="utf-8") as _fh35:
@@ -64830,6 +64847,7 @@ import datetime as _dt37
 import re as _re37
 import yaml as _yaml37
 from unittest import mock as _mock37
+import elecprovider as _ep37
 import largeload as _ll37
 import power_econ as _pe37
 import readiness as _rd37
@@ -64929,7 +64947,7 @@ def _tract37(util, lon, lat, county="Bell", **more):
 
 
 _T37 = {"ERCOT": _tract37("Oncor Electric Delivery Company LLC", -97.45, 31.05),
-        "SPP": _tract37("Southwestern Public Service Co", -101.9, 35.3, "Potter"),
+        "SPP": _tract37("Rusk County Electric Coop, Inc / Deep East Texas Elec Coop Inc", -94.31, 32.18, "Panola"),
         "MISO": _tract37("Entergy Texas Inc", -94.1, 30.1, "Jefferson"),
         "WECC": _tract37("El Paso Electric Co", -106.3, 31.8, "El Paso")}
 _day37 = lambda d: _mock37.patch.dict(os.environ, {"ACRE_TODAY": d})
@@ -64960,12 +64978,12 @@ check("the batch of summer 2028" in _late37["basis"] and _late37["basis"].count(
 
 with _day37("2026-12-30"):
     _maybe37 = [next(s for s in _tl37.build(_tract37(u, lon, lat, c), _dc37)["steps"] if s["key"] == "large_load")
-                for u, lon, lat, c in (("South Plains Electric Coop Inc", -102.1, 33.6, "Hockley"),
+                for u, lon, lat, c in (("Big Country Electric Coop, Inc", -100.4, 32.74, "Fisher"),
                                        ("Rita Blanca Electric Coop, Inc", -102.5, 36.1, "Dallam"))]
 check(_maybe37[0]["label"].startswith("ERCOT") and not _maybe37[1]["label"].startswith("ERCOT")
       and all("Which grid serves the tract is open: " in s["basis"] for s in _maybe37)
       and "the record puts the tract on" in _maybe37[1]["basis"]
-      and not any("is open" in s["basis"] for s in _st37.values()),
+      and [g for g, s in _st37.items() if "is open" in s["basis"]] == ["WECC"],   # two utilities on two grids
       f"where the record does not settle the grid the step says so, on either side ({_maybe37[1]['basis']})")
 _edge37 = [_ll37.late("halt", _D37(2027, 1, d)) for d in (19, 20)]
 check(_edge37 == [False, True], "a fact is fresh on the day by which it is to be read again, and late on the next")
@@ -65090,7 +65108,7 @@ check(tuple(_past37["months"]) == (1.0, 1.0, 13.0) and "last read December 30, 2
 # ---- whom each open question goes to, and the letter to the utility
 _site37 = lambda r, d: {"county": r["parcel.county"], "apn": "T37", "target": _dc37,
                         "sections": {"power": {"confirm": []}},
-                        "overview": {"electric_utility": r["parcel.electric_utility"], "lat": r["location.lat"],
+                        "overview": {**_ep37.overview(r), "lat": r["location.lat"],
                                      "lon": r["location.lon"], "acres": 400.0, "in_city": d, "etj_of": "NONE",
                                      "grid_hv_kv": 345.0, "substation_m": 2900.0, "gcd": "Example GCD",
                                      "sewer_ccn": "Example WSC"}}
@@ -65107,8 +65125,8 @@ _to37 = {("State halt",): "the Governor's office, the Public Utility Commission 
          "the county (commissioners court and development office)",
          ("ERCOT's regional",): "ERCOT (the Regional Transmission Plan and the TPIT report)",
          ("Pool's transmission plan", "own transmission plan"): "the grid operator the line names, or the utility"}
-_util37 = {r["parcel.electric_utility"] for r in (_A37, _H37, _B37, _T37["SPP"], _T37["WECC"])}
-_util37 |= {"South Plains Electric Coop Inc"}
+_util37 = {_ep37.named(r) for r in (_A37, _H37, _B37, _T37["SPP"], _T37["WECC"],
+                                    _tract37("South Plains Electric Coop Inc", -102.1, 33.6, "Hockley"))}
 _off37 = [(x[:60], a) for x, a in _whom37
           if a != next((v for k, v in _to37.items() if any(w in x for w in k)), None)
           and not (_re37.search(r"large-load|which grid", x) and a in _util37)]
@@ -65123,19 +65141,25 @@ _left37 = [q for q in _rs37.merge([dict(_rs37.classify(x, _site37(_B37, "NONE")[
 check(len(_left37) >= 3 and all(q["status"] == "unknown" and not q.get("answer") for q in _left37),
       f"a city's answer on its zoning settles none of the {len(_left37)} questions on the county's rules")
 with _day37("2026-12-30"):
-    _lt37 = {g: _vf37.letter("power", _site37(r, "NONE"), r["parcel.electric_utility"], "capacity")
-             for g, r in _T37.items()}
-    _two37 = _vf37.letter("power", _site37(_tract37("South Plains Electric Coop Inc", -102.1, 33.6), "NONE"), "x",
-                          "capacity")
+    _lt37 = {g: _vf37.letter("power", _site37(r, "NONE"), _ep37.named(r), "capacity") for g, r in _T37.items()}
+    _two37 = _vf37.letter("power", _site37(_tract37("South Plains Electric Coop Inc", -102.1, 33.6, "Hockley"),
+                                           "NONE"), "x", "capacity")
     _low37 = _ll37.letter(_T37["ERCOT"], 40.0)
 check("(ERCOT TPIT)" in _lt37["ERCOT"] and "in which batch study" in _lt37["ERCOT"]
       and "16 TAC 25.194" in _lt37["ERCOT"]
-      and not any(_re37.search(r"ERCOT|25\.194", _lt37[g]) for g in ("SPP", "MISO", "WECC"))
+      and not any(_re37.search(r"ERCOT|25\.194", _lt37[g]) for g in ("SPP", "MISO"))
+      and _re37.findall(r"ERCOT.{13}|25\.194", _lt37["WECC"]) == ["ERCOT's or another"]
       and "your own large-load study or the Southwest Power Pool's" in _lt37["SPP"]
       and "on which grid the meter would lie" in _two37 and "on which grid" not in _lt37["ERCOT"]
       and "a later phase of it" in _low37 and "July 24" not in _low37,
       "the letter asks the utility about ERCOT's batch on ERCOT's grid alone, about its own study elsewhere, and first "
       "for the grid where that is open")
+_first37 = {g: _re37.search(r"\n +1\. (.+)", x).group(1) for g, x in _lt37.items()}
+_ownland37 = "whether the tract lies in your certified service area: more than one electric utility works here."
+check([g for g, x in _first37.items() if x == _ownland37] == ["ERCOT", "SPP", "WECC"]
+      and _first37["MISO"].startswith("the hosting capacity") and "To: Entergy Texas\n" in _lt37["MISO"]
+      and "To: Rio Grande Electric Cooperative or El Paso Electric\n" in _lt37["WECC"],
+      f"  where more than one utility works, the letter goes to each and asks first whose land it is ({_first37})")
 _zl37 = {c: _vf37.letter("zoning", _site37(_A37, c), "x", "y") for c in ("NONE", "Sealy")}
 check("any moratorium that would hold up an application" in _zl37["NONE"] and "zoning district" not in _zl37["NONE"]
       and "the current zoning district" in _zl37["Sealy"],
@@ -66852,12 +66876,6 @@ check(_tx42.counties(_pl42.tract(_square42(30.75, -98.18, 640)))[:1] == ["Burnet
       and _pr42.files_near(_dir42, _square42(31.0, -98.0, 640)) == [_file42],
       "the counties within reach of the tract, whose files of the index are asked "
       f"({_tx42.counties(_pl42.tract(_square42(30.6, -98.42, 5000)), 1.0)})")
-_whole42c = _tx42.whole_county("electric_territories", "Burnet")
-check("Pedernales Electric Coop" in " ".join(_whole42c)
-      and not _tx42.whole_county("electric_territories", "No Such County")
-      and any("Oncor" in n for n in _tx42.whole_county("electric_territories", "Dallas"))
-      and not any("Oncor" in n for n in _tx42.whole_county("electric_territories", "Rusk")),   # 65 percent of it
-      f"a map drawn by whole counties is known for one, and a part of a county for no whole one ({sorted(_whole42c)})")
 
 # --- the words ----------------------------------------------------------------
 check([_pr42.way(m) for m in (0.5, 48, 300, 330, 1600, 1700, 25700)] == [
@@ -67060,15 +67078,15 @@ def _lines42(text):
 
 _CALLS42 = _lines42("""
 Burnet: Central Texas Groundwater Conservation District | The river authority (LCRA) | Whitewater Springs WSC |
-  Burnet County's subdivision office | Pedernales Electric Cooperative | A licensed septic site evaluator | An
+  Burnet County's subdivision office | The electric utility | A licensed septic site evaluator | An
   environmental firm | A title company and a surveyor
 Hays: A wildlife biologist | Barton Springs/Edwards Aquifer Conservation District | Edwards Aquifer Authority | Kyle
   planning office | TCEQ's Edwards Aquifer program | Hays County's subdivision office | The electric utility | A
   licensed septic site evaluator | An environmental firm | A title company and a surveyor
-Dallas: Dallas planning office | Dallas Water Utility | The electric utility | A licensed septic site evaluator | An
+Dallas: Dallas planning office | Dallas Water Utility | Oncor | A licensed septic site evaluator | An
   environmental firm | A title company and a surveyor
 Bell: Killeen planning office | Clearwater Underground Water Conservation District | City of Killeen | Bell County's
-  subdivision office | The electric utility | A licensed septic site evaluator | An environmental firm | A title
+  subdivision office | Oncor | A licensed septic site evaluator | An environmental firm | A title
   company and a surveyor
 Anderson: Neches & Trinity Valleys Groundwater Conservation District | Lone Pine WSC | Palestine planning office |
   City of Palestine | Anderson County's subdivision office | The electric utility | A licensed septic site evaluator
@@ -67283,14 +67301,12 @@ check({k: _pr42._aquifer(k) for k in ("PECOS", "HUECO_BOLSON", "HUECO-MESILLA BO
 
 _grid42 = {c: _row42(c, "Which grid").split(",")[0] for c in ("Dallas", "Burnet", "Bell")}
 _grid42.update({k: _part42("the_power", c, at, **o)[1]["Which grid"] for k, c, at, o in (
-    ("one outside", "Bowie", (33.4, -94.4), {}), ("two", "El Paso", None, {}),
-    ("none on the map", "Burnet", None, {"areas": lambda *_a, **_k: []}))})
+    ("one outside", "Panola", (32.16, -94.3), {}), ("two", "El Paso", None, {}))})
 check(_grid42 == {"Dallas": "ERCOT", "Burnet": "ERCOT", "Bell": "ERCOT",
                   "one outside": "The Southwest Power Pool (SPP), and not ERCOT.",
                   "two": "The record doesn't settle it: the utilities here can be on either of two grids. Ask the "
-                         "one that serves the land.",
-                  "none on the map": "Ask the utility. The map names none here, and the utility decides it."},
-      f"the grid by the utilities on the map ({_grid42})")
+                         "one that serves the land."},
+      f"the grid by the utilities on file for the county ({_grid42})")
 
 _marks42 = lambda c: next(s.means for s in _reports42[c].sections if s.title.startswith("Wildlife"))
 check(_marks42("Anderson").startswith("A cemetery is mapped on the tract.")
@@ -67774,9 +67790,45 @@ check(_first42 == [
            False)],
       "a district's rule is cut at the end of a sentence or at a semicolon, never inside brackets or an "
       f"abbreviation ({_first42})")
-_dark42 = _part42("the_power", "Burnet", areas=lambda name, *_a, **_k: [])
-check(_dark42[2].means == "Find out who serves the land before you plan on power.",
-      f"  where no map names a utility the report names none ({_dark42[2].means})")
+_serve42 = {k: _part42("the_power", c, at, size, **o) for k, (c, at, size, o) in {
+    "in San Antonio": ("Bexar", (29.4241, -98.4936), 300, {}), "Howard County": ("Howard", (32.2, -101.3), 640, {}),
+    "San Augustine County": ("San Augustine", (31.4, -94.2), 640, {}),
+    "in Willow Park": ("Parker", (32.762, -97.65), 120, {}), "in Wink": ("Winkler", (31.755, -103.155), 20, {}),
+    "in Big Spring": ("Howard", (32.2425, -101.4737), 40, {}),
+    "at San Marcos' edge": ("Hays", (29.8188, -97.9661), 60, {}),
+    "no map": ("Burnet", None, 640, {"areas": lambda *_a, **_k: []})}.items()}
+_SEE42 = " The Public Utility Commission's online map shows which one holds the land."
+_who42 = {k: (re.sub(r" \([\d,]+ customers\)", "", rows["Who serves it"]), f.calls[-1][1], _whys42(f),
+              any(w[0] == "Whose power lines reach the land" for w in f.unknown))
+          for k, (f, rows, _s) in _serve42.items()}
+check(_who42 == {
+    "in San Antonio": (
+        "San Antonio has an electric utility of its own, CPS Energy. Four other electric utilities work across Bexar "
+        "County: Bandera Electric Cooperative, Guadalupe Valley Electric Cooperative, Karnes Electric Cooperative and "
+        "Pedernales Electric Cooperative." + _SEE42, "CPS Energy", [], True),
+    "Howard County": ("Oncor is the only electric utility on file across Howard County.", "Oncor",
+                      ["Oncor is the only electric utility on file across the county."], False),
+    "San Augustine County": (
+        "Deep East Texas Electric Cooperative is the only electric utility on file across San Augustine County. The "
+        "city of San Augustine has its own.", "Deep East Texas Electric Cooperative",
+        ["Deep East Texas Electric Cooperative is the only electric utility on file across the county."], False),
+    "in Willow Park": (
+        "Oncor lists Willow Park among the towns it serves. Weatherford has an electric utility of its own, "
+        "Weatherford Municipal Utility System. Two other electric utilities work across Parker County: Tri-County "
+        "Electric Cooperative and Wise Electric Cooperative." + _SEE42, "Oncor", [], True),
+    "in Wink": ("Oncor and Texas-New Mexico Power both list Wink among the towns they serve." + _SEE42,
+                "The electric utility", [], True),
+    "in Big Spring": (
+        "Oncor lists Big Spring among the towns it serves. It is the only electric utility on file across Howard "
+        "County.", "Oncor", ["Oncor is the only electric utility on file across the county."], False),
+    "at San Marcos' edge": (
+        "San Marcos has an electric utility of its own, San Marcos Electric Utility. Two other electric utilities work "
+        "across Hays County: Bluebonnet Electric Cooperative and Pedernales Electric Cooperative. The city of Austin "
+        "has its own." + _SEE42, "The electric utility", [], True),
+    "no map": ("Two electric utilities work across Burnet County: Pedernales Electric Cooperative and Oncor. The city "
+               "of Burnet has its own." + _SEE42, "The electric utility", [], True)},
+      "  who serves the tract is told by the utilities' own lists: a town's own, a company that lists the town, all "
+      f"that work across the county, and one is settled on only where it is the only one on file ({_who42})")
 for _c42 in ("Burnet", "Dallas"):
     _nums42 = [[int(x) for x in re.findall(pat, fn(_reports42[_c42]))] for pat, fn in (
         (r"<h2><span>(\d+)</span>", _pr42.html), (r"(?m)^## (\d+)\. ", _pr42.markdown))]
@@ -68075,14 +68127,25 @@ def _feats43(name):
 
 
 # An ArcGIS server writes each hole of a shape in several pieces as a polygon of its own (tx_geom.with_holes).
-_towns43 = {f["properties"]["NAME"]: f for f in _feats43("cities")}
-_left43 = [(name, f["properties"].get("NAME") or f["properties"].get("SPECIES"))
-           for name in ("cities", "electric_territories", "critical_habitat", "npl_sites")
-           for f in (_towns43.values() if name == "cities" else _feats43(name))
-           if (_g43 := f["geometry"])["type"] == "MultiPolygon"
-           and [len(p) for p in _with43(_g43["coordinates"])] != [len(p) for p in _g43["coordinates"]]]
+_maps43 = {name: _feats43(name) for name in ("cities", "electric_territories", "critical_habitat", "npl_sites")}
+_towns43 = {f["properties"]["NAME"]: f for f in _maps43["cities"]}
+_shapes43 = {(name, f["properties"].get("NAME") or f["properties"].get("SPECIES"), k):
+             g["coordinates"] if (g := f["geometry"])["type"] == "MultiPolygon" else [g["coordinates"]]
+             for name, feats in _maps43.items() for k, f in enumerate(feats)}
+_left43 = [n for n, g in _shapes43.items() if len(g) > 1 and [len(p) for p in _with43(g)] != [len(p) for p in g]]
 check(len(_towns43) > 1200 and not _left43,
       f"no layer keeps a hole as land of its own ({len(_left43)}: {_left43[:3]})")
+_there43, _back43 = {}, []                                 # each shape with holes: how many, and whether they come back
+_same43 = lambda polys: sorted(sorted(map(id, p)) for p in polys)
+for _n43, _g43 in _shapes43.items():
+    if any(len(p) > 1 for p in _g43):                      # (a few rings enclose nothing: they have no direction)
+        _was43 = [p for q in _g43 if (p := [r for r in q if _sh43.Polygon(r).area > 1e-9])]
+        _there43[_n43] = sum(len(p) - 1 for p in _was43)
+        if _same43(_with43([[r] for p in _was43 for r in p])) != _same43(_was43):
+            _back43.append(_n43)
+check(len(_there43) > 360 and sum(_there43.values()) > 3000 and not _back43,
+      f"  and each of the {len(_there43)} shapes with holes, taken apart ring by ring as the server writes it, gets "
+      f"its {sum(_there43.values()):,} holes back where they were ({_back43[:3]})")
 _pieces43 = lambda name: [_sh43.Polygon(p[0], p[1:]) for g in [_towns43[name]["geometry"]]
                           for p in ([g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"])]
 _inner43 = {}                                              # a place inside each of these towns that others surround
@@ -68175,6 +68238,421 @@ check(all(re.fullmatch(r"distances to the places that it names run from the midd
       and not _by43(0.0008) and _by43(0.001).endswith(", up to 0.1 miles from the points used before")
       and not any(_cr43.read_otherwise(json.loads(json.dumps(p)), p) for p in _ask43.values()),
       f"a kept search whose words ask for the same says that it is measured from another point ({_moved43})")
+
+
+# ---------------------------------------------------------------- who serves electricity where (2026-12-31)
+# The stamp kept the first two names of the federal map, which draws every cooperative and company over whole counties
+# and leaves AEP Texas and SWEPCO out: downtown San Antonio was told as two far cooperatives'. What works in each county
+# and town now stands in data/facilities/electric_areas.json, out of papers on file. Held here: that record against its
+# papers, what is told of a place in each case, and the grid and the load zone by all that may serve it.
+import copy as _cp44
+import tempfile as _tf44
+from unittest import mock as _mock44
+sys.path.insert(0, os.path.join(_REPO, "platform", "qa"))
+import build_electric as _be44
+import county_shapes as _cs44
+import elecprovider as _ep44
+import engine_sweep as _es44
+import industrialscore as _is44
+import largeload as _ll44
+import power_econ as _pe44
+import sentence as _st44
+import sitelines as _sl44
+
+print("\nwho serves electricity where: the papers, the map, and what is told of a place")
+_META44 = _be44.MAP.replace(".geojson", ".meta.json")
+
+
+def _read44(path):
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+_rec44, _map44, _meta44 = _be44.areas()
+_util44, _counties44, _towns44 = (_rec44[k] for k in ("utilities", "counties", "towns"))
+check([_rec44, _map44, _meta44] == [_read44(p) for p in (_be44.AREAS, _be44.MAP, _META44)],
+      f"the record, the map and what is said of the map are what the papers on file give ({len(_util44)} utilities, "
+      f"{len(_counties44)} counties, {len(_towns44)} towns, {len(_rec44['papers'])} papers)")
+_box44 = lambda x, y: [[[x, y], [x + 0.02, y], [x + 0.02, y + 0.02], [x, y + 0.02], [x, y]]]
+_raw44 = _cp44.deepcopy(_map44)
+_far44 = {"Lyntegar Electric Coop, Inc": (-95.65, 31.8), "City Of San Antonio": (-98.13, 29.7)}
+for _f44 in _raw44["features"]:
+    if _f44["properties"]["NAME"] in _far44:                       # Anderson County, and the middle of New Braunfels
+        _f44["geometry"]["coordinates"].append(_box44(*_far44[_f44["properties"]["NAME"]]))
+        _f44["bbox"] = [-109.0, 25.0, -93.0, 37.0]
+_raw44["features"][3:3] = [
+    {"type": "Feature", "properties": {k: v for k, v in p.items() if k != "why"}, "bbox": [0] * 4,
+     "geometry": {"type": "Polygon", "coordinates": _box44(-99.0, 31.0)}} for p in _meta44["off_the_map"].values()]
+with _tf44.TemporaryDirectory() as _dir44:
+    _at44 = os.path.join(_dir44, "electric_territories.geojson")
+    for _p44, _d44 in ((_at44, _raw44), (_at44.replace(".geojson", ".meta.json"),
+                                         {k: v for k, v in _meta44.items() if k not in ("off_the_map", "areas")})):
+        with open(_p44, "w", encoding="utf-8") as _fh44:
+            json.dump(_d44, _fh44)
+    with _mock44.patch.object(_be44, "MAP", _at44):
+        _again44 = _be44.areas()
+check({k: v for k, v in _again44[0].items() if k != "map"} == {k: v for k, v in _rec44.items() if k != "map"}
+      and _again44[1:] == (_map44, _meta44) and len(_meta44["off_the_map"]) == 9,
+      "from the map as its server gave it the same record follows: nine territories, a county of Lyntegar's and a "
+      "piece of San Antonio's utility over New Braunfels are taken off it, and nothing else")
+
+
+def _stop44(run, *given):
+    """What the builder says as it stops, and None where it goes on."""
+    try:
+        run(*given)
+    except SystemExit as e:
+        return str(e)
+
+
+def _refused44(name, old, new):
+    """The same where in one of its papers `old` reads `new`."""
+    real = _be44._paper                    # (what the map draws over whole counties is known from the first run)
+
+    def paper(asked):
+        row, body = real(asked)
+        assert asked != name or old in body
+        return row, body.replace(old, new) if asked == name else body
+    with _mock44.patch.multiple(_be44, _paper=paper, _whole_counties=lambda _feats: _whole44):
+        return _stop44(_be44.areas)
+
+
+_whole44 = _be44._whole_counties(_map44["features"])
+_no44 = [*(_refused44("entergy-texas-service-area", "27 counties", w) for w in ("28 counties", "all of them")),
+         *(_refused44("harmon-service-area", w, "Elsewhere") for w in ("Childress", "in Oklahoma and")),
+         *(_stop44(_be44._lists, w) for w in (" Counties\n Panolo\n Cities\n Carthage\n", " Cities\n Carthage\n",
+                                              " Counties\n Panola\n", " Counties\n Panola\n Cities\n Carthage\n"))]
+check([x and x[:36] for x in _no44] == [
+    *["Entergy Texas does not count the 27 "] * 2, *["Harmon Electric Assn, Inc: no counti"] * 2,
+    *["a county that is none, or no list, i"] * 3, None],
+      f"  a paper that counts other counties or none, names none or one that is none, or lacks a list, stops it "
+      f"({_no44})")
+
+# ---- the papers' own figures, counted by hand on the page
+_of44 = lambda raw: (sum(raw in h for h in _counties44.values()), sum(raw in h for h in _towns44.values()))
+_size44 = {_util44[r]["said"]: _of44(r) for r in _be44.TARIFFS.values()}
+_size44["AEP Texas"] = (sum("AEP Texas" in {_util44[n]["said"] for n in h} for h in _counties44.values()),
+                        sum("AEP Texas" in {_util44[n]["said"] for n in h} for h in _towns44.values()))
+check(_size44 == {"Oncor": (98, 411), "CenterPoint Energy": (12, 88), "Texas-New Mexico Power": (38, 74),
+                  "SWEPCO": (24, 65), "AEP Texas": (92, 203)} and _of44("Entergy Texas Inc") == (27, 0),
+      f"the companies' counties and the towns with limits among the places they list ({_size44})")
+_in44 = lambda raw: ", ".join(c for c, h in _counties44.items() if raw in h)
+_words44 = {_util44[r]["said"]: _in44(r) for r, _where in _be44.OWN_WORDS.values()}
+check(_words44 == {
+    "Harmon Electric Association": "Childress, Hardeman",
+    "Southwest Rural Electric Association": "Archer, Baylor, Foard, Hardeman, Wichita, Wilbarger",
+    "Southwest Arkansas Electric Cooperative": "Bowie, Cass",
+    "Panola-Harrison Electric Cooperative": "Harrison, Panola",
+    "Lea County Electric Cooperative": "Cochran, Gaines, Yoakum",
+    "Farmers Electric Cooperative of New Mexico": "Bailey, Deaf Smith, Oldham, Parmer",
+    "CPS Energy": "Atascosa, Bandera, Bexar, Comal, Guadalupe, Kendall, Medina, Wilson",
+    "Austin Energy": "Travis, Williamson", "Bryan Texas Utilities": "Brazos, Burleson, Robertson"},
+      f"  the counties that nine utilities name in their own words ({_words44})")
+_kinds44 = {k: sum(u["type"] == k for u in _util44.values())
+            for k in ("municipal", "cooperative", "investor owned", None)}
+_shop44 = sorted({u["said"] for u in _util44.values() if u.get("choice")})
+check(_kinds44 == {"municipal": 73, "cooperative": 66, "investor owned": 9, None: 1}
+      and _util44["City Of Livingston"]["type"] is None and len(_rec44["own"]) == 74
+      and _shop44 == ["AEP Texas", "CenterPoint Energy", "Lubbock Power & Light", "Nueces Electric Cooperative",
+                      "Oncor", "Texas-New Mexico Power"],
+      f"  the State's directories type all but one, and customers choose their seller with six ({_kinds44}, {_shop44})")
+_columns44 = """
+ 2.1 AREAS
+ Counties          Municipalities
+ Travis            Austin            Lakeway, Village of
+ Deaf Smith Co.    Mt. Pleasant
+ ____________________________
+ Communities
+ ** Lakeside (Tarrant Co.)       Hunt
+"""
+check(_be44._lists(_columns44) == (["Deaf Smith", "Travis"], ["Austin", "Lakeway, Village of", "Mt. Pleasant",
+                                                              "Lakeside (Tarrant Co.)", "Hunt"]),
+      f"  a list in columns is read by where its words stand ({_be44._lists(_columns44)})")
+_spelt44 = {_be44._letters(n): n for n in ("Lakeway", "Mount Pleasant", "Lakeside (Tarrant)", "Lakeside (San Patricio)",
+                                          "Gun Barrel City", "De Leon", "Saint Jo")}
+_town44 = {p: _be44._town(p, _spelt44, ["Tarrant"]) for p in (
+    "Lakeway, Village of", "Mt. Pleasant", "Lakeside", "Lakeside (San Patricio Co.)", "Gun Barrell City", "DeLeon",
+    "St. Jo", "Nowhere")}
+check(list(_town44.values()) == ["Lakeway", "Mount Pleasant", "Lakeside (Tarrant)", "Lakeside (San Patricio)",
+                                 "Gun Barrel City", "De Leon", "Saint Jo", None],
+      f"  a place is the town of its name, whatever the blanks, and of two the one in a county listed ({_town44})")
+
+# ---- a place, by its county, its town and the areas on the map
+_ONC44, _PEC44 = "Oncor Electric Delivery Company LLC", "Pedernales Electric Coop, Inc"
+_place44 = lambda county, town, lon, lat, stamp="NONE": {
+    "parcel.county": county, "parcel.in_city": town, "location.lon": lon, "location.lat": lat,
+    "parcel.electric_utility": stamp}
+_P44 = {k: _place44(*v) for k, v in {
+    "San Antonio": ("Bexar", "San Antonio", -98.4936, 29.4241, "Karnes Electric Coop Inc / Bandera Electric Coop, Inc"),
+    "Alamo Heights": ("Bexar", "Alamo Heights", -98.4658, 29.4849),
+    "New Braunfels": ("Comal", "New Braunfels", -98.1245, 29.703), "Bryan": ("Brazos", "Bryan", -96.37, 30.67),
+    "Dallas": ("Dallas", "Dallas | Highland Park", -96.8, 32.78, _ONC44), "Laredo": ("Webb", "Laredo", -99.5, 27.53),
+    "Marshall": ("Harrison", "Marshall", -94.37, 32.54), "Denton": ("Denton", "Denton", -97.13, 33.215),
+    "Willow Park": ("Parker", "Willow Park", -97.65, 32.762),
+    "San Marcos, its edge": ("Hays", "San Marcos", -97.9661, 29.8188),
+    "Burnet County": ("Burnet", "NONE", -98.094, 30.5866, _PEC44), "Howard County": ("Howard", "NONE", -101.3, 32.2),
+    "a stamp too old": ("Zavala", "NONE", -99.75, 28.87, "City Of Bryan"),
+    "no county": ("", "NONE", -97.0, 31.0, "Fixture Electric Coop"), "nothing": ("", "NONE", -97.0, 31.0),
+    "Austin": ("Travis", "Austin", -97.743, 30.267), "Houston": ("Harris", "Houston", -95.37, 29.76),
+    "Lubbock": ("Lubbock", "Lubbock", -101.855, 33.577), "Beaumont": ("Jefferson", "Beaumont", -94.1, 30.08),
+    "Potter County": ("Potter", "NONE", -101.9, 35.4), "El Paso County": ("El Paso", "NONE", -106.3, 31.8),
+    "Wink": ("Winkler", "Wink", -103.155, 31.755), "Kermit": ("Winkler", "Kermit", -103.092, 31.854),
+    "Atlanta": ("Cass", "Atlanta", -94.165, 33.114),
+    "Brownfield": ("Terry", "Brownfield", -102.273, 33.176), "Carson County": ("Carson", "NONE", -101.4, 35.4),
+    "Denton, no position": ("Denton", "NONE", None, None, "Denton County Elec Coop, Inc / City Of Denton"),
+    "Sabine, no position": ("Sabine", "NONE", None, None), "Overton": ("Rusk", "Overton", -94.98, 32.28),
+    "San Saba": ("San Saba", "San Saba", -98.73, 31.2),
+    "a stamp no paper knows": ("Burnet", "NONE", -98.094, 30.5866, "Fixture Electric Coop"),
+    "two names, no county": ("", "NONE", None, None, "Bandera Electric Coop, Inc / Pedernales Electric Coop, Inc"),
+    "a town's own, no county": ("", "NONE", None, None, "Bluebonnet Electric Coop, Inc / City Of Denton"),
+    "Fort Bend County": ("Fort Bend", "NONE", -95.7, 29.5), "Kaufman County": ("Kaufman", "NONE", -96.3, 32.6)}.items()}
+_P44["not looked"] = {"parcel.county": "Bell", "parcel.in_city": "NONE"}
+_P44["a stamp no paper knows"]["parcel.electric_utility_type"] = "cooperative"
+_who44 = {k: _ep44.who(r) for k, r in _P44.items()}
+_told44 = {k: (w.how, w.town, _ep44.named(_P44[k]), len({_ep44.spelled(n) for n in w.names}))
+           for k, w in _who44.items()}
+check(_told44 == {
+    "San Antonio": ("town", "San Antonio", "CPS Energy", 5),
+    "Alamo Heights": ("beside", "San Antonio", "CPS Energy", 5),
+    "New Braunfels": ("town", "New Braunfels", "New Braunfels Utilities", 4),
+    "Bryan": ("town", "Bryan", "Bryan Texas Utilities", 5), "Dallas": ("town", "Dallas", "Oncor", 5),
+    "Laredo": ("town", "Laredo", "AEP Texas", 3), "Marshall": ("town", "Marshall", "SWEPCO", 3),
+    "Denton": ("town", "Denton", "Denton Municipal Electric", 7), "Willow Park": ("town", "Willow Park", "Oncor", 4),
+    "San Marcos, its edge": ("several", None,
+                             "Bluebonnet Electric Cooperative, Pedernales Electric Cooperative or "
+                             "San Marcos Electric Utility", 3),
+    "Burnet County": ("several", None, "Pedernales Electric Cooperative or Oncor", 2),
+    "Howard County": ("alone", None, "Oncor", 1),
+    "a stamp too old": ("several", None, "Medina Electric Cooperative, Rio Grande Electric Cooperative or AEP Texas",
+                        3),
+    "no county": ("stamp", None, "Fixture Electric Coop", 1), "nothing": ("none", None, None, 0),
+    "Austin": ("town", "Austin", "Austin Energy", 4), "Houston": ("town", "Houston", "CenterPoint Energy", 3),
+    "Lubbock": ("town", "Lubbock", "Lubbock Power & Light", 4), "Beaumont": ("alone", None, "Entergy Texas", 1),
+    "Potter County": ("several", None, "Rita Blanca Electric Cooperative or Xcel Energy (Southwestern Public Service)",
+                      2),
+    "El Paso County": ("several", None, "Rio Grande Electric Cooperative or El Paso Electric", 2),
+    "Fort Bend County": ("alone", None, "CenterPoint Energy", 1),
+    "Kaufman County": ("several", None, "Farmers Electric Cooperative, Trinity Valley Electric Cooperative or Oncor",
+                       3),
+    "Wink": ("town", "Wink", "Oncor or Texas-New Mexico Power", 2),
+    "Kermit": ("town", "Kermit", "Texas-New Mexico Power", 2),
+    "Brownfield": ("town", "Brownfield", "Brownfield Municipal Power & Light", 4),
+    "Atlanta": ("town", "Atlanta", "SWEPCO", 4),
+    "Carson County": ("alone", None, "Xcel Energy (Southwestern Public Service)", 1),
+    "Denton, no position": ("beside", "Denton", "Denton Municipal Electric", 7),
+    "Sabine, no position": ("several", None, "Deep East Texas Electric Cooperative or Jasper-Newton Electric "
+                            "Cooperative", 2),
+    "Overton": ("town", "Overton", "Oncor or SWEPCO", 6),
+    "San Saba": ("town", "San Saba", "City of San Saba", 5),
+    "a stamp no paper knows": ("stamp", None, "Fixture Electric Coop", 1),
+    "two names, no county": ("stamp", None, "Bandera Electric Cooperative or Pedernales Electric Cooperative", 2),
+    "a town's own, no county": ("stamp", None, "Denton Municipal Electric", 2),
+    "not looked": ("", None, None, 0)},
+      "who may serve a place: the town's own utility or the company whose tariff lists the town, the town's own beside "
+      f"it, all of the county elsewhere, and a name that no paper knows as it is stamped ({_told44})")
+check([k for k, w in _who44.items() if w.holder] == [
+          "Howard County", "no county", "Beaumont", "Carson County", "a stamp no paper knows",
+          "a town's own, no county", "Fort Bend County"]
+      and _who44["Willow Park"].names[-1] == "Weatherford Mun Utility System"
+      and _who44["Bryan"].names[-1] == "City Of College Station",
+      "  only the one utility of a county is settled on: the areas on the map are the Census's, and one of them holds "
+      "most of Bryan, a town with a utility of its own")
+_on44 = [_ep44.on_file(*a) for a in (("Burnet",), ("Bexar", "San Antonio"), ("Hays", "San Marcos"))]
+check(_on44[0] == _ep44.OnFile((), (_PEC44, _ONC44), None, False, (_PEC44, _ONC44))
+      and [o.likely for o in _on44[1:]] == [("City Of San Antonio",), ()]
+      and [_ep44.own_towns(c) for c in ("Medina", "Fort Bend")] == [["Castroville", "Hondo"], []]
+      and [_ep44.shopped(n) for n in ("Oncor Electric Delivery", "Fixture Electric Coop")] == [True, False]
+      and {_ep44.spelled(n) for n in _util44 if _ep44.shopped(n)} == set(_shop44)
+      and [_ep44.kind(n) for n in ("South Texas Electric Coop, Inc", "Fixture Electric Coop")] == ["cooperative", None],
+      "  a town's own utility is the likely one there without the map only where its own words name the county: CPS "
+      f"Energy in Bexar, San Marcos's not in Hays ({[o.likely for o in _on44]})")
+_MAP44 = "the Public Utility Commission's map of certified areas"
+_ASKS44 = f"; {_MAP44} says which one holds the tract"
+_said44 = {k: _ep44.service(_P44[k]) for k in (
+    "San Antonio", "Alamo Heights", "Laredo", "Burnet County", "Howard County", "Wink", "Kermit", "Carson County",
+    "no county", "two names, no county", "a town's own, no county", "a stamp no paper knows", "not looked")}
+check(_said44 == {
+    "San Antonio": "probably CPS Energy (municipal), for a place in San Antonio; Bandera Electric Cooperative, "
+                   "Guadalupe Valley Electric Cooperative, Karnes Electric Cooperative and Pedernales Electric "
+                   "Cooperative work in Bexar County too" + _ASKS44,
+    "Alamo Heights": "probably CPS Energy (municipal), for a place beside San Antonio; Bandera Electric Cooperative, "
+                     "Guadalupe Valley Electric Cooperative, Karnes Electric Cooperative and Pedernales Electric "
+                     "Cooperative work in Bexar County too" + _ASKS44,
+    "Laredo": "probably AEP Texas (investor owned), for a place in Laredo; Medina Electric Cooperative and Rio Grande "
+              "Electric Cooperative work in Webb County too" + _ASKS44,
+    "Burnet County": "one of 2 on file here in Burnet County, Pedernales Electric Cooperative or Oncor (investor owned)"
+                     + _ASKS44,
+    "Howard County": "Oncor (investor owned), the only electric utility on file across Howard County",
+    "Wink": "probably Oncor (investor owned) or Texas-New Mexico Power (investor owned), for a place in Wink"
+            + _ASKS44,
+    "Kermit": "probably Texas-New Mexico Power (investor owned), for a place in Kermit; Oncor (investor owned) works "
+              "in Winkler County too" + _ASKS44,
+    "Carson County": "Xcel Energy (Southwestern Public Service, investor owned), the only electric utility on file "
+                     "across Carson County",
+    "no county": "Fixture Electric Coop", "not looked": None,
+    "two names, no county": "Bandera Electric Coop, Inc / Pedernales Electric Coop, Inc (cooperative)",
+    "a town's own, no county": "Bluebonnet Electric Coop, Inc / City Of Denton (cooperative)",
+    "a stamp no paper knows": "Fixture Electric Coop (cooperative)"},
+      f"  and how it is said ({_said44})")
+_GOES44 = f" — the interconnection request goes to the one that {_MAP44} shows here (PUC)"
+_brief44 = {k: _ep44.brief(_P44[k]) for k in (
+    "San Antonio", "Alamo Heights", "Burnet County", "Howard County", "no county", "two names, no county",
+    "a town's own, no county", "a stamp no paper knows", "nothing")}
+check(_brief44 == {
+    "San Antonio": "probably served by CPS Energy, for a place in San Antonio" + _GOES44,
+    "Alamo Heights": "probably served by CPS Energy, for a place beside San Antonio" + _GOES44,
+    "Burnet County": "2 electric utilities are on file here in Burnet County: Pedernales Electric Cooperative and Oncor"
+                     + _GOES44,
+    "Howard County": "Oncor (investor owned) is the only electric utility on file across Howard County — the "
+                     "interconnection request goes there (PUC directories and the utilities' tariffs)",
+    "no county": "served by Fixture Electric Coop (utility) — the interconnection request goes "
+                 "there (HIFLD territories)",
+    "two names, no county": "2 electric utilities may serve it: Bandera Electric Cooperative and Pedernales Electric "
+                            "Cooperative" + _GOES44,
+    "a town's own, no county": "served by Denton Municipal Electric (municipal) — the interconnection request goes "
+                               "there (HIFLD territories)",
+    "a stamp no paper knows": "served by Fixture Electric Coop (cooperative) — the interconnection request goes "
+                              "there (HIFLD territories)",
+    "nothing": None}, f"  where the interconnection request goes ({_brief44})")
+_clause44 = {n: _ep44.clause(_place44("", "NONE", None, None, n)) for n in (
+    "City Of Livingston", "City Of Denton", "El Paso Electric Co", "Karnes Electric Coop Inc", _ONC44)}
+_clause44 |= {k: _ep44.clause(_P44[k]) for k in ("Burnet County", "a stamp no paper knows")}
+_NOT44 = "The layer does not state whether it is "
+check({k: s.split("A service territory")[0] for k, s in _clause44.items()} == {
+          "City Of Livingston": _NOT44 + "a cooperative, a municipal or an investor-owned utility; the layer does not "
+                                "state whether it is rate-regulated; 3,474 retail customers reported to EIA-861. ",
+          "City Of Denton": "The layer states it is regulated; 60,081 retail customers reported to EIA-861. ",
+          "El Paso Electric Co": _NOT44 + "rate-regulated; parent El Paso Electric Power Company; 455,303 retail "
+                                          "customers reported to EIA-861. ",
+          "Karnes Electric Coop Inc": _NOT44 + "rate-regulated; 22,276 retail customers reported to EIA-861. ",
+          _ONC44: _NOT44 + "rate-regulated. ", "Burnet County": "",
+          "a stamp no paper knows": _NOT44 + "rate-regulated. "}
+      and [_ep44.clause(_P44[k]) for k in ("nothing", "not looked")] == ["", ""]
+      and all(re.search(r"A service territory says who delivers, not what they will deliver: .* to serve\. "
+                        r"NOT ANSWERED HERE, and not computed from distance: available capacity mw — how much .*; "
+                        r"interconnection cost — what .*; will serve — whether .*; energy price — what .* not\. "
+                        r"A line's distance is a distance: .* unavailable for a tap\.$", s)
+              for s in _clause44.values()),
+      "  what the map's own record states of a utility stands in the power line: its type, its regulation, its parent, "
+      f"its customers, each only where it is stated, and always what no paper answers ({_clause44})")
+_all44 = [_place44(c, "NONE", (s.minx + s.maxx) / 2, (s.miny + s.maxy) / 2) for c, s in _cs44.shapes().items()]
+_middle44 = {r["parcel.county"]: r for r in _all44}
+_all44 += [_place44(_counties, t, None, None) for t, cs in _rec44["own"].items() for _counties in cs]
+_all44 += [_place44(_cs44.county_of(x, y) or "", name, x, y) for x, y, _n44, name in _st44.places().values()]
+_odd44 = [(r, _said) for r in _all44 for _said in [f"{_ep44.service(r)}. {_ep44.brief(r)}. {_ll44.grid(r)['basis']}."]
+          if not _ep44.named(r) or _es44.defects(_said)
+          or (_ep44.overview(r)["electric_map"] is None) != (len(_ep44.who(r).names) == 1)
+          or _ep44.said(_ep44.who(r).names).count("AEP Texas") > 1]
+check(len(_all44) >= 254 + 74 + 1200 and not _odd44 and _ep44.overview(_P44["Burnet County"]) == {
+    "electric_utility": "Pedernales Electric Cooperative or Oncor", "electric_utilities": [_PEC44, _ONC44],
+    "electric_service": _said44["Burnet County"], "electric_map": "https://www.puc.texas.gov/storm/map.aspx"},
+      f"  every county and every town has an answer without a gap in it, and the State's map wherever more than one "
+      f"may serve ({len(_all44)} places, {_odd44[:2]})")
+_drive44 = {k: next((d for d in _is44.score_power(dict(_P44[k], **{"parcel.grid_hv_m": 900.0,
+                                                                   "parcel.grid_hv_kv": 138.0}))
+                     .drivers if "served by" in d), None) for k in ("San Antonio", "Dallas", "Burnet County",
+                                                                    "Howard County",
+                                                                    "nothing")}
+_OPEN44 = " — competitive area: the wires company delivers, retail supply is shopped"
+check(_drive44 == {
+    "San Antonio": "probably served by CPS Energy (municipal) — one supplier, its own rates",
+    "Dallas": "probably served by Oncor" + _OPEN44, "Howard County": "served by Oncor" + _OPEN44,
+    "Burnet County": "served by Pedernales Electric Cooperative or Oncor — retail supply is shopped where it is "
+                     "Oncor, else one supplier, its own rates", "nothing": None},
+      f"  an area is told as competitive only where each that may serve it has the choice ({_drive44})")
+_line44 = _sl44.power_line(_P44["Howard County"])
+check(_line44.startswith("utility: Oncor (investor owned), the only electric utility on file across Howard County — "
+                         "a service territory, not a rate or a capacity. The layer ")
+      and ". A service territory says who delivers, not what they will deliver" in _line44
+      and _sl44.power_line(_P44["nothing"]).startswith("no retail electric territory mapped here"),
+      f"  the power line begins with it ({_line44[:240]})")
+
+# ---- the grid and the load zone, by all that may serve
+_grid44 = {k: _pe44.zone_for(r) for k, r in _P44.items()}
+_zone44 = {k: (_grid44[k]["grid"], _grid44[k]["zone"], bool(_ll44.grid(_P44[k])["open"])) for k in (
+    "San Antonio", "Austin", "Houston", "Dallas", "Burnet County", "Howard County", "Laredo", "Lubbock",
+    "Kaufman County", "Fort Bend County", "Marshall", "Beaumont", "El Paso County", "Potter County")}
+check(_zone44 == {
+    "San Antonio": ("ERCOT", "LZ_CPS", False), "Austin": ("ERCOT", "LZ_AEN", False),
+    "Houston": ("ERCOT", "LZ_HOUSTON", True), "Dallas": ("ERCOT", "LZ_NORTH", False),
+    "Burnet County": ("ERCOT", "LZ_LCRA", False), "Howard County": ("ERCOT", "LZ_WEST", False),
+    "Laredo": ("ERCOT", "LZ_SOUTH", False), "Lubbock": ("ERCOT", "LZ_WEST", True),
+    "Kaufman County": ("ERCOT", "LZ_RAYBN", False), "Fort Bend County": ("ERCOT", "LZ_HOUSTON", False),
+    "Marshall": ("SPP", None, False), "Beaumont": ("MISO", None, False), "El Paso County": ("WECC", None, True),
+    "Potter County": ("SPP", None, True)},
+      f"the grid and the zone at fourteen places, and where utilities of two grids leave it open ({_zone44})")
+_basis44 = {k: _grid44[k]["basis"].split(" — the settlement")[0] for k in (
+    "San Antonio", "Burnet County", "Howard County", "Houston", "El Paso County", "Marshall", "no county",
+    "Wink", "Brownfield", "a stamp no paper knows", "two names, no county", "a town's own, no county", "Overton",
+    "Sabine, no position", "San Saba")}
+_SAYS44 = " — the utility that answers the capacity request says which"
+_WEST44 = "; the location is west of the 100th meridian, in the West zone's territory"
+check(_basis44 == {
+    "San Antonio": "CPS Energy is the likely electric utility for San Antonio",
+    "Burnet County": "1 of the 2 electric utilities on file for Burnet County is in it",
+    "Howard County": "Oncor is the only electric utility on file for Howard County" + _WEST44,
+    "Houston": "CenterPoint Energy is the likely electric utility for Houston; Entergy Texas sits outside ERCOT"
+               + _SAYS44,
+    "El Paso County": "1 of the 2 electric utilities on file for El Paso County sits in WECC, not ERCOT; the location "
+                      "is on that side of the seam" + _SAYS44,
+    "Marshall": "SWEPCO sits in SPP, not ERCOT", "no county": "no utility matched; the North zone by location",
+    "Wink": "both electric utilities on file for Wink are in it" + _WEST44,
+    "Brownfield": "Brownfield Municipal Power & Light sits in SPP, not ERCOT" + _SAYS44,
+    "a stamp no paper knows": "1 of the 2 electric utilities on file for Burnet County is in it",
+    "two names, no county": "both electric utilities on file here are in it",
+    "a town's own, no county": "Denton Municipal Electric serves the meter",
+    "Overton": "1 of the 2 electric utilities on file for Overton is in it; SWEPCO sits outside ERCOT; near the seam, "
+               "the location is on ERCOT's side" + _SAYS44,
+    "Sabine, no position": "1 of the 2 electric utilities on file for Sabine County sits in SPP, not ERCOT" + _SAYS44,
+    "San Saba": "2 of the 5 electric utilities on file for San Saba County are in it"},
+      f"  and what each rests on ({_basis44})")
+_mids44 = {c: (z["grid"], z["zone"], z["basis"].split(" — the settlement")[0]) for c in (
+    "Anderson", "Andrews", "Armstrong", "Bandera", "Bee", "Blanco", "Brazoria", "Briscoe", "Carson", "Culberson",
+    "Dallam", "Eastland", "Hockley", "Hudspeth", "Lamar", "Wichita") for z in [_pe44.zone_for(_middle44[c])]}
+_of44 = lambda n, c, verb, more="": f"{n} electric utilities on file for {c} County {verb}{more}"
+check(_mids44 == {
+    "Anderson": ("ERCOT", "LZ_RAYBN", _of44("1 of the 3", "Anderson", "is in it; Houston County Electric Cooperative "
+                                            "sits outside ERCOT", _SAYS44)),
+    "Andrews": ("ERCOT", "LZ_WEST", _of44("2 of the 3", "Andrews", "are in it", _WEST44 + "; Xcel Energy (Southwestern "
+                                          "Public Service) sits outside ERCOT" + _SAYS44)),
+    "Armstrong": ("SPP", None, _of44("all 3", "Armstrong", "sit in SPP, not ERCOT")),
+    "Bandera": ("ERCOT", "LZ_LCRA", _of44("1 of the 2", "Bandera", "is in it")),
+    "Bee": ("ERCOT", "LZ_SOUTH", _of44("all 3", "Bee", "are in it")),
+    "Blanco": ("ERCOT", "LZ_LCRA", _of44("both", "Blanco", "are in it")),
+    "Brazoria": ("ERCOT", "LZ_HOUSTON", _of44("1 of the 3", "Brazoria", "is in it")),
+    "Briscoe": ("SPP", None, _of44("2 of the 4", "Briscoe", "sit in SPP, not ERCOT; the location is on that side of "
+                                   "the seam", _SAYS44)),
+    "Carson": ("SPP", None, "Xcel Energy (Southwestern Public Service) sits in SPP, not ERCOT"),
+    "Culberson": ("ERCOT", "LZ_WEST", _of44("1 of the 3", "Culberson", "is in it", _WEST44 + "; El Paso Electric sits "
+                                            "outside ERCOT" + _SAYS44)),
+    "Dallam": ("SPP", None, _of44("both", "Dallam", "sit in SPP, not ERCOT")),
+    "Eastland": ("ERCOT", "LZ_WEST", _of44("2 of the 5", "Eastland", "are in it")),
+    "Lamar": ("ERCOT", "LZ_NORTH", _of44("2 of the 4", "Lamar", "are in it")),
+    "Wichita": ("ERCOT", "LZ_NORTH", _of44("1 of the 2", "Wichita", "is in it")),
+    "Hockley": ("ERCOT", "LZ_WEST", _of44("2 of the 4", "Hockley", "are in it; Lamb County Electric Cooperative and "
+                                          "Xcel Energy (Southwestern Public Service) sit outside ERCOT; near the seam, "
+                                          "the location is on ERCOT's side", _SAYS44)),
+    "Hudspeth": ("ERCOT", "LZ_SOUTH", _of44("1 of the 2", "Hudspeth", "is in it; El Paso Electric sits outside ERCOT; "
+                                            "near the seam, the location is on ERCOT's side", _SAYS44))},
+      "  by the middle of a county: most of its utilities decide, a tie goes to the place's own side of the seam, to "
+      f"its own West, Houston or South zone, and else to the cooperatives' ({_mids44})")
+_nope44 = [{k: v for k, v in _grid44[w].items() if k != "basis"}
+           for w in ("Burnet County", "El Paso County", "nothing", "Atlanta")]
+check(_nope44[0] == {"grid": "ERCOT", "zone": "LZ_LCRA", "hub": "HB_SOUTH", "sides": ["ERCOT"], "note": None,
+                     "utility": "Pedernales Electric Cooperative or Oncor"}
+      and _nope44[1]["utility"] == "Rio Grande Electric Cooperative or El Paso Electric" and _nope44[1]["hub"] is None
+      and _nope44[1]["sides"] == ["ERCOT", "WECC"] and _nope44[1]["note"] and _nope44[2]["utility"] is None
+      and _nope44[3]["sides"] == ["SPP"] and "Southwest Arkansas" in _nope44[3]["utility"],
+      f"  with the hub, the utilities by the names people use, and the grids of all whose grid is on file ({_nope44})")
+_open44 = [_ll44.grid(r)["open"] for r in (
+    _P44["nothing"], _P44["El Paso County"], _middle44["Sutton"], _P44["Burnet County"],
+    _place44("", "NONE", None, None, "El Paso Electric Co / Rio Grande Electric Coop, Inc"))]
+check(_open44 == ["the record names no electric utility for the tract",
+                  "the electric utilities on file for El Paso County lie on two grids",
+                  "Southwest Texas Electric Cooperative is supplied by Golden Spread, seven of whose sixteen "
+                  "cooperatives operate on ERCOT's grid and the Southwest Power Pool's", None,
+                  "the electric utilities on file here lie on two grids"],
+      f"  and why the grid is left open, in each case ({_open44})")
 
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates

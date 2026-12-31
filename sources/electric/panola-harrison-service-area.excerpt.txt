@@ -1,0 +1,10 @@
+EXCERPT. Passages of the page named here, copied by program. It is not the whole page.
+
+Document:  Panola-Harrison Electric Cooperative (Marshall), home page
+Served at: https://www.phec.us/
+Read on:   2026-12-31 (a web page of 92,135 bytes)
+sha256:    3478f29b3e5fae5144fd636e6a91c1ca5911ef53d2451c9f85df395de691780c (of the page as served that day)
+Not here:  notices to members, and the rest of the page.
+
+Panola Harrison Electric Cooperative is a member-owned cooperative that believes in providing affordable electrical
+power to its members. We serve Harrison and Panola counties in Texas and Caddo and DeSoto parishes in Louisiana.

@@ -31,10 +31,13 @@ grids:                              # the parts of Texas outside ERCOT
   WECC: "El Paso Electric's territory sits in the Western Interconnection — WECC, not ERCOT; the zone prices here do not apply, and EPE's tariff and the western market price the load"
   SPP: "the Panhandle and South Plains (Southwestern Public Service) and Northeast Texas (SWEPCO) sit in the Southwest Power Pool — a different market, different prices, the utility's own tariff"
   MISO: "Southeast Texas (Entergy Texas) sits in MISO — a regulated, vertically integrated utility; its tariff prices the load, not ERCOT's zones"
-utility_keywords:                   # the first match wins, in order; a pair like "Oncor / Bluebonnet" is read on both names
+utility_keywords:                   # each utility by the first rule that matches its name; where several may serve a tract, power_econ.zone_for counts them
   - {match: "El Paso Electric", grid: WECC}
   - {match: "Southwestern Public Service|Xcel|Rita Blanca|Swisher Electric|Deaf Smith|Bailey County|Lamb County|North Plains Electric|Greenbelt Electric", grid: SPP}
   - {match: "Southwestern Electric Power|SWEPCO|Bowie-Cass|Upshur Rural|Wood County Electric|Rusk County|Panola-Harrison|Deep East Texas", grid: SPP}
+  # "The Southwest Power Pool (SPP) is the Reliability Coordinator and Balancing Authority for the area served by Farmers'
+  # Electric Cooperative (FEC)." (its emergency plan, sources/electric/farmers-new-mexico-service-area.excerpt.txt)
+  - {match: "Of New Mexico$", grid: SPP}
   - {match: "Entergy|Jasper-Newton|Sam Houston Electric|Sam Rayburn Municipal|Mid-South Electric|Houston County Elec", grid: MISO}
   # the thirteen city utilities outside ERCOT, each with its grid as the Public Utility Commission's Report on Transmission
   # and Generation Capacity of December 31, 2024 lists them (sources/state/puc-outside-ercot-2024-12-31.excerpt.txt). They
@@ -57,6 +60,8 @@ either_grid:                        # utilities that a public paper puts on two 
   # a member of East Texas Electric Cooperative, one of three that "operate and serve in the non-ERCOT region" (the utility
   # commission's report of December 31, 2024, sources/state/puc-outside-ercot-2024-12-31.excerpt.txt)
   - {match: "Cherokee County Elec", why: "is a member of a cooperative that the utility commission lists outside ERCOT"}
+  # cooperatives of Oklahoma, Arkansas and New Mexico that serve across the State line (sources/electric)
+  - {match: "^Harmon Electric|^Southwest Rural Electric|^Southwest Arkansas Electric|^Lea County Electric", why: "is a cooperative of a neighbor State, and no paper read here says which grid its meters in Texas are on"}
 zones:
   LZ_NORTH:
     label: North load zone

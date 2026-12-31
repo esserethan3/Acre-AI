@@ -1,0 +1,189 @@
+EXCERPT. Passages of the document named here, copied from its own text layer. It is not the whole document.
+
+Document:  AEP Texas, Tariff for Electric Delivery Service, chapter 2: 2.2 Areas Previously Served by AEP Texas
+           Central Company, 2.3 Areas Previously Served by AEP Texas North Company (in effect since May 29, 2020; in
+           the edition of November 6, 2026)
+Served at: https://www.aeptexas.com/lib/docs/ratesandtariffs/Texas/AEP_TEXAS_TARIFF_Eff_Nov_6-2026-TC3.pdf
+Read on:   2026-12-30: 373 pages, 2,588,133 bytes
+sha256:    a0603545d890e02027f62e988c9268214b7741caeb0b44c3dd96a60ac211dfec
+Not here:  the rates, the rules of service, and every other page.
+Pages:     as the file counts them.
+
+---- page 24 ----------------------------------------------------------
+                   2.2 AREAS PREVIOUSLY SERVED BY AEP
+                         TEXAS CENTRAL COMPANY
+
+                                    Counties Served
+Aransas                  Edwards                    Kinney             San Patricio
+Atascosa                 Frio                       Kleberg            Starr
+Bee                      Goliad                     La Salle           Uvalde
+Brooks                   Gonzales*                  Live Oak           Val Verde
+Caldwell*                Guadalupe*                 Matagorda          Victoria
+Calhoun                  Hidalgo                    Maverick           Webb
+Cameron                  Jackson                    Medina*            Wharton*
+Colorado*                Jim Hogg                   McMullen*          Willacy
+DeWitt*                  Jim Wells                  Nueces             Wilson*
+Dimmit                   Karnes                     Real               Zavala
+Duval                    Kenedy                     Refugio            Zapata
+
+
+* Located on edge of Company’s territory. Only a portion served.
+
+
+                            Communities Served
+Abram-Perezville                Crystal City                    Hillje
+Adams Garden                    Dacosta                         Indian Lake
+Agua Dulce                      Del Rio                         Inez
+Alamo                           Derby                           Ingleside
+Alice                           Devine                          Ingleside on the Bay
+Alleyton                        Dilley **                       Jourdanton **
+Alton                           Donna                           Karnes City
+Aransas Pass                    Driscoll                        Kenedy
+Asherton                        Eagle Lake                      Kingsville
+Austwell **                     Eagle Pass                      Knippa
+Banquete                        Edcouch                         La Blanca
+Barksdale                       Edinburg                        La Casita-Garciasville
+Bay City                        Edna                            La Feria
+Bayside                         Edroy                           La Grulla **
+Bayview                         El Campo                        La Joya
+Beeville                        El Cenizo **                    La Pryor
+Belmont                         El Indio                        La Villa
+Benavides                       El Maton                        Laguna Heights
+
+---- page 25 ----------------------------------------------------------
+Revision:      Original       Effective Date: May 29, 2020
+
+Berclair                      Elsa                        Laguna Vista
+Big Wells                     Encinal **                  Lake City **
+Bishop                        Encino                      Lakeside **
+Blessing                      Escobares                   Lamar
+Blewett                       Falfurrias **               Laredo
+Bloomington                   Freer                       Laureles
+Bluetown                      Fronton                     Leakey
+Brackettville                 Fulton                      Leesville
+Brownsville *                 Ganado                      Leming
+Bruni                         Garwood                     Long Mott
+Camp Wood                     George West                 Los Ebanos
+Carrizo Springs               Gillett                     Los Fresnos
+Catarina                      Glidden                     Los Indios
+Chapman Ranch                 Goliad                      Louise
+Charlotte                     Granjeno                    Lozano
+Christine **                  Gregory                     Luling *
+Columbus                      Guadalupe                   Lyford
+Combes                        Hargill                     Lytle
+Comstock                      Harlingen                   Madero
+Concepcion                    Havana                      Markham
+Corpus Christi                Hebbronville                Matagorda
+Cotulla **                    Hidalgo                     Mathis
+Matthews                      Port Aransas                San Perlita **
+McAllen                       Port Isabel                 San Ygnacio
+Mercedes                      Port Lavaca                 Sandia
+Midfield                      Port Mansfield              Santa Maria
+Millett                       Portland                    Santa Monica
+Mirando City                  Poteet                      Santa Rosa
+Mission                       Premont **                  Seadrift **
+Monte Alto                    Primera                     Sebastian
+Moore                         Progreso                    Seco Mines
+Nada                          Progreso Lakes              Sejita
+Natalia **                    Quemado                     Seven Sisters
+Nixon **                      Rabb                        Sinton
+Nordheim                      Ramireno                    Skidmore
+Normandy                      Ramirez                     Smiley
+Normanna                      Rancho Viejo                South Padre Island
+Oakville                      Raymondville                Spofford **
+Odem                          Realitos                    Sullivan City
+Oilton                        Refugio                     Taft
+Olmito                        Ricardo                     Three Rivers
+Orange Grove                  Rio Bravo **                Tivoli
+
+---- page 26 ----------------------------------------------------------
+Revision:      Original       Effective Date: May 29, 2020
+
+Palacios                         Rio Grande City                Tuleta
+Palm Valley                      Rio Hondo                      Tulsita
+Palmhurst **                     Rios                           Tynan
+Palmview                         Rivera                         Uvalde
+Pawnee                           Rockport                       Victoria
+Pearsall                         Rocksprings                    Violet
+Penitas                          Roma-Los Saenz                 Wadsworth
+Pernitas Point **                Runge                          Weesatche
+Petronila                        Sabinal                        Weslaco
+Pettus                           San Benito                     Westhoff
+Pharr                            San Carlos                     Winter Haven
+Placedo                          San Diego                      Woodsboro
+Pleasanton                       San Juan                       Yorktown
+Point Comfort **                 San Patricio **                Zapata
+
+All communities are in the State of Texas
+* AEP Texas serves only a portion of each of these cities.
+** Original jurisdiction ceded to the Public Utility Commission of Texas by the city.
+
+---- page 27 ----------------------------------------------------------
+                    2.3 AREAS PREVIOUSLY SERVED BY
+                       AEP TEXAS NORTH COMPANY
+
+                                  Counties Served
+
+ Baylor                       Gillespie                    Presidio
+ Brewster                     Hall                         Reagan
+ Briscoe                      Hardeman                     Reeves
+ Brown                        Haskell                      Runnels
+ Callahan                     Irion                        Schleicher
+ Childress                    Jeff Davis                   Shackelford
+ Coke                         Jones                        Stephens
+ Coleman                      Kent                         Sterling
+ Concho                       Kimble                       Stonewall
+ Cottle                       King                         Sutton
+ Crane                        Knox                         Taylor
+ Crockett                     Mason                        Throckmorton
+ Dickens                      McCulloch                    Tom Green
+ Eastland                     Menard                       Upton
+ Edwards                      Motley                       Wilbarger
+ Fisher                       Nolan
+ Foard                        Pecos
+
+---- page 28 ----------------------------------------------------------
+Revision:      Original       Effective Date: May 29, 2020
+
+                                    Communities Served
+Abilene                    Flomot **                  Menard **                  Sagerton **
+Acme **                    Fort Chadbourne **         Mereta **                  San Angelo
+Afton **                   Fort Davis **              Merkel **                  Santa Anna **
+Albany **                  Gasoline **                Mertzon **                 Saragosa **
+Alpine **                  Girard **                  Miles **                   Scranton **
+Anson **                   Girvin **                  Moran **                   Sedwick **
+Aspermont **               Glenn **                   Munday                     Shafter **
+Avoca **                   Goodlett **                Nimrod **                  Sheffield **
+Baird **                   Goree **                   Noodle **                  Sherwood **
+Bakersfield **             Grayback **                Norton **                  Sonora
+Ballinger **               Hamlin **                  O’Brien **                 Spur **
+Balmorhea **               Harrold **                 Odell **                   Stamford
+Barnhart **                Haskell **                 Oklaunion **               Sterling City **
+Benjamin                   Hatchell **                Old Glory **               Swenson **
+Best **                    Hawley                     Ovalo **                   Sylvester **
+Big Lake                   Hefner **                  Ozona **                   Talpa **
+Blackwell **               Impact **                  Paducah                    Tankersley **
+Bradshaw **                Imperial **                Paint Rock **              Thalia **
+Bronte **                  Iraan **                   Peacock **                 Throckmorton **
+Buffalo Gap **             Jayton **                  Pioneer **                 Toyahvale **
+Burkett **                 Junction **                Potosi **                  Trent **
+Caps **                    Kirkland **                Presidio **                Truscott **
+Carlsbad **                Knickerbocker **           Putnam                     Turkey **
+Childress                  Knox City                  Quanah                     Tuscola **
+Chillicothe **             Lawn **                    Quitaque **                Tye **
+Christoval **              Lockett **                 Rankin **                  Valentine **
+Cisco                      Longworth **               Rayland **                 Valera **
+Clyde **                   Lueders **                 Redford **                 Veribest **
+Cross Cut **               Marathon **                Rising Star **             Vernon
+Cross Plains **            Marfa                      Roaring Springs **         View **
+Crowell **                 Margaret **                Robert Lee **              Wall **
+Dickens **                 Matador **                 Roby **                    Water Valley **
+Eden                       May **                     Rochelle **                Weinert **
+Eldorado **                McAdoo **                  Rochester                  Whiteland **
+Elliot **                  McCamey **                 Rotan **                   Wilmeth **
+Elton **                   McCaulley **               Rowena **                  Wingate **
+Eola **                    Medicine Mound **          Royston **                 Winters
+Eula **                    Melvin **                  Rule **                    Woodson **
+Farmers Valley **
+
+** Original jurisdiction ceded to the Public Utility Commission of Texas by the city.

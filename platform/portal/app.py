@@ -57,6 +57,7 @@ import concept                                                            # noqa
 import underwrite                                                         # noqa: E402
 import timeline                                                           # noqa: E402
 import edwardsplan                                                        # noqa: E402
+import elecprovider                                                       # noqa: E402
 import lcra                                                               # noqa: E402
 import diligence                                                          # noqa: E402
 import encumbrances                                                       # noqa: E402
@@ -935,7 +936,8 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None, 
         "tenure_min_years": rec.get("ownership.tenure_min_years"), "tenure_max_years": rec.get("ownership.tenure_max_years"), "tenure_basis": rec.get("ownership.tenure_basis"),
         "grid_upgrade": rec.get("parcel.grid_upgrade"), "grid_upgrade_m": rec.get("parcel.grid_upgrade_m"),
         "roll_new": rec.get("parcel.roll_new"), "roll_owner_changed": rec.get("parcel.roll_owner_changed"),
-        "electric_utility": rec.get("parcel.electric_utility"), "water_ccn": rec.get("parcel.water_ccn"), "sewer_ccn": rec.get("parcel.sewer_ccn"),
+        **elecprovider.overview(rec),
+        "water_ccn": rec.get("parcel.water_ccn"), "sewer_ccn": rec.get("parcel.sewer_ccn"),
         "septic_permits": lcra.septic(rec),              # (where the county does not; None where it does)
         "aquifer": rec.get("parcel.major_aquifer"), "gcd": rec.get("parcel.gcd"), "elev_m": rec.get("parcel.elev_m"), "slope_pct": rec.get("parcel.dem_slope_pct"),
         "sfha_fraction": rec.get("parcel.sfha_fraction"), "floodway_fraction": rec.get("parcel.floodway_fraction"), "flood_zones_checked": bool(rec.get("parcel.flood_zones_checked")),

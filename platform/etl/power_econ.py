@@ -18,16 +18,19 @@ generation by source for ERCOT; the retail check is EIA-861M's Texas
 industrial average. The charges beside the energy — ancillary services,
 the retail adder, the 4CP transmission charge, the TDSP's delivery — and
 the load a use draws are assumptions in data/ercot/power_economics.yaml,
-each a low and a high. The zone is assigned from the utility that serves
-the meter and the location; the settlement point on the interconnection
-agreement governs. A year's average is what that year did, not a
+each a low and a high. The zone is assigned from the utilities that may
+serve the meter and the location; the settlement point on the
+interconnection agreement governs. A year's average is what that year did, not a
 forecast, and every answer says which year.
 """
 from __future__ import annotations
-import json, math, os, re
+import collections, functools, json, math, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.append(HERE)
+import elecprovider                                        # noqa: E402
+
 ASSUMPTIONS = os.path.join(ROOT, "data", "ercot", "power_economics.yaml")
 PRICES = os.path.join(ROOT, "data", "ercot", "power_prices.json")
 PLANTS = os.path.join(ROOT, "data", "eia", "plants_tx.geojson")
@@ -106,46 +109,100 @@ def _mi(lon1, lat1, lon2, lat2) -> float:
     return 2 * r * math.asin(math.sqrt(a))
 
 
+@functools.lru_cache(maxsize=4096)
+def _knows(name: str, patterns: tuple[str, ...]) -> int | None:
+    return next((k for k, p in enumerate(patterns) if re.search(p, name, re.I)), None)
+
+
+def rule_for(name: str, rules: list[dict]) -> dict:
+    """The first rule whose "match" knows a utility by its name, {} where none does. A search asks it of every row, and
+    there are some 150 names: each is looked for once."""
+    k = _knows(name, tuple(r["match"] for r in rules))
+    return {} if k is None else rules[k]
+
+
+def _beyond(grid: str, lon: float | None, lat: float | None) -> bool:
+    """Whether a place lies on the far side of the seam between ERCOT and another grid."""
+    return ((grid == "WECC" and lon is not None and lon < -105.5)
+            or (grid == "SPP" and lat is not None and (lat > 34.3 or (lon is not None and lon > -95.0 and lat > 32.3)))
+            or (grid == "MISO" and lon is not None and lon > -95.15))
+
+
+def _zone_at(lon: float | None, lat: float | None) -> tuple[str, str]:
+    """ERCOT's load zone by the place alone, and how that is said."""
+    if lon is None or lat is None:
+        return "LZ_NORTH", "no utility and no location; the North zone assumed"
+    if lon < -100.3:
+        return "LZ_WEST", "no utility matched; the location is in West Texas"
+    if -96.3 <= lon <= -94.5 and 28.9 <= lat <= 30.5:
+        return "LZ_HOUSTON", "no utility matched; the location is in the Houston region"
+    if lat < 29.2:
+        return "LZ_SOUTH", "no utility matched; the location is in South Texas"
+    return "LZ_NORTH", "no utility matched; the North zone by location"
+
+
+def _most(votes: collections.Counter) -> list[str]:
+    return [k for k, n in votes.items() if n == max(votes.values())]
+
+
 def zone_for(rec: dict, A: dict | None = None) -> dict:
-    """The load zone the meter settles in, from the utility's name and the location."""
+    """The grid and the load zone the meter settles in, by the utilities that may serve it (elecprovider.who) and the
+    location. Where the papers do not settle on one, it is the grid and then the zone that most of them are in. A tie
+    goes to the place's own side of the seam, or to the zone of the west, the coast or the south that it lies in, else
+    to the cooperatives' zone, since they hold most of the land outside the towns. "sides" lists the grids of all that
+    may serve it."""
     A = A or assumptions()
-    util = str(rec.get("parcel.electric_utility") or "")
     lon, lat = _num(rec.get("location.lon")), _num(rec.get("location.lat"))
-    names = [n.strip() for n in util.split("/") if n.strip()] or []
-    grid, zone, basis, seam = None, None, None, None
-    for rule in A.get("utility_keywords") or []:
-        pat = re.compile(rule["match"], re.I)
-        hit = next((n for n in names if pat.search(n)), None)
-        if not hit:
-            continue
-        if rule.get("grid") and grid is None:
-            grid = rule["grid"]; seam = f"{hit} sits in {grid}, not ERCOT"
-        elif rule.get("zone") and zone is None:
-            zone = rule["zone"]; basis = f"{hit} serves the meter"
-    if grid and zone:                                                # a pair across the seam: the location says which side, the utility that answers the capacity request settles it
-        outside = ((grid == "WECC" and lon is not None and lon < -105.5) or (grid == "SPP" and lat is not None and (lat > 34.3 or (lon is not None and lon > -95.0 and lat > 32.3)))
-                   or (grid == "MISO" and lon is not None and lon > -95.15))
-        if outside:
-            grid_basis = f"{seam}; the location is on that side of the seam — the utility that answers the capacity request says which"
-            return {"grid": grid, "zone": None, "hub": None, "utility": util or None, "basis": grid_basis, "note": (A.get("grids") or {}).get(grid)}
-        basis = f"{basis}; {seam} — near the seam, the location is on ERCOT's side; the utility that answers the capacity request says which"
-    elif grid:
-        return {"grid": grid, "zone": None, "hub": None, "utility": util or None, "basis": seam, "note": (A.get("grids") or {}).get(grid)}
-    if zone == "LZ_NORTH" and lon is not None and lon < -100.3:
-        zone, basis = "LZ_WEST", f"{basis}; the location is west of the 100th meridian, in the West zone's territory"
-    if zone is None:
-        if lon is not None and lat is not None:
-            if lon < -100.3:
-                zone, basis = "LZ_WEST", "no utility matched; the location is in West Texas"
-            elif -96.3 <= lon <= -94.5 and 28.9 <= lat <= 30.5:
-                zone, basis = "LZ_HOUSTON", "no utility matched; the location is in the Houston region"
-            elif lat < 29.2 and lon > -100.3:
-                zone, basis = "LZ_SOUTH", "no utility matched; the location is in South Texas"
-            else:
-                zone, basis = "LZ_NORTH", "no utility matched; the North zone by location"
-        else:
-            zone, basis = "LZ_NORTH", "no utility and no location; the North zone assumed"
-    return {"grid": "ERCOT", "zone": zone, "hub": ZONE_HUB.get(zone), "utility": util or None, "basis": (basis or "") + " — the settlement point on the interconnection agreement governs", "note": None}
+    w = elecprovider.who(rec)
+    out = {"hub": None, "utility": elecprovider.said(w.names) or None, "note": None}
+    rule = {n: rule_for(n, A.get("utility_keywords") or []) for n in (*w.names, *w.around)}
+    county = f"for {w.county} County" if w.county else "here"
+    names, where = next(((ns, at) for ns, at in ((w.likely, w.where), (w.names, county), (w.around, county))
+                         if any(rule[n] for n in ns)), ((), ""))
+    grids = {n: rule[n].get("grid") or "ERCOT" for n in names if rule[n]}
+    sides = sorted({*grids.values(), *(rule[n].get("grid") or "ERCOT" for n in w.names if rule[n])})
+    every = list(dict.fromkeys(map(elecprovider.spelled, names)))
+
+    def told(held: list[str], alone: str, verb: tuple[str, str], what: str) -> str:
+        """'3 of the 5 electric utilities on file for Burnet County are in it', or the only one by its name."""
+        n, k = len(every), len(set(map(elecprovider.spelled, held)))
+        share = f"{k} of the {n}" if k < n else "both" if n == 2 else f"all {n}"
+        return (f"{every[0]} {alone}" if n == 1 else
+                f"{share} electric utilities on file {where} {verb[k > 1]} {what}")
+
+    tied = _most(collections.Counter(grids.values())) or ["ERCOT"]
+    far = [g for g in tied if _beyond(g, lon, lat)]
+    grid = far[0] if far else "ERCOT" if "ERCOT" in tied else tied[0]
+    seam = len(tied) > 1 and lon is not None and lat is not None              # the place decided, and is said to
+    asks = " — the utility that answers the capacity request says which" if len(sides) > 1 else ""
+    if grid != "ERCOT":
+        what = f"in {grid}, not ERCOT"
+        basis = told([n for n in grids if grids[n] == grid], f"sits {what}", ("sits", "sit"), what)
+        return {**out, "grid": grid, "zone": None, "note": (A.get("grids") or {}).get(grid), "sides": sides,
+                "basis": basis + ("; the location is on that side of the seam" if seam else "") + asks}
+
+    west = lon is not None and lon < -100.3              # the North zone's companies are in the West zone out there
+    zones = {n: "LZ_WEST" if west and rule[n]["zone"] == "LZ_NORTH" else rule[n]["zone"]
+             for n in names if grids.get(n) == "ERCOT"}
+    zone, basis = _zone_at(lon, lat)
+    if zones:
+        level = _most(collections.Counter(zones.values()))
+        if zone not in level or zone == "LZ_NORTH":
+            rural = collections.Counter(z for n, z in zones.items()
+                                        if z in level and elecprovider.kind(n) == "cooperative")
+            zone = (_most(rural) if rural else level)[0]
+        alone = {"stamp": "serves the meter", "alone": f"is the only electric utility on file {where}"}
+        basis = told([n for n in zones if zones[n] == zone],
+                     alone.get(w.how, f"is the likely electric utility {where}"), ("is", "are"), "in it")
+        if west and any(rule[n]["zone"] == "LZ_NORTH" for n in zones if zones[n] == zone):
+            basis += "; the location is west of the 100th meridian, in the West zone's territory"
+    if len(sides) > 1:
+        others = ([n for n in names if grids.get(n) not in (None, "ERCOT")]
+                  or [n for n in w.names if rule[n].get("grid")])
+        basis += (f"; {elecprovider.said(others, 'and')} {'sit' if len(others) > 1 else 'sits'} outside ERCOT"
+                  + ("; near the seam, the location is on ERCOT's side" if seam else "") + asks)
+    return {**out, "grid": "ERCOT", "zone": zone, "hub": ZONE_HUB.get(zone), "sides": sides,
+            "basis": f"{basis} — the settlement point on the interconnection agreement governs"}
 
 
 def mix_nearby(lon: float, lat: float, radius_mi: float = 50.0, pl: list | None = None) -> dict:

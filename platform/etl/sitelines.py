@@ -1576,27 +1576,19 @@ def air_line(r: dict) -> str | None:
 
 
 def power_line(r: dict) -> str | None:
-    """Who serves the meter (designations_bulk, HIFLD territories) and how close
-    the wires are (grid_bulk). Proximity is not hosting capacity, and a
-    territory is not a rate — the sentence says both."""
+    """Who may serve the meter (elecprovider.who) and how close the wires are
+    (grid_bulk). Proximity is not hosting capacity, and a territory is not a
+    rate — the sentence says both."""
     hv_m, hv_kv = _num(r.get("parcel.grid_hv_m")), volts(r.get("parcel.grid_hv_kv"))
     any_m, any_kv = _num(r.get("parcel.grid_line_m")), volts(r.get("parcel.grid_line_kv"))
     sub = _num(r.get("parcel.substation_m"))
-    util, kind = r.get("parcel.electric_utility"), r.get("parcel.electric_utility_type")
+    util = elecprovider.service(r)
     grid = not (hv_m is None and any_m is None and sub is None)
     wm = _num(r.get("parcel.wind_project_m"))
     if (not grid and util is None and wm is None and r.get("parcel.solar_project_m") is None
             and r.get("parcel.plant_checked_m") is None and r.get("parcel.ercot_queue_mw") is None):
         return None
-    bits = []
-    if util is not None:
-        if str(util).upper() == "NONE":
-            bits.append("no retail electric territory mapped here — HIFLD's layer omits AEP Texas")
-        else:
-            # EIA-861 writes "not available" where it has no value, and that
-            # string used to render as though it were a utility type.
-            k = elecprovider._null(kind)
-            bits.append(f"utility: {util}" + (f" ({k})" if k else ""))
+    bits = [("" if util.startswith("no ") else "utility: ") + util] if util else []
     if grid:
         if hv_m is not None and (hv_kv or 0) >= 100:
             s = f"{hv_kv:,.0f}-kV transmission {hv_m / MI:,.1f} mi"
@@ -1656,7 +1648,7 @@ def power_line(r: dict) -> str | None:
     if up:
         bits.append(up)
     # Who the utility IS, and the four things no territory map carries.
-    who = elecprovider.clause(r, terse=True)
+    who = elecprovider.clause(r)
     return " · ".join(bits) + tail + (f". {who}" if who else "")
 
 

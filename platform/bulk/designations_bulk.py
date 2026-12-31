@@ -14,11 +14,15 @@ stamps, per parcel:
                               inside an EPA nonattainment area (the worst
                               classification where several overlap), "NONE"
                               once checked and outside
-    parcel.electric_utility   who serves the meter (HIFLD retail service
-                              territories) — "Oncor Electric Delivery Company LLC",
-                              or "Oncor ... / CoServ ..." where Texas has
-                              dual-certificated the ground; "NONE" once checked
-    parcel.electric_utility_type  cooperative / municipal / investor owned
+    parcel.electric_utility   whose retail territory HIFLD's map draws here, two
+                              at most, a town's own utility first — "Oncor
+                              Electric Delivery Company LLC", or "Oncor ... /
+                              CoServ ..." where it draws both over the county;
+                              "NONE" once checked. Who may serve the tract is
+                              read from it, the county and the town
+                              (elecprovider.who)
+    parcel.electric_utility_type  cooperative / municipal / investor owned, by the
+                              State's directories where they hold the name
 Point-in-polygon tests against the designated boundaries, not a tract-id or
 county-name join: the Opportunity Zone designation is on 2010 tracts, the
 growth pass stamps 2020 tracts, and a split tract has a new number. An
@@ -34,6 +38,8 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cadio                                                       # noqa: E402
 from landoverlay import Overlays                                   # noqa: E402
+sys.path.append(os.path.join(ROOT, "platform", "etl"))
+import elecprovider                                                # noqa: E402
 from polytree import PolyTree                                     # noqa: E402
 
 
@@ -82,16 +88,14 @@ def nonattainment(hits: list) -> str:
 
 
 def utility(hits: list) -> tuple[str, str | None]:
-    """(names, type) for the territories over the point — both names where two
-    are certificated, the type of the first; "NONE" when none."""
-    names, kinds = [], []
-    for h in hits:
-        n = h.get("NAME")
-        if n and n not in names:
-            names.append(n); kinds.append(h.get("TYPE"))
-    if not names:
+    """(names, type) for the territories over the point — two at most, a town's own utility first, since the map draws
+    it by a line of its own and the others over whole counties; the type of the first; "NONE" when none. (Who may
+    serve the place, out of every paper on file, is elecprovider.who.)"""
+    named = {h["NAME"]: h.get("TYPE") for h in hits if h.get("NAME")}
+    held = sorted(named, key=lambda n: not elecprovider.drawn(n))
+    if not held:
         return "NONE", None
-    return " / ".join(names[:2]), next((k for k in kinds if k), None)
+    return " / ".join(held[:2]), next((k for n in held if (k := elecprovider.kind(n) or named[n])), None)
 
 
 def protected(hits: list) -> tuple | None:

@@ -7009,6 +7009,13 @@ record cites by hash is on `main`.
   3890 (id 52869662854), from 00:21 to 00:42 UTC: every suite and the type check passed, in 20.5 minutes against the
   21.3 of run 3888. The ETL suite took 8.9 of them against 9.2, the portal's browser smoke 5.3 and the tenancy suite
   1.5. The job ended 9.5 minutes inside its limit of 30.
+- *2026-12-31, #388:* a hole in a town's limits is no land of the town, and a town's center is the middle of its land,
+  `accce118`. `checks.sh` passed in full, ending at 01:33 UTC, in 26.8 minutes and with 12,667 checks. Its smoke job,
+  tests run 3891 (id 52879524351), passed every step from 01:33 to 01:38 UTC, in 4.4 minutes, on its first attempt.
+  #388 merged with a merge commit, `47bd0f19`, at 01:38 UTC. The push that merged it ran the full job, run 3892 (id
+  52880196610), from 01:38 to 01:58 UTC: every suite and the type check passed, in 19.8 minutes against the 20.5 of
+  run 3890. The ETL suite took 8.4 of them against 8.9, the portal's browser smoke 5.4 and the tenancy suite 1.4. The
+  job ended 10.2 minutes inside its limit of 30.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

@@ -1045,6 +1045,7 @@ _DROP = _Drop()
 _FREE_TEXT = frozenset({"county", "apn", "id", "url", "href", "name", "email", "slug", "role", "stage", "status",
                         "created", "updated", "at", "when", "date", "fmt", "format", "token", "text_hash", "page_id",
                         "source_id", "doc_id", "kind_label", "water_ccn", "sewer_ccn", "electric_utility", "gcd",
+                        "electric_utilities", "electric_service",
                         # (whom a letter goes to is the holder or the district that the overview names whole)
                         "authority",
                         "aquifer", "zoning", "etj_of", "in_city", "highway_name", "nearest_road", "town_5k", "city_50k",
@@ -1614,7 +1615,9 @@ def checklist(site: dict) -> list[dict]:
         "Capacity and extension request" if sw else f"Soils and lot-size check under {_septic_rules(o)}; a TCEQ permit question if a plant is needed")
     e = _named(o.get("electric_utility"))
     add("Electric service", CONFIRM if e else MISSING,
-        (f"retail service territory of {e} (HIFLD)" if e else "the electric service territory was not read for this tract") + "; nearby transmission is not distribution service to lots",
+        (o.get("electric_service") or f"retail service territory of {e} (HIFLD)" if e else
+         "the electric service territory was not read for this tract")
+        + "; nearby transmission is not distribution service to lots",
         e or "the electric provider", "Line-extension and capacity request with cost and schedule")
     fl = next((c for c in g.get("constraints") or [] if c.get("key") in ("sfha", "floodplain") or "floodplain" in str(c.get("label", "")).lower()), None)
     sf = o.get("sfha_fraction")

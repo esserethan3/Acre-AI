@@ -110,6 +110,10 @@ ALT: dict[str, list[str]] = {
     # counties a district's rules turn on (Middle Trinity GCD's two zones), one they do not, none, and the two with
     # rules of their own on data centers
     "parcel.county": ["Bell", "Bosque", "Coryell", "Colorado", "", "Austin", "Hood"],
+    # one utility, two of a county, a town's own with a line of its own, one on neither of the State's lists, none
+    "parcel.electric_utility": ["Oncor Electric Delivery", "Bartlett Electric Coop, Inc / Heart of Texas Electric Coop",
+                                "City Of San Antonio / Karnes Electric Coop Inc", "City Of Livingston", "NONE", ""],
+    "parcel.electric_utility_type": ["investor-owned", "cooperative", "municipal", "not available", ""],
     "parcel.special_appraisal": ["open-space", "none"],
     "parcel.lithology_class": ["limestone", "shale or clay", "evaporite"],
     "parcel.grid_upgrade_status": ["planned", "conceptual"], "parcel.stream_kind": ["intermittent", "perennial"]}
@@ -135,6 +139,7 @@ OVERVIEW: dict[str, list[Any]] = {
     "water_ccn": ["EXAMPLE WSC", "NONE", None], "sewer_ccn": ["EXAMPLE MUD", "NONE", None],
     "in_city": ["TEMPLE", "NONE", None], "etj_of": ["TEMPLE", "NONE", None],
     "electric_utility": ["Example Electric Cooperative", "", None], "substation_m": [3000.0, 0.0, None],
+    "electric_utilities": [["Example Electric Cooperative"], [], None], "electric_map": ["https://example.org", None],
     "highway_m": [300.0, 900.0, None], "grid_hv_kv": [345.0, 138.0, 34.5, 0, PLACEHOLDER, None]}
 # What a drawn site's memo is written with, beside the engine's read: where its offer stands, how many of the county's
 # rule nodes are verified, and what the card could not measure. And the one field of a record the memo's sentences
@@ -186,9 +191,10 @@ def _engines(root: str) -> None:
 
 
 def readiness_fields(root: str = ROOT) -> list[str]:
-    """Every field of a record the readiness engine's source reads."""
+    """Every field of a record the readiness engine's source reads, and the electric utility's two, which
+    elecprovider.py reads for it."""
     with open(os.path.join(root, "readiness.py"), encoding="utf-8") as fh:
-        return sorted(set(FIELD.findall(fh.read())))
+        return sorted(set(FIELD.findall(fh.read())) | {"parcel.electric_utility", "parcel.electric_utility_type"})
 
 
 def _kinds(key: str, demo: dict[str, Any]) -> list[Any]:
@@ -380,7 +386,12 @@ def overview_fields(root: str = ROOT) -> dict[str, str]:
     with open(os.path.join(root, "platform", "portal", "app.py"), encoding="utf-8") as fh:
         src = fh.read()
     a = src.index("    overview = {\n")
-    return dict(re.findall(r'"(\w+)": rec\.get\("([\w.]+)"\)', src[a:src.index("\n    }\n", a)]))
+    src = src[a:src.index("\n    }\n", a)]
+    found = dict(re.findall(r'"(\w+)": rec\.get\("([\w.]+)"\)', src))
+    if "**elecprovider.overview(rec)" in src:               # what one module reads out of the utility's stamp
+        import elecprovider
+        found.update(dict.fromkeys(elecprovider.overview({}), "parcel.electric_utility"))
+    return found
 
 
 def nought_for_missing(root: str = ROOT, patterns: tuple[str, ...] = SCANNED) -> dict[str, list[tuple[int, str]]]:
@@ -421,6 +432,7 @@ def sweep_memo(records: int = 600, seed: int = SEED, root: str = ROOT) -> dict[s
     import memo
     import readiness
     fields = overview_fields(root)
+    import elecprovider
     rng = random.Random(seed + 1)                           # what is drawn beside a record, apart from its own draw
     workspace = {"name": "Example workspace"}
     hits: list[tuple[str, str]] = []
@@ -429,7 +441,8 @@ def sweep_memo(records: int = 600, seed: int = SEED, root: str = ROOT) -> dict[s
         for k, options in MEMO_ONLY.items():
             rec[k] = rng.choice(options)
         r = readiness.readiness(dict(rec), use)
-        overview = dict({k: rec.get(f) for k, f in fields.items()}, acres=criteria.acres_of(rec))
+        overview = dict({k: rec.get(f) for k, f in fields.items()}, acres=criteria.acres_of(rec),
+                        **elecprovider.overview(rec))
         site = {"county": "Example", "apn": "R000", "overview": overview,
                 "sections": {k: dict(r["detail"][k], lines={}) for k in memo.COMPONENTS},
                 "target": r["target"], "readiness": r["readiness"], "verdict": r["verdict"], "reasons": r["reasons"],

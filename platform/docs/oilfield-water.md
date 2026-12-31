@@ -7002,6 +7002,13 @@ record cites by hash is on `main`.
   UTC. The push that merged it ran the full job, run 3888 (id 52784819276), from 15:50 to 16:11 UTC: every suite and
   the type check passed, in 21.3 minutes against the 20.9 of run 3886. The ETL suite took 9.2 of them against 9.3, the
   portal's browser smoke 5.0 and the tenancy suite 1.5. The job ended 8.7 minutes inside its limit of 30.
+- *2026-12-31, #387:* the property report, the program's own report of one tract in plain words, for any tract in
+  Texas, `6d9f968c`. `checks.sh` passed in full, ending at 00:15 UTC, in 28.2 minutes and with 12,658 checks. Its smoke
+  job, tests run 3889 (id 52868825851), passed every step from 00:15 to 00:21 UTC, in 5.7 minutes, on its first
+  attempt. #387 merged with a merge commit, `cc5c1585`, at 00:21 UTC. The push that merged it ran the full job, run
+  3890 (id 52869662854), from 00:21 to 00:42 UTC: every suite and the type check passed, in 20.5 minutes against the
+  21.3 of run 3888. The ETL suite took 8.9 of them against 9.2, the portal's browser smoke 5.3 and the tenancy suite
+  1.5. The job ended 9.5 minutes inside its limit of 30.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

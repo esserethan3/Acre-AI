@@ -465,7 +465,25 @@ def read_otherwise(was: dict | None, now: dict) -> str:
                      for p in (was, now))
     told = (("no longer asked: ", [x for x in before if x not in after]),
             ("asked now: ", [x for x in after if x not in before]))
-    return "; ".join(head + ", ".join(said) for head, said in told if said)
+    return "; ".join(head + ", ".join(said) for head, said in told if said) or _moved(_points(was), _points(now))
+
+
+def _points(p: dict) -> list:
+    """The points (lon, lat) that a profile measures from: of its circles, of the places to keep away from, of a side of
+    one, and the corners of the band between two."""
+    return [tuple(x[a:a + 2]) for k, at in (("circle", [0]), ("near_any", [0]), ("away_from", [0]), ("sides", [2]),
+                                            ("bbox", [0, 2]))
+            for x in ([p[k]] if k in ("circle", "bbox") and p.get(k) else p.get(k) or []) for a in at]
+
+
+def _moved(was: list, now: list) -> str:
+    """The line on a search whose words ask for the same and whose places are measured from other points than before."""
+    far = max((math.hypot((b[0] - a[0]) * math.cos(math.radians(a[1])), b[1] - a[1]) * 69.05
+               for a, b in zip(was, now)), default=0.0)
+    if len(was) != len(now) or far < 0.05:                   # (264 feet: the same place, drawn anew)
+        return ""
+    return ("distances to the places that it names run from the middle of their land now, up to "
+            f"{far:.1f} miles from the points used before")
 
 
 def target_of(p: dict) -> dict:

@@ -24,6 +24,9 @@ normals. `landoverlay.py` answers "which district / zone / management area is TH
 where GDAL does not); the bulk passes share one STRtree lookup, `polytree.py`. `build_county_bounds.py` writes
 `data/boundaries/tx_counties.geojson` at containment resolution (the county audit's reference). `precision_audit.py`
 measures how much the simplified polygons change which parcels they claim, against each layer's own source geometry.
+A hole in an area is no part of it. An ArcGIS server writes each hole of a shape in several pieces as a polygon of its
+own, and `tx_geom.with_holes`, which every builder's `simplify_geometry` runs, sets it into the polygon round it. Until
+2026-12-30 the layers kept 653 holes of 95 towns, 152 of three city utilities and 1,072 of mapped habitats as land.
 
 ## Hazards and environment
 

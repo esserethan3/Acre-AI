@@ -107,6 +107,52 @@ def _round_pt(p, nd: int):
     return [round(p[0], nd), round(p[1], nd)]
 
 
+def _signed(ring: list) -> float:
+    """Twice what a ring encloses, in square degrees: over zero where it runs against the clock."""
+    x, y = ring[0][0], ring[0][1]
+    return sum((a[0] - x) * (b[1] - y) - (b[0] - x) * (a[1] - y) for a, b in zip(ring, ring[1:] + ring[:1]))
+
+
+def _in_ring(x: float, y: float, ring: list) -> bool:
+    odd = False
+    for a, b in zip(ring, ring[1:] + ring[:1]):
+        if (a[1] > y) != (b[1] > y) and x < a[0] + (y - a[1]) * (b[0] - a[0]) / (b[1] - a[1]):
+            odd = not odd
+    return odd
+
+
+def _a_place_in(ring: list) -> tuple:
+    """The middle of the widest stretch of a ring, about halfway up: no corner of it, which can lie on another ring."""
+    ys = sorted({p[1] for p in ring})
+    y = (ys[len(ys) // 2 - 1] + ys[len(ys) // 2]) / 2
+    xs = sorted(a[0] + (y - a[1]) * (b[0] - a[0]) / (b[1] - a[1])
+                for a, b in zip(ring, ring[1:] + ring[:1]) if (a[1] > y) != (b[1] > y))
+    west, east = max(zip(xs[::2], xs[1::2]), key=lambda s: s[1] - s[0])
+    return (west + east) / 2, y
+
+
+def with_holes(polys: list) -> list:
+    """The polygons of one shape, each hole in the polygon round it.
+
+    An ArcGIS server that is asked for GeoJSON can write every ring of a shape of several pieces as a polygon of its
+    own, the holes too: 653 of them in 95 of TxDOT's towns. As a polygon of its own a hole is read as land. Its
+    direction still tells it: in Esri's shapes the rings round land run one way and the rings round holes the other.
+    So a ring that runs against the shape's largest one, which is always round land, and that lies on land, is a hole
+    in the smallest polygon round it. One that lies on none is land that was drawn the other way round, and stays."""
+    sizes = [_signed(p[0]) if p and len(p[0]) > 3 else 0.0 for p in polys]
+    way = max(sizes, key=abs, default=0.0)
+    out = {k: list(p) for k, p in enumerate(polys)}
+    for k, size in enumerate(sizes):
+        if size * way >= 0 or len(polys[k]) > 1:
+            continue
+        x, y = _a_place_in(polys[k][0])
+        land = [j for j, other in enumerate(sizes) if other * way > 0 and abs(other) > abs(size)
+                and _in_ring(x, y, polys[j][0]) and not any(_in_ring(x, y, hole) for hole in polys[j][1:])]
+        if land:
+            out[min(land, key=lambda j: abs(sizes[j]))].append(out.pop(k)[0])
+    return list(out.values())
+
+
 def simplify_geometry(geom: dict | None, tol_m: float, nd: int = 5,
                       min_area_m2: float = 0.0) -> dict | None:
     """Simplify + round a GeoJSON geometry. Returns None when nothing survives.
@@ -144,7 +190,7 @@ def simplify_geometry(geom: dict | None, tol_m: float, nd: int = 5,
                 else {"type": "MultiLineString", "coordinates": out})
 
     if t in ("Polygon", "MultiPolygon"):
-        polys = [c] if t == "Polygon" else c
+        polys = [c] if t == "Polygon" else with_holes(c)
         out = []
         for poly in polys:
             rings = []

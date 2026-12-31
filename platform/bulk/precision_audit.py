@@ -54,6 +54,9 @@ import shapely
 from pyproj import CRS, Transformer
 from shapely.geometry import shape
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tx_geom import with_holes                                     # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OVERLAYS = os.path.join(ROOT, "data", "overlays")
 INDEX = os.path.join(ROOT, "cad_local", "index")
@@ -130,8 +133,14 @@ def source_features(layer: str, raw: str) -> list[tuple[dict, object]]:
     name = {"edwards_zones": "edwards_zones_full.geojson", "cities": "cities_full.geojson"}[layer]
     with open(os.path.join(raw, name), encoding="utf-8") as fh:
         fc = json.load(fh)
-    return [(f.get("properties") or {}, shape(f["geometry"])) for f in fc["features"]
-            if f.get("geometry") and f["geometry"]["type"] in ("Polygon", "MultiPolygon")]
+    out = []
+    for f in fc["features"]:
+        g = f.get("geometry") or {}
+        if g.get("type") == "MultiPolygon":                  # the service writes a hole as a polygon of its own
+            g = {"type": "MultiPolygon", "coordinates": with_holes(g["coordinates"])}
+        if g.get("type") in ("Polygon", "MultiPolygon"):
+            out.append((f.get("properties") or {}, shape(g)))
+    return out
 
 
 def committed_features(layer: str) -> list[tuple[dict, object]]:
@@ -217,9 +226,11 @@ def repair(g):
     """A valid polygon for the predicate. An invalid MultiPolygon is repaired
     PART BY PART and the parts merged: a city whose annexation pieces overlap
     covers a point inside any piece, which is how the stamping passes read it.
-    make_valid on the whole MultiPolygon instead turns every overlap into a
-    hole (170 of TxDOT's 1,227 city polygons self-intersect this way), and the
-    audit then reported 161,475 correctly stamped parcels as outside their city."""
+    make_valid on the whole MultiPolygon instead turns a piece that lies inside
+    another into a hole. That is wrong for a piece of land and was right for
+    TxDOT's cities, whose holes were kept as pieces until 2026-12-30: the
+    161,475 parcels that this audit once reported as outside their city lie in
+    them (tx_geom.with_holes)."""
     if g.is_valid:
         return g
     if g.geom_type == "MultiPolygon":

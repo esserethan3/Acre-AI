@@ -429,10 +429,31 @@ _AFTER_CITY = (rf"(?![\w'-])(?!(?:\s+(?!{_ON})[\w'-]+){{0,3}}"
 
 
 # -- where --
+def land_middle(shape: dict) -> tuple[float, float]:
+    """The middle of an area's land as (lon, lat), of a GeoJSON Polygon or MultiPolygon: each piece counts by its size,
+    and a hole is none of it. The mean of the corners, which stood in for it, lies where the line winds most: 7.8 miles
+    off for Dallas, 12.5 for Corpus Christi (2026-12-30)."""
+    size = east = north = 0.0
+    for poly in [shape["coordinates"]] if shape["type"] == "Polygon" else shape["coordinates"]:
+        for k, ring in enumerate(poly):
+            (x0, y0), twice, x, y = ring[0][:2], 0.0, 0.0, 0.0
+            for a, b in zip(ring, ring[1:] + ring[:1]):
+                ax, ay, bx, by = a[0] - x0, a[1] - y0, b[0] - x0, b[1] - y0
+                turn = ax * by - bx * ay
+                twice += turn; x += (ax + bx) * turn; y += (ay + by) * turn
+            if twice:
+                part = -abs(twice) if k else abs(twice)
+                size += part; east += part * (x0 + x / (3 * twice)); north += part * (y0 + y / (3 * twice))
+    if size > 0:
+        return round(east / size, 5), round(north / size, 5)
+    x0, y0 = (shape["coordinates"][0] if shape["type"] == "Polygon" else shape["coordinates"][0][0])[0][:2]
+    return x0, y0
+
+
 @functools.lru_cache(maxsize=1)
 def places() -> types.MappingProxyType:
-    """{name: (lon, lat, population, the name as it is spelled)} of every city and town, read once a process (the file
-    is 16 MB), and read-only, since every caller shares it."""
+    """{name: (lon, lat, population, the name as it is spelled)} of every city and town, the point being the middle of
+    its land, read once a process (the file is 16 MB), and read-only, since every caller shares it."""
     out = {}
     try:
         with open(CITIES, encoding="utf-8") as fh:
@@ -442,11 +463,9 @@ def places() -> types.MappingProxyType:
                     pop = float(p.get("POP2022") or p.get("POP2020") or 0)
                 except (TypeError, ValueError):
                     pop = 0
-                g = f["geometry"]; rings = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
-                pts = [q for poly in rings for q in poly[0]]
                 said = str(p.get("NAME") or "").strip(); name = said.lower()
                 if name and (name not in out or pop > out[name][2]):
-                    out[name] = (sum(q[0] for q in pts) / len(pts), sum(q[1] for q in pts) / len(pts), pop, said)
+                    out[name] = (*land_middle(f["geometry"]), pop, said)
     except OSError:
         pass
     return types.MappingProxyType(out)

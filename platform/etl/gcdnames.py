@@ -155,7 +155,7 @@ def stamped(stamp) -> list[str] | None:
 
 def spelled(legal_name: str) -> str:
     """The layer's capitals as a sentence writes a name: "McMullen Groundwater Conservation District"."""
-    t = re.sub(r"\bMc([a-z])", lambda m: "Mc" + m.group(1).upper(), str(legal_name or "").title())
+    t = re.sub(r"\bMc([a-z])", lambda m: "Mc" + m.group(1).upper(), " ".join(str(legal_name or "").split()).title())
     return re.sub(r"(?<=\s)(And|Of|The)(?=\s)", lambda m: m.group(1).lower(), t)
 
 

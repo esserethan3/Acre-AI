@@ -1715,6 +1715,120 @@ def kept_outline(A) -> None:
           f"reader is: {held})")
 
 
+def property_report(A) -> None:
+    """The property report (propertyreport.py): a tract in plain words, of the public record alone. The workspace makes
+    it, its project's outside consultants read the same text, and nothing that is on file with the workspace is in it
+    (2026-12-30)."""
+    import present
+    from smoke_present import _mode
+    print("\nthe property report: of the public record alone, the same for whoever may read it")
+    ws = db.create_workspace(A._dbcon, "Customer R", "r@example.com", "R Admin", "r-password-1")
+    admin, stranger = signed_in(A, "r@example.com", "r-password-1"), TestClient(A.app)
+    want, tract = {"county": "bell", "apn": "DEMO-3"}, "/api/site/Bell/DEMO-3"
+    pid, other = (ok(admin.post("/api/projects", json={"name": n, "criteria_text": "300 acres in Bell County"}))["id"]
+                  for n in ("zqproject", "Another"))
+    ok(admin.post(f"/api/projects/{pid}/sites", json={"county": "Bell", "apn": "DEMO-3"}))
+    site = A.q1("select id from sites where project_id=?", (pid,))["id"]
+    people = {}
+    for who, role, on in (("analyst", "analyst", None), ("reads", "viewer", None), ("invited", "external", pid),
+                          ("elsewhere", "external", other)):
+        new = ok(admin.post("/api/team", json={"email": f"{who}.r@example.com", "role": role, "project_id": on}))
+        people[who] = signed_in(A, f"{who}.r@example.com", new["temporary_password"])
+        ok(people[who].post("/api/password", json={"password": f"{who}-password-1"}))
+    # what is on file with the workspace: a price, a note, a stage with its reason, a letter and its verified answer
+    ok(admin.post(tract + "/market", json={"kind": "asking", "price": 6_543_210, "date": "2026-10-01",
+                                           "source": "zqsheet"}))
+    ok(admin.patch(f"/api/sites/{site}", json={"note": "zqnote"}))
+    ok(admin.patch(f"/api/sites/{site}", json={"stage": "contacted", "reason": "zqreason"}))
+    rid = ok(admin.post(tract + "/requests", json={"kind": "power", "authority": "zqauthority", "question": "zq?",
+                                                   "body": "zqletter"}))["id"]
+    for d in ({"status": "requested"}, {"status": "received", "response": "zqresponse", "responded_by": "zqperson"},
+              {"status": "verified", "result": {"mw": 3217, "station": "zqstation"}}):
+        ok(admin.patch(f"/api/requests/{rid}", json=d))
+
+    demo = A.q1("select id, workspace_id from users where email=?", (A.DEMO_EMAIL,))
+    foreign = A.x("insert into sites (workspace_id, county, apn, stage, added_by, added, updated) "
+                  "values (?,'Bell','DEMO-3','identified',?,?,?)", (demo["workspace_id"], demo["id"], A.now(), A.now()))
+
+    def files() -> list[str]:
+        return sorted(os.listdir(A.REPORTS_DIR)) if os.path.isdir(A.REPORTS_DIR) else []
+    before = files()
+    refused = {what: c.post("/api/reports/property", json=d).status_code for what, c, d in (
+        ("a stranger", stranger, want), ("a viewer", people["reads"], want), ("a consultant", people["invited"], want),
+        ("no account", admin, {"county": "Bell"}), ("an unknown account", admin, {"county": "Bell", "apn": "NONE"}),
+        ("another's site", admin, {**want, "site_id": foreign}),
+        ("an unknown access", admin, {**want, "access": "public", "short": True}))}
+    check(refused == {"a stranger": 401, "a viewer": 403, "a consultant": 403, "no account": 400,
+                      "an unknown account": 404, "another's site": 404, "an unknown access": 400}
+          and files() == before and not A.q("select id from reports where workspace_id=?", (ws["id"],)),
+          f"the workspace's admins and analysts make it, of an account that the index holds, and what is refused "
+          f"leaves nothing behind ({refused})")
+    made = ok(people["analyst"].post("/api/reports/property", json={**want, "site_id": site, "access": "workspace"}))
+    row = A.q1("select * from reports where id=?", (made["id"],))
+    page, mark = (admin.get(made["url"] + form) for form in ("", ".md"))
+    text = page.text + mark.text
+    heads = ["The short version", "Who to call, in this order", "The tract", "Ground you can build on",
+             "The parcels around it, by size in acres", "What this report can't tell you",
+             "The full record, line by line"]
+    check(made["title"] == row["title"] == "Bell County DEMO-3 — property report" and row["kind"] == "property"
+          and [x["title"] for x in ok(admin.get("/api/reports"))["reports"]] == [made["title"]]
+          and all(h in page.text.replace("&#x27;", "'") and h in mark.text for h in heads)
+          and "Bell County, Texas" in page.text and "<script" not in page.text
+          and any("property report generated" in e["text"] for e in A.q(
+              "select text from site_events where site_id=?", (site,))),
+          f"it stands in the list as what it is, as a page and as Markdown ({len(page.text):,} and {len(mark.text):,} "
+          f"letters), and in the site's own history")
+    told = sorted(set(re.findall(r"\bzq\w*|6,?543,?210|3,?217|contacted", text)))
+    check(not told, f"  and of the price, the note, the stage and the answered letter on file it says nothing ({told})")
+    copy = row["guest_token"]
+    reads = {who: [c.get(f"/r/{t}{form}") for t in (row["token"], copy) for form in ("", ".md")]
+             for who, c in {**people, "stranger": stranger}.items()}
+    check(all([r.status_code for r in reads[who]] == [200] * 4 and [r.text for r in reads[who]]
+              == [page.text, mark.text] * 2 for who in ("analyst", "reads", "invited"))
+          and {who: {r.status_code for r in reads[who]} for who in ("elsewhere", "stranger")}
+          == {"elsewhere": {404}, "stranger": {401}}
+          and copy in people["invited"].get("/api/reports").text
+          and row["token"] not in people["invited"].get("/api/reports").text,
+          "  the project's consultants read the same words by either link, those of another project and strangers none "
+          f"({ {who: [r.status_code for r in v] for who, v in reads.items()} })")
+    printed = []
+
+    def prints(cmd, **_k):
+        printed.append(cmd[-1])
+        with open(cmd[-2].split("=", 1)[1], "wb") as fh:
+            fh.write(b"%PDF-1.4 made up")
+    with mock.patch.object(A, "CHROME", "x"), mock.patch.object(A.subprocess, "run", prints):
+        pdf = admin.get(made["url"] + ".pdf")
+    os.remove(row["path"][:-5] + ".md")                    # (its Markdown gone, no other memo stands in for it)
+    check(pdf.status_code == 200 and "property-report-Bell-DEMO-3.pdf" in pdf.headers["content-disposition"]
+          and printed == ["file://" + row["path"]] and admin.get(made["url"] + ".md").status_code == 404,
+          f"  it prints to a PDF under its own name, and a report without its Markdown is not written anew as another "
+          f"memo ({pdf.headers['content-disposition']})")
+    nowhere = {k: v for k, v in A.index_row("Bell", "DEMO-3").items() if not k.startswith(("location.", "geometry."))}
+    had = files()
+    with mock.patch.object(A, "index_row", lambda *_a: dict(nowhere)):
+        lost = admin.post("/api/reports/property", json=want)
+    check(lost.status_code == 400 and "no position is on file" in lost.json()["detail"] and files() == had,
+          f"  and of a tract that lies nowhere it says so, and writes nothing ({lost.text[:160]})")
+    with _mode("oilfield"):
+        shut = admin.post("/api/reports/property", json=want)
+        listed = {"oilfield": ok(admin.get("/api/reports"))["reports"]}
+    with _mode("developer"):
+        fact = ok(admin.post("/api/reports/property", json={**want, "short": True}))
+        listed["developer"] = ok(admin.get("/api/reports"))["reports"]
+    check(shut.status_code == 409 and present.NOT_PART in shut.json()["detail"] and listed["oilfield"] == []
+          and fact["title"] == "Bell County DEMO-3 — property fact report"
+          and "The full record, line by line" not in admin.get(fact["url"] + ".md").text
+          and [x["title"] for x in listed["developer"]] == [fact["title"]],
+          f"the oilfield presentation has none; the developer one makes a property fact report, here the short one "
+          f"without the full record, and lists that alone "
+          f"({shut.json()['detail']})")
+    ok(admin.delete(f"/api/reports/{made['id']}"))
+    check(not [f for f in files() if f.startswith((row["token"], copy))]
+          and admin.get(made["url"]).status_code == 404, "deleted, it is gone with its copy")
+    A.x("delete from sites where id=?", (foreign,))
+
+
 def main() -> None:
     numbers()
     make_index()
@@ -1949,6 +2063,7 @@ def main() -> None:
     rules_by_place(A)
     at_the_line(A)
     kept_outline(A)
+    property_report(A)
 
     print("\nall tenancy tests passed" if not _fails else f"\n{_fails} tenancy test(s) failed")
     sys.exit(1 if _fails else 0)

@@ -252,7 +252,7 @@
     <div class="hero"><div>
       <div class="up">${esc(s.county)} County · Texas</div><h1>Tract ${esc(s.apn)}</h1>
       <div class="mute">${fmt(o.acres, 1)} acres <span title="${esc(o.acres_basis || '')}">(${o.legal_acres != null ? 'appraisal district legal acreage' : 'mapped polygon'})</span>${o.acres_discrepancy_pct >= 10 ? ` <span class="warn">· mapped polygon ${fmt(o.polygon_acres, 1)} ac, ${fmt(o.acres_discrepancy_pct)}% apart</span>` : ''} · <span class="mono">${(o.lat || 0).toFixed(5)}, ${(o.lon || 0).toFixed(5)}</span> · ${esc(juris(o))}</div>
-      <div class="row" style="margin-top:14px"><button class="pri" id="btnReport">Fact memo</button><button id="btnProject">Add to project</button><a class="ul" style="padding:6px 8px" href="#/records/tract/${enc(s.county)}/${enc(s.apn)}">Land records</a><button id="btnCompare">${inCompare ? 'In compare tray ✓' : 'Compare'}</button>
+      <div class="row" style="margin-top:14px"><button class="pri" id="btnReport">Fact memo</button>${oil() ? '' : `<button id="btnProperty" title="${PROPERTY_REPORT}">Property report</button>`}<button id="btnProject">Add to project</button><a class="ul" style="padding:6px 8px" href="#/records/tract/${enc(s.county)}/${enc(s.apn)}">Land records</a><button id="btnCompare">${inCompare ? 'In compare tray ✓' : 'Compare'}</button>
         <select id="gisFmt" aria-label="GIS export format"><option value="geojson">GeoJSON</option><option value="kml">KML</option><option value="csv">CSV</option><option value="xlsx">Excel</option></select><button id="btnGis">Export</button></div>
       ${(s.pipeline || []).length ? `<div class="small" style="margin-top:10px">${s.pipeline.map(p => `In <a class="ul" href="#/project/${p.project_id}">${esc(p.project || 'saved sites')}</a>`).join('<br>')}</div>` : ''}
     </div></div>
@@ -322,6 +322,7 @@
     if (!keptBack(s)) { loadVerify(s, t); loadResearch(s, t); loadRoom(s); loadMarket(s); }
     $('#btnReport').onclick = press(async (own, b) => { b.textContent = 'Writing the memo…';
       try { const r = await api('/api/reports', {body: {county: s.county, apn: s.apn, site_id: (s.pipeline || [])[0]?.id, project_id: (s.pipeline || [])[0]?.project_id}}); toast(`Memo ready in ${r.seconds}s`); window.open(r.url, '_blank'); } finally { b.textContent = 'Fact memo'; } });
+    if ($('#btnProperty')) $('#btnProperty').onclick = press((own, b) => propertyReport(s, b));
     $('#btnProject').onclick = () => pickProject(async pid => { const r = await api(`/api/projects/${pid}/sites`, {body: {sites: [{county: s.county, apn: s.apn, how: 'site page'}]}}); toast(r.added ? 'Added to the project' : 'Already in that project'); }, null, own => own.done(() => {}, true));
     $('#btnCompare').onclick = () => { const l = store.get('compare', []); if (!l.some(x => x.county === s.county && x.apn === s.apn)) l.push({county: s.county, apn: s.apn}); store.set('compare', l.slice(-6)); location.hash = '#/compare'; };
     $('#btnGis').onclick = () => download('/api/export', {format: $('#gisFmt').value, rows: [{county: s.county, apn: s.apn, lon: s.lon, lat: s.lat, acres: s.acres, water_ccn: o.water_ccn, sewer_ccn: o.sewer_ccn, jurisdiction: juris(o), groundwater_district: o.gcd, aquifer: o.aquifer, electric_utility: o.electric_utility, highlights: (s.facts || []).slice(0, 8)}]}, `acre-${s.county}-${s.apn}`);

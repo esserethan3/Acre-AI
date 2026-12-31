@@ -3219,6 +3219,22 @@ started since the slot, it dispatches that source on `main` (`workflow_dispatch`
     notices and one county clerk's answer in the deed-records campaign, which was reported to Ethan and is Ethan's to
     answer. A narrower search shows that no other thread speaks of groundwater, a district, TCEQ or a records request. A
     control search found Lone Star's thread. Nothing was logged, drafted or sent.
+- *2026-12-30, a Wednesday:* one slot had fallen since the last check-in, the earthquakes at 11:17. It ran by its own
+  schedule as run 161 (id 52739332117, started 11:20), passed and opened #383, which Tuesday's merge of 01-05 takes.
+  Nothing was dispatched. The nightly tests run, 3882, started at 09:27 and passed. #214 and #216 stay open on the
+  question put to Ethan.
+  - *Freshness:* `water_freshness.py --check --as-of 2027-01-06` found five stores STALE, the four of 12-29 and
+    `flash_flood_risk.json`. The Texas Water Development Board's two map hosts, gis1.twdb.texas.gov and
+    gis2.twdb.texas.gov, answered their robots.txt with HTTP 404 on 12-29 and again today. That is no rule
+    (`robotsrule.py`), so the question of 2026-11-12 no longer holds the two stores that read them. Both were built by
+    hand at 17:52 UTC, in 12 and 7 requests: `flash_flood_risk.json` (83,551 cells, 12,149 pieces of risk area) and
+    `floodplain_practices.json` (254 counties, 1,219 cities). Every figure stands as it was read on 11-06. Four stay
+    STALE. FEMA's own site declined this machine on 12-29 (HTTP 403 on its robots.txt), so `nfip_communities.json`
+    waits, like the FracFocus download, for a person with a browser.
+  - *The mail:* every thread with mail since 12-29 was listed by its Gmail id, 51 of them, and none is among the
+    request and reply threads. The same 24 searches from 12-29 found nothing from an office, and a narrower search
+    finds groundwater, a district, TCEQ or a records request in one thread alone, the county clerk's answer of 12-29. A
+    control search found Lone Star's thread. Nothing was logged, drafted or sent.
 
 **No store goes STALE meanwhile.** `water_freshness.py --check --as-of` on the record as it stands:
 - 2026-11-14: drought and reservoirs;
@@ -6979,6 +6995,13 @@ record cites by hash is on `main`.
   UTC. The push that merged it ran the full job, run 3886 (id 52766552293), from 14:08 to 14:29 UTC: every suite and
   the type check passed, in 20.9 minutes against the 22.1 of run 3884. The ETL suite took 9.3 of them against 9.9, the
   portal's browser smoke 5.0 and the tenancy suite 1.5. The job ended 9.1 minutes inside its limit of 30.
+- *2026-12-30, #386:* each tract of 40 acres and more keeps its own outline, in the county's file, the index and
+  beside a lead, and an address leads to the tract that holds it, `34fb0382`. `checks.sh` passed in full, ending at
+  15:36 UTC, in 28.5 minutes and with 12,514 checks. Its smoke job, tests run 3887 (id 52782434432), passed every step
+  from 15:36 to 15:43 UTC, in 6.5 minutes, on its first attempt. #386 merged with a merge commit, `43b93b25`, at 15:50
+  UTC. The push that merged it ran the full job, run 3888 (id 52784819276), from 15:50 to 16:11 UTC: every suite and
+  the type check passed, in 21.3 minutes against the 20.9 of run 3886. The ETL suite took 9.2 of them against 9.3, the
+  portal's browser smoke 5.0 and the tenancy suite 1.5. The job ended 8.7 minutes inside its limit of 30.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

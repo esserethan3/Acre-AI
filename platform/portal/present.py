@@ -384,12 +384,20 @@ _OF_A_PIPELINE = [re.compile(p) for p in (
     r"; a pipeline is a tap to negotiate, not a service line\b")]
 
 
+def unscored(text: str) -> str:
+    """A line on the public records without what it says of the platform's own scores."""
+    for rx in _OF_THE_SCORES:
+        text = rx.sub("", text)
+    return text.removeprefix(" — ").removeprefix(" · ")
+
+
 def line(key: str, text: str) -> str | None:
     """A tract's line on the public records as the mode shows it, or None where it leaves the line out (the note
     above)."""
     if key in _LINES_OUT or (key in OILGAS_KEYS and not OILFIELD):
         return None
-    for rx in _OF_THE_SCORES + ([] if OILFIELD or key != "utilities" else _OF_A_PIPELINE):
+    text = unscored(text)
+    for rx in [] if OILFIELD or key != "utilities" else _OF_A_PIPELINE:
         text = rx.sub("", text)
     return text.removeprefix(" — ").removeprefix(" · ")
 
@@ -1002,6 +1010,7 @@ _ENDS = {"developer": ("property fact memo", "property fact packet", "county fac
          "oilfield": ("oilfield fact memo", "oilfield fact packet", "county oilfield brief",
                       "counties' oilfields compared")}
 FACT_MEMO, FACT_PACKET, FACT_BRIEF, FACT_COUNTIES = _ENDS["oilfield" if OILFIELD else "developer"]
+FACT_REPORT = "property fact report"                       # the developer presentation's (propertyreport.py)
 
 
 @functools.lru_cache(maxsize=4096)
@@ -1019,7 +1028,7 @@ def told_memos(rows: list[dict]) -> list[dict]:
     """The memos on file as the mode lists them: those that a presentation wrote (known by how their titles end), and in
     the developer one none of the oilfield one's; not one written with the scores, which a click on its title would
     open. Each keeps its title, whatever the words of a project or a tract in it."""
-    ends = _ENDS["developer"] + (_ENDS["oilfield"] if OILFIELD else ())
+    ends = (*_ENDS["developer"], FACT_REPORT, *(_ENDS["oilfield"] if OILFIELD else ()))
     return [r for r in rows if str(r.get("title") or "").endswith(ends)
             and (OILFIELD or not _with_the_lens(str(r.get("path") or "")))] if ON else rows
 
@@ -1877,7 +1886,15 @@ MEASURED = {"net_undefined_by_instrument": "net, which the rule does not define"
             "suitable_ossf_area": "of ground that suits a septic system",
             "net_excluding_creeks_and_row": "net of creeks and right-of-way",
             "net_useable_for_ossf": "net, usable for a septic system",
-            "net_useable_for_septic_defined": "net, usable for a septic system"}
+            "net_useable_for_septic_defined": "net, usable for a septic system",
+            "net_of_easements_water_structures_and_floodplain": "net of easements, water, structures and floodplain",
+            "net_of_row_easements_and_floodplain": "net of right-of-way, easements and floodplain",
+            "net_of_row_utility_drainage_easements_and_floodplain":
+                "net of right-of-way, utility and drainage easements and floodplain",
+            "net_usable_less_water_flood_and_easements": "net of water, floodplain and easements",
+            "net_useable_less_easements_row_and_floodways": "net of easements, right-of-way and floodways",
+            "usable_less_water_features_setback_easements_and_seeps":
+                "net of water, setbacks, easements and seeps"}
 
 
 def _where(r: dict) -> str | None:

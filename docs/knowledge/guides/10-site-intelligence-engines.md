@@ -52,6 +52,13 @@ page in the repository (copied into `extended/` as `ref-<name>.md`). Code: `plat
   oil and gas wells. A tract of 40 acres and more is measured from its outline on the first look, since the index holds
   it (guide 06). The other rows measure from the centroid: of 2,020 tracts of 500 acres and more, 89 have a leaking-tank
   release within half a mile of their line, and 30 of those were told of none within 2 km.
+- **Measured from the tract's own line, as plain data** (`tractfacts.py`, 2026-12-30): how much of the tract each mapped
+  area holds (a town, a water certificate, a district, an aquifer's zone) and how far the next one is; the nearest
+  roads, towns, schools and projects; the drillers' reports within half a mile, one and two; the neighbours' parcels by
+  size. The property report (guide 11) is written from it. A drawing whose rings cross is mended before it is cut, and
+  a share under a tenth of a percent is a touch, not a part. The passes' stamps, which the scores read, are taken at
+  the centre as before: of 2,020 tracts of 500 acres and more, 141 have land inside a water certificate that their
+  centre does not name.
 - **Oil and gas** (`oilgas.py`, `ref-oil-and-gas.md`): twelve RRC well and cleanup fields that had been measured and
   never shown, now on the `oil_gas` site line.
 - **Zoning authority** (`zoningauthority.py`, `ref-zoning-authority.md`): what a zoning read can and cannot tell you and

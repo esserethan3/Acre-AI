@@ -1,0 +1,43 @@
+EXCERPT. Passages of the rule named here, copied from the page that prints it. It is not the whole rule.
+
+Document:  30 Texas Administrative Code § 285.33, Criteria for Effluent Disposal Systems (parts on standard, low-
+           pressure, drip and surface systems)
+Served at: https://www.law.cornell.edu/regulations/texas/30-Tex-Admin-Code-SS-285-33
+Read on:   2026-12-29 (the Legal Information Institute's print of the Code: a web page of 82,950 bytes)
+sha256:    6bf49f562e17f8808fb737a4543c41d53e9fa9c61b7bb3c99c34740b5e1fcaf5 (of the page as served that day)
+Not here:  how each system is built and sized, mounds, evapotranspiration beds, and where treated water may not be
+           sprayed.
+
+(1) Absorptive drainfield. An absorptive drainfield shall only be used in suitable soil. There shall be two feet of
+suitable soil from the bottom of the excavation to either a restrictive horizon or to groundwater.
+
+[…]
+
+(i) The excavation shall be at least 18 inches deep but shall not exceed a depth of either three feet or six inches
+below the soil freeze depth, whichever is deeper.
+
+[…]
+
+(D) Lateral depth and vertical separation. All drainfield laterals shall be between 18 inches and three feet deep.
+There shall be a minimum vertical separation distance of one foot from the bottom of the excavation to a restrictive
+horizon, and a minimum vertical separation of two feet from the bottom of the excavation to groundwater.
+
+[…]
+
+(E) Vertical separation distance. There shall be a minimum of one foot of soil (with less than 60% gravel) between the
+pressure reducing emitter and groundwater and six inches between the pressure reducing emitter and solid rock, or
+fractured rock.
+
+[…]
+
+(2) Surface application systems. Surface application systems include those systems that spray treated effluent onto
+the ground.
+(A) Acceptable surface application areas. Land acceptable for surface application shall have a flat terrain (with less
+than or equal to 15% slope) and shall be covered with grasses, evergreen shrubs, bushes, trees, or landscaped beds
+containing mixed vegetation. There shall be nothing in the surface application area within ten feet of the sprinkler
+which would interfere with the uniform application of the effluent. Sloped land (with greater than 15%) may be
+acceptable if it is properly landscaped and terraced to minimize runoff.
+
+[…]
+
+(D) Effluent disinfection. Treated effluent must be disinfected before surface application.

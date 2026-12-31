@@ -281,6 +281,14 @@ def confirmed(o: dict, roll_acres) -> str | None:
     return None
 
 
+def own(o: dict | None, rec: dict) -> dict:
+    """The fields that hand a held outline to the rows that measure from the tract's own line (propertyline.py), where
+    its number or its acres tie it to this account; a neighbour's polygon is no line of this tract's."""
+    if not o or not o.get("rings") or not confirmed(o, rec.get("parcel.gross_acres")):
+        return {}
+    return {"geometry.rings": o["rings"], "geometry.rings_year": o.get("tax_year") or None}
+
+
 def facts(o: dict, roll_acres) -> list:
     """What the outline says, in the engine's voice.
 

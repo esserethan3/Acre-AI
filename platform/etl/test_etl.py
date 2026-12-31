@@ -29855,8 +29855,9 @@ check(_ndl1 is not None and _ndl1.startswith(
 check(_ndl2 is not None and "the nearest, NID TX00002 (owned privately, not named here)" in _ndl2
       and "; the nearest of high hazard potential, NID TX00001 (\"Fixture Lake Dam\"" in _ndl2
       and "the dictionary's words for a dam not rated: " + _ndm.CONDITION["Not Rated"] in _ndl2
-      and "Tr-Fixture Creek, 12 ft high and storing 60 acre-ft, completed 1965, of low hazard potential, its condition "
-          "not rated, last inspected 2024-11-19, with an Emergency Action Plan revised 2025-01-01, regulated" in _ndl2
+      and "147 m away on a tributary of Fixture Creek, 12 ft high and storing 60 acre-ft, completed 1965, of low "
+          "hazard potential, its condition not rated, last inspected 2024-11-19, with an Emergency Action Plan revised "
+          "2025-01-01, regulated" in _ndl2
       and "owner" not in _owner_text(_ndl1 + _ndl2),
       "  a privately owned dam is never named, and the nearest of high hazard potential follows when it is another; a "
       "plan's revision date names the plan where the record leaves blank whether one is prepared")
@@ -64184,6 +64185,7 @@ import landcost as _lc35
 import landscore as _ls35
 import landspec as _sp35
 import propertyline as _pl35
+import propertyreport as _pr35
 import score_to_db as _sd35
 import strategyscore as _sts35
 
@@ -64284,7 +64286,7 @@ _named35 |= set(re.findall(r"sources/[\w./-]+\.txt", json.dumps(_spec35["state_r
 for _p35 in ("large_load.yaml", "power_economics.yaml"):      # the papers on large loads and the grids (2026-12-30)
     with open(os.path.join(_REPO, "data", "ercot", _p35), encoding="utf-8") as _fh35:
         _named35 |= set(re.findall(r"sources/[\w./-]+\.txt", _fh35.read()))
-_named35 |= {r["excerpt"] for r in _pl35.RULES.values()}                          # and the laws a site line names
+_named35 |= {r["excerpt"] for m in (_pl35, _pr35) for r in m.RULES.values()}      # the laws a line or a report names
 _ex35 = sorted(os.path.relpath(p, _REPO) for p in _glob35.glob(os.path.join(_REPO, "sources", "*", "*.excerpt.txt")))
 for _p35 in _ex35:
     with open(os.path.join(_REPO, _p35), encoding="utf-8") as _fh35:
@@ -66614,6 +66616,1441 @@ with _mock41.patch.object(_lr41, "ROOT", os.path.join(_dir41, "desk")), _mock41.
 check([t["rings"] for t in _desk41] == [[_LAND41, _GAP41, _FAR41], [_FAR41]],
       "  and the records desk draws the county file's, every piece")
 _sh41.rmtree(_dir41, ignore_errors=True)
+
+
+# ---------------------------------------------------------------- the property report (2026-12-30)
+# One tract in plain words for somebody who develops land: propertyreport.py writes it, tractfacts.py measures it from
+# the tract's own line. Held here: the measuring, against drawings whose answers are known; that no row reads wrong on
+# a dozen made-up tracts all over the State; that what a row says of a law stands in the passage on file; and that no
+# line of the public record is lost between the rows and the appendix.
+import contextlib as _ctx42
+import html.parser as _hp42
+import io as _io42
+import tempfile as _tf42
+from unittest import mock as _mock42
+import duckdb as _dk42
+import numpy as _np42
+import shapely as _geo42
+import shapely.geometry
+import county_shapes as _cs42
+import landoverlay as _lo42
+import landtax as _lt42
+import nidams as _nd42
+import pointgrid as _pg42
+import propertyline as _pl42
+import propertyreport as _pr42
+import sitelines as _sl42
+import tractfacts as _tx42
+sys.path.insert(0, os.path.join(_REPO, "platform", "qa"))
+import report_words as _rw42
+
+print("\nthe property report: one tract in plain words, measured from its own line")
+_day42 = _rw42.on_the_day()                                # (the counties' rules as old as they were that day)
+_day42.__enter__()
+_square42, _geo42m, _PLACES42 = _rw42.square, _rw42.GEO, _rw42.PLACES
+_dir42 = _tf42.mkdtemp(prefix="report42-")
+_KX42, _KY42 = _pg42.local_m_per_deg(31.0)
+_H42 = (640 * _pl42.SQM_PER_ACRE) ** 0.5 / 2               # half a side of a square mile, in metres
+
+
+def _write42(rel, obj):
+    """A made-up file under the block's folder."""
+    path = os.path.join(_dir42, rel)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(obj, fh)
+    return path
+
+
+def _deg42(ring):
+    return [[-98.0 + x / _KX42, 31.0 + y / _KY42] for x, y in ring]
+
+
+def _box42(x0, y0, x1, y1):
+    return [(x0, y0), (x0, y1), (x1, y1), (x1, y0), (x0, y0)]
+
+
+def _area42(name, *polygons, box=True):
+    """A feature of a layer, drawn in metres about 31 north, 98 west: each polygon a list of rings."""
+    drawn = [[_deg42(ring) for ring in rings] for rings in polygons]
+    at = [p for rings in drawn for ring in rings for p in ring]
+    f = {"type": "Feature", "properties": {"NAME": name}, "geometry": {"type": "MultiPolygon", "coordinates": drawn}}
+    return {**f, "bbox": [min(p[0] for p in at), min(p[1] for p in at), max(p[0] for p in at),
+                          max(p[1] for p in at)]} if box else f
+
+
+# --- the areas of a map -------------------------------------------------------
+_T42 = _pl42.tract(_square42(31.0, -98.0, 640))
+_CUT42, _U42 = -0.4 * _H42, 2 * _H42 / 10                  # a line with three tenths of the tract west of it
+_CROSS42 = [(x * _U42 - _H42, y * _U42 - _H42) for x, y in ((-3, 2), (1, 7), (-1, 2), (-4, 8), (-3, 2))]
+_write42("over/made.geojson", {"type": "FeatureCollection", "features": [
+    _area42("Plot", [_box42(-200, -200, 200, 200)]),
+    _area42("West", [_box42(-300000, -300000, _CUT42, 300000)]),
+    _area42("East", [_box42(_CUT42, -300000, 300000, 0)]), _area42("East", [_box42(_CUT42, 0, 300000, 300000)]),
+    _area42("Ring", [_box42(-9000, -9000, 9000, 9000), _box42(-3000, -3000, 3000, 3000)]),
+    _area42("Hill", [_box42(-100, -100, 100, 100)], box=False),
+    _area42("Crossed", [_CROSS42]),
+    _area42("Far", [_box42(_H42 + 8000, -500, _H42 + 9000, 500)])]})
+_made42 = _lo42.Overlays(os.path.join(_dir42, "over"))
+with _mock42.patch.object(_tx42, "_ov", lambda: _made42):
+    _over42 = [(a.p["NAME"], round(a.share, 3)) for a in _tx42.areas(_T42, "made", 0, "NAME")]
+    _near42 = {a.p["NAME"]: round(a.m) for a in _tx42.areas(_T42, "made", 6, "NAME") if not a.share}
+    _loose42 = len(_tx42.areas(_T42, "made", 6))
+    _dot42 = [(a.p["NAME"], a.share, a.m) for a in _tx42.areas(
+        _pl42.tract({"location.lat": 31.0, "location.lon": -98.0}), "made", 0, "NAME")]
+_sliver42 = round(_geo42.make_valid(_geo42.Polygon(_CROSS42)).intersection(_geo42.box(-_H42, -_H42, _H42, _H42)).area
+                  / (2 * _H42) ** 2, 3)
+check(_over42 == [("East", 0.7), ("West", 0.3), ("Plot", 0.062), ("Hill", 0.015), ("Crossed", _sliver42)]
+      and _sliver42 == 0.006,
+      "an area of a map is told with its share of the tract, one drawn in two pieces once, and one whose line crosses "
+      f"itself by the land it holds ({_over42})")
+check(_near42 == {"Ring": round(3000 - _H42), "Far": 8000} and _loose42 == 8,
+      f"  and one beside the tract by the metres from its line, a hole being no land of it ({_near42})")
+check(_dot42 == [("Plot", 1.0, 0.0), ("East", 1.0, 0.0), ("Hill", 1.0, 0.0)],
+      f"  a tract that is on file as a point alone lies wholly in what holds the point ({_dot42})")
+_grid42, _wide42, _unboxed42 = _made42._index("made")
+check((_wide42, _unboxed42) == ([1, 2, 3], [5]) and 0 < len(_grid42) < 60
+      and [p["NAME"] for p in _made42.hits(31.0, -98.0, "made")] == ["Plot", "East", "Hill"]
+      and [f["properties"]["NAME"] for f in _made42.near(31.0, -98.0, "made", 0.001, 0.001)] == [
+          "Plot", "East", "East", "Ring", "Hill"],
+      "  a point is looked up in the few areas of its cell and in those too wide for the cells, in the order they are "
+      f"filed ({len(_grid42)} cells)")
+_real42, _off42 = _lo42.Overlays(), []
+for _name42 in ("critical_habitat", "aquifers", "water_districts"):
+    for _k42 in range(24):
+        _la42, _lo_42 = 26.5 + 0.41 * _k42 % 9.5, -105.5 + 0.73 * _k42 % 11.5
+        _want42 = [f["properties"] for f in _real42._features(_name42) if f.get("geometry")
+                   and _lo42._bbox_ok(_lo_42, _la42, f.get("bbox")) and _lo42._holds(_lo_42, _la42, f["geometry"])]
+        if _real42.hits(_la42, _lo_42, _name42) != _want42:
+            _off42.append((_name42, _la42, _lo_42))
+check(not _off42 and sum(map(len, _real42._index("critical_habitat")[0].values())) < 20000,
+      f"  as when every area of the map is asked, for the State's own layers ({_off42 or '72 places'})")
+del _real42
+
+# --- lines, points and counts -------------------------------------------------
+_line42 = lambda name, *pts: {"type": "Feature", "properties": {"NAME": name},
+                              "geometry": {"type": "LineString", "coordinates": _deg42(pts)}}
+_point42 = lambda x, y, **p: {"type": "Feature", "properties": p,
+                              "geometry": {"type": "Point", "coordinates": _deg42([(x, y)])[0]}}
+_write42("facilities/ways.geojson", {"features": [
+    _line42("A", (_H42 + 1000, -50000), (_H42 + 1000, 50000)), _line42("A", (_H42 + 300, 0), (_H42 + 400, 10)),
+    _line42("B", (-9000, 0), (9000, 0)), _line42("hidden", (0, 0), (10, 10)),
+    _line42("C", (0, _H42 + 5000), (100, _H42 + 5000))]})
+_write42("facilities/spots.geojson", {"features": [
+    _point42(0, _H42 + 700, KIND="school", NAME="near"), _point42(0, 0, KIND="school", NAME="on it"),
+    _point42(5, 5, KIND="fire", NAME="fire"), _point42(_H42 + 3300, 0, KIND="school", NAME="too far"),
+    {"type": "Feature", "properties": {"KIND": "school"}, "geometry": {"type": "Point", "coordinates": [0, 0]}}]})
+_write42("facilities/aadt.geojson", {"features": [
+    _point42(_H42 + 900, 0, ROAD="FM 1", AADT=900, YEAR=2025),
+    _point42(_H42 + 200, 0, ROAD="FM 1", AADT=1200, YEAR=2025, AADT10=600, AADT19=300),
+    _point42(0, 0, ROAD="FM 2", AADT=None, YEAR=2025), _point42(0, _H42 + 400, ROAD=" FM 3 ", AADT=50, YEAR=2024),
+    _point42(0, 9, ROAD=None, AADT=70, YEAR=2025)]})
+with _mock42.patch.object(_tx42, "FACILITIES", os.path.join(_dir42, "facilities")):
+    _tx42._file.cache_clear(), _tx42._spots.cache_clear()
+    _ways42 = _tx42.lines(_T42, "ways", 2, lambda p: p["NAME"] if p["NAME"] != "hidden" else None)
+    _spots42 = [(round(m), p["NAME"]) for m, p in _tx42.places(_T42, "spots", 2, "school")]
+    _counts42 = _tx42.traffic(_T42, 1)
+    _none42 = (_tx42.lines(_T42, "nowhere", 2, str), _tx42.places(_T42, "nowhere", 2))
+_tx42._file.cache_clear(), _tx42._spots.cache_clear()
+check({k: round(v) for k, v in _ways42.items()} == {"B": 0, "A": 300} and list(_ways42) == ["B", "A"]
+      and _spots42 == [(0, "on it"), (700, "near")] and _none42 == ({}, []),
+      f"a road and a place by the metres from the line, nearest first ({_ways42}, {_spots42})")
+check([(c["road"], round(c["m"]), c["now"], c["before"][10], c["before"][19]) for c in _counts42] == [
+          ("FM 1", 200, 1200, 600, 300), ("FM 3", 400, 50, None, None)],
+      f"  a road's traffic by its nearest counting spot, a spot without a count or a road left out ({_counts42})")
+
+
+class _Kept42:
+    """Made-up drillers' reports of one county, as sdrwell holds them."""
+    def __init__(self, *rows):
+        self.rows = rows
+        kx, ky = _KX42, _KY42
+        self.pts = _pg42.Points(_np42.array([31.0 + y / ky for _t, _x, y, _r in rows]),
+                                _np42.array([-98.0 + x / kx for _t, x, _y, _r in rows]),
+                                lambda i: {"tn": rows[i][0], "lat": 31.0 + rows[i][2] / ky,
+                                           "lon": -98.0 + rows[i][1] / kx})
+
+    def many(self, keys):
+        return {k: next(r for t, _x, _y, r in self.rows if str(t) == k) for k in keys}
+
+
+_well42 = lambda depth, gpm=None, water=None: {
+    "borehole": [{"bottom_ft": 10}, {"bottom_ft": depth}], "tests": [] if gpm is None else [{"gpm": 0.0}, gpm],
+    "levels": [{"date": "2001-01-01", "ft": 999}, {"date": "2019-01-01", "ft": water}] if water else []}
+_shards42 = {"Here": _Kept42((0, 0, 0, _well42(8, None, 5)),  # (a boring that never supplied water, at the middle)
+                             (1, 9, 0, _well42(400, {"gpm": 8.0}, 100)), (2, 50, 0, _well42(300, {"gpm": 0.0})),
+                             (3, _H42 + 500, 0, _well42(200, {"gpm_low": 10, "gpm_high": 14}, 120)),
+                             (4, _H42 + 900, 0, _well42(600)), (5, _H42 + 9000, 0, _well42(50, {"gpm": 500.0}))),
+             "Next": _Kept42((3, _H42 + 500, 0, _well42(200, {"gpm_low": 10, "gpm_high": 14}, 120)),
+                             (6, 0, _H42 + 1700, _well42(100, {"gpm": 30.0}, 80)))}
+_shard42 = lambda c: (_shards42[c].pts, None, _shards42[c]) if c in _shards42 else ([], {}, None)
+with _mock42.patch.object(_tx42.sdrwell, "_candidates", lambda *a: ["Here", "Next", "Empty"]), \
+        _mock42.patch.object(_tx42.sdrwell, "_shard", _shard42):
+    _wells42 = _tx42.wells(_T42, "Here") or {}
+_said42w = [(b["miles"], b["reports"], b["tested"], b["dry"], b["depth_ft"] and b["depth_ft"].half,
+             b["gpm"] and b["gpm"].half, b["water_ft"] and b["water_ft"].half) for b in _wells42.get("bands") or []]
+check(_said42w == [(0.0, 3, 1, 1, 400, 8.0, 100), (0.5, 4, 2, 1, 300, 10.0, 110), (1.0, 5, 2, 1, 300, 10.0, 110),
+                  (2.0, 6, 3, 1, 200, 12.0, 100)]
+      and {k: v for k, v in _wells42["middle"].items() if k != "m"} == {"tracking": "1", "depth_ft": 400, "gpm": 8.0},
+      "wells by distance from the line, one that two counties file once, a dry one no yield of none, a test's range by "
+      f"its middle, and a boring without a test tells nothing of water ({_said42w})")
+_shards42["Empty"] = _Kept42((9, 0, 0, {"tests": [{"gpm": 5.0}],           # and two that file one end of a range alone
+                                        "levels": [{"date": "2001-01-01", "ft": 40}, {"date": "2020-01-01", "ft": 0},
+                                                   {"date": "2021-01-01", "ft": None}]}),
+                             (8, 0, 9, {"tests": [{"gpm_low": 70}]}), (7, 0, 9, {"tests": [{"gpm_high": 90}]}))
+with _mock42.patch.object(_tx42.sdrwell, "_candidates", lambda *a: ["Empty"]), \
+        _mock42.patch.object(_tx42.sdrwell, "_shard", _shard42):
+    _shallow42 = _tx42.wells(_T42, "Empty") or {}
+check(_shallow42["middle"] is None and _shallow42["bands"][0]["depth_ft"] is None
+      and _shallow42["bands"][0]["gpm"].high == 5.0 and _shallow42["bands"][0]["reports"] == 3
+      and _shallow42["bands"][0]["water_ft"] == (1, 40, 40, 40, 40, 40),
+      "  and where no report tells a depth there is none to tell, nor is a level filed as zero one "
+      f"({_shallow42['bands'][0]})")
+_sp42 = _tx42.spread([1, 2, 3, 4, 100])
+check(_sp42 == (5, 1, 1.5, 3, 52.0, 100) and _tx42.spread([7]) == (1, 7, 7, 7, 7, 7) and _tx42.spread([]) is None,
+      f"  the middle half of them, and not the mean ({_sp42})")
+
+# --- the parcels around -------------------------------------------------------
+_plots42 = {"T-1": (0, 0, 640, _box42(-_H42, -_H42, _H42, _H42)),              # the tract itself
+            "T-2": (0, 0, 100, _box42(-300, -300, 300, 374)),                  # its land under a second account
+            "home": (0, 0, 1, None),                                           # a homestead inside it
+            "east": (_H42 + 620, 0, 300, _box42(_H42 + 20, -500, _H42 + 1220, 512)),        # beyond a road
+            "long": (_H42 + 1100, 0, 44, _box42(_H42 + 100, -45, _H42 + 2100, 45)),         # its middle far off
+            "lot": (_H42 + 200, 0, 0.5, None),
+            "farm": (0, -_H42 - 1500, 60, _box42(-250, -_H42 - 1990, 250, -_H42 - 1000)),
+            "fence": (-_H42 - 300, 0, 80, _box42(-_H42 - 600, -270, -_H42 + 4, 270)),      # its line strays over ours
+            "partly": (0, _H42 + 10, 12, _box42(-110, _H42 - 100, 110, _H42 + 120)),        # 45 percent of it on ours
+            "next": (0, _H42 + 1400, 4, None),
+            "far": (0, _H42 + 1700, 3, None), "none": (_H42 + 100, 0, 0, None)}
+_con42 = _dk42.connect()
+_con42.execute('create table p (apn varchar, "parcel.gross_acres" double, "location.lat" double, '
+               '"location.lon" double, rings varchar)')
+_con42.executemany("insert into p values (?, ?, ?, ?, ?)", [
+    (k, a, 31.0 + y / _KY42, -98.0 + x / _KX42, json.dumps([_deg42(g)]) if g else None)
+    for k, (x, y, a, g) in _plots42.items()])
+_file42 = os.path.join(_dir42, "Burnet.parquet")
+_con42.execute(f"copy p to '{_file42}' (format parquet)")
+_con42.execute(f"copy (select * exclude rings from p) to '{_dir42}/Older.parquet' (format parquet)")
+_rows42, _lined42 = _tx42.parcels(_con42, [_file42], _T42, 1.0, "T-1")
+_around42 = _tx42.neighbours(_T42, _rows42)
+check(sorted(r["acres"] for r in _rows42) == [0.5, 1, 4, 12, 44, 60, 80, 100, 300] and _lined42
+      and [(b["n"], b["by_size"], b["half_under"]) for b in _around42["bands"]] == [
+          (5, [1, 0, 0, 0, 2, 1, 1], 44.0), (7, [1, 0, 1, 0, 2, 2, 1], 44.0)]
+      and _around42["touching"] == [300.0, 80.0, 12.0],
+      "the neighbours by size and by their own line: not the tract, nor its land under a second account, nor "
+      "a homestead inside it; one whose line strays over ours is one, and a long one counts where its line "
+      f"comes near ({_around42})")
+_edges42 = [{"acres": a, "lat": 31.0 + (_H42 + 90) / _KY42, "lon": -98.0} for a in (
+    0.99, 1, 1.99, 2, 4.99, 5, 9.99, 10, 49.9, 50, 199.9, 200, 5000)]
+check(_tx42.neighbours(_T42, _edges42)["bands"][0]["by_size"] == [1, 2, 2, 2, 2, 2, 2]
+      and _tx42.neighbours(_T42, [])["bands"][0] == {"miles": 0.25, "n": 0, "half_under": None, "by_size": [0] * 7}
+      and _tx42.OUTLINED_ACRES == __import__("stratmap_convert").OUTLINE_ACRES,
+      "  a class begins at its lower end, and the index is taken to hold the outlines that the converter keeps")
+check(_tx42.parcels(_con42, [f"{_dir42}/Older.parquet"], _T42, 1.0, "T-1")[1] is False,
+      "  and an index without outlines says so")
+check(_tx42.counties(_pl42.tract(_square42(30.75, -98.18, 640)))[:1] == ["Burnet"]
+      and set(_tx42.counties(_pl42.tract(_square42(30.6, -98.42, 5000)), 1.0)) == {"Burnet", "Llano"}
+      and _pr42.files_near(_dir42, _square42(31.0, -98.0, 640)) == [_file42],
+      "the counties within reach of the tract, whose files of the index are asked "
+      f"({_tx42.counties(_pl42.tract(_square42(30.6, -98.42, 5000)), 1.0)})")
+_whole42c = _tx42.whole_county("electric_territories", "Burnet")
+check("Pedernales Electric Coop" in " ".join(_whole42c)
+      and not _tx42.whole_county("electric_territories", "No Such County")
+      and any("Oncor" in n for n in _tx42.whole_county("electric_territories", "Dallas"))
+      and not any("Oncor" in n for n in _tx42.whole_county("electric_territories", "Rusk")),   # 65 percent of it
+      f"a map drawn by whole counties is known for one, and a part of a county for no whole one ({sorted(_whole42c)})")
+
+# --- the words ----------------------------------------------------------------
+check([_pr42.way(m) for m in (0.5, 48, 300, 330, 1600, 1700, 25700)] == [
+          "10 feet", "160 feet", "980 feet", "0.2 mile", "1 mile", "1.1 miles", "16 miles"]
+      and [_pr42.acres(v) for v in (0.5, 1, 1.004, 2, 0.44, 3870.834)] == [
+          "half an acre", "1 acre", "1 acre", "2 acres", "0.44 acres", "3,870.8 acres"]
+      and [_pr42.about(v) for v in (0.253, 0.3, 1.04, 7.77, 640.4)] == [
+          "a quarter of an acre", "0.3 acres", "1 acre", "7.8 acres", "640 acres"]
+      and [_pr42.pct(x) for x in (0.0004, 0.031, 0.5, 0.99951, 1)] == [
+          "less than 0.1 percent", "3.1 percent", "50 percent", "100 percent", "100 percent"]
+      and [_pr42.some(k, "foot", "feet") for k in (0, 1, 2, 12)] == ["no feet", "one foot", "two feet", "12 feet"]
+      and [_pr42.listed(x) for x in ([], ["a"], ["a", "b"], ["a", "b", "c"])] == ["", "a", "a and b", "a, b and c"]
+      and _pr42.date("2026-07-05") == "July 5, 2026" and _pr42.month("2026-11-07") == "Nov. 2026"
+      and _pr42.src("TCEQ", day="2026-11-07") == "TCEQ, read Nov. 2026" and _pr42.src("TCEQ") == "TCEQ",
+      "distances, acres, shares, counts and days are written as a person says them")
+_titles42 = {
+    "Liberty County Subdivision and Development Regulations (revised August 2026)": None,
+    "Austin County Subdivision and Development Regulations, Volume I (effective 2025-12-22), with the Court Order "
+    "Adopting Rules of Austin County for On-Site Sewage Facilities (2007)":
+        "Austin County Subdivision and Development Regulations, Volume I (effective Dec. 22, 2025)",
+    "Goliad County Subdivision Regulations (text authored 2011, modified 2013); Goliad County Subdivision Road Specs":
+        "Goliad County Subdivision Regulations",
+    "Collin County Subdivision Regulations (approved 2026-10-05, Court Order 2026-1138-10-05)":
+        "Collin County Subdivision Regulations (approved Oct. 5, 2026)",
+    "ANRA TCEQ-Approved OSSF Order (approved 2021-11-09)": "ANRA TCEQ-Approved Septic Order (approved Nov. 9, 2021)"}
+_told42 = {k: _pr42._title(k) for k in _titles42}
+check(all(_told42[k] == (v or k) for k, v in _titles42.items()) and _pr42._title(None) is _pr42._title("") is None,
+      "  a rule book is named once, by its name and its day and without our remarks on the file "
+      f"({list(_told42.values())})")
+import strategyscore as _ss42
+_every42 = [(c["name"], t) for c in _ss42._spec()["counties"]
+            if (t := _pr42._title((c.get("platting") or {}).get("document_title")))]
+_wrong42 = [(c, t) for c, t in _every42 if t.count("(") != t.count(")")
+            or re.search(r"\d{4}-\d\d-\d\d|;|\s\s|\bscan|served", t)]
+check(not _wrong42 and len(_every42) > 130, f"  every county's too ({_wrong42[:3] or len(_every42)})")
+_brief42 = _pr42._brief("Wells of 25 gallons a minute or less stand 50 feet from the property line (Rule 5.2(a)); a "
+                        "larger one stands two feet for each gallon (Table 1); no variance")
+check(_brief42 == ("Wells of 25 gallons a minute or less stand 50 feet from the property line", True)
+      and _pr42._brief("No spacing — the district sets it.") == ("No spacing, the district sets it", False),
+      f"  a district's rule is shortened at a clause's end, its section numbers left out ({_brief42})")
+_rivers42 = {"Tr-Lake Ray Hubbard": "on a tributary of Lake Ray Hubbard", "Off Ch-Cedar Creek": "beside Cedar Creek",
+             "Trinity River": "on the Trinity River", "TR": "on a small stream without a name",
+             "Cedar Cr": "on Cedar Creek", "Un-Named Trib of the Brazos River": "on a tributary of the Brazos River",
+             "Unnammed Tributary of Reddig Creek": "on a tributary of Reddig Creek",
+             "Red Draw Tributary of Beals Creek": "on Red Draw", "Barnard Draw-Tr Cuthand Creek": "on Barnard Draw",
+             "Tributary of Lewis Tributary 14": "on a tributary of Lewis Tributary 14",
+             "West Tr-Oaks Creek": "on a tributary of Oaks Creek", "Off-Chanel": None,
+             "Tr- of Wells Creek": "on a tributary of Wells Creek",
+             "Off-Channel (Adjacent To Third Creek)": "beside Third Creek",
+             "Tr-S Fk Little Wichita R": "on a tributary of the S Fork Little Wichita River",
+             "dickeys branch": "on Dickeys Branch", "": None, "None": None, "N/A - Off Ch": None}
+_as42 = {k: _nd42.stream(k) for k in _rivers42}
+check(_as42 == _rivers42, f"  the dam register's shorthand is read ({dict(_as42.items() - _rivers42.items())})")
+import gcdnames as _gn42
+check(_gn42.spelled("MCMULLEN  GROUNDWATER CONSERVATION  DISTRICT") == "McMullen Groundwater Conservation District"
+      and _pr42.present.unscored("hail in 2020; not on the price card · 3 lots") == "hail in 2020 · 3 lots"
+      and _pr42.present.unscored("growth 71/100 · 2,100 permits") == "2,100 permits",
+      "  a district's name loses its double blanks, a line what it says of our own scores")
+
+# --- the reports --------------------------------------------------------------
+_PRIVATE42 = {"_owner": "ZZPRIVATE ONE", "_situs": "ZZPRIVATE TWO", "_legal": "ZZPRIVATE THREE",
+              "parcel.owner_name": "ZZPRIVATE FOUR", "roll.owner": "ZZPRIVATE FIVE", "parcel.asking_price": 77777777,
+              "readiness": 98.7654, "score": 91.2345}
+_BAD42 = [(k, re.compile(p)) for k, p in {
+    "a value of ours": r"\bnan\b|\binf\b|\\u|\bTrue\b|\bFalse\b|(?:[a-z,:(] |\()None\b", "a double blank": r"  ",
+    "an address": r"https?://", "a blank before a stop": r" [,.;:](?: |$)",
+    "empty brackets": r"\(\s*\)|\[\]|[{}]|</?\w+>", "two stops": r"(?<!\.)\.\.(?!\.)|\.,|,,|;\.|:\.",
+    "a plural of one": r"(?<![\d,.])1 (?:acres|miles|wells|months|days|lots|homes|people|feet)\b"
+                       r"|\bone (?:acres|wells|months|days|lots|homes|people|districts|parcels|buildings|dams)\b",
+    "nought of it": r"(?<![\d.,])0 (?:feet|miles?|acres|percent)\b", "'s's": r"'s's|s's ",
+    "a for an": r"\ba [aeio]\w+(?<!\bone)|\ban [bcdfgjklmnpqrstvwxyz]\w+",
+    "a score": r"\bACRE's\b|price card|\breadiness\b|\bpencils?\b|\bverdict\b|\bscores?\b(?! of \d+ out of 100)"
+    }.items()]
+
+
+class _Facts42(_pr42.Facts):
+    """The facts of the report last built: which lines of the public record its rows tell, and its lots."""
+    last: "_Facts42"
+
+    def __init__(self, *a):
+        super().__init__(*a)
+        type(self).last = self
+
+
+def _report42(county, rec, more=False, geo=None):
+    with _mock42.patch.object(_pr42, "Facts", _Facts42), _ctx42.redirect_stdout(_io42.StringIO()):
+        return _pr42.build(rec, county, "R-1", geo, today="2026-12-30", more=more)
+
+
+def _said42(r):
+    """Every text of a report, with its place in it."""
+    out = [("place", r.place), ("short", r.short), *(("helps", x) for x in r.helps), *(("hurts", x) for x in r.hurts),
+           *((f"call {who}", what) for who, what in r.calls), *((f"unknown {a}", b) for a, b in r.unknown)]
+    for t in [r.lots] if r.lots else []:
+        out += [("lots", str(c)) for row in t.rows for c in row] + [("lots", t.note)]
+    for s in r.sections:
+        out.append((s.title, s.means))
+        for x in s.parts:
+            out += ([(f"{s.title} / {x.item}", x.says)] if isinstance(x, _pr42.Row) else
+                    [(f"{s.title} / {x.title}", str(c)) for row in x.rows for c in row] + [(s.title, x.note)])
+    return out
+
+
+def _row42(county, item):
+    """What the report's first row of this name says; '' without one."""
+    return next((x.says for s in _reports42[county].sections for x in s.parts
+                 if isinstance(x, _pr42.Row) and x.item == item), "")
+
+
+_reports42, _facts42, _faults42 = {}, {}, []
+for _county42 in _PLACES42:
+    _reports42[_county42] = _r42 = _report42(_county42, _rw42.record(_county42, **_PRIVATE42), _county42 == "Burnet")
+    _facts42[_county42] = _Facts42.last
+    for _where42, _text42 in _said42(_r42):
+        _faults42 += [(_county42, _where42, k, _text42[max(0, m.start() - 40):m.end() + 40]) for k, p in _BAD42
+                      if (m := p.search(_text42))]
+    for _s42 in _r42.sections:
+        for _x42 in _s42.parts:
+            if isinstance(_x42, _pr42.Row) and not (_x42.source and _x42.says):
+                _faults42.append((_county42, _s42.title, "no source", _x42.item))
+            if isinstance(_x42, _pr42.Table) and any(len(q) != len(_x42.head) for q in _x42.rows):
+                _faults42.append((_county42, _s42.title, "a table's cells", _x42.title))
+check(not _faults42 and min(len(r.sections) for r in _reports42.values()) >= 17,
+      "twelve tracts from the Gulf to El Paso: every row names its source and none reads wrong "
+      f"({_faults42[:4] or [len(r.sections) for r in _reports42.values()]})")
+_src42 = {x.item: x.source for s in _reports42["Burnet"].sections for x in s.parts if isinstance(x, _pr42.Row)}
+check(_src42["Superfund sites"].startswith("EPA and TCEQ, read") and _src42["Leaking tanks"].startswith("TCEQ, read"),
+      f"  the Superfund row, measured to the boundary that EPA draws, names EPA too ({_src42['Superfund sites']})")
+_money42 = {w.split(" / ")[-1] for r in _reports42.values() for w, t in _said42(r) if "$" in t}
+check(_money42 == {"Fee", "Its fees", "Its tax", "Tax rate", "On the tax roll", "What is on it", "Homes in the county"},
+      "  the dollars in one are fees, taxes, the tax roll's figures and what the Census says of homes, never a "
+      f"price ({sorted(_money42)})")
+_all42 = "".join(_pr42.html(r) + _pr42.markdown(r) for r in _reports42.values())
+check(not re.search(r"ZZPRIVATE|77,?777,?777|98\.7\d|91\.23", _all42) and _reports42["Burnet"].more,
+      "  nor does one hold an owner, a situs, a legal description, an asking price or a score of ours")
+check(all(f.told <= set(_sl42.LINES) for f in _facts42.values()),
+      "  the lines of the public record that its rows tell are lines there are "
+      f"({sorted(set().union(*(f.told for f in _facts42.values())) - set(_sl42.LINES))})")
+_f42 = _facts42["Burnet"]
+_speak42 = {k.replace("_", " ") for k, line in _sl42.LINES.items()
+            if k not in _f42.told and _pr42.present.unscored(line(_f42.rec) or "")}
+_there42 = {k for k, _line in _reports42["Burnet"].more}
+check(_speak42 <= _there42 and len(_f42.told) >= 20 and len(_speak42) > 40,
+      f"  and every other line that speaks stands whole at the end ({len(_f42.told)} told in rows, {len(_speak42)} at "
+      f"the end; missing: {sorted(_speak42 - _there42)})")
+
+# --- what the rows say of the rules -------------------------------------------
+_FOR42 = ("Outside every city, so no city zoning or city platting.", "Only 31.2 acres of floodplain.",
+          "Long frontage: 13,503 feet on one public road.")
+_AGAINST42 = ("The groundwater district wants 2 acres for each lot with its own well.",
+              "About half of the ground is steeper than 15 percent.",
+              "A second permit, from the river authority, on top of the county's plat.",
+              "A cemetery is mapped on the tract.", "No sewer service.",
+              "If it is taxed as open space, turning it into lots brings a bill for three years of saved taxes.")
+_sample42 = _report42("Burnet", _square42(*_rw42.SAMPLE[1:]), geo=_geo42m)
+_sf42 = _Facts42.last
+_lots42 = [(size, k, round(road)) for size, k, road, _says in _sf42.lots.rows]
+check(_lots42 == [(0.5, 2513, 61), (1.0, 1455, 50), (2.0, 797, 38), (5.0, 344, 26), (10.0, 178, 19)],
+      f"the lots and the miles of road of the sample tract, as counted by hand on 1,934.9 usable acres ({_lots42})")
+_why42 = [x[3] for x in _sample42.lots.rows] if _sample42.lots else []
+check(len(_why42) == 5 and "Only with public water" in _why42[0] and "The groundwater district says no" in _why42[1]
+      and "Meets the rules" in _why42[2] and _sample42.lots.mark == 2 and "need no plat at all" in _why42[4],
+      "  each size with what the rules say to it: here the groundwater district asks two acres "
+      f"of a well ({_why42[:3]})")
+_ranked42 = [sorted(x, key=lambda y: -y[0]) for x in (_sf42.helps, _sf42.hurts)]
+_sure42 = [[(w, t) for w, t in said if t in kept] for said, kept in zip(_ranked42, (_FOR42, _AGAINST42), strict=True)]
+check(_sure42 == [[(8, _FOR42[0]), (6, _FOR42[1]), (6, _FOR42[2])], [(8, _AGAINST42[0]), (7, _AGAINST42[1]), (
+          6, _AGAINST42[2]), (6, _AGAINST42[3]), (3, _AGAINST42[4]), (2, _AGAINST42[5])]]
+      and [_sample42.helps, _sample42.hurts] == [[t for _w, t in said][:6] for said in _ranked42],
+      f"  what speaks for the tract and what against it, the weightiest first and six at most ({_sure42})")
+_ground42 = {x.item: x.says for s in _sample42.sections for x in s.parts if isinstance(x, _pr42.Row)}
+check(_ground42["Floodplain"].startswith("31.2 acres in FEMA's 100-year floodplain.")
+      and _ground42["Steep ground"] == "1,913 acres steeper than 15 percent."
+      and _ground42["Usable acres"].startswith("1,934.9 acres, 50 percent of the tract.")
+      and "13,503" in " ".join(t for _w, t in _said42(_sample42)) and "on RM 1174 in" in _sample42.place
+      and "Nobody has measured" in _reports42["Burnet"].lots.note and "Nobody has measured" not in _sample42.lots.note
+      and "about 25 percent" in _row42("Burnet", "Floodplain"),
+      f"  the ground as measured inside the line, and where nobody has measured it the row says so ({_sample42.place})")
+# --- every sentence -------------------------------------------------------------
+_told42 = _rw42.lines({**_reports42, _rw42.MEASURED: _sample42})
+_off42 = _rw42.differ(_told42)
+check(not _off42 and len(_told42) > 1000 and "ZZPRIVATE" not in "".join(_told42),
+      "every row, reason, call and question of the thirteen reads as platform/qa/report_words.txt keeps it "
+      f"({len(_told42)} lines; {len(_off42)} differ, all shown by python3 platform/qa/report_words.py: "
+      f"{' // '.join(x[:200] for x in _off42[:4])})")
+_words42 = _write42("words.txt", "")
+with open(_words42, "w", encoding="utf-8") as _fh42:
+    _fh42.write(_rw42.HEAD + "\n".join([*_told42[:5], *_told42[6:40], "Hays: An old line.", *_told42[40:]]) + "\n")
+_seen42 = [(x[0], x.split(" | ", 1)[1]) for x in _rw42.differ(_told42, _words42)]
+check(_seen42 == [("+", _told42[5]), ("-", "Hays: An old line.")],
+      f"  a line that is new and one that is gone are both told ({_seen42})")
+check(_rw42.masked("Bell County pumped 1,234.5 acre-feet by March 3, 2027 for Killeen ISD.", "x", "Bell")
+      == "ITS County pumped # acre-feet by DAY for ITS ISD.", "  its figures, days and own names are masked")
+
+
+def _lines42(text):
+    """{head: its items} of a text of 'head: item | item' lines; one that begins with blanks goes on with the last."""
+    return {(k := x.split(": ", 1))[0]: k[1].split(" | ") for x in re.sub(r"\n +", " ", text.strip("\n")).split("\n")}
+
+
+_CALLS42 = _lines42("""
+Burnet: Central Texas Groundwater Conservation District | The river authority (LCRA) | Whitewater Springs WSC |
+  Burnet County's subdivision office | Pedernales Electric Cooperative | A licensed septic site evaluator | An
+  environmental firm | A title company and a surveyor
+Hays: A wildlife biologist | Barton Springs/Edwards Aquifer Conservation District | Edwards Aquifer Authority | Kyle
+  planning office | TCEQ's Edwards Aquifer program | Hays County's subdivision office | The electric utility | A
+  licensed septic site evaluator | An environmental firm | A title company and a surveyor
+Dallas: Dallas planning office | Dallas Water Utility | The electric utility | A licensed septic site evaluator | An
+  environmental firm | A title company and a surveyor
+Bell: Killeen planning office | Clearwater Underground Water Conservation District | City of Killeen | Bell County's
+  subdivision office | The electric utility | A licensed septic site evaluator | An environmental firm | A title
+  company and a surveyor
+Anderson: Neches & Trinity Valleys Groundwater Conservation District | Lone Pine WSC | Palestine planning office |
+  City of Palestine | Anderson County's subdivision office | The electric utility | A licensed septic site evaluator
+  | An environmental firm | A title company and a surveyor
+""")
+_first42 = {c: [who for who, _what in _reports42[c].calls] for c in _CALLS42}
+check(_first42 == _CALLS42,
+      "  and whom to call first, in the country, in a town and beside a habitat "
+      f"({ {k: v for k, v in _first42.items() if v != _CALLS42[k]} or 'as listed'})")
+_means42 = lambda r: next(s.means for s in r.sections if s.title == "Ground you can build on")
+check(_means42(_sample42) == "About half of the tract is left after the floodplain, wetlands and steep slopes come "
+                             "out. Slope takes most of it." and "Rock or hard ground" in _means42(_reports42["Burnet"])
+      and "Rock or hard ground" not in _means42(_reports42["Webb"])
+      and "starts about 59 inches down" in _row42("Webb", "Soil") and "runoff" not in _row42("Webb", "Soil")
+      and "(runoff group D)" in _row42("Burnet", "Soil"),
+      f"  the ground in a sentence, and a deep soil is not called shallow ({_row42('Webb', 'Soil')[:150]})")
+
+# --- which rules hold ----------------------------------------------------------
+check([_f.basis for _f in (_facts42[c] for c in ("Burnet", "Aransas", "Anderson"))] == ["read", "reported", "state"]
+      and "We last read them on" in _row42("Burnet", "The county's rules")
+      and "come from a study" in _row42("Aransas", "The county's rules")
+      and "We haven't read Anderson County's" in _row42("Anderson", "The county's rules")
+      and "the State allows" in _reports42["Anderson"].short and "by a study we have" in _reports42["Aransas"].short
+      and not _row42("Anderson", "Smallest lot, county"),
+      "  a county whose rules were read, one that a study reports and one nobody has read are told apart")
+check(_reports42["Dallas"].lots is None and _reports42["Bell"].lots is None
+      and "Dallas decides how small a lot can be, and we don't hold its rules" in _reports42["Dallas"].short
+      and _row42("Dallas", "Who approves it").startswith("The planning office of Dallas, and not Dallas County.")
+      and not _row42("Dallas", "How fast the county must act")
+      and re.match(r"5\d(\.\d)? percent of the tract lies inside Killeen, and there the city",
+                   _row42("Bell", "Inside the city"))
+      and _row42("Aransas", "Inside the city").startswith("24.4 percent of the tract lies inside Rockport"),
+      "  inside a city the city approves the plat and no lots are counted; partly inside, the row says how much")
+_rates42 = {c: _lt42.rates_for(c, town, school) for c, town, school in (
+    ("Dallas", "Dallas", "Dallas ISD"), ("Bell", "Killeen", "Killeen ISD"), ("Aransas", "Rockport", None))}
+_tax42 = {c: _row42(c, "Tax rate") for c in ("Dallas", "Bell", "Aransas", "Burnet")}
+check(all(r and r["city"] for r in _rates42.values())
+      and f" plus the city of Dallas {_rates42['Dallas']['city']:.4f}, {_rates42['Dallas']['total']:.2f} percent "
+          in _tax42["Dallas"]
+      and all(f"The part inside {_t} pays the city's {_rates42[_c]['city']:.4f} on top." in _tax42[_c]
+              for _c, _t in (("Bell", "Killeen"), ("Aransas", "Rockport")))
+      and _tax42["Burnet"] and "city" not in _tax42["Burnet"]
+      and _rates42["Dallas"]["total"] == round(sum(_rates42["Dallas"][k] for k in ("county", "isd", "city")), 6),
+      "  and the city's tax rate stands in the sum inside a city, and beside it where a part lies in one "
+      f"({_tax42['Dallas'][:110]})")
+_border42 = {c: said[0] for c in _PLACES42 if (said := re.split(r"[,:;]", _row42(c, "Rules near the border")))[0]}
+check(_border42 == {
+          "Webb": "Webb County lies within 50 miles of Mexico",
+          "El Paso": "El Paso County lies within 50 miles of Mexico",
+          "Cameron": "Cameron County borders both Mexico and the Gulf",
+          "Nueces": "Nueces County lies within 100 miles of Mexico and holds most of Corpus Christi"},
+      f"  near the border the State's own rules ({_border42})")
+_gone42 = {"value": 1.0, "source_type": "primary_ordinance", "as_of": "2026-01-05", "status": "VERIFIED"}
+import score_to_db as _sd42
+_was42 = _sd42.county_for(_f42.spec, "Burnet")
+with _mock42.patch.object(_sd42, "county_for", lambda *a: ({**_was42[0], "_lapsed": _gone42}, _was42[1])):
+    _late42 = _report42("Burnet", _square42(30.5866, -98.0940, 640))
+check(_late42.lots is None and "because we last read Burnet County's lot rules on Jan. 5, 2026, too long "
+                               "ago to count lots by them" in _late42.short,
+      "  where the county's rules were read too long ago no lots are counted")
+_at42 = {"location.lat": 30.05, "location.lon": -95.75}
+_circle42, _point42b = _report42("Harris", {**_at42, "parcel.gross_acres": 12.0}), _report42("Harris", dict(_at42))
+check("circle of its acres" in _circle42.terms[0] and "only a map point" in _point42b.terms[0]
+      and _point42b.lots is None and "“The edge” is the property line" in _reports42["Harris"].terms[0]
+      and "We hold a map point for this tract and no acreage." in " ".join(t for _w, t in _said42(_point42b)),
+      "  and what a distance runs from is said: the property line, a circle of the acres, or a bare point")
+try:
+    _pr42.build({"parcel.gross_acres": 5.0}, "Harris", "R-1", today="2026-12-30", more=False)
+    _nowhere42 = "built"
+except ValueError as _e42:
+    _nowhere42 = str(_e42)
+check("no position" in _nowhere42, f"  a tract without a place on the map has no report ({_nowhere42})")
+_fee42 = _pr42._fees("district fee schedule, effective May 1, 2026: $.17, $0.20 per 1000 gallons on production; $1 per "
+                     "acre foot on production and on export, which the passage does not separate. Separately, $5 is "
+                     "charged on a late filing — a penalty, not the price of permitted water — the figures as the "
+                     "schedule prints them, not converted between units. A rate is not a bill")
+check(_fee42 == "Its schedule, effective May 1, 2026: $0.17 and $0.20 per 1,000 gallons for pumping; $1 per "
+                "acre-foot for pumping and for taking it out of the district. What a well pays depends on its permit "
+                "and on how much it pumps.", f"  a district's fees in plain words ({_fee42})")
+
+# --- cases of their own --------------------------------------------------------
+import aquifercondition as _ac42
+import drought as _dr42
+import flood_map_status as _fm42
+import market as _mk42
+import reservoirs as _rv42
+import gwpumpage as _gp42
+import hazards as _hz42
+import low_water_crossings as _lw42
+import mag as _mag42
+import readiness as _rd42
+import waterplan as _wp42
+
+
+def _part42(fn, county, at=None, size=640, geo=None, rec=None, **own):
+    """One section on a made-up square: the facts it leaves, its rows by name, itself. `own` stands in for facts."""
+    f = _pr42.Facts(_square42(*(at or _PLACES42[county][:2]), size, **(rec or {})), county, "R-1", geo, None,
+                    "2026-12-30")
+    vars(f).update(own)
+    s = getattr(_pr42, fn)(f)
+    return f, {x.item: x.says for x in s.parts if isinstance(x, _pr42.Row)}, s
+
+
+_whys42 = lambda f: [w for _k, w in f.hurts] + [w for _k, w in f.helps]
+_asked42 = lambda f, who: [x for x in f.calls if x[1] == who]
+_bend42, _sat42 = (_part42("the_water_rules", c, at, 100) for c, at in (
+    ("Fort Bend", (29.53, -95.77)), ("Bexar", (29.36, -98.35))))
+_own42 = {"Harris": {x.item: x.says for s in _reports42["Harris"].sections if s.title == "Groundwater rules"
+                     for x in s.parts if isinstance(x, _pr42.Row)}, "Fort Bend": _bend42[1], "Bexar": _sat42[1]}
+check(set(_pr42.OWN_LAW) <= {_gn42.spelled(p.get("DISTNAME") or p["SHORTNAM"]) for p in _tx42._ov().properties("gcd")}
+      and all("House well" in r and "A shared well" in r and "House well on a large lot" not in r
+              and "10 acres" not in r["House well"] for r in _own42.values())
+      and "House well on a large lot" in {x.item for s in _reports42["Hays"].sections for x in s.parts
+                                          if isinstance(x, _pr42.Row)}
+      and "makes the ground sink" in _bend42[2].means and "needs pumping rights" in _sat42[2].means
+      and not any("sign a plat" in what for x in (_bend42, _sat42) for _k, _who, what in x[0].calls),
+      "three districts have a law of their own, so the State's word on house wells isn't told there "
+      f"({[r['House well'][:60] for r in _own42.values()]})")
+_clause42 = {(n, k): _pr42._sets(_pr42._brief(r[k]["says"])[0]) for n, r in _rd42.district_rules().items()
+             for k in ("spacing_in_brief", "curtailment_in_brief") if (r.get(k) or {}).get("says")}
+check([_pr42._sets(x) for x in ("by drought stage; in Stage 1 a permit is cut", "50 feet from the line",
+                                "by the capacity a well has, a minimum tract and its distances",
+                                "by order after a hearing the Board cuts permits, step by step")] == [
+          "The cuts go by drought stage; in Stage 1 a permit is cut", "50 feet from the line",
+          "By the capacity a well has, the district sets a minimum tract and its distances",
+          "By order after a hearing the Board cuts permits, step by step"]
+      and len(_clause42) > 90 and not [k for k, v in _clause42.items() if not re.match(r"[A-Z\d$]", v)],
+      f"  and a district's rule that begins with its measure is a sentence ({len(_clause42)} rules)")
+
+_dal42, _city42, _elp42, _wd42, _rest42 = (_part42("the_supply", c, size=z, **o) for c, z, o in (
+    ("Dallas", 40, {}), ("Dallas", 40, {"system": None}), ("El Paso", 5000, {}), ("El Paso", 5000, {"system": None}),
+    ("Anderson", 800, {"town": "Palestine"})))
+_WHO42 = "Who has to serve this land"
+check(all("shows the" in x[1][_WHO42] and "serving all of the tract" in x[1][_WHO42]
+          and "doesn't need a certificate" in x[1][_WHO42] and [k for k, _w, _q in _asked42(x[0], x[0].serves)] == [2]
+          and any(w.startswith("By the State's map") for w in _whys42(x[0])) for x in (_dal42, _elp42))
+      and "A city doesn't need one, so ask Dallas whether its main reaches the land." in _city42[1][_WHO42]
+      and "A water district doesn't need one, so ask Lower Valley Water District" in _wd42[1][_WHO42]
+      and not any("has the duty to serve" in w for x in (_dal42, _city42, _elp42, _wd42) for w in _whys42(x[0]))
+      and all(x[2].means.startswith(f"Ask {x[0].serves} for water first.") and "water" not in x[0].limits
+              for x in (_dal42, _city42, _elp42, _wd42)),
+      "without a certificate over the land, whose system covers it, or whose town or water district it lies in, is the "
+      f"one to ask ({_dal42[1][_WHO42][:150]})")
+check("No water company has the duty to serve this land." in _whys42(_facts42["Hays"])
+      and _row42("Hays", _WHO42).startswith("Nobody. ") and "water" in _facts42["Hays"].limits
+      and "to 20.6 percent of the land, and nobody to the rest. There the choices" in next(
+          s.means for s in _reports42["Anderson"].sections if s.title == "Water company or shared system")
+      and _rest42[2].means.endswith("and nobody to the rest. Ask Palestine about that part."),
+      f"  where nobody can, the report says so, and of land that is served in part it says both ({_rest42[2].means})")
+_sew42 = {c: _row42(c, "Sewer") for c in ("Dallas", "El Paso", "Burnet", "Bell")}
+check("a city doesn't need one. Ask Dallas whether" in _sew42["Dallas"]
+      and "a water district doesn't need one. Ask Lower Valley Water District" in _sew42["El Paso"]
+      and _sew42["Burnet"].startswith("No company holds the right or duty") and "has the duty" in _sew42["Bell"]
+      and [("No sewer service." in _whys42(_facts42[c])) for c in _sew42] == [False, False, True, False],
+      f"  the sewer likewise ({_sew42['Dallas']})")
+_mud42 = {c: _row42(c, "Utility districts (MUDs)") for c in ("El Paso", "Burnet", "Bell")}
+check("Ask what it supplies here and what its tax is." in _mud42["El Paso"]
+      and "can ask the State to form one" not in _mud42["El Paso"] and "None covers" in _mud42["Burnet"]
+      and "can ask the State to form one" in _mud42["Burnet"] and "what each supplies" in _mud42["Bell"],
+      "  a water district that covers the land is asked what it supplies, and elsewhere one can be formed "
+      f"({_mud42['Burnet'][:120]})")
+_need42 = _wp42.county_other("Dallas")
+_short42 = {}
+for _k42, _lack42 in (("a little", 0.049), ("much", 0.05), ("none", 0.0)):
+    _plan42 = {**_need42, "demand": {**_need42["demand"], "2030": 1000.0},
+               "need": {**_need42["need"], "2030": 1000 * _lack42}}
+    with _mock42.patch.object(_wp42, "county_other", lambda _c, _p=_plan42: _p):
+        _short42[_k42] = any("short of water by 2030" in w
+                             for w in _whys42(_part42("the_supply", "Dallas", size=40)[0]))
+check(_short42 == {"a little": False, "much": True, "none": False},
+      f"  a shortage in the State's plan counts against the land from a twentieth of the demand on ({_short42})")
+
+_trend42 = {}
+for _k42, _v42, _down42, _up42 in (("mixed", 0.72, 3, 3), ("falling", 1.5, 9, 1), ("fast but mixed", 1.5, 5, 5),
+                                   ("hardly", 0.05, 5, 4), ("rising", -1.0, 1, 9)):
+    _t42 = {"median_depth_change_ft_yr": _v42, "wells": _down42 + _up42, "wells_falling": _down42,
+            "wells_rising": _up42, "enough_wells": True}
+    with _mock42.patch.object(_ac42, "summary", lambda *_a, _t=_t42: {"aquifer_name": "Trinity",
+                                                                      "aquifer": {"trend": _t}}), \
+            _mock42.patch.object(_tx42, "wells", lambda *_a: None):
+        _f42p, _r42p, _s42p = _part42("the_wells", "Burnet")
+    _trend42[_k42] = (_r42p["Is the level dropping?"].split(". ")[0],
+                      [w for w in _whys42(_f42p) if "Water levels" in w])
+check(_trend42 == {"mixed": ("It is mixed", []), "hardly": ("Hardly", []), "rising": ("No", []),
+                   "fast but mixed": ("It is mixed", []),
+                   "falling": ("Yes", [
+                       "Water levels in the county's Trinity wells are dropping about 1.5 feet a year."])},
+      f"whether the water level drops is read from the wells that fall and those that rise ({_trend42})")
+_plans42 = {}
+for _c42 in ("Hays", "Reeves", "Burnet", "Webb"):
+    _m42 = re.search(r"([\d,]+) of it from the (.+?)\.(?: The State's planning number for (?:that aquifer|those "
+                     r"aquifers) is ([\d,]+) a year\.)?$", _row42(_c42, "How much is pumped"))
+    _g42 = next((a for a in (_mag42.summary(_c42) or {}).get("aquifers") or [] if _m42 and a["group"] == _m42[2]), None)
+    _plans42[_c42] = _m42 and (_m42[2], _m42[3], _g42 and f"{_g42['first_af']:,}")
+check(all(x and x[1] == x[2] for x in _plans42.values()) and [x[0] for x in _plans42.values()] == [
+          "Edwards (Balcones Fault Zone)", "Edwards-Trinity (Plateau) and Pecos Valley", "Trinity", "Yegua-Jackson"]
+      and _plans42["Webb"][1] is None,
+      f"  and what is pumped stands beside the planning number of the same aquifer ({_plans42})")
+_names42 = {"HARDIN CO WCID 1": "Hardin County WCID 1", "COUNTRY TERRACE WATER CO INC": "Country Terrace Water Co Inc",
+            "CITY OF MT VERNON": "City of Mt Vernon", "EL CAMINO BAY WSC": "El Camino Bay WSC",
+            "T & W WATER SERVICE COMPANY": "T & W Water Service Company", "XS RANCH MUD": "XS Ranch MUD",
+            "ONE-FIVE-O WSC": "One-Five-O WSC", "Post Oak SUD": "Post Oak SUD"}
+check({k: _pr42.spell(k) for k in _names42} == _names42,
+      f"a register's capitals as a sentence writes them ({[_pr42.spell(k) for k in _names42]})")
+check({k: _pr42._aquifer(k) for k in ("PECOS", "HUECO_BOLSON", "HUECO-MESILLA BOLSON", "YEGUA JACKSON", "CARRIZO",
+                                      "EDWARDS-BFZ", "EDWARDS-TRINITY-HIGH PLAINS", "GULF_COAST", "QUEEN CITY")} == {
+          "PECOS": "Pecos Valley", "HUECO_BOLSON": "Hueco-Mesilla Bolson",
+          "HUECO-MESILLA BOLSON": "Hueco-Mesilla Bolson", "YEGUA JACKSON": "Yegua-Jackson",
+          "CARRIZO": "Carrizo-Wilcox", "EDWARDS-BFZ": "Edwards (Balcones Fault Zone)",
+          "EDWARDS-TRINITY-HIGH PLAINS": "Edwards-Trinity (High Plains)", "GULF_COAST": "Gulf Coast",
+          "QUEEN CITY": "Queen City"}, "  the aquifers by their names, not by the maps' shorthand")
+
+_grid42 = {c: _row42(c, "Which grid").split(",")[0] for c in ("Dallas", "Burnet", "Bell")}
+_grid42.update({k: _part42("the_power", c, at, **o)[1]["Which grid"] for k, c, at, o in (
+    ("one outside", "Bowie", (33.4, -94.4), {}), ("two", "El Paso", None, {}),
+    ("none on the map", "Burnet", None, {"areas": lambda *_a, **_k: []}))})
+check(_grid42 == {"Dallas": "ERCOT", "Burnet": "ERCOT", "Bell": "ERCOT",
+                  "one outside": "The Southwest Power Pool (SPP), and not ERCOT.",
+                  "two": "The record doesn't settle it: the utilities here can be on either of two grids. Ask the "
+                         "one that serves the land.",
+                  "none on the map": "Ask the utility. The map names none here, and the utility decides it."},
+      f"the grid by the utilities on the map ({_grid42})")
+
+_marks42 = lambda c: next(s.means for s in _reports42[c].sections if s.title.startswith("Wildlife"))
+check(_marks42("Anderson").startswith("A cemetery is mapped on the tract.")
+      and _marks42("Dallas").startswith("The land touches a place on the National Register.")
+      and _marks42("Burnet").startswith("Nothing here is mapped as a stop sign")
+      and any(_pl42.RULES["cemetery"]["cite"] in name for name, _u in _reports42["Anderson"].links)
+      and "A cemetery is mapped on the tract." in _whys42(_facts42["Anderson"]),
+      "a cemetery or a listed place on the land is named before the section says that nothing stops a plan")
+_school42 = _part42("the_services", "El Paso", size=5000)[1]["School districts"]
+_parts42 = [float(x) for x in re.findall(r"([\d.]+) percent", _school42)]
+check(len(_parts42) == 2 and abs(sum(_parts42) - 100) < 0.11,
+      f"  two school districts share a tract, no more ({_school42})")
+_damn42 = {}
+_low42, _high42, _bare42 = ({"river": r, "height_ft": h, "hazard": z} for r, h, z in (
+    ("Cedar Creek", 10.0, "Low"), ("Tr-Cedar Creek", 20.0, "High"), ("", None, "Significant")))
+for _k42, _on42, _by42 in (("one on it", [_low42], []), ("one on it of two", [_high42], [(900.0, _low42)]),
+                           ("two on it", [_low42, _high42], []),
+                           ("two on it of three", [_low42, _bare42], [(50, _low42)]),
+                           ("one alone", [], [(1609.344, _low42)]), ("two", [], [(3218.688, _bare42), (8000, _high42)]),
+                           ("none", [], [])):
+    _storms42 = _part42("the_storms", "Burnet", near=lambda *_a, _g=(_on42, _by42): _g)[1]
+    _damn42[_k42] = _storms42["Dams"].split(" Check")[0]
+check(_damn42 == {
+          "one on it": "One dam within 8 miles, on the tract, on Cedar Creek (10 feet high, low hazard).",
+          "one on it of two": "Two dams within 8 miles, one of them on the tract, on a tributary of Cedar Creek (20 "
+                              "feet high, high hazard).",
+          "two on it": "Two dams within 8 miles, all of them on the tract. The riskiest is on a tributary of Cedar "
+                       "Creek (20 feet high, high hazard).",
+          "two on it of three": "Three dams within 8 miles, two of them on the tract. The "
+                                "riskiest is significant hazard.",
+          "one alone": "One dam within 8 miles. It is 1 mile from the edge on Cedar Creek (10 feet high, low hazard).",
+          "two": "Two dams within 8 miles. The nearest is 2 miles from the edge (significant hazard). The nearest one "
+                 "rated high hazard, where a failure would likely kill, is 5 miles away.",
+          "none": "None within 8 miles of the edge."}, f"the dams on and around the land ({_damn42})")
+_index42 = {"level": "county", "row": {"RISK_RATNG": "Relatively High", "RISK_SCORE": 91.0}}
+_plan42 = {}
+for _k42, _top42, _fire42 in (("two", [("heat wave", "", 1), ("inland flooding", "", 1)], None), ("none", [], None),
+                              ("one", [("drought", "", 1)], "Low"), ("fire", [("hail", "", 1)], "Very High")):
+    with _mock42.patch.object(_hz42, "nri_for", lambda *_a: _index42), \
+            _mock42.patch.object(_hz42, "radon_for", lambda *_a: {"zone": 1}), \
+            _mock42.patch.object(_hz42, "nri_hazards", lambda *_a, _t=_top42: _t):
+        _w42 = _part42("the_weather", "Burnet", rec={"parcel.whp_class": _fire42})
+    _plan42[_k42] = _w42[2].means
+check(_plan42 == {
+          "two": "Plan for heat waves and flooding. The federal index rates them high here.",
+          "one": "Plan for drought. The federal index rates that high here.",
+          "none": "Expect hail, dry spells and brush to clear around houses. The federal index "
+                  "rates no hazard high here.",
+          "fire": "Wildfire is the one to plan for: wide roads, two ways out, and brush cleared around houses."}
+      and _w42[1]["Radon"] == "High zone. Plan for radon vents under slabs.",
+      f"the weather's sentence names what the federal index rates high here ({_plan42['two']})")
+_kinds42 = {h for c in ("Harris", "Travis", "Lubbock") for h, *_ in _hz42.nri_hazards(_hz42.nri_for(None, c)["row"], 1)}
+check(set(_pr42.PLAN_FOR) <= _kinds42 and len(_kinds42) == 15,
+      f"  by the names that the index uses ({sorted(set(_pr42.PLAN_FOR) - _kinds42)})")
+check([_pr42._pollutant(x) for x in ("8-Hour Ozone", "PM-10", "Sulfur Dioxide")] == [
+          "8-hour ozone", "dust (PM-10)", "sulfur dioxide"]
+      and [_pr42._mi1(m) for m in (0, 30, 31, 80, 81, 1609.344)] == ["0", "0", "under 0.1", "under 0.1", "0.1", "1.0"]
+      and _row42("Burnet", "What grows on it").startswith("Shrub 91 percent, pasture 9 percent."),
+      "  air rules, short distances and shares as a person writes them")
+
+_big42s, _flat42s = ({"key": "steep", "label": "", "acres": a, "added_acres": a, "share": a / 640}
+                     for a in (600.0, 20.0))
+_steep42 = [_whys42(_part42("the_ground", "Burnet", geo={**_geo42m, "gross_acres": 640.0, "net_developable_acres": 40.0,
+                                                        "constraints": [c]})[0]) for c in (_big42s, _flat42s)]
+check("94 percent of the ground is steeper than 15 percent." in _steep42[0] and "Almost no steep ground." in _steep42[1]
+      and not any("teep" in w for w in _steep42[0][1:]),
+      f"steep ground counts against the land, and hardly any speaks for it ({_steep42})")
+_apart42 = [[w for w in _whys42(_part42("the_tract", "Burnet", rec={"parcel.legal_acres": a})[0]) if "tax roll" in w]
+            for a in (652.0, 700.0)]
+check(_apart42 == [[], ["The tax roll says 700 acres and the county's map draws 640. Get a survey before you "
+                        "agree on a price per acre."]],
+      f"  and so does a tax roll that says another size than the county's map draws ({_apart42})")
+_edge42, _roads42 = _part42("the_overlay", "Comal", (29.75, -98.2), 100, rec={
+    "parcel.edwards_zone": "Edwards Aquifer Contributing Zone"}), _pr42._roads(_part42(
+        "the_approval", "Comal", (29.75, -98.2), 100)[0])
+check({"Why here", "How long", "Fee", "Geology", "The plat waits"} <= set(_edge42[1])
+      and _edge42[1]["Why here"] == "All of the tract lies in the aquifer's recharge zone."
+      and _edge42[1]["Fee"].startswith("$") and "caves and sinkholes" in _edge42[1]["Geology"]
+      and _roads42 is not None and len(_roads42.rows) == 3 and all(re.match(r"\d+ ft$", r[1]) for r in _roads42.rows)
+      and all(len(r) == len(_roads42.head) for r in _roads42.rows),
+      "over the Edwards recharge zone the State's plan with its fee and its geologist, and a county's streets as a "
+      f"table ({_edge42[1].get('Fee')}; {_roads42 and _roads42.rows[:1]})")
+_waits42 = {c: [_part42("the_overlay", c, size=300)[1][k] for k in ("How long", "Fee")] for c in ("Hays", "Burnet")}
+check(_waits42 == {
+          "Hays": ["Plan on about 4 months: 30 days to say whether the application is complete and 90 more to review "
+                   "it.", "$8,000 for homes on this many acres."],
+          "Burnet": ["Up to 10 days to say whether the application is complete, then up to 30 to review it, or 21 the "
+                     "low-density way. A round of corrections adds up to 30 more.",
+                     "For a 100-acre phase: $20,340, or $9,130 the low-density way."]},
+      f"  how long the State and the river authority take, and what they ask ({_waits42})")
+_zones42 = {}
+for _k42, _c42, _at42, _held42z in (
+        ("in part", "Comal", (29.75, -98.2), (("Recharge", 0.3), ("Transition", 0.7))),
+        ("both", "Hays", (29.98, -98.0), (("Contributing", 0.9), ("Recharge", 0.1))),
+        ("upstream", "Hays", (29.98, -98.0), (("Contributing", 0.9), ("Recharge", 0.01))),
+        ("tanks alone", "Bexar", (29.36, -98.35), (("Transition", 1.0),)),
+        ("no such county", "Blanco", (30.1, -98.4), (("Contributing", 1.0),)), ("none", "Bexar", (29.36, -98.35), ()),
+        ("a sliver", "Hays", (29.98, -98.0), (("Recharge", 0.0005),))):
+    _areas42 = lambda name, *_a, _p=_held42z, **_k: [_tx42.Area(x, 0.0, {"TYPE": f"Edwards Aquifer {kind} Zone"})
+                                                     for kind, x in _p if name == "edwards_zones"]
+    _f42e, _r42e, _s42e = _part42("the_wild", _c42, _at42, 100, areas=_areas42)
+    _zones42[_k42] = (_f42e.edwards and (_f42e.edwards[1]["zone"], _f42e.edwards[2]),
+                      _r42e["Edwards Aquifer rules"].split(". ", len(_held42z))[-1])
+check(_zones42 == {
+          "in part": (("recharge", 0.3), "See the State's Edwards plan above."),
+          "both": (("recharge", 0.1), "See the State's Edwards plan above."),
+          "upstream": (("contributing", 0.9), "See the State's Edwards plan above."),
+          "tanks alone": (None, "There the State's rules are for tanks and not for houses."),
+          "no such county": (None, "The State's rules for it name eight counties, and Blanco isn't one of them."),
+          "none": (None, "Do not apply. The tract is outside every Edwards zone."),
+          "a sliver": (None, "The tract is outside every Edwards zone.")}
+      and "the recharge or transition zone" in open(os.path.join(
+          _REPO, "sources/state/30-tac-213.3-regulated-activity.excerpt.txt"), encoding="utf-8").read(),
+      f"  the zone by the tract's own line and not by the stamp of its middle ({_zones42})")
+check("before any ground is broken" in _edge42[2].means and "easy to miss" not in _edge42[2].means
+      and _edge42[2].title == "The State's Edwards Aquifer plan"
+      and [len(_asked42(_edge42[0], "TCEQ's Edwards Aquifer program")), len(_whys42(_edge42[0]))] == [1, 1],
+      f"  with what it means, whom to ask and one reason against the land ({_edge42[2].title})")
+_ranks42 = {}
+for _k42 in (1, 3, 10, 11, 25, 26):
+    with _mock42.patch.object(_pr42, "_rank", lambda _f, _n=_k42: _n):
+        _ranks42[_k42] = _part42("the_tract", "Burnet")[2].means
+_stands42 = [_pr42._rank(_pr42.Facts(_square42(31.0, -98.0, a), "Burnet", apn, None, at, "2026-12-30"))
+             for a, apn, at in ((301, "T-1", (_con42, [_file42])), (300, "none", (_con42, [_file42])),
+                                (300, "long", (_con42, [_file42])), (44, "T-1", (_con42, [_file42])),
+                                (640, "T-1", (_con42, ["Llano.parquet"])), (640, "T-1", None),
+                                (0, "T-1", (_con42, [_file42])))]
+_larger42 = lambda a, apn: 1 + sum(p[2] > a for k, p in _plots42.items() if k != apn)
+check(_stands42 == [_larger42(301, "T-1"), _larger42(300, "none"), _larger42(300, "long"), _larger42(44, "T-1"),
+                    None, None, None]
+      and _stands42[3] > _stands42[1],
+      f"  a tract's rank is counted among the county's own, and is not told without its file or its acres "
+      f"({_stands42})")
+_of42 = "in Burnet County's parcel files."
+check(_ranks42 == {1: f"The largest single tract {_of42}", 3: f"The third-largest single tract {_of42}",
+                   10: f"One of the 10 largest tracts {_of42}", 11: f"One of the 25 largest tracts {_of42}",
+                   25: f"One of the 25 largest tracts {_of42}", 26: "A tract of about 640 acres."},
+      f"where a tract stands among its county's by size ({_ranks42})")
+_soils42 = [_part42("the_septic", "Burnet", rec={"parcel.restrictive_depth_cm": cm})[2].means
+            for cm in (60.0, 62.0, 110.0)]
+check("about 2 times the soil depth" in _soils42[0] and "more soil than the survey shows here." in _soils42[1]
+      and _soils42[2].startswith("Nobody can say which systems fit until holes are dug."),
+      f"  how much soil is missing under a drainfield of 42 inches ({_soils42})")
+_co42 = lambda x, name="CITY OF ALPHA", no="20001": _tx42.Area(x, 0.0, {"UTILITY": name, "CCN_NO": no})
+_drains42 = {k: _part42("the_septic", c, sewer=held) for k, c, held in (
+    ("a sliver", "Burnet", [_co42(0.004)]), ("a sliver in town", "Dallas", [_co42(0.004)]),
+    ("in part", "Burnet", [_co42(0.4)]), ("two", "Burnet", [_co42(0.6), _co42(0.4, "BETA WSC", "20002")]))}
+check({k: x[1]["Sewer"].split(" (CCN ")[0] if "sliver" in k else x[1]["Sewer"] for k, x in _drains42.items()} == {
+          "a sliver": "No company holds the right or duty to provide sewer service here, except City of Alpha "
+                      "over 0.4 percent at the edge",
+          "a sliver in town": "No company holds a certificate here, except City of Alpha over 0.4 percent at the edge",
+          "in part": "City of Alpha holds the certificate (CCN 20001) for 40 percent of the tract. It has the "
+                     "duty to serve there. Ask what a line to the land would cost, and who pays. Nobody has "
+                     "the duty to serve the rest.",
+          "two": "City of Alpha holds the certificate (CCN 20001) for 60 percent of the tract and Beta WSC holds the "
+                 "certificate (CCN 20002) for 40 percent of the tract. They have the duty to serve there. Ask what a "
+                 "line to the land would cost, and who pays."}
+      and [("No sewer service." in _whys42(x[0])) for x in _drains42.values()] == [True, False, False, False]
+      and _drains42["a sliver in town"][1]["Sewer"].endswith("Ask Dallas whether it has a sewer near the land."),
+      f"  a sewer certificate over a sliver of the land serves none of it ({_drains42['a sliver'][1]['Sewer']})")
+_spare42 = [bool(_asked42(_part42("the_supply", "Anderson", water=[_co42(x), _tx42.Area(0.0, 900.0, {
+    "UTILITY": "BETA WSC", "CCN_NO": "10002"})], serves=None)[0], "Beta WSC")) for x in (0.4, 0.6)]
+check(_spare42 == [True, False], f"  a neighbor is asked for water where most of the land has no supplier ({_spare42})")
+_served42 = [next(x[3] for x in _pr42.lots(_f).rows if "Only with" in x[3]) for _f in (
+    _part42("the_tract", "Webb", water=w)[0] for w in ([], [_co42(1.0)], [_co42(0.4)], [_co42(0.019)]))]
+check([x.split("public water. ")[1] for x in _served42] == [
+          "No company has to bring it.", "City of Alpha has the duty to serve all of the tract.",
+          "City of Alpha has the duty to serve 40 percent of the tract.", "No company has to bring it."],
+      f"  the small lots' row says who has to bring the water ({_served42})")
+_dry42 = {c: _part42("the_supply", c, at, water=[], serves=None)[2].means for c, at in (
+    ("Webb", None), ("Montague", (33.67, -97.72)))}
+check(_dry42 == {"Webb": "Lots under 1 acre need a public water supply, and nobody has to bring one. The choices are "
+                         "to build your own system or to get a nearby one to extend its lines.",
+                 "Montague": "Nobody has to bring public water here. The choices are a well on each lot, your own "
+                             "system, or a nearby one that extends its lines."},
+      f"  and so does what the water section means, in Montague too, whose lots take two acres either way ({_dry42})")
+_close42 = {}
+for _k42, _m42 in (("on it", 0.0), ("near", 900.0), ("farther", 1500.0), ("far", 9000.0)):
+    with _mock42.patch.object(_tx42, "places", lambda _t, name, *_a, _x=_m42, **_k: [
+            (_x, {"NAME": "Kestrel Municipal Airport"})] if name == "airports" else []):
+        _f42a = _part42("next_door", "Burnet")
+    _close42[_k42] = [x for x in _f42a[0].hurts if "FAA" in x[1]]
+check(_close42 == {"on it": [(5, "Kestrel airport lies on the tract, so almost any building needs a notice to the "
+                                 "FAA.")],
+                   "near": [(5, "Kestrel airport is 0.6 mile away, so almost any building needs a notice to the FAA.")],
+                   "farther": [(4, "Kestrel airport is 0.9 mile away, so anything over 49 feet "
+                                   "needs a notice to the FAA.")], "far": []},
+      f"  how high a house may stand beside an airport ({_close42})")
+_crane42 = _part42("the_wild", "Aransas", areas=lambda name, *_a, **_k: [
+    _tx42.Area(0.3, 0.0, {"SPECIES": "Whooping crane"})] if name == "critical_habitat" else [])
+check(not any("well hole" in w for w in _whys42(_facts42["Burnet"]))
+      and any(re.match(r"\w+ oil or gas well holes? on the tract", w) for w in _whys42(_facts42["Anderson"]))
+      and _crane42[2].means.startswith("Check this before you spend on engineering.")
+      and _crane42[1]["Mapped critical habitat"].startswith("30 percent of the tract is critical habitat for the "
+                                                            "whooping crane. A project that needs any federal permit")
+      and "Critical habitat for the whooping crane on the tract." in _whys42(_crane42[0])
+      and len(_asked42(_crane42[0], "A wildlife biologist")) == 1
+      and _part42("the_wild", "Reeves")[2].means.startswith("Nothing here is mapped as a stop sign"),
+      "  well holes and mapped habitat speak against the land where they are and not elsewhere "
+      f"({_crane42[1]['Mapped critical habitat'][:80]})")
+_hole42 = _part42("the_ground", "Burnet", rec={"parcel.collapse_structure": "Sinkhole", "parcel.rock_formation": "X"})
+check("A sinkhole is mapped here: ask a geotechnical engineer" in _hole42[1]["Rock and faults"]
+      and "A sinkhole or collapse area is mapped on it." in _whys42(_hole42[0])
+      and "sinkhole" not in _row42("Burnet", "Rock and faults"), "  and so does a sinkhole")
+_dry42 = [_part42("the_roads", "Burnet")[1]["Low-water crossings"]]
+with _mock42.patch.object(_lw42, "near", lambda *_a, **_k: []):
+    _dry42.append(_part42("the_roads", "Burnet")[1]["Low-water crossings"])
+check("within 3 miles of the edge. The nearest is " in _dry42[0]
+      and _dry42[1] == "None is mapped within 3 miles of the edge.", f"  roads that go under water ({_dry42})")
+_few42 = _pr42._lot_table(_part42("the_tract", "Burnet", size=40)[0])
+check(_few42 is not None and [(r[0], r[2]) for r in _few42.rows][-1] == ("10 acres", "0.3"),
+      f"  a small tract's road in tenths of a mile ({_few42 and [r[:3] for r in _few42.rows]})")
+_pgma42 = {c: any("Priority Groundwater Management Area" in w for w in _whys42(_facts42[c]))
+           for c in ("Dallas", "Burnet")}
+_house42 = {c: next(s.means for s in _reports42[c].sections if s.title == "Schools and services")
+            for c in ("Dallas", "Reeves")}
+check(_pgma42 == {"Dallas": True, "Burnet": False} and _row42("Burnet", "State water-shortage area").startswith("No.")
+      and _house42["Dallas"].endswith("A fire station is close.")
+      and _house42["Reeves"].endswith("Fire response is a long drive."),
+      f"  the State's water-shortage area, and how far the fire station is ({_pgma42})")
+
+# --- the law behind them ------------------------------------------------------
+_LAW42 = """                                               (rule / the row: what the row says = the passage's own words)
+platting / When no plat is needed
+  every lot is over ten acres = all of the lots of the subdivision are more than 10 acres in area
+  farm or ranch use = for farm, ranch, wildlife management, or timber production use
+  four or fewer parts for close family = four or fewer parts
+  You lay out no road = the owner does not lay out a part of the tract
+border / Rules near the border
+  One lot of 5 acres or less = if the lot is five acres or less
+  unless every lot is over 10 acres = all of the lots of the subdivision are more than 10 acres
+  a bond or cash put up = a person may make a cash deposit
+  No lot can be sold before the court approves = a subdivider may not sell or lease land
+deadline / How fast the county must act
+  10 business days = not later than the 10th business day
+  30 days = not later than the 30th day
+  counts as approved = is approved by the commissioners court or the county authority unless
+proof / Groundwater proof
+  licensed engineer or geoscientist = an engineer licensed to practice in this state or a geoscientist
+  The county can waive it = A commissioners court may waive the requirement
+  ten lots or fewer = divides the tract into not more than 10 parts
+bond / Completion bond
+  cash or a letter of credit = an owner may deposit cash, a letter of credit
+  up to what they cost = not to exceed the estimated cost of construction of the roads
+vesting / Rules that apply to you
+  on the day you file your first application = in effect at the time the original application for the first permit
+  for the whole project = the sole basis for consideration of all subsequent permits required for the completion
+wells / House well on a large lot
+  more than 10 acres = on a tract of land larger than 10 acres
+  25,000 gallons a day = incapable of producing more than 25,000 gallons of groundwater a day
+  A well that supplies a subdivision with a plat = a subdivision of land for which a plat approval is required
+no_certificate / Who has to serve this land
+  A city or a water district doesn't need a certificate = other than a municipal corporation, public utility agency
+harris / House well
+  only one house and its casing is under five inches = a casing diameter of less than five inches that serves only a
+harris / A shared well
+  has to give one for a new well = shall grant a permit to drill and operate a new well inside a platted subdivision
+fort_bend / House well
+  no more than five inches wide inside = has a casing with an inside diameter of not more than five inches
+fort_bend / A shared well
+  a platted lot that no water utility serves = if water service from a retail public utility is not available to the
+septic_lot / Smallest lot, State
+  Half an acre with public water = shall have lots of at least 1/2 acre
+  one acre with a well = shall have lots of at least one acre
+septic_test / Testing each lot
+  Two soil borings or backhoe pits = drill two soil borings or excavate two backhoe pits
+  licensed site evaluator or engineer = either a site evaluator or a professional engineer
+drainfield / Ordinary drainfield
+  at least 18 inches deep = at least 18 inches deep
+  24 inches of good soil under it = two feet of suitable soil from the bottom of the excavation
+drainfield / Low-pressure drainfield
+  Trenches 18 inches to 3 feet deep = between 18 inches and three feet deep
+  one foot of good soil = one foot from the bottom of the excavation to a restrictive horizon
+drainfield / Drip
+  six inches of soil = six inches between the pressure reducing emitter and solid rock
+drainfield / Spray
+  15 percent slope or less = less than or equal to 15% slope
+  treated and disinfected = Treated effluent must be disinfected before surface application
+rollback / Rollback tax
+  each of the last three years = each of the three years preceding the year
+  becomes a lien on that land = A tax lien attaches to the land
+  only on the part that changes = the additional tax applies only to that part of the parcel"""
+_passage42 = {}
+for _k42, _r42 in _pr42.RULES.items():
+    with open(os.path.join(_REPO, _r42["excerpt"]), encoding="utf-8") as _fh42:
+        _passage42[_k42] = " ".join(_fh42.read().split())
+_row_of42 = lambda item: " ".join(filter(None, [*(_row42(c, item) for c in ("Webb", "Burnet", "Anderson", "Dallas")),
+                                                *(r.get(item) for r in _own42.values())]))
+_off42, _sayings42, _rule42, _item42 = [], 0, "", ""
+for _l42 in _LAW42.split("\n")[1:]:
+    if _l42[0] != " ":
+        _rule42, _item42 = _l42.split(" / ")
+        continue
+    _says42, _words42 = _l42.strip().split(" = ")
+    _sayings42 += 1
+    if _says42 not in _row_of42(_item42) or _words42 not in _passage42[_rule42]:
+        _off42.append((_rule42, _says42, _words42))
+check(not _off42 and _sayings42 == 40 and _pr42.DRAINFIELD_IN == 18 + 24
+      and set(re.findall(r"^(\w+) /", _LAW42, re.M)) == set(_pr42.RULES) - {"city_proof", "shared_wells"},
+      f"what a row says of a law stands in the passage on file ({_off42[:3] or str(_sayings42) + ' sayings'})")
+_dallas42 = _row42("Dallas", "Groundwater proof")
+check("The city can waive it in some cases, such as ten lots or fewer" in _dallas42
+      and "A municipal authority responsible for approving plats may waive the requirement" in _passage42["city_proof"],
+      "  the city's own section inside a city")
+check(all(x in _passage42["shared_wells"] for x in ("0.6 gpm per connection", "200 gallons per connection"))
+      and "0.6 gallon" in _all42 and "200 gallons" in _all42, "  and what the State asks of a shared well")
+_cites42 = {k: re.findall(r"\d+\.\d+|ch\. \d+", r["cite"]) for k, r in _pr42.RULES.items()}
+check(all(c.replace("ch. ", "") in _passage42[k] for k, cs in _cites42.items() for c in cs)
+      and all(re.match(r"https://(?:tcss\.legis\.texas\.gov|www\.law\.cornell\.edu)/", r["url"])
+              for r in _pr42.RULES.values()),
+      f"  each passage names the section that the row cites, and each has its address ({len(_cites42)} rules)")
+_links42 = {c: dict(r.links) for c, r in _reports42.items()}
+check(all(u.startswith("http") for d in _links42.values() for u in d.values())
+      and all(any(r["cite"] in name for name in (_links42 | {"Fort Bend": _bend42[0].links})[c])
+              for k, r in _pr42.RULES.items() if k not in ("city_proof", "shared_wells", "wells")
+              for c in [{"harris": "Harris", "fort_bend": "Fort Bend", "no_certificate": "Dallas"}.get(k, "Webb")]),
+      f"  and the last page gives it ({len(_links42['Webb'])} links)")
+
+# --- the counties near the border ---------------------------------------------
+import pyproj as _pp42
+from shapely.ops import substring as _sub42
+_to42 = _pp42.Transformer.from_crs(4326, 3083, always_xy=True).transform
+_flat42 = lambda f: _geo42.make_valid(_geo42.simplify(_geo42.transform(
+    _geo42.geometry.shape(f["geometry"]), lambda a: _np42.column_stack(_to42(a[:, 0], a[:, 1]))), 100))
+with open(os.path.join(_REPO, "data/boundaries/tx_counties.geojson"), encoding="utf-8") as _fh42:
+    _shapes42 = {f["properties"]["name"]: _flat42(f) for f in json.load(_fh42)["features"]}
+_state42 = _geo42.union_all([g.buffer(300) for g in _shapes42.values()]).buffer(-300)
+_line_of42 = max(_geo42.get_parts(_state42), key=lambda g: g.area).exterior
+_ends42 = sorted(_line_of42.project(_geo42.Point(*_to42(*p))) for p in ((-106.5281, 31.7839), (-97.1450, 25.9560)))
+_ways42b = (_sub42(_line_of42, *_ends42), _geo42.LineString([*_sub42(_line_of42, _ends42[1], _line_of42.length).coords,
+                                                            *_sub42(_line_of42, 0, _ends42[0]).coords]))
+_river42 = min(_ways42b, key=lambda g: g.length)           # from El Paso down the Rio Grande to its mouth
+_far42 = {c: g.distance(_river42) / _pg42.MILE_M for c, g in _shapes42.items()}
+_in42 = {c for c, m in _far42.items() if m <= 50}
+check(len(_shapes42) == 254 and _in42 == _pr42.BORDER and max(_far42[c] for c in _in42) < 45
+      and min(m for c, m in _far42.items() if c not in _in42) > 53 and 1500 < _river42.length / 1000 < 2100,
+      f"the counties within 50 miles of Mexico, measured on the county map: {len(_in42)}, none of them near the limit "
+      f"({sorted(_in42 ^ _pr42.BORDER)})")
+_big42 = {}
+for _p42, _f42b in ((f["properties"], f) for f in _lo42.Overlays()._layer("cities")["features"]
+                    if float(f["properties"].get("POP2022") or f["properties"].get("POP2020") or 0) > 250_000):
+    _city42 = _flat42(_f42b)
+    _big42.update({c: _p42["NAME"] for c, g in _shapes42.items()
+                   if 50 < _far42[c] <= 100 and g.intersection(_city42).area > _city42.area / 2})
+check(_big42 == _pr42.BORDER_CITY,
+      f"  and within 100 miles the one that holds most of a city of more than 250,000 ({_big42})")
+
+# --- as a page and as Markdown ------------------------------------------------
+
+
+class _Page42(_hp42.HTMLParser):
+    """The words of a page by its cells and paragraphs, and whether every tag that opens is closed."""
+    def __init__(self, text):
+        super().__init__()
+        self.open, self.odd, self.words, self.seen = [], [], [""], set()
+        self.feed(text)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        self.seen.add(tag)
+        self.words.append("")
+        if tag != "meta":
+            self.open.append(tag)
+
+    def handle_endtag(self, tag):
+        self.words.append("")
+        if not self.open or self.open.pop() != tag:
+            self.odd.append(tag)
+
+    def handle_data(self, data):
+        self.words[-1] += data
+
+
+_plain42 = lambda s: " ".join(re.sub(r"[*#|\\]|https?://(?:www\.)?|-{3}", " ", s).split())
+for _c42, _r42 in (("Burnet", _reports42["Burnet"]), ("Dallas", _reports42["Dallas"])):
+    _page42, _mark42 = _Page42(_pr42.html(_r42)), _pr42.markdown(_r42)
+    _md42 = _plain42(_mark42)
+    _lost42 = [w for w in map(_plain42, _page42.words) if len(w) > 24 and w not in _md42 and "font" not in w
+               and w != _plain42(f"{_r42.title}: {_r42.place}")]
+    _shown42p = _plain42(" ".join(_page42.words))
+    _lost42 += [t for t in [_r42.title, _r42.made, *_r42.terms, *(s.title for s in _r42.sections),
+                            *(t for _w, t in _said42(_r42)), *(x for row in [*_r42.links, *_r42.more] for x in row),
+                            _pr42.CALLS_LEAD, _pr42.UNKNOWN_LEAD, _pr42.LINKS_TAIL,
+                            *[_pr42.FULL_LEAD] * bool(_r42.more)]
+                if _plain42(t) not in _shown42p or _plain42(t) not in _md42]
+    check(not _page42.open and not _page42.odd and not _lost42
+          and not _page42.seen & {"script", "img", "iframe", "form", "link"},
+          f"{_c42}'s page is well formed, runs nothing and says what its Markdown says "
+          f"({_page42.odd[:3] or _lost42[:3] or len(_page42.words)})")
+    _tables42 = re.findall(r"(?:^\|.*\n?)+", _mark42, re.M)
+    _uneven42 = [t for t in _tables42 if len({len(re.findall(r"(?<!\\)\|", row)) for row in t.strip().split("\n")}) > 1]
+    _heads42 = re.findall(r"^## (?:(\d+)\. )?(.+)$", _mark42, re.M)
+    check(len(_tables42) > 18 and not _uneven42
+          and [h for _k, h in _heads42][:2] == ["The short version", "Who to call, in this order"]
+          and [k for k, _h in _heads42 if k] == [str(k + 1) for k in range(len(_r42.sections) + 2)],
+          f"  its tables have a cell for every column and its sections run in order ({len(_tables42)} tables)")
+_odd42 = _pr42.Report(
+    "Property report", "<b>A & B</b>", "Dec. 30, 2026", ["x"], "y", None, [], [], [("Who|?", "a\nb")],
+    [_pr42.Section("One", "m", [_pr42.Row("i<i>", "5 < 6 | 7", "s&t"), "a paragraph"])], [("u", "v")],
+    [("w", "https://x.y/?a=1&b='2'")], [])
+_h42, _m42 = _pr42.html(_odd42), _pr42.markdown(_odd42)
+check("&lt;b&gt;A &amp; B&lt;/b&gt;" in _h42 and "i&lt;i&gt;" in _h42 and "5 &lt; 6 | 7" in _h42
+      and "href='https://x.y/?a=1&amp;b=&#x27;2&#x27;'" in _h42 and "5 < 6 \\| 7" in _m42 and "a paragraph" in _m42
+      and "The full record" not in _h42 + _m42,
+      "  what a record writes is a page's text and never its tags, nor a table's new cell")
+
+# --- from the statewide index, by the command line -----------------------------
+
+
+def _run42(*argv):
+    """The command's answer: (exit, what it wrote on the two ends)."""
+    out, err = _io42.StringIO(), _io42.StringIO()
+    with _ctx42.redirect_stdout(out), _ctx42.redirect_stderr(err):
+        code = _pr42.main(["--index", _dir42, *argv])
+    return code, out.getvalue(), err.getvalue()
+
+
+_out42 = os.path.join(_dir42, "t1.md")
+_code42 = _run42("--county", "burnet", "--apn", "T-1", "--out", _out42, "--short")
+_text42b = open(_out42, encoding="utf-8").read() if os.path.exists(_out42) else ""
+check(_code42[0] == 0 and "About 640 acres in northeast Burnet County, Texas" in _text42b
+      and "The full record" not in _text42b and re.search(r"\|[^|]*quarter mile[^|]*\| 5 \|", _text42b) is not None,
+      f"the command writes one tract of the index, with the parcels around it ({_code42[1:]})")
+_no42 = [_run42("--county", "Nowhere", "--apn", "T-1"), _run42("--county", "Burnet", "--apn", "T-99"),
+         _run42("--county", "Burnet", "--apn", "none", "--out", os.path.join(_dir42, "none.html"), "--short")]
+check([c for c, _o, _e in _no42] == [1, 1, 0] and "no file for Nowhere County" in _no42[0][2]
+      and "no account T-99" in _no42[1][2],
+      f"  and says what it does not hold ({[e.strip()[-60:] for _c, _o, e in _no42]})")
+
+# --- sentences that only some tracts show --------------------------------------
+_fiber42 = _part42("the_internet", "Burnet", rec={"parcel.fiber_checked_m": 3000})
+check(_fiber42[1] == {"Fiber": "No company reports fiber within 1.9 miles of the middle."}
+      and _whys42(_fiber42[0]) == ["No fiber reported within 1.9 miles."] and not _fiber42[0].unknown,
+      f"looked for and not found is told as that, and not as a file that isn't loaded ({_fiber42[1]})")
+_cap42 = {r[0]: re.findall(r"The rules cap how many lots one plat can have: ([\d,]+)\.", r[3])
+          for r in _pr42.lots(_part42("the_tract", "Bastrop", (30.25, -97.25))[0]).rows}
+check(_cap42 == {0.5: [], 1.0: ["320"], 2.0: [], 5.0: [], 10.0: []},
+      f"  a rule that lets one plat have so many small lots and no more is told beside them ({_cap42})")
+_strong42 = {}
+for _gpm42 in (1.9, 2.0, 4.9, 5.0, 24.9, 25.0):
+    _sp42 = _tx42.Spread(9, *[_gpm42] * 5)
+    _bands42 = [{"miles": m, "reports": 9 * (m > 0), "tested": 9 * (m > 0), "dry": 0, "water_ft": None,
+                 "depth_ft": _sp42 if m else None, "gpm": _sp42 if m else None} for m in _tx42.BANDS]
+    with _mock42.patch.object(_tx42, "wells", lambda *_a, _b=_bands42: {"read": None, "bands": _b, "middle": None}):
+        _f42w, _r42w, _s42w = _part42("the_wells", "Burnet")
+    _strong42[_gpm42] = (re.split(r"[.] ", _s42w.means)[1][:22], [w[:11] for w in _whys42(_f42w) if " wells:" in w],
+                         len(next(x for x in _s42w.parts if isinstance(x, _pr42.Table)).rows))
+check(_strong42 == {1.9: ("That is little even fo", ["Weak wells:"], 3),
+                    2.0: ("That runs a house with", ["Weak wells:"], 3),
+                    4.9: ("That runs a house with", ["Weak wells:"], 3), 5.0: ("That runs a house with", [], 3),
+                    24.9: ("That runs a house with", [], 3), 25.0: ("That is plenty for a h", ["Strong well"], 3)},
+      f"  what a typical well runs, and from which yield on it speaks for or against the land ({_strong42})")
+_town42 = lambda name: _tx42.Area(0.5, 0.0, {"NAME": name, "POP2020": 900})
+_both42 = _part42("the_tract", "Dallas", in_city=[_town42("Alpha"), _town42("Beta")], city_share=1.0)
+check(_both42[1]["City rules"] == "Inside Alpha and Beta. Each city's own zoning and subdivision rules apply on its "
+                                  "part. Ask their planning offices.",
+      f"  a tract across two towns ({_both42[1]['City rules']})")
+check(len(_asked42(_both42[0], "Alpha and Beta planning offices")) == 1 and [_pr42._planners(x) for x in (
+          ["Alpha"], ["Alpha", "Beta"])] == ["Alpha planning office", "Alpha and Beta planning offices"],
+      "  both towns' offices are asked, and one town's one office")
+_wet42s = {}
+for _k42, _g42s in (("one", ([{}], [])), ("three", ([{}] * 3, [(900.0, {})])), ("near", ([], [(1609.344, {})])),
+                    ("none", ([], []))):
+    _springs42 = lambda key, *_a, _g=_g42s: _g if key == "springs" else None
+    _f42q, _r42q, _s42q = _part42("the_supply", "Burnet", near=_springs42)
+    _wet42s[_k42] = (_r42q["Springs"], "A registered spring on the tract." in _whys42(_f42q))
+check(_wet42s == {"one": ("One is registered on the tract.", True),
+                  "three": ("Three springs are registered on the tract.", True),
+                  "near": ("The nearest registered spring is 1 mile from the edge.", False),
+                  "none": ("None is registered within 10 miles of the edge.", False)},
+      f"  a spring helps the land where it rises on it ({_wet42s})")
+_first42 = [_pr42._brief(x) for x in (
+    "A well may not pump more than ten acre-feet a year for each acre (Rule 5.1). The board may allow more in writing.",
+    "Wells stand 50 feet from the line. A well of more than 17 gallons a minute stands farther "
+    "off; the board says how far.",
+    "One acre (at least 43,560 sq. ft. of it dry; more on a slope and beside a river, lake or creek) per well")]
+check(_first42 == [
+          ("A well may not pump more than ten acre-feet a year for each acre", True),
+          ("Wells stand 50 feet from the line. A well of more than 17 gallons a minute stands farther off", True),
+          ("One acre (at least 43,560 sq. ft. of it dry; more on a slope and beside a river, lake or creek) per well",
+           False)],
+      "a district's rule is cut at the end of a sentence or at a semicolon, never inside brackets or an "
+      f"abbreviation ({_first42})")
+_dark42 = _part42("the_power", "Burnet", areas=lambda name, *_a, **_k: [])
+check(_dark42[2].means == "Find out who serves the land before you plan on power.",
+      f"  where no map names a utility the report names none ({_dark42[2].means})")
+for _c42 in ("Burnet", "Dallas"):
+    _nums42 = [[int(x) for x in re.findall(pat, fn(_reports42[_c42]))] for pat, fn in (
+        (r"<h2><span>(\d+)</span>", _pr42.html), (r"(?m)^## (\d+)\. ", _pr42.markdown))]
+    check(_nums42 == [list(range(1, len(_reports42[_c42].sections) + 3))] * 2,
+          f"  {_c42}'s parts are numbered through, on the page and in Markdown ({_nums42[0][-1]})")
+check([_pr42._part(x) for x in (0.25, 0.33, 0.5, 0.66, 0.75, 0.62, 0.05)] == [
+          "about a quarter of", "about a third of", "about half of", "about two thirds of", "about three quarters of",
+          "62 percent of", "5 percent of"], "  a share in words where it is near a plain one")
+_book42 = _rd42.district_rules()[_gn42.match("Central Texas GCD", _rd42.district_rules())]["spacing_in_brief"]["says"]
+check(dict(_reports42["Burnet"].more)["Central Texas Groundwater Conservation District: distance from wells and lines"]
+      == _pr42._rule(_book42) and len(_book42) > 300, "  a district's rule that a row shortens stands whole at the end")
+check("<tbody></tbody>" not in _all42 and "\n\n\n" not in _all42, "  and no page holds an empty table")
+_named42 = {"-": "a local road", "FC 0": "a local road", "257508": "a local road", "TL 0": "a toll road",
+            "W 34TH": "W 34th", "HOLMES RD": "Holmes Rd", "RM1174": "RM 1174", "PR 62": "Park Road 62",
+            "UA 90": "US 90 Alternate", "LP 1781": "Loop 1781", "BS 249B": "Business SH 249B", "NW 4TH ST": "NW 4th St"}
+_over42 = {"DRAW": "a draw", "HCFCD DITCH": "a flood control ditch", "STORM DRAINAGE": "storm drainage",
+           "KEEGANS BYU": "Keegans Bayou", "LEON RIVER": "the Leon River", "MUD CREEK": "Mud Creek", "IH 30": "I-30",
+           "E FORK GOOSE CRK": "E Fork Goose Creek", "CR 210": "County Road 210", "SH 360 NTTA": "SH 360 NTTA"}
+_kinds42 = {"Whooping crane": "the whooping crane", "Yellow-billed Cuckoo": "the yellow-billed cuckoo",
+            "Pecos (=puzzle, =paradox) sunflower": "the Pecos sunflower", "Houston toad": "the Houston toad",
+            "[no common name] Beetle": "a beetle without a common name", "Austin blind Salamander": "the Austin blind "
+                                                                                                    "salamander"}
+_wrong42 = [(k, fn(k)) for fn, d in ((_pr42._road, _named42), (_pr42._crosses, _over42), (_pr42._species, _kinds42))
+            for k, v in d.items() if fn(k) != v]
+check(not _wrong42, "names of roads, of what a bridge crosses and of living things, as a sentence "
+                    f"writes them ({_wrong42})")
+
+# --- looked for and not found ---------------------------------------------------
+_MI42 = 1609.344
+_alpha42 = _tx42.Area(0.0, 44.4 * _MI42, {"NAME": "Alpha", "POP2020": "5986"})
+_huge42 = _tx42.Area(0.0, 80.0 * _MI42, {"NAME": "Beta", "POP2020": "260000"})
+_wild42 = lambda name, miles=0, *_a, **_k: [_alpha42, _huge42] if name == "cities" and miles == 100 else []
+with _mock42.patch.object(_tx42, "places", lambda *_a: []), \
+        _mock42.patch.object(_ac42, "summary", lambda *_a: {"aquifer_name": None, "aquifer": None, "county_trend": {
+            "median_depth_change_ft_yr": 0.7, "wells": 2, "wells_falling": 2, "wells_rising": 0,
+            "enough_wells": False}}):
+    _empty42 = {k: _part42(k, "Brewster", (29.8, -103.2), areas=_wild42, cities=[]) for k in (
+        "the_tract", "the_roads", "the_supply", "the_services", "the_wells")}
+_told42 = {k: v for x in _empty42.values() for k, v in x[1].items()}
+_left42 = {"Nearest towns": "None within 25 miles. Miles from the edge of the tract to the city limit: "
+                            "Alpha (44.4), Beta (80.0).",
+           "Vehicles a day": "The State counts traffic on no road within 10 miles of the edge.",
+           "River and lake rights": "None on the map within 25 miles of the edge. Pumping from a creek, river or lake "
+                                    "takes a right from the State.",
+           "Hospitals": "None on the federal map within 40 miles.",
+           "Fire stations": "None on the federal map within 40 miles. The federal map can miss volunteer stations.",
+           "Is the level dropping?": "Not known. Fewer than three wells in the county have been "
+                                     "measured often enough to tell."}
+_against42 = [w for x in _empty42.values() for w in _whys42(x[0])]
+check({k: _told42.get(k) for k in _left42} == _left42
+      and _told42["Main highways"].endswith(" No freeway exit within 40 miles.")
+      and {"No town within 25 miles.", "No fire station on the map within 40 miles.", "No hospital within 40 miles."}
+      <= set(_against42),
+      "what was looked for and not found is told, and counts where a longer way would count "
+      f"({ {k: _told42.get(k) for k, v in _left42.items() if _told42.get(k) != v} }, {_against42})")
+_alone42 = _part42("the_tract", "Brewster", (29.8, -103.2), areas=_wild42, cities=[], in_city=[
+    _tx42.Area(0.2, 0.0, {"NAME": "Alpha"})], city_share=0.2)
+check(_alone42[1]["Nearest towns"].startswith("No other within 25 miles. Miles from the edge")
+      and "No town within 25 miles." not in _whys42(_alone42[0]),
+      f"  a tract that lies partly in a town isn't told that no town is near ({_alone42[1]['Nearest towns']})")
+_spare42w = {}
+for _k42, _tested42, _dry42w, _level42 in (("no tests", 0, 0, None), ("no levels", 4, 0, None), ("one dry", 4, 1, None),
+                                           ("levels", 4, 0, _tx42.Spread(3, 90, 95, 100, 105, 110))):
+    _bands42 = [{"miles": m, "reports": 6 * (m > 0), "tested": _tested42 * (m > 0), "dry": _dry42w * (m > 0),
+                 "water_ft": _level42 if m else None, "depth_ft": None, "gpm": None} for m in _tx42.BANDS]
+    with _mock42.patch.object(_tx42, "wells", lambda *_a, _b=_bands42: {"read": None, "bands": _b, "middle": None}):
+        _r42w = _part42("the_wells", "Burnet")[1]
+    _spare42w[_k42] = (_r42w.get("Water level"), _r42w.get("Dry holes"))
+_few42 = "Fewer than three of the tested wells within 2 miles report how far down the water stands."
+_nodry42 = "No well within 2 miles was reported as making no water."
+check(_spare42w == {"no tests": (None, None), "no levels": (_few42, _nodry42),
+                    "one dry": (_few42, "One well within 2 miles was reported as making no water."),
+                    "levels": ("In the three tested wells within 2 miles that report it, water typically stands 100 "
+                               "feet down.", _nodry42)},
+      f"  the tested wells that tell no water level, and those that made no water ({_spare42w})")
+with _mock42.patch.object(_mk42, "hpi_for", lambda *_a: {"county_series": {}, "last_year": 2025}), \
+        _mock42.patch.object(_rv42, "nearest", lambda *_a: None):
+    _quiet42 = {**_part42("the_taxes", "Burnet")[1], **_part42("the_weather", "Burnet")[1]}
+check(_quiet42["House prices in the county"] == "The federal house price index has no figure for this county."
+      and _quiet42["Nearest lake"] == "None of the water-supply lakes that the State measures lies within 25 miles of "
+                                      "the middle.",
+      f"  nor is a county without a price index, or a place without a lake, passed over ({_quiet42['Nearest lake']})")
+_ways42 = {}
+for _k42, _d42 in (("close", (9.9, 29.9)), ("far", (10.2, 31.4))):
+    _p42 = {"fire": [(_d42[0] * _MI42, {"NAME": "Alpha"}), (20.0 * _MI42, {"NAME": "Beta"})],
+            "hospital": [(_d42[1] * _MI42, {"NAME": "Gamma"}), (39.0 * _MI42, {"NAME": "Delta"})], "school": []}
+    with _mock42.patch.object(_tx42, "places", lambda _t, _n, _m, kind=None, _p=_p42: _p[kind]):
+        _f42s, _r42s, _s42s = _part42("the_services", "Burnet")
+    _ways42[_k42] = (_r42s["Fire stations"].split(". ")[0], _r42s["Hospitals"], _whys42(_f42s))
+check(_ways42 == {
+          "close": ("Miles from the edge: Alpha (9.9), Beta (20.0)", "Miles from the edge: Gamma (29.9), Delta (39.0).",
+                    []),
+          "far": ("Miles from the edge: Alpha (10.2), Beta (20.0)", "Miles from the edge: Gamma (31.4), Delta (39.0).",
+                  ["The nearest fire station on the map is 10.2 miles away.",
+                   "The nearest hospital is 31.4 miles away."])},
+      f"  a fire station over ten miles off and a hospital over thirty count by the nearest ({_ways42})")
+_names42s = [_tx42.Area(x, 0.0, {"NAME": n, "KEY": n.split()[0].upper()}) for n, x in (
+    ("Alpha Independent School District", 0.6), ("Beta Independent School District", 0.4))]
+_bills42, _marks42 = {}, {}
+for _k42, _one42, _two42 in (("both", (0.35, 0.75), (0.35, 0.8)), ("no second", (0.35, 0.75), (0.35, None)),
+                             ("no first", (0.35, None), (0.35, 0.8)), ("no county", (0.0, 0.75), (0.0, 0.8)),
+                             ("neither", (0.0, None), (0.0, None))):
+    _table42 = {n: {"year": 2025, "county": c, "isd": i, "city": None, "total": round((c or 0) + (i or 0), 6)}
+                for n, (c, i) in (("Alpha ISD", _one42), ("Beta ISD", _two42))}
+    with _mock42.patch.object(_lt42, "rates_for", lambda _c, _t=None, _s=None, _x=_table42: _x.get(_s)), \
+            _mock42.patch.object(_pr42, "_districts", lambda _f: _names42s):
+        _bills42[_k42] = _part42("the_taxes", "Burnet")[1]["Tax rate"].split(" Emergency, hospital")[0]
+_ask42s = " in the State's table. The appraisal district can give it."
+check(_bills42 == {
+          "both": "Per $100 of value in 2025: Burnet County 0.3500 plus Alpha ISD 0.7500, 1.10 percent together. In "
+                  "the Beta ISD part the school rate is 0.8000.",
+          "no second": "Per $100 of value in 2025: Burnet County 0.3500 plus Alpha ISD 0.7500, 1.10 percent together. "
+                       "We find no rate for Beta ISD" + _ask42s,
+          "no first": "Per $100 of value in 2025: Burnet County 0.3500. In the Beta ISD part the school rate is "
+                      "0.8000. We find no rate for Alpha ISD" + _ask42s,
+          "no county": "Per $100 of value in 2025: Alpha ISD 0.7500. In the Beta ISD part the school rate is 0.8000. "
+                       "We find no rate for Burnet County" + _ask42s,
+          "neither": "We find no rate for Burnet County, Alpha ISD or Beta ISD" + _ask42s},
+      f"  a tax rate that the State's table lacks is named, and never told as nought ({_bills42})")
+for _k42, _t42s in (("rated", {"ALPHA": [{"county": "BURNET", "overall_rating": "B", "overall_score": "84",
+                                          "students": "1200"}]}), ("none", {})):
+    with _mock42.patch.object(_pr42, "_ratings", lambda _t=_t42s: (_t, 2026)), \
+            _mock42.patch.object(_pr42, "_districts", lambda _f: _names42s):
+        _marks42[_k42] = _part42("the_services", "Burnet")[1]["Ratings"]
+check(_marks42 == {"rated": "Alpha ISD: B, 84 out of 100, 1,200 students. We find no rating for Beta "
+                            "ISD in the State's file.",
+                   "none": "We find no rating for Alpha ISD or Beta ISD in the State's file."},
+      f"  and so is a school district without a rating ({_marks42})")
+_over42s = {}
+for _k42 in ("MUD CREEK", None):
+    with _mock42.patch.object(_tx42, "places", lambda _t, _n, *_a, _c=_k42: [
+            (804.672, {"CLOSED": 1, "CROSSES": _c})] if _n == "bridges" else []):
+        _over42s[_k42] = _part42("the_roads", "Burnet")[1]["Weak or low bridges"]
+_one42b = "One bridge within 8 miles is closed, posted with a load limit or low. It is 0.5 mile from the edge"
+check(_over42s == {"MUD CREEK": _one42b + ", over Mud Creek. Check the route for trucks.",
+                   None: _one42b + ". Check the route for trucks."},
+      f"  a bridge with and without what it crosses ({_over42s})")
+_base42 = {k: _part42("next_door", "Bell", areas=lambda name, *_a, _x=(x, m), **_k: [
+    _tx42.Area(*_x, {"NAME": "Fort Alpha"})] if name == "military" else []) for k, x, m in (
+        ("on", 0.3, 0.0), ("touches", 0.001, 0.0), ("near", 0.0, _MI42), ("far", 0.0, 5 * _MI42))}
+check({k: (x[1]["Military bases"].split(". ")[0], [w for w in _whys42(x[0]) if "Alpha" in w])
+       for k, x in _base42.items()} == {
+          "on": ("Fort Alpha covers 30 percent of the tract", ["Fort Alpha covers 30 percent of it."]),
+          "touches": ("Fort Alpha touches the tract", ["Fort Alpha touches it."]),
+          "near": ("Fort Alpha is 1 mile from the edge", ["Fort Alpha is 1 mile away."]),
+          "far": ("Fort Alpha is 5 miles from the edge", [])},
+      f"  a military base on the land, at its edge, near and far ({ {k: _whys42(x[0]) for k, x in _base42.items()} })")
+_dry42s = {}
+for _k42, _d42 in (("drought", {"D0": 80.0, "D1": 30.0}), ("dry", {"D0": 0.6, "D1": 0.4}),
+                   ("wet", {"D0": 0.4, "D1": 0}), ("nothing", {})):
+    with _mock42.patch.object(_dr42, "status", lambda _c, _w=_d42: {"valid_start": "2026-12-22", "cumulative": _w}):
+        _dry42s[_k42] = _part42("the_weather", "Burnet")[1]["Drought"].split(" On Dec. 22, 2026, ")[-1]
+check(_dry42s == {"drought": "30 percent of the county was in drought.",
+                  "dry": "1 percent of the county was abnormally dry and none was in drought.",
+                  "wet": "none of the county was in drought.", "nothing": "none of the county was in drought."},
+      f"  this week's drought in its three words ({_dry42s})")
+# --- what stands beside the land, and what could not be read --------------------
+_pits42 = {}
+for _k42, _got42 in (("on", ([{"materials": ["limestone", "other"], "acres_disturbed": 30}], [])),
+                     ("by", ([], [(0.5 * _MI42, {"materials": [], "acres_disturbed": None})])),
+                     ("far", ([], [(3 * _MI42, {"materials": ["sand", "gravel"], "acres_disturbed": 12.4})])),
+                     ("none", ([], []))):
+    _f42g, _r42g, _s42g = _part42("next_door", "Burnet",
+                                  near=lambda key, _m, _g=_got42: _g if key == "quarries" else None)
+    _pits42[_k42] = (_r42g["Quarries"], [w for w in _whys42(_f42g) if "quarry" in w])
+check(_pits42 == {
+          "on": ("The nearest active one is on the tract: limestone, 30 acres.",
+                 ["An active quarry on the tract. Expect trucks, dust and blasting."]),
+          "by": ("The nearest active one is 0.5 mile from the edge.",
+                 ["An active quarry 0.5 mile from the edge. Expect trucks, dust and blasting."]),
+          "far": ("The nearest active one is 3 miles from the edge: sand and gravel, 12.4 acres.", []),
+          "none": ("No active one within 10 miles of the edge.", [])},
+      f"a quarry counts against the land within a mile, and is told out to ten ({_pits42})")
+_graves42 = {}
+for _k42, _got42 in (("two", ([{}, {}], [])), ("close", ([], [(300 / 3.28084, {})])), ("far", ([], [(1609.344, {})])),
+                     ("none", ([], []))):
+    _f42g, _r42g, _s42g = _part42("the_wild", "Burnet",
+                                  near=lambda key, _m, _g=_got42: _g if key == "cemetery" else None)
+    _graves42[_k42] = (_r42g["Cemeteries"], [w for w in _whys42(_f42g) if "cemetery" in w],
+                       "Have the surveyor mark it" in _s42g.means)
+_rough42 = " Map points are rough, so have the surveyor find its real edge."
+check(_graves42 == {
+          "two": ("Two are mapped on the tract. Graves keep their ground, and families keep the right to reach them."
+                  + _rough42, ["A cemetery is mapped on the tract."], True),
+          "close": ("One is mapped 300 feet outside the edge." + _rough42, [], False),
+          "far": ("One is mapped 1 mile outside the edge.", [], False),
+          "none": ("None is mapped on the tract or within 2 miles of it.", [], False)},
+      f"  a cemetery on the land, by its edge, farther off and nowhere near ({_graves42})")
+_lots42 = {}
+for _k42, _n42, _half42 in (("nobody", 0, None), ("a few small", 19, 2.0), ("small", 20, 2.04), ("large", 3, 640.0)):
+    _bands42 = [{"miles": m, "n": _n42, "by_size": [0] * 7, "half_under": _half42} for m in (0.25, 1.0)]
+    with _mock42.patch.object(_tx42, "parcels", lambda *_a: ([], True)), \
+            _mock42.patch.object(_tx42, "neighbours", lambda *_a, _b=_bands42: {"bands": _b, "touching": []}):
+        _f42g, _r42g, _s42g = _part42("next_door", "Burnet", index=(None, []))
+    _lots42[_k42] = (_s42g.means.split(". ")[0], [w for w in _whys42(_f42g) if "parcels within a mile" in w],
+                     _s42g.parts[0].rows[1][-1])
+check(_lots42 == {
+          "nobody": ("Drive the fence before you buy", [], "none"),
+          "a few small": ("Drive the fence before you buy", [], "2 acres"),
+          "small": ("The land has already been cut up around this tract: half the parcels within a mile are under 2 "
+                    "acres", ["Small lots already surround it. Half the 20 parcels within a mile are under 2 acres."],
+                    "2 acres"),
+          "large": ("This is still large-acreage country: half the parcels within a mile are over 640 acres.",
+                    ["Few small lots nearby yet. Half the parcels within a mile are over 640 acres."], "640 acres")},
+      f"  the parcels round it: none, a few, small ones, large ones ({_lots42})")
+_blind42 = _part42("the_ground", "Burnet", geo={**_geo42m, "unmeasured": [
+    f"{k} (no answer)" for k in ("wetlands", "slope", "transmission", "pipelines")]})
+_seen42 = _part42("the_ground", "Burnet", geo=_geo42m)
+_lost42 = ("Wetlands", "Steep ground", "Power line easements", "Pipeline easements")
+check([k for k in _lost42 if k in _blind42[1]] == [] and all(k in _seen42[1] for k in _lost42)
+      and [q for q, _why in _blind42[0].unknown if q.startswith("How much")] == [
+          f"How much of the tract is {x}" for x in (
+              "wetland", "steep ground", "power line easements", "pipeline easements")]
+      and not any(q.startswith("How much") for q, _why in _seen42[0].unknown)
+      and "Almost no steep ground." not in _whys42(_blind42[0]),
+      f"  a map that gave no answer when the tract was measured leaves a question, not a nought "
+      f"({[q for q, _why in _blind42[0].unknown]}, {[k for k in _lost42 if k in _blind42[1]]})")
+_swamp42 = {k: _part42("the_ground", "Burnet", rec={"parcel.wetland_checked_m": 800, **x})[1].get("Wetlands")
+            for k, x in (("near", {"parcel.wetland_m": 402.336}), ("on", {"parcel.wetland_m": 0}), ("none", {}))}
+check(_swamp42 == {"near": "The nearest mapped wetland is 0.2 mile from the middle.",
+                   "on": "The middle of the tract lies in a mapped wetland.",
+                   "none": "None mapped within 0.5 mile of the middle."},
+      f"  wetlands told from the middle where the land wasn't measured ({_swamp42})")
+_strips42 = [_pr42._crossed(_part42("the_pipes", "Burnet", geo={**_geo42m, "crossings": [
+    {"kind": "pipeline", "commodity": "NATURAL GAS", "diameter_in": 12.0, **x}]})[0], "pipeline")[0] for x in (
+        {"crossing_m": 304.8, "row_acres": 1.2}, {"crossing_m": 304.8}, {})]
+_pipe42 = "A 12-inch natural gas pipeline crosses it"
+check(_strips42 == [
+          _pipe42 + " for 1,000 feet. Its strip takes about 1.2 acres. No house can stand in it.",
+          _pipe42 + " for 1,000 feet. No house can stand in it.", _pipe42 + ". No house can stand in it."],
+      f"  a line that crosses the land, with its strip where that was measured ({_strips42})")
+with _mock42.patch.object(_fm42, "effective_at", lambda *_a: []):
+    _nopanel42 = _pr42._panel(_blind42[0])
+check(_nopanel42 == "FEMA flood map" and _pr42._panel(_blind42[0]).startswith("FEMA flood map in effect since "),
+      f"  and a place without a flood map in effect names none ({_pr42._panel(_blind42[0])})")
+check({x: _pr42._title(x) for x in (
+          "Alpha County Rules (adopted 2020-01-02, the scan served there is not legible)",
+          "Alpha County Rules (approved 2019-03-04, amended and posted 2020-01-02)")}
+      == {"Alpha County Rules (adopted 2020-01-02, the scan served there is not legible)":
+              "Alpha County Rules (adopted Jan. 2, 2020)",
+          "Alpha County Rules (approved 2019-03-04, amended and posted 2020-01-02)":
+              "Alpha County Rules (approved March 4, 2019)"},
+      "  what was noted on a county's file itself is no part of its rule book's name")
+
+# --- the figures of a reason are the rows' own ----------------------------------
+_WORDS42 = {w: k for k, w in enumerate(_pr42.SMALL)}
+_figures42 = lambda text: {float(x.replace(",", "")) for x in re.findall(r"\d[\d,]*(?:\.\d+)?", text)} | {
+    float(_WORDS42[w]) for w in re.findall(r"[a-z]+", text.lower()) if w in _WORDS42 and w != "none"}
+_strange42 = []
+for _c42, _r42 in {**_reports42, "the sample": _sample42}.items():
+    _have42 = _figures42(" ".join([*(t for w, t in _rw42.said(_r42) if " / " in w or w.startswith("Lots")),
+                                   *(str(c) for x in _r42.sections for y in x.parts if isinstance(y, _pr42.Table)
+                                     for row in y.rows for c in row)]))
+    for _w42 in _r42.helps + _r42.hurts:
+        for _x42 in _figures42(_w42):
+            _feet42 = _x42 / 5280 if " feet away" in _w42 or " feet from" in _w42 else None
+            if not any(abs(_x42 - y) <= (0.05 if _x42 < 10 else 0.5) for y in _have42) and not (
+                    _feet42 and any(abs(_feet42 - y) <= 0.06 for y in _have42)):
+                _strange42.append((_c42, _x42, _w42))
+check(not _strange42 and sum(bool(_figures42(w)) for r in _reports42.values() for w in r.helps + r.hurts) > 30,
+      f"every figure in what helps and what hurts stands in a row of the same report ({_strange42})")
+
+# --- in the developer presentation --------------------------------------------
+with _mock42.patch.object(_pr42.present, "ON", True), _mock42.patch.object(_pr42.present, "OILFIELD", False):
+    _shown42 = {k for k, _line in _pr42._more(_facts42["Reeves"])}
+_whole42 = {k for k, _line in _pr42._more(_facts42["Reeves"])}
+_hidden42 = {k.replace("_", " ") for k in _pr42.present.OILGAS_KEYS | {"power", "incentives"}}
+check(_whole42 - _shown42 == _whole42 & _hidden42 and len(_whole42 & _hidden42) > 5 and not _shown42 & _hidden42,
+      f"a presentation's appendix leaves out the lines that its pages leave out ({len(_whole42)} "
+      f"lines, {len(_shown42)} there)")
+_day42.__exit__(None, None, None)
+import shutil as _sh42
+_sh42.rmtree(_dir42, ignore_errors=True)
 
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates

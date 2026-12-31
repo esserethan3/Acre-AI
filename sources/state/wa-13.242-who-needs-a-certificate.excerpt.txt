@@ -1,0 +1,34 @@
+EXCERPT. Passages of the rule named here, copied from the page that prints it. It is not the whole rule.
+
+Document:  Texas Water Code, Chapter 13, Water Rates and Services (parts of Sections 13.002 and 13.242)
+Served at: https://tcss.legis.texas.gov/resources/WA/htm/WA.13.htm
+Read on:   2026-12-30 (the Legislature's own print of the code: a web page of 488,938 bytes)
+sha256:    98cf90d93a4dfa8bf778512d096540b45c87a2466c61cae47bae8601913cefc2 (of the page as served that day)
+Not here:  the rest of the chapter: how a certificate is granted, amended and given up, and what its holder owes the
+           land inside it.
+
+(19) "Retail public utility" means any person, corporation, public utility, water supply or sewer service corporation,
+municipality, public utility agency, political subdivision or agency operating, maintaining, or controlling in this
+state facilities for providing potable water service or sewer service, or both, for compensation.
+
+[…]
+
+(23) "Water and sewer utility," "public utility," or "utility" means any person, corporation, cooperative corporation,
+affected county, or any combination of these persons or entities, other than a municipal corporation, public utility
+agency, water supply or sewer service corporation, or political subdivision of the state, except an affected county,
+or their lessees, trustees, and receivers, owning or operating for compensation in this state equipment or facilities
+for the transmission, storage, distribution, sale, or provision of potable water to the public or for the resale of
+potable water to the public for any use or for the collection, transportation, treatment, or disposal of sewage or
+other operation of a sewage disposal service for the public, other than equipment or facilities owned and operated for
+either purpose by a municipality or other political subdivision of this state
+
+[…]
+
+Sec. 13.242. CERTIFICATE REQUIRED. (a) Unless otherwise specified, a utility, a utility operated by an affected
+county, or a water supply or sewer service corporation may not in any way render retail water or sewer utility service
+directly or indirectly to the public without first having obtained from the utility commission a certificate that the
+present or future public convenience and necessity will require that installation, operation, or extension, and except
+as otherwise provided by this subchapter, a retail public utility may not furnish, make available, render, or extend
+retail water or sewer utility service to any area to which retail water or sewer utility service is being lawfully
+furnished by another retail public utility without first having obtained a certificate of public convenience and
+necessity that includes the area in which the consuming facility is located.

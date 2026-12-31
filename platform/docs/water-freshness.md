@@ -15,9 +15,9 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | Status | Stores | Meaning |
 |---|---:|---|
 | STALE | 1 | past twice its recheck interval |
-| DUE | 24 | past its recheck interval, under twice it |
+| DUE | 23 | past its recheck interval, under twice it |
 | UNDECLARED | 14 | no cadence established for the source yet, inside the default interval; past it, such a store goes DUE and STALE like any other |
-| FRESH | 157 | rechecked inside its interval |
+| FRESH | 158 | rechecked inside its interval |
 | ONE_OFF | 14 | a closed archive; never stale, only superseded |
 | DERIVED | 8 | built here from the other stores |
 | MISSING | 1 | declared but not on disk |
@@ -32,7 +32,6 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `drilling_permits.json.gz` | DUE | monthly: 'Available By the 7th working day' | source states | 2026-11-07 | 2026-11-08 | 52 | 40 |
 | `entity_pumpage.json` | DUE | annual | observed | 2026-09-16 | 2026-09-16 | 105 | 90 |
 | `facilities/nfip_policies.json` | DUE | OpenFEMA refreshes the policies file as FEMA processes them and states no schedule (its DataSets record read 2026-09-09T18:03Z on 2026-11-07) | observed | 2026-09-09 | 2026-11-07 | 53 | 45 |
-| `flash_flood_risk.json` | DUE | provisional: TWDB revises it as it reviews the counties' revision requests before finalizing it; its User Guide is version 2.0, effective October 2026, and the service states no data date | observed | — | 2026-11-06 | 54 | 30 |
 | `flood_assistance.json` | DUE | OpenFEMA refreshes the registrations as FEMA processes them and states no schedule (its DataSets record read 2026-11-07T06:39Z on 2026-11-07); a new disaster's flood damage arrives weeks to months after its declaration: the July 2026 floods had none recorded 67 days after theirs | observed | 2026-11-07 | 2026-11-07 | 53 | 45 |
 | `flood_events.json` | DUE | NCEI updates the current year's file each month and may correct earlier years, each shown by a new creation date in the file name (the directory README) | source states | 2026-10-26 | 2026-11-05 | 55 | 45 |
 | `flood_funding.json` | DUE | the workbook states its own update ('Data last updated September 30, 2026'; the file of 2026-10-06); TWDB states no schedule, and its Board commits FIF money at its meetings | observed | — | 2026-11-05 | 55 | 45 |
@@ -99,12 +98,13 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `eaa_wells.json` | FRESH | the portal updates every site daily by 6:00 AM Central with the days before the current day | observed | — | 2026-11-16 | 44 | 60 |
 | `eaa_withdrawals.json` | FRESH | annual | source states | 2025-02-06 | 2026-09-22 | 99 | 400 |
 | `evaporation.json` | FRESH | monthly | source states | — | 2026-12-13 | 17 | 90 |
+| `flash_flood_risk.json` | FRESH | provisional: TWDB revises it as it reviews the counties' revision requests before finalizing it; its User Guide is version 2.0, effective October 2026, and the service states no data date | observed | — | 2026-12-30 | 0 | 30 |
 | `flood_elevations.json.gz` | FRESH | a base flood elevation or a cross-section's water surface changes when a map revision or a letter of map revision takes effect, which FEMA's layer takes in as it does; FEMA states no schedule | observed | — | 2026-11-07 | 53 | 90 |
 | `flood_fma.json` | FRESH | the layer is named for the 2015-2022 applications and states no update schedule; FEMA's FMA application cycle is annual | observed | — | 2026-11-06 | 54 | 180 |
 | `flood_map_changes.json` | FRESH | FEMA adds a letter to the layer as it is issued (Texas: 868 in 2022, 711 in 2023, 706 in 2024, 728 in 2025, 500 in 2026 to the read) and states no schedule; a LOMR area changes as maps are revised | observed | — | 2026-11-07 | 53 | 90 |
 | `flood_map_status.json` | FRESH | a panel changes when a map revision takes effect (Texas: 132 panels took effect in 2026 to the read, 72 in 2025, 70 in 2024); FEMA lists preliminary maps as it issues them (the layer lists 6 issued in 2025 and 3 in 2026 to the read) and listed each of the five pending maps 4 to 7 months before its date; it states no schedule | observed | — | 2026-11-07 | 53 | 60 |
 | `flood_stages.json` | FRESH | changed when a gauge's categories or impact statements are revised, or a crest is added, not on a schedule | observed | — | 2026-11-07 | 53 | 180 |
-| `floodplain_practices.json` | FRESH | the planning groups' entries in the 2023 regional flood plans, compiled in the 2024 State Flood Plan; the next regional plans are the 2028 cycle's (TWDB's planning documents 2024-2028), and the service states no data date | observed | — | 2026-11-06 | 54 | 180 |
+| `floodplain_practices.json` | FRESH | the planning groups' entries in the 2023 regional flood plans, compiled in the 2024 State Flood Plan; the next regional plans are the 2028 cycle's (TWDB's planning documents 2024-2028), and the service states no data date | observed | — | 2026-12-30 | 0 | 180 |
 | `flow_stats.json` | FRESH | with usgs_doy_stats.json.gz, as approved years are added to the record | observed | — | 2026-11-01 | 59 | 365 |
 | `gam_county_properties.json` | FRESH | derived from the two GAM stores, so it turns over when either of them does — that is, when TWDB publishes a new version of a model | observed | — | 2026-09-17 | 104 | 365 |
 | `gam_grids.json` | FRESH | a model's grid changes only when TWDB publishes a new version of that model, which is years apart per aquifer; several archives carry their own last-updated date | observed | — | 2026-09-17 | 104 | 365 |
@@ -300,7 +300,6 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `drilling_permits.json.gz` | `python3 platform/bulk/build_drilling_permits.py --fetch` |
 | `entity_pumpage.json` | `python3 platform/bulk/build_entity_pumpage.py --fetch --build --check` |
 | `facilities/nfip_policies.json` | `python3 platform/bulk/build_nfip_policies.py` |
-| `flash_flood_risk.json` | `python3 platform/bulk/build_flash_flood_risk.py` |
 | `flood_assistance.json` | `python3 platform/bulk/build_flood_assistance.py` |
 | `flood_events.json` | `python3 platform/bulk/build_flood_events.py` |
 | `flood_funding.json` | `python3 platform/bulk/build_flood_funding.py` |
@@ -367,6 +366,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `eaa_wells.json` | `python3 platform/bulk/build_eaa_wells.py [--only J17WL] [--cache DIR]` |
 | `eaa_withdrawals.json` | `python3 platform/bulk/build_eaa_withdrawals.py --fetch` |
 | `evaporation.json` | `python3 platform/bulk/build_evaporation.py` |
+| `flash_flood_risk.json` | `python3 platform/bulk/build_flash_flood_risk.py` |
 | `flood_elevations.json.gz` | `python3 platform/bulk/build_flood_elevations.py` |
 | `flood_fma.json` | `python3 platform/bulk/build_flood_fma.py` |
 | `flood_map_changes.json` | `python3 platform/bulk/build_flood_map_changes.py` |

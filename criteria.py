@@ -737,6 +737,22 @@ def tenure_sql(n: float) -> str:
             f'coalesce("parcel.roll_owner_changed", false) = false and coalesce("parcel.roll_new", false) = false and coalesce("ownership.tenure_years", 0) >= {min(n, 2.0)}))')
 
 
+def decoded(row: dict) -> dict:
+    """An index row back into the record the engines read: JSON strings to
+    lists and dicts, NULLs dropped."""
+    out = {}
+    for k, v in row.items():
+        if v is None:
+            continue
+        if isinstance(v, str) and v[:1] in ("[", "{"):
+            try:
+                v = json.loads(v)
+            except ValueError:
+                pass
+        out[k] = v
+    return out
+
+
 def connect(index_dir: str = INDEX):
     import duckdb
     con = duckdb.connect()

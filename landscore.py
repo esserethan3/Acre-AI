@@ -20,7 +20,8 @@ import os
 import re
 from dataclasses import dataclass, field
 
-from landlocation import score_location_full
+from landlocation import (JOB_CENTERS, SCHOOL_POINTS, base_score, drive_minutes, gravity_accessibility,
+                          score_location_full)
 from landspec import (Parcel, Ownership, load, run_gates, yield_bound, walk_provenance,
                       is_stale, attenuate, age_days, read_on, DEFAULT_TTL, _same_district)
 
@@ -56,8 +57,11 @@ STRATEGIES: dict[str, dict[str, float]] = {
 # correction documented in platform/docs/develop-score-dsl2.md: zonal slope
 # over the polygon, a financial test on net developable acres in the lot
 # product the price evidence is about, CCN share of the polygon, flood-unmapped
-# kept unknown, owner-occupancy as a proxy, LODES job centers. Weights unchanged.
-MODEL_VERSION = "dsl-2 (2026-10-08)"
+# kept unknown, owner-occupancy as a proxy, LODES job centers. dsl-2.1 is the
+# location part alone: every place of 5,000 jobs counts for every parcel, and the
+# school district's letter and the census tract's homes, long on file, are handed
+# over and counted by what homes sell for. Weights unchanged.
+MODEL_VERSION = "dsl-2.1 (2026-12-31)"
 BASELINE_VERSION = "dsl-1 (2026-07 to 2026-10-07)"
 
 
@@ -991,7 +995,21 @@ def score_location(county: dict, parcel: Parcel) -> SubScore:
                         ["no coordinates supplied — falling back to municipality proxy"],
                         confidence=0.25)
     v, d, p, c = score_location_full(county, loc)
-    return SubScore("location", v, d, p, c)
+    minutes, routed = drive_minutes(county["name"], loc)
+    letter = (loc.school_rating or "").strip().upper()
+    evid = [ev("access to jobs, 0 to 100", round(base_score(gravity_accessibility(minutes)), 1) if minutes else None,
+               "unknown" if not minutes else "measured" if len(routed) == len(minutes) else "estimated",
+               f"workplace jobs of {len(JOB_CENTERS)} Texas places (LEHD LODES 2022) over the square of the drive")]
+    evid.append(ev("the State's letter for the school district", letter, "measured", "TEA A-F ratings")
+                if letter in SCHOOL_POINTS else
+                ev("the State's letter for the school district", None, "unknown", "", "not counted; confidence ×0.78"))
+    evid.append(ev("median value of the census tract's homes", loc.median_home_value, "measured", "Census ACS 5-year")
+                if loc.median_home_value is not None else
+                ev("median value of the census tract's homes", None, "unknown", "", "not counted; confidence ×0.92"))
+    evid.append(ev("100/20 Mbps broadband at the parcel", loc.broadband_100_20_available, "measured", "FCC")
+                if loc.broadband_100_20_available is not None else
+                ev("100/20 Mbps broadband at the parcel", None, "unknown", "", "not counted; confidence ×0.88"))
+    return SubScore("location", v, d, p, c, evid)
 
 
 # ---------------------------------------------------------------------------

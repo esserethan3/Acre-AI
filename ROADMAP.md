@@ -133,16 +133,16 @@ found it. Phases:
    Comal's 1.0-ac public-water tier instead of the 5.01-ac well tier.
    *Source:* PUC CCN Water (TWDB ArcGIS).
 4. **Drive-time routing** → real `location.isochrone_minutes`. **LIVE**
-   (`landingest.py`). One OSRM table call routes the parcel to all 15 job centers,
-   bypassing the haversine estimator. A Wimberley parcel went 60.4 (conf 0.62) →
-   71.5 (conf 0.78) — the estimator was *underrating* it by 11 points. *Production
+   (`landingest.py`). One OSRM table call routes the parcel to the 90 job centers that
+   count most there, in place of the haversine estimate. With the 15 of the time, a
+   Wimberley parcel went 60.4 (conf 0.62) → 71.5 (conf 0.78) — the estimator was
+   *underrating* it by 11 points. *Production
    note:* runs against the public OSRM demo server; point `OsrmDriveTimeConnector.BASE`
    at a self-hosted OSRM for real volume (one line).
    - **School quality wired** (`SchoolRatingConnector`): the parcel's district comes live
-     from the Census school-district boundary layer; the A–F grade comes from a local
-     `tea_ratings.json` (TEA ratings have no clean API and are litigated, so it's a one-time
-     public lookup you drop in). Populating it lifts the location sub-score off its
-     no-school 0.78 confidence cap — verified on Wimberley ISD (B) → location conf 0.78→0.88.
+     from the Census school-district boundary layer; the A–F grade comes from the State's
+     table on file (`platform/etl/schoolratings.py`, renewed each August). It lifts the
+     location sub-score off its no-school 0.78 confidence cap.
    - **Broadband wired** (`BroadbandConnector`): the parcel's census block is resolved live
      and keylessly (FCC geo); 100/20 availability comes from a local `broadband_local.json`
      (FCC availability is behind a key/bulk download — the bulk file is free). Lifts the last

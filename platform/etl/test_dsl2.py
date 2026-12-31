@@ -164,9 +164,9 @@ check(fed_n == 1 and not drought(FED) and drought(RAW) == dr,
 print("location")
 names = set(LL.JOB_CENTERS)
 check(any(n.startswith("Killeen") for n in names) and any(n.startswith("Temple") for n in names) and any(n.startswith("Marble Falls") for n in names),
-      "the LODES rule includes Killeen, Temple and Marble Falls (every place of 5,000+ jobs within 100 mi)")
+      "the LODES rule includes Killeen, Temple and Marble Falls (every place of 5,000+ jobs)")
 check(not any(n.startswith("Marble Falls") for n in LL.MAJOR_CENTERS) and any(n.startswith("Killeen") for n in LL.MAJOR_CENTERS),
-      "a 'major employment center' for the proximity modifier is 15,000+ jobs: Marble Falls counts in the gravity sum, not as major")
+      "a 'major employment center' is a place of 15,000+ jobs: Marble Falls counts in the gravity sum, not as major")
 check(len(LL.JOB_CENTERS_DSL1) == 15 and LL.JOB_CENTERS_DSL1["Austin CBD"][2] == 100.0, "the dsl-1 hand list is preserved as the baseline")
 loc = run(burnet())["subscores"]["location"]
 check(any("ESTIMATED" in x and "not routed" in x for x in loc.penalties), "drive times are labelled estimated, not routed")
@@ -258,11 +258,10 @@ check(pl["lots"]["financial_status"] == "insufficient_evidence" and all("not a f
       "an unsupported lot test's product verdicts are labelled indicative, and the band is labelled a heuristic range")
 
 print("statewide coverage (2026-10-08)")
-check(LL.job_centers_for("Burnet") is LL.JOB_CENTERS and LL.job_centers_for("Travis") is LL.JOB_CENTERS,
-      "the 13 counties the model was built for keep exactly the job centres they had, so no published score moves")
-den = LL.job_centers_for("Denton")
-check(any(n.startswith("Dallas") for n in den) and any(n.startswith("Fort Worth") for n in den) and set(LL.JOB_CENTERS) <= set(den),
-      "a county outside the 13 adds the places within 100 miles of its own centre (Denton sees Dallas and Fort Worth)")
+den = LL.estimate_minutes("Denton", 33.2, -97.3)
+check(set(den) == set(LL.JOB_CENTERS) == set(LL.estimate_minutes("Burnet", LAT, LON)) and len(den) == 201
+      and {n.split(" (")[0] for n in LL.strongest(den, 2)} == {"Dallas", "Fort Worth"},
+      "every place counts for every parcel, whatever its county, and Dallas and Fort Worth count most in Denton")
 v_den = LL.score_location_full({"name": "Denton"}, LocationInputs(lat=33.2, lon=-97.3))[0] or 0.0
 check(v_den > 50, f"a Denton tract 30 miles from Dallas is no longer scored as remote (location {v_den:.0f})")
 from landspec import PUBLIC_OWNER                                   # noqa: E402

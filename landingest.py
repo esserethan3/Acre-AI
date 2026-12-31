@@ -25,7 +25,7 @@ Run:  python3 landingest.py        # shows the connector registry + coverage
 """
 
 from __future__ import annotations
-import json, math, os, re, ssl, time
+import importlib, json, math, os, re, ssl, sys, time
 from dataclasses import dataclass, fields as dc_fields
 from datetime import date
 from typing import Any
@@ -34,7 +34,7 @@ from urllib.request import build_opener, ProxyHandler, HTTPSHandler, Request, ge
 from urllib.error import URLError, HTTPError
 
 from landspec import Parcel, Ownership
-from landlocation import LocationInputs, JOB_CENTERS
+from landlocation import LocationInputs, JOB_CENTERS, estimate_minutes, strongest
 
 _CA = "/root/.ccr/ca-bundle.crt"
 
@@ -788,9 +788,10 @@ class TceqCcnConnector(Connector):
 
 
 class OsrmDriveTimeConnector(Connector):
-    """Real road drive times from the parcel to every job center, in one routing
-    call. Filling location.isochrone_minutes bypasses landlocation's haversine
-    estimator entirely and lifts the location sub-score off its 0.62 cap.
+    """Real road drive times from the parcel to the job centers that count most there, in one routing call: they stand
+    in for landlocation's estimate, center by center, and lift the location sub-score off its 0.62 cap by the share of
+    the whole that they make up (MOST of the 201 places bring over nine tenths of it anywhere in Texas; the demo server
+    takes a hundred points a call).
 
     LIVE against the public OSRM demo server, which is fine for light use — for a
     production pipeline point BASE at a self-hosted OSRM instance (one line)."""
@@ -799,6 +800,7 @@ class OsrmDriveTimeConnector(Connector):
     license = OPEN_ODBL
     fills = ("location.isochrone_minutes",)
     BASE = "https://router.project-osrm.org"
+    MOST = 90
 
     def available(self) -> bool:
         return True
@@ -806,8 +808,8 @@ class OsrmDriveTimeConnector(Connector):
     def fetch(self, ref: ParcelRef) -> dict[str, FieldValue]:
         if ref.lat is None or ref.lon is None:
             return {}
-        names = list(JOB_CENTERS)
-        pts = [f"{ref.lon},{ref.lat}"] + [f"{lon},{lat}" for lat, lon, _w in JOB_CENTERS.values()]
+        names = strongest(estimate_minutes(ref.county, ref.lat, ref.lon), self.MOST)
+        pts = [f"{ref.lon},{ref.lat}"] + [f"{JOB_CENTERS[n][1]},{JOB_CENTERS[n][0]}" for n in names]
         url = f"{self.BASE}/table/v1/driving/{';'.join(pts)}"
         d = _http_get_json(url, {"sources": "0", "annotations": "duration"}, timeout=30)
         if not d or d.get("code") != "Ok" or not d.get("durations"):
@@ -857,28 +859,23 @@ def _deed_to_years(val, fmt: str = "auto") -> float | None:
         return None
 
 
-def _norm_district(name: str) -> str:
-    u = str(name).upper()
-    for tok in ("INDEPENDENT SCHOOL DISTRICT", "CONSOLIDATED INDEPENDENT SCHOOL DISTRICT",
-                "SCHOOL DISTRICT", " ISD", " CISD"):
-        u = u.replace(tok, "")
-    return re.sub(r"\s+", " ", u).strip()
+def _platform(name: str) -> Any:
+    """A module of platform/etl, for the readers that the bulk path and this one share."""
+    folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), "platform", "etl")
+    if folder not in sys.path:
+        sys.path.append(folder)
+    return importlib.import_module(name)
 
 
 class SchoolRatingConnector(Connector):
-    """Location school quality. Two steps: the parcel's school district comes live
-    from the Census school-district boundary layer, and the district's TEA A–F rating
-    comes from a local table (`tea_ratings.json`) — TEA ratings have no clean point
-    API and have been litigated, so the current grade is a one-time public lookup you
-    drop in, exactly like the CAD exports. District fills always; rating lifts the
-    location sub-score off its no-school confidence cap once the table is populated."""
+    """The parcel's school district, asked live of the Census Bureau's boundary layer, and the State's A-F letter for it
+    from the table on file (platform/etl/schoolratings.py, renewed each August)."""
     name = "school_rating"
-    source = "Census TIGERweb school districts (live) + tea_ratings.json (operator table)"
+    source = "Census TIGERweb school districts (live) + TEA A-F ratings (data/facilities/tea_accountability.json)"
     license = PUBLIC_DOMAIN
     fills = ("location.school_district", "location.school_rating")
     DISTRICT_QUERY = ("https://tigerweb.geo.census.gov/arcgis/rest/services/"
                       "TIGERweb/School/MapServer/0/query")
-    RATINGS = "tea_ratings.json"
 
     def available(self) -> bool:
         return True
@@ -897,17 +894,10 @@ class SchoolRatingConnector(Connector):
             return {}
         today = date.today().isoformat()
         out = {"location.school_district": FieldValue(name, "Census TIGERweb school districts", today, 0.9)}
-        try:
-            with open(self.RATINGS) as fh:
-                table = json.load(fh)
-        except (FileNotFoundError, ValueError, OSError):
-            return out                      # boundary only; rating awaits the table
-        core = _norm_district(name)
-        rating = table.get(name) or next((v for k, v in table.items()
-                                          if not k.startswith("_") and _norm_district(k) == core), None)
-        if isinstance(rating, str) and rating.upper()[:1] in "ABCDF":
-            out["location.school_rating"] = FieldValue(rating.upper()[:1],
-                                                       "TEA rating (tea_ratings.json)", today, 0.7)
+        ratings = _platform("schoolratings")
+        row = ratings.row(name, ref.county)
+        if row and row.get("rating"):
+            out["location.school_rating"] = FieldValue(row["rating"], f"TEA A-F ratings, {ratings.year()}", today, 0.9)
         return out
 
 
@@ -1625,7 +1615,9 @@ def assemble(ref: ParcelRef, connectors: list[Connector]) -> Assembled:
         ns, field = _check(key)
         buckets[ns][field] = fv.value
 
-    loc = LocationInputs(**buckets["location"]) if buckets["location"] else None
+    # Where the parcel lies is known even where no connector had a word on its location.
+    loc = (LocationInputs(**{"lat": ref.lat, "lon": ref.lon, **buckets["location"]})
+           if buckets["location"] or (ref.lat is not None and ref.lon is not None) else None)
     own = Ownership(**buckets["ownership"])
     parcel = Parcel(county=ref.county, gross_acres=buckets["parcel"].pop("gross_acres", 0.0),
                     ownership=own, location=loc, **buckets["parcel"])

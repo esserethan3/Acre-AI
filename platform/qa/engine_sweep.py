@@ -316,7 +316,7 @@ def sweep_landscore(parcels: int = 1500, seed: int = SEED, root: str = ROOT) -> 
     """The land score on drawn parcels, in counties of the spec, under each strategy in turn."""
     _engines(root)
     import landscore
-    from landlocation import LocationInputs
+    from landlocation import JOB_CENTERS, LocationInputs
     from landspec import Ownership, Parcel, load
     spec = load(os.path.join(root, "county_rules.yaml"))
     counties = spec["counties"]
@@ -354,7 +354,8 @@ def sweep_landscore(parcels: int = 1500, seed: int = SEED, root: str = ROOT) -> 
         kw["county"], kw["ownership"] = county["name"], own
         kw["location"] = None if rng.random() < 0.2 else LocationInputs(
             lat=pick([30.2, 31.1, 29.5, 0], share), lon=pick([-97.7, -98.4, -99.9, 0], share),
-            isochrone_minutes=pick([{"Austin": 35.0}, {}], share), school_district=pick(["Example ISD", ""], share),
+            isochrone_minutes=pick([{next(iter(JOB_CENTERS)): 35.0}, dict.fromkeys(JOB_CENTERS, 60.0), {}], share),
+            school_district=pick(["Example ISD", ""], share),
             school_rating=pick(["A", "C", "F", "", "Not Rated"], share),
             broadband_100_20_available=pick([True, False], share), on_growth_corridor=pick([True, False], share),
             frontage_road_class=pick(["state_highway", "fm_road", "county_road", ""], share),

@@ -139,7 +139,6 @@ def main():
     from landfeeds import load_live
     from landspec import Parcel, Ownership
     from landscore import score
-    from landlocation import LocationInputs
     from landingest import (ParcelRef, FemaNfhlConnector, UsgsSlopeConnector, outline_rings,
                             TceqCcnConnector, OsrmDriveTimeConnector)
     import score_to_db as s2d
@@ -210,8 +209,9 @@ def main():
                         owner_is_entity=rec.get("ownership.owner_is_entity"),
                         owner_occupied=rec.get("ownership.owner_occupied"),
                         tenure_years=rec.get("ownership.tenure_years"))
-        loc = LocationInputs(lat=row["lat"], lon=row["lon"],
-                             isochrone_minutes=e.get("location.isochrone_minutes"))
+        loc = s2d.location_of(args.county, row["lat"], row["lon"],
+                              {k.partition(".")[2]: v for k, v in rec.items() if k.startswith("parcel.")},
+                              e.get("location.isochrone_minutes"))
         par = Parcel(county=args.county, gross_acres=rec["parcel.gross_acres"],
                      water_strategy=e.get("parcel.water_strategy", "individual_well"),
                      recorded_access_easement=True, road_frontage_ft=60.0,

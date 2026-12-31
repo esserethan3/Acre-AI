@@ -123,6 +123,7 @@ python3 platform/bulk/build_tceq.py                 # TCEQ registries, water rig
 python3 platform/bulk/build_zoning.py               # 45 cities' zoning districts
 python3 platform/bulk/build_schools.py              # school districts + TEA ratings (needs openpyxl)
 python3 platform/bulk/build_schools.py --ratings    # the ratings alone, each August; then intake_chain --redo schools
+python3 platform/qa/location_fit.py                 # after new ratings or a new ACS: do the letters' points still fit?
 python3 platform/bulk/build_geology.py              # Geologic Atlas: rock-unit table, faults, collapse structures
 python3 platform/bulk/build_incentives.py           # Opportunity Zone tracts (HUD)
 python3 platform/bulk/build_air_quality.py          # EPA nonattainment areas (Green Book)
@@ -178,6 +179,7 @@ python3 platform/bulk/build_nrhp.py                  # NPS National Register of 
 python3 platform/bulk/build_mrds.py                  # USGS Mineral Resources Data System CSV, Texas records → data/heritage/mrds_tx.json.gz; the mineral_sites line — a historical inventory, not mines or rights
 python3 platform/bulk/build_acs_housing.py [--raw DIR]  # ACS 2020-2024 5-year table-based Summary File (no API key): value, rent, tenure, vacancy, year built, income with MOEs and annotation codes kept → data/market/acs5_2024_tx.json.gz
 python3 platform/bulk/build_interchanges.py         # OSM freeway exit nodes (Overpass; ODbL attribution)
+python3 platform/bulk/build_census_tracts.py        # census tracts of 2020: inner point, land area (once a decade)
 python3 platform/bulk/build_permits.py              # Census Building Permits Survey, units per county 2022-24
 python3 platform/bulk/build_migration.py            # IRS county-to-county migration and the AGI that moved with it
 python3 platform/bulk/build_pws.py [--since 2021]   # SDWIS: how the public water systems serving each county are performing

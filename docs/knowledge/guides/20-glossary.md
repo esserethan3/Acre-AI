@@ -33,7 +33,8 @@
   include PAID, CURRENT_BALANCE, DEFERRED, DELINQUENT, DELINQUENT_TAX_SUIT/_FORECLOSURE/_TAX_SALE.
 - **Developer presentation mode** — `ACRE_PRESENTATION=developer`: the portal's facts without its scoring model or oil
   and gas subjects, for demonstrations.
-- **dsl-2** — the current develop-and-sell-lots model version (2026-10-08).
+- **dsl-2, dsl-2.1** — the develop-and-sell-lots model's versions: dsl-2 of 2026-10-08, and dsl-2.1 of 2026-12-31
+  (current), which has a new location part.
 - **Edwards zones** — TCEQ's regulatory Edwards Aquifer recharge, transition and contributing zones (30 TAC ch. 213);
 - **EAA** — the Edwards Aquifer Authority; **CPM** — its critical-period management stages.
 - **ERCOT** — the Texas grid operator; **TPIT** — its transmission project tracker; **4CP** — the four coincident summer

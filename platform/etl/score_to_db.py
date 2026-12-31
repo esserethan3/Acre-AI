@@ -26,7 +26,7 @@ from landscore import score, STRATEGIES               # noqa: E402
 from landlocation import LocationInputs               # noqa: E402
 from landfeeds import load_live                       # noqa: E402
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
-import gcdnames                                       # noqa: E402
+import gcdnames, market, schoolratings                # noqa: E402
 
 
 def provisional_county(name: str) -> dict:
@@ -110,6 +110,21 @@ def _gcds(site: dict) -> list[str] | None:
     return [str(x) for x in v] if isinstance(v, list) else gcdnames.stamped(site.get("gcd"))
 
 
+def location_of(county: str, lat, lon, stamps: dict, minutes: dict[str, float] | None = None) -> LocationInputs | None:
+    """What the location part is told of a parcel, from its position and its stamps (without "parcel."): its school
+    district with the State's letter, by the table on file, and what the homes of its census tract are worth. No file
+    says whether broadband reaches the parcel itself, what road it fronts on, or where a growth corridor runs. The
+    drives are worked out from the miles unless a routing engine's `minutes` are at hand."""
+    if lat is None or lon is None:
+        return None
+    district = stamps.get("school_district")
+    district = district if district and district != "NONE" else None
+    school = schoolratings.row(district, county) if district else None
+    return LocationInputs(lat=_f(lat), lon=_f(lon), isochrone_minutes=minutes, school_district=district,
+                          school_rating=(school or {}).get("rating"),
+                          median_home_value=market.home_value(stamps.get("tract_geoid")))
+
+
 def build_parcel(row: dict) -> Parcel:
     from load_cad_local import site_of, water_strategy_for
     site = site_of(row)
@@ -125,9 +140,7 @@ def build_parcel(row: dict) -> Parcel:
         owner_is_entity=row.get("owner_is_entity"),
         owner_occupied=row.get("owner_occupied"),
         tenure_years=_f(row.get("tenure_years")))
-    loc = None
-    if row.get("lat") is not None and row.get("lon") is not None:
-        loc = LocationInputs(lat=_f(row["lat"]), lon=_f(row["lon"]))   # estimator, no OSRM
+    loc = location_of(row["county"], row.get("lat"), row.get("lon"), site)
     return Parcel(county=row["county"], gross_acres=_f(row.get("gross_acres")) or 0.0,
                   # A public supply inside a PUC water CCN, a well everywhere
                   # else — the same call value_screen and vet_leads make from

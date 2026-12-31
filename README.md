@@ -119,7 +119,7 @@ carries status, severity, source URL, and TTL.
 | `landspec.py` | Loader, validator, gate evaluator. Ages facts against TTL; recomputes readiness from provenance rather than trusting a stored flag. |
 | `landscore.py` | Composes six sub-scores into 0–100 by strategy, with confidence bands. |
 | `landcost.py` / `landfinance.py` | Development cost stack; the price a lot *must* fetch to clear margin (a non-disclosure state inverts the usual math). |
-| `landlocation.py` | Gravity accessibility over 15 job centers with per-county terrain friction. |
+| `landlocation.py` | Access to every Texas place of 5,000 jobs and more, with per-county terrain friction, the school district's State letter and what homes nearby are worth. |
 | `landingest.py` | The connector layer — parcel reference → populated parcel with per-field provenance. `python3 landingest.py` prints the registry. |
 | `landfeeds.py` | Live drought / Edwards critical-period stages, overlaid in memory so the curated YAML stays pristine. |
 | `score_parcel.py` | Front door: score one parcel, showing the source of every attribute. |

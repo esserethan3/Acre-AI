@@ -7023,6 +7023,13 @@ record cites by hash is on `main`.
   04:28 to 04:51 UTC: every suite and the type check passed, in 22.9 minutes against the 19.8 of run 3892. The ETL
   suite took 9.9 of them against 8.4, the portal's browser smoke 5.4 and the tenancy suite 1.6. The job ended 7.1
   minutes inside its limit of 30.
+- *2026-12-31, #390:* the 2026 school ratings, `7634d601`. `checks.sh` passed in full, ending at 06:14 UTC, in 26.5
+  minutes and with 12,699 checks. Its smoke job, tests run 3895 (id 52914723164), passed every step from 06:18 to 06:22
+  UTC, in 4.5 minutes, on its first attempt. #390 merged with a merge commit, `2836cf4a`, at 06:22 UTC. The push that
+  merged it ran the full job, run 3896 (id 52915349143), from 06:23 to 06:51 UTC: every suite and the type check
+  passed, in 28.5 minutes against the 22.9 of run 3894. It was a slower machine: the ETL suite took 12.8 of them
+  against 9.9, the portal's browser smoke 6.3 and the tenancy suite 2.1. **The job ended 1.5 minutes inside its limit
+  of 30, the least since run 3588 of 2026-12-12.** Runs 3408 and 3412 of 2026-11-12 had been stopped at that limit.
 
 ## Round 9, step 80: every point store at its source's precision (2026-11-02)
 

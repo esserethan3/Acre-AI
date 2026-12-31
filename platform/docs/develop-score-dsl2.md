@@ -1,4 +1,4 @@
-# Develop and sell lots — model dsl-2 (2026-10-08)
+# Develop and sell lots — model dsl-2 (2026-10-08) and dsl-2.1 (2026-12-31)
 
 The develop-and-sell-lots score (`landscore.py`, strategy `develop_and_sell_lots`)
 is versioned. Every result carries `model_version`; the portal's search,
@@ -7,7 +7,8 @@ property page and memo show it beside the number.
 | Version | In force | Where it lives |
 |---|---|---|
 | `dsl-1 (2026-07 to 2026-10-07)` | baseline | git history; the Burnet results were purged with the Regrid data (2026-10-09) |
-| `dsl-2 (2026-10-08)` | current | this document; the Burnet results were purged with the Regrid data (2026-10-09) |
+| `dsl-2 (2026-10-08)` | until 2026-12-30 | this document; the Burnet results were purged with the Regrid data (2026-10-09) |
+| `dsl-2.1 (2026-12-31)` | current | dsl-2 with the location part of "Location: 2026-12-31" below |
 
 **The weights did not change**: location 0.22, physical 0.18, water 0.20,
 entitlement 0.20, financial 0.15, acquisition 0.05. Nothing below was tuned
@@ -104,7 +105,7 @@ property page and in the memo.
 - An entity mailed at its own parcel takes no deduction.
 - The homestead exemption is listed as unknown (not in the roll extract).
 
-### Location: one job-centre rule
+### Location: one job-centre rule (replaced on 2026-12-31, see below)
 
 - **dsl-1** used a hand list of 15 centres with estimated weights (Round Rock
   34, Cedar Park 22, Georgetown 20). Killeen and Temple were absent.
@@ -139,6 +140,60 @@ Every evidence row is labelled one of:
 - estimated;
 - assumed;
 - unknown.
+
+## Location: 2026-12-31 (dsl-2.1)
+
+**What was wrong.** Outside the 13 counties the model was built for, a tract was scored against the places within 100
+miles of a point of its county. The sum fades with the distance by itself, so the cut added nothing but an edge.
+Houston's 1.85 million jobs lie about 100 miles from Tyler County and from Jasper County beside it: they counted in the
+one and not in the other. The point itself was the mean of the corners that the county's boundary is drawn with, 6
+miles off the middle of the land at the median county and 40 at most. And the location part was handed a tract's
+position alone. The school district and the census tract that every parcel carries were never read, and each score
+said "no TEA school rating wired".
+
+**What counts now** (`landlocation.py`):
+
+- **Jobs.** Every Texas place with 5,000 workplace jobs or more (201 places), at any distance, for every tract. The
+  scale is as it was: Leakey is 0 and North Austin 100, both worked out by the same rule.
+- **The school district's letter.** The State's A–F letter of the district the tract lies in, by the table on file
+  (`schoolratings.py`): A +12, B +3, C 0, D and F −12 points of that scale.
+- **The homes around it.** The median value of the census tract's owner-occupied homes (ACS): $500,000 and more +6,
+  $300,000 and more +3, under $150,000 −6. A figure whose own margin makes it a guess is not read, and the county's is
+  not taken in its place.
+- **No longer counted:** +6 within 25 minutes of a place of 15,000 jobs and −8 beyond 75. The sum holds those jobs
+  already. The nearest such place is still named.
+- **Points above the middle.** They count whole up to 50 and less and less above it, so that two good places stay apart
+  instead of both ending at 100. They used to count as a share of what was missing to 100: an A district would have
+  lifted a tract far from every job by 43 points.
+
+Broadband at the parcel, the class of its frontage road and a growth corridor count where a caller knows them. The
+bulk path knows none of the three, and broadband is listed as unknown.
+
+**What it is held against.** `platform/qa/location_fit.py` sets the value of homes beside the access to jobs and the
+district's letter, over the rural census tracts of Texas. The share of the spread of home values that goes with the
+location part:
+
+| Census tracts | Number | as it counted until 2026-12-30 | access to jobs alone | access and letter, as they count now | with the letters' best points |
+|---|---|---|---|---|---|
+| 5 square miles and more, under 250 homes a square mile | 1,550 | 32.3% | 36.0% | 38.2% | 38.3% (A 16, B 4, D −12) |
+| 25 square miles and more, under 60 homes a square mile | 903 | 33.7% | 36.2% | 37.9% | 38.1% (A 10, B 3, D −12) |
+
+- The points for a place of 15,000 jobs near or far made the match worse: 32.2% and 32.9%, against 36.0% and 36.2%
+  without them.
+- So did the letters, counted the way that was written down for them: 32.3% and 27.0%.
+- The 100-mile cut makes no difference to the match (35.6% and 36.3% with it). It went because of the edge.
+- The fall-off with distance (the square of the drive, softened by 15 minutes) was tried against eighteen others. None
+  does better in both sets.
+- Below Leakey's access homes get no cheaper, so the scale's foot stands where it stood.
+- Seven of these census tracts lie in F districts: too few to tell an F from a D.
+
+It is a correlation. Letters, incomes and home values go together, and a census tract's median home is not the price of
+a lot. The points for the homes, the broadband, the road and the corridor are a judgment.
+
+**What moved.** Over 2,020 tracts of 500 acres and more, about eight in each county, the lots score moves by +0.6 at the
+median, by −2.3 to +3.8 for nine tenths of them, and by −7.2 to +6.6 at most. The location part was 0 for 693 of
+them and is 0 for 366 now. No gate and no lot count depends on it. The range around a score is narrower by 1.4 points
+on each side, since two of the unknowns are known.
 
 ## One acreage everywhere
 
@@ -190,9 +245,9 @@ The statewide screen (`docs/statewide-develop-lots-screen-2026-10-08.md`) ran
 the model on every Texas county, and six defects surfaced that a single-county
 run could not show. Each one is fixed, and each has a regression check:
 
-1. **Job centres.** A county outside the 13 the model was built for adds the
-   places within 100 miles of its own centre (`landlocation.job_centers_for`).
-   The 13 keep exactly the set they had.
+1. **Job centres.** A county outside the 13 the model was built for added the
+   places within 100 miles of its own centre, and the 13 kept the set they had.
+   Since 2026-12-31 every place counts for every tract (above).
 2. **Public owners.** The gate reads the statewide spellings: "U S A", a county
    without "of", port, transit and airport authorities, special districts and
    parks boards.

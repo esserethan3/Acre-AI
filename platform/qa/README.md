@@ -549,6 +549,14 @@ Two things move a line: a change of the code, and a refreshed register ("None wi
 Reading the first file line by line (2026-12-30) found a dozen sentences that no check had held, among them "The
 floodplain and septic do." for land partly inside a city.
 
+## The location part of the lots score
+
+`python3 platform/qa/location_fit.py` (a second) sets what homes are worth in the rural census tracts of Texas beside
+the access to jobs and the school district's letter, by `landlocation.py`'s own rule, and says which points for the
+letters would fit best. Run it when the State's letters are renewed (each August) or a new ACS is built. The ETL suite
+holds that the points in use bring the location part nearer to the home values than the access to jobs alone, and that
+no others do much better.
+
 ## Internal checks behind recorded results
 
 | Check | Script | Run |

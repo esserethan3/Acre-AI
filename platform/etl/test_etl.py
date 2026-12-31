@@ -68798,6 +68798,253 @@ check(not _wrong45 and _sr45.row("Llano Independent School District", "Llano")["
       f"  and are asked for by name and county, whatever the case of its letters ({_wrong45[:5]})")
 
 
+# ---- how near the jobs are, and what a buyer finds there (2026-12-31)
+#
+# The location part of the lots score counted the places within 100 miles of a point of the parcel's county, so that
+# Houston's jobs counted in Tyler County and not in Jasper County beside it, and was never handed the school district's
+# letter nor what the homes of the census tract are worth, though both are on file.
+import dataclasses as _dc47, gzip as _gz47, tempfile as _tf47
+from unittest import mock as _mock47
+import build_census_tracts as _ct47, landbacktest as _bt47, landingest as _li47, landlocation as _ll47
+import landscore as _ls47, landspec as _sp47
+import market as _mk47, schoolratings as _sr47, score_to_db as _s47, strategyscore as _ss47
+if (_qa47 := os.path.join(_REPO, "platform", "qa")) not in sys.path:
+    sys.path.append(_qa47)
+import location_fit as _lf47
+print("\nhow near the jobs are, and what a buyer finds there")
+
+_place47 = {n.split(" (")[0]: n for n in _ll47.JOB_CENTERS}
+_base47 = lambda county, lat, lon: _ll47.base_score(_ll47.gravity_accessibility(
+    _ll47.estimate_minutes(county, lat, lon)))
+_loc47 = lambda county="Burnet", **more: _ll47.score_location_full(
+    {"name": county}, _ll47.LocationInputs(**{"lat": 30.72, "lon": -98.25, **more}))
+
+# Every place counts for every parcel
+_line47 = [abs(_base47("Tyler", lat, -94.06) - _base47("Jasper", lat, -94.04)) for lat in (30.7, 30.8, 30.9, 31.0)]
+check(max(_line47) < 1.0 and _ll47.strongest(_ll47.estimate_minutes("Jasper", 30.8, -94.0), 1) == [_place47["Houston"]],
+      f"two tracts a mile apart on both sides of a county's line are as near the jobs ({max(_line47):.2f} points "
+      "between them at most), and Houston counts in Jasper County as in Tyler County")
+check(len(_ll47.JOB_CENTERS) == 201 and all(25 < la < 37 and -107 < lo < -93 and w > 0 for la, lo, w in
+                                            _ll47.JOB_CENTERS.values())
+      and {"Fort Worth", "Marble Falls", "West Odessa"} <= _place47.keys(),
+      "the 201 places of 5,000 jobs and more are on the list by name, without 'city, TX' or 'CDP'")
+check(_ll47.base_score(_ll47.WEAK_A) == 0.0 == _ll47.base_score(_ll47.WEAK_A / 9) and _ll47.base_score(_ll47.STRONG_A)
+      == 100.0 == _ll47.base_score(_ll47.STRONG_A * 2) and _base47("Real", 29.7280, -99.7620) == 0.0
+      and _base47("Travis", 30.36, -97.73) == 100.0 and 0 < _base47("Burnet", 30.72, -98.25) < 100,
+      "the scale runs from Leakey (0) to North Austin (100), and what lies beyond an end stands at it")
+check((_ll47.WEAK_A, _ll47.STRONG_A) == tuple(_ll47.gravity_accessibility(_ll47.estimate_minutes(*at)) for at in (
+    ("Real", 29.7280, -99.7620), ("Travis", 30.3600, -97.7300))),
+      "both ends are worked out by the rule that every parcel is scored by, with the friction of their own county")
+_at47 = _ll47.JOB_CENTERS[_place47["Austin"]]
+_north47 = {c: _ll47.estimate_minutes(c, _at47[0] + 1.0, _at47[1])[_place47["Austin"]] for c in (
+    "Travis", "Real", "Lubbock")}
+check(all(abs(_north47[c] - 69.095 * f / 44 * 60) < 0.05 for c, f in (("Travis", 1.45), ("Real", 1.85),
+                                                                      ("Lubbock", 1.45))),
+      "a drive is estimated as the miles times the county's friction at 44 miles an hour")
+
+# The points of what else is known
+_all47 = [[_ll47.with_points(b, p) for b in range(101)] for p in range(-60, 41, 5)]
+check(all(0 <= v <= 100 for row in _all47 for v in row) and all(x <= y for row in _all47 for x, y in zip(row, row[1:]))
+      and all(x <= y for a, b in zip(_all47, _all47[1:]) for x, y in zip(a, b)) and _all47[-1][99] < 100,
+      "points never lead out of the scale, never turn two places round, and more of them never count for less")
+check(_ll47.with_points(0, 12) == 12 and _ll47.with_points(50, 12) == 62 and _ll47.with_points(75, 12) == 81
+      and _ll47.with_points(30, -12) == 18 and _ll47.with_points(5, -12) == 0 and _ll47.with_points(40, 0) == 40
+      and _ll47.with_points(80, -12) == 68,
+      "they count whole up to the middle of the scale, by half at 75, and stop at 0; what counts against a place "
+      "counts whole everywhere")
+_by47 = {x: _loc47(school_district="Some ISD", school_rating=x) for x in ("A", "B", "C", "D", "F", "b ", "Not Rated",
+                                                                          "", None)}
+check(_by47["A"][0] > _by47["B"][0] > _by47["C"][0] > _by47["D"][0] >= _by47["F"][0] and _by47["b "][0] == _by47["B"][0]
+      and _by47["C"][0] == _by47["Not Rated"][0] and "Some ISD: the State's letter A" in _by47["A"][1]
+      and "Some ISD: the State's letter D" in _by47["D"][2],
+      "a better letter never counts for less, and an A stands among the good points, a D among the bad")
+check(all("no State letter on file for Some ISD" in _by47[x][2] and _by47[x][3] < _by47["C"][3]
+          for x in ("Not Rated", "", None))
+      and any("school district not known here" in x for x in _loc47()[2]),
+      "a district without a letter, and a parcel without a district, are told as such, count nothing "
+      "and lower the confidence")
+_bare47 = _loc47()
+_isd47, _med47 = "school district: the State's letter ", "median home $%s in the census tract"
+_worth47 = {
+    "school_rating": {"A": (12, 1, _isd47 + "A"), "B": (3, 1, _isd47 + "B"), "C": (0, 1, _isd47 + "C"),
+                      "D": (-12, 2, _isd47 + "D"), "F": (-12, 2, _isd47 + "F")},
+    "broadband_100_20_available": {True: (5, 1, "100/20 Mbps broadband available"),
+                                   False: (-9, 2, "no 100/20 broadband — material for exurban buyers")},
+    "on_growth_corridor": {True: (7, 1, "on a primary growth corridor"), False: (0, 0, "")},
+    "frontage_road_class": {"state_highway": (4, 1, "state highway frontage"), "fm_road": (0, 0, ""),
+                            "county_road": (-3, 2, "county road frontage only")},
+    "median_home_value": {500_000.0: (6, 1, _med47 % "500,000" + " — supports premium lots"),
+                          499_999.0: (3, 1, _med47 % "499,999"), 300_000.0: (3, 1, _med47 % "300,000"),
+                          299_999.0: (0, 0, ""), 150_000.0: (0, 0, ""),
+                          149_999.0: (-6, 2, _med47 % "149,999" + " — thin exit pricing")}}
+_odd47 = []
+for _key47, _cases47 in _worth47.items():
+    for _val47, (_pts47, _side47, _text47) in _cases47.items():
+        _got47 = _loc47(**{_key47: _val47})
+        _new47 = [[x for x in _got47[side] if x not in _bare47[side]] for side in (1, 2)]
+        if abs(_got47[0] - _bare47[0] - _pts47) > 1e-9 or _new47 != [[_text47] * (_side47 == s) for s in (1, 2)]:
+            _odd47.append((_key47, _val47, _got47[0] - _bare47[0], _new47))
+check(12 < _bare47[0] < 50 and _bare47[0] == _base47("Burnet", 30.72, -98.25) and not _odd47,
+      f"each thing known of a place counts its own points once and is told on the side it counts for ({_odd47[:2]})")
+
+# What the scorer is handed for a parcel
+_tract47 = next(k for k, r in _mk47._acs()["tracts"].items() if k.startswith("48053") and _mk47.home_value(k))
+_told47 = _s47.location_of("Burnet", 30.72, -98.25, {"school_district": "Burnet CISD", "school_rating": "Z",
+                                                     "tract_geoid": _tract47})
+check(_told47 is not None and _told47.school_district == "Burnet CISD" and _told47.median_home_value
+      == _mk47._acs()["tracts"][_tract47]["B25077_001"][0] and _told47.isochrone_minutes is None
+      and _told47.school_rating == (_sr47.row("Burnet CISD", "Burnet") or {}).get("rating") in ("A", "B", "C", "D",
+                                                                                                "F"),
+      "a parcel's location carries its school district, the letter by the table on file (not an older stamp) and what "
+      "the homes of its census tract are worth")
+_none47 = _s47.location_of("Burnet", 30.72, -98.25, {"school_district": "NONE", "tract_geoid": "48999000000"})
+check(_none47 is not None and (_none47.school_district, _none47.school_rating, _none47.median_home_value) == (None,) * 3
+      and _s47.location_of("Burnet", None, -98.25, {}) is None and _s47.location_of("Burnet", 30.72, None, {}) is None,
+      "outside every district there is no letter, a census tract without a figure does not borrow the county's, and a "
+      "parcel without a position has no location")
+_acs47 = {"tracts": {"48000000001": {"B25077_001": [200000, 90000]}, "48000000002": {"B25077_001": [200000, 110000]},
+                     "48000000003": {"B25077_001": [-666666666, -222222222]}, "48000000004": {},
+                     "48000000005": {"B25077_001": [200000, -333333333]}}, "counties": {}}
+with _mock47.patch.object(_mk47, "_acs", lambda: _acs47):
+    check([_mk47.home_value(f"4800000000{i}") for i in range(1, 6)] == [200000.0, None, None, None, 200000.0]
+          and _mk47.home_value(None) is None,
+          "a median home value whose margin makes it a guess is not used, nor one the Census Bureau did not publish")
+
+# The words, and the rows of what was read
+_score47 = lambda **more: _ls47.score_location({"name": "Burnet"}, _sp47.Parcel(
+    county="Burnet", gross_acres=100.0, location=_ll47.LocationInputs(**{"lat": 30.72, "lon": -98.25, **more})))
+_full47, _empty47 = _score47(school_district="Burnet CISD", school_rating="C", median_home_value=365600.0), _score47()
+_rows47 = lambda s: {e["item"]: (e["value"], e["status"]) for e in s.evidence}
+check(len(_full47.evidence) == 4 and _rows47(_full47)["the State's letter for the school district"] == ("C", "measured")
+      and _rows47(_full47)["median value of the census tract's homes"] == (365600.0, "measured")
+      and _rows47(_full47)["access to jobs, 0 to 100"][1] == "estimated"
+      and [e["item"] for e in _empty47.evidence if e["status"] == "unknown" and "confidence ×" in e["treatment"]]
+      == ["the State's letter for the school district", "median value of the census tract's homes",
+          "100/20 Mbps broadband at the parcel"],
+      "each input of the location part stands among the inputs with its standing, and an unknown one with "
+      "what the score did about it")
+check(abs(_empty47.confidence - 0.62 * 0.78 * 0.92 * 0.88) < 1e-9 and abs(_full47.confidence - 0.62 * 0.88) < 1e-9,
+      "the confidence falls by the factors that those rows name")
+_far47 = _loc47("Real", lat=29.728, lon=-99.762)[1]
+check(any(x.startswith("jobs that count most here: Austin (823,259 jobs) ~") for x in _full47.drivers)
+      and any(x.startswith("nearest place of 15,000+ jobs: Leander (") for x in _full47.drivers)
+      and "Houston" not in _far47[0] and "San Antonio" in _far47[0] and "nearest employment" not in str(_full47),
+      "the words name the places whose jobs count most, a tenth of the whole at least, and the nearest large one")
+_small47 = min(_ll47.JOB_CENTERS, key=lambda n: _ll47.JOB_CENTERS[n][2])
+_alike47 = {n: (5000.0 * w - 225.0) ** 0.5 for n, (_la, _lo, w) in _ll47.JOB_CENTERS.items()}
+_named47 = [_ll47.score_location_full({"name": "Burnet"}, _ll47.LocationInputs(isochrone_minutes=m))[1]
+            for m in (_alike47, {_small47: 10.0}, dict(list(_alike47.items())[:8]))]
+_first47 = [next(x for x in d if x.startswith("jobs that count most here: ")).count(" jobs) ~") for d in _named47]
+check(_first47 == [1, 1, 3] and [any("nearest place of 15,000+" in x for x in d) for d in _named47]
+      == [True, False, True],
+      f"where no place brings a tenth the strongest alone is named, where eight bring an eighth each three are, and "
+      f"where no large one is known none is told as the nearest ({_first47})")
+check(_bare47[2][0] == "drive times ESTIMATED: straight-line miles × 1.55 terrain friction at 44 mph — not routed"
+      and re.fullmatch(r"nearest place of 15,000\+ jobs: Leander \([\d,]+ jobs\), ~\d+ min", _bare47[1][1])
+      and re.fullmatch(r"jobs that count most here: Austin \(823,259 jobs\) ~\d+ min", _bare47[1][0]),
+      f"and the drives are told with what they were worked out from ({_bare47[1]})")
+_lots47 = _ss47.develop_lots("Burnet", "L-1", {
+    "parcel.gross_acres": 400.0, "location.lat": 30.72, "location.lon": -98.25, "parcel.school_district": "Burnet CISD",
+    "parcel.tract_geoid": _tract47, "parcel.land_value": 4e6})
+_near47 = _lots47["components"]["location"]
+_said47 = _near47["drivers"] + [d["text"] for d in _lots47["deductions"]]
+check(_lots47["model_version"].startswith("dsl-2.1 ") and any("Burnet CISD: the State's letter" in x for x in _said47)
+      and not any("TEA school rating" in x for x in _said47),
+      "the lots score of a stamped parcel counts its district's letter, under the model's new version")
+
+# Drive times that a routing engine gave
+_mins47 = _ll47.estimate_minutes("Burnet", 30.72, -98.25)
+_austin47 = _place47["Austin"]
+_one47 = _ll47.drive_minutes("Burnet", _ll47.LocationInputs(lat=30.72, lon=-98.25, isochrone_minutes={
+    _austin47: 70.0, "Nowhere": 3.0}))
+check(_one47 == ({**_mins47, _austin47: 70.0}, {_austin47: 70.0})
+      and _ll47.drive_minutes("Burnet", _ll47.LocationInputs(
+    isochrone_minutes={"Nowhere": 3.0})) == ({}, {}),
+      "a routed drive stands in for the estimate of that place alone, and a place that is not "
+      "on the list is passed over")
+_part47, _whole47 = _loc47(isochrone_minutes={_austin47: 70.0}), _loc47(isochrone_minutes=_mins47)
+check(_loc47()[3] < _part47[3] < _whole47[3] and abs(_whole47[3] - 0.78 * 0.92 * 0.88) < 1e-9 and abs(
+    _whole47[0] - _loc47()[0]) < 1e-9 and any("not routed" in x for x in _part47[2]) and not any(
+    "not routed" in x for x in _whole47[2]) and any("routed drive times for 1 of 201 places" in x for x in _part47[1]),
+      "the confidence rises by the share of the sum that was routed, and 'not routed' is said until all of it is")
+_most47 = _loc47(isochrone_minutes={n: _mins47[n] for n in _ll47.strongest(_mins47, 90)})
+_ninety47 = re.fullmatch(r"routed drive times for 90 of 201 places, (\d+)% of what counts", _most47[1][0])
+check(_ninety47 and 90 <= int(_ninety47[1]) < 100 and "not routed" in _most47[2][0]
+      and _part47[3] < _most47[3] < _whole47[3],
+      f"so it is where the ninety strongest places were routed ({_most47[1][0]})")
+check(all(_ll47.score_location_full({"name": "Burnet"}, _ll47.LocationInputs(**k)) == (
+          None, [], ["no coordinates and no isochrones — location undeterminable"], 0.0)
+          for k in ({}, {"lat": 30.72}, {"lon": -98.25}))
+      and _ls47.score_location({"name": "Burnet"}, _sp47.Parcel(county="Burnet", gross_acres=9.0)).confidence == 0.25,
+      "a location without a place and without a drive is told as undeterminable")
+_asked47: list[str] = []
+
+
+def _table47(url, params=None, **_more):
+    """The routing engine's answer: a minute to the first place asked for, two to the second …"""
+    _asked47.append(url)
+    n = url.count(";") + 1
+    return {"code": "Ok", "durations": [[60.0 * i for i in range(n)]]}
+
+
+_ref47 = _li47.ParcelRef(county="Burnet", apn="1", lat=30.72, lon=-98.25)
+with _mock47.patch.object(_li47, "_http_get_json", _table47):
+    _iso47 = _li47.OsrmDriveTimeConnector().fetch(_ref47)["location.isochrone_minutes"].value
+check(len(_iso47) == 90 == _asked47[0].count(";") and _iso47[_austin47] == 1.0
+      and _iso47.keys() <= _ll47.JOB_CENTERS.keys()
+      and f"-98.25,30.72;{_ll47.JOB_CENTERS[_austin47][1]},{_ll47.JOB_CENTERS[_austin47][0]};" in _asked47[0]
+      and _ll47.gravity_accessibility({n: _mins47[n] for n in _iso47}) > 0.9 * _ll47.gravity_accessibility(_mins47),
+      "the routing engine is asked for the ninety places that count most, nine tenths of the "
+      "whole, in one call it takes")
+with _mock47.patch.object(_li47, "_http_get_json", lambda *a, **k: {"features": [{"attributes": {
+        "NAME": "Burnet Consolidated Independent School District"}}]}):
+    _isd47 = {k: v.value for k, v in _li47.SchoolRatingConnector().fetch(_ref47).items()}
+check(_isd47 == {"location.school_district": "Burnet Consolidated Independent School District",
+                 "location.school_rating": _told47.school_rating},
+      "a single tract looked up live takes the State's letter from the same table")
+_alone47 = _li47.assemble(_ref47, []).parcel.location
+check(_alone47 is not None and (_alone47.lat, _alone47.lon) == (30.72, -98.25)
+      and _li47.assemble(_dc47.replace(_ref47, lat=None, lon=None), []).parcel.location is None,
+      "and its position counts even where no connector had a word on its location")
+
+# What it is held against
+_fits47 = _lf47.sets(_lf47.rows())
+check([f["tracts"] for _n, f in _fits47] == sorted((f["tracts"] for _n, f in _fits47), reverse=True)
+      and all(f["tracts"] > 800 and sum(f["letters"].values()) == f["tracts"] for _n, f in _fits47)
+      and all(f["access"] + 0.01 < f["counted"] and f["best"] - 0.005 < f["counted"] <= f["best"] for _n, f in _fits47),
+      "over the rural census tracts of Texas the letters, as they count, bring the location part nearer to what homes "
+      "are worth than the access alone, and no other points do much better "
+      f"({[round(f['counted'], 3) for _n, f in _fits47]})")
+check(all(f["points"]["A"] > f["points"]["B"] > 0 > f["points"]["D"]
+          and abs(f["points"]["A"] - _ll47.SCHOOL_POINTS["A"]) <= 6
+          and abs(f["points"]["D"] - _ll47.SCHOOL_POINTS["D"]) <= 4 for _n, f in _fits47),
+      "the points that would fit best lie on both sides of the ones that count")
+_kept47 = [(5.0, 1249.0), (5.0, 1250.0), (4.9, 9.0), (25.0, 1499.0), (25.0, 1500.0), (24.9, 9.0)]
+with _mock47.patch.object(_lf47, "fit", lambda tracts: [(t["area"], t["homes"]) for t in tracts]):
+    _kept47 = [f for _n, f in _lf47.sets([{"area": a, "homes": h} for a, h in _kept47])]
+check(_kept47 == [[(5.0, 1249.0), (25.0, 1499.0), (25.0, 1500.0), (24.9, 9.0)], [(25.0, 1499.0)]]
+      and abs(_lf47.explained([1, 2, 3], [1, 2, 4]) - 27 / 28) < 1e-9 and _lf47.explained([1, 1, 1], [1, 2, 4]) == 0.0,
+      "each set holds the tracts within its two bounds, and what is explained is the square of the correlation")
+_made47 = lambda true: [{"letter": "ABCDF"[i % 5], "base": 31.0 + i % 19, "area": 30.0, "homes": 90.0, "value": 2.0 ** (
+    (31.0 + i % 19 + true["ABCDF"[i % 5]]) / 40.0 + 17.0)} for i in range(190)]
+_true47 = {"A": 20, "B": 6, "C": 0, "D": -4, "F": -30}
+_fit47, _own47 = _lf47.fit(_made47(_true47)), _lf47.fit(_made47(_ll47.SCHOOL_POINTS))
+check(_fit47["points"] == _true47 and _fit47["best"] > 0.9999 > _fit47["counted"] and _own47["counted"] > 0.9999
+      and _own47["points"] == _ll47.SCHOOL_POINTS and abs(_own47["doubling"] - 40.0) < 0.01,
+      f"home values made from known points give those points back ({_fit47['points']}, {_own47['doubling']:.2f})")
+_gaz47 = os.path.join(_tf47.mkdtemp(), "t.json.gz")
+_ct47.write(_ct47.tracts("USPS\tGEOID\tALAND\tAWATER\tALAND_SQMI\tAWATER_SQMI\tINTPTLAT\tINTPTLONG   "
+                         "\nTX\t48001950100\t483306613\t7864313\t186.606\t3.036\t31.9714795\t-95.5524385   \n"), _gaz47)
+_held47 = [json.loads(_gz47.open(p).read()) for p in (_gaz47, _lf47.TRACTS)]
+check(_held47[0]["tracts"] == {"48001950100": [31.97148, -95.55244, 186.606]}
+      and _held47[0]["meta"] == _held47[1]["meta"]
+      and len(_held47[1]["tracts"]) == 6896 and _held47[1]["tracts"].items() >= _held47[0]["tracts"].items(),
+      "the tracts' points and areas are the Census Bureau's own, all 6,896 of them")
+check(all(ok for _n, ok, _d in _bt47.consistency_checks() if _n.startswith("location")) and len(
+    {d for n, _ok, d in _bt47.consistency_checks() if n.startswith("location")}) == 3,
+      "the backtest's nearer, better schooled and better wired tract never scores less")
+
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

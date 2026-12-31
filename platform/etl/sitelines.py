@@ -19,6 +19,7 @@ from __future__ import annotations
 import json, os, re, sys
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 import landtax                                                             # noqa: E402
+import schoolratings                                                       # noqa: E402
 import mag                                                                 # noqa: E402
 import waterrights                                                         # noqa: E402
 import waterrightsuse                                                      # noqa: E402
@@ -2163,24 +2164,19 @@ def zoning_line(r: dict) -> str | None:
 
 def schools_line(r: dict) -> str | None:
     """District and its TEA letter for the rated year — a boundary, not an
-    attendance zone, and one year's grade."""
+    attendance zone, and one year's grade. The letter is the one on file for
+    the district (schoolratings), not the one a pass left on the record, which
+    can be an earlier year's."""
     d = r.get("parcel.school_district")
     if not d:
         return None
-    rating = r.get("parcel.school_rating")
-    if not rating:
+    row = schoolratings.row(d, r.get("parcel.county"))
+    if not row or not row["rating"]:
         return f"{d} — no TEA rating on file for this district"
-    score = _num(r.get("parcel.school_score"))
-    s = f"{d} rated {rating}" + (f" ({score:g}/100)" if score is not None else "")
-    if r.get("parcel.school_campuses"):
-        s += f" · campuses: {r['parcel.school_campuses']}"
-    s += f" — TEA {r.get('parcel.school_year') or TEA_YEAR} accountability; district line, not an attendance zone"
-    return s
-
-
-# The rated year the schools pass carries. Kept here rather than on every
-# record because a constant on 12 million records is 300 MB of disk.
-TEA_YEAR = "2024-25"
+    letters = ", ".join(f"{n} {'not rated' if c == 'N' else c}" for c, n in sorted(row["campuses"].items()))
+    return (f"{d} rated {row['rating']}" + (f" ({row['score']}/100)" if row["score"] is not None else "")
+            + (f" · campuses: {letters}" if letters else "")
+            + f" — TEA {schoolratings.year()} accountability; district line, not an attendance zone")
 
 
 # Every intake field the value-lead vet carries over, so export_leads can

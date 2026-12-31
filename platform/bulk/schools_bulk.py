@@ -12,44 +12,33 @@ tea_accountability.json (build_schools.py) and stamps:
     parcel.school_rating        the district's overall A-F for the rated year
     parcel.school_score         its overall score (0-100)
 
-The district number, the campus spread and the rated year live in the
-ratings table (tea_accountability.json, keyed by district), not on every
-record — a field on 12 million records costs its key name in disk.
+The letter and the score are here for the searches and the personas, which
+read whole columns. The campus spread and the rated year live in the ratings
+table, not on every record — a field on 14 million records costs its key name
+in disk — and the site line reads the letter there too
+(platform/etl/schoolratings.py), so a file stamped before a new year's
+ratings came never tells the old letter under the new year's name.
 
-Where two districts share a name the parcel's county picks the TEA row. A
+Where two districts share a name the parcel's county picks the row. A
 district boundary is not an attendance zone, and one year's letter is one
 year's letter; the popup says both.
 """
 from __future__ import annotations
-import argparse, json, os, sys, time
+import argparse, os, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import cadio                                                       # noqa: E402
+import cadio, schoolratings                                        # noqa: E402
 from landoverlay import Overlays                                   # noqa: E402
 from polytree import PolyTree                                     # noqa: E402
 
-RATINGS = os.path.join(ROOT, "data", "facilities", "tea_accountability.json")
 FIELDS = ("parcel.school_district", "parcel.school_district_no", "parcel.school_rating",
           "parcel.school_score", "parcel.school_campuses", "parcel.school_year")   # last three: legacy, popped
 
 
-def pretty(name: str) -> str:
-    return (name.replace("Consolidated Independent School District", "CISD")
-                .replace("Independent School District", "ISD").strip())
-
-
-def pick(rows: list, county: str) -> dict | None:
-    if not rows:
-        return None
-    if len(rows) == 1:
-        return rows[0]
-    same = [r for r in rows if (r.get("county") or "") == county.upper()]
-    return same[0] if same else None
-
-
-def stamp(path: str, ov: Overlays, ratings: dict, dry: bool = False) -> dict:
+def stamp(path: str, ov: Overlays, dry: bool = False) -> dict:
     county = os.path.basename(path)[:-5]
     # Streamed, not loaded (cadio.read_lite): a giant county loaded whole is eight
     # gigabytes the box kills; the pass reads centroids and its own fields only.
@@ -68,22 +57,16 @@ def stamp(path: str, ov: Overlays, ratings: dict, dry: bool = False) -> dict:
         if not h:
             continue
         hit += 1
-        rec["parcel.school_district"] = pretty(h.get("NAME") or "")
-        row = pick(ratings.get(h.get("KEY") or "", []), county)
+        rec["parcel.school_district"] = name = schoolratings.pretty(h.get("NAME"))
+        row = schoolratings.row(name, county)
         if not row:
             continue
-        # District number, campus spread and the rated year stay in the
-        # ratings table (keyed by district) rather than on 12 million
-        # records: sitelines reads the year from there, and the number and
-        # spread are one lookup away when a reader wants them.
-        if row.get("overall_rating"):
-            rec["parcel.school_rating"] = row["overall_rating"]
+        if row["rating"]:
+            rec["parcel.school_rating"] = row["rating"]
             rated += 1
-            mix[row["overall_rating"]] = mix.get(row["overall_rating"], 0) + 1
-        try:
-            rec["parcel.school_score"] = float(row.get("overall_score", ""))
-        except (TypeError, ValueError):
-            pass
+            mix[row["rating"]] = mix.get(row["rating"], 0) + 1
+        if row["score"] is not None:
+            rec["parcel.school_score"] = float(row["score"])
     if not dry:
         cadio.stamp(path, data, st, drop=_OWN_FIELDS)
     return {"parcels": n, "in_district": hit, "rated": rated, "mix": mix}
@@ -103,14 +86,12 @@ def main() -> None:
         ap.error("--county NAME or --all")
     paths = cadio.county_paths(a.cad_dir, a.county)
     ov = Overlays()
-    if "school_districts" not in ov.layer_names() or not os.path.exists(RATINGS):
+    if "school_districts" not in ov.layer_names() or not schoolratings.year():
         raise SystemExit("school districts overlay or TEA ratings missing — run build_schools.py first")
-    with open(RATINGS, encoding="utf-8") as fh:
-        ratings = json.load(fh).get("districts", {})
     for p in paths:
         t0 = time.time()
         try:
-            r = stamp(p, ov, ratings, dry=a.dry_run)
+            r = stamp(p, ov, dry=a.dry_run)
         except SystemExit as e:
             print(f"{os.path.basename(p)[:-5]}: {e}")
             continue

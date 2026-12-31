@@ -239,7 +239,9 @@ def _read(text: str) -> tuple:
              r"\s*(?:at least |no (?:lower|less|worse) than |not (?:below|under|lower than|worse than) )?"
              r"(?:an? |the )?([abcd])\b")
     if m:
-        p["min_school_rating"] = m.group(1).upper(); p["understood"].append(f"school district rated {p['min_school_rating']} or better (TEA 2024-25 accountability; unstamped parcels pass)")
+        p["min_school_rating"] = m.group(1).upper()
+        p["understood"].append(f"school district rated {p['min_school_rating']} or better (TEA accountability; "
+                               "unstamped parcels pass)")
     if rid("line"):
         p["exclude_line"] = True; p["understood"].append("no HV transmission line within 100 m of the centroid (HIFLD; a crossing is measured on the outline on the site page; unstamped parcels pass)")
     if asks(r"\bsewer(?!less)|wastewater"):

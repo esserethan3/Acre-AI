@@ -52,7 +52,7 @@ platform/
 │   ├── services_bulk.py      # nearest hospital, fire/EMS, school; cemetery, dam, wind, solar, earthquakes nearby
 │   ├── city_bulk.py          # city limits, statutory ETJ, nearest 50k+ city / 5k+ town
 │   ├── zoning_bulk.py        # city zoning code + class (build_zoning.py, 45 cities)
-│   ├── schools_bulk.py       # school district + TEA A-F (build_schools.py)
+│   ├── schools_bulk.py       # school district + TEA A-F (build_schools.py; read by etl/schoolratings.py)
 │   ├── geology_bulk.py       # Geologic Atlas formation, lithology, faults (build_geology.py)
 │   ├── polytree.py           # one bulk STRtree lookup the polygon passes share (ring walk as fallback)
 │   ├── spotcheck.py          # random finished parcels end to end, plus six real-data audits: --markers, --redaction, --prose, --index, --ranges, --exports

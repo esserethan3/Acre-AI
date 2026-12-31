@@ -2,26 +2,27 @@
 """
 build_schools — school district boundaries and TEA accountability ratings.
 
-    python3 platform/bulk/build_schools.py
+    python3 platform/bulk/build_schools.py                       # both files
+    python3 platform/bulk/build_schools.py --ratings             # the newest ratings, over the boundaries on file
+    python3 platform/bulk/build_schools.py --ratings --book F    # the same out of the agency's workbook at F
 
 Two files:
 
     data/overlays/school_districts.geojson   Census TIGERweb unified school
                                              districts for Texas (1,016), with
                                              GEOID, NAME and a join KEY
-    data/facilities/tea_accountability.json  TEA's 2024-25 A-F accountability
-                                             ratings by district, from the
-                                             state open-data portal
-                                             (data.texas.gov nui6-x374), with
-                                             per-district campus rating counts
+    data/facilities/tea_accountability.json  TEA's A-F accountability ratings
+                                             by the district's State number,
+                                             from the agency's own workbook of
+                                             the year, with the count of
+                                             campuses by letter and, for a
+                                             district on the map, its name
+                                             there and the counties it reaches
 
-The engine has carried a school_rating input in its location sub-score since
-the start, fed by a per-parcel connector that nothing ran at bulk scale and a
-hand-kept ratings table that does not exist on this machine. This is the
-statewide version: the boundary from the Census, the rating from TEA's own
-release, joined on a normalised district name and, where two districts share
-a name (Highland Park ISD in Dallas and in Potter; Northside ISD in Bexar and
-in Wilbarger), on the county the parcel is in.
+The boundary is the Census', the rating the agency's own release (until 2026-12-31 it came from the State's open-data
+portal, which stops at 2024-25). `number_of` finds the agency's row for each boundary once, here: by the name's
+letters, and where two districts share a name (Highland Park ISD in Dallas and in Potter, Northside ISD in Bexar and
+in Wilbarger) by the county that the drawing lies in. platform/etl/schoolratings.py reads the table.
 
 WHAT A RATING IS NOT. It is the district's overall grade for one school year
 under TEA's accountability manual, which weights STAAR results, growth and
@@ -30,35 +31,42 @@ letters, and attendance zones are not district boundaries. The popup shows
 the district's letter and the spread of its campuses, and says which year.
 """
 from __future__ import annotations
-import json, os, re, ssl, sys, urllib.parse, urllib.request
+import argparse, io, json, os, re, ssl, sys, urllib.error, urllib.parse, urllib.request
 from datetime import date
 
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import county_shapes, schoolratings  # noqa: E402
 from tx_geom import simplify_geometry, bbox  # noqa: E402
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OVERLAYS = os.path.join(ROOT, "data", "overlays")
 FACILITIES = os.path.join(ROOT, "data", "facilities")
 _CA = "/root/.ccr/ca-bundle.crt"
 TIGER = "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/School/MapServer/0/query"
-SODA = "https://data.texas.gov/resource/nui6-x374.json"
-YEAR = "2024-25"
+BOOK = ("https://tea.texas.gov/school-and-district-leaders/accountability/academic-accountability/"
+        "performance-reporting/{year}-statewide-multi-year-ratings-spreadsheet.xlsx")
+# The map's district names that the agency writes otherwise.
+SPELLED = {"LAPOYNER": "LAPOYNOR", "HAMLIN": "HAMLINCOLLEGIATE",
+           "SCHERTZCIBOLOUNIVERSALCITY": "SCHERTZCIBOLOUCITY"}
 
 
-def _get(url: str, params: dict | None = None, timeout: int = 300) -> str:
+def _get(url: str, params: dict | None = None, timeout: int = 300) -> bytes:
     ctx = ssl.create_default_context(cafile=_CA if os.path.exists(_CA) else None)
     u = url + ("?" + urllib.parse.urlencode(params) if params else "")
-    req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (acre-schools)"})
+    req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (compatible; records-reader)"})
     with urllib.request.urlopen(req, timeout=timeout, context=ctx) as r:
-        return r.read().decode("utf-8", "replace")
+        return r.read()
 
 
 def district_key(name: str) -> str:
-    """'Cypress-Fairbanks Independent School District' and 'CYPRESS-FAIRBANKS ISD'
-    both become CYPRESSFAIRBANKS."""
+    """'Cypress-Fairbanks Independent School District' and 'CYPRESS-FAIRBANKS ISD' both become CYPRESSFAIRBANKS, 'Fort
+    Davis' and 'FT DAVIS' FTDAVIS, and 'Hamlin' the HAMLINCOLLEGIATE that the agency calls it."""
     s = (name or "").upper()
-    s = re.sub(r"\b(INDEPENDENT|CONSOLIDATED|COMMON|SCHOOL|DISTRICT|ISD|CISD|CSD|RURAL|HIGH)\b", " ", s)
-    return re.sub(r"[^A-Z0-9]", "", s)
+    s = re.sub(r"\b(INDEPENDENT|CONSOLIDATED|COMMON|MUNICIPAL|SCHOOL|DISTRICT|ISD|CISD|CSD|MSD|RURAL|HIGH)\b", " ", s)
+    s = re.sub(r"\bMOUNTAIN\b", "MT", re.sub(r"\bFORT\b", "FT", s))
+    s = re.sub(r"[^A-Z0-9]", "", s)
+    return SPELLED.get(s, s)
 
 
 def _esri_to_geojson(geom: dict) -> dict | None:
@@ -114,63 +122,115 @@ def build_boundaries(tol_m: float = 50.0) -> list:
     return feats
 
 
-def build_ratings() -> dict:
-    rows = []
-    for offset in range(0, 40000, 5000):
-        page = json.loads(_get(SODA, {"$limit": 5000, "$offset": offset}))
-        rows += page
-        if len(page) < 5000:
-            break
-    out: dict = {}
-    campuses: dict = {}
-    for r in rows:
-        dn = r.get("district_number")
-        if not dn:
+def read_book(body: bytes) -> tuple[int, dict[str, dict]]:
+    """(the newest year in the agency's workbook, {the district's State number: its row of that year}), charter
+    districts too."""
+    import openpyxl
+    book = openpyxl.load_workbook(io.BytesIO(body), read_only=True)
+    year = max(int(m.group(1)) for n in book.sheetnames if (m := re.fullmatch(r"(20\d\d) State Summary", n)))
+    rows = book[f"{year} State Summary"].iter_rows(values_only=True)
+    head = [" ".join(str(c or "").split()) for c in next(rows)]
+    out: dict[str, dict] = {}
+    campuses: dict[str, dict] = {}
+    for cells in rows:
+        r = dict(zip(head, cells))
+        if not (number := str(r["District Number"] or "").strip("' ")):
             continue
-        if (r.get("school_type") or "") == "District":
-            out.setdefault(district_key(r.get("district") or ""), []).append({
-                "district_number": dn, "district": r.get("district"), "county": (r.get("county") or "").upper(),
-                "charter": r.get("charter"), "overall_rating": r.get("overall_rating"),
-                "overall_score": r.get("overall_score"), "students": r.get("number_of_students"),
-                "economically_disadvantaged": r.get("economically_disadvantaged"), "year": YEAR})
-        elif r.get("campus_number"):
-            c = campuses.setdefault(dn, {})
-            g = (r.get("overall_rating") or "?")[:1]
-            c[g] = c.get(g, 0) + 1
-    for key, lst in out.items():
-        for d in lst:
-            d["campuses"] = campuses.get(d["district_number"], {})
-    return out
+        letter = str(r["Overall Rating"] or "Not Rated")
+        if r["School Type"] == "District":
+            score, students = str(r["Overall Score"] or ""), str(r["Number of Students"] or "")
+            out[number] = {"district": r["District"], "county": r["County"], "charter": r["Charter"],
+                           "rating": letter if len(letter) == 1 else None,
+                           "score": int(score) if score.isdigit() else None,
+                           "students": int(students) if students.isdigit() else None}
+        else:
+            c = campuses.setdefault(number, {})
+            c[letter[0]] = c.get(letter[0], 0) + 1
+    return year, {n: {**r, "campuses": campuses.get(n, {})} for n, r in out.items()}
+
+
+def reaches(geom: dict) -> list[str]:
+    """The counties that a district's land lies in, the one with most of it first: by a grid of points over its drawing,
+    about four hundred of them on its land."""
+    from shapely import contains_xy, prepare
+    from shapely.geometry import shape
+    land = shape(geom)
+    prepare(land)
+    x0, y0, x1, y1 = land.bounds
+    step = (land.area / 400) ** 0.5
+    seen: dict[str, int] = {}
+    for i in range(int((x1 - x0) / step) + 1):
+        for j in range(int((y1 - y0) / step) + 1):
+            x, y = x0 + (i + 0.5) * step, y0 + (j + 0.5) * step
+            if contains_xy(land, x, y) and (name := county_shapes.county_of(x, y)):
+                seen[name] = seen.get(name, 0) + 1
+    return sorted(seen, key=lambda n: -seen[n])
+
+
+def number_of(key: str, counties: list[str], rows: dict[str, dict]) -> str | None:
+    """The State's number of the district that a boundary draws: the only one of its name that is no charter school's,
+    or of several the one whose home county the drawing lies in."""
+    named = [n for n, r in rows.items() if r["charter"] != "Yes" and district_key(r["district"]) == key]
+    if len(named) > 1:
+        home = [c.upper() for c in counties]
+        named = [n for n in named if str(rows[n]["county"]).upper() in home]
+    return named[0] if len(named) == 1 else None
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ratings", action="store_true", help="only the ratings; the boundaries on file stay")
+    ap.add_argument("--book", help="the agency's workbook, already fetched")
+    a = ap.parse_args()
     os.makedirs(OVERLAYS, exist_ok=True); os.makedirs(FACILITIES, exist_ok=True)
-    feats = build_boundaries()
     dest = os.path.join(OVERLAYS, "school_districts.geojson")
+    if a.ratings:
+        with open(dest, encoding="utf-8") as fh:
+            feats = json.load(fh)["features"]
+    else:
+        feats = build_boundaries()
+        with open(dest, "w", encoding="utf-8") as fh:
+            json.dump({"type": "FeatureCollection", "features": feats}, fh, separators=(",", ":"))
+        with open(os.path.join(OVERLAYS, "school_districts.meta.json"), "w", encoding="utf-8") as fh:
+            json.dump({"source": "Census TIGERweb, Unified School Districts (current vintage), Texas",
+                       "source_url": TIGER.replace("/query", ""),
+                       "note": "District boundaries, not attendance zones. KEY is the name's letters, by which "
+                               "build_schools finds the district's row in the agency's ratings.",
+                       "retrieved": date.today().isoformat(), "features": len(feats),
+                       "simplify_tolerance_m": 50.0}, fh, indent=1)
+    now, body = date.today().year, b""
+    if a.book:
+        with open(a.book, "rb") as fh:
+            body = fh.read()
+    for posted in () if a.book else (now, now - 1):
+        try:
+            body = _get(BOOK.format(year=posted))
+            break
+        except urllib.error.HTTPError as e:
+            if e.code != 404:
+                raise
+    if not body:
+        raise SystemExit("the agency has no ratings workbook of this year or the last at the known address")
+    (year, rows), taken = read_book(body), set()
+    for f in feats:
+        p = f["properties"]
+        counties = reaches(f["geometry"])
+        number = number_of(district_key(p["NAME"]), counties, rows)
+        if number is None or number in taken:
+            print(f"  no row of its own in the ratings for {p['NAME']}")
+            continue
+        taken.add(number)
+        rows[number].update(name=schoolratings.pretty(p["NAME"]), counties=counties)
+    dest = schoolratings.PATH
     with open(dest, "w", encoding="utf-8") as fh:
-        json.dump({"type": "FeatureCollection", "features": feats}, fh, separators=(",", ":"))
-    ratings = build_ratings()
-    keys = {f["properties"]["KEY"] for f in feats}
-    matched = sum(1 for k in keys if k in ratings)
-    with open(os.path.join(OVERLAYS, "school_districts.meta.json"), "w", encoding="utf-8") as fh:
-        json.dump({"source": "Census TIGERweb, Unified School Districts (current vintage), Texas",
-                   "source_url": TIGER.replace("/query", ""),
-                   "note": ("District boundaries, not attendance zones. KEY is the normalised name used to join "
-                            f"TEA ratings; {matched} of {len(keys)} boundary names matched a rated district. "
-                            "Where two districts share a name the parcel's county decides at stamp time."),
-                   "retrieved": date.today().isoformat(), "features": len(feats),
-                   "simplify_tolerance_m": 50.0}, fh, indent=1)
-    rdest = os.path.join(FACILITIES, "tea_accountability.json")
-    with open(rdest, "w", encoding="utf-8") as fh:
-        json.dump({"_source": f"TEA School Year {YEAR} Statewide Accountability Ratings, data.texas.gov nui6-x374",
-                   "_retrieved": date.today().isoformat(), "_year": YEAR,
+        json.dump({"_source": f"Texas Education Agency, {year} statewide ratings workbook",
+                   "_url": BOOK.format(year=year), "_retrieved": date.today().isoformat(),
+                   "_year": f"{year - 1}-{year % 100:02d}",
                    "_note": ("District overall A-F rating and score, with a count of campuses by letter. One "
-                             "year's grade under TEA's accountability manual — it moves, campuses vary, and "
+                             "year's grade under TEA's accountability manual: it moves, campuses vary, and "
                              "attendance zones are not district lines."),
-                   "districts": ratings}, fh, indent=0)
-    n_d = sum(len(v) for v in ratings.values())
-    print(f"  school_districts.geojson   {len(feats):>5,} boundaries  {os.path.getsize(dest)/1e6:.1f} MB")
-    print(f"  tea_accountability.json    {n_d:>5,} rated districts, {matched} of {len(keys)} boundary names joined")
+                   "districts": rows}, fh, indent=0)
+    print(f"  tea_accountability.json    {len(rows):,} districts, {len(taken):,} of {len(feats):,} on the map")
 
 
 if __name__ == "__main__":

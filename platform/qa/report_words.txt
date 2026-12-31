@@ -701,11 +701,12 @@ Burnet, Nueces, El Paso, Reeves: ITS ISD # percent and ITS ISD # percent. [Censu
 measured: ITS ISD # percent, ITS ISD # percent and ITS ISD # percent. [Census district maps]
 ## Schools and services / Ratings
 Burnet: ITS ISD: C, # out of #, # students. ITS ISD: C, # out of #, # students. [Texas Education Agency, #-#]
-Dallas, Hays, Cameron: ITS ISD: B, # out of #, # students. [Texas Education Agency, #-#]
-Bell, Anderson, Aransas, Harris: ITS ISD: C, # out of #, # students. [Texas Education Agency, #-#]
-Webb: ITS ISD: A, # out of #, # students. [Texas Education Agency, #-#]
-Nueces, Reeves: ITS ISD: D, # out of #, # students. ITS ISD: B, # out of #, # students. [Texas Education Agency, #-#]
-El Paso: ITS ISD: C, # out of #, # students. ITS ISD: B, # out of #, # students. [Texas Education Agency, #-#]
+Dallas, Hays, Harris: ITS ISD: B, # out of #, # students. [Texas Education Agency, #-#]
+Bell, Anderson, Aransas: ITS ISD: C, # out of #, # students. [Texas Education Agency, #-#]
+Webb, Cameron: ITS ISD: A, # out of #, # students. [Texas Education Agency, #-#]
+Nueces: ITS ISD: D, # out of #, # students. ITS ISD: B, # out of #, # students. [Texas Education Agency, #-#]
+El Paso: ITS ISD: B, # out of #, # students. ITS ISD: B, # out of #, # students. [Texas Education Agency, #-#]
+Reeves: ITS ISD: C, # out of #, # students. ITS ISD: B, # out of #, # students. [Texas Education Agency, #-#]
 measured: ITS ISD: C, # out of #, # students. ITS ISD: C, # out of #, # students. ITS ISD: B, # out of #, # students. [Texas Education Agency, #-#]
 ## Schools and services / Nearest schools
 Burnet, Dallas, Hays, Anderson, Aransas, Webb, Cameron, Nueces, El Paso, Reeves, Harris, measured: Miles from the edge: A PLACE (#), A PLACE (#), A PLACE (#). [USGS, read DAY]

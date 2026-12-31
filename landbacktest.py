@@ -26,7 +26,7 @@ from dataclasses import dataclass
 
 from landspec import load, Parcel, Ownership
 from landscore import score, score_water
-from landlocation import LocationInputs
+from landlocation import JOB_CENTERS, LocationInputs
 
 SPEC = load("county_rules.yaml")
 STRAT = "develop_and_sell_lots"
@@ -56,8 +56,9 @@ def _sub(r, name):
 
 def consistency_checks() -> list[tuple[str, bool, str]]:
     out = []
-    near = LocationInputs(isochrone_minutes={"Austin CBD": 20, "San Antonio CBD": 45})
-    far = LocationInputs(isochrone_minutes={"Austin CBD": 95, "San Antonio CBD": 110})
+    austin, san_antonio = (next(n for n in JOB_CENTERS if n.startswith(f"{c} (")) for c in ("Austin", "San Antonio"))
+    near = LocationInputs(isochrone_minutes={austin: 20, san_antonio: 45})
+    far = LocationInputs(isochrone_minutes={austin: 95, san_antonio: 110})
     base = dict(gross_acres=40.0, over_edwards_recharge=True,
                 over_trinity_or_edwards=True, road_frontage_ft=500.0)
 

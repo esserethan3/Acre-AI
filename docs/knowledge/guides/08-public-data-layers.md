@@ -100,7 +100,8 @@ University Lands' and the GLO's schedules) are described in 09-water.md, and eac
 
 | Layer | Builder → store | Read by |
 |---|---|---|
-| ACS 2020–2024 5-year housing and income (tracts, counties; no API key) | `build_acs_housing` → `data/market/acs5_2024_tx.json.gz` | `platform/etl/market.py` |
+| ACS 2020–2024 5-year housing and income (tracts, counties; no API key) | `build_acs_housing` → `data/market/acs5_2024_tx.json.gz` | `platform/etl/market.py`; the lots score's location part |
+| Census tracts of 2020: inner point and land area (Gazetteer) | `build_census_tracts` → `data/market/census_tracts_2020_tx.json.gz` | `platform/qa/location_fit.py` |
 | FHFA House Price Index (tract, county; developmental) | `build_fhfa_hpi` → `data/market/fhfa_hpi_tx.json.gz` | `market.py` ("an area index, never a valuation") |
 | HUD Fair Market Rents and Small Area FMRs FY2026 | `build_hud_fmr` → `data/market/hud_fmr_tx.json.gz` | `market.py` |
 | USDA NASS Census of Agriculture and CDL county stats; USDA land values | `build_ag_county`, `build_land_values` | `market.py`, county brief |

@@ -47,7 +47,7 @@ page went behind a bot challenge).
 | **physical** | Is the dirt buildable? | Floodplain share, road frontage, slope deduction (>25% severe), water-frontage premium (≥200 ft → +16), usable-acre bonus, active mineral lease → −14 (the Texas mineral estate is dominant) |
 | **entitlement** | How much regulatory friction? | High = low friction: −amendment in progress, −public meeting, −commissioner contact, −WPAP, −12-month building clock; what State law gives every county (platting exemptions, vesting) scores nothing |
 | **financial** | Does the deal pencil? | `landcost` (cost per finished lot from the county's road cross-section, terrain band, wells, OSSF, soft costs, carry) → `landfinance` (the lot price that clears the target margin) → is that price inside the observed asking band? Verdicts PENCILS / TOP OF MARKET REQUIRED / DOES NOT PENCIL / INSUFFICIENTLY SUPPORTED |
-| **location** | Jobs, schools, connectivity? | Gravity accessibility over 15 job centers with per-county terrain friction (or real drive times), school district and TEA rating, broadband, an exit-price nudge from the ACS tract median home value |
+| **location** | Jobs, schools, connectivity? | Gravity accessibility over every Texas place of 5,000 jobs and more (201), at any distance, with per-county terrain friction (or real drive times); the school district's State letter, by points fitted to what homes are worth (`platform/qa/location_fit.py`); an exit-price nudge from the census tract's median home value; broadband, corridor and frontage class where a caller knows them |
 | **acquisition** | How likely is it to become *available*? | Starts at 25; earns up on absentee/out-of-state/expired listing. **Distress signals (probate, heirship, tax delinquency) route to a SENSITIVE conduct queue — never a ranked buy list** |
 
 ### From six numbers to one
@@ -100,7 +100,7 @@ What verification buys — the same 40-acre tract on a well, lots by right: Guad
 Gillespie 8.0 → 5; Bandera, Kendall, Real 10.0 → **4**. A tenfold swing on identical land, invisible until the
 ordinance is read. Every county's well and public-water floor is in `30-county-status-matrix.md`.
 
-## The model versions: develop and sell lots (dsl-2)
+## The model versions: develop and sell lots (dsl-2, dsl-2.1)
 
 The develop-and-sell-lots score is versioned (`model_version` travels with every result; the portal shows it beside
 the number). **dsl-2 (2026-10-08)** kept the weights and fixed the errors a Burnet audit demonstrated, each with a
@@ -116,6 +116,13 @@ regression check in `platform/etl/test_dsl2.py`:
 - `strategyscore.develop_lots()` is the single source for this score — the index, the search, the site page and the
   memo all read the same payload (score, band, components with evidence, deductions, assumptions, missing data).
 - The dsl-1/dsl-2 Burnet results were purged with the Regrid data on 2026-10-09 (see `18-rules-and-guardrails.md`).
+
+**dsl-2.1 (2026-12-31)** changes the location part alone. Every place of 5,000 jobs counts for every tract: a cut at 100
+miles from the county's centre had Houston count in Tyler County and not in Jasper County beside it. The school
+district's letter and the census tract's home values, on file for every parcel, are handed over and count. The lots
+score moves by +0.6 at the median of 2,020 large tracts and by −7.2 to +6.6 at most
+(`platform/docs/develop-score-dsl2.md`, "Location: 2026-12-31"). The index holds the scores it was built with until
+`build_index.py --all --redo --strategy-scores` runs.
 
 ## The other engines
 

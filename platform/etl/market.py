@@ -162,6 +162,16 @@ def acs_for(tract, county) -> dict | None:
     return None
 
 
+def home_value(tract) -> float | None:
+    """What the owner-occupied homes of a census tract are worth, at the median, in dollars; None without a published
+    figure for the tract itself, and for one whose margin makes it no more than a guess."""
+    hit = acs_for(tract, None) if tract else None
+    value, margin = (hit["row"].get("B25077_001") or (0, 0))[:2] if hit else (0, 0)
+    if not _ok(value) or not value or (_ok(margin) and float(margin or 0) / Z90 / value > LOW_RELIABILITY_CV):
+        return None
+    return float(value)
+
+
 def acs_clause(tract, county) -> str | None:
     hit = acs_for(tract, county)
     if hit is None:
